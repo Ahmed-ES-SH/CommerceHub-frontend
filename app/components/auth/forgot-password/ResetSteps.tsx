@@ -1,36 +1,18 @@
 import ResetDemoNote from "@/app/components/auth/forgot-password/ResetDemoNote";
+import AuthSteps from "@/app/components/auth/shared/AuthSteps";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
 import type { Locale } from "@/app/lib/global/locales";
 
 const STEP_KEYS = ["enter", "open", "set"] as const;
 
-// The side column: how the reset works, in three numbered steps, then the
-// demo note. Step numbers use Latin digits in both languages.
+// The side column: how the reset works, in three steps, then the demo note.
 export default function ResetSteps({ locale }: { locale: Locale }) {
   const t = getTranslations(locale, "auth").forgotPassword;
-  const number = new Intl.NumberFormat(locale, { numberingSystem: "latn" });
+  const steps = STEP_KEYS.map((key) => ({ key, ...t.steps[key] }));
 
   return (
-    <aside className="flex flex-col gap-10 lg:pt-2" aria-labelledby="reset-steps-title">
-      <div className="flex flex-col gap-6">
-        <h2 id="reset-steps-title" className="m-0 text-headline">
-          {t.stepsTitle}
-        </h2>
-        <ol className="m-0 flex list-none flex-col gap-6 p-0">
-          {STEP_KEYS.map((key, index) => (
-            <li key={key} className="flex items-start gap-4">
-              <span className="tnum inline-flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-full border-2 border-night-ink font-heading text-[1.3rem] font-extrabold [font-stretch:130%]">
-                {number.format(index + 1)}
-              </span>
-              <div className="grid gap-1 pt-0.5">
-                <h3 className="m-0 text-[1.05rem] leading-[1.3] font-semibold">{t.steps[key].title}</h3>
-                <p className="m-0 max-w-[42ch] text-dusk-ink">{t.steps[key].body}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </div>
+    <AuthSteps locale={locale} id="reset-steps-title" title={t.stepsTitle} steps={steps}>
       <ResetDemoNote locale={locale} />
-    </aside>
+    </AuthSteps>
   );
 }

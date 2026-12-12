@@ -14,6 +14,8 @@ type VerifyCodeInputsProps = {
   codeInput: CodeInput;
   /** Shown under the boxes in Error Brick; marks every box invalid. */
   error?: string;
+  /** Called after a box changes, so the card can drop a stale status line. */
+  onDigitChange: () => void;
 };
 
 /*
@@ -21,7 +23,7 @@ type VerifyCodeInputsProps = {
   dir="ltr" in both languages, so the code always reads in typed order, and
   each box is a full 56px target.
 */
-export default function VerifyCodeInputs({ codeInput, error }: VerifyCodeInputsProps) {
+export default function VerifyCodeInputs({ codeInput, error, onDigitChange }: VerifyCodeInputsProps) {
   const locale = useLocale();
   const t = useTranslation("auth.verifyEmail");
   const number = new Intl.NumberFormat(locale, { numberingSystem: "latn" });
@@ -39,12 +41,17 @@ export default function VerifyCodeInputs({ codeInput, error }: VerifyCodeInputsP
             type="text"
             inputMode="numeric"
             autoComplete={index === 0 ? "one-time-code" : "off"}
-            maxLength={1}
             pattern="[0-9]*"
             value={digit}
-            onChange={(event) => codeInput.setDigit(index, event.target.value)}
+            onChange={(event) => {
+              codeInput.changeDigit(index, event.target.value);
+              onDigitChange();
+            }}
             onKeyDown={(event) => codeInput.handleKeyDown(index, event)}
-            onPaste={(event) => codeInput.handlePaste(index, event)}
+            onPaste={(event) => {
+              codeInput.handlePaste(index, event);
+              onDigitChange();
+            }}
             // Select on focus so typing over a filled box replaces its digit.
             onFocus={(event) => event.currentTarget.select()}
             aria-label={formatMessage(t.digitLabel, { number: number.format(index + 1) })}

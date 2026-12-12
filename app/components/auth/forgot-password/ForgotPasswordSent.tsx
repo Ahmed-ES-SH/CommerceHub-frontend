@@ -2,6 +2,7 @@
 
 import { MailCheck } from "lucide-react";
 import { useEffect, useRef } from "react";
+import AuthCardTitle from "@/app/components/auth/shared/AuthCardTitle";
 import PillButton from "@/app/components/global/PillButton";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 
@@ -29,14 +30,9 @@ export default function ForgotPasswordSent({ email, onTryAnother }: ForgotPasswo
         <MailCheck size={24} />
       </span>
       <div className="grid gap-2">
-        <h2
-          ref={headingRef}
-          tabIndex={-1}
-          id="forgot-password-sent-title"
-          className="m-0 font-heading text-[1.7rem] leading-[1.1] font-[850] outline-none [font-stretch:120%] [&:lang(ar)]:leading-snug"
-        >
+        <AuthCardTitle ref={headingRef} tabIndex={-1} id="forgot-password-sent-title">
           {t.sentTitle}
-        </h2>
+        </AuthCardTitle>
         <p className="m-0 max-w-[46ch] text-dusk-ink">
           {t.sentBefore}{" "}
           <bdi dir="ltr" className="font-semibold text-night-ink [overflow-wrap:anywhere]">
