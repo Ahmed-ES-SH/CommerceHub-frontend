@@ -8,6 +8,13 @@ import { getStore } from "@/app/helpers/website/getStore";
 import { getStores } from "@/app/helpers/website/getStores";
 import { hasLocale } from "@/app/lib/global/locales";
 
+// Navigations here may block on the store slug. Reading it inside Suspense
+// would make them instant, but an unknown store would then stream a 200
+// "soft 404" instead of a real 404, and Cache Components has no
+// dynamicParams to reject it earlier. Revisit when store pages get a
+// loading state worth showing or the API can check slugs before render.
+export const instant = false;
+
 // The six demo storefronts are prerendered for each locale (the parent
 // [locale] layout supplies the locales).
 export async function generateStaticParams() {
