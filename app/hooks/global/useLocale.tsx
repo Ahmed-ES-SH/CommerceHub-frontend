@@ -1,13 +1,11 @@
 "use client";
+
 import { useParams } from "next/navigation";
-import type { Locale } from "@/app/lib/global/locales";
+import { defaultLocale, hasLocale, type Locale } from "@/app/lib/global/locales";
 
-export type LocaleType = Locale;
-
-export type ParamsLocaleType = Promise<{ locale: LocaleType }>;
-
-export function useLocale() {
-  const params = useParams();
-  const locale = params.locale ?? "en";
-  return locale as LocaleType;
+// The page's locale from the [locale] route segment. A route outside it (or
+// an unknown value) falls back to the default instead of trusting the URL.
+export function useLocale(): Locale {
+  const { locale } = useParams<{ locale?: string }>();
+  return locale && hasLocale(locale) ? locale : defaultLocale;
 }

@@ -1,17 +1,15 @@
+import { isEmailShaped } from "@/app/helpers/global/isEmailShaped";
+
 // Keys under auth.fields.errors in the translation files.
 export type EmailError = "emailMissing" | "emailInvalid";
 export type PasswordError = "passwordMissing";
 
 export type CredentialErrors = { email?: EmailError; password?: PasswordError };
 
-// Something@something.something, no spaces: enough to catch typos; the API
-// has the final say (LoginRequest, format: email).
-const EMAIL_SHAPE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
 export function validateEmail(email: string): EmailError | undefined {
   const value = email.trim();
   if (!value) return "emailMissing";
-  if (!EMAIL_SHAPE.test(value)) return "emailInvalid";
+  if (!isEmailShaped(value)) return "emailInvalid";
   return undefined;
 }
 

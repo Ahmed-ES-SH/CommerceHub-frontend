@@ -5,6 +5,7 @@ import type { SectionContext } from "@/app/components/website/s/storeSlug/storeS
 import PillButton from "@/app/components/global/PillButton";
 import StoreHeading from "@/app/components/website/shared/StoreHeading";
 import { formatMessage } from "@/app/helpers/global/formatMessage";
+import { isEmailShaped } from "@/app/helpers/global/isEmailShaped";
 import { isolate } from "@/app/helpers/global/isolate";
 import { richMessage } from "@/app/helpers/global/richMessage";
 import { storeThemeStyle } from "@/app/helpers/website/storeThemeStyle";
@@ -15,8 +16,8 @@ import type { NewsletterSectionProps } from "@/app/lib/website/types";
 
 type StoreNewsletterSectionProps = SectionContext & { data: NewsletterSectionProps };
 
-// Same shape the API checks (spec 5.4: email, at most 255 characters).
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+// The API's limit for a newsletter email (spec 5.4).
+const EMAIL_MAX_LENGTH = 255;
 
 /*
   Newsletter signup (spec 5.4) in a panel the store owns: its tint with a
@@ -40,7 +41,7 @@ export default function StoreNewsletterSection({ store, sectionId, data }: Store
     const form = event.currentTarget;
     const email = String(new FormData(form).get("email") ?? "").trim();
     const next = {
-      email: !EMAIL.test(email) || email.length > 255,
+      email: !isEmailShaped(email) || email.length > EMAIL_MAX_LENGTH,
       consent: !consentRef.current?.checked,
     };
     setErrors(next);
@@ -75,7 +76,7 @@ export default function StoreNewsletterSection({ store, sectionId, data }: Store
                 type="email"
                 inputMode="email"
                 autoComplete="email"
-                maxLength={255}
+                maxLength={EMAIL_MAX_LENGTH}
                 dir="ltr"
                 placeholder={t.emailPlaceholder}
                 aria-invalid={errors.email}
