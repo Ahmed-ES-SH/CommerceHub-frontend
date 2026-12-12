@@ -1,0 +1,22 @@
+{
+  "label": "متاجر الشارع",
+  "look": "انظر في واجهة عرض {store}",
+  "windowIntro": "{products}. هذه ثلاثة منها في الواجهة.",
+  "windowMatches": {
+    "zero": "لا منتج هنا يطابق {term}.",
+    "one": "منتج واحد هنا يطابق {term}.",
+    "two": "منتجان هنا يطابقان {term}.",
+    "few": "{count} منتجات هنا تطابق {term}.",
+    "many": "{count} منتجًا هنا يطابق {term}.",
+    "other": "{count} منتج هنا يطابق {term}."
+  },
+  "windowNoMatch": "لا شيء هنا يطابق {term}. هذا ما يبيعه {store}.",
+  "shutterNoMatch": "لا {term} هنا",
+  "shutterNone": "لا متجر في الشارع يبيع {term} بعد",
+  "demo": "متاجر ومخزون تجريبيان.",
+  "noteIdle": "ستة متاجر في الشارع. أنت تنظر في واجهة عرض {store}؛ اختر أي واجهة لتنظر فيها.",
+  "noteMatches": "{term} متوفر في {count} من أصل {total} متاجر.",
+  "noteLooking": "أنت تنظر في واجهة عرض {store}.",
+  "seeMatches": "اعرض كل النتائج",
+  "noteNone": "لا متجر يبيع {term} بعد. جرّب كلمة أعم مثل «كوب» أو «شاي»."
+}

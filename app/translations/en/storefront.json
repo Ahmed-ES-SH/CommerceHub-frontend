@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "title": "{store} on CommerceHub"
+  },
+  "header": {
+    "breadcrumb": "Where you are",
+    "street": "The street",
+    "meta": "{products}. What you add here packs into its own {store} bag and checks out on its own.",
+    "demo": "Demo store and stock."
+  },
+  "grid": {
+    "filterLabel": "Show products by category",
+    "all": "All",
+    "showing": {
+      "one": "Showing {count} product",
+      "other": "Showing {count} products"
+    }
+  },
+  "newsletter": {
+    "emailLabel": "Email address",
+    "emailPlaceholder": "name@example.com",
+    "consent": "I agree to receive emails from {store}. Unsubscribe any time.",
+    "errorEmail": "Enter an email address like name@example.com.",
+    "errorConsent": "Tick the box to agree to emails from {store}.",
+    "success": "You're on the {store} list. This demo keeps no address."
+  },
+  "categories": {
+    "knitwear": "Knitwear",
+    "hats-and-scarves": "Hats and scarves",
+    "socks-and-gloves": "Socks and gloves",
+    "tea": "Tea",
+    "teaware": "Teaware",
+    "mugs-and-cups": "Mugs and cups",
+    "bowls-and-plates": "Bowls and plates",
+    "home-decor": "Home decor",
+    "notebooks": "Notebooks",
+    "pens-and-pencils": "Pens and pencils",
+    "desk": "Desk",
+    "cables-and-chargers": "Cables and chargers",
+    "desk-tech": "Desk tech",
+    "audio": "Audio",
+    "houseplants": "Houseplants",
+    "garden-tools": "Garden tools"
+  },
+  "notFound": {
+    "title": "No store at this address",
+    "body": "Nothing stands on the street here. The store may have closed, or the link may be mistyped.",
+    "home": "Walk the street",
+    "stores": "See every store"
+  }
+}

@@ -1,0 +1,52 @@
+import Money from "@/app/components/website/shared/Money";
+import { getTranslations } from "@/app/helpers/global/getTranslations";
+import { richMessage } from "@/app/helpers/global/richMessage";
+import type { Locale } from "@/app/lib/global/locales";
+import { cn } from "@/app/lib/global/utils";
+
+type ProductPriceProps = {
+  priceCents: number;
+  compareAtCents?: number | null;
+  locale: Locale;
+  /** "card": 1.12rem amount inline; "tag": 1rem amount above "excl. tax". */
+  size?: "card" | "tag";
+  className?: string;
+};
+
+// A pre-checkout price: amount, struck compare-at, then "excl. tax" (DESIGN.md, Typography).
+export default function ProductPrice({
+  priceCents,
+  compareAtCents,
+  locale,
+  size = "card",
+  className,
+}: ProductPriceProps) {
+  const t = getTranslations(locale, "common").price;
+  const was =
+    compareAtCents && compareAtCents > priceCents ? <Money cents={compareAtCents} locale={locale} /> : null;
+
+  if (size === "tag") {
+    return (
+      <span className={cn("tnum", className)}>
+        <strong className="block text-base font-bold">
+          <Money cents={priceCents} locale={locale} />
+        </strong>
+        <small className="block text-[0.78rem] text-dusk-ink">{t.exclTax}</small>
+      </span>
+    );
+  }
+  return (
+    <span className={cn("tnum flex min-w-0 flex-wrap items-baseline gap-x-[5px] *:whitespace-nowrap", className)}>
+      <b className="text-[1.12rem] font-bold">
+        <Money cents={priceCents} locale={locale} />
+      </b>
+      {was && (
+        <s className="text-[0.85rem] text-dusk-ink">
+          <span className="sr-only">{richMessage(t.was, { amount: was })}</span>
+          <span aria-hidden="true">{was}</span>
+        </s>
+      )}
+      <small className="text-[0.85rem] text-dusk-ink">{t.exclTax}</small>
+    </span>
+  );
+}

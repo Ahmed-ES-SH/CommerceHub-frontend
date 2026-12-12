@@ -1,0 +1,643 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-10T16:08:17.752982+00:00",
+  "title": "Design System: CommerceHub",
+  "extensions": {
+    "colorMeta": {
+      "awning-cobalt": {
+        "role": "primary",
+        "displayName": "Awning Cobalt",
+        "canonical": "#2234c9",
+        "tonalRamp": [
+          "#02052b",
+          "#0c1663",
+          "#1a2aa1",
+          "#2c46da",
+          "#486eff",
+          "#719aff",
+          "#a5c7ff",
+          "#d8eeff"
+        ]
+      },
+      "awning-cobalt-deep": {
+        "role": "primary",
+        "displayName": "Awning Cobalt Deep",
+        "canonical": "#1a2aa8",
+        "tonalRamp": [
+          "#030727",
+          "#0d1a5b",
+          "#1c3095",
+          "#304dcb",
+          "#4e73f4",
+          "#779dff",
+          "#aac8ff",
+          "#dbeeff"
+        ]
+      },
+      "awning-stripe": {
+        "role": "primary",
+        "displayName": "Awning Stripe",
+        "canonical": "#2b3fd8",
+        "tonalRamp": [
+          "#02052b",
+          "#0d1464",
+          "#1c28a3",
+          "#2e43dc",
+          "#4a6dff",
+          "#7299ff",
+          "#a6c6ff",
+          "#d8edff"
+        ]
+      },
+      "awning-mist": {
+        "role": "primary",
+        "displayName": "Awning Mist",
+        "canonical": "#dfe3ff",
+        "tonalRamp": [
+          "#0a0b11",
+          "#21232f",
+          "#3c3e51",
+          "#595c73",
+          "#7b7e97",
+          "#a0a3ba",
+          "#c7c9da",
+          "#eceef7"
+        ]
+      },
+      "marigold": {
+        "role": "secondary",
+        "displayName": "Marigold",
+        "canonical": "#ffc531",
+        "tonalRamp": [
+          "#150800",
+          "#391d00",
+          "#603500",
+          "#865100",
+          "#ac7500",
+          "#cd9c1d",
+          "#e7c680",
+          "#ffecc5"
+        ]
+      },
+      "marigold-deep": {
+        "role": "secondary",
+        "displayName": "Marigold Deep",
+        "canonical": "#f5b80f",
+        "tonalRamp": [
+          "#160800",
+          "#391c00",
+          "#613400",
+          "#885000",
+          "#ae7400",
+          "#ce9b17",
+          "#e9c67f",
+          "#ffecc4"
+        ]
+      },
+      "pavement": {
+        "role": "neutral",
+        "displayName": "Pavement",
+        "canonical": "#eef0f5",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#232426",
+          "#3e4043",
+          "#5c5d62",
+          "#7e8085",
+          "#a3a4a8",
+          "#c9cacd",
+          "#eeeef0"
+        ]
+      },
+      "pavement-deep": {
+        "role": "neutral",
+        "displayName": "Pavement Deep",
+        "canonical": "#e1e4ee",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#232428",
+          "#3d3f46",
+          "#5b5d66",
+          "#7d8089",
+          "#a2a4ac",
+          "#c8cad0",
+          "#edeef2"
+        ]
+      },
+      "canvas-white": {
+        "role": "neutral",
+        "displayName": "Canvas White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#404040",
+          "#5d5d5d",
+          "#808080",
+          "#a4a4a4",
+          "#cacaca",
+          "#eeeeee"
+        ]
+      },
+      "kerb-line": {
+        "role": "neutral",
+        "displayName": "Kerb Line",
+        "canonical": "#d3d6e3",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#222429",
+          "#3d3f48",
+          "#5a5d68",
+          "#7d808b",
+          "#a2a4af",
+          "#c8cad2",
+          "#edeef3"
+        ]
+      },
+      "night-ink": {
+        "role": "neutral",
+        "displayName": "Night Ink",
+        "canonical": "#1b1a3a",
+        "tonalRamp": [
+          "#0a0a14",
+          "#212235",
+          "#3b3c5a",
+          "#58597f",
+          "#7a7ca4",
+          "#9fa1c5",
+          "#c6c8e2",
+          "#ecedfc"
+        ]
+      },
+      "dusk-ink": {
+        "role": "neutral",
+        "displayName": "Dusk Ink",
+        "canonical": "#5a5878",
+        "tonalRamp": [
+          "#0b0a12",
+          "#232232",
+          "#3e3c56",
+          "#5b5979",
+          "#7e7c9e",
+          "#a2a1c0",
+          "#c9c8de",
+          "#ededfa"
+        ]
+      },
+      "ink-raised": {
+        "role": "neutral",
+        "displayName": "Ink Raised",
+        "canonical": "#2a2852",
+        "tonalRamp": [
+          "#0a0a15",
+          "#212139",
+          "#3b3b60",
+          "#585886",
+          "#7a7bac",
+          "#9ea0cc",
+          "#c6c7e7",
+          "#ecedff"
+        ]
+      },
+      "ink-line": {
+        "role": "neutral",
+        "displayName": "Ink Line",
+        "canonical": "#4a4878",
+        "tonalRamp": [
+          "#0a0916",
+          "#22213a",
+          "#3c3a61",
+          "#595788",
+          "#7b7aae",
+          "#9f9fce",
+          "#c6c7e8",
+          "#ececff"
+        ]
+      },
+      "ink-mist": {
+        "role": "neutral",
+        "displayName": "Ink Mist",
+        "canonical": "#c9cbe0",
+        "tonalRamp": [
+          "#0a0b0f",
+          "#22232c",
+          "#3d3e4d",
+          "#5a5c6e",
+          "#7d7f92",
+          "#a1a3b4",
+          "#c8c9d6",
+          "#edeef5"
+        ]
+      },
+      "ink-haze": {
+        "role": "neutral",
+        "displayName": "Ink Haze",
+        "canonical": "#a9abc6",
+        "tonalRamp": [
+          "#0a0b11",
+          "#22232f",
+          "#3d3e51",
+          "#5a5b73",
+          "#7c7e97",
+          "#a1a2ba",
+          "#c8c9da",
+          "#edeef7"
+        ]
+      },
+      "ink-light": {
+        "role": "neutral",
+        "displayName": "Ink Light",
+        "canonical": "#e4e5f2",
+        "tonalRamp": [
+          "#0b0b0e",
+          "#232329",
+          "#3e3f48",
+          "#5c5d68",
+          "#7e7f8b",
+          "#a3a4ae",
+          "#c9cad1",
+          "#eeeef2"
+        ]
+      },
+      "ink-rule": {
+        "role": "neutral",
+        "displayName": "Ink Rule",
+        "canonical": "#34325e",
+        "tonalRamp": [
+          "#0a0a16",
+          "#212139",
+          "#3c3b60",
+          "#585887",
+          "#7a7aac",
+          "#9fa0cd",
+          "#c6c7e8",
+          "#ecedff"
+        ]
+      },
+      "error-brick": {
+        "role": "error",
+        "displayName": "Error Brick",
+        "canonical": "#b42318",
+        "tonalRamp": [
+          "#1f0000",
+          "#4c0000",
+          "#7d0000",
+          "#ad1a10",
+          "#d74839",
+          "#f77a68",
+          "#ffb0a1",
+          "#ffe0d7"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero headline only, white on the awning, two deliberate lines. Anybody 880 at 118% width."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings, max 18ch; the studio band uses a larger step (870, width 128%)."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Product names, step titles, empty-state titles."
+      },
+      "display-arabic": {
+        "displayName": "Arabic Display",
+        "purpose": "Hero headline in Arabic: Lalezar, zero tracking, line-height 1.2."
+      },
+      "headline-arabic": {
+        "displayName": "Arabic Headline",
+        "purpose": "Arabic section headings in Lalezar."
+      },
+      "body-arabic": {
+        "displayName": "Arabic Body",
+        "purpose": "Arabic text and controls in Readex Pro, line-height 1.75, no tracking."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running copy at 40-54ch; 16px below 560px; hero lede 1.06rem."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Button text, sentence case. Store names in sentences and controls also use Familjen Grotesk."
+      }
+    },
+    "shadows": [
+      {
+        "name": "awning-lift",
+        "value": "0 12px 28px rgba(10, 14, 70, .32)",
+        "purpose": "The hero search shell floating on the awning. The only shadow in the system."
+      },
+      {
+        "name": "search-focus",
+        "value": "0 0 0 4px #ffc531, 0 12px 28px rgba(10, 14, 70, .32)",
+        "purpose": "Marigold ring added to the awning lift while the hero search has focus."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(.2, .8, .2, 1)",
+        "purpose": "Shutters and street widths."
+      },
+      {
+        "name": "spring",
+        "value": "cubic-bezier(.2, .9, .25, 1.15)",
+        "purpose": "Small objects that land: scallops, pills, count, bags, toast."
+      },
+      {
+        "name": "scallop-unroll",
+        "value": "600ms spring, 100ms delay",
+        "purpose": "Awning edge scales in on load; first half of the one entrance."
+      },
+      {
+        "name": "shutter-roll",
+        "value": "800ms ease-out, 110ms stagger from 450ms",
+        "purpose": "Shutters roll up front by front on load; also no-match up/down."
+      },
+      {
+        "name": "shutter-pass",
+        "value": "800ms ease-out, closed 42%-58%",
+        "purpose": "Blind pass while a window changes store."
+      },
+      {
+        "name": "front-open",
+        "value": "650ms ease-out on flex-grow",
+        "purpose": "The chosen front widens into a shop window."
+      },
+      {
+        "name": "pill-drop",
+        "value": "350ms spring",
+        "purpose": "Match pills appear on closed fronts."
+      },
+      {
+        "name": "count-bump",
+        "value": "400ms spring, scale 1.35",
+        "purpose": "Header cart count on add."
+      },
+      {
+        "name": "bag-hop",
+        "value": "500ms spring, 14px",
+        "purpose": "The store's bag hops when an item is added."
+      },
+      {
+        "name": "toast",
+        "value": "300ms spring, 3.4s hold",
+        "purpose": "Toast slides up from the bottom."
+      },
+      {
+        "name": "control",
+        "value": "150ms ease; 1px press",
+        "purpose": "Button color changes and press."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "lg",
+        "value": "1080px"
+      },
+      {
+        "name": "md",
+        "value": "820px"
+      },
+      {
+        "name": "sm",
+        "value": "560px"
+      },
+      {
+        "name": "min",
+        "value": "360px"
+      }
+    ],
+    "patterns": [
+      {
+        "name": "awning-stripes",
+        "value": "repeating-linear-gradient(90deg, #2234c9 0 64px, #2b3fd8 64px 128px)",
+        "purpose": "Hero awning background."
+      },
+      {
+        "name": "awning-scallops",
+        "value": "radial-gradient(circle at 32px 0, #2234c9 31px, transparent 32px) 0 0 / 128px 30px repeat-x, radial-gradient(circle at 96px 0, #2b3fd8 31px, transparent 32px) 0 0 / 128px 30px repeat-x",
+        "purpose": "30px scalloped edge under the awning."
+      },
+      {
+        "name": "shutter-slats",
+        "value": "repeating-linear-gradient(180deg, color-mix(in oklab, var(--c) 78%, #1b1a3a) 0 12px, color-mix(in oklab, var(--c) 52%, #1b1a3a) 12px 14px)",
+        "purpose": "Roll-up shutter in any store color; bottom bar is c 40% into Night Ink."
+      },
+      {
+        "name": "glass-reflection",
+        "value": "linear-gradient(115deg, transparent 0 38%, rgb(255 255 255 / .28) 38% 40.5%, transparent 40.5% 44%, rgb(255 255 255 / .16) 44% 45.2%, transparent 45.2%)",
+        "purpose": "Two streaks over every window glass."
+      },
+      {
+        "name": "kerb",
+        "value": "12px solid #1b1a3a, 3px radius",
+        "purpose": "What shopfronts and bags stand on, in place of shadows."
+      },
+      {
+        "name": "store-tint",
+        "value": "color-mix(in oklab, <c> 18%, white)",
+        "purpose": "Glass and product wells of a store."
+      },
+      {
+        "name": "store-type-factors",
+        "value": "fascia 1.05, vertical name 1.02 (strip 0.82), product tag 0.55, bag 0.9, directory 1.6 (1.15 below 560px) x fs",
+        "purpose": "Store face size per role, from the face's optical base size."
+      },
+      {
+        "name": "store-faces",
+        "value": "Zilla Slab 700 1.6rem; Young Serif 400 1.35rem; Big Shoulders Display 800 1.9rem +0.01em; Courier Prime 700 1.25rem; Silkscreen 400 1.05rem; Fredoka 600 1.45rem",
+        "purpose": "Curated library vendors choose from, with optical base sizes."
+      },
+      {
+        "name": "bag-handles",
+        "value": "tote | rope | twist | box",
+        "purpose": "Store-chosen handle on the SVG cart bag."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Accent Button",
+      "kind": "button",
+      "refersTo": "button-accent",
+      "description": "The one marigold action of a region: \"Search all stores\", \"Open a store\".",
+      "html": "<button class=\"ds-btn-accent\">Search all stores</button>",
+      "css": ".ds-btn-accent{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;border:2px solid transparent;font:700 .98rem/1 'Familjen Grotesk',system-ui,sans-serif;cursor:pointer;white-space:nowrap;transition:background-color .15s ease,color .15s ease;height:46px;padding:0 22px;background:#ffc531;color:#1b1a3a;} .ds-btn-accent:hover{background:#f5b80f;} .ds-btn-accent:active{transform:translateY(1px);} .ds-btn-accent:focus-visible{outline:3px solid #2234c9;outline-offset:3px;}"
+    },
+    {
+      "name": "Line Button",
+      "kind": "button",
+      "refersTo": "button-line",
+      "description": "Every other action: Add, Visit, Clear search. Fills Night Ink on hover.",
+      "html": "<button class=\"ds-btn-line\">Add</button> <button class=\"ds-btn-line ds-sm\">Check out</button>",
+      "css": ".ds-btn-line{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;border:2px solid transparent;font:700 .98rem/1 'Familjen Grotesk',system-ui,sans-serif;cursor:pointer;white-space:nowrap;transition:background-color .15s ease,color .15s ease;height:38px;padding:0 16px;font-size:.9rem;background:transparent;border-color:#1b1a3a;color:#1b1a3a;} .ds-btn-line.ds-sm{height:34px;padding:0 13px;font-size:.86rem;} .ds-btn-line:hover{background:#1b1a3a;color:#fff;} .ds-btn-line:active{transform:translateY(1px);} .ds-btn-line:focus-visible{outline:3px solid #2234c9;outline-offset:3px;}"
+    },
+    {
+      "name": "Hero Search",
+      "kind": "input",
+      "refersTo": "search-field",
+      "description": "White pill shell on the awning with the one floating shadow and a marigold focus ring.",
+      "html": "<div class=\"ds-awning\"><form class=\"ds-search\" role=\"search\" onsubmit=\"return false\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"#5a5878\" stroke-width=\"2.2\" stroke-linecap=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m20 20-3.5-3.5\"/></svg><input aria-label=\"Search all stores\" placeholder=\"Mugs, tea, wool, plants…\"><button class=\"ds-go\">Search all stores</button></form></div>",
+      "css": ".ds-awning{padding:28px;background:repeating-linear-gradient(90deg,#2234c9 0 64px,#2b3fd8 64px 128px);} .ds-search{display:flex;align-items:center;gap:6px;background:#fff;border-radius:999px;padding:5px 5px 5px 18px;box-shadow:0 12px 28px rgb(10 14 70 / .32);font-family:'Familjen Grotesk',system-ui,sans-serif;} .ds-search:focus-within{box-shadow:0 0 0 4px #ffc531,0 12px 28px rgb(10 14 70 / .32);} .ds-search input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:400 1.05rem 'Familjen Grotesk',system-ui,sans-serif;height:44px;padding:0 6px;color:#1b1a3a;} .ds-search input::placeholder{color:#5a5878;} .ds-go{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;border:2px solid transparent;font:700 .98rem/1 'Familjen Grotesk',system-ui,sans-serif;cursor:pointer;white-space:nowrap;transition:background-color .15s ease,color .15s ease;height:44px;padding:0 20px;background:#ffc531;color:#1b1a3a;} .ds-go:hover{background:#f5b80f;} .ds-go:focus-visible{outline:3px solid #2234c9;outline-offset:3px;}"
+    },
+    {
+      "name": "Quick Search Chip",
+      "kind": "chip",
+      "refersTo": "quick-chip",
+      "description": "Translucent pills under the hero search; they fill and run the search at once.",
+      "html": "<div class=\"ds-chips\">Try <button class=\"ds-chip\">mug</button><button class=\"ds-chip\">tea</button></div>",
+      "css": ".ds-chips{display:flex;gap:8px;align-items:center;padding:16px;background:#2234c9;color:#dfe3ff;font:400 .92rem 'Familjen Grotesk',system-ui,sans-serif;} .ds-chip{background:rgb(255 255 255 / .12);border:1px solid rgb(255 255 255 / .3);color:#fff;border-radius:999px;padding:3px 12px;font:inherit;cursor:pointer;} .ds-chip:hover{background:rgb(255 255 255 / .22);} .ds-chip:focus-visible{outline:3px solid #ffc531;outline-offset:3px;}"
+    },
+    {
+      "name": "Header",
+      "kind": "nav",
+      "refersTo": "header",
+      "description": "Sticky 64px Awning Cobalt Deep bar with the Anybody wordmark and a marigold cart count.",
+      "html": "<header class=\"ds-header\"><a class=\"ds-logo\" href=\"#\">CommerceHub</a><nav class=\"ds-nav\"><a href=\"#\">Featured</a><a href=\"#\">Stores</a><a href=\"#\">Sell on CommerceHub</a></nav><a class=\"ds-cart\" href=\"#\">Cart <span class=\"ds-count\">3</span></a></header>",
+      "css": ".ds-header{display:flex;align-items:center;gap:28px;height:64px;padding:0 28px;background:#1a2aa8;color:#fff;font:600 .95rem 'Familjen Grotesk',system-ui,sans-serif;} .ds-logo{font:850 1.28rem 'Anybody','Familjen Grotesk',system-ui,sans-serif;font-stretch:120%;letter-spacing:-.01em;color:#fff;text-decoration:none;} .ds-nav{display:flex;gap:22px;} .ds-nav a,.ds-cart{color:#fff;text-decoration:none;} .ds-nav a{padding:6px 0;border-bottom:2px solid transparent;} .ds-nav a:hover{border-color:#fff;} .ds-cart{margin-left:auto;display:inline-flex;gap:8px;align-items:center;} .ds-count{min-width:24px;height:24px;padding:0 7px;border-radius:999px;background:#ffc531;color:#1b1a3a;font-size:.8rem;font-weight:700;display:inline-grid;place-items:center;} .ds-header a:focus-visible{outline:3px solid #ffc531;outline-offset:3px;}"
+    },
+    {
+      "name": "Product Card",
+      "kind": "card",
+      "refersTo": "product-well",
+      "description": "Tinted square well with a store-color band, the store tag in the store's own face, name, price excl. tax and a line Add button.",
+      "html": "<article class=\"ds-item\" style=\"--c:#c8461e;--on:#fff;--tx:#b23b0b;--tint:#fbe1d6\"><div class=\"ds-well\"><svg viewBox=\"0 0 100 100\" fill=\"#fff\" stroke=\"currentColor\" stroke-width=\"4.5\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M22 28h44v40a12 12 0 0 1-12 12H34a12 12 0 0 1-12-12z\"/><path d=\"M66 38h6a10 10 0 0 1 0 20h-6\"/></svg><a class=\"ds-who\" href=\"#\">Copper Kettle</a></div><h3>Speckled stoneware mug</h3><div class=\"ds-row\"><span class=\"ds-price\"><b>$26.00</b><small>excl. tax</small></span><button class=\"ds-add\">Add</button></div></article>",
+      "css": ".ds-item{width:240px;font-family:'Familjen Grotesk',system-ui,sans-serif;color:#1b1a3a;} .ds-well{position:relative;aspect-ratio:1;background:var(--tint);border-radius:14px;border-top:10px solid var(--c);display:grid;place-items:center;} .ds-well svg{width:46%;color:var(--tx);} .ds-who{position:absolute;left:12px;bottom:12px;background:var(--c);color:var(--on);padding:4px 10px;border-radius:6px;font:800 1.05rem/1.2 'Big Shoulders Display',sans-serif;letter-spacing:.01em;text-decoration:none;} .ds-item h3{margin:14px 0 2px;font-size:1.05rem;font-weight:600;line-height:1.3;} .ds-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:6px;} .ds-price b{font-size:1.12rem;font-variant-numeric:tabular-nums;} .ds-price small{color:#5a5878;font-size:.85rem;margin-left:5px;} .ds-add{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;border:2px solid transparent;font:700 .98rem/1 'Familjen Grotesk',system-ui,sans-serif;cursor:pointer;white-space:nowrap;transition:background-color .15s ease,color .15s ease;height:38px;padding:0 16px;font-size:.9rem;background:transparent;border-color:#1b1a3a;color:#1b1a3a;} .ds-add:hover{background:#1b1a3a;color:#fff;} .ds-item :focus-visible{outline:3px solid #2234c9;outline-offset:3px;}"
+    },
+    {
+      "name": "Store Front",
+      "kind": "custom",
+      "refersTo": "store-fascia",
+      "description": "A closed shopfront: fascia in the store color, tinted glass with the name running down it in the store face, goods at the bottom, and the roll-up shutter housing. Hover pulls the shutter down to show the no-match state.",
+      "html": "<div class=\"ds-street\"><div class=\"ds-front\" style=\"--c:#0f766e;--tx:#0e6f67;--tint:#d5ece8;--face:'Zilla Slab',serif;--fw:700;--fs:1.6rem\"><div class=\"ds-fascia\"></div><div class=\"ds-glass\"><span class=\"ds-vname\">Northwind Knits</span><div class=\"ds-shutter\"><span>No “mug” here</span></div></div></div><div class=\"ds-front\" style=\"--c:#7c3aed;--tx:#6d28d9;--tint:#ece3fd;--face:'Silkscreen',monospace;--fw:400;--fs:1.05rem\"><div class=\"ds-fascia\"></div><div class=\"ds-glass\"><span class=\"ds-vname\">Byte Bazaar</span><div class=\"ds-shutter\"><span>No “mug” here</span></div></div></div></div><div class=\"ds-kerb\"></div>",
+      "css": ".ds-street{display:flex;gap:12px;height:300px;padding:0 10px;} .ds-front{width:92px;display:flex;flex-direction:column;} .ds-fascia{height:56px;background:var(--c);border-radius:8px 8px 0 0;} .ds-glass{position:relative;flex:1;overflow:hidden;background:var(--tint);border:8px solid var(--c);border-top:0;border-bottom:0;} .ds-glass::before{content:\"\";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(115deg,transparent 0 38%,rgb(255 255 255 / .28) 38% 40.5%,transparent 40.5% 44%,rgb(255 255 255 / .16) 44% 45.2%,transparent 45.2%);} .ds-vname{position:absolute;top:20px;left:50%;transform:translateX(-50%);writing-mode:vertical-rl;white-space:nowrap;font-family:var(--face);font-weight:var(--fw);font-size:calc(var(--fs) * 1.02);line-height:1;color:var(--tx);} .ds-shutter{position:absolute;left:0;right:0;top:0;height:10px;z-index:3;display:grid;place-items:center;overflow:hidden;background:repeating-linear-gradient(180deg,color-mix(in oklab,var(--c) 78%,#1b1a3a) 0 12px,color-mix(in oklab,var(--c) 52%,#1b1a3a) 12px 14px);transition:height .8s cubic-bezier(.2,.8,.2,1);} .ds-shutter span{background:#1b1a3a;color:#fff;font:700 .86rem/1.25 'Familjen Grotesk',sans-serif;padding:10px 6px;border-radius:6px;writing-mode:vertical-rl;white-space:nowrap;opacity:0;transition:opacity .25s ease .35s;} .ds-front:hover .ds-shutter{height:100%;} .ds-front:hover .ds-shutter span{opacity:1;} .ds-kerb{height:12px;background:#1b1a3a;border-radius:3px;} @media (prefers-reduced-motion:reduce){.ds-shutter,.ds-shutter span{transition:none;}}"
+    },
+    {
+      "name": "Window Price Tag",
+      "kind": "card",
+      "refersTo": "window-tag",
+      "description": "White tilted tag on a plinth inside an open shop window: name, price, excl. tax, Add.",
+      "html": "<div class=\"ds-plinth\" style=\"--tint:#fbe1d6\"><div class=\"ds-tag\"><b>Ramen bowl</b><div class=\"ds-pr\"><span><strong>$34.00</strong><small>excl. tax</small></span><button class=\"ds-add-sm\">Add</button></div></div></div>",
+      "css": ".ds-plinth{width:200px;padding:22px 10px 14px;background:linear-gradient(rgb(255 255 255 / .55),rgb(255 255 255 / .55)),var(--tint);border-radius:4px 4px 0 0;font-family:'Familjen Grotesk',system-ui,sans-serif;color:#1b1a3a;} .ds-tag{background:#fff;border:1px solid #d3d6e3;border-radius:6px;padding:10px 11px 11px;font-size:.86rem;line-height:1.3;transform:rotate(-2deg);} .ds-tag b{display:block;font-weight:600;font-size:.92rem;margin-bottom:6px;} .ds-pr{display:flex;align-items:center;justify-content:space-between;gap:8px;} .ds-pr strong{display:block;font-size:1rem;font-variant-numeric:tabular-nums;} .ds-pr small{display:block;color:#5a5878;font-size:.78rem;} .ds-add-sm{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;border:2px solid transparent;font:700 .98rem/1 'Familjen Grotesk',system-ui,sans-serif;cursor:pointer;white-space:nowrap;transition:background-color .15s ease,color .15s ease;height:34px;padding:0 13px;font-size:.86rem;background:transparent;border-color:#1b1a3a;color:#1b1a3a;} .ds-add-sm:hover{background:#1b1a3a;color:#fff;} .ds-add-sm:focus-visible{outline:3px solid #2234c9;outline-offset:3px;}"
+    },
+    {
+      "name": "Match Pill",
+      "kind": "chip",
+      "refersTo": "match-pill",
+      "description": "Night Ink count pill hanging below a closed front's fascia during a search.",
+      "html": "<span class=\"ds-pill\">3</span>",
+      "css": ".ds-pill{display:inline-grid;place-items:center;min-width:28px;height:28px;padding:0 8px;border-radius:999px;background:#1b1a3a;color:#fff;font:700 .82rem 'Familjen Grotesk',system-ui,sans-serif;font-variant-numeric:tabular-nums;}"
+    },
+    {
+      "name": "Toast",
+      "kind": "custom",
+      "refersTo": "toast",
+      "description": "Night Ink pill that repeats the action, with one marigold link.",
+      "html": "<div class=\"ds-toast\" role=\"status\">Added Ramen bowl to your Copper Kettle bag <a href=\"#\">View cart</a></div>",
+      "css": ".ds-toast{display:inline-flex;gap:14px;align-items:center;background:#1b1a3a;color:#fff;padding:12px 18px;border-radius:999px;font:400 .93rem 'Familjen Grotesk',system-ui,sans-serif;} .ds-toast a{color:#ffc531;font-weight:700;} .ds-toast a:focus-visible{outline:3px solid #ffc531;outline-offset:3px;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The High Street",
+    "overview": "CommerceHub is one street of independent shops under a single cobalt awning. The platform owns the street: the awning, the pavement, the kerb, the search and the checkout rules. Every store owns its shopfront: its color, its typeface, its window and its bag. A shopper walks the street, looks in windows, and leaves with one bag per store, because every store checks out on its own.\n\nThe system runs on two layers that never mix. The **platform layer** is cobalt, marigold, Night Ink and cool pavement grey, set in Anybody (wide, heavy) for display and Familjen Grotesk for everything a person reads or clicks. The **store layer** is each store's own color and its own typeface, and it appears only on things that store owns. The page is loud in one place, the hero street, and quiet everywhere else. Sections below the hero are plain pavement, ink rules and generous space; their color comes only from the stores they show.\n\nOne physical material carries every state change: the roll-up shutter. Shutters roll up when the street opens, come down on a store with nothing for your search, and pass down and up like a blind when a window changes. Objects stand on a Night Ink kerb rather than floating on shadows. The look is a real street, made with care, not cute. It rejects the cream-and-serif \"artisan\" marketplace, the grey SaaS dashboard, and identical rounded cards in a grid.",
+    "keyCharacteristics": [
+      "A cobalt awning with vertical stripes and a scalloped edge carries the headline and the search.",
+      "Below it, a street of shopfronts: one open as a wide shop window, the rest closed with the store's name running down the glass in its own typeface.",
+      "The roll-up shutter is the one transition material: entrance, no-match and window switching.",
+      "Each store's name always appears in that store's own typeface wherever the store is the subject.",
+      "The cart is a row of bags, one per store, each with its own subtotal and checkout.",
+      "Pill-shaped controls, Night Ink line buttons, one marigold action per region.",
+      "Cool pavement ground (#eef0f5), Night Ink instead of black, no decorative shadows.",
+      "Every product names its store; every pre-checkout price says \"excl. tax\".",
+      "Arabic and English are equals: Arabic mirrors the street right-to-left and gets its own sign-painted display face."
+    ],
+    "rules": [
+      {
+        "name": "The Two Layers Rule",
+        "body": "The platform layer (cobalt, marigold, Night Ink, pavement, Anybody, Familjen Grotesk) and the store layer (a store's `c`/`on`/`tx`/`tint` and its typeface) never trade places. A store's color and type appear only on things that store owns: its front, window, shutter, product wells and tags, bag, and directory row. Platform chrome is never painted in a store color, and a store surface is never cobalt or marigold.",
+        "section": "colors"
+      },
+      {
+        "name": "The Canopy Rule",
+        "body": "Cobalt belongs to the platform's frame: header, awning, links and focus. Nothing a store owns is cobalt.",
+        "section": "colors"
+      },
+      {
+        "name": "The Market Light Rule",
+        "body": "Marigold marks the one thing to do next in a region. One marigold action per region; everything else is a Night Ink line button.",
+        "section": "colors"
+      },
+      {
+        "name": "The Contrast Pair Rule",
+        "body": "No store color ships without its `on` and `tx` partners passing WCAG AA 4.5:1. Pale store colors (sage, blush) keep their pale fill and get a dark `tx`; they are never used as text themselves.",
+        "section": "colors"
+      },
+      {
+        "name": "The Own Type Rule",
+        "body": "Wherever a store is the subject (its fascia, window, product tag, bag, directory row), its name is set in its own face, weight, base size and color. Wherever a store is mentioned in a sentence or a control (the street note, toasts, \"Visit Copper Kettle\", aria labels), its name is plain Familjen Grotesk.",
+        "section": "typography"
+      },
+      {
+        "name": "The Sentence Case Rule",
+        "body": "No all-caps labels, no eyebrow text above headings, no \"01 / 02\" markers except on true sequences. A heading carries its own weight.",
+        "section": "typography"
+      },
+      {
+        "name": "The Self-Host Rule",
+        "body": "In the Next.js app, load Anybody (with its `wdth` axis), Familjen Grotesk and the curated store faces through `next/font/google`, not a Google Fonts `<link>`. Load only the weights the table lists. In the app, the loaders live in `app/lib/global/fonts.ts` (store faces with `preload: false`), and the face registry with sizes and role factors is `app/lib/global/storeFaces.ts`. A storefront page loads only its own store's face; pages that show many stores (home, search, cart) load the faces of the stores on screen.",
+        "section": "typography"
+      },
+      {
+        "name": "The Kerb Rule",
+        "body": "Things that stand (shopfronts, bags, the preview front) stand on a Night Ink bar. Never ground an object with a drop shadow.",
+        "section": "elevation"
+      },
+      {
+        "name": "The One Float Rule",
+        "body": "Only the search shell floats, so only the search shell casts a shadow. Cards, tags, bags, toasts and panels on pavement or ink stay flat.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Equal Languages Rule",
+        "body": "No screen ships in one language only. Every string exists in both translation files with the same key, and both directions are checked before a change lands.",
+        "section": "arabic"
+      },
+      {
+        "name": "The No Tracking Rule",
+        "body": "Arabic text is never letter-spaced; tracking belongs to the Latin scale only.",
+        "section": "arabic"
+      }
+    ],
+    "dos": [
+      "Do keep the two layers apart: platform cobalt, marigold, Night Ink, pavement, Anybody and Familjen Grotesk; store color and face only on things the store owns.",
+      "Do set a store's name in its own face wherever the store is the subject, using its base size times the role factor.",
+      "Do give every store color an `on` and a `tx` that reach 4.5:1, and a `tint` of about 18% in white.",
+      "Do use the shutter for every store state change: entrance, no match, switching windows, opening soon.",
+      "Do stand objects on a 12px Night Ink kerb or shelf instead of giving them shadows.",
+      "Do keep one marigold action per region and make every other action a Night Ink line pill.",
+      "Do show the store on every product and \"excl. tax\" on every pre-checkout price.",
+      "Do show the cart as one bag per store, each with its own subtotal and checkout.",
+      "Do keep the street's order fixed; shutter stores that don't match instead of removing them.",
+      "Do number only true sequences, such as the three checkout steps.",
+      "Do build every layout with logical properties so Arabic mirrors without extra code, and check every screen in both `/en` and `/ar`.",
+      "Do set Arabic in Lalezar (display) and Readex Pro (text) with zero letter-spacing and the taller Arabic line-heights."
+    ],
+    "donts": [
+      "Don't paint store surfaces cobalt or marigold, or platform chrome in a store's color.",
+      "Don't set platform text (headings, buttons, notes, toasts) in a store face, or store names on store-owned surfaces in Familjen Grotesk.",
+      "Don't add shadows to anything except the hero search shell.",
+      "Don't invent new transitions for store states (fades, slides, wipes); use the shutter.",
+      "Don't chop content into identical bordered cards with one radius and a soft grey shadow.",
+      "Don't use all-caps labels, eyebrow text, middle-dot meta strings or arrows on buttons.",
+      "Don't use pure black or a warm cream ground; text is Night Ink (#1b1a3a) and the ground is Pavement (#eef0f5).",
+      "Don't add motion that nobody asked for beyond the one entrance.",
+      "Don't use `left`/`right`, `ml-*`/`mr-*` or `text-left`/`text-right` in components, or letter-space Arabic text.",
+      "Don't hard-code interface text; every string comes from the translation files in both languages.",
+      "Don't add a dark theme until one is designed; the app is light only."
+    ]
+  }
+}

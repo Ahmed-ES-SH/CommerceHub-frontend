@@ -1,0 +1,55 @@
+{
+  "meta": {
+    "title": "{store} على CommerceHub"
+  },
+  "header": {
+    "breadcrumb": "أنت هنا",
+    "street": "الشارع",
+    "meta": "{products}. ما تضيفه من هنا يوضع في كيس {store} الخاص، وتدفع ثمنه وحده.",
+    "demo": "متجر ومخزون تجريبيان."
+  },
+  "grid": {
+    "filterLabel": "اعرض المنتجات حسب الفئة",
+    "all": "الكل",
+    "showing": {
+      "zero": "لا منتجات معروضة",
+      "one": "منتج واحد معروض",
+      "two": "منتجان معروضان",
+      "few": "{count} منتجات معروضة",
+      "many": "{count} منتجًا معروضًا",
+      "other": "{count} منتج معروض"
+    }
+  },
+  "newsletter": {
+    "emailLabel": "البريد الإلكتروني",
+    "emailPlaceholder": "name@example.com",
+    "consent": "أوافق على تلقّي رسائل من {store}. يمكنني إلغاء الاشتراك متى شئت.",
+    "errorEmail": "اكتب بريدًا إلكترونيًا مثل name@example.com.",
+    "errorConsent": "ضع علامة في المربع لتوافق على رسائل {store}.",
+    "success": "أنت الآن في قائمة {store}. هذا عرض تجريبي لا يحتفظ بعنوانك."
+  },
+  "categories": {
+    "knitwear": "ملابس صوفية",
+    "hats-and-scarves": "قبعات وأوشحة",
+    "socks-and-gloves": "جوارب وقفازات",
+    "tea": "شاي",
+    "teaware": "أدوات الشاي",
+    "mugs-and-cups": "أكواب وفناجين",
+    "bowls-and-plates": "أوعية وأطباق",
+    "home-decor": "ديكور المنزل",
+    "notebooks": "دفاتر",
+    "pens-and-pencils": "أقلام",
+    "desk": "لوازم المكتب",
+    "cables-and-chargers": "كابلات وشواحن",
+    "desk-tech": "تقنيات المكتب",
+    "audio": "صوتيات",
+    "houseplants": "نباتات منزلية",
+    "garden-tools": "أدوات الحديقة"
+  },
+  "notFound": {
+    "title": "لا متجر في هذا العنوان",
+    "body": "لا شيء يقف في الشارع هنا. ربما أغلق المتجر، أو في الرابط خطأ.",
+    "home": "تجوّل في الشارع",
+    "stores": "اعرض كل المتاجر"
+  }
+}

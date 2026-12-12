@@ -1,0 +1,72 @@
+{
+  "header": {
+    "skip": "Skip to content",
+    "home": "CommerceHub home",
+    "nav": "Main",
+    "featured": "Featured",
+    "stores": "Stores",
+    "sell": "Sell on CommerceHub",
+    "signIn": "Sign in",
+    "cart": "Cart",
+    "cartLabel": "Cart, {items}"
+  },
+  "language": {
+    "label": "Language",
+    "switchTo": "Show this page {language}",
+    "in": {
+      "en": "in English",
+      "ar": "in Arabic"
+    },
+    "names": {
+      "en": "EN",
+      "ar": "عربي"
+    }
+  },
+  "footer": {
+    "disclosure": "CommerceHub is a portfolio demo. Payments run in Stripe test mode, and demo data resets every night.",
+    "nav": "Footer",
+    "demoAccounts": "Demo accounts",
+    "howBuilt": "How it's built",
+    "openStore": "Open a store"
+  },
+  "toast": {
+    "viewCart": "View cart",
+    "added": "Added {product} to your {store} bag",
+    "checkoutOne": "Checking out {store} only. Your other bags stay in your cart."
+  },
+  "price": {
+    "exclTax": "excl. tax",
+    "was": "Was {amount}"
+  },
+  "product": {
+    "add": "Add",
+    "addLabel": "Add {product} to your {store} bag",
+    "soldOut": "Sold out"
+  },
+  "cart": {
+    "items": {
+      "one": "{count} item",
+      "other": "{count} items"
+    },
+    "checkout": "Check out",
+    "checkoutLabel": "Check out {store}",
+    "subtotal": "{amount} excl. tax",
+    "empty": "Your cart is empty. Add something and that store packs a bag for it here.",
+    "bagsLabel": "Your cart, one bag per store"
+  },
+  "store": {
+    "products": {
+      "one": "{count} product",
+      "other": "{count} products"
+    },
+    "stores": {
+      "one": "{count} store",
+      "other": "{count} stores"
+    },
+    "visit": "Visit",
+    "visitLabel": "Visit {store}"
+  },
+  "search": {
+    "quote": "“{term}”"
+  }
+}

@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CommerceHub draft 2: the cart that splits</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --background: #fff8e6; --foreground: #1b1a3a; --muted: #f6ecd2; --muted-foreground: #5a5878;
+    --card: #fff; --border: #e8dcbc; --primary: #2234c9; --primary-deep: #1a2aa8; --stripe: #2b3fd8;
+    --accent: #ffc531; --accent-deep: #f5b80f; --mist: #dfe3ff; --haze: #c7cdfb; --ring: #2234c9;
+    --radius: 8px; --sign-radius: 4px 16px 4px 16px; --wrap: 1200px;
+    --ease-out: cubic-bezier(.16, 1, .3, 1);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scrollbar-color: var(--border) transparent; }
+  body { margin: 0; background: var(--background); color: var(--foreground); font-family: "Bricolage Grotesque", system-ui, sans-serif; font-optical-sizing: auto; font-size: 16px; line-height: 1.55; caret-color: var(--primary); }
+  ::selection { background: var(--accent); color: var(--foreground); }
+  img, svg { display: block; }
+  a { color: inherit; text-underline-offset: 4px; }
+  button { font: inherit; color: inherit; }
+  :focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; border-radius: 4px; }
+  .site-header :focus-visible, .awning .quick :focus-visible { outline-color: #fff; }
+  .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .tnum { font-variant-numeric: tabular-nums; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: var(--radius); font-weight: 600; font-size: .95rem; border: 1px solid transparent; cursor: pointer; text-decoration: none; white-space: nowrap; transition: background-color .15s ease, border-color .15s ease; }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primary-deep); }
+  .btn-accent { background: var(--accent); color: var(--foreground); }
+  .btn-accent:hover { background: var(--accent-deep); }
+  .btn-outline { background: var(--card); border-color: var(--border); }
+  .btn-outline:hover { background: var(--muted); }
+  .btn-ghost { background: transparent; color: #fff; }
+  .btn-ghost:hover { background: rgba(255,255,255,.14); }
+  .btn-sm { height: 34px; padding: 0 12px; font-size: .88rem; }
+  .btn-xs { height: 30px; padding: 0 10px; font-size: .84rem; }
+
+  .site-header { background: var(--primary); color: #fff; position: sticky; top: 0; z-index: 30; }
+  .site-header .wrap { display: flex; align-items: center; gap: 20px; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 1.25rem; letter-spacing: -0.02em; }
+  .brand svg { width: 28px; height: 28px; }
+  .nav { display: flex; gap: 4px; margin-left: 8px; }
+  .nav a { text-decoration: none; padding: 8px 12px; border-radius: var(--radius); font-weight: 500; font-size: .95rem; }
+  .nav a:hover { background: rgba(255,255,255,.14); }
+  .header-actions { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+  .cart-btn svg { width: 20px; height: 20px; }
+  .badge-count { min-width: 22px; height: 22px; padding: 0 6px; border-radius: 99px; background: var(--accent); color: var(--foreground); font-size: .78rem; font-weight: 700; display: inline-grid; place-items: center; }
+  .badge-count.bump { animation: bump .35s ease; }
+  @keyframes bump { 50% { transform: scale(1.3); } }
+
+  /* ---------- hero ---------- */
+  .awning { position: relative; color: #fff; background: repeating-linear-gradient(90deg, var(--primary) 0 64px, var(--stripe) 64px 128px); padding: 64px 0 76px; z-index: 3; }
+  .awning::after { content: ""; position: absolute; left: 0; right: 0; bottom: -30px; height: 30px; pointer-events: none;
+    background: radial-gradient(circle at 32px 0, var(--primary) 31px, transparent 32px) 0 0 / 128px 30px repeat-x,
+                radial-gradient(circle at 96px 0, var(--stripe) 31px, transparent 32px) 0 0 / 128px 30px repeat-x;
+    transform-origin: top; animation: drop .7s cubic-bezier(.3,1.4,.5,1) both .1s; }
+  @keyframes drop { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 56px; align-items: start; }
+  .hero h1 { font-size: clamp(2.6rem, 6.2vw, 5.2rem); line-height: .98; letter-spacing: -0.035em; font-weight: 800; margin: 8px 0 20px; max-width: 12ch; text-wrap: balance; }
+  .hero .lede { font-size: 1.15rem; max-width: 46ch; margin: 0 0 28px; color: var(--mist); }
+  .finder { position: relative; max-width: 580px; }
+  .search { display: flex; gap: 8px; background: #fff; padding: 6px; border-radius: 12px; box-shadow: 0 10px 30px rgb(10 14 70 / .35); }
+  .search label { flex: 1; display: flex; align-items: center; gap: 10px; padding-left: 12px; color: var(--muted-foreground); }
+  .search svg { width: 20px; height: 20px; flex: none; }
+  .search input { flex: 1; min-width: 0; border: 0; outline: 0; font: inherit; font-size: 1.05rem; color: var(--foreground); background: transparent; height: 44px; }
+  .search input::placeholder { color: var(--muted-foreground); }
+  .search .btn { height: 44px; padding: 0 20px; }
+  .search:focus-within { box-shadow: 0 0 0 3px var(--accent), 0 10px 30px rgb(10 14 70 / .35); }
+  .quick { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; font-size: .92rem; align-items: center; }
+  .quick span { color: var(--haze); }
+  .quick button { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.28); color: #fff; border-radius: 99px; padding: 4px 12px; cursor: pointer; }
+  .quick button:hover { background: rgba(255,255,255,.22); }
+
+  /* live results, grouped by store */
+  .results { position: absolute; left: 0; right: 0; top: calc(100% + 8px); z-index: 10; background: var(--card); color: var(--foreground); border-radius: 12px; box-shadow: 0 10px 30px rgb(10 14 70 / .35); max-height: 380px; overflow: auto; padding: 6px 0; }
+  .results[hidden] { display: none; }
+  .results .summary { padding: 8px 16px 6px; font-size: .88rem; color: var(--muted-foreground); }
+  .rgroup + .rgroup { border-top: 1px solid var(--border); }
+  .rhead { display: flex; align-items: center; gap: 8px; padding: 10px 16px 4px; font-weight: 600; font-size: .92rem; }
+  .rhead i { width: 12px; height: 12px; border-radius: 3px; background: var(--c); }
+  .rhead span { margin-left: auto; font-weight: 400; color: var(--muted-foreground); font-size: .84rem; }
+  .rrow { display: grid; grid-template-columns: 40px 1fr auto auto; align-items: center; gap: 12px; padding: 6px 16px; }
+  .rrow .well { width: 40px; height: 40px; border-radius: 6px; background: var(--tint); color: var(--c); display: grid; place-items: center; }
+  .rrow .well svg { width: 70%; }
+  .rrow .nm { font-size: .95rem; line-height: 1.25; }
+  .rrow .pr { font-weight: 700; font-size: .95rem; text-align: right; }
+  .rrow .pr small { display: block; font-weight: 400; color: var(--muted-foreground); font-size: .75rem; }
+  .results .none { padding: 14px 16px; }
+  .results .none p { margin: 0; color: var(--muted-foreground); font-size: .93rem; }
+
+  /* the cart ticket hanging from the awning */
+  .ticket-hang { position: relative; padding-top: 34px; justify-self: end; width: min(400px, 100%); }
+  .ticket-hang::before, .ticket-hang::after { content: ""; position: absolute; top: -64px; height: 98px; width: 2px; background: rgba(255,255,255,.55); }
+  .ticket-hang::before { left: 40px; } .ticket-hang::after { right: 40px; }
+  .ticket { position: relative; background: var(--background); color: var(--foreground); border-radius: 12px; box-shadow: 0 12px 24px rgb(10 14 70 / .3); transform: rotate(1.2deg); transform-origin: 50% -34px; overflow: hidden; }
+  .ticket-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 16px 18px 12px; border-bottom: 1px solid var(--border); }
+  .ticket-head h2 { margin: 0; font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; }
+  .ticket-head span { color: var(--muted-foreground); font-size: .88rem; }
+  .ticket-body { padding: 12px; display: grid; gap: 8px; }
+  .group { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; animation: groupIn .5s var(--ease-out) both; }
+  @keyframes groupIn { from { opacity: 0; transform: translateY(-8px); } }
+  .group-head { display: flex; align-items: center; gap: 10px; padding: 8px 14px; border-bottom: 1px solid var(--border); font-weight: 600; font-size: .95rem; }
+  .group-head i { width: 12px; height: 12px; border-radius: 3px; background: var(--c); }
+  .line { display: flex; justify-content: space-between; gap: 12px; padding: 5px 14px; font-size: .9rem; }
+  .line.fresh { animation: fresh 1.4s ease-out; }
+  @keyframes fresh { from { background: #fff1c2; } to { background: transparent; } }
+  .line span:last-child { white-space: nowrap; }
+  .group-foot { padding: 8px 14px 12px; border-top: 1px dashed var(--border); display: grid; gap: 8px; }
+  .sub { display: flex; justify-content: space-between; font-weight: 600; font-size: .93rem; }
+  .sub small { font-weight: 400; color: var(--muted-foreground); }
+  .group-foot .btn { width: 100%; height: 32px; font-size: .88rem; }
+  .ticket-note { margin: 0; padding: 0 18px 16px; font-size: .84rem; color: var(--muted-foreground); }
+
+  /* ---------- sections ---------- */
+  main > section { padding: 96px 0 0; }
+  main > section:first-child { padding-top: 104px; }
+  .sec-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 28px; flex-wrap: wrap; }
+  .sec-head h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); line-height: 1.05; letter-spacing: -0.025em; margin: 0; font-weight: 800; text-wrap: balance; }
+  .sec-head p { margin: 6px 0 0; color: var(--muted-foreground); max-width: 56ch; }
+  .sec-head a { font-weight: 600; color: var(--primary); }
+
+  /* featured, shelved by store */
+  .shelves { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .stall { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); display: flex; flex-direction: column; }
+  .stall-head { display: flex; align-items: center; gap: 12px; padding: 16px 16px 14px; border-bottom: 1px solid var(--border); }
+  .badge { width: 40px; height: 40px; border-radius: var(--sign-radius); background: var(--c); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: .9rem; letter-spacing: -0.02em; flex: none; }
+  .stall-head h3 { margin: 0; font-size: 1.1rem; line-height: 1.2; }
+  .stall-head p { margin: 0; font-size: .84rem; color: var(--muted-foreground); }
+  .stall-head a { margin-left: auto; font-size: .88rem; font-weight: 600; color: var(--primary); }
+  .item { display: grid; grid-template-columns: 72px 1fr; gap: 14px; padding: 14px 16px; align-items: center; }
+  .item + .item { border-top: 1px solid var(--border); }
+  .item .well { width: 72px; height: 72px; border-radius: 6px; background: var(--tint); color: var(--c); display: grid; place-items: center; }
+  .item .well svg { width: 62%; }
+  .item h4 { margin: 0 0 2px; font-size: 1rem; font-weight: 600; line-height: 1.25; }
+  .item .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 6px; }
+  .price b { font-size: 1.1rem; font-weight: 700; }
+  .price s, .price small { color: var(--muted-foreground); font-size: .82rem; margin-left: 4px; }
+
+  /* checkout explainer as a split diagram */
+  .split { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 56px; align-items: center; }
+  .steps { margin: 0; padding: 0; list-style: none; display: grid; gap: 0; border-top: 2px solid var(--foreground); }
+  .steps li { display: grid; grid-template-columns: 36px 1fr; gap: 16px; padding: 20px 0; border-bottom: 1px solid var(--border); }
+  .steps .n { width: 36px; height: 36px; border-radius: 50%; background: var(--accent); display: grid; place-items: center; font-weight: 800; }
+  .steps h3 { margin: 4px 0 4px; font-size: 1.2rem; }
+  .steps p { margin: 0; color: var(--muted-foreground); max-width: 44ch; }
+  .diagram { width: 100%; height: auto; }
+
+  /* categories */
+  .cats { display: flex; flex-wrap: wrap; gap: 10px; }
+  .cat { display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px 10px 12px; border-radius: var(--radius); background: var(--muted); border: 1px solid transparent; text-decoration: none; font-weight: 600; }
+  .cat:hover { background: #fff; border-color: var(--primary); }
+  .cat svg { width: 26px; height: 26px; color: var(--primary); }
+  .cat span { font-weight: 400; color: var(--muted-foreground); font-size: .88rem; }
+
+  /* store directory as rows */
+  .directory { border-top: 2px solid var(--foreground); }
+  .drow { display: grid; grid-template-columns: 48px minmax(0, 1.1fr) minmax(0, 1.6fr) 110px auto; gap: 20px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--border); }
+  .drow .badge { width: 48px; height: 48px; font-size: 1rem; }
+  .drow h3 { margin: 0; font-size: 1.1rem; }
+  .drow p { margin: 0; color: var(--muted-foreground); }
+  .drow .meta { color: var(--muted-foreground); font-size: .9rem; }
+
+  .sell { margin-top: 104px; background: var(--accent); }
+  .sell .wrap { display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; padding-top: 56px; padding-bottom: 56px; align-items: center; }
+  .sell h2 { font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1; letter-spacing: -0.03em; margin: 0 0 14px; font-weight: 800; }
+  .sell p { margin: 0 0 22px; max-width: 48ch; }
+  .sell ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+  .sell li { display: flex; gap: 12px; align-items: start; background: rgba(255,255,255,.55); padding: 14px 16px; border-radius: var(--radius); }
+  .sell li svg { width: 22px; height: 22px; flex: none; color: var(--primary); margin-top: 1px; }
+
+  .toast { position: fixed; left: 50%; bottom: 24px; z-index: 50; transform: translate(-50%, 140%); background: var(--foreground); color: #fff; padding: 12px 16px; border-radius: var(--radius); display: flex; gap: 14px; align-items: center; font-size: .93rem; transition: transform .25s ease, visibility 0s linear .25s; visibility: hidden; max-width: calc(100% - 32px); }
+  .toast.show { transform: translate(-50%, 0); visibility: visible; transition: transform .25s ease; }
+  .toast a { color: var(--accent); font-weight: 700; }
+  @media (pointer: coarse) { .btn-xs { height: 44px; padding: 0 14px; } }
+  footer { padding: 40px 0 48px; color: var(--muted-foreground); font-size: .9rem; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: space-between; }
+  footer nav { display: flex; gap: 20px; flex-wrap: wrap; }
+
+  @media (max-width: 1024px) {
+    .shelves { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .drow { grid-template-columns: 48px minmax(0, 1fr) 100px auto; }
+    .drow p { display: none; }
+  }
+  @media (max-width: 860px) {
+    .nav { display: none; }
+    .hero-grid { grid-template-columns: 1fr; gap: 12px; }
+    .ticket-hang { justify-self: center; }
+    .ticket-hang { margin-top: 20px; }
+    .ticket-hang::before, .ticket-hang::after { top: 0; height: 34px; }
+    .split { grid-template-columns: 1fr; gap: 32px; }
+    .sell .wrap { grid-template-columns: 1fr; gap: 24px; }
+  }
+  @media (max-width: 560px) {
+    .wrap { padding: 0 16px; }
+    .signin { display: none; }
+    .awning { padding: 40px 0 56px; }
+    .search { flex-direction: column; }
+    .search .btn { width: 100%; }
+    .shelves { grid-template-columns: 1fr; }
+    .drow { grid-template-columns: 48px minmax(0, 1fr) auto; }
+    .drow .meta { display: none; }
+    main > section { padding-top: 64px; }
+    .rrow { grid-template-columns: 40px 1fr auto; row-gap: 0; }
+    .rrow .well { grid-row: span 2; }
+    .rrow .pr { grid-column: 2; grid-row: 2; text-align: left; font-size: .9rem; }
+    .rrow .pr small { display: inline; margin-left: 4px; }
+    .rrow .btn { grid-column: 3; grid-row: 1 / span 2; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="CommerceHub home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 11 7 4h18l4 7" fill="#ffc531"/><path d="M3 11c0 2 1.6 3.5 3.25 3.5S9.5 13 9.5 11c0 2 1.6 3.5 3.25 3.5S16 13 16 11c0 2 1.6 3.5 3.25 3.5S22.5 13 22.5 11c0 2 1.6 3.5 3.25 3.5S29 13 29 11z" fill="#ffc531"/><path d="M6 16v12h20V16" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><path d="M13 28v-7h6v7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/></svg>
+      CommerceHub
+    </a>
+    <nav class="nav" aria-label="Main"><a href="#featured">Featured</a><a href="#how">How checkout works</a><a href="#stores">Stores</a></nav>
+    <div class="header-actions">
+      <a class="btn btn-ghost btn-sm signin" href="#">Sign in</a>
+      <a class="btn btn-ghost btn-sm cart-btn" href="#cartTicket" aria-label="Cart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6.2"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17.5" cy="20" r="1.3"/></svg>
+        Cart <span class="badge-count tnum" id="cartCount">0</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<section class="awning hero" aria-labelledby="hero-h">
+  <div class="wrap hero-grid">
+    <div>
+      <h1 id="hero-h">Shop every store. Pay each one.</h1>
+      <p class="lede">Search across independent stores and add anything to one cart. The cart sorts itself by store, and each store checks out on its own.</p>
+      <div class="finder">
+        <form class="search" role="search" id="searchForm" autocomplete="off">
+          <label>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <span class="sr-only">Search all stores</span>
+            <input type="search" id="q" placeholder="Search mugs, tea, wool…" role="combobox" aria-autocomplete="list" aria-controls="results" aria-expanded="false">
+          </label>
+          <button class="btn btn-accent" type="submit">Search all stores</button>
+        </form>
+        <div class="results" id="results" hidden></div>
+        <p class="sr-only" id="resultsStatus" role="status" aria-live="polite"></p>
+      </div>
+      <div class="quick"><span>Try</span><button type="button" data-q="mug">mug</button><button type="button" data-q="tea">tea</button><button type="button" data-q="wool">wool</button><button type="button" data-q="plant">plant</button></div>
+    </div>
+    <div class="ticket-hang">
+      <section class="ticket" id="cartTicket" aria-labelledby="ticket-h">
+        <div class="ticket-head"><h2 id="ticket-h">Your cart</h2><span id="ticketMeta" class="tnum" aria-live="polite">Empty</span></div>
+        <div class="ticket-body" id="ticketBody"></div>
+        <p class="ticket-note">Demo cart. Prices are excl. tax until checkout.</p>
+      </section>
+    </div>
+  </div>
+</section>
+
+<main>
+  <section id="featured" aria-labelledby="feat-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><h2 id="feat-h">Featured this week, store by store</h2><p>Picked by the CommerceHub team from store nominations. Add anything and watch where it lands in your cart.</p></div>
+        <a href="#">All featured products</a>
+      </div>
+      <div class="shelves" id="shelves"></div>
+    </div>
+  </section>
+
+  <section id="how" aria-labelledby="how-h">
+    <div class="wrap split">
+      <div>
+        <div class="sec-head"><div><h2 id="how-h">Why your cart splits</h2><p>Every store on CommerceHub is its own business, so every order belongs to one store.</p></div></div>
+        <ol class="steps">
+          <li><div class="n">1</div><div><h3>Add from any store</h3><p>One account, signed in or not. Mix as many stores as you like.</p></div></li>
+          <li><div class="n">2</div><div><h3>The cart groups by store</h3><p>Each store shows its own subtotal, shipping and checkout button.</p></div></li>
+          <li><div class="n">3</div><div><h3>Pay one store at a time</h3><p>The other stores' items wait in your cart until you are ready.</p></div></li>
+        </ol>
+      </div>
+      <svg class="diagram" viewBox="0 0 560 360" role="img" aria-label="One cart with items from three stores splits into three separate checkouts.">
+        <rect x="20" y="120" width="170" height="120" rx="10" fill="#fff" stroke="#e8dcbc" stroke-width="2"/>
+        <text x="40" y="152" font-family="Bricolage Grotesque, sans-serif" font-weight="700" font-size="18" fill="#1b1a3a">Your cart</text>
+        <rect x="40" y="168" width="14" height="14" rx="3" fill="#0f766e"/><rect x="62" y="170" width="100" height="10" rx="5" fill="#e8dcbc"/>
+        <rect x="40" y="192" width="14" height="14" rx="3" fill="#3f6212"/><rect x="62" y="194" width="84" height="10" rx="5" fill="#e8dcbc"/>
+        <rect x="40" y="216" width="14" height="14" rx="3" fill="#c2410c"/><rect x="62" y="218" width="110" height="10" rx="5" fill="#e8dcbc"/>
+        <path d="M190 180 C 270 180, 270 70, 340 70" fill="none" stroke="#1b1a3a" stroke-width="2"/>
+        <path d="M190 180 L 340 180" fill="none" stroke="#1b1a3a" stroke-width="2"/>
+        <path d="M190 180 C 270 180, 270 290, 340 290" fill="none" stroke="#1b1a3a" stroke-width="2"/>
+        <g font-family="Bricolage Grotesque, sans-serif" font-size="15">
+          <rect x="340" y="40" width="200" height="60" rx="8" fill="#fff" stroke="#e8dcbc" stroke-width="2"/><rect x="356" y="56" width="12" height="12" rx="3" fill="#0f766e"/><text x="376" y="67" font-weight="600" fill="#1b1a3a">Northwind Knits</text><rect x="356" y="76" width="168" height="14" rx="4" fill="#2234c9"/>
+          <rect x="340" y="150" width="200" height="60" rx="8" fill="#fff" stroke="#e8dcbc" stroke-width="2"/><rect x="356" y="166" width="12" height="12" rx="3" fill="#3f6212"/><text x="376" y="177" font-weight="600" fill="#1b1a3a">Salt Lane Tea</text><rect x="356" y="186" width="168" height="14" rx="4" fill="#2234c9"/>
+          <rect x="340" y="260" width="200" height="60" rx="8" fill="#fff" stroke="#e8dcbc" stroke-width="2"/><rect x="356" y="276" width="12" height="12" rx="3" fill="#c2410c"/><text x="376" y="287" font-weight="600" fill="#1b1a3a">Copper Kettle</text><rect x="356" y="296" width="168" height="14" rx="4" fill="#2234c9"/>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <section id="categories" aria-labelledby="cats-h">
+    <div class="wrap">
+      <div class="sec-head"><div><h2 id="cats-h">Browse by category</h2><p>Each category gathers products from every store that stocks them.</p></div></div>
+      <div class="cats">
+        <a class="cat" href="#"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M11 5c1 3 3 4 5 4s4-1 5-4l7 4-3 7-3-1v12H10V15l-3 1-3-7z"/></svg>Clothing <span>3 stores</span></a>
+        <a class="cat" href="#"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 10h16v12a4 4 0 0 1-4 4h-8a4 4 0 0 1-4-4z"/><path d="M22 13h2a3 3 0 0 1 0 6h-2"/></svg>Home and kitchen <span>4 stores</span></a>
+        <a class="cat" href="#"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h15a2 2 0 0 1 2 2v22H10a2 2 0 0 1-2-2z"/><path d="M8 24a2 2 0 0 1 2-2h15"/></svg>Stationery <span>2 stores</span></a>
+        <a class="cat" href="#"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M16 27c-6 0-10-5-10-11 6 0 10 5 10 11z"/><path d="M16 27c0-8 4-15 11-17 0 9-4 15-11 17z"/></svg>Tea and coffee <span>2 stores</span></a>
+        <a class="cat" href="#"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h14l-2 10H11z"/><path d="M16 18v-6m0 0c0-4-3-6-7-6 0 4 3 6 7 6zm0 0c0-4 3-6 7-6 0 4-3 6-7 6z"/></svg>Plants <span>1 store</span></a>
+        <a class="cat" href="#"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8" width="22" height="14" rx="2"/><path d="M11 27h10M16 22v5"/></svg>Electronics <span>1 store</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="stores" aria-labelledby="stores-h">
+    <div class="wrap">
+      <div class="sec-head"><div><h2 id="stores-h">The stores</h2><p>Each store is reviewed by the CommerceHub team before it can sell.</p></div><a href="#">See all stores</a></div>
+      <div class="directory" id="directory"></div>
+    </div>
+  </section>
+
+  <section class="sell" aria-labelledby="sell-h">
+    <div class="wrap">
+      <div>
+        <h2 id="sell-h">Be one of the groups in someone's cart</h2>
+        <p>Any CommerceHub account can open one store. Build a landing page from ready sections, add products, and start selling once the team approves it.</p>
+        <a class="btn btn-primary" href="#">Open a store</a>
+      </div>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Your own color, font and logo on your store page</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Your orders are yours alone, never split with another store</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Each sale is ready to pay out 7 days after it clears</span></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>CommerceHub is a portfolio demo. Payments run in Stripe test mode, and demo data resets every night.</span>
+    <nav aria-label="Footer"><a href="#">Demo accounts</a><a href="#">How it's built</a><a href="#">Open a store</a></nav>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastMsg"></span><a href="#cartTicket">View cart</a></div>
+
+<script>
+  const stores = {
+    northwind: { name: 'Northwind Knits', c: '#0f766e', tint: '#d9efec', desc: 'Merino knitwear, made in small runs.', count: 18 },
+    saltlane:  { name: 'Salt Lane Tea', c: '#3f6212', tint: '#e5eed6', desc: 'Loose-leaf green and black teas.', count: 21 },
+    kettle:    { name: 'Copper Kettle', c: '#c2410c', tint: '#fbe3d5', desc: 'Wheel-thrown mugs, bowls and plates.', count: 14 },
+    pine:      { name: 'Paper & Pine', c: '#7a4b1f', tint: '#f1e4d4', desc: 'Notebooks, pens and desk goods.', count: 32 },
+    byte:      { name: 'Byte Bazaar', c: '#6d28d9', tint: '#ebe2fb', desc: 'Cables, chargers and desk tech.', count: 46 },
+    moss:      { name: 'Moss & Mortar', c: '#166534', tint: '#dcefe1', desc: 'Houseplants in handmade clay pots.', count: 11 },
+  };
+  const icons = {
+    hoodie: '<path d="M38 12c3 6 7 9 12 9s9-3 12-9l18 9 8 22-12 5v32H24V48l-12-5 8-22z"/><path d="M40 52h20v14H40z"/>',
+    beanie: '<path d="M20 66c0-22 14-36 30-36s30 14 30 36"/><path d="M16 66h68v12H16z"/><circle cx="50" cy="22" r="8"/>',
+    scarf: '<path d="M34 14h32v26c0 8-6 12-16 12s-16-4-16-12z"/><path d="M40 50v34l8-4 8 4V50"/><path d="M40 70h16"/>',
+    tin: '<rect x="28" y="26" width="44" height="60" rx="5"/><path d="M28 38h44M34 18h32v8H34z"/>',
+    pouch: '<path d="M30 24h40l4 60H26z"/><path d="M30 24l6-8h28l6 8"/><path d="M40 46h20M40 56h14"/>',
+    cup: '<path d="M26 34h48l-6 44a8 8 0 0 1-8 7H40a8 8 0 0 1-8-7z"/><path d="M30 48h40"/><path d="M44 14c-2 5 2 8 0 13M56 14c-2 5 2 8 0 13"/>',
+    mug: '<path d="M22 28h44v40a12 12 0 0 1-12 12H34a12 12 0 0 1-12-12z"/><path d="M66 38h6a10 10 0 0 1 0 20h-6"/><path d="M30 40h4M42 52h4M34 62h4"/>',
+    bowl: '<path d="M14 44h72c0 20-16 34-36 34S14 64 14 44z"/><path d="M38 86h24"/><path d="M60 16 42 44M72 20 54 44"/>',
+    plate: '<ellipse cx="50" cy="56" rx="38" ry="16"/><ellipse cx="50" cy="54" rx="22" ry="8"/>',
+    notebook: '<rect x="24" y="12" width="52" height="76" rx="4"/><path d="M34 12v76M44 32h22M44 44h22"/>',
+    pen: '<path d="M24 76 70 30l8 8-46 46-12 4z"/><path d="M64 36l8 8M70 30l6-6 8 8-6 6"/>',
+    pencilmug: '<path d="M30 44h40v34a8 8 0 0 1-8 8H38a8 8 0 0 1-8-8z"/><path d="M38 44 34 14l6 4 4 26M52 44V12l5 6v26M62 44l6-28 4 6-4 22"/>',
+    cable: '<rect x="18" y="20" width="14" height="22" rx="3"/><rect x="68" y="58" width="14" height="22" rx="3"/><path d="M25 42v12c0 14 10 18 25 18s25-4 25-18V58"/><path d="M22 20v-8M28 20v-8"/>',
+    charger: '<rect x="28" y="30" width="44" height="50" rx="8"/><path d="M40 30V16M60 30V16"/><path d="M52 44l-8 12h12l-8 12"/>',
+    warmer: '<path d="M30 26h34v34a10 10 0 0 1-10 10H40a10 10 0 0 1-10-10z"/><path d="M64 34h5a8 8 0 0 1 0 16h-5"/><rect x="18" y="74" width="64" height="10" rx="4"/>',
+    plant: '<path d="M30 56h40l-5 30H35z"/><path d="M50 56V40m0 0c0-12-9-18-20-18 0 12 9 18 20 18zm0 0c0-12 9-18 20-18 0 12-9 18-20 18z"/>',
+    snake: '<path d="M32 62h36l-4 26H36z"/><path d="M42 62c-4-14-2-30 4-44 4 14 4 30 0 44M54 62c2-12 6-22 14-30 0 12-4 22-10 30"/>',
+    can: '<path d="M28 40h40v38H28z"/><path d="M68 50l22-18"/><path d="M86 28l8 8"/><path d="M36 40c0-8 6-12 12-12s12 4 12 12"/>',
+  };
+  const products = [
+    { id: 1, s: 'northwind', name: 'Merino hoodie', icon: 'hoodie', price: 6400, was: 7800, tags: 'hoodie sweater clothing wool merino' },
+    { id: 2, s: 'northwind', name: 'Ribbed wool beanie', icon: 'beanie', price: 2800, tags: 'beanie hat clothing wool' },
+    { id: 3, s: 'northwind', name: 'Lambswool scarf', icon: 'scarf', price: 3600, tags: 'scarf clothing wool' },
+    { id: 4, s: 'saltlane', name: 'Sencha, 100 g tin', icon: 'tin', price: 1800, tags: 'tea green sencha' },
+    { id: 5, s: 'saltlane', name: 'Assam breakfast, 250 g', icon: 'pouch', price: 2200, tags: 'tea black assam' },
+    { id: 6, s: 'saltlane', name: 'Celadon tea mug', icon: 'cup', price: 1900, tags: 'tea mug cup ceramic' },
+    { id: 7, s: 'kettle', name: 'Speckled stoneware mug', icon: 'mug', price: 2600, tags: 'mug cup kitchen ceramic coffee tea' },
+    { id: 8, s: 'kettle', name: 'Ramen bowl', icon: 'bowl', price: 3400, tags: 'bowl kitchen ceramic' },
+    { id: 9, s: 'kettle', name: 'Dinner plates, set of 4', icon: 'plate', price: 7200, tags: 'plate kitchen ceramic' },
+    { id: 10, s: 'pine', name: 'Field notebook, dot grid', icon: 'notebook', price: 1200, tags: 'notebook paper stationery' },
+    { id: 11, s: 'pine', name: 'Brass bolt-action pen', icon: 'pen', price: 3400, tags: 'pen brass stationery' },
+    { id: 12, s: 'pine', name: 'Enamel pencil mug', icon: 'pencilmug', price: 1400, tags: 'mug pencil desk stationery' },
+    { id: 13, s: 'byte', name: 'Braided USB-C cable, 2 m', icon: 'cable', price: 1500, tags: 'cable usb charger electronics' },
+    { id: 14, s: 'byte', name: '65 W GaN charger', icon: 'charger', price: 3900, tags: 'charger usb electronics' },
+    { id: 15, s: 'byte', name: 'Heated mug warmer', icon: 'warmer', price: 2400, tags: 'mug warmer electronics desk coffee tea' },
+    { id: 16, s: 'moss', name: 'Pothos in a clay pot', icon: 'plant', price: 2200, tags: 'plant pothos pot' },
+    { id: 17, s: 'moss', name: 'Snake plant, 30 cm', icon: 'snake', price: 3200, tags: 'plant snake pot' },
+    { id: 18, s: 'moss', name: 'Copper watering can', icon: 'can', price: 2800, tags: 'watering can plant garden' },
+  ];
+  const byId = id => products.find(p => p.id == id);
+  const money = c => '$' + (c / 100).toFixed(2);
+  const svg = (k, w = 4.5) => `<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${icons[k]}</svg>`;
+  const initials = n => n.replace(/&/g, '').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+  const plural = (n, w) => `${n} ${w}${n === 1 ? '' : (/(ch|sh|s|x)$/.test(w) ? 'es' : 's')}`;
+  const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  // ---------- cart, grouped by store ----------
+  const cart = new Map(); // id -> qty, insertion order kept per store
+  const order = [];       // store keys in the order they joined the cart
+  const body = document.getElementById('ticketBody'), meta = document.getElementById('ticketMeta'), countEl = document.getElementById('cartCount');
+  function renderCart(freshId) {
+    const groups = {};
+    cart.forEach((qty, id) => { const p = byId(id); (groups[p.s] ||= []).push({ p, qty }); });
+    let n = 0; cart.forEach(v => n += v);
+    countEl.textContent = n;
+    meta.textContent = n ? `${plural(n, 'item')} from ${plural(order.length, 'store')}` : 'Empty';
+    if (!order.length) { body.innerHTML = '<p style="margin:4px 4px 8px;color:var(--muted-foreground)">Add something from any store and it lands here, grouped by store.</p>'; return; }
+    body.innerHTML = order.map(k => {
+      const st = stores[k], lines = groups[k];
+      const sub = lines.reduce((s, l) => s + l.p.price * l.qty, 0);
+      return `<section class="group" style="--c:${st.c}" aria-label="${st.name}" data-s="${k}">
+        <div class="group-head"><i></i>${st.name}</div>
+        ${lines.map(l => `<div class="line${l.p.id === freshId ? ' fresh' : ''}"><span>${l.qty} × ${l.p.name}</span><span class="tnum">${money(l.p.price * l.qty)}</span></div>`).join('')}
+        <div class="group-foot">
+          <div class="sub"><span>Subtotal <small>excl. tax and shipping</small></span><span class="tnum">${money(sub)}</span></div>
+          <a class="btn btn-primary" href="#">Check out ${st.name}</a>
+        </div>
+      </section>`;
+    }).join('');
+    // keep existing groups from replaying their entrance
+    body.querySelectorAll('.group').forEach(g => { if (!g.dataset.new && g.dataset.s !== lastNewStore) g.style.animation = 'none'; });
+  }
+  let lastNewStore = null;
+  function add(id) {
+    const p = byId(id);
+    lastNewStore = order.includes(p.s) ? null : p.s;
+    if (!order.includes(p.s)) order.push(p.s);
+    cart.set(p.id, Math.min((cart.get(p.id) || 0) + 1, 10));
+    renderCart(p.id);
+    countEl.classList.remove('bump'); void countEl.offsetWidth; countEl.classList.add('bump');
+  }
+  renderCart();
+
+  // the hero's one authored moment: a short demo fills the cart, store by store
+  const demo = [1, 4, 7, 6];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) demo.forEach(add);
+  else demo.forEach((id, i) => setTimeout(() => add(id), 700 + i * 650));
+
+  // ---------- live search results, grouped by store ----------
+  const q = document.getElementById('q'), results = document.getElementById('results');
+  function runSearch(raw) {
+    const t = raw.trim().toLowerCase();
+    if (!t) { results.hidden = true; q.setAttribute('aria-expanded', 'false'); return; }
+    const hits = products.filter(p => (p.name + ' ' + p.tags + ' ' + stores[p.s].name).toLowerCase().includes(t));
+    const groups = {}; hits.forEach(p => (groups[p.s] ||= []).push(p));
+    const keys = Object.keys(groups);
+    results.innerHTML = hits.length
+      ? `<div class="summary">${plural(hits.length, 'product')} from ${plural(keys.length, 'store')}</div>` + keys.map(k => {
+          const st = stores[k];
+          return `<div class="rgroup" style="--c:${st.c};--tint:${st.tint}">
+            <div class="rhead"><i></i>${st.name}<span>${plural(groups[k].length, 'match')}</span></div>
+            ${groups[k].map(p => `<div class="rrow"><div class="well">${svg(p.icon, 6)}</div><div class="nm">${p.name}</div><div class="pr tnum">${money(p.price)}<small>excl. tax</small></div><button class="btn btn-outline btn-xs" type="button" data-add="${p.id}" aria-label="Add ${p.name} to cart">Add</button></div>`).join('')}
+          </div>`;
+        }).join('')
+      : `<div class="none"><b>No store sells "${esc(raw.trim())}" yet</b><p>Check the spelling, or try a broader word like "mug" or "tea".</p></div>`;
+    results.hidden = false; q.setAttribute('aria-expanded', 'true');
+    document.getElementById('resultsStatus').textContent = hits.length ? `${plural(hits.length, 'product')} from ${plural(keys.length, 'store')}` : 'No matches';
+  }
+  q.addEventListener('input', () => runSearch(q.value));
+  q.addEventListener('focus', () => { if (q.value.trim()) runSearch(q.value); });
+  document.getElementById('searchForm').addEventListener('submit', e => { e.preventDefault(); runSearch(q.value); q.focus(); });
+  document.querySelectorAll('.quick button').forEach(b => b.addEventListener('click', () => { q.value = b.dataset.q; runSearch(q.value); }));
+  results.addEventListener('click', e => { const b = e.target.closest('[data-add]'); if (b) { add(+b.dataset.add); b.textContent = 'Added'; } });
+  document.addEventListener('click', e => { if (!e.target.closest('.finder') && !e.target.closest('.quick')) results.hidden = true; });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !results.hidden) { results.hidden = true; q.setAttribute('aria-expanded', 'false'); q.focus(); } });
+
+  // ---------- featured, shelved by store ----------
+  const featured = { northwind: [1, 2], saltlane: [4, 6], kettle: [7, 9], pine: [10, 11], byte: [13, 15], moss: [16, 18] };
+  const shelves = document.getElementById('shelves');
+  shelves.innerHTML = Object.entries(featured).map(([k, ids]) => {
+    const st = stores[k];
+    return `<article class="stall" style="--c:${st.c};--tint:${st.tint}">
+      <div class="stall-head"><div class="badge" aria-hidden="true">${initials(st.name)}</div><div><h3>${st.name}</h3><p>${st.desc}</p></div><a href="#">Visit<span class="sr-only"> ${st.name}</span></a></div>
+      ${ids.map(byId).map(p => `<div class="item"><div class="well">${svg(p.icon)}</div><div><h4>${p.name}</h4>
+        <div class="row"><span class="price tnum"><b>${money(p.price)}</b>${p.was ? `<s>${money(p.was)}</s>` : ''}<small>excl. tax</small></span>
+        <button class="btn btn-outline btn-xs" type="button" data-add="${p.id}" aria-label="Add ${p.name} to cart">Add to cart</button></div></div></div>`).join('')}
+    </article>`;
+  }).join('');
+  shelves.addEventListener('click', e => {
+    const b = e.target.closest('[data-add]'); if (!b) return;
+    add(+b.dataset.add);
+    const p = byId(b.dataset.add);
+    toastMsg.textContent = `Added ${p.name} to the ${stores[p.s].name} group in your cart`;
+    toast.classList.add('show'); clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
+  });
+  const toast = document.getElementById('toast'), toastMsg = document.getElementById('toastMsg');
+  let toastTimer;
+
+  document.getElementById('directory').innerHTML = Object.values(stores).map(st => `
+    <div class="drow" style="--c:${st.c}"><div class="badge" aria-hidden="true">${initials(st.name)}</div><h3>${st.name}</h3><p>${st.desc}</p><span class="meta tnum">${st.count} products</span><a class="btn btn-outline btn-sm" href="#">Visit store<span class="sr-only">: ${st.name}</span></a></div>`).join('');
+</script>
+</body>
+</html>

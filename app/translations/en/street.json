@@ -1,0 +1,18 @@
+{
+  "label": "Stores on the street",
+  "look": "Look in the {store} window",
+  "windowIntro": "{products}. Here are three from the window.",
+  "windowMatches": {
+    "one": "{count} product here matches {term}.",
+    "other": "{count} products here match {term}."
+  },
+  "windowNoMatch": "Nothing here matches {term}. Here's what {store} does sell.",
+  "shutterNoMatch": "No {term} here",
+  "shutterNone": "No store on the street sells {term} yet",
+  "demo": "Demo stores and stock.",
+  "noteIdle": "Six stores on the street. You're looking in {storePossessive} window; pick any front to look in another.",
+  "noteMatches": "{term} is sold at {count} of {total} stores.",
+  "noteLooking": "You're looking in {storePossessive} window.",
+  "seeMatches": "See every match",
+  "noteNone": "No store sells {term} yet. Try a broader word like “mug” or “tea”."
+}

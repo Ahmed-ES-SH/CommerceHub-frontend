@@ -1,0 +1,37 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import "../globals.css";
+import { getTranslations } from "@/app/helpers/global/getTranslations";
+import { fontVariables } from "@/app/lib/global/fonts";
+import { defaultLocale, hasLocale, localeDirection, locales } from "@/app/lib/global/locales";
+
+export async function generateMetadata({
+  params,
+}: LayoutProps<"/[locale]">): Promise<Metadata> {
+  const { locale } = await params;
+  const t = getTranslations(hasLocale(locale) ? locale : defaultLocale, "meta");
+  return { title: t.title, description: t.description };
+}
+
+export function generateStaticParams() {
+  return locales.map((locale) => ({ locale }));
+}
+
+// Root layout: every route lives under app/[locale] (see AGENTS.md, App structure).
+export default async function RootLayout({
+  children,
+  params,
+}: LayoutProps<"/[locale]">) {
+  const { locale } = await params;
+  if (!hasLocale(locale)) notFound();
+
+  return (
+    <html
+      lang={locale}
+      dir={localeDirection(locale)}
+      className={`${fontVariables} h-full antialiased`}
+    >
+      <body className="flex min-h-full flex-col">{children}</body>
+    </html>
+  );
+}

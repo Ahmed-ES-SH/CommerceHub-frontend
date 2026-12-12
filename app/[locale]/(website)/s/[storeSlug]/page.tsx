@@ -1,0 +1,43 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import StoreSections from "@/app/components/website/s/storeSlug/StoreSections";
+import StoreHeader from "@/app/components/website/shared/StoreHeader";
+import { formatMessage } from "@/app/helpers/global/formatMessage";
+import { getTranslations } from "@/app/helpers/global/getTranslations";
+import { getStore } from "@/app/helpers/website/getStore";
+import { getStores } from "@/app/helpers/website/getStores";
+import { hasLocale } from "@/app/lib/global/locales";
+
+// The six demo storefronts are prerendered for each locale (the parent
+// [locale] layout supplies the locales).
+export async function generateStaticParams() {
+  const stores = await getStores();
+  return stores.data.map((store) => ({ storeSlug: store.slug }));
+}
+
+export async function generateMetadata({ params }: PageProps<"/[locale]/s/[storeSlug]">): Promise<Metadata> {
+  const { locale, storeSlug } = await params;
+  const storefront = hasLocale(locale) ? await getStore(storeSlug) : null;
+  if (!storefront) return {};
+  const t = getTranslations(locale, "storefront").meta;
+  return {
+    title: formatMessage(t.title, { store: storefront.store.name }),
+    description: storefront.store.description,
+  };
+}
+
+// A store's own page (/s/{store-slug}): its open front as the page header,
+// then its published landing page, section by section.
+export default async function StorefrontPage({ params }: PageProps<"/[locale]/s/[storeSlug]">) {
+  const { locale, storeSlug } = await params;
+  if (!hasLocale(locale)) notFound();
+  const storefront = await getStore(storeSlug);
+  if (!storefront) notFound();
+
+  return (
+    <main id="main" className="flex-1">
+      <StoreHeader store={storefront.store} locale={locale} />
+      <StoreSections store={storefront.store} locale={locale} sections={storefront.page.sections} />
+    </main>
+  );
+}

@@ -1,0 +1,218 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "./styles/utilities.css";
+@import "./styles/motion.css";
+
+/*
+  CommerceHub design tokens: "The High Street". See DESIGN.md.
+  Two layers: platform tokens live here; store colors and faces arrive per
+  store as --store-* variables (see app/lib/global/storeFaces.ts).
+  Light theme only. shadcn/ui variable names map to the platform palette.
+*/
+
+@theme inline {
+  /* shadcn semantic colors */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-hover: var(--accent-hover);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* platform palette (DESIGN.md names) */
+  --color-awning-cobalt: var(--awning-cobalt);
+  --color-awning-cobalt-deep: var(--awning-cobalt-deep);
+  --color-awning-stripe: var(--awning-stripe);
+  --color-awning-mist: var(--awning-mist);
+  --color-marigold: var(--marigold);
+  --color-marigold-deep: var(--marigold-deep);
+  --color-pavement: var(--pavement);
+  --color-pavement-deep: var(--pavement-deep);
+  --color-canvas-white: var(--canvas-white);
+  --color-kerb-line: var(--kerb-line);
+  --color-night-ink: var(--night-ink);
+  --color-dusk-ink: var(--dusk-ink);
+  --color-ink-raised: var(--ink-raised);
+  --color-ink-line: var(--ink-line);
+  --color-ink-mist: var(--ink-mist);
+  --color-ink-haze: var(--ink-haze);
+  --color-ink-light: var(--ink-light);
+  --color-ink-rule: var(--ink-rule);
+  --color-error-brick: var(--error-brick);
+  --color-kraft: var(--kraft);
+  --color-kerb-deep: var(--kerb-deep);
+
+  /* store layer: set --store-c / -on / -tx / -tint on a store's element */
+  --color-store: var(--store-c);
+  --color-store-on: var(--store-on);
+  --color-store-tx: var(--store-tx);
+  --color-store-tint: var(--store-tint);
+
+  /* type */
+  /* Latin face first, Arabic face second: each character picks its script's face */
+  --font-sans: var(--font-familjen), var(--font-readex), system-ui, sans-serif;
+  --font-heading: var(--font-anybody), var(--font-lalezar), var(--font-familjen), system-ui, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+
+  /* shape (DESIGN.md, Shapes); controls use rounded-full */
+  --radius-sm: 4px; /* plinth */
+  --radius-md: 6px; /* tag */
+  --radius-lg: var(--radius); /* fascia, 8px */
+  --radius-xl: 14px; /* well */
+  --radius-2xl: 20px; /* panel */
+  --radius-3xl: 20px;
+  --radius-4xl: 20px;
+
+  /* depth: only the hero search floats (the One Float Rule) */
+  --shadow-awning-lift: 0 12px 28px rgb(10 14 70 / 0.32);
+  --shadow-search-focus: 0 0 0 4px var(--marigold), 0 12px 28px rgb(10 14 70 / 0.32);
+
+  /* motion */
+  --ease-street: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-spring: cubic-bezier(0.2, 0.9, 0.25, 1.15);
+
+  /* layout: 1240px column; breakpoints 560 / 820 / 1080 (mobile first) */
+  --container-street: 1240px;
+  --breakpoint-sm: 35rem;
+  --breakpoint-md: 51.25rem;
+  --breakpoint-lg: 67.5rem;
+}
+
+:root {
+  /* platform palette */
+  --awning-cobalt: #2234c9;
+  --awning-cobalt-deep: #1a2aa8;
+  --awning-stripe: #2b3fd8;
+  --awning-mist: #dfe3ff;
+  --marigold: #ffc531;
+  --marigold-deep: #f5b80f;
+  --pavement: #eef0f5;
+  --pavement-deep: #e1e4ee;
+  --canvas-white: #ffffff;
+  --kerb-line: #d3d6e3;
+  --night-ink: #1b1a3a;
+  --dusk-ink: #5a5878;
+  --ink-raised: #2a2852;
+  --ink-line: #4a4878;
+  --ink-mist: #c9cbe0;
+  --ink-haze: #a9abc6;
+  --ink-light: #e4e5f2;
+  --ink-rule: #34325e;
+  --error-brick: #b42318;
+  /* DESIGN.md, Shapes: the twist bag handle; Depth devices: the studio kerb */
+  --kraft: #c99b67;
+  --kerb-deep: #0f0e26;
+
+  /* shadcn semantic mapping */
+  --background: var(--pavement);
+  --foreground: var(--night-ink);
+  --card: var(--canvas-white);
+  --card-foreground: var(--night-ink);
+  --popover: var(--canvas-white);
+  --popover-foreground: var(--night-ink);
+  --primary: var(--awning-cobalt);
+  --primary-foreground: var(--canvas-white);
+  --primary-hover: var(--awning-cobalt-deep);
+  --secondary: var(--pavement-deep);
+  --secondary-foreground: var(--night-ink);
+  --muted: var(--pavement-deep);
+  --muted-foreground: var(--dusk-ink);
+  --accent: var(--marigold);
+  --accent-foreground: var(--night-ink);
+  --accent-hover: var(--marigold-deep);
+  --destructive: var(--error-brick);
+  --border: var(--kerb-line);
+  --input: var(--kerb-line);
+  --ring: var(--awning-cobalt);
+  --radius: 0.5rem;
+
+  --chart-1: var(--awning-cobalt);
+  --chart-2: var(--marigold);
+  --chart-3: var(--night-ink);
+  --chart-4: var(--dusk-ink);
+  --chart-5: var(--awning-mist);
+
+  --sidebar: var(--canvas-white);
+  --sidebar-foreground: var(--night-ink);
+  --sidebar-primary: var(--awning-cobalt);
+  --sidebar-primary-foreground: var(--canvas-white);
+  --sidebar-accent: var(--pavement-deep);
+  --sidebar-accent-foreground: var(--night-ink);
+  --sidebar-border: var(--kerb-line);
+  --sidebar-ring: var(--awning-cobalt);
+
+  color-scheme: light;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    -webkit-text-size-adjust: 100%;
+    scrollbar-color: var(--kerb-line) var(--pavement);
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-size: 17px;
+    line-height: 1.55;
+    caret-color: var(--awning-cobalt);
+    accent-color: var(--awning-cobalt);
+    /* single-weight faces (Lalezar, store faces) must never get faux bold */
+    font-synthesis: none;
+  }
+  /* Arabic: taller lines and never any tracking (DESIGN.md, No Tracking Rule) */
+  :lang(ar) body {
+    line-height: 1.75;
+  }
+  @media (max-width: 559.98px) {
+    body {
+      font-size: 16px;
+    }
+  }
+  ::selection {
+    background: var(--marigold);
+    color: var(--night-ink);
+  }
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}

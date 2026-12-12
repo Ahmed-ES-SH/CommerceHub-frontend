@@ -1,0 +1,49 @@
+{
+  "metaTitle": "Search the street – CommerceHub",
+  "title": "Search the whole street",
+  "resultsTitle": "Everything matching {term}",
+  "lede": "Every store on CommerceHub at once, by product, tag or store name.",
+  "resultsLede": "{products} from {stores}.",
+  "storesOf": {
+    "one": "{matched} of {count} store",
+    "other": "{matched} of {count} stores"
+  },
+  "searchLabel": "Search all stores",
+  "placeholder": "Mugs, tea, wool, plants…",
+  "submit": "Search all stores",
+  "try": "Try",
+  "chips": {
+    "mug": "mug",
+    "tea": "tea",
+    "wool": "wool",
+    "plant": "plant"
+  },
+  "results": {
+    "title": "Every match on the street",
+    "lede": "The tag on each product is the store that sells it.",
+    "page": "Page {page} of {pages}."
+  },
+  "pagination": {
+    "label": "Result pages",
+    "previous": "Previous",
+    "next": "Next",
+    "page": "Page {page}"
+  },
+  "minLetters": {
+    "one": "at least {count} letter",
+    "other": "at least {count} letters"
+  },
+  "idle": {
+    "title": "Type a word to search every store",
+    "body": "Search by product, tag or store name. Use {min}, or try {mug} or {tea}."
+  },
+  "short": {
+    "title": "{term} is too short to search",
+    "body": "Use {min}, or try {mug} or {tea}."
+  },
+  "empty": {
+    "title": "No store sells {term} yet",
+    "body": "Check the spelling, or try a broader word like {mug} or {tea}."
+  },
+  "clear": "Clear search"
+}

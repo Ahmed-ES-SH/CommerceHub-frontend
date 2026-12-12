@@ -1,0 +1,57 @@
+{
+  "metaTitle": "ابحث في الشارع – CommerceHub",
+  "title": "ابحث في الشارع كله",
+  "resultsTitle": "كل ما يطابق {term}",
+  "lede": "كل متاجر CommerceHub دفعة واحدة، باسم المنتج أو الوسم أو المتجر.",
+  "resultsLede": "{products} في {stores}.",
+  "storesOf": {
+    "zero": "{matched} من أصل {count} متجر",
+    "one": "{matched} من أصل متجر واحد",
+    "two": "{matched} من أصل متجرين",
+    "few": "{matched} من أصل {count} متاجر",
+    "many": "{matched} من أصل {count} متجرًا",
+    "other": "{matched} من أصل {count} متجر"
+  },
+  "searchLabel": "ابحث في كل المتاجر",
+  "placeholder": "أكواب، شاي، صوف، نباتات…",
+  "submit": "ابحث في كل المتاجر",
+  "try": "جرّب",
+  "chips": {
+    "mug": "كوب",
+    "tea": "شاي",
+    "wool": "صوف",
+    "plant": "نبتة"
+  },
+  "results": {
+    "title": "كل النتائج في الشارع",
+    "lede": "البطاقة على كل منتج تحمل اسم المتجر الذي يبيعه.",
+    "page": "الصفحة {page} من {pages}."
+  },
+  "pagination": {
+    "label": "صفحات النتائج",
+    "previous": "السابقة",
+    "next": "التالية",
+    "page": "الصفحة {page}"
+  },
+  "minLetters": {
+    "zero": "{count} حرف على الأقل",
+    "one": "حرفًا واحدًا على الأقل",
+    "two": "حرفين على الأقل",
+    "few": "{count} أحرف على الأقل",
+    "many": "{count} حرفًا على الأقل",
+    "other": "{count} حرف على الأقل"
+  },
+  "idle": {
+    "title": "اكتب كلمة لتبحث في كل المتاجر",
+    "body": "ابحث باسم المنتج أو الوسم أو المتجر. اكتب {min}، أو جرّب {mug} أو {tea}."
+  },
+  "short": {
+    "title": "{term} أقصر من أن نبحث عنه",
+    "body": "اكتب {min}، أو جرّب {mug} أو {tea}."
+  },
+  "empty": {
+    "title": "لا متجر يبيع {term} بعد",
+    "body": "تأكد من الكتابة، أو جرّب كلمة أعم مثل {mug} أو {tea}."
+  },
+  "clear": "امسح البحث"
+}

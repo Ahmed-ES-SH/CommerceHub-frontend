@@ -1,0 +1,587 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create account — CommerceHub</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'awning-cobalt': '#2234c9',
+        'awning-cobalt-deep': '#1a2aa8',
+        'awning-stripe': '#2b3fd8',
+        'awning-mist': '#dfe3ff',
+        'marigold': '#ffc531',
+        'marigold-deep': '#f5b80f',
+        'pavement': '#eef0f5',
+        'pavement-deep': '#e1e4ee',
+        'canvas-white': '#ffffff',
+        'kerb-line': '#d3d6e3',
+        'night-ink': '#1b1a3a',
+        'dusk-ink': '#5a5878',
+        'ink-raised': '#2a2852',
+        'ink-line': '#4a4878',
+        'ink-mist': '#c9cbe0',
+        'ink-haze': '#a9abc6',
+        'ink-light': '#e4e5f2',
+        'ink-rule': '#34325e',
+        'error-brick': '#b42318',
+      },
+      borderRadius: {
+        'plinth': '4px',
+        'tag': '6px',
+        'fascia': '8px',
+        'well': '14px',
+        'panel': '20px',
+        'full': '999px',
+      },
+      spacing: {
+        'hairline': '4px',
+        'tight': '8px',
+        'street': '12px',
+        'gutter': '28px',
+        'grid': '22px',
+        'section': '112px',
+      },
+      fontFamily: {
+        'display': ['"Anybody"', 'sans-serif'],
+        'headline': ['"Anybody"', 'sans-serif'],
+        'title': ['"Familjen Grotesk"', 'sans-serif'],
+        'body': ['"Familjen Grotesk"', 'sans-serif'],
+        'label': ['"Familjen Grotesk"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['4.4rem', { lineHeight: '0.9', letterSpacing: '-0.035em', fontWeight: '880' }],
+        'headline': ['3.3rem', { lineHeight: '0.95', letterSpacing: '-0.03em', fontWeight: '850' }],
+        'title': ['1.05rem', { lineHeight: '1.3', fontWeight: '600' }],
+        'body': ['17px', { lineHeight: '1.55', fontWeight: '400' }],
+        'label': ['0.98rem', { lineHeight: '1', fontWeight: '700' }],
+        'display-arabic': ['4.1rem', { lineHeight: '1.2', letterSpacing: '0', fontWeight: '400' }],
+        'headline-arabic': ['3rem', { lineHeight: '1.25', letterSpacing: '0', fontWeight: '400' }],
+        'body-arabic': ['17px', { lineHeight: '1.75', letterSpacing: '0', fontWeight: '400' }],
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@100..125,800..900&amp;family=Big+Shoulders+Display:wght@800&amp;family=Courier+Prime:wght@700&amp;family=Familjen+Grotesk:wght@400;600;700&amp;family=Fredoka:wght@600&amp;family=Silkscreen&amp;family=Young+Serif&amp;family=Zilla+Slab:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    .awning-stripes {
+      background-image: repeating-linear-gradient(
+        90deg,
+        #2234c9 0 64px,
+        #2b3fd8 64px 128px
+      );
+    }
+
+    .awning-scallops {
+      height: 30px;
+      background-image:
+        radial-gradient(circle at 32px 0, #2234c9 31px, transparent 32px),
+        radial-gradient(circle at 96px 0, #2b3fd8 31px, transparent 32px);
+      background-size: 128px 30px;
+      background-repeat: repeat-x;
+      transform-origin: top center;
+      animation: scallops-unroll 600ms cubic-bezier(.2, .9, .25, 1.15) 100ms both;
+    }
+
+    @keyframes scallops-unroll {
+      from { transform: scaleY(0); }
+      to { transform: scaleY(1); }
+    }
+
+    .shutter-slats {
+      background-image: repeating-linear-gradient(
+        180deg,
+        color-mix(in oklab, var(--store-c, #c8461e) 78%, #1b1a3a) 0 12px,
+        color-mix(in oklab, var(--store-c, #c8461e) 52%, #1b1a3a) 12px 14px
+      );
+    }
+
+    .glass-reflection {
+      background-image: linear-gradient(
+        115deg,
+        transparent 18%,
+        rgba(255, 255, 255, 0.28) 18% 24%,
+        transparent 24% 28%,
+        rgba(255, 255, 255, 0.16) 28% 31%,
+        transparent 31%
+      );
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .awning-scallops {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body class="bg-pavement text-night-ink font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Sticky Platform Header (matches SignIn.html verbatim) -->
+  <header class="sticky top-0 z-30 h-16 bg-awning-cobalt-deep text-canvas-white px-4 sm:px-gutter flex items-center">
+    <div class="w-full max-w-[1240px] mx-auto flex items-center justify-between gap-4 min-w-0">
+      <div class="flex items-center gap-8 min-w-0">
+        <a href="#top" class="inline-flex items-center gap-2.5 text-canvas-white focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-marigold rounded-tag shrink-0">
+          <svg width="24" height="26" viewBox="0 0 24 26" fill="none" aria-hidden="true">
+            <path d="M7.5 8V6a4.5 4.5 0 0 1 9 0v2" stroke="#ffc531" stroke-width="2.5" stroke-linecap="round"></path>
+            <rect x="2.5" y="8" width="19" height="15.5" rx="3" fill="#ffffff"></rect>
+            <rect x="8.5" y="12" width="7" height="2.4" rx="1.2" fill="#1a2aa8"></rect>
+          </svg>
+          <span class="font-display text-[1.28rem] font-extrabold" style="font-variation-settings: &#39;wdth&#39; 120;">CommerceHub</span>
+        </a>
+
+        <nav aria-label="Primary" class="hidden lg:flex items-center gap-6">
+          <a href="#featured" class="font-body text-[0.95rem] font-semibold text-canvas-white py-1 border-b-2 border-transparent hover:border-canvas-white transition-colors duration-150 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-marigold">Featured</a>
+          <a href="#stores" class="font-body text-[0.95rem] font-semibold text-canvas-white py-1 border-b-2 border-transparent hover:border-canvas-white transition-colors duration-150 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-marigold">Stores</a>
+          <a href="#sell" class="font-body text-[0.95rem] font-semibold text-canvas-white py-1 border-b-2 border-transparent hover:border-canvas-white transition-colors duration-150 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-marigold">Sell on CommerceHub</a>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-5 shrink-0">
+        <a href="#sign-in" class="hidden sm:inline-flex font-body text-[0.95rem] font-semibold text-canvas-white py-1 border-b-2 border-transparent hover:border-canvas-white transition-colors duration-150 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-marigold">Sign in</a>
+        <a href="#cart" class="inline-flex items-center gap-2 font-body text-[0.95rem] font-semibold text-canvas-white py-1 border-b-2 border-transparent hover:border-canvas-white transition-colors duration-150 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-marigold shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_bag</span>
+          <span>Cart</span>
+          <span class="inline-flex items-center justify-center h-6 px-2 rounded-full bg-marigold text-night-ink font-label text-[0.8rem] tabular-nums">3</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Cobalt Awning Banner -->
+  <section id="top" class="relative">
+    <div class="awning-stripes text-canvas-white px-4 sm:px-gutter pt-10 pb-9">
+      <div class="max-w-[1240px] mx-auto grid grid-cols-1 lg:grid-cols-[1fr_470px] gap-6 lg:gap-x-14 items-end">
+        <h1 class="font-display text-[2.4rem] sm:text-headline lg:text-display text-canvas-white text-balance" style="font-variation-settings: &#39;wdth&#39; 118;" data-design-text-token="display">
+          Join the<br>high street
+        </h1>
+        <p class="font-body text-body text-awning-mist max-w-[46ch] text-pretty" data-design-text-token="body">
+          Open a shopper account to check out across every store, or register as a vendor to letter your own shopfront.
+        </p>
+      </div>
+    </div>
+    <div class="awning-scallops w-full" aria-hidden="true"></div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="flex-1 px-4 sm:px-gutter py-12 sm:py-16">
+    <div class="max-w-[1240px] mx-auto grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] gap-12 lg:gap-16 items-start">
+
+      <!-- Left Column: Registration Panel standing on a Night Ink Kerb -->
+      <section aria-labelledby="register-heading" class="flex flex-col">
+        <div class="bg-canvas-white border border-kerb-line rounded-t-panel rounded-b-tag p-6 sm:p-8">
+          <div class="flex flex-col gap-tight mb-6">
+            <h2 id="register-heading" class="font-headline text-headline text-night-ink" style="font-variation-settings: &#39;wdth&#39; 122;" data-design-text-token="headline">
+              Create account
+            </h2>
+            <p class="font-body text-body text-dusk-ink max-w-[46ch] text-pretty" data-design-text-token="body">
+              Choose whether you are signing up to shop or to open a store.
+            </p>
+          </div>
+
+          <!-- Account Type Switcher: User (Shopper) vs Vendor -->
+          <div role="tablist" aria-label="Account type" class="grid grid-cols-2 p-1 bg-pavement border border-kerb-line rounded-full mb-6">
+            <button id="role-shopper-tab" role="tab" type="button" aria-selected="true" aria-controls="shopper-aside" class="h-10 px-4 rounded-full bg-night-ink text-canvas-white font-label text-label transition-colors duration-150 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[2px] focus-visible:outline-awning-cobalt">
+              <span data-design-text-token="label">Shopper</span>
+            </button>
+            <button id="role-vendor-tab" role="tab" type="button" aria-selected="false" aria-controls="vendor-aside" class="h-10 px-4 rounded-full bg-transparent text-night-ink hover:bg-pavement-deep font-label text-label transition-colors duration-150 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[2px] focus-visible:outline-awning-cobalt">
+              <span data-design-text-token="label">Vendor</span>
+            </button>
+          </div>
+
+          <form id="register-form" novalidate class="flex flex-col gap-5">
+            <!-- Full Name -->
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-tight w-full">
+              <span data-design-text-token="label" class="font-label text-label text-night-ink">Full name</span>
+              <input id="name-input" name="fullName" type="text" autocomplete="name" placeholder="Nadia Mansour" aria-describedby="name-error" class="w-full h-12 px-4 rounded-well bg-canvas-white text-night-ink placeholder:text-dusk-ink border-[1.5px] border-kerb-line font-body text-body focus:border-awning-cobalt focus:outline focus:outline-[3px] focus:outline-offset-[2px] focus:outline-awning-cobalt/25 transition-colors duration-150">
+              <span id="name-error" role="alert" class="hidden text-[0.85rem] font-semibold text-error-brick"></span>
+            </label>
+
+            <!-- Email -->
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-tight w-full">
+              <span data-design-text-token="label" class="font-label text-label text-night-ink">Email address</span>
+              <input id="email-input" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@storefront.com" aria-describedby="email-error" class="w-full h-12 px-4 rounded-well bg-canvas-white text-night-ink placeholder:text-dusk-ink border-[1.5px] border-kerb-line font-body text-body focus:border-awning-cobalt focus:outline focus:outline-[3px] focus:outline-offset-[2px] focus:outline-awning-cobalt/25 transition-colors duration-150">
+              <span id="email-error" role="alert" class="hidden text-[0.85rem] font-semibold text-error-brick"></span>
+            </label>
+
+            <!-- Password -->
+            <div data-component-id="input-field-password" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-tight w-full">
+              <label for="password-input" class="font-label text-label text-night-ink" data-design-text-token="label">Password</label>
+              <div class="relative flex items-center">
+                <input id="password-input" name="password" type="password" autocomplete="new-password" placeholder="At least 8 characters" aria-describedby="password-error" class="w-full h-12 ps-4 pe-12 rounded-well bg-canvas-white text-night-ink placeholder:text-dusk-ink border-[1.5px] border-kerb-line font-body text-body focus:border-awning-cobalt focus:outline focus:outline-[3px] focus:outline-offset-[2px] focus:outline-awning-cobalt/25 transition-colors duration-150">
+                <button id="toggle-password" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Show password" aria-pressed="false" class="absolute end-1.5 inline-flex items-center justify-center w-9 h-9 rounded-full text-dusk-ink hover:text-night-ink hover:bg-pavement transition-colors duration-150 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[2px] focus-visible:outline-awning-cobalt">
+                  <span id="toggle-password-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+                </button>
+              </div>
+              <span id="password-error" role="alert" class="hidden text-[0.85rem] font-semibold text-error-brick"></span>
+            </div>
+
+            <!-- Vendor-specific fields (hidden by default when Shopper is active) -->
+            <div id="vendor-fields" class="hidden flex-col gap-5 pt-4 border-t border-kerb-line">
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-tight w-full">
+                <span data-design-text-token="label" class="font-label text-label text-night-ink">Store name</span>
+                <input id="store-name-input" name="storeName" type="text" maxlength="20" placeholder="Your Store" aria-describedby="store-name-hint store-name-error" class="w-full h-12 px-4 rounded-well bg-canvas-white text-night-ink placeholder:text-dusk-ink border-[1.5px] border-kerb-line font-body text-body focus:border-awning-cobalt focus:outline focus:outline-[3px] focus:outline-offset-[2px] focus:outline-awning-cobalt/25 transition-colors duration-150">
+                <span id="store-name-hint" class="text-[0.85rem] text-dusk-ink">Shown on your fascia, window, and bags (max 20 characters).</span>
+                <span id="store-name-error" role="alert" class="hidden text-[0.85rem] font-semibold text-error-brick"></span>
+              </label>
+
+              <!-- Store Color Swatches (7 swatches from DESIGN.md) -->
+              <div class="flex flex-col gap-tight">
+                <span class="font-label text-label text-night-ink" data-design-text-token="label">Store color</span>
+                <div id="swatch-group" class="flex flex-wrap items-center gap-3" role="radiogroup" aria-label="Store color">
+                  <button type="button" role="radio" aria-checked="true" aria-label="Paprika" data-color="#c8461e" data-on="#ffffff" class="swatch-btn w-8 h-8 rounded-full ring-[3px] ring-marigold ring-offset-2 ring-offset-canvas-white transition-transform duration-150" style="background-color: #c8461e;"></button>
+                  <button type="button" role="radio" aria-checked="false" aria-label="Teal" data-color="#0f766e" data-on="#ffffff" class="swatch-btn w-8 h-8 rounded-full transition-transform duration-150" style="background-color: #0f766e;"></button>
+                  <button type="button" role="radio" aria-checked="false" aria-label="Violet" data-color="#7c3aed" data-on="#ffffff" class="swatch-btn w-8 h-8 rounded-full transition-transform duration-150" style="background-color: #7c3aed;"></button>
+                  <button type="button" role="radio" aria-checked="false" aria-label="Blush" data-color="#f4b6c2" data-on="#4a1b28" class="swatch-btn w-8 h-8 rounded-full border border-kerb-line transition-transform duration-150" style="background-color: #f4b6c2;"></button>
+                  <button type="button" role="radio" aria-checked="false" aria-label="Sage" data-color="#c9e4ca" data-on="#1c3b22" class="swatch-btn w-8 h-8 rounded-full border border-kerb-line transition-transform duration-150" style="background-color: #c9e4ca;"></button>
+                  <button type="button" role="radio" aria-checked="false" aria-label="Navy" data-color="#2e3a59" data-on="#ffffff" class="swatch-btn w-8 h-8 rounded-full transition-transform duration-150" style="background-color: #2e3a59;"></button>
+                  <button type="button" role="radio" aria-checked="false" aria-label="Mustard" data-color="#e0a526" data-on="#1b1a3a" class="swatch-btn w-8 h-8 rounded-full transition-transform duration-150" style="background-color: #e0a526;"></button>
+                </div>
+              </div>
+
+              <!-- Store Typeface Options (6 faces from DESIGN.md) -->
+              <div class="flex flex-col gap-tight">
+                <span class="font-label text-label text-night-ink" data-design-text-token="label">Store typeface</span>
+                <div id="face-group" class="flex flex-wrap items-center gap-2" role="radiogroup" aria-label="Store typeface">
+                  <button type="button" role="radio" aria-checked="true" data-face="Big Shoulders Display" data-weight="800" class="face-btn h-10 px-3 rounded-fascia border-2 border-awning-cobalt bg-pavement text-night-ink text-[1.05rem] transition-colors duration-150" style="font-family: &#39;Big Shoulders Display&#39;, sans-serif; font-weight: 800;">Condensed</button>
+                  <button type="button" role="radio" aria-checked="false" data-face="Young Serif" data-weight="400" class="face-btn h-10 px-3 rounded-fascia border-[1.5px] border-kerb-line bg-canvas-white text-night-ink text-[0.95rem] transition-colors duration-150" style="font-family: &#39;Young Serif&#39;, serif; font-weight: 400;">Serif</button>
+                  <button type="button" role="radio" aria-checked="false" data-face="Zilla Slab" data-weight="700" class="face-btn h-10 px-3 rounded-fascia border-[1.5px] border-kerb-line bg-canvas-white text-night-ink text-[0.95rem] transition-colors duration-150" style="font-family: &#39;Zilla Slab&#39;, serif; font-weight: 700;">Slab</button>
+                  <button type="button" role="radio" aria-checked="false" data-face="Courier Prime" data-weight="700" class="face-btn h-10 px-3 rounded-fascia border-[1.5px] border-kerb-line bg-canvas-white text-night-ink text-[0.9rem] transition-colors duration-150" style="font-family: &#39;Courier Prime&#39;, monospace; font-weight: 700;">Typewriter</button>
+                  <button type="button" role="radio" aria-checked="false" data-face="Fredoka" data-weight="600" class="face-btn h-10 px-3 rounded-fascia border-[1.5px] border-kerb-line bg-canvas-white text-night-ink text-[0.95rem] transition-colors duration-150" style="font-family: &#39;Fredoka&#39;, sans-serif; font-weight: 600;">Rounded</button>
+                  <button type="button" role="radio" aria-checked="false" data-face="Silkscreen" data-weight="400" class="face-btn h-10 px-3 rounded-fascia border-[1.5px] border-kerb-line bg-canvas-white text-night-ink text-[0.8rem] transition-colors duration-150" style="font-family: &#39;Silkscreen&#39;, sans-serif; font-weight: 400;">Pixel</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Primary Action (Single Marigold CTA in this region) -->
+            <button id="submit-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center h-12 px-6 rounded-full bg-marigold hover:bg-marigold-deep text-night-ink font-label text-label border-2 border-transparent transition-colors duration-150 active:translate-y-[1px] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-awning-cobalt mt-1">
+              <span id="submit-label" data-design-text-token="label">Create shopper account</span>
+            </button>
+          </form>
+
+          <p class="mt-6 pt-5 border-t border-kerb-line font-body text-[0.95rem] text-dusk-ink">
+            Already have an account?
+            <a href="#sign-in" class="font-semibold text-awning-cobalt hover:text-awning-cobalt-deep underline underline-offset-2 ms-1 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-awning-cobalt rounded-tag">Sign in</a>
+          </p>
+        </div>
+
+        <!-- Night Ink Kerb & Pavement Deep Road -->
+        <div class="h-3 bg-night-ink rounded-plinth -mx-2" aria-hidden="true"></div>
+        <div class="h-4 bg-pavement-deep rounded-b-plinth -mx-2" aria-hidden="true"></div>
+      </section>
+
+      <!-- Right Column: Contextual Guide (Shopper Steps OR Vendor Live Front Preview) -->
+      <aside class="flex flex-col gap-10 lg:pt-2">
+
+        <!-- Shopper Aside -->
+        <div id="shopper-aside" role="tabpanel" aria-labelledby="role-shopper-tab" class="flex flex-col gap-8">
+          <h2 class="font-headline text-headline text-night-ink text-balance" style="font-variation-settings: &#39;wdth&#39; 122;" data-design-text-token="headline">
+            One account, every shopfront
+          </h2>
+
+          <ol class="flex flex-col gap-6">
+            <li class="flex items-start gap-4">
+              <span class="shrink-0 inline-flex items-center justify-center w-[52px] h-[52px] rounded-full border-2 border-night-ink font-display text-[1.3rem] font-extrabold text-night-ink tabular-nums" style="font-variation-settings: &#39;wdth&#39; 130;">1</span>
+              <div class="flex flex-col gap-1 pt-0.5">
+                <h3 class="font-title text-title text-night-ink" data-design-text-token="title">Walk the whole street</h3>
+                <p class="font-body text-body text-dusk-ink max-w-[42ch] text-pretty" data-design-text-token="body">Save favorites and add items from any independent shopfront.</p>
+              </div>
+            </li>
+
+            <li class="flex items-start gap-4">
+              <span class="shrink-0 inline-flex items-center justify-center w-[52px] h-[52px] rounded-full border-2 border-night-ink font-display text-[1.3rem] font-extrabold text-night-ink tabular-nums" style="font-variation-settings: &#39;wdth&#39; 130;">2</span>
+              <div class="flex flex-col gap-1 pt-0.5">
+                <h3 class="font-title text-title text-night-ink" data-design-text-token="title">Each store packs its own bag</h3>
+                <p class="font-body text-body text-dusk-ink max-w-[42ch] text-pretty" data-design-text-token="body">Every bag keeps its own subtotal, shipping, and Stripe checkout.</p>
+              </div>
+            </li>
+
+            <li class="flex items-start gap-4">
+              <span class="shrink-0 inline-flex items-center justify-center w-[52px] h-[52px] rounded-full border-2 border-night-ink font-display text-[1.3rem] font-extrabold text-night-ink tabular-nums" style="font-variation-settings: &#39;wdth&#39; 130;">3</span>
+              <div class="flex flex-col gap-1 pt-0.5">
+                <h3 class="font-title text-title text-night-ink" data-design-text-token="title">Check out one bag at a time</h3>
+                <p class="font-body text-body text-dusk-ink max-w-[42ch] text-pretty" data-design-text-token="body">Paying one store leaves your other bags ready whenever you return.</p>
+              </div>
+            </li>
+          </ol>
+
+          <div class="border-2 border-dashed border-kerb-line rounded-well p-6 flex flex-col gap-2">
+            <h3 class="font-title text-title text-night-ink" data-design-text-token="title">Opening a store?</h3>
+            <p class="font-body text-[0.95rem] text-dusk-ink text-pretty">
+              Switch to Vendor on the left to pick your store color, choose a typeface, and preview your shopfront.
+            </p>
+          </div>
+        </div>
+
+        <!-- Vendor Aside (Live Shopfront Preview on Night Ink Studio Panel) -->
+        <div id="vendor-aside" role="tabpanel" aria-labelledby="role-vendor-tab" class="hidden flex-col gap-8">
+          <h2 class="font-headline text-headline text-night-ink text-balance" style="font-variation-settings: &#39;wdth&#39; 122;" data-design-text-token="headline">
+            Letter your own front
+          </h2>
+
+          <!-- Studio Maker Preview Panel (Night Ink & Ink Raised per DESIGN.md) -->
+          <div class="bg-night-ink text-canvas-white rounded-panel p-6 sm:p-8 flex flex-col gap-5">
+            <div class="bg-ink-raised rounded-panel p-6 flex flex-col items-center">
+              <!-- Live Storefront Preview -->
+              <div id="preview-front" class="w-full max-w-[300px] flex flex-col" style="--store-c: #c8461e;">
+                <!-- Fascia -->
+                <div id="preview-fascia" class="h-14 rounded-t-fascia px-4 flex items-center justify-center transition-colors duration-150" style="background-color: #c8461e; color: #ffffff;">
+                  <span id="preview-store-name" class="text-[1.75rem] leading-none truncate" style="font-family: &#39;Big Shoulders Display&#39;, sans-serif; font-weight: 800;">Your Store</span>
+                </div>
+                <!-- Glass with Shutter 62% down -->
+                <div id="preview-glass" class="relative h-48 border-x-[10px] overflow-hidden transition-colors duration-150" style="border-color: #c8461e; background-color: color-mix(in oklab, #c8461e 18%, white);">
+                  <div class="absolute inset-0 glass-reflection pointer-events-none"></div>
+                  <!-- Shutter -->
+                  <div class="absolute inset-x-0 top-0 h-[62%] shutter-slats flex flex-col justify-end">
+                    <div class="m-auto px-3 py-1 rounded-tag bg-night-ink text-canvas-white font-label text-[0.82rem]">Opening soon</div>
+                    <div class="h-2 w-full" style="background-color: color-mix(in oklab, var(--store-c) 40%, #1b1a3a);"></div>
+                  </div>
+                </div>
+                <!-- Preview Kerb -->
+                <div class="h-2.5 -mx-2 rounded-plinth bg-ink-rule"></div>
+              </div>
+            </div>
+
+            <ul class="flex flex-col gap-3 text-[0.95rem] text-ink-light">
+              <li class="flex items-start gap-3">
+                <span class="shrink-0 mt-2.5 w-2.5 h-0.5 bg-marigold" aria-hidden="true"></span>
+                <span>Your color and type on everything that carries your name</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="shrink-0 mt-2.5 w-2.5 h-0.5 bg-marigold" aria-hidden="true"></span>
+                <span>Stock is held the moment a customer checks out, so you never oversell</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="shrink-0 mt-2.5 w-2.5 h-0.5 bg-marigold" aria-hidden="true"></span>
+                <span>The CommerceHub team reviews every store before your shutter rolls up</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- Night Ink Footer (matches SignIn.html verbatim) -->
+  <footer class="bg-night-ink border-t border-ink-rule text-ink-haze px-4 sm:px-gutter py-7 mt-auto">
+    <div class="max-w-[1240px] mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <p class="font-body text-[0.9rem] text-ink-haze">
+        CommerceHub is a portfolio demo. Payments run in Stripe test mode, and demo data resets every night.
+      </p>
+      <div class="flex flex-wrap items-center gap-5">
+        <a href="#demo-accounts" class="font-body text-[0.9rem] text-ink-light underline underline-offset-2 hover:text-canvas-white focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-marigold rounded-tag">Demo accounts</a>
+        <a href="#how-its-built" class="font-body text-[0.9rem] text-ink-light underline underline-offset-2 hover:text-canvas-white focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-marigold rounded-tag">How it’s built</a>
+        <a href="#open-store" class="font-body text-[0.9rem] text-ink-light underline underline-offset-2 hover:text-canvas-white focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-marigold rounded-tag">Open a store</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div id="status-toast" role="status" aria-live="polite" class="hidden fixed bottom-6 inset-x-0 mx-auto w-fit max-w-[90vw] z-40 bg-night-ink text-canvas-white rounded-full px-5 py-3 flex items-center gap-3">
+    <span id="toast-message" class="font-body text-[0.93rem]"></span>
+    <a href="#top" class="font-label text-[0.93rem] text-marigold underline underline-offset-2 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-marigold rounded-tag">Back to street</a>
+  </div>
+
+  <script>
+    (function () {
+      let currentRole = 'shopper';
+      const shopperTab = document.getElementById('role-shopper-tab');
+      const vendorTab = document.getElementById('role-vendor-tab');
+      const vendorFields = document.getElementById('vendor-fields');
+      const shopperAside = document.getElementById('shopper-aside');
+      const vendorAside = document.getElementById('vendor-aside');
+      const submitLabel = document.getElementById('submit-label');
+
+      const form = document.getElementById('register-form');
+      const nameInput = document.getElementById('name-input');
+      const emailInput = document.getElementById('email-input');
+      const passwordInput = document.getElementById('password-input');
+      const storeNameInput = document.getElementById('store-name-input');
+
+      const nameError = document.getElementById('name-error');
+      const emailError = document.getElementById('email-error');
+      const passwordError = document.getElementById('password-error');
+      const storeNameError = document.getElementById('store-name-error');
+
+      const toggleBtn = document.getElementById('toggle-password');
+      const toggleIcon = document.getElementById('toggle-password-icon');
+      const toast = document.getElementById('status-toast');
+      const toastMessage = document.getElementById('toast-message');
+      let toastTimer = null;
+
+      const previewFront = document.getElementById('preview-front');
+      const previewFascia = document.getElementById('preview-fascia');
+      const previewGlass = document.getElementById('preview-glass');
+      const previewStoreName = document.getElementById('preview-store-name');
+
+      function showToast(msg) {
+        toastMessage.textContent = msg;
+        toast.classList.remove('hidden');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.add('hidden');
+        }, 3400);
+      }
+
+      function setFieldError(input, errorEl, message) {
+        if (message) {
+          input.setAttribute('aria-invalid', 'true');
+          input.classList.remove('border-kerb-line');
+          input.classList.add('border-error-brick');
+          errorEl.textContent = message;
+          errorEl.classList.remove('hidden');
+        } else {
+          input.removeAttribute('aria-invalid');
+          input.classList.remove('border-error-brick');
+          input.classList.add('border-kerb-line');
+          errorEl.textContent = '';
+          errorEl.classList.add('hidden');
+        }
+      }
+
+      function setRole(role) {
+        currentRole = role;
+        const isVendor = role === 'vendor';
+
+        shopperTab.setAttribute('aria-selected', String(!isVendor));
+        vendorTab.setAttribute('aria-selected', String(isVendor));
+
+        if (isVendor) {
+          vendorTab.className = 'h-10 px-4 rounded-full bg-night-ink text-canvas-white font-label text-label transition-colors duration-150 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[2px] focus-visible:outline-awning-cobalt';
+          shopperTab.className = 'h-10 px-4 rounded-full bg-transparent text-night-ink hover:bg-pavement-deep font-label text-label transition-colors duration-150 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[2px] focus-visible:outline-awning-cobalt';
+          vendorFields.classList.remove('hidden');
+          vendorFields.classList.add('flex');
+          shopperAside.classList.add('hidden');
+          vendorAside.classList.remove('hidden');
+          vendorAside.classList.add('flex');
+          submitLabel.textContent = 'Create vendor account';
+        } else {
+          shopperTab.className = 'h-10 px-4 rounded-full bg-night-ink text-canvas-white font-label text-label transition-colors duration-150 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[2px] focus-visible:outline-awning-cobalt';
+          vendorTab.className = 'h-10 px-4 rounded-full bg-transparent text-night-ink hover:bg-pavement-deep font-label text-label transition-colors duration-150 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[2px] focus-visible:outline-awning-cobalt';
+          vendorFields.classList.add('hidden');
+          vendorFields.classList.remove('flex');
+          vendorAside.classList.add('hidden');
+          vendorAside.classList.remove('flex');
+          shopperAside.classList.remove('hidden');
+          submitLabel.textContent = 'Create shopper account';
+        }
+      }
+
+      shopperTab.addEventListener('click', function () { setRole('shopper'); });
+      vendorTab.addEventListener('click', function () { setRole('vendor'); });
+
+      storeNameInput.addEventListener('input', function () {
+        const val = storeNameInput.value.trim();
+        previewStoreName.textContent = val || 'Your Store';
+      });
+
+      document.querySelectorAll('.swatch-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.swatch-btn').forEach(function (b) {
+            b.setAttribute('aria-checked', 'false');
+            b.classList.remove('ring-[3px]', 'ring-marigold', 'ring-offset-2', 'ring-offset-canvas-white');
+          });
+          btn.setAttribute('aria-checked', 'true');
+          btn.classList.add('ring-[3px]', 'ring-marigold', 'ring-offset-2', 'ring-offset-canvas-white');
+
+          const c = btn.getAttribute('data-color');
+          const on = btn.getAttribute('data-on');
+          previewFront.style.setProperty('--store-c', c);
+          previewFascia.style.backgroundColor = c;
+          previewFascia.style.color = on;
+          previewGlass.style.borderColor = c;
+          previewGlass.style.backgroundColor = 'color-mix(in oklab, ' + c + ' 18%, white)';
+        });
+      });
+
+      document.querySelectorAll('.face-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.face-btn').forEach(function (b) {
+            b.setAttribute('aria-checked', 'false');
+            b.classList.remove('border-2', 'border-awning-cobalt', 'bg-pavement');
+            b.classList.add('border-[1.5px]', 'border-kerb-line', 'bg-canvas-white');
+          });
+          btn.setAttribute('aria-checked', 'true');
+          btn.classList.remove('border-[1.5px]', 'border-kerb-line', 'bg-canvas-white');
+          btn.classList.add('border-2', 'border-awning-cobalt', 'bg-pavement');
+
+          previewStoreName.style.fontFamily = "'" + btn.getAttribute('data-face') + "', sans-serif";
+          previewStoreName.style.fontWeight = btn.getAttribute('data-weight');
+        });
+      });
+
+      toggleBtn.addEventListener('click', function () {
+        const isPassword = passwordInput.type === 'password';
+        passwordInput.type = isPassword ? 'text' : 'password';
+        toggleBtn.setAttribute('aria-pressed', String(isPassword));
+        toggleBtn.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+        toggleIcon.textContent = isPassword ? 'visibility_off' : 'visibility';
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        let valid = true;
+
+        if (!nameInput.value.trim()) {
+          setFieldError(nameInput, nameError, 'Enter your full name.');
+          valid = false;
+        } else {
+          setFieldError(nameInput, nameError, '');
+        }
+
+        if (!emailInput.value.trim() || !emailInput.value.includes('@')) {
+          setFieldError(emailInput, emailError, 'Enter a valid email address.');
+          valid = false;
+        } else {
+          setFieldError(emailInput, emailError, '');
+        }
+
+        if (!passwordInput.value || passwordInput.value.length < 8) {
+          setFieldError(passwordInput, passwordError, 'Choose a password of at least 8 characters.');
+          valid = false;
+        } else {
+          setFieldError(passwordInput, passwordError, '');
+        }
+
+        if (currentRole === 'vendor') {
+          if (!storeNameInput.value.trim()) {
+            setFieldError(storeNameInput, storeNameError, 'Enter a name for your shopfront.');
+            valid = false;
+          } else {
+            setFieldError(storeNameInput, storeNameError, '');
+          }
+        }
+
+        if (valid) {
+          if (currentRole === 'vendor') {
+            showToast('Created vendor account for ' + storeNameInput.value.trim());
+          } else {
+            showToast('Created shopper account for ' + nameInput.value.trim());
+          }
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>

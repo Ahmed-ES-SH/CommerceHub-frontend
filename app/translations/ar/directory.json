@@ -1,0 +1,36 @@
+{
+  "home": {
+    "title": "كل واجهات الشارع",
+    "lede": "يختار كل متجر لونه وخطّه وشعاره، ويراجع فريق CommerceHub كل متجر قبل أن يبدأ البيع.",
+    "seeAll": "اعرض كل المتاجر"
+  },
+  "page": {
+    "metaTitle": "كل المتاجر في CommerceHub",
+    "title": "كل متاجر الشارع",
+    "lede": "يختار كل متجر لونه وخطّه وشعاره، ويراجع فريق CommerceHub كل متجر قبل أن يبدأ البيع."
+  },
+  "filter": {
+    "label": "صفِّ المتاجر حسب الفئة",
+    "all": "كل المتاجر",
+    "inCategory": {
+      "zero": "لا متجر من أصل {total} في فئة {category}",
+      "one": "متجر واحد من أصل {total} في فئة {category}",
+      "two": "متجران من أصل {total} في فئة {category}",
+      "few": "{count} متاجر من أصل {total} في فئة {category}",
+      "many": "{count} متجرًا من أصل {total} في فئة {category}",
+      "other": "{count} متجر من أصل {total} في فئة {category}"
+    }
+  },
+  "empty": {
+    "title": "لا متجر في فئة {category} بعد",
+    "unknown": "لا متاجر في هذه الفئة",
+    "body": "اختر فئة أخرى، أو اعرض كل متاجر الشارع.",
+    "clear": "اعرض كل المتاجر"
+  },
+  "pagination": {
+    "label": "صفحات المتاجر",
+    "previous": "الصفحة السابقة",
+    "next": "الصفحة التالية",
+    "status": "الصفحة {page} من {total}"
+  }
+}

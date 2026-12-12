@@ -1,0 +1,76 @@
+{
+  "hero": {
+    "titleLine1": "Search the",
+    "titleLine2": "whole street",
+    "lede": "Every store on CommerceHub keeps its own front, its own type and its own checkout. Search them all at once, then look in any window.",
+    "searchLabel": "Search all stores",
+    "placeholder": "Mugs, tea, wool, plants…",
+    "submit": "Search all stores",
+    "try": "Try",
+    "chips": {
+      "mug": "mug",
+      "tea": "tea",
+      "wool": "wool",
+      "plant": "plant"
+    }
+  },
+  "featured": {
+    "title": "Featured this week",
+    "lede": "Picked by the CommerceHub team from store nominations. The tag on each product is the store that sells it.",
+    "resultsTitle": "Everything matching {term}",
+    "resultsLede": "{products} from {stores}. The tag on each product is the store that sells it.",
+    "emptyTitle": "No store sells that yet",
+    "emptyBody": "Check the spelling, or try a broader word like “mug” or “tea”.",
+    "clear": "Clear search",
+    "seeEvery": "See every match"
+  },
+  "cart": {
+    "title": "Your cart, packed by store",
+    "lede": "Every store on CommerceHub is its own business, so every order belongs to one store.",
+    "steps": {
+      "add": {
+        "title": "Add from any store",
+        "body": "One account, signed in or not. Fill your cart from as many stores as you like."
+      },
+      "pack": {
+        "title": "Each store packs its own bag",
+        "body": "Every bag has its own subtotal, shipping and checkout. Prices show excl. tax until checkout."
+      },
+      "checkout": {
+        "title": "Check out one bag at a time",
+        "body": "Paying one store leaves the other bags in your cart, ready when you are."
+      }
+    }
+  },
+  "studio": {
+    "title": "Letter your own front",
+    "lede": "Any CommerceHub account can open one store. Choose your color and type, build a landing page from ready sections, and roll up your shutter once the team approves it.",
+    "facts": {
+      "type": "Your color and type on everything that carries your name",
+      "stock": "Stock is held the moment a customer checks out, so you never oversell",
+      "payout": "Each sale is ready to pay out 7 days after it clears"
+    },
+    "openStore": "Open a store",
+    "nameLabel": "Store name",
+    "defaultName": "Your Store",
+    "color": "Color",
+    "type": "Type",
+    "openingSoon": "Opening soon",
+    "swatches": {
+      "paprika": "Paprika",
+      "teal": "Teal",
+      "violet": "Violet",
+      "blush": "Blush",
+      "sage": "Sage",
+      "navy": "Navy",
+      "mustard": "Mustard"
+    },
+    "faces": {
+      "condensed": "Condensed",
+      "serif": "Serif",
+      "typewriter": "Typewriter",
+      "rounded": "Rounded",
+      "pixel": "Pixel"
+    }
+  }
+}

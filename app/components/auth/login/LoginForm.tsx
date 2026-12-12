@@ -1,0 +1,124 @@
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
+import AuthError from "@/app/components/auth/shared/AuthError";
+import AuthField from "@/app/components/auth/shared/AuthField";
+import PasswordField from "@/app/components/auth/shared/PasswordField";
+import LoginDemoButton from "@/app/components/auth/login/LoginDemoButton";
+import LoginDemoDialog from "@/app/components/auth/login/LoginDemoDialog";
+import PillButton from "@/app/components/global/PillButton";
+import { formatMessage } from "@/app/helpers/global/formatMessage";
+import { isolate } from "@/app/helpers/global/isolate";
+import { useLocale } from "@/app/hooks/global/useLocale";
+import type { SignInForm } from "@/app/hooks/global/useSignInForm";
+import { useTranslation } from "@/app/hooks/global/useTranslations";
+
+const TITLE_ID = "login-form-title";
+const DEMO_HASH = "#demo-accounts";
+
+type LoginFormProps = { form: SignInForm };
+
+/*
+  The form panel: "Sign in", the email and password fields, the remember-me
+  checkbox and the forgot link in one row, then the one marigold action
+  (DESIGN.md, Market Light Rule) with the polite demo status line under it.
+  Field errors sit under their fields; a wrong email or password is one
+  form-level alert above the button. The demo accounts open in a dialog
+  from the dashed pill below the action.
+*/
+export default function LoginForm({ form }: LoginFormProps) {
+  const locale = useLocale();
+  const t = useTranslation("auth.login");
+  const fields = useTranslation("auth.fields");
+  const roles = useTranslation("auth.demo.roles");
+  // A link to #demo-accounts opens the accounts on load. The hash is only
+  // read on the client, and it never changes the markup, so hydration matches.
+  const [demoOpen, setDemoOpen] = useState(
+    () => typeof window !== "undefined" && window.location.hash === DEMO_HASH,
+  );
+  const { errors, pending, emailRef, passwordRef, submitRef } = form;
+
+  const emailError =
+    errors.email && formatMessage(fields.errors[errors.email], { example: isolate("name@example.com") });
+
+  return (
+    <div className="p-6 sm:p-8 lg:p-10">
+      <h2 id={TITLE_ID} className="text-headline">
+        {t.title}
+      </h2>
+      <p className="mt-3 mb-7 max-w-[46ch] text-dusk-ink">{t.formHint}</p>
+
+      <form noValidate aria-labelledby={TITLE_ID} aria-busy={pending} onSubmit={form.submit} className="grid gap-6">
+        <AuthField
+          ref={emailRef}
+          id="login-email"
+          name="email"
+          type="email"
+          dir="ltr"
+          inputMode="email"
+          autoComplete="email"
+          autoCapitalize="none"
+          spellCheck={false}
+          label={fields.email}
+          value={form.email}
+          readOnly={pending}
+          onChange={(event) => form.changeEmail(event.target.value)}
+          error={emailError}
+        />
+        <PasswordField
+          ref={passwordRef}
+          id="login-password"
+          name="password"
+          autoComplete="current-password"
+          label={fields.password}
+          value={form.password}
+          readOnly={pending}
+          onChange={(event) => form.changePassword(event.target.value)}
+          error={errors.password && fields.errors[errors.password]}
+        />
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+          <label
+            htmlFor="login-remember"
+            className="inline-flex cursor-pointer items-center gap-2.5 text-[0.92rem] text-dusk-ink"
+          >
+            <input
+              id="login-remember"
+              name="remember"
+              type="checkbox"
+              checked={form.remember}
+              onChange={(event) => form.changeRemember(event.target.checked)}
+              className="size-[18px] cursor-pointer rounded-[4px] border-[1.5px] border-dusk-ink accent-awning-cobalt"
+            />
+            {t.remember}
+          </label>
+          <Link
+            href={`/${locale}/forgot-password`}
+            className="text-[0.88rem] font-semibold text-awning-cobalt underline underline-offset-2 hover:text-awning-cobalt-deep"
+          >
+            {t.forgot}
+          </Link>
+        </div>
+        <div role="alert">{form.wrongCredentials && <AuthError>{t.errors.wrong}</AuthError>}</div>
+        <div className="grid gap-3">
+          <PillButton ref={submitRef} type="submit" variant="accent" className="w-full">
+            {pending ? t.pending : t.submit}
+          </PillButton>
+          <p role="status" className="m-0 min-h-[1.55em] text-[0.92rem] text-dusk-ink">
+            {form.filledRole && roles[form.filledRole].filled}
+          </p>
+        </div>
+        <LoginDemoButton onClick={() => setDemoOpen(true)} />
+      </form>
+
+      <p className="mt-6 border-t border-kerb-line pt-5 text-[0.95rem]">
+        {t.noAccount}{" "}
+        <Link href={`/${locale}/register`} className="font-bold text-awning-cobalt underline underline-offset-4">
+          {t.register}
+        </Link>
+      </p>
+
+      <LoginDemoDialog open={demoOpen} onOpenChange={setDemoOpen} onUse={form.fill} />
+    </div>
+  );
+}

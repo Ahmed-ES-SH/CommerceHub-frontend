@@ -1,0 +1,84 @@
+{
+  "header": {
+    "skip": "انتقل إلى المحتوى",
+    "home": "الصفحة الرئيسية في CommerceHub",
+    "nav": "القائمة الرئيسية",
+    "featured": "المختارات",
+    "stores": "المتاجر",
+    "sell": "بِع على CommerceHub",
+    "signIn": "تسجيل الدخول",
+    "cart": "السلة",
+    "cartLabel": "السلة، فيها {items}"
+  },
+  "language": {
+    "label": "اللغة",
+    "switchTo": "اعرض هذه الصفحة {language}",
+    "in": {
+      "en": "بالإنجليزية",
+      "ar": "بالعربية"
+    },
+    "names": {
+      "en": "EN",
+      "ar": "عربي"
+    }
+  },
+  "footer": {
+    "disclosure": "CommerceHub مشروع تجريبي ضمن معرض أعمال. يعمل الدفع في وضع الاختبار من Stripe، وتعود البيانات التجريبية إلى حالتها الأولى كل ليلة.",
+    "nav": "روابط التذييل",
+    "demoAccounts": "حسابات تجريبية",
+    "howBuilt": "كيف بُني",
+    "openStore": "افتح متجرك"
+  },
+  "toast": {
+    "viewCart": "اعرض السلة",
+    "added": "أضفنا {product} إلى كيس {store}",
+    "checkoutOne": "ستدفع لمتجر {store} وحده، وتبقى أكياسك الأخرى في سلتك."
+  },
+  "price": {
+    "exclTax": "غير شامل الضريبة",
+    "was": "السعر السابق {amount}"
+  },
+  "product": {
+    "add": "أضِف",
+    "addLabel": "أضِف {product} إلى كيس {store}",
+    "soldOut": "نفدت الكمية"
+  },
+  "cart": {
+    "items": {
+      "zero": "لا قطع",
+      "one": "قطعة واحدة",
+      "two": "قطعتان",
+      "few": "{count} قطع",
+      "many": "{count} قطعة",
+      "other": "{count} قطعة"
+    },
+    "checkout": "ادفع",
+    "checkoutLabel": "ادفع لمتجر {store}",
+    "subtotal": "{amount} غير شامل الضريبة",
+    "empty": "سلتك فارغة. أضِف أي منتج، وسيجهّز متجره كيسًا له هنا.",
+    "bagsLabel": "سلتك، كيس لكل متجر"
+  },
+  "store": {
+    "products": {
+      "zero": "لا منتجات",
+      "one": "منتج واحد",
+      "two": "منتجان",
+      "few": "{count} منتجات",
+      "many": "{count} منتجًا",
+      "other": "{count} منتج"
+    },
+    "stores": {
+      "zero": "لا متاجر",
+      "one": "متجر واحد",
+      "two": "متجران",
+      "few": "{count} متاجر",
+      "many": "{count} متجرًا",
+      "other": "{count} متجر"
+    },
+    "visit": "زُر",
+    "visitLabel": "زُر {store}"
+  },
+  "search": {
+    "quote": "«{term}»"
+  }
+}

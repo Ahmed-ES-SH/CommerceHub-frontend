@@ -1,0 +1,32 @@
+{
+  "home": {
+    "title": "Every front on the street",
+    "lede": "Each store sets its own color, type and logo. The CommerceHub team reviews every store before it can sell.",
+    "seeAll": "See all stores"
+  },
+  "page": {
+    "metaTitle": "Every store on CommerceHub",
+    "title": "Every store on the street",
+    "lede": "Each store sets its own color, type and logo. The CommerceHub team reviews every store before it can sell."
+  },
+  "filter": {
+    "label": "Filter stores by category",
+    "all": "All stores",
+    "inCategory": {
+      "one": "{count} of {total} stores is in {category}",
+      "other": "{count} of {total} stores are in {category}"
+    }
+  },
+  "empty": {
+    "title": "No store is in {category} yet",
+    "unknown": "No stores in that category",
+    "body": "Pick another category, or see every store on the street.",
+    "clear": "Show all stores"
+  },
+  "pagination": {
+    "label": "Store pages",
+    "previous": "Previous page",
+    "next": "Next page",
+    "status": "Page {page} of {total}"
+  }
+}
