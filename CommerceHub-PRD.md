@@ -1,11 +1,12 @@
 # CommerceHub — Product Requirements Document (PRD)
 
-> **Status:** Draft v3 for review · **Date:** 2026-12-10 · **Owner:** ahmed
+> **Status:** Draft v4 for review · **Date:** 2026-12-12 · **Owner:** ahmed
 > **Phase:** Design (no application code yet; Laravel skeleton only)
 > **Source documents:** `CommerceHub-Project-Spec-v3.md` (the spec), `backend/specs/001-commercehub-platform/spec.md` (the feature spec) and `CommerceHub-schema-v6.sql` (source of truth for the data model). Old versions are in `docs/archive/`.
 > **How this relates to the spec:** this PRD says *what* CommerceHub must do and *why*, and how we will know it works. The spec says *how*. Where the spec already defines a rule, this PRD links to the section (for example "spec §10.3") instead of repeating it. If the two ever disagree, the spec and schema v6 win until this PRD is updated.
 > **Payments model (owner decision 2026-12-09, closes OQ-10):** CommerceHub is a portfolio project, so it does **not** use Stripe Connect. Every payment goes to one platform Stripe account in test mode. Each store's share (order total minus the platform fee) is kept in an append-only vendor ledger, becomes available after a 7-day hold, and is paid out by an admin as a recorded payout. Draft v2 of this PRD describes that model throughout. Spec v3 §12 (Connect onboarding, destination charges, transfer reversal) is superseded by `backend/specs/001-commercehub-platform/spec.md` FR-010 and schema v6.
 > **Languages (owner decision 2026-12-10):** the interface ships in **Arabic and English**, with Arabic right-to-left and the locale in every URL (`/ar/...`, `/en/...`). The spec and schema v6 assume English only; where they disagree on language, this PRD wins until they are updated. OQ-16 to OQ-19 were closed the same day. Two of those decisions need schema changes not yet in schema v6: `users.locale` (`ar`/`en`, OQ-17) and `categories.name_ar` / `name_en` replacing `categories.name` (OQ-18). OQ-20 is still open.
+> **Screen decisions (2026-12-12):** designing the screens raised questions that the spec and this PRD left open. They are answered in OQ-21 to OQ-35 and written into the stories below. Where spec v3 says something else (for example §4.4, §5.2 or §10.4), this PRD wins until the spec is updated. No schema change is needed.
 
 ---
 
@@ -137,9 +138,10 @@ Priorities follow spec §18. Items marked *(guess)* are defaults from spec §17.
 
 | Area | Included | Spec |
 |---|---|---|
-| Landing page builder | Section editing, reorder, draft/publish, theme | §5.2 |
+| Landing page builder | Section editing (eight section types), reorder, draft/publish, theme | §5.2, OQ-27 |
 | Coupons | Per-store fixed/percentage coupons, once per customer | §11 |
 | Cancellation | Cancel paid, unfulfilled order with full refund and a ledger refund debit | §10.4, FR-010 |
+| Account | Password reset by email, optional email confirmation, account settings (name, email, password), deleting an unused store | OQ-24, OQ-26 |
 | Featured products | Vendor nomination, admin moderation and direct featuring | §4.2 |
 | Order history | Customer order list and detail | §18.2 |
 | Stats | Vendor store stats; platform stats with gross commission | §4.4, §5.3 |
@@ -194,7 +196,7 @@ These are the end-to-end flows that must work in the deployed demo. Each maps to
 1. Sara reviews the queue of pending stores, oldest submission first, and approves or rejects with a reason.
 2. She approves vendor nominations for the home page's featured products.
 3. She sees an open alert: an auto-refund for a payment that arrived after the order expired. She checks the order timeline and marks the alert resolved with a note.
-4. She suspends a store. Its storefront shows "Store unavailable", pending orders expire, and paid orders can still be fulfilled or cancelled.
+4. She suspends a store. Its storefront shows "Store unavailable", pending orders expire, and paid orders can still be fulfilled by the seller, or cancelled by the customer or an admin.
 5. She records a payout for a store, up to its available balance. A larger amount is refused.
 
 ### 5.4 Arabic shopper: the same journey, right-to-left
@@ -226,6 +228,7 @@ Format: **ID — As a … I want … so that …**, then acceptance criteria (AC
 - AC3: Tokens expire after 7 days.
 - AC4: Auth endpoints are rate-limited per client IP (forwarded via the BFF, spec §15.2).
 - AC5: Email verification is not required to purchase (spec §2.4).
+- AC6: After registration the platform emails a 6-digit code that works for 15 minutes. Confirming the address is optional and blocks nothing: buying and selling work without it (OQ-26).
 
 **US-AUTH-02 [P0] — As a user, I want one account to act as customer, vendor and (if granted) admin, so that I do not juggle logins.**
 - AC1: Every authenticated user can shop; owning a store unlocks `/vendor`; `is_platform_admin` unlocks `/admin`.
@@ -234,6 +237,17 @@ Format: **ID — As a … I want … so that …**, then acceptance criteria (AC
 **US-AUTH-03 [P0] — As a user returning from login, I want to land where I was going, safely.**
 - AC1: `redirect` accepts only relative paths starting with `/` and not `//`; anything else falls back to `/` (spec §7.1).
 
+**US-AUTH-04 [P1] — As a user who forgot my password, I want to set a new one from an email link.**
+- AC1: Asking for a link always gives the same answer, so nobody can learn whether an email has an account.
+- AC2: The link works once and for 30 minutes. An expired or used link offers a new one.
+- AC3: Setting a new password signs out every device.
+- AC4: Demo accounts get no link, and their password cannot be changed this way.
+
+**US-AUTH-05 [P1] — As a user, I want to change my name, email and password.**
+- AC1: A new email or password needs the current password. Changing only the name does not.
+- AC2: A new email works for signing in at once, counts as not confirmed, and gets a new code (US-AUTH-01 AC6). Nothing is blocked until it is confirmed.
+- AC3: A password change signs out every other device. The one in use stays signed in.
+
 ### 6.2 Store lifecycle
 
 **US-STORE-01 [P0] — As a user, I want to create a store so that I can start selling.**
@@ -241,28 +255,35 @@ Format: **ID — As a … I want … so that …**, then acceptance criteria (AC
 - AC2: A new store is `pending`, has `submitted_at` set, and a `store_status_history` row `NULL → pending` with actor `vendor`.
 - AC3: Store slug is unique and URL-safe (schema check).
 - AC4: Store creation is rate-limited.
+- AC5: The store name has at most 20 characters, and the description is required (OQ-25).
+- AC6: The web address (slug) cannot be changed after creation.
 
 **US-STORE-02 [P0] — As an admin, I want a review queue so that I can approve or reject new stores.**
 - AC1: The queue lists `pending` stores ordered by `submitted_at`.
 - AC2: Approve sets `active`; reject sets `rejected` and requires a reason. Both set `reviewed_at`/`reviewed_by` and write exactly one history row in the same transaction (spec §2.2.1).
 - AC3: An illegal transition (for example `rejected → active`) is rejected by both the app and the DB check.
 - AC4: The vendor receives an approval or rejection email [P1 emails].
+- AC5: If the vendor changed the store after the admin opened it, approving or rejecting is refused, and the admin reads the new version first (OQ-25).
 
 **US-STORE-03 [P0] — As a rejected vendor, I want to see why and resubmit after fixing it.**
 - AC1: The dashboard banner shows the latest `rejection_reason` with an "edit & resubmit" action.
 - AC2: Resubmitting moves `rejected → pending` and resets `submitted_at`.
 - AC3: Resubmission is limited (default guess: 3 per 24 h, counted from history rows); over the limit returns `429`.
+- AC4: A vendor can edit the store while it is pending or rejected, and can add products and a logo. Editing an active store needs no new review.
 
 **US-STORE-04 [P0] — As an admin, I want to suspend and reactivate a store without harming customers who already paid.**
 - AC1: Suspension behaves exactly as spec §2.3: storefront shows "Store unavailable"; products leave search, featured and directory; pending orders expire with reason `STORE_SUSPENDED` after their Stripe session is expired; carts are kept but checkout is blocked.
 - AC2: The suspended vendor's dashboard is read-only except fulfillment updates on existing orders (`EnsureStoreWritable`).
-- AC3: Customer and admin can still cancel paid, unfulfilled orders of a suspended store.
+- AC3: Customer and admin can still cancel paid, unfulfilled orders of a suspended store. The suspended vendor cannot.
 - AC4: Suspension and reactivation trigger storefront revalidation.
+- AC5: Suspending requires a reason, and the vendor's dashboard shows it. No email is sent for a suspension or reactivation.
+- AC6: A suspended store can still be paid out; only the available balance decides (US-STORE-07 AC1).
+- AC7: Shoppers read that the store is "unavailable", never that it is suspended.
 
 **US-STORE-05 [P0] — As a vendor, I want to see my balance so that I know what I have earned and what has been paid out.**
 - AC1: Every payment goes to the platform's single Stripe account; a store needs no payment setup to sell, and CommerceHub never collects bank details.
 - AC2: When a verified payment confirms an order, exactly one `sale_credit` (order total minus platform fee) is written, available 7 days later; a duplicate webhook writes nothing.
-- AC3: A full refund of a credited order writes exactly one `refund_debit` that reverses the credit, available at the later of the refund time and the credit's `available_at`: a refund inside the hold reduces pending, a refund after the hold reduces available. If the credit was already paid out, the available balance goes negative and later credits net it off (OQ-15).
+- AC3: Cancelling a credited order writes exactly one `refund_debit` that reverses the credit, in the same transaction as the cancellation (OQ-21). The result of the customer's refund does not change it. It is available at the later of the cancellation time and the credit's `available_at`: a cancellation inside the hold reduces pending, one after the hold reduces available. If the credit was already paid out, the available balance goes negative and later credits net it off (OQ-15).
 - AC4: The balance page shows pending (not yet available) and available balance, and the ledger entries with their order or payout. A new store shows zero and zero. A negative available balance is shown as an amount owed, with the refunds that caused it.
 - AC5: The store appears in search, directory and checkout only when `Store::canSell()` (`status = active`) is true.
 - AC6: Another store's ledger returns `404`.
@@ -278,6 +299,12 @@ Format: **ID — As a … I want … so that …**, then acceptance criteria (AC
 - AC2: Recording writes one `vendor_payouts` row (amount, reference, note, admin, time) and one `payout_debit` ledger entry in the same transaction.
 - AC3: Admins can list payouts per store.
 - AC4: The demo admin cannot record payouts (`403 DEMO_READ_ONLY`).
+- AC5: The vendor can read the payout's reference and note, so the form calls the field "Note for the store". The same reference can be used for several payouts.
+
+**US-STORE-08 [P1] — As a vendor, I want to delete a store I never used.**
+- AC1: A store can be deleted only when it has no orders, payouts or ledger entries; otherwise the API refuses and nothing changes.
+- AC2: Deleting also removes its products, images, landing page, coupons and subscribers. The web address is free again, and the user can create a new store.
+- AC3: The demo vendor (US-DEMO-03 AC2) and a suspended vendor cannot delete their store.
 
 ### 6.3 Catalog
 
@@ -286,11 +313,14 @@ Format: **ID — As a … I want … so that …**, then acceptance criteria (AC
 - AC2: Duplicate option combinations on the same product are rejected; SKU is unique per store.
 - AC3: Compare-at price, if set, must be greater than price; prices are integer cents ≥ 0.
 - AC4: Each product belongs to one global category; vendors cannot create categories.
+- AC5: A product has at most 3 kinds of options (for example size and color) and 50 variants (OQ-28).
+- AC6: A product can go on sale without a photo; the form recommends one.
 
 **US-CAT-02 [P0] — As a vendor, I want to upload product images safely.**
 - AC1: Max 5 MB, MIME verified from content, EXIF stripped, re-encoded to WebP at 400/800/1600 px, random UUID key (spec §6.1).
 - AC2: A wrong type, oversize file or spoofed extension is rejected with a validation error.
 - AC3: The API does not accept `variant_id` on images in the MVP.
+- AC4: A product has at most 8 images.
 
 **US-CAT-03 [P0] — As a vendor, I want to adjust stock and archive products without breaking past orders.**
 - AC1: Every stock adjustment writes an `adjustment` inventory movement.
@@ -300,6 +330,7 @@ Format: **ID — As a … I want … so that …**, then acceptance criteria (AC
 **US-CAT-04 [P0] — As an admin, I want to manage global categories (max 2 levels).**
 - AC1: A category can have a parent; a third level is rejected by the DB.
 - AC2: Every category has an Arabic and an English name, both required; the platform shows the one for the visitor's language (OQ-18).
+- AC3: An unused category can be deleted. A used one can only be hidden. A new category goes to the end of its level (OQ-29).
 
 ### 6.4 Discovery and storefront
 
@@ -321,14 +352,19 @@ Format: **ID — As a … I want … so that …**, then acceptance criteria (AC
 ### 6.5 Landing page builder
 
 **US-PAGE-01 [P0 render / P1 builder] — As a vendor, I want to build my landing page from ready-made sections so that it looks branded without coding.**
-- AC1: Available sections: Hero, Featured Products, Categories Grid, Banner, Text + Image, FAQ, Newsletter CTA.
+- AC1: Available sections: Hero, Featured Products, All Products, Categories Grid, Banner, Text + Image, FAQ, Newsletter CTA. Text + Image works without a photo (OQ-27).
 - AC2: I can add, remove, reorder and edit sections; edits save to the draft only.
 - AC3: Publishing copies the draft to `published_sections` and revalidates **only my store's** pages.
 - AC4: Section props that fail the per-type schema are rejected by the API (not only by the form).
 - AC5: There is no way to enter custom HTML or CSS; text is always rendered escaped.
+- AC6: All Products shows everything the store sells. A tile of the Categories Grid filters it on the same page.
+- AC7: Photos in sections are photos of the store's own products; there is no separate upload.
+- AC8: The draft saves itself shortly after a change.
+- AC9: A new store starts with a Hero and an All Products section, so its page is never empty.
 
 **US-PAGE-02 [P1] — As a vendor, I want to set a primary color and font.**
 - AC1: Color must be `#RRGGBB`; font must come from the allowed list.
+- AC2: Text on the store color must reach a contrast of 4.5:1. A color that allows neither white nor dark text at that contrast is shown slightly darker.
 
 ### 6.6 Cart
 
@@ -386,8 +422,10 @@ Format: **ID — As a … I want … so that …**, then acceptance criteria (AC
 **US-ORD-03 [P1] — As a customer, vendor or admin, I want to cancel a paid order that has not been fulfilled.**
 - AC1: Allowed only when `payment_status = paid` and `fulfillment_status = unfulfilled`.
 - AC2: In one transaction: `cancelled`, `refund_pending`, restock exactly once, history with the matching reason (`CUSTOMER_CANCELLED`, `VENDOR_CANCELLED`, `ADMIN_CANCELLED`).
-- AC3: A queued job refunds the full amount on the platform account (idempotency key `refund-order-{id}`); the refund webhook sets `refunded` or `refund_failed` (+ admin alert). The order's ledger gets exactly one `refund_debit`.
+- AC3: A queued job refunds the full amount on the platform account (idempotency key `refund-order-{id}`); the refund webhook sets `refunded` or `refund_failed` (+ admin alert). `refund_failed` is final: the admin repays the customer outside the platform and resolves the alert with a note (OQ-22).
 - AC4: The coupon is not restored.
+- AC5: The order's ledger gets exactly one `refund_debit`, written in the transaction of AC2 (US-STORE-05 AC3, OQ-21).
+- AC6: A suspended vendor cannot cancel (US-STORE-04 AC3).
 
 **US-ORD-04 [P1] — As a customer, I want an order history page.**
 - AC1: Lists my orders across all stores, newest first, with store name, number (`CH-000123`), totals and all three statuses.
@@ -397,6 +435,7 @@ Format: **ID — As a … I want … so that …**, then acceptance criteria (AC
 **US-CPN-01 [P1] — As a vendor, I want to create coupons for my store.**
 - AC1: Fixed (cents) or percentage (1–10000 bps); code stored upper-case and unique per store; optional min subtotal, date window, usage limit, active flag.
 - AC2: A coupon from another store can never apply (composite FK).
+- AC3: Dates are chosen in the time zone of the vendor's browser and stored in UTC. The whole end date counts. There is no maximum discount setting; a discount never exceeds the subtotal (OQ-30).
 
 **US-CPN-02 [P1] — As a shopper, I want to use a coupon once.**
 - AC1: A second paid or pending use by the same customer is rejected.
@@ -428,6 +467,7 @@ Format: **ID — As a … I want … so that …**, then acceptance criteria (AC
 
 **US-NEWS-02 [P1] — As a subscriber, I want to unsubscribe with one click from a link.**
 - AC1: Signed URL; GET shows a confirmation, POST unsubscribes; tampered signature is rejected; unknown address still returns success.
+- AC2: Unsubscribing also works for a suspended or deleted store. It is rate-limited to 20 per hour per IP (OQ-31).
 
 **US-NEWS-03 [P1] — As a vendor, I want to list and export my subscribers.**
 - AC1: Only my store's active subscribers; CSV includes an `unsubscribe_url` column; another store's list returns `404`.
@@ -436,9 +476,11 @@ Format: **ID — As a … I want … so that …**, then acceptance criteria (AC
 
 **US-STAT-01 [P1] — As a vendor, I want basic store stats.**
 - AC1: Revenue, orders by status, best sellers, low stock.
+- AC2: Revenue counts confirmed orders, so a cancelled order never counts.
 
 **US-STAT-02 [P1] — As an admin, I want platform stats.**
 - AC1: Sales volume, top stores, and commission earned, labeled as **gross** (before Stripe processing fees, net of commission returned by refunds).
+- AC2: Sales volume is the total of all paid orders with shipping and tax. Sales volume and commission leave out an order as soon as it is cancelled, even if its refund is still pending or failed (OQ-32). The page shows all time.
 
 ### 6.13 Demo mode
 
@@ -448,10 +490,12 @@ Format: **ID — As a … I want … so that …**, then acceptance criteria (AC
 
 **US-DEMO-02 [P0] — As a reviewer using the demo admin, I want to see every action without breaking anything.**
 - AC1: All buttons visible; every mutating admin request returns `403 DEMO_READ_ONLY`; the UI shows a toast and a persistent banner.
+- AC2: The API hides names, emails and addresses of real people from the demo admin and the demo vendor, also in search and in the subscriber export. People from the seed data stay visible (OQ-23).
 
 **US-DEMO-03 [P0] — As the platform owner, I want demo data reset nightly.**
 - AC1: The reset follows spec §3.2 (pause workers, drop stale jobs, restore in one transaction, resume, revalidate).
 - AC2: Demo vendor and customer cannot change email/password or delete the store.
+- AC3: In production, no email is sent to demo accounts or seeded people.
 
 ### 6.14 Languages
 
@@ -483,6 +527,8 @@ Format: **ID — As a … I want … so that …**, then acceptance criteria (AC
 **US-I18N-06 [P1] — As a customer or vendor, I want emails in my language.**
 - AC1: Order confirmation, cancellation/refund and store approval/rejection emails are sent in the recipient's language, right-to-left for Arabic.
 - AC2: The recipient's language is `users.locale`, updated whenever a logged-in user uses or switches a locale; it defaults to the locale they registered in (OQ-17).
+- AC3: A refunded order gets one email, sent when Stripe confirms the refund. If the refund fails, the customer gets one email saying that it is delayed (OQ-33).
+- AC4: The password reset and confirmation code emails use the language of the page they were asked for on.
 
 ---
 
@@ -495,14 +541,16 @@ Module names match the Laravel domains in spec §14.3. Each requirement is testa
 | **Identity** | FR-ID-1 | BFF login, register, logout; httpOnly cookie; token never exposed to JS | P0 | §15.2 |
 | | FR-ID-2 | Roles derived from data (`stores.owner_id`, `is_platform_admin`), no roles table | P0 | §2.1 |
 | | FR-ID-3 | Demo flags and `demo_role`; demo restrictions middleware for vendor/customer; `BlockDemoMutations` for admin | P0 | §3.1, §3.3 |
+| | FR-ID-4 | Password reset (30-minute, single-use link), optional email confirmation by code, profile changes with the current password, other sessions ended on a password change | P1 | OQ-26 |
 | **Stores** | FR-ST-1 | Create store (one per user), pending on creation | P0 | §2.2 |
 | | FR-ST-2 | Single `ChangeStoreStatus` action, the only code path that changes `stores.status`, always with a history row in the same transaction | P0 | §2.2.1 |
 | | FR-ST-3 | `Store::canSell()` as the single sellability rule used by search, storefront, cart preview, checkout and newsletter | P0 | §2.2.1 |
 | | FR-ST-4 | Suspended store behaviour and `EnsureStoreWritable` | P0 | §2.3 |
 | | FR-ST-5 | Logo upload pipeline | P0 *(guess)* | §6.1.1 |
-| | FR-ST-6 | Vendor ledger (sale credit, refund debit, payout debit, 7-day hold), vendor balance page, admin payouts that never exceed the available balance | P0 | FR-010, schema v6 |
+| | FR-ST-6 | Vendor ledger (sale credit, refund debit written at cancellation, payout debit, 7-day hold), vendor balance page, admin payouts that never exceed the available balance | P0 | FR-010, schema v6 |
+| | FR-ST-7 | Delete a store without orders, payouts or ledger entries | P1 | OQ-24 |
 | **StorePages** | FR-SP-1 | Render published sections via a frontend section registry | P0 | §5.2 |
-| | FR-SP-2 | Draft editing, reorder, publish; per-type Zod + Laravel validation; `schema_version` | P1 | §5.2 |
+| | FR-SP-2 | Draft editing, reorder, publish; eight section types; per-type Zod + Laravel validation; `schema_version` | P1 | §5.2 |
 | | FR-SP-3 | Theme (color, font) | P1 | §5.2 |
 | **Catalog** | FR-CA-1 | Product and variant CRUD; archive instead of delete | P0 | §5.3, §6 |
 | | FR-CA-2 | Image upload and processing; custom `next/image` loader | P0 | §6.1 |
@@ -519,10 +567,10 @@ Module names match the Laravel domains in spec §14.3. Each requirement is testa
 | **Orders** | FR-OR-1 | Three-axis state machine enforced in app and DB; history with actor and reason | P0 | §10.1 |
 | | FR-OR-2 | Unpaid endings → `expired` | P0 | §10.2 |
 | | FR-OR-3 | Fulfillment updates by vendor | P0 | §10.1 |
-| | FR-OR-4 | Cancellation after payment with full refund | P1 | §10.4 |
+| | FR-OR-4 | Cancellation after payment with full refund and the ledger refund debit in the same transaction | P1 | §10.4, OQ-21 |
 | | FR-OR-5 | Auto-refund path (`AMOUNT_MISMATCH`, `ORDER_NOT_PAYABLE`) | P0 | §10.5 |
 | **Payments** | FR-PA-1 | Webhook endpoint(s) with signature verification, idempotent event log, outcome tracking, live-mode rejection | P0 | §12.2 |
-| | FR-PA-2 | Refund job (`refund-order-{id}`, full refund on the platform account, ledger refund debit) and refund webhooks | P0 (job) | §10.4, §10.5, FR-010 |
+| | FR-PA-2 | Refund job (`refund-order-{id}`, full refund on the platform account) and refund webhooks | P0 (job) | §10.4, §10.5 |
 | **Coupons** | FR-CP-1 | Per-store coupons, once per customer, release on expiry only | P1 | §11 |
 | **Newsletter** | FR-NL-1 | Subscribe, signed unsubscribe, vendor list and CSV export; never sends email | P1 | §5.4 |
 | **Alerts** | FR-AL-1 | Deduplicated alert inbox, raised after commit, resolvable | P0 *(guess)* | §4.5 |
@@ -535,8 +583,9 @@ Module names match the Laravel domains in spec §14.3. Each requirement is testa
 | | FR-I18N-4 | Translated messages for every API error code; Laravel validation messages in the request's language | P0 | FR-API-1 |
 | | FR-I18N-5 | Search matches Arabic text: `pg_trgm` on normalized text, with alef forms (أ إ آ → ا), taa marbuta (ة → ه), alef maqsura (ى → ي) and diacritics normalized on both the stored text and the query | P0 | §4.1, OQ-19 |
 | | FR-I18N-6 | Emails rendered in the recipient's language (`users.locale`) | P1 | §16.4, OQ-17 |
-| **Email** | FR-EM-1 | Order confirmation, cancellation/refund, store approval/rejection | P1 | §16.4 |
+| **Email** | FR-EM-1 | Order confirmation, refund, delayed refund, store approval/rejection, password reset, confirmation code | P1 | §16.4, OQ-33 |
 | **Demo** | FR-DM-1 | Nightly reset job | P0 | §3.2 |
+| | FR-DM-2 | Real people's details hidden from the demo admin and demo vendor by the API | P0 | OQ-23 |
 | **API contract** | FR-API-1 | OpenAPI via Scramble; generated TS types; unified error format with stable codes (`DEMO_READ_ONLY`, `INSUFFICIENT_STOCK`, `STORE_UNAVAILABLE`, `ORDER_ALREADY_PAID`, `PAYMENT_PROVIDER_UNAVAILABLE`, …) | P0 | §14.1, §23 #4 |
 
 ---
@@ -725,7 +774,7 @@ Internal dependencies (sequence matters):
 
 ## 12. Open questions
 
-Items 1–9 come from spec §17.3 and are already written into the spec as defaults so work is not blocked. They need ahmed's confirmation. Items 10–15 were found while writing this PRD; items 16–20 come from the Arabic decision.
+Items 1–9 come from spec §17.3 and are already written into the spec as defaults so work is not blocked. They need ahmed's confirmation. Items 10–15 were found while writing this PRD; items 16–20 come from the Arabic decision. Items 21–35 came up while designing the screens; all are closed.
 
 | # | Question | Current default | Alternatives | Affects |
 |---|---|---|---|---|
@@ -743,12 +792,27 @@ Items 1–9 come from spec §17.3 and are already written into the spec as defau
 | OQ-12 | The spec has no numeric performance or uptime targets. Accept the proposed targets in §8.4 and §9.3? | Proposed in this PRD | Different numbers, or none | §8.4, §9.3 |
 | OQ-13 | The local repo (`backend/`, `Frontend/`, root `Makefile`, `compose.yaml`) differs from the spec's monorepo layout (`apps/api`, `apps/web`, `infra/`, spec §14.2), and the `Makefile` has a `mysql` target while the spec requires PostgreSQL. Which layout and DB should Phase 0 use? | Spec: monorepo + PostgreSQL 15+ | Keep current folders and update spec §14.2 | §14.2, Phase 0 |
 | OQ-14 | Auto-refund (P0) depends on the refund job, which the spec lists with cancellation under P1. Confirm the refund job and refund webhooks are P0 and only the cancel UI is P1 | As stated in §4.2 note | — | §18.1, §18.2 |
-| OQ-15 | A refund debit on an order whose credit was already paid out takes the store's balance below zero. Allowed? | **Closed 2026-12-10:** yes. The available balance may go negative; the refund debit becomes available at the later of the refund time and its credit's `available_at`, later credits net it off, and no payout is possible until the balance is positive again | — | US-STORE-05, US-STORE-07, FR-ST-6, R2 |
+| OQ-15 | A refund debit on an order whose credit was already paid out takes the store's balance below zero. Allowed? | **Closed 2026-12-10:** yes. The available balance may go negative; the refund debit becomes available at the later of the refund time (since OQ-21: the cancellation time) and its credit's `available_at`, later credits net it off, and no payout is possible until the balance is positive again | — | US-STORE-05, US-STORE-07, FR-ST-6, R2 |
 | OQ-16 | Can vendors enter store and product content in both languages? | **Closed 2026-12-10:** no. One version per field, in the language the vendor writes, shown as written in both locales | Optional second language per field (adds `_ar`/`_en` columns or a translations table, schema change) | US-I18N-05, builder, schema v6 |
 | OQ-17 | Which language are emails sent in? | **Closed 2026-12-10:** the language the user last used, stored as `users.locale` (`ar`/`en`; schema change) | Always English; or both languages in one email | US-I18N-06, FR-I18N-6, §16.4 |
 | OQ-18 | Global category names in both languages? | **Closed 2026-12-10:** yes. Admins enter an Arabic and an English name (`name_ar`, `name_en`, both required; schema change) | One name only | US-I18N-05, US-CAT-04, §4.3 |
 | OQ-19 | Arabic search quality | **Closed 2026-12-10:** `pg_trgm` on normalized text (alef forms, taa marbuta, alef maqsura, diacritics) | Full-text search with an Arabic dictionary; or no normalization | FR-I18N-5, FR-CA-4 |
 | OQ-20 | Does Stripe Checkout offer Arabic? | Pass the locale; if Arabic is not offered, the hosted page shows English and our pages before and after it stay Arabic | — | US-CHK-01, §12.1 |
+| OQ-21 | When is the seller's share taken back? | **Closed 2026-12-12:** when a paid order is **cancelled**, in the same transaction, also if the customer's refund fails later. The stock is already back and the seller has earned nothing, so waiting could pay out money that belongs to the customer. This replaces "refund time" in OQ-15 | When the refund succeeds | US-STORE-05, US-ORD-03, FR-010 |
+| OQ-22 | What happens to an order whose refund failed, after the admin fixes it? | **Closed 2026-12-12:** it stays `refund_failed`. The resolved alert with its note is the record | A new status for manual refunds (schema change) | US-ORD-03, US-ALERT-01 |
+| OQ-23 | Do the demo accounts show real people's details? | **Closed 2026-12-12:** no. The API shows a hidden name as `O••• K•••`, a hidden email as `o•••@•••`, and only the city and country of an address. People from the seed data stay visible | Show everything; or delete real orders nightly | US-DEMO-02, FR-DM-2 |
+| OQ-24 | Can a vendor delete their store? | **Closed 2026-12-12:** yes, if it has no orders, payouts or ledger entries. The database already blocks the rest | Never; or close a store with history | US-STORE-08, FR-ST-7 |
+| OQ-25 | Store details: limits, changes and reviews | **Closed 2026-12-12:** name up to 20 characters (DESIGN.md), description required, web address fixed, no new review after an edit, approval refused if the store changed meanwhile, reason required for a suspension | A new review after each change | US-STORE-01 to US-STORE-04 |
+| OQ-26 | Password reset, email confirmation and account changes | **Closed 2026-12-12:** both are in scope, because their pages exist. Reset link 30 minutes, code 15 minutes, confirming optional, other devices signed out after a password change | Require a confirmed email before buying | US-AUTH-01, US-AUTH-04, US-AUTH-05, FR-ID-4 |
+| OQ-27 | Which landing page sections exist? | **Closed 2026-12-12:** the seven of the spec and All Products. Without it, shoppers cannot see everything a store sells. A plain text section is Text + Image without a photo | Only the seven; or a separate text section | US-PAGE-01, FR-SP-2 |
+| OQ-28 | Product limits | **Closed 2026-12-12:** 8 photos, 3 kinds of options, 50 variants. A photo is recommended, not required | Other limits | US-CAT-01, US-CAT-02 |
+| OQ-29 | Categories: deleting, and where a tile leads | **Closed 2026-12-12:** unused ones can be deleted and used ones hidden. A tile filters the products on the store's page; there is no category page inside a store | A category page per store | US-CAT-04, US-PAGE-01 |
+| OQ-30 | How are coupon dates counted? | **Closed 2026-12-12:** in the time zone of the vendor's browser, with the whole end date. No maximum discount | UTC dates; a time zone per store (schema change) | US-CPN-01 |
+| OQ-31 | Does unsubscribing work for a suspended or deleted store? | **Closed 2026-12-12:** yes, always | Show the store as unavailable | US-NEWS-02 |
+| OQ-32 | What do sales volume and commission count? | **Closed 2026-12-12:** paid orders, without cancelled ones whatever their refund status. Sales volume includes shipping and tax | Leave out only refunded orders | US-STAT-01, US-STAT-02 |
+| OQ-33 | How many emails does a cancelled order send? | **Closed 2026-12-12:** one, when the refund is confirmed, or one saying it is delayed when it fails. None for a suspension or reactivation | One at cancellation and one at the refund | US-I18N-06, FR-EM-1 |
+| OQ-34 | Payouts: who reads the note, and can a suspended store be paid? | **Closed 2026-12-12:** the vendor reads the note. A suspended store can be paid out | An admin-only note; payouts blocked while suspended | US-STORE-04, US-STORE-07 |
+| OQ-35 | The footer link "How it's built" and the admin users list | **Closed 2026-12-12:** the link opens the public case study and stays hidden until that is public. The users list stays, read-only | A page inside the site; no users list | §3.4, spec §4.4 |
 
 ---
 
@@ -781,3 +845,4 @@ Items 1–9 come from spec §17.3 and are already written into the spec as defau
 | Draft v1 | 2026-12-09 | First PRD, written from spec v3 (late-payment fix merged) and schema v5 |
 | Draft v2 | 2026-12-10 | Replaced Stripe Connect with the vendor ledger and recorded payouts throughout (OQ-10, schema v6); added US-STORE-07, NFR-DATA-7; added and closed OQ-15 (negative balance allowed); closed OQ-1 and OQ-3 (newsletter: collect and export only, P1); English only, left-to-right |
 | Draft v3 | 2026-12-10 | Arabic and English interface, right-to-left for Arabic, locale in every URL (replaces English only): added G6, E8, the Languages P0 row, journey §5.4, US-I18N-01 to 06, FR-I18N-1 to 6, L12, R12 to R15 and OQ-16 to OQ-20; closed OQ-16 to OQ-19 with their defaults (schema changes: `users.locale`, bilingual category names) |
+| Draft v4 | 2026-12-12 | Answered the questions raised by the screen designs: added and closed OQ-21 to OQ-35; added US-AUTH-04, US-AUTH-05, US-STORE-08, FR-ID-4, FR-ST-7 and FR-DM-2; the seller's share is now taken back at cancellation (US-STORE-05 AC3, US-ORD-03 AC5); eighth landing page section, All Products |
