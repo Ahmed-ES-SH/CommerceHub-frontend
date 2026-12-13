@@ -1,0 +1,643 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Users — CommerceHub Admin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'awning-cobalt': '#2234c9',
+        'awning-cobalt-deep': '#1a2aa8',
+        'awning-stripe': '#2b3fd8',
+        'awning-mist': '#dfe3ff',
+        'marigold': '#ffc531',
+        'marigold-deep': '#f5b80f',
+        'pavement': '#eef0f5',
+        'pavement-deep': '#e1e4ee',
+        'canvas-white': '#ffffff',
+        'kerb-line': '#d3d6e3',
+        'night-ink': '#1b1a3a',
+        'dusk-ink': '#5a5878',
+        'ink-raised': '#2a2852',
+        'ink-line': '#4a4878',
+        'ink-mist': '#c9cbe0',
+        'ink-haze': '#a9abc6',
+        'ink-light': '#e4e5f2',
+        'ink-rule': '#34325e',
+        'error-brick': '#b42318',
+      },
+      borderRadius: {
+        'plinth': '4px',
+        'tag': '6px',
+        'fascia': '8px',
+        'well': '14px',
+        'panel': '20px',
+        'full': '999px',
+      },
+      spacing: {
+        'hairline': '4px',
+        'tight': '8px',
+        'street': '12px',
+        'gutter': '28px',
+        'grid': '22px',
+        'section': '112px',
+      },
+      fontFamily: {
+        'display': ['"Anybody"', 'sans-serif'],
+        'headline': ['"Anybody"', 'sans-serif'],
+        'title': ['"Familjen Grotesk"', 'sans-serif'],
+        'body': ['"Familjen Grotesk"', 'sans-serif'],
+        'label': ['"Familjen Grotesk"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['4.4rem', { lineHeight: '0.9', letterSpacing: '-0.035em', fontWeight: '880' }],
+        'headline': ['3.3rem', { lineHeight: '0.95', letterSpacing: '-0.03em', fontWeight: '850' }],
+        'title': ['1.05rem', { lineHeight: '1.3', fontWeight: '600' }],
+        'body': ['17px', { lineHeight: '1.55', fontWeight: '400' }],
+        'label': ['0.98rem', { lineHeight: '1', fontWeight: '700' }],
+        'display-arabic': ['4.1rem', { lineHeight: '1.2', letterSpacing: '0', fontWeight: '400' }],
+        'headline-arabic': ['3rem', { lineHeight: '1.25', letterSpacing: '0', fontWeight: '400' }],
+        'body-arabic': ['17px', { lineHeight: '1.75', letterSpacing: '0', fontWeight: '400' }],
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@100..125,800..900&amp;family=Familjen+Grotesk:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-pavement text-night-ink font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Admin Frame Top Bar: 64px, #1a2aa8 -->
+  <header class="sticky top-0 z-30 h-16 bg-awning-cobalt-deep text-canvas-white px-4 sm:px-gutter flex items-center">
+    <div class="w-full flex items-center justify-between gap-4 min-w-0">
+      <div class="flex items-center gap-3.5 min-w-0">
+        <a href="../admin-alerts/code.html" class="inline-flex items-center gap-2.5 text-canvas-white rounded-tag shrink-0">
+          <svg width="24" height="26" viewBox="0 0 24 26" fill="none" aria-hidden="true">
+            <path d="M7.5 8V6a4.5 4.5 0 0 1 9 0v2" stroke="#ffc531" stroke-width="2.5" stroke-linecap="round"></path>
+            <rect x="2.5" y="8" width="19" height="15.5" rx="3" fill="#ffffff"></rect>
+            <rect x="8.5" y="12" width="7" height="2.4" rx="1.2" fill="#1a2aa8"></rect>
+          </svg>
+          <span class="font-display text-[1.28rem] font-extrabold" style="font-variation-settings: &#39;wdth&#39; 120;">CommerceHub</span>
+        </a>
+        <span class="inline-flex items-center h-7 px-3 rounded-full border border-canvas-white/60 font-body text-[0.82rem] font-semibold text-canvas-white whitespace-nowrap">
+          Admin
+        </span>
+      </div>
+
+      <div class="flex items-center gap-6 shrink-0">
+        <a href="../about-street/AboutStreet.html" class="font-body text-[0.95rem] font-semibold text-canvas-white py-1 border-b-2 border-transparent hover:border-canvas-white transition-colors duration-150">View site</a>
+        <a href="#ar" class="font-body text-[0.9rem] font-semibold text-awning-mist hover:text-canvas-white rounded-tag">EN / <span lang="ar">عربي</span></a>
+        <button type="button" class="inline-flex items-center gap-1.5 font-body text-[0.95rem] font-semibold text-canvas-white py-1 border-b-2 border-transparent hover:border-canvas-white transition-colors duration-150">
+          <span>Demo admin</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">expand_more</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Demo Strip: full width, 44px, #dfe3ff -->
+  <div class="h-11 bg-awning-mist text-night-ink px-4 sm:px-gutter flex items-center gap-2.5 border-b border-kerb-line">
+    <span class="material-symbols-outlined text-[18px] text-night-ink shrink-0" aria-hidden="true">info</span>
+    <p class="font-body text-[0.9rem] font-semibold text-night-ink">
+      Demo mode: you can explore all actions but not execute them.
+    </p>
+  </div>
+
+  <!-- Admin Dashboard Body: 240px Solid #1b1a3a Side Nav + Main Content -->
+  <div class="flex-1 flex flex-col lg:flex-row">
+
+    <!-- Side Navigation (8 items, "Users" is current) -->
+    <aside aria-label="Admin navigation" class="w-full lg:w-60 shrink-0 bg-night-ink text-ink-light px-4 py-6">
+      <nav class="flex lg:flex-col gap-1.5 overflow-x-auto lg:overflow-visible">
+        <a href="#overview" class="inline-flex items-center gap-3 h-10 px-4 rounded-full text-ink-light hover:bg-ink-raised/60 hover:text-canvas-white font-body text-[0.95rem] font-semibold transition-colors duration-150 shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+          <span>Overview</span>
+        </a>
+        <a href="../admin-stores/code.html" class="inline-flex items-center gap-3 h-10 px-4 rounded-full text-ink-light hover:bg-ink-raised/60 hover:text-canvas-white font-body text-[0.95rem] font-semibold transition-colors duration-150 shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">storefront</span>
+          <span>Stores</span>
+        </a>
+        <a href="../admin-orders/code.html" class="inline-flex items-center gap-3 h-10 px-4 rounded-full text-ink-light hover:bg-ink-raised/60 hover:text-canvas-white font-body text-[0.95rem] font-semibold transition-colors duration-150 shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+          <span>Orders</span>
+        </a>
+        <a href="../admin-alerts/code.html" class="inline-flex items-center justify-between gap-3 h-10 px-4 rounded-full text-ink-light hover:bg-ink-raised/60 hover:text-canvas-white font-body text-[0.95rem] font-semibold transition-colors duration-150 shrink-0">
+          <span class="inline-flex items-center gap-3">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">warning</span>
+            <span>Alerts</span>
+          </span>
+          <span class="w-6 h-6 rounded-full bg-canvas-white text-night-ink font-body text-[0.8rem] font-bold inline-flex items-center justify-center tabular-nums">5</span>
+        </a>
+        <a href="../admin-payouts/code.html" class="inline-flex items-center gap-3 h-10 px-4 rounded-full text-ink-light hover:bg-ink-raised/60 hover:text-canvas-white font-body text-[0.95rem] font-semibold transition-colors duration-150 shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_balance_wallet</span>
+          <span>Payouts</span>
+        </a>
+        <a href="#categories" class="inline-flex items-center gap-3 h-10 px-4 rounded-full text-ink-light hover:bg-ink-raised/60 hover:text-canvas-white font-body text-[0.95rem] font-semibold transition-colors duration-150 shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">category</span>
+          <span>Categories</span>
+        </a>
+        <a href="#featured" class="inline-flex items-center gap-3 h-10 px-4 rounded-full text-ink-light hover:bg-ink-raised/60 hover:text-canvas-white font-body text-[0.95rem] font-semibold transition-colors duration-150 shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">star</span>
+          <span>Featured products</span>
+        </a>
+        <a href="../admin-users/code.html" aria-current="page" class="inline-flex items-center gap-3 h-10 px-4 rounded-full bg-ink-raised text-canvas-white font-body text-[0.95rem] font-semibold shrink-0">
+          <span class="material-symbols-outlined text-[20px] text-marigold" aria-hidden="true">group</span>
+          <span>Users</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0 p-6 flex flex-col gap-6">
+
+      <!-- 1. Title -->
+      <div>
+        <h1 class="font-display text-[2.4rem] leading-none text-night-ink font-extrabold" style="font-variation-settings: &#39;wdth&#39; 122;">
+          Users
+        </h1>
+        <p class="font-body text-[0.98rem] text-dusk-ink pt-1.5">Everyone with a CommerceHub account</p>
+      </div>
+
+      <!-- 2. Two panels in one row: 86 people (#1b1a3a, 1/3) + Who owns which store (#dfe3ff, 2/3) -->
+      <section aria-label="User counts and store owners" class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+
+        <!-- Left (1/3): Solid #1b1a3a -->
+        <div class="lg:col-span-1 bg-night-ink text-canvas-white rounded-2xl p-6 flex flex-col justify-center gap-7 h-full">
+          <div>
+            <p class="font-display text-[4.2rem] leading-none font-extrabold text-canvas-white tabular-nums" style="font-variation-settings: &#39;wdth&#39; 118;">
+              86
+            </p>
+            <p class="font-body text-[1.05rem] font-semibold text-ink-light pt-2">
+              people, and all of them can shop
+            </p>
+          </div>
+
+          <div class="border-t border-ink-rule pt-5 flex flex-col gap-5">
+            <div class="flex items-center gap-4">
+              <span class="w-12 h-12 rounded-full bg-ink-raised text-canvas-white inline-flex items-center justify-center shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-[24px]">storefront</span>
+              </span>
+              <div class="flex items-baseline gap-2.5">
+                <span class="font-display text-[2.1rem] leading-none font-extrabold text-canvas-white tabular-nums" style="font-variation-settings: &#39;wdth&#39; 115;">12</span>
+                <span class="font-body text-[1rem] font-semibold text-ink-light">own a store</span>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <span class="w-12 h-12 rounded-full bg-ink-raised text-canvas-white inline-flex items-center justify-center shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-[24px]">key</span>
+              </span>
+              <div>
+                <div class="flex items-baseline gap-2.5">
+                  <span class="font-display text-[2.1rem] leading-none font-extrabold text-canvas-white tabular-nums" style="font-variation-settings: &#39;wdth&#39; 115;">2</span>
+                  <span class="font-body text-[1rem] font-semibold text-ink-light">are admins</span>
+                </div>
+                <p class="font-body text-[0.88rem] text-ink-haze pt-1">Sara Nabil and Demo admin</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right (2/3): Solid #dfe3ff "Who owns which store" -->
+        <div class="lg:col-span-2 bg-awning-mist text-night-ink rounded-2xl p-6 flex flex-col justify-between gap-4 h-full">
+          <h2 class="font-display text-[1.35rem] leading-tight text-night-ink font-extrabold" style="font-variation-settings: &#39;wdth&#39; 120;">
+            Who owns which store
+          </h2>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3 flex-1">
+            <!-- 1. Copper Kettle -->
+            <div class="bg-canvas-white rounded-well p-3 flex items-center gap-3">
+              <span class="w-12 h-12 rounded-fascia bg-[#c8461e] text-canvas-white font-display text-[1.05rem] font-extrabold inline-flex items-center justify-center shrink-0" style="font-variation-settings: &#39;wdth&#39; 115;">CK</span>
+              <div class="min-w-0">
+                <p class="font-body text-[0.94rem] font-bold text-night-ink leading-tight">Copper Kettle</p>
+                <p class="font-body text-[0.82rem] text-dusk-ink pt-0.5">Karim Mansour</p>
+              </div>
+            </div>
+
+            <!-- 2. Northwind Knits -->
+            <div class="bg-canvas-white rounded-well p-3 flex items-center gap-3">
+              <span class="w-12 h-12 rounded-fascia bg-[#0f766e] text-canvas-white font-display text-[1.05rem] font-extrabold inline-flex items-center justify-center shrink-0" style="font-variation-settings: &#39;wdth&#39; 115;">NK</span>
+              <div class="min-w-0">
+                <p class="font-body text-[0.94rem] font-bold text-night-ink leading-tight">Northwind Knits</p>
+                <p class="font-body text-[0.82rem] text-dusk-ink pt-0.5">Ingrid Olsen</p>
+              </div>
+            </div>
+
+            <!-- 3. Salt Lane Tea -->
+            <div class="bg-canvas-white rounded-well p-3 flex items-center gap-3">
+              <span class="w-12 h-12 rounded-fascia bg-[#c9e4ca] text-[#1c3b22] font-display text-[1.05rem] font-extrabold inline-flex items-center justify-center shrink-0" style="font-variation-settings: &#39;wdth&#39; 115;">ST</span>
+              <div class="min-w-0">
+                <p class="font-body text-[0.94rem] font-bold text-night-ink leading-tight">Salt Lane Tea</p>
+                <p class="font-body text-[0.82rem] text-dusk-ink pt-0.5">Yusuf Rahman</p>
+              </div>
+            </div>
+
+            <!-- 4. Paper & Pine -->
+            <div class="bg-canvas-white rounded-well p-3 flex items-center gap-3">
+              <span class="w-12 h-12 rounded-fascia bg-[#2e3a59] text-canvas-white font-display text-[1.05rem] font-extrabold inline-flex items-center justify-center shrink-0" style="font-variation-settings: &#39;wdth&#39; 115;">PP</span>
+              <div class="min-w-0">
+                <p class="font-body text-[0.94rem] font-bold text-night-ink leading-tight">Paper &amp; Pine</p>
+                <p class="font-body text-[0.82rem] text-dusk-ink pt-0.5">Clara Weiss</p>
+              </div>
+            </div>
+
+            <!-- 5. Byte Bazaar -->
+            <div class="bg-canvas-white rounded-well p-3 flex items-center gap-3">
+              <span class="w-12 h-12 rounded-fascia bg-[#7c3aed] text-canvas-white font-display text-[1.05rem] font-extrabold inline-flex items-center justify-center shrink-0" style="font-variation-settings: &#39;wdth&#39; 115;">BB</span>
+              <div class="min-w-0">
+                <p class="font-body text-[0.94rem] font-bold text-night-ink leading-tight">Byte Bazaar</p>
+                <p class="font-body text-[0.82rem] text-dusk-ink pt-0.5">Dev Patel</p>
+              </div>
+            </div>
+
+            <!-- 6. Moss & Mortar -->
+            <div class="bg-canvas-white rounded-well p-3 flex items-center gap-3">
+              <span class="w-12 h-12 rounded-fascia bg-[#f4b6c2] text-[#4a1b28] font-display text-[1.05rem] font-extrabold inline-flex items-center justify-center shrink-0" style="font-variation-settings: &#39;wdth&#39; 115;">MM</span>
+              <div class="min-w-0">
+                <p class="font-body text-[0.94rem] font-bold text-night-ink leading-tight">Moss &amp; Mortar</p>
+                <p class="font-body text-[0.82rem] text-dusk-ink pt-0.5">Leila Haddad</p>
+              </div>
+            </div>
+
+            <!-- 7. Rusty Spoke -->
+            <div class="bg-canvas-white rounded-well p-3 flex items-center gap-3">
+              <span class="w-12 h-12 rounded-fascia bg-[#c8461e] text-canvas-white font-display text-[1.05rem] font-extrabold inline-flex items-center justify-center shrink-0" style="font-variation-settings: &#39;wdth&#39; 115;">RS</span>
+              <div class="min-w-0">
+                <p class="font-body text-[0.94rem] font-bold text-night-ink leading-tight">Rusty Spoke</p>
+                <p class="font-body text-[0.82rem] text-dusk-ink pt-0.5">Tom Becker</p>
+              </div>
+            </div>
+
+            <!-- 8. Little Lantern -->
+            <div class="bg-canvas-white rounded-well p-3 flex items-center gap-3">
+              <span class="w-12 h-12 rounded-fascia bg-[#2e3a59] text-canvas-white font-display text-[1.05rem] font-extrabold inline-flex items-center justify-center shrink-0" style="font-variation-settings: &#39;wdth&#39; 115;">LL</span>
+              <div class="min-w-0">
+                <p class="font-body text-[0.94rem] font-bold text-night-ink leading-tight">Little Lantern</p>
+                <p class="font-body text-[0.82rem] text-dusk-ink pt-0.5">Amal Saleh</p>
+              </div>
+            </div>
+
+            <!-- 9. Loom & Ladder -->
+            <div class="bg-canvas-white rounded-well p-3 flex items-center gap-3">
+              <span class="w-12 h-12 rounded-fascia bg-[#0f766e] text-canvas-white font-display text-[1.05rem] font-extrabold inline-flex items-center justify-center shrink-0" style="font-variation-settings: &#39;wdth&#39; 115;">LO</span>
+              <div class="min-w-0">
+                <p class="font-body text-[0.94rem] font-bold text-night-ink leading-tight">Loom &amp; Ladder</p>
+                <p class="font-body text-[0.82rem] text-dusk-ink pt-0.5">Mateo Reyes</p>
+              </div>
+            </div>
+
+            <!-- 10. Petal and Pumice -->
+            <div class="bg-canvas-white rounded-well p-3 flex items-center gap-3">
+              <span class="w-12 h-12 rounded-fascia bg-[#f4b6c2] text-[#4a1b28] font-display text-[1.05rem] font-extrabold inline-flex items-center justify-center shrink-0" style="font-variation-settings: &#39;wdth&#39; 115;">PA</span>
+              <div class="min-w-0">
+                <p class="font-body text-[0.94rem] font-bold text-night-ink leading-tight">Petal and Pumice</p>
+                <p class="font-body text-[0.82rem] text-dusk-ink pt-0.5">Nadia Farid</p>
+              </div>
+            </div>
+
+            <!-- 11. Corner Kiln -->
+            <div class="bg-canvas-white rounded-well p-3 flex items-center gap-3">
+              <span class="w-12 h-12 rounded-fascia bg-[#c9e4ca] text-[#1c3b22] font-display text-[1.05rem] font-extrabold inline-flex items-center justify-center shrink-0" style="font-variation-settings: &#39;wdth&#39; 115;">CO</span>
+              <div class="min-w-0">
+                <p class="font-body text-[0.94rem] font-bold text-night-ink leading-tight">Corner Kiln</p>
+                <p class="font-body text-[0.82rem] text-dusk-ink pt-0.5">Hana Sato</p>
+              </div>
+            </div>
+
+            <!-- 12. Bolt & Button -->
+            <div class="bg-canvas-white rounded-well p-3 flex items-center gap-3">
+              <span class="w-12 h-12 rounded-fascia bg-[#7c3aed] text-canvas-white font-display text-[1.05rem] font-extrabold inline-flex items-center justify-center shrink-0" style="font-variation-settings: &#39;wdth&#39; 115;">BO</span>
+              <div class="min-w-0">
+                <p class="font-body text-[0.94rem] font-bold text-night-ink leading-tight">Bolt &amp; Button</p>
+                <p class="font-body text-[0.82rem] text-dusk-ink pt-0.5">Ivan Petrov</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. One large white panel with search and table -->
+      <section aria-label="Users directory" class="bg-canvas-white border border-kerb-line rounded-2xl p-6 flex flex-col gap-5">
+
+        <!-- Search row + "86 users" / "Newest first" -->
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <form id="user-search-form" class="flex items-center gap-3 flex-1 min-w-[280px] max-w-xl">
+            <div class="relative flex-1">
+              <span class="material-symbols-outlined text-[20px] text-dusk-ink absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+              <input id="user-search-input" type="search" placeholder="Search by name or email" aria-label="Search by name or email" class="h-12 w-full rounded-full border-[1.5px] border-dusk-ink bg-canvas-white pl-11 pr-4 font-body text-[0.95rem] text-night-ink placeholder:text-dusk-ink focus:border-awning-cobalt focus:ring-2 focus:ring-awning-cobalt/20 focus:outline-none">
+            </div>
+            <button type="submit" class="inline-flex items-center justify-center h-12 px-6 rounded-full border-[1.5px] border-night-ink text-night-ink hover:bg-night-ink hover:text-canvas-white font-body text-[0.95rem] font-bold transition-colors duration-150 shrink-0">
+              Search
+            </button>
+          </form>
+
+          <div class="text-end">
+            <p id="users-count-label" class="font-display text-[1.5rem] leading-none font-extrabold text-night-ink tabular-nums" style="font-variation-settings: &#39;wdth&#39; 115;">
+              86 users
+            </p>
+            <p class="font-body text-[0.86rem] text-dusk-ink pt-1">Newest first</p>
+          </div>
+        </div>
+
+        <!-- Users table -->
+        <div class="overflow-x-auto">
+          <table class="w-full border-collapse text-start">
+            <thead>
+              <tr class="h-11 bg-pavement">
+                <th scope="col" class="py-2 ps-4 pe-3 font-body text-[0.86rem] font-semibold text-dusk-ink text-start rounded-s-fascia whitespace-nowrap">Name</th>
+                <th scope="col" class="py-2 px-3 font-body text-[0.86rem] font-semibold text-dusk-ink text-start whitespace-nowrap">Email</th>
+                <th scope="col" class="py-2 px-3 font-body text-[0.86rem] font-semibold text-dusk-ink text-start whitespace-nowrap">Roles</th>
+                <th scope="col" class="py-2 px-3 font-body text-[0.86rem] font-semibold text-dusk-ink text-start whitespace-nowrap">Store</th>
+                <th scope="col" class="py-2 ps-3 pe-4 font-body text-[0.86rem] font-semibold text-dusk-ink text-end rounded-e-fascia whitespace-nowrap">Joined</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-kerb-line">
+
+              <!-- 1. Nadia Farid -->
+              <tr data-user-row data-search="nadia farid nadia.farid@example.com" class="h-[76px] hover:bg-pavement/40 transition-colors duration-150">
+                <td class="py-2.5 ps-4 pe-3">
+                  <div class="inline-flex items-center gap-3.5">
+                    <span class="w-12 h-12 rounded-full bg-awning-mist text-night-ink font-body text-[0.95rem] font-bold inline-flex items-center justify-center shrink-0">NF</span>
+                    <span class="font-body text-[1rem] font-bold text-night-ink whitespace-nowrap">Nadia Farid</span>
+                  </div>
+                </td>
+                <td class="py-2.5 px-3 font-body text-[0.94rem] text-dusk-ink whitespace-nowrap">nadia.farid@example.com</td>
+                <td class="py-2.5 px-3">
+                  <div class="inline-flex items-center gap-2">
+                    <span class="inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-canvas-white border-[1.5px] border-night-ink text-night-ink font-body text-[0.84rem] font-semibold whitespace-nowrap">
+                      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">shopping_bag</span>
+                      <span>Shopper</span>
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-canvas-white border-[1.5px] border-night-ink text-night-ink font-body text-[0.84rem] font-semibold whitespace-nowrap">
+                      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">storefront</span>
+                      <span>Seller</span>
+                    </span>
+                  </div>
+                </td>
+                <td class="py-2.5 px-3">
+                  <a href="../admin-store-details/code.html" class="inline-flex items-center gap-2.5 group">
+                    <span class="w-11 h-11 rounded-fascia bg-[#f4b6c2] text-[#4a1b28] font-body text-[0.86rem] font-bold inline-flex items-center justify-center shrink-0">PA</span>
+                    <span class="font-body text-[0.95rem] font-semibold text-awning-cobalt group-hover:underline whitespace-nowrap">Petal and Pumice</span>
+                  </a>
+                </td>
+                <td class="py-2.5 ps-3 pe-4 font-body text-[0.92rem] text-dusk-ink text-end whitespace-nowrap">Dec 12, 2026</td>
+              </tr>
+
+              <!-- 2. Omar Khaled -->
+              <tr data-user-row data-search="omar khaled omar.khaled@example.com" class="h-[76px] hover:bg-pavement/40 transition-colors duration-150">
+                <td class="py-2.5 ps-4 pe-3">
+                  <div class="inline-flex items-center gap-3.5">
+                    <span class="w-12 h-12 rounded-full bg-awning-mist text-night-ink font-body text-[0.95rem] font-bold inline-flex items-center justify-center shrink-0">OK</span>
+                    <span class="font-body text-[1rem] font-bold text-night-ink whitespace-nowrap">Omar Khaled</span>
+                  </div>
+                </td>
+                <td class="py-2.5 px-3 font-body text-[0.94rem] text-dusk-ink whitespace-nowrap">omar.khaled@example.com</td>
+                <td class="py-2.5 px-3">
+                  <span class="inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-canvas-white border-[1.5px] border-night-ink text-night-ink font-body text-[0.84rem] font-semibold whitespace-nowrap">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">shopping_bag</span>
+                    <span>Shopper</span>
+                  </span>
+                </td>
+                <td class="py-2.5 px-3 font-body text-[0.94rem] text-dusk-ink whitespace-nowrap">No store</td>
+                <td class="py-2.5 ps-3 pe-4 font-body text-[0.92rem] text-dusk-ink text-end whitespace-nowrap">Dec 12, 2026</td>
+              </tr>
+
+              <!-- 3. Lina Farouk -->
+              <tr data-user-row data-search="lina farouk lina.farouk@example.com" class="h-[76px] hover:bg-pavement/40 transition-colors duration-150">
+                <td class="py-2.5 ps-4 pe-3">
+                  <div class="inline-flex items-center gap-3.5">
+                    <span class="w-12 h-12 rounded-full bg-awning-mist text-night-ink font-body text-[0.95rem] font-bold inline-flex items-center justify-center shrink-0">LF</span>
+                    <span class="font-body text-[1rem] font-bold text-night-ink whitespace-nowrap">Lina Farouk</span>
+                  </div>
+                </td>
+                <td class="py-2.5 px-3 font-body text-[0.94rem] text-dusk-ink whitespace-nowrap">lina.farouk@example.com</td>
+                <td class="py-2.5 px-3">
+                  <span class="inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-canvas-white border-[1.5px] border-night-ink text-night-ink font-body text-[0.84rem] font-semibold whitespace-nowrap">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">shopping_bag</span>
+                    <span>Shopper</span>
+                  </span>
+                </td>
+                <td class="py-2.5 px-3 font-body text-[0.94rem] text-dusk-ink whitespace-nowrap">No store</td>
+                <td class="py-2.5 ps-3 pe-4 font-body text-[0.92rem] text-dusk-ink text-end whitespace-nowrap">Dec 11, 2026</td>
+              </tr>
+
+              <!-- 4. Rami Aziz -->
+              <tr data-user-row data-search="rami aziz rami.aziz@example.com" class="h-[76px] hover:bg-pavement/40 transition-colors duration-150">
+                <td class="py-2.5 ps-4 pe-3">
+                  <div class="inline-flex items-center gap-3.5">
+                    <span class="w-12 h-12 rounded-full bg-awning-mist text-night-ink font-body text-[0.95rem] font-bold inline-flex items-center justify-center shrink-0">RA</span>
+                    <span class="font-body text-[1rem] font-bold text-night-ink whitespace-nowrap">Rami Aziz</span>
+                  </div>
+                </td>
+                <td class="py-2.5 px-3 font-body text-[0.94rem] text-dusk-ink whitespace-nowrap">rami.aziz@example.com</td>
+                <td class="py-2.5 px-3">
+                  <span class="inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-canvas-white border-[1.5px] border-night-ink text-night-ink font-body text-[0.84rem] font-semibold whitespace-nowrap">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">shopping_bag</span>
+                    <span>Shopper</span>
+                  </span>
+                </td>
+                <td class="py-2.5 px-3 font-body text-[0.94rem] text-dusk-ink whitespace-nowrap">No store</td>
+                <td class="py-2.5 ps-3 pe-4 font-body text-[0.92rem] text-dusk-ink text-end whitespace-nowrap">Dec 11, 2026</td>
+              </tr>
+
+              <!-- 5. Julia Stone -->
+              <tr data-user-row data-search="julia stone julia.stone@example.com" class="h-[76px] hover:bg-pavement/40 transition-colors duration-150">
+                <td class="py-2.5 ps-4 pe-3">
+                  <div class="inline-flex items-center gap-3.5">
+                    <span class="w-12 h-12 rounded-full bg-awning-mist text-night-ink font-body text-[0.95rem] font-bold inline-flex items-center justify-center shrink-0">JS</span>
+                    <span class="font-body text-[1rem] font-bold text-night-ink whitespace-nowrap">Julia Stone</span>
+                  </div>
+                </td>
+                <td class="py-2.5 px-3 font-body text-[0.94rem] text-dusk-ink whitespace-nowrap">julia.stone@example.com</td>
+                <td class="py-2.5 px-3">
+                  <span class="inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-canvas-white border-[1.5px] border-night-ink text-night-ink font-body text-[0.84rem] font-semibold whitespace-nowrap">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">shopping_bag</span>
+                    <span>Shopper</span>
+                  </span>
+                </td>
+                <td class="py-2.5 px-3 font-body text-[0.94rem] text-dusk-ink whitespace-nowrap">No store</td>
+                <td class="py-2.5 ps-3 pe-4 font-body text-[0.92rem] text-dusk-ink text-end whitespace-nowrap">Dec 10, 2026</td>
+              </tr>
+
+              <!-- 6. Amal Saleh -->
+              <tr data-user-row data-search="amal saleh amal.saleh@example.com" class="h-[76px] hover:bg-pavement/40 transition-colors duration-150">
+                <td class="py-2.5 ps-4 pe-3">
+                  <div class="inline-flex items-center gap-3.5">
+                    <span class="w-12 h-12 rounded-full bg-awning-mist text-night-ink font-body text-[0.95rem] font-bold inline-flex items-center justify-center shrink-0">AS</span>
+                    <span class="font-body text-[1rem] font-bold text-night-ink whitespace-nowrap">Amal Saleh</span>
+                  </div>
+                </td>
+                <td class="py-2.5 px-3 font-body text-[0.94rem] text-dusk-ink whitespace-nowrap">amal.saleh@example.com</td>
+                <td class="py-2.5 px-3">
+                  <div class="inline-flex items-center gap-2">
+                    <span class="inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-canvas-white border-[1.5px] border-night-ink text-night-ink font-body text-[0.84rem] font-semibold whitespace-nowrap">
+                      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">shopping_bag</span>
+                      <span>Shopper</span>
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-canvas-white border-[1.5px] border-night-ink text-night-ink font-body text-[0.84rem] font-semibold whitespace-nowrap">
+                      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">storefront</span>
+                      <span>Seller</span>
+                    </span>
+                  </div>
+                </td>
+                <td class="py-2.5 px-3">
+                  <a href="../admin-store-details/code.html" class="inline-flex items-center gap-2.5 group">
+                    <span class="w-11 h-11 rounded-fascia bg-[#2e3a59] text-canvas-white font-body text-[0.86rem] font-bold inline-flex items-center justify-center shrink-0">LL</span>
+                    <span class="font-body text-[0.95rem] font-semibold text-awning-cobalt group-hover:underline whitespace-nowrap">Little Lantern</span>
+                  </a>
+                </td>
+                <td class="py-2.5 ps-3 pe-4 font-body text-[0.92rem] text-dusk-ink text-end whitespace-nowrap">Dec 10, 2026</td>
+              </tr>
+
+              <!-- 7. Sam Carter -->
+              <tr data-user-row data-search="sam carter sam.carter@example.com" class="h-[76px] hover:bg-pavement/40 transition-colors duration-150">
+                <td class="py-2.5 ps-4 pe-3">
+                  <div class="inline-flex items-center gap-3.5">
+                    <span class="w-12 h-12 rounded-full bg-awning-mist text-night-ink font-body text-[0.95rem] font-bold inline-flex items-center justify-center shrink-0">SC</span>
+                    <span class="font-body text-[1rem] font-bold text-night-ink whitespace-nowrap">Sam Carter</span>
+                  </div>
+                </td>
+                <td class="py-2.5 px-3 font-body text-[0.94rem] text-dusk-ink whitespace-nowrap">sam.carter@example.com</td>
+                <td class="py-2.5 px-3">
+                  <span class="inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-canvas-white border-[1.5px] border-night-ink text-night-ink font-body text-[0.84rem] font-semibold whitespace-nowrap">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">shopping_bag</span>
+                    <span>Shopper</span>
+                  </span>
+                </td>
+                <td class="py-2.5 px-3 font-body text-[0.94rem] text-dusk-ink whitespace-nowrap">No store</td>
+                <td class="py-2.5 ps-3 pe-4 font-body text-[0.92rem] text-dusk-ink text-end whitespace-nowrap">Dec 9, 2026</td>
+              </tr>
+
+              <!-- 8. Theo Grant -->
+              <tr data-user-row data-search="theo grant theo.grant@example.com" class="h-[76px] hover:bg-pavement/40 transition-colors duration-150">
+                <td class="py-2.5 ps-4 pe-3">
+                  <div class="inline-flex items-center gap-3.5">
+                    <span class="w-12 h-12 rounded-full bg-awning-mist text-night-ink font-body text-[0.95rem] font-bold inline-flex items-center justify-center shrink-0">TG</span>
+                    <span class="font-body text-[1rem] font-bold text-night-ink whitespace-nowrap">Theo Grant</span>
+                  </div>
+                </td>
+                <td class="py-2.5 px-3 font-body text-[0.94rem] text-dusk-ink whitespace-nowrap">theo.grant@example.com</td>
+                <td class="py-2.5 px-3">
+                  <span class="inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-canvas-white border-[1.5px] border-night-ink text-night-ink font-body text-[0.84rem] font-semibold whitespace-nowrap">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">shopping_bag</span>
+                    <span>Shopper</span>
+                  </span>
+                </td>
+                <td class="py-2.5 px-3 font-body text-[0.94rem] text-dusk-ink whitespace-nowrap">No store</td>
+                <td class="py-2.5 ps-3 pe-4 font-body text-[0.92rem] text-dusk-ink text-end whitespace-nowrap">Dec 8, 2026</td>
+              </tr>
+
+              <!-- 9. Mateo Reyes -->
+              <tr data-user-row data-search="mateo reyes mateo.reyes@example.com" class="h-[76px] hover:bg-pavement/40 transition-colors duration-150">
+                <td class="py-2.5 ps-4 pe-3">
+                  <div class="inline-flex items-center gap-3.5">
+                    <span class="w-12 h-12 rounded-full bg-awning-mist text-night-ink font-body text-[0.95rem] font-bold inline-flex items-center justify-center shrink-0">MR</span>
+                    <span class="font-body text-[1rem] font-bold text-night-ink whitespace-nowrap">Mateo Reyes</span>
+                  </div>
+                </td>
+                <td class="py-2.5 px-3 font-body text-[0.94rem] text-dusk-ink whitespace-nowrap">mateo.reyes@example.com</td>
+                <td class="py-2.5 px-3">
+                  <div class="inline-flex items-center gap-2">
+                    <span class="inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-canvas-white border-[1.5px] border-night-ink text-night-ink font-body text-[0.84rem] font-semibold whitespace-nowrap">
+                      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">shopping_bag</span>
+                      <span>Shopper</span>
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-canvas-white border-[1.5px] border-night-ink text-night-ink font-body text-[0.84rem] font-semibold whitespace-nowrap">
+                      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">storefront</span>
+                      <span>Seller</span>
+                    </span>
+                  </div>
+                </td>
+                <td class="py-2.5 px-3">
+                  <a href="../admin-store-details/code.html" class="inline-flex items-center gap-2.5 group">
+                    <span class="w-11 h-11 rounded-fascia bg-[#0f766e] text-canvas-white font-body text-[0.86rem] font-bold inline-flex items-center justify-center shrink-0">LO</span>
+                    <span class="font-body text-[0.95rem] font-semibold text-awning-cobalt group-hover:underline whitespace-nowrap">Loom &amp; Ladder</span>
+                  </a>
+                </td>
+                <td class="py-2.5 ps-3 pe-4 font-body text-[0.92rem] text-dusk-ink text-end whitespace-nowrap">Dec 8, 2026</td>
+              </tr>
+
+              <!-- 10. Nour Adel -->
+              <tr data-user-row data-search="nour adel nour.adel@example.com" class="h-[76px] hover:bg-pavement/40 transition-colors duration-150">
+                <td class="py-2.5 ps-4 pe-3">
+                  <div class="inline-flex items-center gap-3.5">
+                    <span class="w-12 h-12 rounded-full bg-awning-mist text-night-ink font-body text-[0.95rem] font-bold inline-flex items-center justify-center shrink-0">NA</span>
+                    <span class="font-body text-[1rem] font-bold text-night-ink whitespace-nowrap">Nour Adel</span>
+                  </div>
+                </td>
+                <td class="py-2.5 px-3 font-body text-[0.94rem] text-dusk-ink whitespace-nowrap">nour.adel@example.com</td>
+                <td class="py-2.5 px-3">
+                  <span class="inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-canvas-white border-[1.5px] border-night-ink text-night-ink font-body text-[0.84rem] font-semibold whitespace-nowrap">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">shopping_bag</span>
+                    <span>Shopper</span>
+                  </span>
+                </td>
+                <td class="py-2.5 px-3 font-body text-[0.94rem] text-dusk-ink whitespace-nowrap">No store</td>
+                <td class="py-2.5 ps-3 pe-4 font-body text-[0.92rem] text-dusk-ink text-end whitespace-nowrap">Dec 7, 2026</td>
+              </tr>
+
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Panel Footer -->
+        <div class="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-kerb-line">
+          <p id="users-showing-label" class="font-body text-[0.9rem] text-dusk-ink tabular-nums">
+            Showing 1 to 10 of 86
+          </p>
+          <div class="flex items-center gap-2.5">
+            <button type="button" disabled class="inline-flex items-center justify-center h-9 px-4 rounded-full border border-kerb-line text-dusk-ink/60 font-body text-[0.88rem] font-semibold cursor-not-allowed">
+              Previous
+            </button>
+            <button type="button" class="inline-flex items-center justify-center h-9 px-4 rounded-full border border-night-ink text-night-ink hover:bg-night-ink hover:text-canvas-white font-body text-[0.88rem] font-semibold transition-colors duration-150">
+              Next
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var form = document.getElementById('user-search-form');
+      var input = document.getElementById('user-search-input');
+      var rows = Array.prototype.slice.call(document.querySelectorAll('[data-user-row]'));
+      var countLabel = document.getElementById('users-count-label');
+      var showingLabel = document.getElementById('users-showing-label');
+
+      function filterUsers() {
+        var q = (input.value || '').trim().toLowerCase();
+        var visible = 0;
+        rows.forEach(function (row) {
+          var hay = row.getAttribute('data-search') || '';
+          var show = !q || hay.indexOf(q) !== -1;
+          row.classList.toggle('hidden', !show);
+          if (show) visible += 1;
+        });
+        countLabel.textContent = !q ? '86 users' : (visible + (visible === 1 ? ' user' : ' users'));
+        showingLabel.textContent = !q
+          ? 'Showing 1 to 10 of 86'
+          : ('Showing ' + visible + ' matching ' + (visible === 1 ? 'user' : 'users'));
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        filterUsers();
+      });
+      input.addEventListener('input', filterUsers);
+    })();
+  </script>
+
+
+</body></html>

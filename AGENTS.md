@@ -16,6 +16,20 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 <!-- END:nextjs-agent-upgrade -->
 
+<!-- BEGIN:command-rules (maintained by hand; keep outside generated blocks) -->
+
+## Commands and tokens (owner's rules, 2026-12-13)
+
+These rules come first. If another line in this file disagrees, follow these.
+
+- **Never run a build** (`npm run build`, `next build`), and never tell a delegated agent to run one. Build testing waits until every screen in `screens/SCREENS-STATUS.md` is finished; then the owner decides.
+- **Never install or uninstall packages.** Give the owner the exact command (`npm install ...` or `npm uninstall ...`), say why it is needed, and wait.
+- **Never run a command that can print a lot of text.** Limit output (`head`, `grep -m`, `--stat`, `wc -l`) and read long files at most 100 lines at a time.
+- **Claude Code checks work in only two ways:** the `clean-code-guard` and `test-guard` skills, and its own careful reading of the diff. If the Skill tool does not list them, read `~/.agents/skills/<name>/SKILL.md` and follow it. It doesn't run other test or check commands. If one is needed, give the owner the command.
+- **Ask before any big choice** (architecture, new dependency, changed scope, deleting work). Small choices with an obvious answer don't need a question.
+
+<!-- END:command-rules -->
+
 <!-- BEGIN:app-structure-rules (maintained by hand; keep outside generated blocks) -->
 
 ## App structure
@@ -143,8 +157,8 @@ Rate the task on three questions. The **highest** answer decides the level.
 
 ### Brief, review and escalation
 
-- **Brief:** name the user story / FR IDs (for example US-CHK-01, FR-IN-1), the files in scope, the acceptance criteria copied from the spec, and the exact commands that must pass. Tell the agent which files it must not touch.
-- **Review:** run the checks below yourself; never trust the agent's own report. Reject changes outside the brief.
+- **Brief:** name the user story / FR IDs (for example US-CHK-01, FR-IN-1), the files in scope, the acceptance criteria copied from the spec, and the light checks the agent must pass (never a build). Tell the agent which files it must not touch.
+- **Review:** read the diff yourself and use the `clean-code-guard` and `test-guard` skills; never trust the agent's own report. Reject changes outside the brief.
 - **Escalate:** if a level fails review twice on the same task, move it up one level. If L1 fails, L0 does it.
 - **Demote:** if a level passes review cleanly on several tasks of a kind, that kind may move down one level. Record the change in this table.
 - **Parallel work:** two delegated agents never edit the same files at the same time.
@@ -163,25 +177,56 @@ Rate the task on three questions. The **highest** answer decides the level.
 - The App structure rules above: each page's components go in its own `app/components/<area>/<page>/` folder, no file passes 300 lines, every string is in both translation files, and layouts use logical properties so Arabic mirrors.
 - `DESIGN.md`.
 
-**Checks before landing:** `npm run lint`, `npm run check:lines`, `npm run check:translations`, a type check (`npx tsc --noEmit`) and `npm run build` for L1/L2 tasks. Reject a diff that puts components in a route folder, imports from another page's components folder, splits a file only by squeezing it, hard-codes interface text, or uses physical `left`/`right` spacing.
+**Checks before landing:** the delegated agent runs `npm run lint`, `npm run check:lines`, `npm run check:translations` and `npx tsc --noEmit`, and reports only pass or the first errors. Claude Code doesn't rerun them (see "Commands and tokens"). No build. Reject a diff that puts components in a route folder, imports from another page's components folder, splits a file only by squeezing it, hard-codes interface text, or uses physical `left`/`right` spacing.
 
 ### Building pages from screen designs (decided 2026-12-11)
 
-The user supplies finished page designs as static HTML in `screens/<area>_screens/<screen>/code.html` (for example `screens/auth_screens/forgot_password/code.html`). They are Tailwind via the CDN, written by a design tool. **These pages are delegated by default.** Claude Code does not build them itself: it writes the brief, follows the agent and reviews the result. This keeps Claude tokens for planning and review.
+The user supplies finished page designs as static HTML in `screens/html_screens/<screen>/code.html` (see "Screen designs" below for the folder map and the build status). They are Tailwind via the CDN, written by a design tool. **These pages are delegated by default.** Claude Code does not build them itself: it writes the brief, follows the agent and reviews the result. This keeps Claude tokens for planning and review.
 
 **Level.** One page built from its design is L3 (`opencode-delegate`). Purely static screens with no form or state may go to L4. A page with several forms or complex client state goes to L2. The delegated agent builds the **UI only**: markup, components, translations and client-side form validation. Wiring a form to auth, session, cart or payment APIs is a separate task at the level the task map gives it (auth/session is L1).
 
-**Before writing the brief (L0, cheap):** grep the design instead of reading it in full. Look for hex colours, CDN `<script>` and font `<link>` tags, the icon set and every visible string. Check which components in `app/components/<area>/shared/` the page can reuse. Pick a finished page in the same area as the pattern to copy (for auth, `app/components/auth/login/`). Screen folder names may differ from route names: `sign_in` is the `login` route.
+**Before writing the brief (L0, cheap):** grep the design instead of reading it in full. Look for hex colours, CDN `<script>` and font `<link>` tags, the icon set and every visible string. Check which components in `app/components/<area>/shared/` the page can reuse. Pick a finished page in the same area as the pattern to copy (for auth, `app/components/auth/login/`). Screen folder names differ from route names (`sign_in` is the `login` route); `screens/SCREENS-STATUS.md` maps them. Put the states, mobile layout and Arabic text from the screen's `build-notes` file in the brief, because the HTML shows only the English desktop page.
 
 **Conversion rules every design brief states:**
 - The HTML is a visual reference, never code to paste. Nothing from `screens/` is imported or copied into `app/` as-is.
 - Map every hex colour to an existing token in `app/globals.css`. If no token fits, stop and report the colour. Only L0 adds tokens (to `globals.css` and `DESIGN.md` together).
 - Drop the Tailwind CDN script, the Google Fonts links and inline `tailwind.config`. Fonts come from the root layout (`font-sans`, `font-heading`).
 - Replace Material Symbols icons with `lucide-react`. Flip directional icons with `rtl:`.
+- Never link the design's `lh3.googleusercontent.com` photos. Use the images the mock data already has.
 - Move every visible string into `app/translations/en.json` and `ar.json` under the page's namespace. Write natural Arabic, not word-for-word translation.
 - Split the page into components in `app/components/<area>/<page>/`, one per file. Reuse `<area>/shared/` components rather than duplicating them. Keep `page.tsx` thin.
 - Use logical properties only, and keep every file at 300 lines or fewer, as in the rules above.
 
-**Review (L0):** read the diff line by line, run the checks above yourself, then open the page in `/en` and `/ar` in the browser and compare it with the design (a screenshot of each). Reject and re-brief on any rule break. Escalate after two failed reviews, as above.
+**Review (L0):** read the diff line by line, compare it with the design and build notes, and use the `clean-code-guard` and `test-guard` skills. Then ask the owner to look at the page in `/en` and `/ar`. Reject and re-brief on any rule break. Escalate after two failed reviews, as above. When a page lands, move its row in `screens/SCREENS-STATUS.md` from the waitlist to Finished in the same commit.
 
 <!-- END:agent-delegation-levels -->
+
+<!-- BEGIN:screen-designs (maintained by hand; keep outside generated blocks) -->
+
+## Screen designs
+
+**Start here for any page work:** `screens/SCREENS-STATUS.md` lists every finished page and the waitlist, with each page's design folder, build notes, route and delegation level. Don't rescan `screens/` to find out what is built.
+
+| Path | What it is | When to read it |
+|---|---|---|
+| `screens/SCREENS-STATUS.md` | Finished pages, waitlist, build order, open fixes | Every session that builds a page |
+| `screens/docs/DECISIONS.md` | Answers to the open product questions (2026-12-12) | Before a page with money, orders, accounts or store rules |
+| `screens/docs/build-notes/NN-*.md` | States, dialogs, error texts, mobile layout and Arabic text for each page | Always, for the page being built |
+| `screens/docs/SCREENS-BRIEF.md` | Purpose and contents of each screen (IDs W1, C1, V1, D1...) | Only the screen's own section (`grep -n '^###'`) |
+| `screens/docs/stitch/NN-*.md` | Prompts for the design tool | Only to settle what a design should show. Their "save to" paths are out of date |
+| `screens/html_screens/<screen>/code.html` | The design: English, 1440px, one state | `grep` it or read at most 100 lines at a time |
+
+When they disagree: `DECISIONS.md`, then the build notes, then the HTML. Prompts inside the build notes ("Create a new screen...") describe a state to build, not a task to run.
+
+### Rules that apply to many screens
+
+- **One store at a time:** each store has its own cart group, checkout and order. No guest checkout and no checkout across stores.
+- **Money:** prices before checkout say "excl. tax". Tax is 14%. Shipping is $15 per order, free when the subtotal after discount is $300 or more. The platform keeps 5% of the subtotal after discount, and a sale stays pending for 7 days. The server computes totals; the UI only shows them.
+- **An order has three separate statuses,** never merged: Order (Waiting for payment, Confirmed, Expired, Cancelled), Payment (Unpaid, Paid, Failed, Refund in progress, Refunded, Refund failed), Delivery (Not started, Processing, Shipped, Delivered). One badge style for all, specified in build notes 04.
+- **Store status:** pending, rejected and suspended stores show a banner on every vendor page. A suspended store is read-only except for delivery updates.
+- **Demo mode:** the demo admin sees normal buttons, a fixed banner, and a "not allowed" toast after any action. The API hides real people's names and emails from demo accounts.
+- **Missing or forbidden pages** look the same: Page not found. Never reveal that a page exists. A suspended store shows Store unavailable.
+- **Never color alone:** every status and error has an icon or text. Touch targets are at least 44px.
+- **Out of scope:** reviews, wishlists, messages, returns, partial refunds, staff accounts, bank details, other currencies, dark theme.
+
+<!-- END:screen-designs -->

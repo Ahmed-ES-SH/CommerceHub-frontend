@@ -1,0 +1,257 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order confirmed — Copper Kettle — CommerceHub</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'awning-cobalt': '#2234c9',
+        'awning-cobalt-deep': '#1a2aa8',
+        'awning-stripe': '#2b3fd8',
+        'awning-mist': '#dfe3ff',
+        'marigold': '#ffc531',
+        'marigold-deep': '#f5b80f',
+        'pavement': '#eef0f5',
+        'pavement-deep': '#e1e4ee',
+        'canvas-white': '#ffffff',
+        'kerb-line': '#d3d6e3',
+        'night-ink': '#1b1a3a',
+        'dusk-ink': '#5a5878',
+        'ink-raised': '#2a2852',
+        'ink-line': '#4a4878',
+        'ink-mist': '#c9cbe0',
+        'ink-haze': '#a9abc6',
+        'ink-light': '#e4e5f2',
+        'ink-rule': '#34325e',
+        'error-brick': '#b42318',
+      },
+      borderRadius: {
+        'plinth': '4px',
+        'tag': '6px',
+        'fascia': '8px',
+        'well': '14px',
+        'panel': '20px',
+        'full': '999px',
+      },
+      spacing: {
+        'hairline': '4px',
+        'tight': '8px',
+        'street': '12px',
+        'gutter': '28px',
+        'grid': '22px',
+        'section': '112px',
+      },
+      fontFamily: {
+        'display': ['"Anybody"', 'sans-serif'],
+        'headline': ['"Anybody"', 'sans-serif'],
+        'title': ['"Familjen Grotesk"', 'sans-serif'],
+        'body': ['"Familjen Grotesk"', 'sans-serif'],
+        'label': ['"Familjen Grotesk"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['4.4rem', { lineHeight: '0.9', letterSpacing: '-0.035em', fontWeight: '880' }],
+        'headline': ['3.3rem', { lineHeight: '0.95', letterSpacing: '-0.03em', fontWeight: '850' }],
+        'title': ['1.05rem', { lineHeight: '1.3', fontWeight: '600' }],
+        'body': ['17px', { lineHeight: '1.55', fontWeight: '400' }],
+        'label': ['0.98rem', { lineHeight: '1', fontWeight: '700' }],
+        'display-arabic': ['4.1rem', { lineHeight: '1.2', letterSpacing: '0', fontWeight: '400' }],
+        'headline-arabic': ['3rem', { lineHeight: '1.25', letterSpacing: '0', fontWeight: '400' }],
+        'body-arabic': ['17px', { lineHeight: '1.75', letterSpacing: '0', fontWeight: '400' }],
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@100..125,800..900&amp;family=Big+Shoulders+Display:wght@800&amp;family=Familjen+Grotesk:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-pavement text-night-ink font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Header (same as Checkout, cart count 3) -->
+  <header class="sticky top-0 z-30 h-16 bg-awning-cobalt-deep text-canvas-white px-4 sm:px-gutter flex items-center">
+    <div class="w-full max-w-[1240px] mx-auto flex items-center justify-between gap-4 min-w-0">
+      <div class="flex items-center gap-8 min-w-0">
+        <a href="#street" class="inline-flex items-center gap-2.5 text-canvas-white focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-marigold rounded-tag shrink-0">
+          <svg width="24" height="26" viewBox="0 0 24 26" fill="none" aria-hidden="true">
+            <path d="M7.5 8V6a4.5 4.5 0 0 1 9 0v2" stroke="#ffc531" stroke-width="2.5" stroke-linecap="round"></path>
+            <rect x="2.5" y="8" width="19" height="15.5" rx="3" fill="#ffffff"></rect>
+            <rect x="8.5" y="12" width="7" height="2.4" rx="1.2" fill="#1a2aa8"></rect>
+          </svg>
+          <span class="font-display text-[1.28rem] font-extrabold" style="font-variation-settings: &#39;wdth&#39; 120;">CommerceHub</span>
+        </a>
+        <nav aria-label="Primary" class="hidden lg:flex items-center gap-6">
+          <a href="#featured" class="font-body text-[0.95rem] font-semibold text-canvas-white py-1 border-b-2 border-transparent hover:border-canvas-white transition-colors duration-150 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-marigold">Featured</a>
+          <a href="#stores" class="font-body text-[0.95rem] font-semibold text-canvas-white py-1 border-b-2 border-transparent hover:border-canvas-white transition-colors duration-150 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-marigold">Stores</a>
+          <a href="#sell" class="font-body text-[0.95rem] font-semibold text-canvas-white py-1 border-b-2 border-transparent hover:border-canvas-white transition-colors duration-150 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-marigold">Sell on CommerceHub</a>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-5 shrink-0">
+        <a href="#ar" class="font-body text-[0.9rem] font-semibold text-awning-mist hover:text-canvas-white focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-marigold rounded-tag">EN / <span lang="ar">عربي</span></a>
+        <a href="#account" class="hidden sm:inline-flex font-body text-[0.95rem] font-semibold text-canvas-white py-1 border-b-2 border-transparent hover:border-canvas-white transition-colors duration-150 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-marigold">Account</a>
+        <a href="../cart/code.html" class="inline-flex items-center gap-2 font-body text-[0.95rem] font-semibold text-canvas-white py-1 border-b-2 border-transparent hover:border-canvas-white transition-colors duration-150 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-marigold shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_bag</span>
+          <span>Cart</span>
+          <span class="inline-flex items-center justify-center h-6 px-2 rounded-full bg-marigold text-night-ink font-label text-[0.8rem] tabular-nums">3</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 px-4 sm:px-gutter py-12 sm:py-16">
+    <div class="max-w-[760px] mx-auto flex flex-col gap-8">
+
+      <!-- 1. Copper Kettle bag on 12px shelf + check mark in circle beside it -->
+      <div class="flex items-end gap-5">
+        <div class="flex flex-col items-center">
+          <svg viewBox="0 0 168 200" class="w-[126px] h-[150px]" aria-hidden="true">
+            <path d="M56 54V30a28 28 0 0 1 56 0v24" fill="none" stroke="#c99b67" stroke-width="5" stroke-dasharray="7 5" stroke-linecap="round"></path>
+            <polygon points="22,54 134,54 142,196 14,196" fill="#c8461e"></polygon>
+            <polygon points="134,54 154,64 156,196 142,196" fill="#a83a19"></polygon>
+            <polygon points="22,54 134,54 132,68 24,68" fill="#d2613d"></polygon>
+            <polygon points="14,182 142,182 142,196 14,196" fill="#b33e1b"></polygon>
+            <text x="78" y="122" text-anchor="middle" fill="#ffffff" font-family="Big Shoulders Display, sans-serif" font-weight="800" font-size="25">COPPER KETTLE</text>
+            <text x="78" y="146" text-anchor="middle" fill="#ffffff" font-family="Familjen Grotesk, sans-serif" font-weight="400" font-size="14" opacity="0.9">3 items</text>
+          </svg>
+          <div class="w-[168px] h-3 bg-night-ink rounded-plinth" aria-hidden="true"></div>
+        </div>
+        <div class="w-12 h-12 rounded-full bg-night-ink text-marigold inline-flex items-center justify-center mb-3 shrink-0" aria-hidden="true">
+          <span class="material-symbols-outlined text-[28px]">check</span>
+        </div>
+      </div>
+
+      <!-- 2 & 3. Heading + Intro -->
+      <div class="flex flex-col gap-2">
+        <h1 class="font-display text-[2.2rem] sm:text-headline lg:text-display text-night-ink" style="font-variation-settings: &#39;wdth&#39; 122;" data-design-text-token="display">
+          Your order is confirmed
+        </h1>
+        <p class="font-body text-body text-dusk-ink" data-design-text-token="body">
+          Copper Kettle has your order and will get it ready to ship.
+        </p>
+      </div>
+
+      <!-- 4. Row of facts -->
+      <dl class="border-y border-kerb-line py-5 grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="flex flex-col gap-1">
+          <dt class="font-body text-[0.88rem] text-dusk-ink">Order number</dt>
+          <dd class="font-body text-[1.05rem] font-bold text-night-ink tabular-nums">CH-000123</dd>
+        </div>
+        <div class="flex flex-col gap-1">
+          <dt class="font-body text-[0.88rem] text-dusk-ink">Date</dt>
+          <dd class="font-body text-[1.05rem] font-bold text-night-ink">Dec 12, 2026</dd>
+        </div>
+        <div class="flex flex-col gap-1">
+          <dt class="font-body text-[0.88rem] text-dusk-ink">Payment</dt>
+          <dd class="font-body text-[1.05rem] font-bold text-night-ink">Paid</dd>
+        </div>
+      </dl>
+
+      <!-- 5. Items -->
+      <section aria-label="Items ordered" class="divide-y divide-kerb-line border-b border-kerb-line">
+        <div class="pb-5 flex items-center gap-4">
+          <div class="w-14 h-14 rounded-well shrink-0 flex items-center justify-center" style="background-color: #fbe1d6; color: #b23b0b;" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 16h20v16a6 6 0 0 1-6 6h-8a6 6 0 0 1-6-6V16z"></path>
+              <path d="M30 19h4a4 4 0 0 1 0 8h-4"></path>
+            </svg>
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="font-title text-title text-night-ink">Speckled stoneware mug</p>
+            <p class="font-body text-[0.9rem] text-dusk-ink tabular-nums">2 × $26.00</p>
+          </div>
+          <p class="font-title text-title font-bold text-night-ink tabular-nums shrink-0">$52.00</p>
+        </div>
+
+        <div class="py-5 flex items-center gap-4">
+          <div class="w-14 h-14 rounded-well shrink-0 flex items-center justify-center" style="background-color: #fbe1d6; color: #b23b0b;" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 22h32c0 9-7 15-16 15S8 31 8 22z"></path>
+              <path d="M18 12l4 8M26 10l-2 10"></path>
+            </svg>
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="font-title text-title text-night-ink">Ramen bowl</p>
+            <p class="font-body text-[0.9rem] text-dusk-ink tabular-nums">1 × $34.00</p>
+          </div>
+          <p class="font-title text-title font-bold text-night-ink tabular-nums shrink-0">$34.00</p>
+        </div>
+      </section>
+
+      <!-- 6. Two columns: Shipping address + Price lines -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 border-b border-kerb-line pb-8">
+        <div>
+          <h2 class="font-body text-[1.05rem] font-bold text-night-ink pb-2">Shipping address</h2>
+          <address class="not-italic font-body text-[0.98rem] text-dusk-ink leading-relaxed">
+            Mona Hassan<br>
+            12 Harbour Street<br>
+            Apt 4<br>
+            Alexandria 21500<br>
+            Egypt
+          </address>
+        </div>
+
+        <div>
+          <dl class="flex flex-col gap-2.5">
+            <div class="flex items-baseline justify-between gap-4">
+              <dt class="font-body text-[0.98rem] text-dusk-ink">Subtotal</dt>
+              <dd class="font-body text-[0.98rem] font-semibold text-night-ink tabular-nums">$86.00</dd>
+            </div>
+            <div class="flex items-baseline justify-between gap-4">
+              <dt class="font-body text-[0.98rem] text-dusk-ink">Shipping</dt>
+              <dd class="font-body text-[0.98rem] font-semibold text-night-ink tabular-nums">$15.00</dd>
+            </div>
+            <div class="flex items-baseline justify-between gap-4">
+              <dt class="font-body text-[0.98rem] text-dusk-ink">Tax (14%)</dt>
+              <dd class="font-body text-[0.98rem] font-semibold text-night-ink tabular-nums">$12.04</dd>
+            </div>
+            <div class="border-t-2 border-night-ink pt-2.5 mt-1 flex items-baseline justify-between gap-4">
+              <dt class="font-body text-[1.15rem] font-bold text-night-ink">Total</dt>
+              <dd class="font-body text-[1.25rem] font-bold text-night-ink tabular-nums">$113.04</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+
+      <!-- 7. Still in your cart -->
+      <section aria-labelledby="still-in-cart" class="flex flex-col gap-3">
+        <h2 id="still-in-cart" class="font-body text-[1.1rem] font-bold text-night-ink">Still in your cart</h2>
+        <ul class="flex flex-col gap-1.5 font-body text-[0.98rem] text-dusk-ink">
+          <li>Northwind Knits, 2 items</li>
+          <li>Salt Lane Tea, 1 item</li>
+        </ul>
+      </section>
+
+      <!-- 8. Action buttons -->
+      <div class="flex flex-wrap items-center gap-4 pt-2">
+        <a href="../cart/code.html" class="inline-flex items-center justify-center h-12 px-7 rounded-full bg-marigold hover:bg-marigold-deep text-night-ink font-label text-label transition-colors duration-150 active:translate-y-[1px] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-awning-cobalt">
+          <span data-design-text-token="label">Go to cart</span>
+        </a>
+        <a href="#street" class="inline-flex items-center justify-center h-12 px-7 rounded-full border-2 border-night-ink text-night-ink hover:bg-night-ink hover:text-canvas-white font-label text-label transition-colors duration-150 active:translate-y-[1px] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-awning-cobalt">
+          Keep shopping
+        </a>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer (same as Checkout) -->
+  <footer class="bg-night-ink border-t border-ink-rule text-ink-haze px-4 sm:px-gutter py-7 mt-auto">
+    <div class="max-w-[1240px] mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <p class="font-body text-[0.9rem] text-ink-haze">
+        CommerceHub is a portfolio demo. Payments run in Stripe test mode, and demo data resets every night.
+      </p>
+    </div>
+  </footer>
+
+
+
+</body></html>

@@ -1,0 +1,385 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Account settings — CommerceHub</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'awning-cobalt': '#2234c9',
+        'awning-cobalt-deep': '#1a2aa8',
+        'awning-stripe': '#2b3fd8',
+        'awning-mist': '#dfe3ff',
+        'marigold': '#ffc531',
+        'marigold-deep': '#f5b80f',
+        'pavement': '#eef0f5',
+        'pavement-deep': '#e1e4ee',
+        'canvas-white': '#ffffff',
+        'kerb-line': '#d3d6e3',
+        'night-ink': '#1b1a3a',
+        'dusk-ink': '#5a5878',
+        'ink-raised': '#2a2852',
+        'ink-line': '#4a4878',
+        'ink-mist': '#c9cbe0',
+        'ink-haze': '#a9abc6',
+        'ink-light': '#e4e5f2',
+        'ink-rule': '#34325e',
+        'error-brick': '#b42318',
+      },
+      borderRadius: {
+        'plinth': '4px',
+        'tag': '6px',
+        'fascia': '8px',
+        'well': '14px',
+        'panel': '20px',
+        'full': '999px',
+      },
+      spacing: {
+        'hairline': '4px',
+        'tight': '8px',
+        'street': '12px',
+        'gutter': '28px',
+        'grid': '22px',
+        'section': '112px',
+      },
+      fontFamily: {
+        'display': ['"Anybody"', 'sans-serif'],
+        'headline': ['"Anybody"', 'sans-serif'],
+        'title': ['"Familjen Grotesk"', 'sans-serif'],
+        'body': ['"Familjen Grotesk"', 'sans-serif'],
+        'label': ['"Familjen Grotesk"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['4.4rem', { lineHeight: '0.9', letterSpacing: '-0.035em', fontWeight: '880' }],
+        'headline': ['3.3rem', { lineHeight: '0.95', letterSpacing: '-0.03em', fontWeight: '850' }],
+        'title': ['1.05rem', { lineHeight: '1.3', fontWeight: '600' }],
+        'body': ['17px', { lineHeight: '1.55', fontWeight: '400' }],
+        'label': ['0.98rem', { lineHeight: '1', fontWeight: '700' }],
+        'display-arabic': ['4.1rem', { lineHeight: '1.2', letterSpacing: '0', fontWeight: '400' }],
+        'headline-arabic': ['3rem', { lineHeight: '1.25', letterSpacing: '0', fontWeight: '400' }],
+        'body-arabic': ['17px', { lineHeight: '1.75', letterSpacing: '0', fontWeight: '400' }],
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@100..125,800..900&amp;family=Familjen+Grotesk:wght@400;600;700&amp;family=Readex+Pro:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .awning-stripes {
+      background-image: repeating-linear-gradient(90deg, #2234c9 0 48px, #2b3fd8 48px 96px);
+    }
+    .awning-scallop {
+      height: 22px;
+      background-image:
+        radial-gradient(circle at 24px 0, #2234c9 24px, transparent 24.5px),
+        radial-gradient(circle at 72px 0, #2b3fd8 24px, transparent 24.5px);
+      background-size: 96px 24px;
+      background-repeat: repeat-x;
+    }
+    .shutter-teal {
+      background-color: #13595c;
+      background-image: repeating-linear-gradient(180deg, #13595c 0 11px, #17464e 11px 13px);
+    }
+    .shutter-blush {
+      background-color: #b78d9c;
+      background-image: repeating-linear-gradient(180deg, #b78d9c 0 11px, #856679 11px 13px);
+    }
+    .shutter-sage {
+      background-color: #97af9e;
+      background-image: repeating-linear-gradient(180deg, #97af9e 0 11px, #6e7e7a 11px 13px);
+    }
+  </style>
+</head>
+<body class="bg-pavement text-night-ink font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- 1. Header (Account with person icon, Cart count 3) -->
+  <header class="sticky top-0 z-30 h-16 bg-awning-cobalt-deep text-canvas-white px-4 sm:px-gutter flex items-center">
+    <div class="w-full max-w-[1240px] mx-auto flex items-center justify-between gap-4 min-w-0">
+      <div class="flex items-center gap-8 min-w-0">
+        <a href="../signed-in-header/code.html" class="inline-flex items-center gap-2.5 text-canvas-white focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-marigold rounded-tag shrink-0">
+          <svg width="24" height="26" viewBox="0 0 24 26" fill="none" aria-hidden="true">
+            <path d="M7.5 8V6a4.5 4.5 0 0 1 9 0v2" stroke="#ffc531" stroke-width="2.5" stroke-linecap="round"></path>
+            <rect x="2.5" y="8" width="19" height="15.5" rx="3" fill="#ffffff"></rect>
+            <rect x="8.5" y="12" width="7" height="2.4" rx="1.2" fill="#1a2aa8"></rect>
+          </svg>
+          <span class="font-display text-[1.28rem] font-extrabold" style="font-variation-settings: &#39;wdth&#39; 120;">CommerceHub</span>
+        </a>
+        <nav aria-label="Primary" class="hidden lg:flex items-center gap-6">
+          <a href="../signed-in-header/code.html#featured" class="font-body text-[0.95rem] font-semibold text-canvas-white py-1 border-b-2 border-transparent hover:border-canvas-white transition-colors duration-150">Featured</a>
+          <a href="../signed-in-header/code.html#street" class="font-body text-[0.95rem] font-semibold text-canvas-white py-1 border-b-2 border-transparent hover:border-canvas-white transition-colors duration-150">Stores</a>
+          <a href="#open-store" class="font-body text-[0.95rem] font-semibold text-canvas-white py-1 border-b-2 border-transparent hover:border-canvas-white transition-colors duration-150">Sell on CommerceHub</a>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-5 shrink-0">
+        <a href="#ar" class="font-body text-[0.9rem] font-semibold text-awning-mist hover:text-canvas-white rounded-tag">EN / <span lang="ar">عربي</span></a>
+        <a href="#top" aria-current="page" class="inline-flex items-center gap-1.5 font-body text-[0.95rem] font-semibold text-canvas-white py-1 border-b-2 border-marigold">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+          <span>Account</span>
+        </a>
+        <a href="../cart-street/code.html" class="inline-flex items-center gap-2 font-body text-[0.95rem] font-semibold text-canvas-white py-1 border-b-2 border-transparent hover:border-canvas-white transition-colors duration-150 shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_bag</span>
+          <span>Cart</span>
+          <span class="inline-flex items-center justify-center h-6 px-2 rounded-full bg-marigold text-night-ink font-label text-[0.8rem] tabular-nums">3</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. Full-Width Striped Awning -->
+  <section id="top" aria-label="Account settings banner" class="w-full">
+    <div class="awning-stripes px-4 sm:px-gutter pt-10 pb-8 text-canvas-white">
+      <div class="max-w-[1240px] mx-auto flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div class="flex flex-col gap-2">
+          <h1 class="font-display text-[2.8rem] sm:text-headline lg:text-display text-canvas-white leading-none" style="font-variation-settings: &#39;wdth&#39; 122;">
+            Account settings
+          </h1>
+          <p class="font-body text-[1.15rem] text-canvas-white">
+            One account for every store on the street.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <a href="../orders/code.html" class="inline-flex items-center justify-center h-11 px-6 rounded-full border-2 border-canvas-white text-canvas-white hover:bg-canvas-white hover:text-night-ink font-label text-[0.95rem] font-bold transition-colors duration-150">
+            My orders
+          </a>
+          <a href="#top" aria-current="page" class="inline-flex items-center justify-center h-11 px-6 rounded-full bg-canvas-white text-awning-cobalt-deep font-label text-[0.95rem] font-bold">
+            Account settings
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="awning-scallop w-full" aria-hidden="true"></div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="flex-1 px-4 sm:px-gutter py-12">
+    <div class="max-w-[1240px] mx-auto flex flex-col gap-14">
+
+      <!-- 3. Row 1: Your details (2/3) + Your orders (1/3) -->
+      <section aria-label="Profile details and orders" class="grid grid-cols-1 lg:grid-cols-[2fr_1fr] gap-6 items-stretch">
+
+        <!-- Left (2/3): Your details -->
+        <div class="flex flex-col">
+          <div class="flex-1 bg-canvas-white rounded-t-2xl p-8 flex flex-col justify-between gap-6">
+            <div class="flex items-center gap-3.5">
+              <span class="material-symbols-outlined text-[36px] text-night-ink" aria-hidden="true">person</span>
+              <h2 class="font-display text-[2rem] font-extrabold text-night-ink leading-none" style="font-variation-settings: &#39;wdth&#39; 120;">
+                Your details
+              </h2>
+            </div>
+
+            <form action="#top" class="flex flex-col gap-5">
+              <div class="flex flex-col gap-1.5">
+                <label for="account-name" class="font-label text-[0.95rem] font-bold text-night-ink">Name</label>
+                <input id="account-name" type="text" value="Mona Hassan" class="w-full h-[52px] px-4 bg-canvas-white border-[1.5px] border-dusk-ink text-night-ink font-body text-[1rem] focus:border-awning-cobalt focus:ring-0" style="border-radius: 10px;">
+                <p class="font-body text-[0.86rem] text-dusk-ink">Stores see this name on your orders.</p>
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="account-email" class="font-label text-[0.95rem] font-bold text-night-ink">Email</label>
+                <input id="account-email" type="email" value="mona.hassan@example.com" class="w-full h-[52px] px-4 bg-canvas-white border-[1.5px] border-dusk-ink text-night-ink font-body text-[1rem] focus:border-awning-cobalt focus:ring-0" style="border-radius: 10px;">
+                <p class="font-body text-[0.86rem] text-dusk-ink">You sign in with this address.</p>
+              </div>
+
+              <div class="pt-1">
+                <button type="submit" class="inline-flex items-center justify-center h-[52px] px-8 rounded-full bg-marigold text-night-ink hover:bg-marigold-warm font-label text-[0.98rem] font-bold transition-colors duration-150">
+                  Save details
+                </button>
+              </div>
+            </form>
+          </div>
+          <div class="w-[calc(100%+12px)] -ms-1.5 h-3 bg-night-ink rounded-plinth" aria-hidden="true"></div>
+        </div>
+
+        <!-- Right (1/3): Your orders -->
+        <div class="flex flex-col">
+          <div class="flex-1 bg-night-ink text-canvas-white rounded-t-2xl p-8 flex flex-col justify-between gap-6">
+            <div class="flex flex-col gap-4">
+              <h2 class="font-display text-[1.5rem] font-extrabold text-canvas-white leading-none" style="font-variation-settings: &#39;wdth&#39; 120;">
+                Your orders
+              </h2>
+              <div class="flex items-baseline gap-3">
+                <span class="font-display text-[4.2rem] font-extrabold text-canvas-white leading-none tabular-nums" style="font-variation-settings: &#39;wdth&#39; 125;">6</span>
+                <span class="font-body text-[1.05rem] text-ink-haze">orders from 6 stores</span>
+              </div>
+            </div>
+
+            <!-- 6 square product photos (2 rows of 3) -->
+            <div class="grid grid-cols-3 gap-2.5">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCVj7osR0hDgpaZx4HKgSsOeN9T0e1FXoEFyA5PsdIoEBuqs3mMy_CRtTHVTko6Wz4Og9QWPr7D3PfhQr_RvajJMI2V4y8cu9VIMpXhDfZLuYYry8p9jURIHhkvQms4EJ5060Tw49FF7ZrPijBaRckt5IpcTWOiDApFtZ4YRpFCVSGXTMjb-c9GPVp0faLirCQtHkpTq3UT_MLzXLqelfh9lAE0AlVl05zdkgrpvrRDSa6KHJUjUvzpQrtY" alt="Speckled mug" class="w-full aspect-square rounded-well object-cover">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDXnkuilMLuJi82zJQq_ML3EmKobI5UnDN7yoKXaAcV52NH4rpk9e0c0UT3S4XcbopSSfa6Y9C3pScu1dI53W-R8IARE8lwKcX4-oQtdsHjSrw_knqADjJNnMWnuyXGWDCq2Yo97KkdYKdg1Bw3gUlLJVEnvaxQGVZuWSe89DLwWdRXhgj8XBQuOtgNYe42BGIjoXHfgDDaPIGbc89Tdruxj6SZje03QyzNE5JvvE6I9EEDaQk90qEjptQ" alt="Knitted beanie" class="w-full aspect-square rounded-well object-cover">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAvvta9VWAyy8jELDlJ5efRwfS8gOrA0zO3B1JJ2r-keTaV8cygI87CWgfywtkofgd3VYGRWhMAB_ttgo9eJ9V-7zHMC7oIaBFbw1EdiKzTTFa9JXNBHhG8jwLcVi6uyKj9_K-JeHbnXJDIo19F0wz61GlPebAEv1ZkAaV78YAXSfSMGzXlGTe1Q2k7C7lyvfeoPfUWA-lKvYLC2hT33jZ0LvPIv40pfa7-06j_d54wgwfTowt0Evfd" alt="Tea tin" class="w-full aspect-square rounded-well object-cover">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBY1uNM8tpQ8-lz3zidkMEeTZKwhCoIzHE1YQjH4I4HCMJAWU98NUPWZjPyPVk3n2OchLQhOYLKUMui57CLpxLdZ1mA1VTKdB1Qy6blr5o4WLBGJABO6UJhHnzvJmQf0vOqg6BTmhre6Itlg3NvC1FgSjp6TXMJnol0p__O2jN30APALrQCR5kiMQbNbIQGvs1N6uCgdFFmVZBYRIKXbD_Laxj1R077L7NovgoM9XymlkgC7BT8Ian9" alt="Enamel mug" class="w-full aspect-square rounded-well object-cover">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA_XJTK2kevoI0i6b6J5FvjJVUGmLcWEYylThVGl6pzuBpzyoQtKdHwA9bOj2SiDQfMGzhjnbki1RR9B3GPKng_BSca1Z-CNA9QLZwSWNPj8vJeKzXSlY_gv4zWy1sdW25Fqp6hqmZg6EpXtOYsiOzHFYPdrafGu4tAWLwIVx57d4PetGDRcr_ic0iUwAlfSMqlVULIJMBiUKuKt9tUZZtSxLVYX_aj-LIibDGMcUWSosPLEWsswWWkGe5S" alt="Pothos in a clay pot" class="w-full aspect-square rounded-well object-cover">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCbjIOAEH99NCihZKGMzjkcF1PGexm8BdJKKim59UagK8M6yu37QPaNBIxaaoMAAvB_WWYL8jPFENJasJ6NiDXFx9Qe6z-xvEZIKBxXlwKnbajdllHRkTCnKFuPxy-VS1LKbiACi8mL7VxY7NwYngJYEfrBMWmlFqaD3bOuxKqh9bEJUTuVqIiNvAAFkVwModyXEDrr_d4IMg2Ep8qmQM2s7eo4A49D_DlV8IRrxYUyetKbFV1YH737Zw" alt="Mug warmer" class="w-full aspect-square rounded-well object-cover">
+            </div>
+
+            <a href="../orders/code.html" class="w-full inline-flex items-center justify-center h-11 px-6 rounded-full border-2 border-canvas-white text-canvas-white hover:bg-canvas-white hover:text-night-ink font-label text-[0.95rem] font-bold transition-colors duration-150">
+              See my orders
+            </a>
+          </div>
+          <div class="w-[calc(100%+12px)] -ms-1.5 h-3 bg-night-ink rounded-plinth" aria-hidden="true"></div>
+        </div>
+
+      </section>
+
+      <!-- 4. Row 2: Password (left) + Language (right) -->
+      <section aria-label="Password and language" class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+
+        <!-- Left: Password -->
+        <div class="flex flex-col">
+          <div class="flex-1 bg-canvas-white rounded-t-2xl p-8 flex flex-col justify-between gap-6">
+            <div class="flex items-center gap-3.5">
+              <span class="material-symbols-outlined text-[36px] text-night-ink" aria-hidden="true">key</span>
+              <h2 class="font-display text-[2rem] font-extrabold text-night-ink leading-none" style="font-variation-settings: &#39;wdth&#39; 120;">
+                Password
+              </h2>
+            </div>
+
+            <form action="#top" class="flex flex-col gap-5">
+              <div class="flex flex-col gap-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <label for="current-password" class="font-label text-[0.95rem] font-bold text-night-ink">Current password</label>
+                  <button type="button" class="font-body text-[0.9rem] font-bold text-awning-cobalt hover:text-night-ink">Show</button>
+                </div>
+                <input id="current-password" type="password" value class="w-full h-[52px] px-4 bg-canvas-white border-[1.5px] border-dusk-ink text-night-ink font-body text-[1rem] focus:border-awning-cobalt focus:ring-0" style="border-radius: 10px;">
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <label for="new-password" class="font-label text-[0.95rem] font-bold text-night-ink">New password</label>
+                  <button type="button" class="font-body text-[0.9rem] font-bold text-awning-cobalt hover:text-night-ink">Show</button>
+                </div>
+                <input id="new-password" type="password" value class="w-full h-[52px] px-4 bg-canvas-white border-[1.5px] border-dusk-ink text-night-ink font-body text-[1rem] focus:border-awning-cobalt focus:ring-0" style="border-radius: 10px;">
+                <p class="font-body text-[0.86rem] text-dusk-ink">At least 8 characters</p>
+              </div>
+
+              <div class="pt-1">
+                <button type="submit" class="inline-flex items-center justify-center h-11 px-7 rounded-full border-2 border-night-ink text-night-ink hover:bg-night-ink hover:text-canvas-white font-label text-[0.95rem] font-bold transition-colors duration-150">
+                  Change password
+                </button>
+              </div>
+            </form>
+          </div>
+          <div class="w-[calc(100%+12px)] -ms-1.5 h-3 bg-night-ink rounded-plinth" aria-hidden="true"></div>
+        </div>
+
+        <!-- Right: Language -->
+        <div class="flex flex-col">
+          <div class="flex-1 bg-awning-mist rounded-t-2xl p-8 flex flex-col justify-between gap-6">
+            <div class="flex flex-col gap-2">
+              <div class="flex items-center gap-3.5">
+                <span class="material-symbols-outlined text-[36px] text-night-ink" aria-hidden="true">language</span>
+                <h2 class="font-display text-[2rem] font-extrabold text-night-ink leading-none" style="font-variation-settings: &#39;wdth&#39; 120;">
+                  Language
+                </h2>
+              </div>
+              <p class="font-body text-[1rem] text-night-ink">
+                We use it on every page and in the emails we send you.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+              <!-- Selected: English -->
+              <button type="button" aria-pressed="true" class="relative h-[160px] rounded-xl bg-night-ink text-canvas-white p-5 flex flex-col justify-end items-start gap-1 text-start">
+                <span class="absolute top-4 end-4 w-7 h-7 rounded-full bg-canvas-white text-night-ink inline-flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span>
+                </span>
+                <span class="font-display text-[2rem] font-extrabold leading-none" style="font-variation-settings: &#39;wdth&#39; 120;">English</span>
+                <span class="font-body text-[0.92rem] text-ink-haze">Left to right</span>
+              </button>
+
+              <!-- Not selected: العربية -->
+              <button type="button" aria-pressed="false" class="relative h-[160px] rounded-xl bg-canvas-white border-2 border-night-ink text-night-ink p-5 flex flex-col justify-end items-start gap-1 text-start hover:bg-pavement transition-colors duration-150">
+                <span class="absolute top-4 end-4 w-7 h-7 rounded-full border-2 border-night-ink bg-canvas-white" aria-hidden="true"></span>
+                <span class="text-[2.1rem] font-bold leading-none" lang="ar" dir="rtl" style="font-family: &#39;Readex Pro&#39;, sans-serif;">العربية</span>
+                <span class="font-body text-[0.92rem] text-dusk-ink">Right to left</span>
+              </button>
+            </div>
+          </div>
+          <div class="w-[calc(100%+12px)] -ms-1.5 h-3 bg-night-ink rounded-plinth" aria-hidden="true"></div>
+        </div>
+
+      </section>
+
+      <!-- 5. Row 3: Full-width panel: Open your own store -->
+      <section id="open-store" aria-labelledby="open-store-heading">
+        <div class="bg-night-ink text-canvas-white rounded-t-2xl min-h-[300px] grid grid-cols-1 lg:grid-cols-2 gap-8 overflow-hidden">
+          <!-- Left Half -->
+          <div class="p-9 flex flex-col justify-between items-start gap-6">
+            <div class="flex flex-col gap-3">
+              <h2 id="open-store-heading" class="font-display text-[2.4rem] font-extrabold text-canvas-white leading-none" style="font-variation-settings: &#39;wdth&#39; 120;">
+                Open your own store
+              </h2>
+              <p class="font-body text-[1.05rem] text-ink-haze leading-relaxed max-w-[460px]">
+                Any account can open one store. Choose your color and lettering, then our team reviews it before it opens.
+              </p>
+            </div>
+            <a href="../vendor-create-store/code.html" class="inline-flex items-center justify-center h-11 px-7 rounded-full border-2 border-canvas-white text-canvas-white hover:bg-canvas-white hover:text-night-ink font-label text-[0.95rem] font-bold transition-colors duration-150">
+              Open a store
+            </a>
+          </div>
+
+          <!-- Right Half: Three painted shopfronts with shutters 2/3 down -->
+          <div class="pt-7 px-8 flex items-end">
+            <div class="w-full grid grid-cols-3 gap-3 h-[260px]">
+
+              <!-- Shopfront 1: #0f766e -->
+              <div class="flex flex-col h-full">
+                <div class="h-10 rounded-t-fascia shrink-0" style="background-color: #0f766e;"></div>
+                <div class="relative flex-1 border-x-[8px] overflow-hidden" style="background-color: #d5ece8; border-color: #0f766e;">
+                  <div class="h-2/3 shutter-teal flex items-center justify-center px-2 border-b-4" style="border-color: #0c2b35;">
+                    <span class="bg-night-ink text-canvas-white font-label text-[0.75rem] font-bold px-2.5 py-1 rounded-tag whitespace-nowrap">Opening soon</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Shopfront 2: #f4b6c2 -->
+              <div class="flex flex-col h-full">
+                <div class="h-10 rounded-t-fascia shrink-0" style="background-color: #f4b6c2;"></div>
+                <div class="relative flex-1 border-x-[8px] overflow-hidden" style="background-color: #fbe4e9; border-color: #f4b6c2;">
+                  <div class="h-2/3 shutter-blush flex items-center justify-center px-2 border-b-4" style="border-color: #72566d;">
+                    <span class="bg-night-ink text-canvas-white font-label text-[0.75rem] font-bold px-2.5 py-1 rounded-tag whitespace-nowrap">Opening soon</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Shopfront 3: #c9e4ca -->
+              <div class="flex flex-col h-full">
+                <div class="h-10 rounded-t-fascia shrink-0" style="background-color: #c9e4ca;"></div>
+                <div class="relative flex-1 border-x-[8px] overflow-hidden" style="background-color: #e8f3e8; border-color: #c9e4ca;">
+                  <div class="h-2/3 shutter-sage flex items-center justify-center px-2 border-b-4" style="border-color: #5f6e6f;">
+                    <span class="bg-night-ink text-canvas-white font-label text-[0.75rem] font-bold px-2.5 py-1 rounded-tag whitespace-nowrap">Opening soon</span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+        <div class="w-[calc(100%+16px)] -ms-2 h-3 bg-night-ink rounded-plinth" aria-hidden="true"></div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- 6. Footer -->
+  <footer class="bg-night-ink border-t border-ink-rule text-ink-haze px-4 sm:px-gutter py-7 mt-auto">
+    <div class="max-w-[1240px] mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <p class="font-body text-[0.9rem] text-ink-haze">
+        CommerceHub is a portfolio demo. Payments run in Stripe test mode, and demo data resets every night.
+      </p>
+    </div>
+  </footer>
+
+
+
+</body></html>

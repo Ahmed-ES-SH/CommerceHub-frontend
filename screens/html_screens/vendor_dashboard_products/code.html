@@ -1,0 +1,587 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products — Copper Kettle — CommerceHub</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'awning-cobalt': '#2234c9',
+        'awning-cobalt-deep': '#1a2aa8',
+        'awning-stripe': '#2b3fd8',
+        'awning-mist': '#dfe3ff',
+        'marigold': '#ffc531',
+        'marigold-deep': '#f5b80f',
+        'pavement': '#eef0f5',
+        'pavement-deep': '#e1e4ee',
+        'canvas-white': '#ffffff',
+        'kerb-line': '#d3d6e3',
+        'night-ink': '#1b1a3a',
+        'dusk-ink': '#5a5878',
+        'ink-raised': '#2a2852',
+        'ink-line': '#4a4878',
+        'ink-mist': '#c9cbe0',
+        'ink-haze': '#a9abc6',
+        'ink-light': '#e4e5f2',
+        'ink-rule': '#34325e',
+        'error-brick': '#b42318',
+      },
+      borderRadius: {
+        'plinth': '4px',
+        'tag': '6px',
+        'fascia': '8px',
+        'well': '14px',
+        'panel': '20px',
+        'full': '999px',
+      },
+      spacing: {
+        'hairline': '4px',
+        'tight': '8px',
+        'street': '12px',
+        'gutter': '28px',
+        'grid': '22px',
+        'section': '112px',
+      },
+      fontFamily: {
+        'display': ['"Anybody"', 'sans-serif'],
+        'headline': ['"Anybody"', 'sans-serif'],
+        'title': ['"Familjen Grotesk"', 'sans-serif'],
+        'body': ['"Familjen Grotesk"', 'sans-serif'],
+        'label': ['"Familjen Grotesk"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['4.4rem', { lineHeight: '0.9', letterSpacing: '-0.035em', fontWeight: '880' }],
+        'headline': ['3.3rem', { lineHeight: '0.95', letterSpacing: '-0.03em', fontWeight: '850' }],
+        'title': ['1.05rem', { lineHeight: '1.3', fontWeight: '600' }],
+        'body': ['17px', { lineHeight: '1.55', fontWeight: '400' }],
+        'label': ['0.98rem', { lineHeight: '1', fontWeight: '700' }],
+        'display-arabic': ['4.1rem', { lineHeight: '1.2', letterSpacing: '0', fontWeight: '400' }],
+        'headline-arabic': ['3rem', { lineHeight: '1.25', letterSpacing: '0', fontWeight: '400' }],
+        'body-arabic': ['17px', { lineHeight: '1.75', letterSpacing: '0', fontWeight: '400' }],
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@100..125,800..900&amp;family=Familjen+Grotesk:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-pavement text-night-ink font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Vendor Frame Top Bar -->
+  <header class="sticky top-0 z-30 h-16 bg-awning-cobalt-deep text-canvas-white px-4 sm:px-gutter flex items-center">
+    <div class="w-full flex items-center justify-between gap-4 min-w-0">
+      <div class="flex items-center gap-4 min-w-0">
+        <a href="../vendor-overview-rich/code.html" class="inline-flex items-center gap-2.5 text-canvas-white rounded-tag shrink-0">
+          <svg width="24" height="26" viewBox="0 0 24 26" fill="none" aria-hidden="true">
+            <path d="M7.5 8V6a4.5 4.5 0 0 1 9 0v2" stroke="#ffc531" stroke-width="2.5" stroke-linecap="round"></path>
+            <rect x="2.5" y="8" width="19" height="15.5" rx="3" fill="#ffffff"></rect>
+            <rect x="8.5" y="12" width="7" height="2.4" rx="1.2" fill="#1a2aa8"></rect>
+          </svg>
+          <span class="font-display text-[1.28rem] font-extrabold" style="font-variation-settings: &#39;wdth&#39; 120;">CommerceHub</span>
+        </a>
+        <span class="hidden sm:inline border-s border-canvas-white/25 ps-4 font-body text-[0.98rem] font-semibold text-canvas-white whitespace-nowrap">Copper Kettle</span>
+      </div>
+
+      <div class="flex items-center gap-6 shrink-0">
+        <a href="#view-store" class="font-body text-[0.95rem] font-semibold text-canvas-white py-1 border-b-2 border-transparent hover:border-canvas-white transition-colors duration-150">View store</a>
+        <a href="#ar" class="font-body text-[0.9rem] font-semibold text-awning-mist hover:text-canvas-white rounded-tag">EN / <span lang="ar">عربي</span></a>
+        <button type="button" class="inline-flex items-center gap-1.5 font-body text-[0.95rem] font-semibold text-canvas-white py-1 border-b-2 border-transparent hover:border-canvas-white transition-colors duration-150">
+          <span>Account</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">expand_more</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Dashboard Body: 240px Solid #1b1a3a Side Nav + Main Content -->
+  <div class="flex-1 flex flex-col lg:flex-row">
+
+    <!-- Side Navigation ("Products" is current) -->
+    <aside aria-label="Vendor navigation" class="w-full lg:w-60 shrink-0 bg-night-ink text-ink-light px-4 py-6">
+      <nav class="flex lg:flex-col gap-1.5 overflow-x-auto lg:overflow-visible">
+        <a href="../vendor-overview-rich/code.html" class="inline-flex items-center gap-3 h-10 px-4 rounded-full text-ink-light hover:bg-ink-raised/60 hover:text-canvas-white font-body text-[0.95rem] font-semibold transition-colors duration-150 shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+          <span>Overview</span>
+        </a>
+        <a href="#products" aria-current="page" class="inline-flex items-center gap-3 h-10 px-4 rounded-full bg-ink-raised text-canvas-white font-body text-[0.95rem] font-semibold shrink-0">
+          <span class="material-symbols-outlined text-[20px] text-marigold" aria-hidden="true">inventory_2</span>
+          <span>Products</span>
+        </a>
+        <a href="#orders" class="inline-flex items-center gap-3 h-10 px-4 rounded-full text-ink-light hover:bg-ink-raised/60 hover:text-canvas-white font-body text-[0.95rem] font-semibold transition-colors duration-150 shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+          <span>Orders</span>
+        </a>
+        <a href="#balance" class="inline-flex items-center gap-3 h-10 px-4 rounded-full text-ink-light hover:bg-ink-raised/60 hover:text-canvas-white font-body text-[0.95rem] font-semibold transition-colors duration-150 shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_balance_wallet</span>
+          <span>Balance</span>
+        </a>
+        <a href="#landing-page" class="inline-flex items-center gap-3 h-10 px-4 rounded-full text-ink-light hover:bg-ink-raised/60 hover:text-canvas-white font-body text-[0.95rem] font-semibold transition-colors duration-150 shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">storefront</span>
+          <span>Landing page</span>
+        </a>
+        <a href="#coupons" class="inline-flex items-center gap-3 h-10 px-4 rounded-full text-ink-light hover:bg-ink-raised/60 hover:text-canvas-white font-body text-[0.95rem] font-semibold transition-colors duration-150 shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">confirmation_number</span>
+          <span>Coupons</span>
+        </a>
+        <a href="#subscribers" class="inline-flex items-center gap-3 h-10 px-4 rounded-full text-ink-light hover:bg-ink-raised/60 hover:text-canvas-white font-body text-[0.95rem] font-semibold transition-colors duration-150 shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">mail</span>
+          <span>Subscribers</span>
+        </a>
+        <a href="#settings" class="inline-flex items-center gap-3 h-10 px-4 rounded-full text-ink-light hover:bg-ink-raised/60 hover:text-canvas-white font-body text-[0.95rem] font-semibold transition-colors duration-150 shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+          <span>Store settings</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0 p-6 flex flex-col gap-6">
+
+      <!-- 1. Title Row -->
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h1 class="font-display text-[2.4rem] leading-none text-night-ink font-extrabold" style="font-variation-settings: &#39;wdth&#39; 122;">
+            Products
+          </h1>
+          <p class="font-body text-[0.98rem] text-dusk-ink pt-1.5">Everything on the Copper Kettle shelf</p>
+        </div>
+        <a href="#add-product" class="inline-flex items-center justify-center h-11 px-6 rounded-full bg-marigold hover:bg-marigold-deep text-night-ink font-label text-label transition-colors duration-150 active:translate-y-[1px]">
+          <span data-design-text-token="label">Add product</span>
+        </a>
+      </div>
+
+      <!-- 2. Four number panels in one row -->
+      <section aria-label="Shelf summary" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 items-stretch">
+        <!-- On sale (solid #1b1a3a) -->
+        <div class="bg-night-ink text-canvas-white rounded-2xl p-6 flex items-center justify-between gap-4">
+          <div class="flex flex-col gap-1.5">
+            <p class="font-body text-[0.95rem] font-semibold text-ink-haze">On sale</p>
+            <p class="font-display text-[2.25rem] leading-none font-extrabold text-canvas-white tabular-nums" style="font-variation-settings: &#39;wdth&#39; 115;">14</p>
+          </div>
+          <span class="w-12 h-12 rounded-full bg-ink-raised text-marigold inline-flex items-center justify-center shrink-0" aria-hidden="true">
+            <span class="material-symbols-outlined text-[26px]">sell</span>
+          </span>
+        </div>
+
+        <!-- Low in stock -->
+        <div class="bg-canvas-white rounded-2xl border border-kerb-line p-6 flex items-center justify-between gap-4">
+          <div class="flex flex-col gap-1.5">
+            <p class="font-body text-[0.95rem] font-semibold text-dusk-ink">Low in stock</p>
+            <p class="font-display text-[2.25rem] leading-none font-extrabold text-night-ink tabular-nums" style="font-variation-settings: &#39;wdth&#39; 115;">4</p>
+          </div>
+          <span class="w-12 h-12 rounded-full bg-pavement text-night-ink inline-flex items-center justify-center shrink-0" aria-hidden="true">
+            <span class="material-symbols-outlined text-[26px]">inventory</span>
+          </span>
+        </div>
+
+        <!-- Sold out (#b42318 number) -->
+        <div class="bg-canvas-white rounded-2xl border border-kerb-line p-6 flex items-center justify-between gap-4">
+          <div class="flex flex-col gap-1.5">
+            <p class="font-body text-[0.95rem] font-semibold text-dusk-ink">Sold out</p>
+            <p class="font-display text-[2.25rem] leading-none font-extrabold text-error-brick tabular-nums" style="font-variation-settings: &#39;wdth&#39; 115;">1</p>
+          </div>
+          <span class="w-12 h-12 rounded-full bg-pavement text-error-brick inline-flex items-center justify-center shrink-0" aria-hidden="true">
+            <span class="material-symbols-outlined text-[26px]">error</span>
+          </span>
+        </div>
+
+        <!-- Drafts -->
+        <div class="bg-canvas-white rounded-2xl border border-kerb-line p-6 flex items-center justify-between gap-4">
+          <div class="flex flex-col gap-1.5">
+            <p class="font-body text-[0.95rem] font-semibold text-dusk-ink">Drafts</p>
+            <p class="font-display text-[2.25rem] leading-none font-extrabold text-night-ink tabular-nums" style="font-variation-settings: &#39;wdth&#39; 115;">1</p>
+          </div>
+          <span class="w-12 h-12 rounded-full bg-pavement text-dusk-ink inline-flex items-center justify-center shrink-0" aria-hidden="true">
+            <span class="material-symbols-outlined text-[26px]">edit_note</span>
+          </span>
+        </div>
+      </section>
+
+      <!-- 3. Large white panel with controls + table -->
+      <section aria-label="Products catalog" class="bg-canvas-white rounded-2xl border border-kerb-line p-6 flex flex-col gap-5">
+
+        <!-- Filter pills + Search -->
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-2.5" role="group" aria-label="Filter by status">
+            <button type="button" aria-pressed="true" class="inline-flex items-center gap-1.5 h-10 px-4 rounded-full bg-night-ink text-canvas-white font-body text-[0.92rem] font-semibold">All <span class="tabular-nums">16</span></button>
+            <button type="button" aria-pressed="false" class="inline-flex items-center gap-1.5 h-10 px-4 rounded-full border-[1.5px] border-kerb-line text-night-ink hover:border-night-ink font-body text-[0.92rem] font-semibold transition-colors duration-150">Active <span class="tabular-nums text-dusk-ink">14</span></button>
+            <button type="button" aria-pressed="false" class="inline-flex items-center gap-1.5 h-10 px-4 rounded-full border-[1.5px] border-kerb-line text-night-ink hover:border-night-ink font-body text-[0.92rem] font-semibold transition-colors duration-150">Draft <span class="tabular-nums text-dusk-ink">1</span></button>
+            <button type="button" aria-pressed="false" class="inline-flex items-center gap-1.5 h-10 px-4 rounded-full border-[1.5px] border-kerb-line text-night-ink hover:border-night-ink font-body text-[0.92rem] font-semibold transition-colors duration-150">Archived <span class="tabular-nums text-dusk-ink">1</span></button>
+          </div>
+
+          <div class="relative w-full sm:w-80">
+            <span class="material-symbols-outlined text-[20px] text-dusk-ink absolute start-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input type="search" aria-label="Search your products" placeholder="Search your products" class="h-10 w-full rounded-full border-[1.5px] border-dusk-ink bg-canvas-white ps-10 pe-4 font-body text-[0.95rem] text-night-ink placeholder:text-dusk-ink focus:border-awning-cobalt focus:ring-2 focus:ring-awning-cobalt/20 focus:outline-none">
+          </div>
+        </div>
+
+        <!-- Table -->
+        <div class="overflow-x-auto">
+          <table class="w-full border-collapse text-start">
+            <thead>
+              <tr class="h-11 bg-pavement">
+                <th scope="col" class="py-2 ps-4 pe-3 font-body text-[0.88rem] font-semibold text-dusk-ink text-start rounded-s-fascia whitespace-nowrap">Product</th>
+                <th scope="col" class="py-2 px-3 font-body text-[0.88rem] font-semibold text-dusk-ink text-start whitespace-nowrap">Category</th>
+                <th scope="col" class="py-2 px-3 font-body text-[0.88rem] font-semibold text-dusk-ink text-end whitespace-nowrap">Price</th>
+                <th scope="col" class="py-2 ps-5 pe-3 font-body text-[0.88rem] font-semibold text-dusk-ink text-start whitespace-nowrap">Available</th>
+                <th scope="col" class="py-2 px-3 font-body text-[0.88rem] font-semibold text-dusk-ink text-start whitespace-nowrap">Status</th>
+                <th scope="col" class="py-2 ps-3 pe-4 font-body text-[0.88rem] font-semibold text-dusk-ink text-end rounded-e-fascia whitespace-nowrap"><span class="sr-only">Actions</span></th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-kerb-line">
+              <!-- 1. Speckled stoneware mug -->
+              <tr class="h-[88px] hover:bg-pavement/50 transition-colors duration-150">
+                <td class="py-3 ps-4 pe-3">
+                  <div class="flex items-center gap-4">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrCVj7osR0hDgpaZx4HKgSsOeN9T0e1FXoEFyA5PsdIoEBuqs3mMy_CRtTHVTko6Wz4Og9QWPr7D3PfhQr_RvajJMI2V4y8cu9VIMpXhDfZLuYYry8p9jURIHhkvQms4EJ5060Tw49FF7ZrPijBaRckt5IpcTWOiDApFtZ4YRpFCVSGXTMjb-c9GPVp0faLirCQtHkpTq3UT_MLzXLqelfh9lAE0AlVl05zdkgrpvrRDSa6KHJUjUvzpQrtY" alt="Speckled stoneware mug" class="w-16 h-16 rounded-well object-cover shrink-0">
+                    <div>
+                      <a href="#edit-mug" class="font-body text-[0.98rem] font-bold text-night-ink hover:text-awning-cobalt">Speckled stoneware mug</a>
+                      <p class="font-body text-[0.88rem] text-dusk-ink">Speckled oat glaze, 350 ml</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="py-3 px-3 whitespace-nowrap font-body text-[0.92rem] text-dusk-ink">Mugs and cups</td>
+                <td class="py-3 px-3 whitespace-nowrap font-body text-[0.95rem] font-semibold text-night-ink text-end tabular-nums">$26.00</td>
+                <td class="py-3 ps-5 pe-3 whitespace-nowrap font-body text-[0.95rem] font-bold text-night-ink tabular-nums">12</td>
+                <td class="py-3 px-3 whitespace-nowrap">
+                  <span class="inline-flex items-center gap-1.5 h-7 px-2.5 rounded-full bg-canvas-white border-[1.5px] border-night-ink text-night-ink font-body text-[0.85rem] font-semibold">
+                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5"></path></svg>
+                    <span>Active</span>
+                  </span>
+                </td>
+                <td class="py-3 ps-3 pe-4 whitespace-nowrap text-end">
+                  <div class="inline-flex items-center gap-2">
+                    <a href="../vendor-adjust-stock/code.html" class="inline-flex items-center justify-center h-9 px-4 rounded-full border-[1.5px] border-night-ink text-night-ink hover:bg-night-ink hover:text-canvas-white font-body text-[0.88rem] font-semibold transition-colors duration-150">Adjust stock</a>
+                    <button type="button" aria-label="More actions for Speckled stoneware mug" class="w-9 h-9 rounded-full inline-flex items-center justify-center text-dusk-ink hover:bg-pavement hover:text-night-ink">
+                      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">more_horiz</span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- 2. Ramen bowl -->
+              <tr class="h-[88px] hover:bg-pavement/50 transition-colors duration-150">
+                <td class="py-3 ps-4 pe-3">
+                  <div class="flex items-center gap-4">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrCU1XjUBczuGlmixIK7GXyexYAfw9gnJ-BclfpzgoIYMIvrTzYCQBSlicKBQzMqaA2nOIvgi39lPWhHI2haQGXCUvIesdi0AflWWhsL7EBuXi2QS3_XlUqoRHrMyydi8z2yoAeG_II-K_GR1geFodbixcZ5gSSdRTRhjzzIRaqqNzrQVETnplxI7Q9gZRYAy4p6k985CcqAhgdEnmciendsF-IzmFuQS34HZRHWHmzOO8ZpFOcGo2oN" alt="Ramen bowl" class="w-16 h-16 rounded-well object-cover shrink-0">
+                    <div>
+                      <a href="#edit-ramen" class="font-body text-[0.98rem] font-bold text-night-ink hover:text-awning-cobalt">Ramen bowl</a>
+                      <p class="font-body text-[0.88rem] text-dusk-ink">Room for broth, noodles and toppings</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="py-3 px-3 whitespace-nowrap font-body text-[0.92rem] text-dusk-ink">Bowls and plates</td>
+                <td class="py-3 px-3 whitespace-nowrap font-body text-[0.95rem] font-semibold text-night-ink text-end tabular-nums">$34.00</td>
+                <td class="py-3 ps-5 pe-3 whitespace-nowrap font-body text-[0.95rem] font-bold text-night-ink tabular-nums">8</td>
+                <td class="py-3 px-3 whitespace-nowrap">
+                  <span class="inline-flex items-center gap-1.5 h-7 px-2.5 rounded-full bg-canvas-white border-[1.5px] border-night-ink text-night-ink font-body text-[0.85rem] font-semibold">
+                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5"></path></svg>
+                    <span>Active</span>
+                  </span>
+                </td>
+                <td class="py-3 ps-3 pe-4 whitespace-nowrap text-end">
+                  <div class="inline-flex items-center gap-2">
+                    <a href="../vendor-adjust-stock/code.html" class="inline-flex items-center justify-center h-9 px-4 rounded-full border-[1.5px] border-night-ink text-night-ink hover:bg-night-ink hover:text-canvas-white font-body text-[0.88rem] font-semibold transition-colors duration-150">Adjust stock</a>
+                    <button type="button" aria-label="More actions for Ramen bowl" class="w-9 h-9 rounded-full inline-flex items-center justify-center text-dusk-ink hover:bg-pavement hover:text-night-ink">
+                      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">more_horiz</span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- 3. Dinner plates, set of 4 -->
+              <tr class="h-[88px] hover:bg-pavement/50 transition-colors duration-150">
+                <td class="py-3 ps-4 pe-3">
+                  <div class="flex items-center gap-4">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrC_QoOlJC49IzkhgyPSdWlF8ByWyGObPyVWRYUFeoOTi-_yJaSO-7rhCilsZRuL5wX0BAVc01xH4ruRoWQE-aIh8l67Pmb0LpRxwiNvN4hy9gJiBTtU43PS1bfcYXmsCq_KxPnW9V1tODME7JbO519bG9GHmBpS6aEgg3KvrchjTnmvrgjg1LgqyEfXKxoodO6ybFsD51WawPkiHU1BGj-xlo4CqtP8EpyGkOnNdzpo0OvRLOfjIqT3Q-px536r" alt="Dinner plates, set of 4" class="w-16 h-16 rounded-well object-cover shrink-0">
+                    <div>
+                      <a href="#edit-dinner" class="font-body text-[0.98rem] font-bold text-night-ink hover:text-awning-cobalt">Dinner plates, set of 4</a>
+                      <p class="font-body text-[0.88rem] text-dusk-ink">27 cm, with a raw clay rim</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="py-3 px-3 whitespace-nowrap font-body text-[0.92rem] text-dusk-ink">Bowls and plates</td>
+                <td class="py-3 px-3 whitespace-nowrap font-body text-[0.95rem] font-semibold text-night-ink text-end tabular-nums">$72.00</td>
+                <td class="py-3 ps-5 pe-3 whitespace-nowrap">
+                  <p class="font-body text-[0.95rem] font-bold text-night-ink tabular-nums">5</p>
+                  <p class="inline-flex items-center gap-1 font-body text-[0.82rem] font-semibold text-night-ink">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">warning</span>
+                    <span>Low stock</span>
+                  </p>
+                </td>
+                <td class="py-3 px-3 whitespace-nowrap">
+                  <span class="inline-flex items-center gap-1.5 h-7 px-2.5 rounded-full bg-canvas-white border-[1.5px] border-night-ink text-night-ink font-body text-[0.85rem] font-semibold">
+                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5"></path></svg>
+                    <span>Active</span>
+                  </span>
+                </td>
+                <td class="py-3 ps-3 pe-4 whitespace-nowrap text-end">
+                  <div class="inline-flex items-center gap-2">
+                    <a href="../vendor-adjust-stock/code.html" class="inline-flex items-center justify-center h-9 px-4 rounded-full border-[1.5px] border-night-ink text-night-ink hover:bg-night-ink hover:text-canvas-white font-body text-[0.88rem] font-semibold transition-colors duration-150">Adjust stock</a>
+                    <button type="button" aria-label="More actions for Dinner plates, set of 4" class="w-9 h-9 rounded-full inline-flex items-center justify-center text-dusk-ink hover:bg-pavement hover:text-night-ink">
+                      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">more_horiz</span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- 4. Espresso cups, pair -->
+              <tr class="h-[88px] hover:bg-pavement/50 transition-colors duration-150">
+                <td class="py-3 ps-4 pe-3">
+                  <div class="flex items-center gap-4">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrDXNEvcrLRQJx735qU6G856kejX6247RwwanoI_8mjmM5swBYAoQitFB84YQdPY10RRV9_IMSsAQrS1eaLSbgnuw6AW2vz4Zem7n9kXhd0z0OgefM_6orQC0k-nGNDaea3fUFbVjS3rvH6DkrSt6cv1fGew-wVyETwNCa5oLU6YIq8w0jPMIQWLHzRVq74IjUfJCMrxClz7DhIo4jXVeIIJmT9ZsbnDy8crujdJ5c0C73CFkM6KePXq7lc37fCcmA" alt="Espresso cups, pair" class="w-16 h-16 rounded-well object-cover shrink-0">
+                    <div>
+                      <a href="#edit-espresso" class="font-body text-[0.98rem] font-bold text-night-ink hover:text-awning-cobalt">Espresso cups, pair</a>
+                      <p class="font-body text-[0.88rem] text-dusk-ink">Glazed inside only</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="py-3 px-3 whitespace-nowrap font-body text-[0.92rem] text-dusk-ink">Mugs and cups</td>
+                <td class="py-3 px-3 whitespace-nowrap font-body text-[0.95rem] font-semibold text-night-ink text-end tabular-nums">$24.00</td>
+                <td class="py-3 ps-5 pe-3 whitespace-nowrap font-body text-[0.95rem] font-bold text-night-ink tabular-nums">10</td>
+                <td class="py-3 px-3 whitespace-nowrap">
+                  <span class="inline-flex items-center gap-1.5 h-7 px-2.5 rounded-full bg-canvas-white border-[1.5px] border-night-ink text-night-ink font-body text-[0.85rem] font-semibold">
+                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5"></path></svg>
+                    <span>Active</span>
+                  </span>
+                </td>
+                <td class="py-3 ps-3 pe-4 whitespace-nowrap text-end">
+                  <div class="inline-flex items-center gap-2">
+                    <a href="../vendor-adjust-stock/code.html" class="inline-flex items-center justify-center h-9 px-4 rounded-full border-[1.5px] border-night-ink text-night-ink hover:bg-night-ink hover:text-canvas-white font-body text-[0.88rem] font-semibold transition-colors duration-150">Adjust stock</a>
+                    <button type="button" aria-label="More actions for Espresso cups, pair" class="w-9 h-9 rounded-full inline-flex items-center justify-center text-dusk-ink hover:bg-pavement hover:text-night-ink">
+                      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">more_horiz</span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- 5. Wide serving bowl -->
+              <tr class="h-[88px] hover:bg-pavement/50 transition-colors duration-150">
+                <td class="py-3 ps-4 pe-3">
+                  <div class="flex items-center gap-4">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrDRj8bhW8IhbYVvUvLmX-NaZjIsOohRAJXRmd_Yz0gKI6GATnDJWTUSY1NVwnBpBjObtx4F7pElSqP8Hzxc3rgOgoMm5jK9_PvSreW4-3jzsMxvNyAAYWmMfkv5x7oUjruq1tIGVvfUtAz3NOccNusSE_xFzRnVD9I3kYYi4QxWXrGyZRtiO8CQZeuMgBb_MTd5mib6zBrNNSJY_8Lujz6RDgbyfyFeA75PbuIWgO8vBgx6VtxClkjYPXJs-i4n" alt="Wide serving bowl" class="w-16 h-16 rounded-well object-cover shrink-0">
+                    <div>
+                      <a href="#edit-serving" class="font-body text-[0.98rem] font-bold text-night-ink hover:text-awning-cobalt">Wide serving bowl</a>
+                      <p class="font-body text-[0.88rem] text-dusk-ink">30 cm, for shared plates</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="py-3 px-3 whitespace-nowrap font-body text-[0.92rem] text-dusk-ink">Bowls and plates</td>
+                <td class="py-3 px-3 whitespace-nowrap font-body text-[0.95rem] font-semibold text-night-ink text-end tabular-nums">$48.00</td>
+                <td class="py-3 ps-5 pe-3 whitespace-nowrap">
+                  <p class="font-body text-[0.95rem] font-bold text-night-ink tabular-nums">3</p>
+                  <p class="inline-flex items-center gap-1 font-body text-[0.82rem] font-semibold text-night-ink">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">warning</span>
+                    <span>Low stock</span>
+                  </p>
+                </td>
+                <td class="py-3 px-3 whitespace-nowrap">
+                  <span class="inline-flex items-center gap-1.5 h-7 px-2.5 rounded-full bg-canvas-white border-[1.5px] border-night-ink text-night-ink font-body text-[0.85rem] font-semibold">
+                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5"></path></svg>
+                    <span>Active</span>
+                  </span>
+                </td>
+                <td class="py-3 ps-3 pe-4 whitespace-nowrap text-end">
+                  <div class="inline-flex items-center gap-2">
+                    <a href="../vendor-adjust-stock/code.html" class="inline-flex items-center justify-center h-9 px-4 rounded-full border-[1.5px] border-night-ink text-night-ink hover:bg-night-ink hover:text-canvas-white font-body text-[0.88rem] font-semibold transition-colors duration-150">Adjust stock</a>
+                    <button type="button" aria-label="More actions for Wide serving bowl" class="w-9 h-9 rounded-full inline-flex items-center justify-center text-dusk-ink hover:bg-pavement hover:text-night-ink">
+                      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">more_horiz</span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- 6. Pouring jug -->
+              <tr class="h-[88px] hover:bg-pavement/50 transition-colors duration-150">
+                <td class="py-3 ps-4 pe-3">
+                  <div class="flex items-center gap-4">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrDPEVqnc1mIA9oRwl0tXHfPM-0Ab-QcumXh0hEPeSFQVGaO_3ArIA1biZMxn0fhS3q2wid60mvsZAGNAwbOqa8z2CYOsFqTpp-t6bOHmk2mL7EKGb0s6BaqxLRxpPD17ro3JwP31bvtw54JydTOWG78mckLXWABSIinZIqjoWE93z2P_ZH341Pry-w0Ex3zh9QXyRflqaVQL3XaBoJe6utxCs25vV1lP-kl0vcu5y3t_QvFQk2J6JZELEbGCwQ" alt="Pouring jug" class="w-16 h-16 rounded-well object-cover shrink-0">
+                    <div>
+                      <a href="#edit-jug" class="font-body text-[0.98rem] font-bold text-night-ink hover:text-awning-cobalt">Pouring jug</a>
+                      <p class="font-body text-[0.88rem] text-dusk-ink">600 ml, with a drip-free spout</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="py-3 px-3 whitespace-nowrap font-body text-[0.92rem] text-dusk-ink">Home decor</td>
+                <td class="py-3 px-3 whitespace-nowrap font-body text-[0.95rem] font-semibold text-night-ink text-end tabular-nums">$36.00</td>
+                <td class="py-3 ps-5 pe-3 whitespace-nowrap">
+                  <p class="font-body text-[0.95rem] font-bold text-night-ink tabular-nums">4</p>
+                  <p class="inline-flex items-center gap-1 font-body text-[0.82rem] font-semibold text-night-ink">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">warning</span>
+                    <span>Low stock</span>
+                  </p>
+                </td>
+                <td class="py-3 px-3 whitespace-nowrap">
+                  <span class="inline-flex items-center gap-1.5 h-7 px-2.5 rounded-full bg-canvas-white border-[1.5px] border-night-ink text-night-ink font-body text-[0.85rem] font-semibold">
+                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5"></path></svg>
+                    <span>Active</span>
+                  </span>
+                </td>
+                <td class="py-3 ps-3 pe-4 whitespace-nowrap text-end">
+                  <div class="inline-flex items-center gap-2">
+                    <a href="../vendor-adjust-stock/code.html" class="inline-flex items-center justify-center h-9 px-4 rounded-full border-[1.5px] border-night-ink text-night-ink hover:bg-night-ink hover:text-canvas-white font-body text-[0.88rem] font-semibold transition-colors duration-150">Adjust stock</a>
+                    <button type="button" aria-label="More actions for Pouring jug" class="w-9 h-9 rounded-full inline-flex items-center justify-center text-dusk-ink hover:bg-pavement hover:text-night-ink">
+                      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">more_horiz</span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- 7. Bud vase -->
+              <tr class="h-[88px] hover:bg-pavement/50 transition-colors duration-150">
+                <td class="py-3 ps-4 pe-3">
+                  <div class="flex items-center gap-4">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrB_dSonVbl233Ti7Qzlmu6AbNaoaWs09m3evLPlcpblz0ur_PO5MzvN7e0yW3e8AVj3CjlIzKZMk1T0Kxbej_Flm82f1SEKyB6wStQZeJ6z46bpl8T6GqxP-p_Ni0FjdjOv0CfscYk8GNL9TrySWgW_cGARUGYo8IenCwO33BCqJTfLMDuwmav13Xey5JhmgjhIG3hzKIV1keBNHgPcD7qt3gJ2zy2vfu0-O9dEspv94RYknKXu9YtqWMk" alt="Bud vase" class="w-16 h-16 rounded-well object-cover shrink-0">
+                    <div>
+                      <a href="#edit-vase" class="font-body text-[0.98rem] font-bold text-night-ink hover:text-awning-cobalt">Bud vase</a>
+                      <p class="font-body text-[0.88rem] text-dusk-ink">2 options</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="py-3 px-3 whitespace-nowrap font-body text-[0.92rem] text-dusk-ink">Home decor</td>
+                <td class="py-3 px-3 whitespace-nowrap font-body text-[0.95rem] font-semibold text-night-ink text-end tabular-nums">$22.00</td>
+                <td class="py-3 ps-5 pe-3 whitespace-nowrap">
+                  <p class="font-body text-[0.95rem] font-bold text-night-ink tabular-nums">9</p>
+                  <p class="inline-flex items-center gap-1 font-body text-[0.82rem] font-semibold text-night-ink">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">warning</span>
+                    <span>Rust: 2 left</span>
+                  </p>
+                </td>
+                <td class="py-3 px-3 whitespace-nowrap">
+                  <span class="inline-flex items-center gap-1.5 h-7 px-2.5 rounded-full bg-canvas-white border-[1.5px] border-night-ink text-night-ink font-body text-[0.85rem] font-semibold">
+                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5"></path></svg>
+                    <span>Active</span>
+                  </span>
+                </td>
+                <td class="py-3 ps-3 pe-4 whitespace-nowrap text-end">
+                  <div class="inline-flex items-center gap-2">
+                    <a href="../vendor-adjust-stock/code.html" class="inline-flex items-center justify-center h-9 px-4 rounded-full border-[1.5px] border-night-ink text-night-ink hover:bg-night-ink hover:text-canvas-white font-body text-[0.88rem] font-semibold transition-colors duration-150">Adjust stock</a>
+                    <button type="button" aria-label="More actions for Bud vase" class="w-9 h-9 rounded-full inline-flex items-center justify-center text-dusk-ink hover:bg-pavement hover:text-night-ink">
+                      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">more_horiz</span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- 8. Pasta plates, pair -->
+              <tr class="h-[88px] hover:bg-pavement/50 transition-colors duration-150">
+                <td class="py-3 ps-4 pe-3">
+                  <div class="flex items-center gap-4">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrAkS2MHTFCsWsdAYR5QPww_liz60Bvj7ILMptdgu_FE0jPdBWG4BgPeSTizKIYeBMX5Ja_W49YqqJDhRTS3ROgyJThlH_B3JlA8_EcSeuUh6JuNWEdAI5qybTi4qmaV3LqbQI35AhDgKYWGF019GsPHjshfBlt9rRHQPY2jxTHnRFTXwmQ8V2TK6jTkqWGjslfl8OQ-HQkVmUXcbAQGXzlxcTfOpLEE_XyXFrHS96xFCv_BKkbMY6aGNvp0NNRK" alt="Pasta plates, pair" class="w-16 h-16 rounded-well object-cover shrink-0">
+                    <div>
+                      <a href="#edit-pasta" class="font-body text-[0.98rem] font-bold text-night-ink hover:text-awning-cobalt">Pasta plates, pair</a>
+                      <p class="font-body text-[0.88rem] text-dusk-ink">Wide rim, shallow well</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="py-3 px-3 whitespace-nowrap font-body text-[0.92rem] text-dusk-ink">Bowls and plates</td>
+                <td class="py-3 px-3 whitespace-nowrap font-body text-[0.95rem] font-semibold text-night-ink text-end tabular-nums">$44.00</td>
+                <td class="py-3 ps-5 pe-3 whitespace-nowrap">
+                  <p class="inline-flex items-center gap-1 font-body text-[0.88rem] font-bold text-error-brick">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">error</span>
+                    <span>Sold out</span>
+                  </p>
+                </td>
+                <td class="py-3 px-3 whitespace-nowrap">
+                  <span class="inline-flex items-center gap-1.5 h-7 px-2.5 rounded-full bg-canvas-white border-[1.5px] border-night-ink text-night-ink font-body text-[0.85rem] font-semibold">
+                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5"></path></svg>
+                    <span>Active</span>
+                  </span>
+                </td>
+                <td class="py-3 ps-3 pe-4 whitespace-nowrap text-end">
+                  <div class="inline-flex items-center gap-2">
+                    <a href="../vendor-adjust-stock/code.html" class="inline-flex items-center justify-center h-9 px-4 rounded-full border-[1.5px] border-night-ink text-night-ink hover:bg-night-ink hover:text-canvas-white font-body text-[0.88rem] font-semibold transition-colors duration-150">Adjust stock</a>
+                    <button type="button" aria-label="More actions for Pasta plates, pair" class="w-9 h-9 rounded-full inline-flex items-center justify-center text-dusk-ink hover:bg-pavement hover:text-night-ink">
+                      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">more_horiz</span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- 9. Stacking planter -->
+              <tr class="h-[88px] hover:bg-pavement/50 transition-colors duration-150">
+                <td class="py-3 ps-4 pe-3">
+                  <div class="flex items-center gap-4">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrB5iVGQoNJXe01V8yNsio_2cNyBCJV3WYtnVJF5M6EmGxFKJGvp8i_iN3IzMT5TDaIOntsXWY7YTRM8-jTZHNEjmrMzh9nvR2LUVBeiB_YZeOWSMimyx0DoyHCCyoqNBk7ijOLzvJL2SRP4-3cB2wSMrD-qUP_EGAA0jZrgZ3ivsk-2c-hW7bUl55sc3wmWiG7hFB35XzEQ8Wji_AlzF3QsR-F2u6T3jV1FgGCxvEh2-UjMJVDaU90dRDVpPu2IGpmnZw" alt="Stacking planter" class="w-16 h-16 rounded-well object-cover shrink-0">
+                    <div>
+                      <a href="#edit-planter" class="font-body text-[0.98rem] font-bold text-night-ink hover:text-awning-cobalt">Stacking planter</a>
+                      <p class="font-body text-[0.88rem] text-dusk-ink">3 options</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="py-3 px-3 whitespace-nowrap font-body text-[0.92rem] text-dusk-ink">Home decor</td>
+                <td class="py-3 px-3 whitespace-nowrap font-body text-[0.95rem] font-semibold text-night-ink text-end tabular-nums">$28.00 to $52.00</td>
+                <td class="py-3 ps-5 pe-3 whitespace-nowrap font-body text-[0.95rem] font-bold text-dusk-ink tabular-nums">0</td>
+                <td class="py-3 px-3 whitespace-nowrap">
+                  <span class="inline-flex items-center gap-1.5 h-7 px-2.5 rounded-full bg-canvas-white border-[1.5px] border-night-ink text-night-ink font-body text-[0.85rem] font-semibold">
+                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.5 2.5l2 2-7.5 7.5H4v-2l7.5-7.5z"></path></svg>
+                    <span>Draft</span>
+                  </span>
+                </td>
+                <td class="py-3 ps-3 pe-4 whitespace-nowrap text-end">
+                  <div class="inline-flex items-center gap-2">
+                    <a href="../vendor-adjust-stock/code.html" class="inline-flex items-center justify-center h-9 px-4 rounded-full border-[1.5px] border-night-ink text-night-ink hover:bg-night-ink hover:text-canvas-white font-body text-[0.88rem] font-semibold transition-colors duration-150">Adjust stock</a>
+                    <button type="button" aria-label="More actions for Stacking planter" class="w-9 h-9 rounded-full inline-flex items-center justify-center text-dusk-ink hover:bg-pavement hover:text-night-ink">
+                      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">more_horiz</span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- 10. Footed fruit bowl (Archived, without Adjust stock) -->
+              <tr class="h-[88px] hover:bg-pavement/50 transition-colors duration-150">
+                <td class="py-3 ps-4 pe-3">
+                  <div class="flex items-center gap-4">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrC10JOqg26yk2A52F5h-7sPeK7mbIOS5qskf78_kIlkBbZ5mkn_Zt669hfRyY4YNtXeShcIbAF7c0BdikVvNlENK14GdjlMyXv2oKMV6IDYcJeT265JWhytTp4_v-CWUAWscnKpVtG_ReXSKILQgFc5zu_gAazZQx96aYKGYON2rfk9Fze9x_aCL28HXp5s2GWIzqnLW3dwmSmLtg5rsOT9QRv4d4MsGhG9D0vTMQqa-WCbMTQm5D306J37V2I" alt="Footed fruit bowl" class="w-16 h-16 rounded-well object-cover shrink-0">
+                    <div>
+                      <a href="#edit-footed" class="font-body text-[0.98rem] font-bold text-night-ink hover:text-awning-cobalt">Footed fruit bowl</a>
+                      <p class="font-body text-[0.88rem] text-dusk-ink">On a tall foot</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="py-3 px-3 whitespace-nowrap font-body text-[0.92rem] text-dusk-ink">Bowls and plates</td>
+                <td class="py-3 px-3 whitespace-nowrap font-body text-[0.95rem] font-semibold text-night-ink text-end tabular-nums">$58.00</td>
+                <td class="py-3 ps-5 pe-3 whitespace-nowrap font-body text-[0.95rem] font-bold text-night-ink tabular-nums">4</td>
+                <td class="py-3 px-3 whitespace-nowrap">
+                  <span class="inline-flex items-center gap-1.5 h-7 px-2.5 rounded-full bg-canvas-white border-[1.5px] border-dusk-ink text-dusk-ink font-body text-[0.85rem] font-semibold">
+                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="11" height="3" rx="0.8"></rect><path d="M3.5 6.5v6h9v-6M6.5 9.5h3"></path></svg>
+                    <span>Archived</span>
+                  </span>
+                </td>
+                <td class="py-3 ps-3 pe-4 whitespace-nowrap text-end">
+                  <div class="inline-flex items-center gap-2">
+                    <button type="button" aria-label="More actions for Footed fruit bowl" class="w-9 h-9 rounded-full inline-flex items-center justify-center text-dusk-ink hover:bg-pavement hover:text-night-ink">
+                      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">more_horiz</span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Panel footer -->
+        <div class="border-t border-kerb-line pt-4 flex flex-wrap items-center justify-between gap-4">
+          <p class="font-body text-[0.92rem] text-dusk-ink tabular-nums">Showing 1 to 10 of 16</p>
+          <div class="flex items-center gap-2.5">
+            <button type="button" disabled class="inline-flex items-center justify-center h-9 px-5 rounded-full border-[1.5px] border-kerb-line text-dusk-ink font-body text-[0.9rem] font-semibold cursor-not-allowed">Previous</button>
+            <button type="button" class="inline-flex items-center justify-center h-9 px-5 rounded-full border-[1.5px] border-night-ink text-night-ink hover:bg-night-ink hover:text-canvas-white font-body text-[0.9rem] font-semibold transition-colors duration-150">Next</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+
+
+</body></html>

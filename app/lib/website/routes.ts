@@ -10,7 +10,7 @@ export const routes = {
   stores: (locale: Locale) => `/${locale}/stores`,
   store: (locale: Locale, storeSlug: string) => `/${locale}/s/${storeSlug}`,
   product: (locale: Locale, storeSlug: string, productSlug: string) =>
-    `/${locale}/s/${storeSlug}/p/${productSlug}`,
+    `/${locale}/s/${storeSlug}/products/${productSlug}`,
   /** GET search: `?q=` is the source of truth; page 1 stays out of the URL. */
   search: (locale: Locale, query = "", page = 1) => {
     const params = new URLSearchParams();

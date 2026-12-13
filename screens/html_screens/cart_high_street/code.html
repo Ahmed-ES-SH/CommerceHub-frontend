@@ -1,0 +1,491 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your cart — CommerceHub</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'awning-cobalt': '#2234c9',
+        'awning-cobalt-deep': '#1a2aa8',
+        'awning-stripe': '#2b3fd8',
+        'awning-mist': '#dfe3ff',
+        'marigold': '#ffc531',
+        'marigold-deep': '#f5b80f',
+        'pavement': '#eef0f5',
+        'pavement-deep': '#e1e4ee',
+        'canvas-white': '#ffffff',
+        'kerb-line': '#d3d6e3',
+        'night-ink': '#1b1a3a',
+        'dusk-ink': '#5a5878',
+        'ink-raised': '#2a2852',
+        'ink-line': '#4a4878',
+        'ink-mist': '#c9cbe0',
+        'ink-haze': '#a9abc6',
+        'ink-light': '#e4e5f2',
+        'ink-rule': '#34325e',
+        'error-brick': '#b42318',
+      },
+      borderRadius: {
+        'plinth': '4px',
+        'tag': '6px',
+        'fascia': '8px',
+        'well': '14px',
+        'panel': '20px',
+        'full': '999px',
+      },
+      spacing: {
+        'hairline': '4px',
+        'tight': '8px',
+        'street': '12px',
+        'gutter': '28px',
+        'grid': '22px',
+        'section': '112px',
+      },
+      fontFamily: {
+        'display': ['"Anybody"', 'sans-serif'],
+        'headline': ['"Anybody"', 'sans-serif'],
+        'title': ['"Familjen Grotesk"', 'sans-serif'],
+        'body': ['"Familjen Grotesk"', 'sans-serif'],
+        'label': ['"Familjen Grotesk"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['4.4rem', { lineHeight: '0.9', letterSpacing: '-0.035em', fontWeight: '880' }],
+        'headline': ['3.3rem', { lineHeight: '0.95', letterSpacing: '-0.03em', fontWeight: '850' }],
+        'title': ['1.05rem', { lineHeight: '1.3', fontWeight: '600' }],
+        'body': ['17px', { lineHeight: '1.55', fontWeight: '400' }],
+        'label': ['0.98rem', { lineHeight: '1', fontWeight: '700' }],
+        'display-arabic': ['4.1rem', { lineHeight: '1.2', letterSpacing: '0', fontWeight: '400' }],
+        'headline-arabic': ['3rem', { lineHeight: '1.25', letterSpacing: '0', fontWeight: '400' }],
+        'body-arabic': ['17px', { lineHeight: '1.75', letterSpacing: '0', fontWeight: '400' }],
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@100..125,800..900&amp;family=Big+Shoulders+Display:wght@800&amp;family=Familjen+Grotesk:wght@400;600;700&amp;family=Young+Serif&amp;family=Zilla+Slab:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .awning-stripes {
+      background-image: repeating-linear-gradient(90deg, #2234c9 0 48px, #2b3fd8 48px 96px);
+    }
+    .awning-scallop {
+      height: 22px;
+      background-image:
+        radial-gradient(circle at 24px 0, #2234c9 24px, transparent 24.5px),
+        radial-gradient(circle at 72px 0, #2b3fd8 24px, transparent 24.5px);
+      background-size: 96px 24px;
+      background-repeat: repeat-x;
+    }
+  </style>
+</head>
+<body class="bg-pavement text-night-ink font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- 1. Header -->
+  <header class="sticky top-0 z-30 h-16 bg-awning-cobalt-deep text-canvas-white px-4 sm:px-gutter flex items-center">
+    <div class="w-full max-w-[1240px] mx-auto flex items-center justify-between gap-4 min-w-0">
+      <div class="flex items-center gap-8 min-w-0">
+        <a href="#top" class="inline-flex items-center gap-2.5 text-canvas-white focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-marigold rounded-tag shrink-0">
+          <svg width="24" height="26" viewBox="0 0 24 26" fill="none" aria-hidden="true">
+            <path d="M7.5 8V6a4.5 4.5 0 0 1 9 0v2" stroke="#ffc531" stroke-width="2.5" stroke-linecap="round"></path>
+            <rect x="2.5" y="8" width="19" height="15.5" rx="3" fill="#ffffff"></rect>
+            <rect x="8.5" y="12" width="7" height="2.4" rx="1.2" fill="#1a2aa8"></rect>
+          </svg>
+          <span class="font-display text-[1.28rem] font-extrabold" style="font-variation-settings: &#39;wdth&#39; 120;">CommerceHub</span>
+        </a>
+        <nav aria-label="Primary" class="hidden lg:flex items-center gap-6">
+          <a href="#featured" class="font-body text-[0.95rem] font-semibold text-canvas-white py-1 border-b-2 border-transparent hover:border-canvas-white transition-colors duration-150 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-marigold">Featured</a>
+          <a href="#stores" class="font-body text-[0.95rem] font-semibold text-canvas-white py-1 border-b-2 border-transparent hover:border-canvas-white transition-colors duration-150 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-marigold">Stores</a>
+          <a href="#sell" class="font-body text-[0.95rem] font-semibold text-canvas-white py-1 border-b-2 border-transparent hover:border-canvas-white transition-colors duration-150 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-marigold">Sell on CommerceHub</a>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-5 shrink-0">
+        <a href="#ar" class="font-body text-[0.9rem] font-semibold text-awning-mist hover:text-canvas-white focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-marigold rounded-tag">EN / <span lang="ar">عربي</span></a>
+        <a href="../sign-in/SignIn.html" class="hidden sm:inline-flex font-body text-[0.95rem] font-semibold text-canvas-white py-1 border-b-2 border-transparent hover:border-canvas-white transition-colors duration-150 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-marigold">Sign in</a>
+        <a href="#top" aria-current="page" class="inline-flex items-center gap-2 font-body text-[0.95rem] font-semibold text-canvas-white py-1 border-b-2 border-marigold focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-marigold shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_bag</span>
+          <span>Cart</span>
+          <span class="inline-flex items-center justify-center h-6 px-2 rounded-full bg-marigold text-night-ink font-label text-[0.8rem] tabular-nums">6</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. Full-Width Striped Awning with Scalloped Bottom -->
+  <section id="top" aria-label="Cart banner" class="w-full">
+    <div class="awning-stripes px-4 sm:px-gutter pt-10 pb-8 text-canvas-white">
+      <div class="max-w-[1240px] mx-auto flex flex-col gap-2">
+        <h1 class="font-display text-[2.8rem] sm:text-headline lg:text-display text-canvas-white leading-none" style="font-variation-settings: &#39;wdth&#39; 122;" data-design-text-token="display">
+          Your cart
+        </h1>
+        <p class="font-body text-[1.15rem] text-canvas-white">
+          Three stores packed a bag for you. Check out one bag at a time.
+        </p>
+      </div>
+    </div>
+    <div class="awning-scallop w-full" aria-hidden="true"></div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="flex-1 px-4 sm:px-gutter py-12">
+    <div class="max-w-[1240px] mx-auto flex flex-col gap-14">
+
+      <!-- 3. Three Shop Windows, stacked -->
+
+      <!-- Store 1: Copper Kettle -->
+      <section aria-labelledby="store-copper">
+        <!-- Name band -->
+        <div class="h-16 rounded-t-2xl px-6 flex items-center justify-between gap-4" style="background-color: #c8461e;">
+          <h2 id="store-copper" class="text-canvas-white font-extrabold text-[1.9rem] leading-none tracking-wide" style="font-family: &#39;Big Shoulders Display&#39;, sans-serif;">COPPER KETTLE</h2>
+          <a href="#copper-kettle" class="inline-flex items-center justify-center h-9 px-5 rounded-full border-2 border-canvas-white text-canvas-white hover:bg-canvas-white hover:text-night-ink font-label text-[0.9rem] font-bold transition-colors duration-150 shrink-0">Visit store</a>
+        </div>
+
+        <!-- Window -->
+        <div class="border-x-[12px] p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-[200px_1fr_260px] gap-6 items-stretch" style="background-color: #fbe1d6; border-color: #c8461e;">
+          <!-- Left 200px: Bag with product shapes peeking out -->
+          <div class="flex flex-col items-center justify-center py-2">
+            <svg viewBox="0 0 180 230" class="w-[180px] h-[230px]" aria-hidden="true">
+              <!-- Product shapes peeking out of bag -->
+              <rect x="34" y="42" width="44" height="44" rx="8" fill="#ffffff" stroke="#1b1a3a" stroke-width="2.5"></rect>
+              <path d="M78 52h10a7 7 0 0 1 0 14H78" fill="none" stroke="#1b1a3a" stroke-width="2.5"></path>
+              <ellipse cx="114" cy="58" rx="30" ry="14" fill="#d2613d" stroke="#1b1a3a" stroke-width="2.5"></ellipse>
+              <line x1="104" y1="34" x2="112" y2="56" stroke="#1b1a3a" stroke-width="2.5" stroke-linecap="round"></line>
+              <line x1="122" y1="32" x2="118" y2="56" stroke="#1b1a3a" stroke-width="2.5" stroke-linecap="round"></line>
+              <!-- Handle -->
+              <path d="M62 72V42a28 28 0 0 1 56 0v30" fill="none" stroke="#c99b67" stroke-width="5" stroke-dasharray="7 5" stroke-linecap="round"></path>
+              <!-- Bag body -->
+              <polygon points="24,72 140,72 148,220 16,220" fill="#c8461e"></polygon>
+              <polygon points="140,72 162,82 164,220 148,220" fill="#a83a19"></polygon>
+              <polygon points="24,72 140,72 138,86 26,86" fill="#d2613d"></polygon>
+              <polygon points="16,206 148,206 148,220 16,220" fill="#b33e1b"></polygon>
+              <text x="82" y="144" text-anchor="middle" fill="#ffffff" font-family="Big Shoulders Display, sans-serif" font-weight="800" font-size="25">COPPER KETTLE</text>
+              <text x="82" y="168" text-anchor="middle" fill="#ffffff" font-family="Familjen Grotesk, sans-serif" font-weight="400" font-size="14">3 items</text>
+            </svg>
+          </div>
+
+          <!-- Middle: White panel with item rows -->
+          <div class="bg-canvas-white rounded-2xl p-6 flex flex-col justify-center divide-y divide-kerb-line">
+            <div class="pb-5 flex flex-wrap sm:flex-nowrap items-center gap-5">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCVj7osR0hDgpaZx4HKgSsOeN9T0e1FXoEFyA5PsdIoEBuqs3mMy_CRtTHVTko6Wz4Og9QWPr7D3PfhQr_RvajJMI2V4y8cu9VIMpXhDfZLuYYry8p9jURIHhkvQms4EJ5060Tw49FF7ZrPijBaRckt5IpcTWOiDApFtZ4YRpFCVSGXTMjb-c9GPVp0faLirCQtHkpTq3UT_MLzXLqelfh9lAE0AlVl05zdkgrpvrRDSa6KHJUjUvzpQrtY" alt="Speckled stoneware mug" class="w-28 h-28 rounded-well object-cover shrink-0">
+              <div class="flex-1 min-w-[150px] flex flex-col gap-1">
+                <h3 class="font-title text-[1.1rem] font-semibold text-night-ink">Speckled stoneware mug</h3>
+                <p class="font-body text-[0.9rem] text-dusk-ink">350 ml</p>
+                <p class="font-body text-[0.95rem] text-night-ink tabular-nums">$26.00 <span class="text-[0.82rem] text-dusk-ink">excl. tax</span></p>
+              </div>
+              <div class="inline-flex items-center border-[1.5px] border-night-ink rounded-full h-10 px-1 bg-canvas-white">
+                <button type="button" aria-label="Decrease quantity of Speckled stoneware mug" class="w-8 h-8 rounded-full inline-flex items-center justify-center text-night-ink hover:bg-pavement">−</button>
+                <span class="w-8 text-center font-label text-[0.95rem] tabular-nums">2</span>
+                <button type="button" aria-label="Increase quantity of Speckled stoneware mug" class="w-8 h-8 rounded-full inline-flex items-center justify-center text-night-ink hover:bg-pavement">+</button>
+              </div>
+              <div class="w-20 text-end">
+                <p class="font-title text-[1.1rem] font-bold text-night-ink tabular-nums">$52.00</p>
+              </div>
+              <button type="button" class="font-body text-[0.9rem] font-semibold text-dusk-ink hover:text-night-ink underline underline-offset-2">Remove</button>
+            </div>
+
+            <div class="pt-5 flex flex-wrap sm:flex-nowrap items-center gap-5">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCU1XjUBczuGlmixIK7GXyexYAfw9gnJ-BclfpzgoIYMIvrTzYCQBSlicKBQzMqaA2nOIvgi39lPWhHI2haQGXCUvIesdi0AflWWhsL7EBuXi2QS3_XlUqoRHrMyydi8z2yoAeG_II-K_GR1geFodbixcZ5gSSdRTRhjzzIRaqqNzrQVETnplxI7Q9gZRYAy4p6k985CcqAhgdEnmciendsF-IzmFuQS34HZRHWHmzOO8ZpFOcGo2oN" alt="Ramen bowl" class="w-28 h-28 rounded-well object-cover shrink-0">
+              <div class="flex-1 min-w-[150px] flex flex-col gap-1">
+                <h3 class="font-title text-[1.1rem] font-semibold text-night-ink">Ramen bowl</h3>
+                <p class="font-body text-[0.9rem] text-dusk-ink">1 L</p>
+                <p class="font-body text-[0.95rem] text-night-ink tabular-nums">$34.00 <span class="text-[0.82rem] text-dusk-ink">excl. tax</span></p>
+              </div>
+              <div class="inline-flex items-center border-[1.5px] border-night-ink rounded-full h-10 px-1 bg-canvas-white">
+                <button type="button" aria-label="Decrease quantity of Ramen bowl" class="w-8 h-8 rounded-full inline-flex items-center justify-center text-night-ink hover:bg-pavement">−</button>
+                <span class="w-8 text-center font-label text-[0.95rem] tabular-nums">1</span>
+                <button type="button" aria-label="Increase quantity of Ramen bowl" class="w-8 h-8 rounded-full inline-flex items-center justify-center text-night-ink hover:bg-pavement">+</button>
+              </div>
+              <div class="w-20 text-end">
+                <p class="font-title text-[1.1rem] font-bold text-night-ink tabular-nums">$34.00</p>
+              </div>
+              <button type="button" class="font-body text-[0.9rem] font-semibold text-dusk-ink hover:text-night-ink underline underline-offset-2">Remove</button>
+            </div>
+          </div>
+
+          <!-- Right 260px: White subtotal panel -->
+          <div class="bg-canvas-white rounded-2xl p-6 flex flex-col justify-between gap-5">
+            <div class="flex flex-col gap-1">
+              <p class="font-body text-[0.95rem] font-semibold text-dusk-ink">Subtotal</p>
+              <p class="font-body text-[2.5rem] leading-none font-bold text-night-ink tabular-nums">$86.00</p>
+              <p class="font-body text-[0.85rem] text-dusk-ink">excl. tax and shipping</p>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <div class="w-full h-2.5 rounded-full bg-pavement overflow-hidden">
+                <div class="h-full rounded-full" style="width: 29%; background-color: #c8461e;"></div>
+              </div>
+              <p class="font-body text-[0.85rem] text-dusk-ink">$214.00 more for free shipping</p>
+            </div>
+
+            <div class="flex flex-col items-center gap-2">
+              <a href="../checkout/code.html" class="w-full inline-flex items-center justify-center h-11 px-6 rounded-full border-2 border-night-ink text-night-ink hover:bg-night-ink hover:text-canvas-white font-label text-label transition-colors duration-150">
+                Check out
+              </a>
+              <p class="font-body text-[0.82rem] text-dusk-ink">You’ll sign in first.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 12px kerb -->
+        <div class="w-[calc(100%+16px)] -ms-2 h-3 bg-night-ink rounded-plinth" aria-hidden="true"></div>
+      </section>
+
+      <!-- Store 2: Northwind Knits -->
+      <section aria-labelledby="store-northwind">
+        <div class="h-16 rounded-t-2xl px-6 flex items-center justify-between gap-4" style="background-color: #0f766e;">
+          <h2 id="store-northwind" class="text-canvas-white font-bold text-[1.65rem] leading-none" style="font-family: &#39;Zilla Slab&#39;, serif;">Northwind Knits</h2>
+          <a href="#northwind-knits" class="inline-flex items-center justify-center h-9 px-5 rounded-full border-2 border-canvas-white text-canvas-white hover:bg-canvas-white hover:text-night-ink font-label text-[0.9rem] font-bold transition-colors duration-150 shrink-0">Visit store</a>
+        </div>
+
+        <div class="border-x-[12px] p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-[200px_1fr_260px] gap-6 items-stretch" style="background-color: #d5ece8; border-color: #0f766e;">
+          <!-- Left 200px: Tote bag with knitwear shapes peeking out -->
+          <div class="flex flex-col items-center justify-center py-2">
+            <svg viewBox="0 0 180 230" class="w-[180px] h-[230px]" aria-hidden="true">
+              <!-- Knitwear shapes peeking out -->
+              <path d="M40 72c0-18 14-30 30-30s30 12 30 30" fill="#ffffff" stroke="#1b1a3a" stroke-width="2.5"></path>
+              <circle cx="70" cy="36" r="7" fill="#ffffff" stroke="#1b1a3a" stroke-width="2.5"></circle>
+              <rect x="92" y="42" width="42" height="32" rx="6" fill="#2c8982" stroke="#1b1a3a" stroke-width="2.5"></rect>
+              <!-- Tote handle -->
+              <path d="M58 72V40a30 30 0 0 1 60 0v32" fill="none" stroke="#0c5e58" stroke-width="9" stroke-linecap="round"></path>
+              <!-- Bag body -->
+              <polygon points="24,72 140,72 148,220 16,220" fill="#0f766e"></polygon>
+              <polygon points="140,72 162,82 164,220 148,220" fill="#0b554f"></polygon>
+              <polygon points="24,72 140,72 138,86 26,86" fill="#2c8982"></polygon>
+              <polygon points="16,206 148,206 148,220 16,220" fill="#0c5f59"></polygon>
+              <text x="82" y="136" text-anchor="middle" fill="#ffffff" font-family="Zilla Slab, serif" font-weight="700" font-size="18">Northwind</text>
+              <text x="82" y="156" text-anchor="middle" fill="#ffffff" font-family="Zilla Slab, serif" font-weight="700" font-size="18">Knits</text>
+              <text x="82" y="178" text-anchor="middle" fill="#ffffff" font-family="Familjen Grotesk, sans-serif" font-weight="400" font-size="14">2 items</text>
+            </svg>
+          </div>
+
+          <!-- Middle: White panel -->
+          <div class="bg-canvas-white rounded-2xl p-6 flex flex-col justify-center divide-y divide-kerb-line">
+            <div class="pb-5 flex flex-wrap sm:flex-nowrap items-center gap-5">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAn15ZXaPWz1orIvq6aPhm67SlxMRleJc80VoYBty4ZP77_mMi86gG0Lnk3TuwhYafOyRnItSINVM97gxYjVnrsZCfwOCiI2Q5J5OzGh9Rbj2uhefaGOL6l-_X-SEBzx3A6BaGHrIE3uHHk3VdQXH7vJkYuOH3ZO_C__TzLNGfGDMuE_bJHPTnR2A3znCekQLbX44zl6ADl3oG0UVjZdofC93uwdLenqt3PzcWQtAeQM3Tt0I_ri9cJ4_8kXA" alt="Merino hoodie" class="w-28 h-28 rounded-well object-cover shrink-0">
+              <div class="flex-1 min-w-[150px] flex flex-col gap-1">
+                <h3 class="font-title text-[1.1rem] font-semibold text-night-ink">Merino hoodie</h3>
+                <p class="font-body text-[0.9rem] text-dusk-ink">Size: M</p>
+                <p class="font-body text-[0.95rem] text-night-ink tabular-nums">$64.00 <s class="text-dusk-ink ms-1">$78.00</s> <span class="text-[0.82rem] text-dusk-ink">excl. tax</span></p>
+              </div>
+              <div class="inline-flex items-center border-[1.5px] border-night-ink rounded-full h-10 px-1 bg-canvas-white">
+                <button type="button" aria-label="Decrease quantity of Merino hoodie" class="w-8 h-8 rounded-full inline-flex items-center justify-center text-night-ink hover:bg-pavement">−</button>
+                <span class="w-8 text-center font-label text-[0.95rem] tabular-nums">1</span>
+                <button type="button" aria-label="Increase quantity of Merino hoodie" class="w-8 h-8 rounded-full inline-flex items-center justify-center text-night-ink hover:bg-pavement">+</button>
+              </div>
+              <div class="w-20 text-end">
+                <p class="font-title text-[1.1rem] font-bold text-night-ink tabular-nums">$64.00</p>
+              </div>
+              <button type="button" class="font-body text-[0.9rem] font-semibold text-dusk-ink hover:text-night-ink underline underline-offset-2">Remove</button>
+            </div>
+
+            <div class="pt-5 flex flex-wrap sm:flex-nowrap items-center gap-5">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDXnkuilMLuJi82zJQq_ML3EmKobI5UnDN7yoKXaAcV52NH4rpk9e0c0UT3S4XcbopSSfa6Y9C3pScu1dI53W-R8IARE8lwKcX4-oQtdsHjSrw_knqADjJNnMWnuyXGWDCq2Yo97KkdYKdg1Bw3gUlLJVEnvaxQGVZuWSe89DLwWdRXhgj8XBQuOtgNYe42BGIjoXHfgDDaPIGbc89Tdruxj6SZje03QyzNE5JvvE6I9EEDaQk90qEjptQ" alt="Ribbed wool beanie" class="w-28 h-28 rounded-well object-cover shrink-0">
+              <div class="flex-1 min-w-[150px] flex flex-col gap-1">
+                <h3 class="font-title text-[1.1rem] font-semibold text-night-ink">Ribbed wool beanie</h3>
+                <p class="font-body text-[0.9rem] text-dusk-ink">Color: Oat</p>
+                <p class="font-body text-[0.95rem] text-night-ink tabular-nums">$28.00 <span class="text-[0.82rem] text-dusk-ink">excl. tax</span></p>
+              </div>
+              <div class="inline-flex items-center border-[1.5px] border-night-ink rounded-full h-10 px-1 bg-canvas-white">
+                <button type="button" aria-label="Decrease quantity of Ribbed wool beanie" class="w-8 h-8 rounded-full inline-flex items-center justify-center text-night-ink hover:bg-pavement">−</button>
+                <span class="w-8 text-center font-label text-[0.95rem] tabular-nums">1</span>
+                <button type="button" aria-label="Increase quantity of Ribbed wool beanie" class="w-8 h-8 rounded-full inline-flex items-center justify-center text-night-ink hover:bg-pavement">+</button>
+              </div>
+              <div class="w-20 text-end">
+                <p class="font-title text-[1.1rem] font-bold text-night-ink tabular-nums">$28.00</p>
+              </div>
+              <button type="button" class="font-body text-[0.9rem] font-semibold text-dusk-ink hover:text-night-ink underline underline-offset-2">Remove</button>
+            </div>
+          </div>
+
+          <!-- Right 260px: White subtotal panel -->
+          <div class="bg-canvas-white rounded-2xl p-6 flex flex-col justify-between gap-5">
+            <div class="flex flex-col gap-1">
+              <p class="font-body text-[0.95rem] font-semibold text-dusk-ink">Subtotal</p>
+              <p class="font-body text-[2.5rem] leading-none font-bold text-night-ink tabular-nums">$92.00</p>
+              <p class="font-body text-[0.85rem] text-dusk-ink">excl. tax and shipping</p>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <div class="w-full h-2.5 rounded-full bg-pavement overflow-hidden">
+                <div class="h-full rounded-full" style="width: 31%; background-color: #0f766e;"></div>
+              </div>
+              <p class="font-body text-[0.85rem] text-dusk-ink">$208.00 more for free shipping</p>
+            </div>
+
+            <div class="flex flex-col items-center gap-2">
+              <button type="button" class="w-full inline-flex items-center justify-center h-11 px-6 rounded-full border-2 border-night-ink text-night-ink hover:bg-night-ink hover:text-canvas-white font-label text-label transition-colors duration-150">
+                Check out
+              </button>
+              <p class="font-body text-[0.82rem] text-dusk-ink">You’ll sign in first.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="w-[calc(100%+16px)] -ms-2 h-3 bg-night-ink rounded-plinth" aria-hidden="true"></div>
+      </section>
+
+      <!-- Store 3: Salt Lane Tea -->
+      <section aria-labelledby="store-salt">
+        <div class="h-16 rounded-t-2xl px-6 flex items-center justify-between gap-4" style="background-color: #c9e4ca;">
+          <h2 id="store-salt" class="font-normal text-[1.65rem] leading-none" style="font-family: &#39;Young Serif&#39;, serif; color: #1c3b22;">Salt Lane Tea</h2>
+          <a href="#salt-lane-tea" class="inline-flex items-center justify-center h-9 px-5 rounded-full border-2 font-label text-[0.9rem] font-bold transition-colors duration-150 shrink-0" style="border-color: #1c3b22; color: #1c3b22;">Visit store</a>
+        </div>
+
+        <div class="border-x-[12px] p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-[200px_1fr_260px] gap-6 items-stretch" style="background-color: #e8f3e8; border-color: #c9e4ca;">
+          <!-- Left 200px: Bag with tea tin & leaves peeking out -->
+          <div class="flex flex-col items-center justify-center py-2">
+            <svg viewBox="0 0 180 230" class="w-[180px] h-[230px]" aria-hidden="true">
+              <!-- Tea tin & leaf shapes peeking out -->
+              <rect x="44" y="38" width="38" height="36" rx="4" fill="#ffffff" stroke="#1c3b22" stroke-width="2.5"></rect>
+              <line x1="40" y1="38" x2="86" y2="38" stroke="#1c3b22" stroke-width="3" stroke-linecap="round"></line>
+              <path d="M98 72c0-18 14-30 28-30 0 16-10 30-28 30z" fill="#2f6b3a" stroke="#1c3b22" stroke-width="2"></path>
+              <!-- Rope handle -->
+              <path d="M60 76C60 36 106 36 106 76" fill="none" stroke="#1b1a3a" stroke-width="3.5"></path>
+              <circle cx="60" cy="78" r="4" fill="#1b1a3a"></circle>
+              <circle cx="106" cy="78" r="4" fill="#1b1a3a"></circle>
+              <!-- Bag body -->
+              <polygon points="24,72 140,72 148,220 16,220" fill="#c9e4ca"></polygon>
+              <polygon points="140,72 162,82 164,220 148,220" fill="#aec7af"></polygon>
+              <polygon points="24,72 140,72 138,86 26,86" fill="#d7ecd8"></polygon>
+              <polygon points="16,206 148,206 148,220 16,220" fill="#b4cdb5"></polygon>
+              <text x="82" y="136" text-anchor="middle" fill="#1c3b22" font-family="Young Serif, serif" font-weight="400" font-size="18">Salt Lane</text>
+              <text x="82" y="156" text-anchor="middle" fill="#1c3b22" font-family="Young Serif, serif" font-weight="400" font-size="18">Tea</text>
+              <text x="82" y="178" text-anchor="middle" fill="#1c3b22" font-family="Familjen Grotesk, sans-serif" font-weight="400" font-size="14">1 item</text>
+            </svg>
+          </div>
+
+          <!-- Middle: White panel -->
+          <div class="bg-canvas-white rounded-2xl p-6 flex flex-col justify-center">
+            <div class="flex flex-wrap sm:flex-nowrap items-center gap-5">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAvvta9VWAyy8jELDlJ5efRwfS8gOrA0zO3B1JJ2r-keTaV8cygI87CWgfywtkofgd3VYGRWhMAB_ttgo9eJ9V-7zHMC7oIaBFbw1EdiKzTTFa9JXNBHhG8jwLcVi6uyKj9_K-JeHbnXJDIo19F0wz61GlPebAEv1ZkAaV78YAXSfSMGzXlGTe1Q2k7C7lyvfeoPfUWA-lKvYLC2hT33jZ0LvPIv40pfa7-06j_d54wgwfTowt0Evfd" alt="Sencha 100 g tin" class="w-28 h-28 rounded-well object-cover shrink-0">
+              <div class="flex-1 min-w-[150px] flex flex-col gap-1">
+                <h3 class="font-title text-[1.1rem] font-semibold text-night-ink">Sencha</h3>
+                <p class="font-body text-[0.9rem] text-dusk-ink">100 g tin</p>
+                <p class="font-body text-[0.95rem] text-night-ink tabular-nums">$18.00 <span class="text-[0.82rem] text-dusk-ink">excl. tax</span></p>
+              </div>
+              <div class="inline-flex items-center border-[1.5px] border-night-ink rounded-full h-10 px-1 bg-canvas-white">
+                <button type="button" aria-label="Decrease quantity of Sencha" class="w-8 h-8 rounded-full inline-flex items-center justify-center text-night-ink hover:bg-pavement">−</button>
+                <span class="w-8 text-center font-label text-[0.95rem] tabular-nums">1</span>
+                <button type="button" aria-label="Increase quantity of Sencha" class="w-8 h-8 rounded-full inline-flex items-center justify-center text-night-ink hover:bg-pavement">+</button>
+              </div>
+              <div class="w-20 text-end">
+                <p class="font-title text-[1.1rem] font-bold text-night-ink tabular-nums">$18.00</p>
+              </div>
+              <button type="button" class="font-body text-[0.9rem] font-semibold text-dusk-ink hover:text-night-ink underline underline-offset-2">Remove</button>
+            </div>
+          </div>
+
+          <!-- Right 260px: White subtotal panel -->
+          <div class="bg-canvas-white rounded-2xl p-6 flex flex-col justify-between gap-5">
+            <div class="flex flex-col gap-1">
+              <p class="font-body text-[0.95rem] font-semibold text-dusk-ink">Subtotal</p>
+              <p class="font-body text-[2.5rem] leading-none font-bold text-night-ink tabular-nums">$18.00</p>
+              <p class="font-body text-[0.85rem] text-dusk-ink">excl. tax and shipping</p>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <div class="w-full h-2.5 rounded-full bg-pavement overflow-hidden">
+                <div class="h-full rounded-full" style="width: 10%; background-color: #2f6b3a;"></div>
+              </div>
+              <p class="font-body text-[0.85rem] text-dusk-ink">$282.00 more for free shipping</p>
+            </div>
+
+            <div class="flex flex-col items-center gap-2">
+              <button type="button" class="w-full inline-flex items-center justify-center h-11 px-6 rounded-full border-2 border-night-ink text-night-ink hover:bg-night-ink hover:text-canvas-white font-label text-label transition-colors duration-150">
+                Check out
+              </button>
+              <p class="font-body text-[0.82rem] text-dusk-ink">You’ll sign in first.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="w-[calc(100%+16px)] -ms-2 h-3 bg-night-ink rounded-plinth" aria-hidden="true"></div>
+      </section>
+
+      <!-- 4. More Fronts on the Street -->
+      <section aria-labelledby="more-fronts-heading" class="flex flex-col gap-6">
+        <h2 id="more-fronts-heading" class="font-display text-[2rem] sm:text-headline text-night-ink leading-none" style="font-variation-settings: &#39;wdth&#39; 120;">
+          More fronts on the street
+        </h2>
+
+        <div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+            <!-- Paper & Pine -->
+            <article class="flex flex-col">
+              <div class="h-14 rounded-t-fascia px-5 flex items-center" style="background-color: #2e3a59;">
+                <h3 class="font-body text-[1.2rem] font-bold text-canvas-white">Paper &amp; Pine</h3>
+              </div>
+              <div class="flex-1 border-x-[10px] p-5 flex flex-col justify-between gap-4" style="background-color: #e6e9f2; border-color: #2e3a59;">
+                <div class="grid grid-cols-2 gap-3">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBOuMTuofvwNSC2S2_PQUtdBzVxtDqljNytdYnpLDNoj3xvOwSf5KuUJGJicg5uTZ4Lr0QkaRZ8tt8RS-d1EcXR-RNQdb1w1rkCWAakNHWVqQwCIklGSCgZhy2dtCDrp8uXXudFYc3Bh6tX90VM4_y5yhBSbkl-pXIZyEI1GBUCZ4Q2oyElQeUhBSVNz2gTlf_p6bBtkozeB6mavTmroFNhZT97milwmxZHYGPYSVZGxYtXQwQTeHvUthdCe0zz0g" alt="Linen notebook and brass pen" class="w-full aspect-square rounded-well object-cover">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAPJD5GpU73sDxrFbRPMAcKkW6TcS5051ll42RqRls-CFqIzr-h1noKVCS2UHtwJyU6SFLJPbiVwJODlxCD_kUIu1_UeSKNYpYTVXQPGqGvwvDicqeffsqkSsFBh0xcQLed8ogGN199psVAmNw1Gnd8RAljdGKePpeTZwem3TMle8FOl2pAW1XO30ZhWFf_d4LCncVx6ZogB-eLIm8VcfdvR1ZGY-iJ27a4dBJIPHFPCgPDQSO6p2BqWP7q" alt="Walnut desk tray and ruler" class="w-full aspect-square rounded-well object-cover">
+                </div>
+                <div class="flex items-center justify-between gap-3 pt-1">
+                  <p class="font-body text-[0.95rem] text-night-ink">Notebooks, pens and desk goods.</p>
+                  <a href="#paper-pine" class="inline-flex items-center justify-center h-9 px-5 rounded-full border-2 border-night-ink text-night-ink hover:bg-night-ink hover:text-canvas-white font-label text-[0.9rem] font-bold transition-colors duration-150 shrink-0">Visit</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Byte Bazaar -->
+            <article class="flex flex-col">
+              <div class="h-14 rounded-t-fascia px-5 flex items-center" style="background-color: #7c3aed;">
+                <h3 class="font-body text-[1.2rem] font-bold text-canvas-white">Byte Bazaar</h3>
+              </div>
+              <div class="flex-1 border-x-[10px] p-5 flex flex-col justify-between gap-4" style="background-color: #ede9fe; border-color: #7c3aed;">
+                <div class="grid grid-cols-2 gap-3">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCrQmTNENMn0pqiX-h23R1h7_4jFKOfGuApi1wxTOsNLJgJsAWlYQlDBw5kWA7weDeJRg0LA1vgoSYMiU4UF3GdIUSOh9t168qTi-iy63eXiU85b0t-npZFtpJzXTV7w7wC51O4ilIaWWI-KkkXuRC3iWEfMVV2xW8rtQVYIX4b_XQw5kQMpJ9m9Kpk9e--qYdcWeifAbcvfYWB7xQlAyRwD-buYMlo0yD3qp5o7_2xQpNZhRtAy74lf6an" alt="Braided USB-C charging cable" class="w-full aspect-square rounded-well object-cover">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBCawA9SJNwPv0tJ3Y0O63EKPmuPcx9wEwOxY5oOlvjWS3JILirlKLQyq433-3jzsQaD_ZXNNKZm0Hf7QJuThCY65DIJ4SZCYpLnX0pLn0dc35NIyWYyeL1yM0-NYr44OnbaQf37z0-9ZOG9EbcEYXZ1vQeFKvnu3iDXVq6mC8GtSSmIrRX4WX37v7AutpYarNfATpzH3BLyV8kBzzscVzUXLtaKJg5sgHRZR5j5_v-xuBmDSk_ZQl2Aw48VBY" alt="Compact dual-port GaN charger" class="w-full aspect-square rounded-well object-cover">
+                </div>
+                <div class="flex items-center justify-between gap-3 pt-1">
+                  <p class="font-body text-[0.95rem] text-night-ink">Cables, chargers and desk tech.</p>
+                  <a href="#byte-bazaar" class="inline-flex items-center justify-center h-9 px-5 rounded-full border-2 border-night-ink text-night-ink hover:bg-night-ink hover:text-canvas-white font-label text-[0.9rem] font-bold transition-colors duration-150 shrink-0">Visit</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Moss & Mortar -->
+            <article class="flex flex-col">
+              <div class="h-14 rounded-t-fascia px-5 flex items-center" style="background-color: #f4b6c2;">
+                <h3 class="font-body text-[1.2rem] font-bold" style="color: #4a1b28;">Moss &amp; Mortar</h3>
+              </div>
+              <div class="flex-1 border-x-[10px] p-5 flex flex-col justify-between gap-4" style="background-color: #fdf0f3; border-color: #f4b6c2;">
+                <div class="grid grid-cols-2 gap-3">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrA_XJTK2kevoI0i6b6J5FvjJVUGmLcWEYylThVGl6pzuBpzyoQtKdHwA9bOj2SiDQfMGzhjnbki1RR9B3GPKng_BSca1Z-CNA9QLZwSWNPj8vJeKzXSlY_gv4zWy1sdW25Fqp6hqmZg6EpXtOYsiOzHFYPdrafGu4tAWLwIVx57d4PetGDRcr_ic0iUwAlfSMqlVULIJMBiUKuKt9tUZZtSxLVYX_aj-LIibDGMcUWSosPLEWsswWWkGe5S" alt="Houseplant in handmade clay pot" class="w-full aspect-square rounded-well object-cover">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCi4MTFG_lCqFIztTM7A5-4X0H01r_7aTo3b9e1uv0R07e7U7xqS2Q-tVrav-VjHCGyUSG0qRf-sDh9pA8z1sBwv5S4HMoCytv2H7K5X1P-XWSuybOTaRcHwwvoeQvYPEIZxTjjYs-l-eI8EhiPRox_iG8OfFRKptRaC8_-3aCPm05kpUWY1vyrTiEKj56a4CFrhoOmgpp2KDUAbizZPsRDli35zdoktTVlZFsQiK3M12T1SJEsI-SEVQYAsjI" alt="Pothos in speckled ceramic pot" class="w-full aspect-square rounded-well object-cover">
+                </div>
+                <div class="flex items-center justify-between gap-3 pt-1">
+                  <p class="font-body text-[0.95rem] text-night-ink">Houseplants in handmade clay pots.</p>
+                  <a href="#moss-mortar" class="inline-flex items-center justify-center h-9 px-5 rounded-full border-2 border-night-ink text-night-ink hover:bg-night-ink hover:text-canvas-white font-label text-[0.9rem] font-bold transition-colors duration-150 shrink-0">Visit</a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- One long 12px #1b1a3a bar under all three shopfronts -->
+          <div class="w-[calc(100%+16px)] -ms-2 h-3 bg-night-ink rounded-plinth" aria-hidden="true"></div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- 5. Footer -->
+  <footer class="bg-night-ink border-t border-ink-rule text-ink-haze px-4 sm:px-gutter py-7 mt-auto">
+    <div class="max-w-[1240px] mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <p class="font-body text-[0.9rem] text-ink-haze">
+        CommerceHub is a portfolio demo. Payments run in Stripe test mode, and demo data resets every night.
+      </p>
+    </div>
+  </footer>
+
+
+
+</body></html>

@@ -77,8 +77,8 @@ The type that only the app has today, with the rules from `storeSectionSchemas.t
 
 Hero and Banner have the same two fields. The button shows only when both are filled in.
 
-- The link is a path, saved without the language: `/s/copper-kettle/p/seconds-mug`. The page adds `/en` or `/ar` when it opens. Remove the site's address and the language when someone pastes a whole CommerceHub link.
-- Small text under the field: "A page on CommerceHub, such as /s/copper-kettle/p/seconds-mug."
+- The link is a path, saved without the language: `/s/copper-kettle/products/seconds-mug`. The page adds `/en` or `/ar` when it opens. Remove the site's address and the language when someone pastes a whole CommerceHub link.
+- Small text under the field: "A page on CommerceHub, such as /s/copper-kettle/products/seconds-mug."
 - Refuse other websites, also addresses that start with `//` or `/\`, because browsers open those as other websites.
 
 | Case | Message |
@@ -178,7 +178,7 @@ Mirror the whole layout. The up and down arrows don't change. In the preview, th
 | Text, Photo (optional) | النص، صورة (اختياري) |
 | Photo side: Start, End | جهة الصورة: البداية، النهاية |
 | Button label, Button link | نص الزر، رابط الزر |
-| A page on CommerceHub, such as /s/copper-kettle/p/seconds-mug. | صفحة داخل CommerceHub، مثل /s/copper-kettle/p/seconds-mug. |
+| A page on CommerceHub, such as /s/copper-kettle/products/seconds-mug. | صفحة داخل CommerceHub، مثل /s/copper-kettle/products/seconds-mug. |
 | Enter a link for the button, or remove its label. | أدخِل رابطًا للزر، أو احذف نصه. |
 | Use a link inside CommerceHub that starts with /. | استخدم رابطًا داخل CommerceHub يبدأ بالرمز /. |
 | Questions, Add a question | الأسئلة، أضِف سؤالًا |

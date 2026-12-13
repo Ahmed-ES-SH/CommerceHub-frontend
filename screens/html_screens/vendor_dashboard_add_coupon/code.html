@@ -1,0 +1,449 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit KILN10 — Copper Kettle — CommerceHub</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'awning-cobalt': '#2234c9',
+        'awning-cobalt-deep': '#1a2aa8',
+        'awning-stripe': '#2b3fd8',
+        'awning-mist': '#dfe3ff',
+        'marigold': '#ffc531',
+        'marigold-deep': '#f5b80f',
+        'pavement': '#eef0f5',
+        'pavement-deep': '#e1e4ee',
+        'canvas-white': '#ffffff',
+        'kerb-line': '#d3d6e3',
+        'night-ink': '#1b1a3a',
+        'dusk-ink': '#5a5878',
+        'ink-raised': '#2a2852',
+        'ink-line': '#4a4878',
+        'ink-mist': '#c9cbe0',
+        'ink-haze': '#a9abc6',
+        'ink-light': '#e4e5f2',
+        'ink-rule': '#34325e',
+        'error-brick': '#b42318',
+      },
+      borderRadius: {
+        'plinth': '4px',
+        'tag': '6px',
+        'fascia': '8px',
+        'well': '14px',
+        'panel': '20px',
+        'full': '999px',
+      },
+      spacing: {
+        'hairline': '4px',
+        'tight': '8px',
+        'street': '12px',
+        'gutter': '28px',
+        'grid': '22px',
+        'section': '112px',
+      },
+      fontFamily: {
+        'display': ['"Anybody"', 'sans-serif'],
+        'headline': ['"Anybody"', 'sans-serif'],
+        'title': ['"Familjen Grotesk"', 'sans-serif'],
+        'body': ['"Familjen Grotesk"', 'sans-serif'],
+        'label': ['"Familjen Grotesk"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['4.4rem', { lineHeight: '0.9', letterSpacing: '-0.035em', fontWeight: '880' }],
+        'headline': ['3.3rem', { lineHeight: '0.95', letterSpacing: '-0.03em', fontWeight: '850' }],
+        'title': ['1.05rem', { lineHeight: '1.3', fontWeight: '600' }],
+        'body': ['17px', { lineHeight: '1.55', fontWeight: '400' }],
+        'label': ['0.98rem', { lineHeight: '1', fontWeight: '700' }],
+        'display-arabic': ['4.1rem', { lineHeight: '1.2', letterSpacing: '0', fontWeight: '400' }],
+        'headline-arabic': ['3rem', { lineHeight: '1.25', letterSpacing: '0', fontWeight: '400' }],
+        'body-arabic': ['17px', { lineHeight: '1.75', letterSpacing: '0', fontWeight: '400' }],
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@100..125,800..900&amp;family=Familjen+Grotesk:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-pavement text-night-ink font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Vendor Frame Top Bar -->
+  <header class="sticky top-0 z-30 h-16 bg-awning-cobalt-deep text-canvas-white px-4 sm:px-gutter flex items-center">
+    <div class="w-full flex items-center justify-between gap-4 min-w-0">
+      <div class="flex items-center gap-4 min-w-0">
+        <a href="../vendor-overview-rich/code.html" class="inline-flex items-center gap-2.5 text-canvas-white rounded-tag shrink-0">
+          <svg width="24" height="26" viewBox="0 0 24 26" fill="none" aria-hidden="true">
+            <path d="M7.5 8V6a4.5 4.5 0 0 1 9 0v2" stroke="#ffc531" stroke-width="2.5" stroke-linecap="round"></path>
+            <rect x="2.5" y="8" width="19" height="15.5" rx="3" fill="#ffffff"></rect>
+            <rect x="8.5" y="12" width="7" height="2.4" rx="1.2" fill="#1a2aa8"></rect>
+          </svg>
+          <span class="font-display text-[1.28rem] font-extrabold" style="font-variation-settings: &#39;wdth&#39; 120;">CommerceHub</span>
+        </a>
+        <span class="hidden sm:inline border-s border-canvas-white/25 ps-4 font-body text-[0.98rem] font-semibold text-canvas-white whitespace-nowrap">Copper Kettle</span>
+      </div>
+
+      <div class="flex items-center gap-6 shrink-0">
+        <a href="../storefront-sections/code.html" class="font-body text-[0.95rem] font-semibold text-canvas-white py-1 border-b-2 border-transparent hover:border-canvas-white transition-colors duration-150">View store</a>
+        <a href="#ar" class="font-body text-[0.9rem] font-semibold text-awning-mist hover:text-canvas-white rounded-tag">EN / <span lang="ar">عربي</span></a>
+        <button type="button" class="inline-flex items-center gap-1.5 font-body text-[0.95rem] font-semibold text-canvas-white py-1 border-b-2 border-transparent hover:border-canvas-white transition-colors duration-150">
+          <span>Account</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">expand_more</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Dashboard Body -->
+  <div class="flex-1 flex flex-col lg:flex-row">
+
+    <!-- Side Navigation ("Coupons" is current) -->
+    <aside aria-label="Vendor navigation" class="w-full lg:w-60 shrink-0 bg-night-ink text-ink-light px-4 py-6">
+      <nav class="flex lg:flex-col gap-1.5 overflow-x-auto lg:overflow-visible">
+        <a href="../vendor-overview-rich/code.html" class="inline-flex items-center gap-3 h-10 px-4 rounded-full text-ink-light hover:bg-ink-raised/60 hover:text-canvas-white font-body text-[0.95rem] font-semibold transition-colors duration-150 shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+          <span>Overview</span>
+        </a>
+        <a href="../vendor-products/code.html" class="inline-flex items-center gap-3 h-10 px-4 rounded-full text-ink-light hover:bg-ink-raised/60 hover:text-canvas-white font-body text-[0.95rem] font-semibold transition-colors duration-150 shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span>
+          <span>Products</span>
+        </a>
+        <a href="../vendor-orders/code.html" class="inline-flex items-center gap-3 h-10 px-4 rounded-full text-ink-light hover:bg-ink-raised/60 hover:text-canvas-white font-body text-[0.95rem] font-semibold transition-colors duration-150 shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+          <span>Orders</span>
+        </a>
+        <a href="../vendor-balance/code.html" class="inline-flex items-center gap-3 h-10 px-4 rounded-full text-ink-light hover:bg-ink-raised/60 hover:text-canvas-white font-body text-[0.95rem] font-semibold transition-colors duration-150 shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_balance_wallet</span>
+          <span>Balance</span>
+        </a>
+        <a href="../vendor-landing-builder/code.html" class="inline-flex items-center gap-3 h-10 px-4 rounded-full text-ink-light hover:bg-ink-raised/60 hover:text-canvas-white font-body text-[0.95rem] font-semibold transition-colors duration-150 shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">storefront</span>
+          <span>Landing page</span>
+        </a>
+        <a href="../vendor-coupons/code.html" aria-current="page" class="inline-flex items-center gap-3 h-10 px-4 rounded-full bg-ink-raised text-canvas-white font-body text-[0.95rem] font-semibold shrink-0">
+          <span class="material-symbols-outlined text-[20px] text-marigold" aria-hidden="true">confirmation_number</span>
+          <span>Coupons</span>
+        </a>
+        <a href="#subscribers" class="inline-flex items-center gap-3 h-10 px-4 rounded-full text-ink-light hover:bg-ink-raised/60 hover:text-canvas-white font-body text-[0.95rem] font-semibold transition-colors duration-150 shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">mail</span>
+          <span>Subscribers</span>
+        </a>
+        <a href="../vendor-store-settings/code.html" class="inline-flex items-center gap-3 h-10 px-4 rounded-full text-ink-light hover:bg-ink-raised/60 hover:text-canvas-white font-body text-[0.95rem] font-semibold transition-colors duration-150 shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+          <span>Store settings</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main id="top" class="flex-1 min-w-0 p-6 flex flex-col gap-6">
+
+      <!-- 1. Top Back Link & Title Row -->
+      <div class="flex flex-col gap-2">
+        <div>
+          <a href="../vendor-coupons/code.html" class="inline-flex items-center gap-1.5 font-body text-[0.95rem] font-bold text-awning-cobalt hover:underline">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+            <span>Back to coupons</span>
+          </a>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h1 class="font-display text-[2.4rem] leading-none text-night-ink font-extrabold" style="font-variation-settings: &#39;wdth&#39; 122;">
+              Edit KILN10
+            </h1>
+            <p class="font-body text-[0.98rem] text-dusk-ink pt-1.5">Used 4 times, last on Dec 11, 2026</p>
+          </div>
+
+          <span class="inline-flex items-center gap-1.5 h-9 px-4 rounded-full bg-canvas-white border-[1.5px] border-night-ink text-night-ink font-body text-[0.9rem] font-bold shrink-0">
+            <span class="material-symbols-outlined text-[17px]" aria-hidden="true">check</span>
+            <span>Active</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- 2. Two Columns of Equal Height (460px left + 1fr right) -->
+      <section aria-label="Coupon settings and real cart preview" class="grid grid-cols-1 xl:grid-cols-[460px_1fr] gap-6 items-stretch">
+
+        <!-- Left (460px): Two White Panels -->
+        <div class="flex flex-col gap-6">
+
+          <!-- Panel 1: Discount -->
+          <div class="bg-canvas-white rounded-2xl border border-kerb-line p-6 flex flex-col gap-4">
+            <h2 class="font-display text-[1.4rem] font-extrabold text-night-ink leading-none" style="font-variation-settings: &#39;wdth&#39; 120;">
+              Discount
+            </h2>
+
+            <!-- Locked #dfe3ff Ticket (160px tall, non-editable) -->
+            <div class="relative h-40 w-full bg-awning-mist rounded-well px-7 flex items-center justify-between gap-4">
+              <span aria-hidden="true" class="absolute left-0 top-1/2 -translate-y-1/2 w-3.5 h-7 bg-canvas-white rounded-r-full"></span>
+              <span aria-hidden="true" class="absolute right-0 top-1/2 -translate-y-1/2 w-3.5 h-7 bg-canvas-white rounded-l-full"></span>
+
+              <div class="flex flex-col gap-2">
+                <span class="font-display text-[2.6rem] leading-none font-extrabold text-night-ink" style="font-variation-settings: &#39;wdth&#39; 118;">
+                  KILN10
+                </span>
+                <span class="inline-flex items-center gap-1.5 font-title text-[1rem] font-bold text-night-ink">
+                  <span class="material-symbols-outlined text-[19px]" aria-hidden="true">percent</span>
+                  <span>Percentage</span>
+                </span>
+              </div>
+
+              <div class="w-12 h-12 rounded-full bg-canvas-white text-night-ink flex items-center justify-center shrink-0" aria-label="Locked">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">lock</span>
+              </div>
+            </div>
+
+            <p class="font-body text-[0.9rem] text-dusk-ink">The code and type can&#39;t be changed.</p>
+
+            <!-- Percentage field -->
+            <div class="flex flex-col gap-1.5">
+              <label for="discount-percent" class="font-title text-[0.95rem] font-bold text-night-ink">Percentage</label>
+              <div class="relative">
+                <input id="discount-percent" type="text" value="10" class="w-full h-12 px-3.5 pe-10 bg-canvas-white border-[1.5px] border-dusk-ink text-night-ink font-body text-[1rem] font-semibold focus:border-awning-cobalt focus:ring-0" style="border-radius: 10px;">
+                <span class="absolute right-3.5 top-1/2 -translate-y-1/2 font-title text-[1rem] font-bold text-dusk-ink">%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 2: Rules -->
+          <div class="bg-canvas-white rounded-2xl border border-kerb-line p-6 flex flex-col gap-4 flex-1 justify-between">
+            <div class="flex flex-col gap-4">
+              <h2 class="font-display text-[1.4rem] font-extrabold text-night-ink leading-none" style="font-variation-settings: &#39;wdth&#39; 120;">
+                Rules
+              </h2>
+
+              <!-- Minimum subtotal -->
+              <div class="flex flex-col gap-1.5">
+                <label for="min-subtotal" class="font-title text-[0.95rem] font-bold text-night-ink">Minimum subtotal (optional)</label>
+                <input id="min-subtotal" type="text" value="$50.00" class="w-full h-12 px-3.5 bg-canvas-white border-[1.5px] border-dusk-ink text-night-ink font-body text-[1rem] font-semibold focus:border-awning-cobalt focus:ring-0" style="border-radius: 10px;">
+                <span class="font-body text-[0.86rem] text-dusk-ink">Counted before the discount.</span>
+              </div>
+
+              <!-- Start & End date side by side -->
+              <div class="grid grid-cols-2 gap-3">
+                <div class="flex flex-col gap-1.5">
+                  <label for="start-date" class="font-title text-[0.9rem] font-bold text-night-ink">Start date (optional)</label>
+                  <div class="relative">
+                    <input id="start-date" type="text" value="Nov 20, 2026" class="w-full h-12 ps-3.5 pe-9 bg-canvas-white border-[1.5px] border-dusk-ink text-night-ink font-body text-[0.95rem] font-semibold focus:border-awning-cobalt focus:ring-0" style="border-radius: 10px;">
+                    <span class="material-symbols-outlined text-[18px] text-dusk-ink absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">calendar_today</span>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                  <label for="end-date" class="font-title text-[0.9rem] font-bold text-night-ink">End date (optional)</label>
+                  <div class="relative">
+                    <input id="end-date" type="text" value="Dec 31, 2026" class="w-full h-12 ps-3.5 pe-9 bg-canvas-white border-[1.5px] border-dusk-ink text-night-ink font-body text-[0.95rem] font-semibold focus:border-awning-cobalt focus:ring-0" style="border-radius: 10px;">
+                    <span class="material-symbols-outlined text-[18px] text-dusk-ink absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">calendar_today</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Usage limit -->
+              <div class="flex flex-col gap-1.5">
+                <label for="usage-limit" class="font-title text-[0.95rem] font-bold text-night-ink">Usage limit (optional)</label>
+                <input id="usage-limit" type="text" value="50" class="w-full h-12 px-3.5 bg-canvas-white border-[1.5px] border-dusk-ink text-night-ink font-body text-[1rem] font-semibold focus:border-awning-cobalt focus:ring-0" style="border-radius: 10px;">
+                <span class="font-body text-[0.86rem] text-dusk-ink">4 used so far, 46 left.</span>
+              </div>
+            </div>
+
+            <!-- Toggle strip on #eef0f5 -->
+            <div class="bg-pavement rounded-well p-4 flex items-center justify-between gap-4">
+              <div class="flex flex-col">
+                <span class="font-title text-[1rem] font-bold text-night-ink">Coupon is on</span>
+                <span class="font-body text-[0.88rem] text-dusk-ink">Shoppers can use it now.</span>
+              </div>
+              <button type="button" role="switch" aria-checked="true" aria-label="Coupon is on" class="relative inline-flex h-8 w-14 shrink-0 items-center rounded-full bg-night-ink p-1 transition-colors duration-150">
+                <span class="inline-block h-6 w-6 translate-x-6 rounded-full bg-canvas-white"></span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right (668px): Solid #1b1a3a panel — What KILN10 does to a real cart -->
+        <div class="bg-night-ink text-canvas-white rounded-2xl p-6 flex flex-col justify-between gap-5">
+          <div class="flex flex-col gap-1">
+            <h2 class="font-display text-[1.5rem] font-extrabold text-canvas-white leading-none" style="font-variation-settings: &#39;wdth&#39; 120;">
+              What KILN10 does to a real cart
+            </h2>
+            <p class="font-body text-[0.94rem] text-ink-haze">The items from order CH-000120</p>
+          </div>
+
+          <!-- Two wide photos side by side (180px tall on #fbe1d6) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="rounded-well overflow-hidden" style="background-color: #fbe1d6;">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrC_QoOlJC49IzkhgyPSdWlF8ByWyGObPyVWRYUFeoOTi-_yJaSO-7rhCilsZRuL5wX0BAVc01xH4ruRoWQE-aIh8l67Pmb0LpRxwiNvN4hy9gJiBTtU43PS1bfcYXmsCq_KxPnW9V1tODME7JbO519bG9GHmBpS6aEgg3KvrchjTnmvrgjg1LgqyEfXKxoodO6ybFsD51WawPkiHU1BGj-xlo4CqtP8EpyGkOnNdzpo0OvRLOfjIqT3Q-px536r" alt="4 × Dinner plates, set of 4" class="w-full h-[180px] object-cover">
+              <div class="px-3.5 py-2.5 flex items-center justify-between gap-2 text-night-ink">
+                <span class="font-body text-[0.9rem] font-semibold">4 × Dinner plates, set of 4</span>
+                <span class="font-title text-[0.95rem] font-bold">$288.00</span>
+              </div>
+            </div>
+
+            <div class="rounded-well overflow-hidden" style="background-color: #fbe1d6;">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCU1XjUBczuGlmixIK7GXyexYAfw9gnJ-BclfpzgoIYMIvrTzYCQBSlicKBQzMqaA2nOIvgi39lPWhHI2haQGXCUvIesdi0AflWWhsL7EBuXi2QS3_XlUqoRHrMyydi8z2yoAeG_II-K_GR1geFodbixcZ5gSSdRTRhjzzIRaqqNzrQVETnplxI7Q9gZRYAy4p6k985CcqAhgdEnmciendsF-IzmFuQS34HZRHWHmzOO8ZpFOcGo2oN" alt="1 × Ramen bowl, 1 L" class="w-full h-[180px] object-cover">
+              <div class="px-3.5 py-2.5 flex items-center justify-between gap-2 text-night-ink">
+                <span class="font-body text-[0.9rem] font-semibold">1 × Ramen bowl, 1 L</span>
+                <span class="font-title text-[0.95rem] font-bold">$34.00</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Two white receipts side by side -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Without the coupon -->
+            <div class="bg-canvas-white text-night-ink rounded-well p-5 flex flex-col justify-between gap-3">
+              <div class="flex items-center justify-between">
+                <h3 class="font-title text-[1rem] font-bold text-night-ink">Without the coupon</h3>
+              </div>
+
+              <div class="flex flex-col gap-1.5 font-body text-[0.94rem]">
+                <div class="flex items-center justify-between">
+                  <span class="text-dusk-ink">Subtotal</span>
+                  <span class="font-semibold">$322.00</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-dusk-ink">Discount</span>
+                  <span class="font-semibold">$0.00</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-dusk-ink">Shipping</span>
+                  <span class="font-semibold">Free</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-dusk-ink">Tax (14%)</span>
+                  <span class="font-semibold">$45.08</span>
+                </div>
+              </div>
+
+              <div class="border-t-2 border-night-ink pt-3 flex items-baseline justify-between">
+                <span class="font-title text-[0.95rem] font-bold">Customer pays</span>
+                <span class="font-display text-[1.6rem] leading-none font-extrabold">$367.08</span>
+              </div>
+            </div>
+
+            <!-- With KILN10 -->
+            <div class="bg-canvas-white text-night-ink rounded-well p-5 flex flex-col justify-between gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-title text-[1rem] font-bold text-night-ink">With KILN10</h3>
+                <span class="px-2.5 py-0.5 rounded-tag bg-awning-mist font-display text-[0.82rem] font-extrabold text-night-ink">KILN10</span>
+              </div>
+
+              <div class="flex flex-col gap-1.5 font-body text-[0.94rem]">
+                <div class="flex items-center justify-between">
+                  <span class="text-dusk-ink">Subtotal</span>
+                  <span class="font-semibold">$322.00</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-dusk-ink">Discount</span>
+                  <span class="font-bold text-awning-cobalt">−$32.20</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-dusk-ink">Shipping</span>
+                  <span class="font-semibold">$15.00</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-dusk-ink">Tax (14%)</span>
+                  <span class="font-semibold">$40.57</span>
+                </div>
+              </div>
+
+              <div class="border-t-2 border-night-ink pt-3 flex items-baseline justify-between">
+                <span class="font-title text-[0.95rem] font-bold">Customer pays</span>
+                <span class="font-display text-[1.6rem] leading-none font-extrabold">$345.37</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- #dfe3ff strip with truck icon -->
+          <div class="bg-awning-mist text-night-ink rounded-well p-4 flex items-center gap-3.5">
+            <span class="material-symbols-outlined text-[24px] text-night-ink shrink-0" aria-hidden="true">local_shipping</span>
+            <p class="font-body text-[0.94rem] font-semibold leading-snug">
+              The discount takes the items from $322.00 to $289.80. Free shipping starts at $300.00, so the customer pays $15.00 for shipping.
+            </p>
+          </div>
+
+          <!-- Two large facts in one row -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+            <div class="flex flex-col gap-1">
+              <span class="font-display text-[1.45rem] leading-tight font-extrabold text-canvas-white">
+                Customer pays $21.71 less
+              </span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <span class="font-display text-[1.45rem] leading-tight font-extrabold text-canvas-white">
+                Your share is $330.88
+              </span>
+              <span class="font-body text-[0.9rem] text-ink-haze">$350.98 without the coupon</span>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- 3. Good to know (Full-width white panel, 3 facts in 1 row) -->
+      <section aria-label="Good to know" class="bg-canvas-white rounded-2xl border border-kerb-line p-6 flex flex-col gap-5">
+        <h2 class="font-display text-[1.4rem] font-extrabold text-night-ink leading-none" style="font-variation-settings: &#39;wdth&#39; 120;">
+          Good to know
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="flex items-start gap-4">
+            <div class="w-14 h-14 rounded-full bg-awning-mist text-night-ink flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[26px]" aria-hidden="true">person</span>
+            </div>
+            <p class="font-body text-[0.96rem] font-semibold text-night-ink leading-snug pt-1">
+              Each customer can use this coupon once.
+            </p>
+          </div>
+
+          <div class="flex items-start gap-4">
+            <div class="w-14 h-14 rounded-full bg-awning-mist text-night-ink flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[26px]" aria-hidden="true">replay</span>
+            </div>
+            <p class="font-body text-[0.96rem] font-semibold text-night-ink leading-snug pt-1">
+              If an order ends without a payment, the customer can use the coupon again.
+            </p>
+          </div>
+
+          <div class="flex items-start gap-4">
+            <div class="w-14 h-14 rounded-full bg-awning-mist text-night-ink flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[26px]" aria-hidden="true">block</span>
+            </div>
+            <p class="font-body text-[0.96rem] font-semibold text-night-ink leading-snug pt-1">
+              If a paid order is cancelled, the coupon stays used.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Last Bar (Solid #1b1a3a, 16px corners) -->
+      <section aria-label="Save changes" class="bg-night-ink text-canvas-white rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4">
+        <span class="font-title text-[1.05rem] font-bold text-canvas-white">
+          Changes apply to new orders only
+        </span>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <a href="../vendor-coupons/code.html" class="inline-flex items-center justify-center h-12 px-7 rounded-full border-2 border-canvas-white text-canvas-white hover:bg-ink-raised font-label text-label font-bold transition-colors duration-150">
+            Discard
+          </a>
+          <button type="button" class="inline-flex items-center justify-center h-12 px-8 rounded-full bg-marigold text-night-ink hover:bg-marigold-deep font-label text-label font-bold transition-colors duration-150">
+            Save changes
+          </button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+
+
+</body></html>
