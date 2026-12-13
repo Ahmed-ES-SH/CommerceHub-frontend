@@ -1,0 +1,346 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Copper Kettle — CommerceHub</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'awning-cobalt': '#2234c9',
+        'awning-cobalt-deep': '#1a2aa8',
+        'awning-stripe': '#2b3fd8',
+        'awning-mist': '#dfe3ff',
+        'marigold': '#ffc531',
+        'marigold-deep': '#f5b80f',
+        'pavement': '#eef0f5',
+        'pavement-deep': '#e1e4ee',
+        'canvas-white': '#ffffff',
+        'kerb-line': '#d3d6e3',
+        'night-ink': '#1b1a3a',
+        'dusk-ink': '#5a5878',
+        'ink-raised': '#2a2852',
+        'ink-line': '#4a4878',
+        'ink-mist': '#c9cbe0',
+        'ink-haze': '#a9abc6',
+        'ink-light': '#e4e5f2',
+        'ink-rule': '#34325e',
+        'error-brick': '#b42318',
+      },
+      borderRadius: {
+        'plinth': '4px',
+        'tag': '6px',
+        'fascia': '8px',
+        'well': '14px',
+        'panel': '20px',
+        'full': '999px',
+      },
+      spacing: {
+        'hairline': '4px',
+        'tight': '8px',
+        'street': '12px',
+        'gutter': '28px',
+        'grid': '22px',
+        'section': '112px',
+      },
+      fontFamily: {
+        'display': ['"Anybody"', 'sans-serif'],
+        'headline': ['"Anybody"', 'sans-serif'],
+        'title': ['"Familjen Grotesk"', 'sans-serif'],
+        'body': ['"Familjen Grotesk"', 'sans-serif'],
+        'label': ['"Familjen Grotesk"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['4.4rem', { lineHeight: '0.9', letterSpacing: '-0.035em', fontWeight: '880' }],
+        'headline': ['3.3rem', { lineHeight: '0.95', letterSpacing: '-0.03em', fontWeight: '850' }],
+        'title': ['1.05rem', { lineHeight: '1.3', fontWeight: '600' }],
+        'body': ['17px', { lineHeight: '1.55', fontWeight: '400' }],
+        'label': ['0.98rem', { lineHeight: '1', fontWeight: '700' }],
+        'display-arabic': ['4.1rem', { lineHeight: '1.2', letterSpacing: '0', fontWeight: '400' }],
+        'headline-arabic': ['3rem', { lineHeight: '1.25', letterSpacing: '0', fontWeight: '400' }],
+        'body-arabic': ['17px', { lineHeight: '1.75', letterSpacing: '0', fontWeight: '400' }],
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@100..125,800..900&amp;family=Big+Shoulders+Display:wght@800&amp;family=Familjen+Grotesk:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-pavement text-night-ink font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- 1. Header (Platform Chrome) -->
+  <header class="sticky top-0 z-30 h-16 bg-awning-cobalt-deep text-canvas-white px-4 sm:px-gutter flex items-center">
+    <div class="w-full max-w-[1240px] mx-auto flex items-center justify-between gap-4 min-w-0">
+      <div class="flex items-center gap-8 min-w-0">
+        <a href="#top" class="inline-flex items-center gap-2.5 text-canvas-white focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-marigold rounded-tag shrink-0">
+          <svg width="24" height="26" viewBox="0 0 24 26" fill="none" aria-hidden="true">
+            <path d="M7.5 8V6a4.5 4.5 0 0 1 9 0v2" stroke="#ffc531" stroke-width="2.5" stroke-linecap="round"></path>
+            <rect x="2.5" y="8" width="19" height="15.5" rx="3" fill="#ffffff"></rect>
+            <rect x="8.5" y="12" width="7" height="2.4" rx="1.2" fill="#1a2aa8"></rect>
+          </svg>
+          <span class="font-display text-[1.28rem] font-extrabold" style="font-variation-settings: &#39;wdth&#39; 120;">CommerceHub</span>
+        </a>
+        <nav aria-label="Primary" class="hidden lg:flex items-center gap-6">
+          <a href="#categories" class="font-body text-[0.95rem] font-semibold text-canvas-white py-1 border-b-2 border-transparent hover:border-canvas-white transition-colors duration-150">Featured</a>
+          <a href="#top" class="font-body text-[0.95rem] font-semibold text-canvas-white py-1 border-b-2 border-transparent hover:border-canvas-white transition-colors duration-150">Stores</a>
+          <a href="#story" class="font-body text-[0.95rem] font-semibold text-canvas-white py-1 border-b-2 border-transparent hover:border-canvas-white transition-colors duration-150">Sell on CommerceHub</a>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-5 shrink-0">
+        <a href="#ar" class="font-body text-[0.9rem] font-semibold text-awning-mist hover:text-canvas-white rounded-tag">EN / <span lang="ar">عربي</span></a>
+        <a href="../sign-in/SignIn.html" class="hidden sm:inline-flex font-body text-[0.95rem] font-semibold text-canvas-white py-1 border-b-2 border-transparent hover:border-canvas-white transition-colors duration-150">Sign in</a>
+        <a href="../cart-street/code.html" class="inline-flex items-center gap-2 font-body text-[0.95rem] font-semibold text-canvas-white py-1 border-b-2 border-transparent hover:border-canvas-white transition-colors duration-150 shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_bag</span>
+          <span>Cart</span>
+          <span class="inline-flex items-center justify-center h-6 px-2 rounded-full bg-marigold text-night-ink font-label text-[0.8rem] tabular-nums">6</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="top" class="flex-1 px-4 sm:px-gutter pt-8 pb-14">
+    <div class="max-w-[1240px] mx-auto flex flex-col gap-14">
+
+      <!-- 1. The Built Top -->
+      <section aria-label="Copper Kettle storefront" class="flex flex-col gap-8">
+        <!-- Store Front -->
+        <div>
+          <div class="h-[84px] rounded-t-2xl px-8 flex items-center justify-between gap-4" style="background-color: #c8461e;">
+            <h1 class="text-canvas-white font-extrabold text-[2.5rem] leading-none tracking-wide" style="font-family: &#39;Big Shoulders Display&#39;, sans-serif;">
+              Copper Kettle
+            </h1>
+            <span class="font-body text-[1rem] font-semibold text-canvas-white tabular-nums">14 products</span>
+          </div>
+          <div class="border-x-[12px] px-8 py-6" style="background-color: #fbe1d6; border-color: #c8461e;">
+            <p class="font-body text-[1.15rem] font-semibold text-night-ink">
+              Wheel-thrown mugs, bowls and plates.
+            </p>
+          </div>
+          <div class="w-[calc(100%+16px)] -ms-2 h-3 bg-night-ink rounded-plinth" aria-hidden="true"></div>
+        </div>
+
+        <!-- Wide Photo of Stoneware on a Shelf -->
+        <div class="flex flex-col gap-5">
+          <div class="rounded-2xl overflow-hidden bg-canvas-white">
+            <div class="w-full" style="height: 10px; background-color: #c8461e;"></div>
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBdX-i4RJgwwujK0FxDiKbKkkDNpWfgqNiotHWhuRR_8UT5vJTHS1IWjLTFL8hBEme9bs7pgDuqACf4V6BVHO0qtTL1PxeHBMI0yuv5YiMu3GKVama7HTufe5l-RuyqT9Kk-dK6a6qCwNUbdcy4ZNvTb6mMy_qhv65XnBQXZ8L5BPX5RLtpQfMyBkgRCqkipSfGl-1hpMFYH9bLIYCmj5UaIMrMGqVvv745g48fzDErm7IyuUV3h14qHdgD" alt="Handmade speckled stoneware mugs, bowls, and plates arranged on a wooden shelf" class="w-full h-[420px] object-cover block">
+          </div>
+          <div class="flex flex-col gap-2 max-w-[760px]">
+            <h2 class="font-extrabold text-[3rem] leading-none" style="font-family: &#39;Big Shoulders Display&#39;, sans-serif; color: #b23b0b;">
+              Made on the wheel, fired twice
+            </h2>
+            <p class="font-body text-[1.1rem] text-night-ink leading-relaxed">
+              Mugs, bowls and plates thrown by hand in a two-person studio. No two pieces come out of the kiln quite alike.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. CATEGORIES GRID: What we make -->
+      <section id="categories" aria-labelledby="what-we-make-heading" class="flex flex-col gap-6">
+        <h2 id="what-we-make-heading" class="font-extrabold text-[3rem] leading-none" style="font-family: &#39;Big Shoulders Display&#39;, sans-serif; color: #b23b0b;">
+          What we make
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+
+          <!-- Category 1: Mugs and cups -->
+          <a href="#mugs-and-cups" class="flex flex-col group">
+            <div class="rounded-t-2xl overflow-hidden flex flex-col" style="background-color: #fbe1d6;">
+              <div class="w-full shrink-0" style="height: 10px; background-color: #c8461e;"></div>
+              <div class="relative h-[460px] w-full overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDt6bvwOtM61AodomXlVMYE6d77Y7EiDJlS1hx21pdvWLJYAIQ8kM4j9JJ5WIYW17QEmxr4gKiyENLRTzaRdQB_dRdZBv0nbzcxCnCawsAaE9eQUEUQuPZYL5u9wfpYn0urEDnkdzO8kZeWhVl76TlcK_-SjIcyYMWdlxYN0YF6PbKxPxSY_Aei8VPtoYtL97WzPg7OqBOo2mSGD2hTV76Q0lDN61FV8QsBRf8RQ4U6kuyTB0-FgtyPQ6VG" alt="Three handmade speckled stoneware mugs" class="w-full h-full object-cover">
+                <div class="absolute inset-x-0 bottom-0 px-6 py-4 flex items-baseline justify-between gap-3" style="background-color: #c8461e;">
+                  <span class="text-canvas-white font-extrabold text-[1.9rem] leading-none" style="font-family: &#39;Big Shoulders Display&#39;, sans-serif;">Mugs and cups</span>
+                  <span class="font-body text-[0.95rem] font-semibold text-canvas-white tabular-nums shrink-0">5 products</span>
+                </div>
+              </div>
+            </div>
+            <div class="w-[calc(100%+12px)] -ms-1.5 h-3 bg-night-ink rounded-plinth" aria-hidden="true"></div>
+          </a>
+
+          <!-- Category 2: Bowls and plates -->
+          <a href="#bowls-and-plates" class="flex flex-col group">
+            <div class="rounded-t-2xl overflow-hidden flex flex-col" style="background-color: #fbe1d6;">
+              <div class="w-full shrink-0" style="height: 10px; background-color: #c8461e;"></div>
+              <div class="relative h-[460px] w-full overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDvwBqxNN50pbmhL7FH3EwnfV8Fll0lOpdIuvLkGw0TA9afrm0kmiJzSI-oPupAiNX05alQAr5N5Y-FNTo4ilN-f4nKSqcWUIXJPujvSDO-Rncv3LvR5iO4o-gb4F1K66wNH7DLHN5HF9Y9OQ-NAMW7SOnYI2JcwDUOoUX3qmF5uR3JnywSPjtIVzAvYPB_4UgYldcwuaQ7iVOWS2RfyxrIAyQNmcUm7trPThjd-b3dHKk0TX0fz1O3dftXkzE9QmObyzi6VQ" alt="Stacked handmade stoneware bowls and plates" class="w-full h-full object-cover">
+                <div class="absolute inset-x-0 bottom-0 px-6 py-4 flex items-baseline justify-between gap-3" style="background-color: #c8461e;">
+                  <span class="text-canvas-white font-extrabold text-[1.9rem] leading-none" style="font-family: &#39;Big Shoulders Display&#39;, sans-serif;">Bowls and plates</span>
+                  <span class="font-body text-[0.95rem] font-semibold text-canvas-white tabular-nums shrink-0">6 products</span>
+                </div>
+              </div>
+            </div>
+            <div class="w-[calc(100%+12px)] -ms-1.5 h-3 bg-night-ink rounded-plinth" aria-hidden="true"></div>
+          </a>
+
+          <!-- Category 3: Home decor -->
+          <a href="#home-decor" class="flex flex-col group">
+            <div class="rounded-t-2xl overflow-hidden flex flex-col" style="background-color: #fbe1d6;">
+              <div class="w-full shrink-0" style="height: 10px; background-color: #c8461e;"></div>
+              <div class="relative h-[460px] w-full overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrB9GWfD0rJI3m0X1Rr9_D0aMgGb_r8E3f0mn6csCfift5-GXk6aLCsTPUdKyM4FAa5be9TecJUMqVYyC8YihO0_QtIojKwtQs6-hphfMReG1JhHIrVxG_kGIgn4MV-I48LiXLCyD3yMxH0y-LVq0QPdXezQ8XvfUmuCFHhRJmRMfcBpXVEe1EZ8UfK1L5D6bnyhHDtFz3ub_p9_O86tpxZDN5n-Xb013EQ6DYyEaxxDGgDTLGGz2ri9xLHl7oE" alt="Stoneware bud vase and pouring jug" class="w-full h-full object-cover">
+                <div class="absolute inset-x-0 bottom-0 px-6 py-4 flex items-baseline justify-between gap-3" style="background-color: #c8461e;">
+                  <span class="text-canvas-white font-extrabold text-[1.9rem] leading-none" style="font-family: &#39;Big Shoulders Display&#39;, sans-serif;">Home decor</span>
+                  <span class="font-body text-[0.95rem] font-semibold text-canvas-white tabular-nums shrink-0">3 products</span>
+                </div>
+              </div>
+            </div>
+            <div class="w-[calc(100%+12px)] -ms-1.5 h-3 bg-night-ink rounded-plinth" aria-hidden="true"></div>
+          </a>
+
+        </div>
+      </section>
+
+      <!-- 3. BANNER -->
+      <section aria-label="Seconds mugs">
+        <div class="rounded-t-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-[3fr_1fr] min-h-[300px]">
+          <!-- Left 3/4: Solid #c8461e -->
+          <div class="p-10 flex flex-col justify-between items-start gap-6" style="background-color: #c8461e;">
+            <h2 class="text-canvas-white font-extrabold text-[3.5rem] leading-none max-w-[740px]" style="font-family: &#39;Big Shoulders Display&#39;, sans-serif;">
+              Small glaze flaw, lower price. Our seconds mugs are on the shelf.
+            </h2>
+            <a href="#seconds" class="inline-flex items-center justify-center h-11 px-7 rounded-full border-2 border-canvas-white text-canvas-white hover:bg-canvas-white hover:text-night-ink font-label text-[0.95rem] font-bold transition-colors duration-150">
+              See the seconds
+            </a>
+          </div>
+
+          <!-- Right 1/4: #fbe1d6 with large #c8461e paper bag -->
+          <div class="pt-6 px-6 flex items-end justify-center" style="background-color: #fbe1d6;">
+            <svg viewBox="0 0 180 230" class="w-[180px] h-[230px]" aria-hidden="true">
+              <path d="M62 72V42a28 28 0 0 1 56 0v30" fill="none" stroke="#c99b67" stroke-width="5" stroke-dasharray="7 5" stroke-linecap="round"></path>
+              <polygon points="24,72 140,72 148,230 16,230" fill="#c8461e"></polygon>
+              <polygon points="140,72 162,82 164,230 148,230" fill="#a83a19"></polygon>
+              <polygon points="24,72 140,72 138,86 26,86" fill="#d2613d"></polygon>
+              <polygon points="16,214 148,214 148,230 16,230" fill="#b33e1b"></polygon>
+              <text x="82" y="152" text-anchor="middle" fill="#ffffff" font-family="Big Shoulders Display, sans-serif" font-weight="800" font-size="25">Copper Kettle</text>
+            </svg>
+          </div>
+        </div>
+        <div class="w-[calc(100%+16px)] -ms-2 h-3 bg-night-ink rounded-plinth" aria-hidden="true"></div>
+      </section>
+
+      <!-- 4. TEXT AND IMAGE -->
+      <section id="story" aria-labelledby="clay-to-cup-heading">
+        <div class="rounded-t-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-2">
+          <!-- Left Half: Photo edge to edge -->
+          <div class="h-[480px]">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrADkzhZISI7FQgXKlKje4jbdbzXJ_4Y81pQC7dycrmcesJ9zqI782llf6nFzn0spsCmtyGFQ4y_Oxzvknbzoqs4ah_CTfgP-776WgffXyWJV61R-s-wrOGWxDRZPzrr5HQJ4ZdtoEk5ZImSWLrN7cnXhaIIpJAafBqZGLdKuHWoLLDE91oFGcYt8Oz-Vjkm4OVdWfIQHwNrZWxsDodKl_8h0gBh65j8_zs2TV58KKWV72tD5Ft-WA868q1j" alt="Two potter hands shaping a wet clay bowl on a potter&#39;s wheel" class="w-full h-full object-cover block">
+          </div>
+
+          <!-- Right Half: Solid #fbe1d6 with 48px padding -->
+          <div class="h-[480px] p-12 flex flex-col justify-center gap-5" style="background-color: #fbe1d6;">
+            <h2 id="clay-to-cup-heading" class="font-extrabold text-[3rem] leading-none" style="font-family: &#39;Big Shoulders Display&#39;, sans-serif; color: #b23b0b;">
+              From clay to cup in three weeks
+            </h2>
+            <p class="font-body text-[1.1rem] text-night-ink leading-relaxed">
+              We throw in small batches, so a mug you buy today was clay three weeks ago.
+            </p>
+            <p class="font-body text-[1.1rem] text-night-ink leading-relaxed">
+              Each piece dries slowly and is fired once. Then we glaze it and fire it again, in the one gas kiln we light every Thursday.
+            </p>
+          </div>
+        </div>
+        <div class="w-[calc(100%+16px)] -ms-2 h-3 bg-night-ink rounded-plinth" aria-hidden="true"></div>
+      </section>
+
+      <!-- 5. FAQ -->
+      <section id="faq" aria-labelledby="faq-heading" class="flex flex-col">
+        <div class="grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-6 items-stretch">
+          <!-- Left 1/3: Solid #c8461e -->
+          <div class="flex flex-col">
+            <div class="flex-1 rounded-t-2xl p-9 flex flex-col justify-between gap-8" style="background-color: #c8461e;">
+              <h2 id="faq-heading" class="text-canvas-white font-extrabold text-[3.2rem] leading-none" style="font-family: &#39;Big Shoulders Display&#39;, sans-serif;">
+                Questions we hear a lot
+              </h2>
+              <svg width="210" height="116" viewBox="0 0 210 116" fill="none" aria-hidden="true">
+                <!-- Mug line drawing -->
+                <rect x="14" y="28" width="64" height="74" rx="8" stroke="#ffffff" stroke-width="2.5"></rect>
+                <path d="M78 44h16a14 14 0 0 1 0 28H78" stroke="#ffffff" stroke-width="2.5"></path>
+                <path d="M14 48h64" stroke="#ffffff" stroke-width="2" stroke-dasharray="5 4"></path>
+                <!-- Bowl line drawing -->
+                <path d="M114 62h84c0 24-16 40-42 40s-42-16-42-40z" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"></path>
+                <line x1="138" y1="102" x2="174" y2="102" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"></line>
+              </svg>
+            </div>
+            <div class="w-[calc(100%+12px)] -ms-1.5 h-3 bg-night-ink rounded-plinth" aria-hidden="true"></div>
+          </div>
+
+          <!-- Right 2/3: White panel with 5 questions -->
+          <div class="flex flex-col">
+            <div class="flex-1 bg-canvas-white rounded-t-2xl border border-b-0 border-kerb-line divide-y divide-kerb-line flex flex-col justify-center">
+              <!-- Q1 (Open) -->
+              <div class="px-8 py-5 flex flex-col gap-3">
+                <div class="flex items-center justify-between gap-4">
+                  <span class="font-title text-[1.12rem] font-bold text-night-ink">Can I put these in the dishwasher?</span>
+                  <button type="button" aria-expanded="true" aria-label="Collapse Can I put these in the dishwasher?" class="w-10 h-10 rounded-full border-2 border-night-ink text-night-ink inline-flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">remove</span>
+                  </button>
+                </div>
+                <p class="font-body text-[1rem] text-dusk-ink leading-relaxed max-w-[600px]">
+                  Yes. Everything is dishwasher safe and made to be used every day.
+                </p>
+              </div>
+
+              <!-- Q2 -->
+              <div class="min-h-[72px] px-8 py-4 flex items-center justify-between gap-4">
+                <span class="font-title text-[1.12rem] font-bold text-night-ink">What are seconds?</span>
+                <button type="button" aria-expanded="false" aria-label="Expand What are seconds?" class="w-10 h-10 rounded-full border-2 border-night-ink text-night-ink inline-flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+                </button>
+              </div>
+
+              <!-- Q3 -->
+              <div class="min-h-[72px] px-8 py-4 flex items-center justify-between gap-4">
+                <span class="font-title text-[1.12rem] font-bold text-night-ink">Why does my mug look a little different from the photo?</span>
+                <button type="button" aria-expanded="false" aria-label="Expand Why does my mug look a little different from the photo?" class="w-10 h-10 rounded-full border-2 border-night-ink text-night-ink inline-flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+                </button>
+              </div>
+
+              <!-- Q4 -->
+              <div class="min-h-[72px] px-8 py-4 flex items-center justify-between gap-4">
+                <span class="font-title text-[1.12rem] font-bold text-night-ink">When do new pieces arrive?</span>
+                <button type="button" aria-expanded="false" aria-label="Expand When do new pieces arrive?" class="w-10 h-10 rounded-full border-2 border-night-ink text-night-ink inline-flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+                </button>
+              </div>
+
+              <!-- Q5 -->
+              <div class="min-h-[72px] px-8 py-4 flex items-center justify-between gap-4">
+                <span class="font-title text-[1.12rem] font-bold text-night-ink">How much is shipping?</span>
+                <button type="button" aria-expanded="false" aria-label="Expand How much is shipping?" class="w-10 h-10 rounded-full border-2 border-night-ink text-night-ink inline-flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+                </button>
+              </div>
+            </div>
+            <div class="w-[calc(100%+12px)] -ms-1.5 h-3 bg-night-ink rounded-plinth" aria-hidden="true"></div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- 6. Footer -->
+  <footer class="bg-night-ink border-t border-ink-rule text-ink-haze px-4 sm:px-gutter py-7 mt-auto">
+    <div class="max-w-[1240px] mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <p class="font-body text-[0.9rem] text-ink-haze">
+        CommerceHub is a portfolio demo. Payments run in Stripe test mode, and demo data resets every night.
+      </p>
+    </div>
+  </footer>
+
+
+
+</body></html>

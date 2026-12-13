@@ -1,0 +1,308 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Set a new password — CommerceHub</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'awning-cobalt': '#2234c9',
+        'awning-cobalt-deep': '#1a2aa8',
+        'awning-stripe': '#2b3fd8',
+        'awning-mist': '#dfe3ff',
+        'marigold': '#ffc531',
+        'marigold-deep': '#f5b80f',
+        'pavement': '#eef0f5',
+        'pavement-deep': '#e1e4ee',
+        'canvas-white': '#ffffff',
+        'kerb-line': '#d3d6e3',
+        'night-ink': '#1b1a3a',
+        'dusk-ink': '#5a5878',
+        'ink-raised': '#2a2852',
+        'ink-line': '#4a4878',
+        'ink-mist': '#c9cbe0',
+        'ink-haze': '#a9abc6',
+        'ink-light': '#e4e5f2',
+        'ink-rule': '#34325e',
+        'error-brick': '#b42318',
+      },
+      borderRadius: {
+        'plinth': '4px',
+        'tag': '6px',
+        'fascia': '8px',
+        'well': '14px',
+        'panel': '20px',
+        'full': '999px',
+      },
+      spacing: {
+        'hairline': '4px',
+        'tight': '8px',
+        'street': '12px',
+        'gutter': '28px',
+        'grid': '22px',
+        'section': '112px',
+      },
+      fontFamily: {
+        'display': ['"Anybody"', 'sans-serif'],
+        'headline': ['"Anybody"', 'sans-serif'],
+        'title': ['"Familjen Grotesk"', 'sans-serif'],
+        'body': ['"Familjen Grotesk"', 'sans-serif'],
+        'label': ['"Familjen Grotesk"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['4.4rem', { lineHeight: '0.9', letterSpacing: '-0.035em', fontWeight: '880' }],
+        'headline': ['3.3rem', { lineHeight: '0.95', letterSpacing: '-0.03em', fontWeight: '850' }],
+        'title': ['1.05rem', { lineHeight: '1.3', fontWeight: '600' }],
+        'body': ['17px', { lineHeight: '1.55', fontWeight: '400' }],
+        'label': ['0.98rem', { lineHeight: '1', fontWeight: '700' }],
+        'display-arabic': ['4.1rem', { lineHeight: '1.2', letterSpacing: '0', fontWeight: '400' }],
+        'headline-arabic': ['3rem', { lineHeight: '1.25', letterSpacing: '0', fontWeight: '400' }],
+        'body-arabic': ['17px', { lineHeight: '1.75', letterSpacing: '0', fontWeight: '400' }],
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@100..125,800..900&amp;family=Big+Shoulders+Display:wght@800&amp;family=Courier+Prime:wght@700&amp;family=Familjen+Grotesk:wght@400;600;700&amp;family=Fredoka:wght@600;700&amp;family=Silkscreen:wght@700&amp;family=Young+Serif&amp;family=Zilla+Slab:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-pavement text-night-ink font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- 1. Slim Header (64px, #1a2aa8, logo + EN / عربي only) -->
+  <header class="sticky top-0 z-30 h-16 bg-awning-cobalt-deep text-canvas-white px-4 sm:px-gutter flex items-center">
+    <div class="w-full max-w-[1240px] mx-auto flex items-center justify-between gap-4 min-w-0">
+      <a href="#top" class="inline-flex items-center gap-2.5 text-canvas-white focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-marigold rounded-tag shrink-0">
+        <svg width="24" height="26" viewBox="0 0 24 26" fill="none" aria-hidden="true">
+          <path d="M7.5 8V6a4.5 4.5 0 0 1 9 0v2" stroke="#ffc531" stroke-width="2.5" stroke-linecap="round"></path>
+          <rect x="2.5" y="8" width="19" height="15.5" rx="3" fill="#ffffff"></rect>
+          <rect x="8.5" y="12" width="7" height="2.4" rx="1.2" fill="#1a2aa8"></rect>
+        </svg>
+        <span class="font-display text-[1.28rem] font-extrabold" style="font-variation-settings: &#39;wdth&#39; 120;">CommerceHub</span>
+      </a>
+
+      <a href="#ar" class="font-body text-[0.9rem] font-semibold text-awning-mist hover:text-canvas-white rounded-tag">EN / <span lang="ar">عربي</span></a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="top" class="flex-1 px-4 sm:px-gutter py-12">
+    <div class="max-w-[1240px] mx-auto flex flex-col gap-14">
+
+      <!-- 2. Heading -->
+      <section aria-labelledby="new-password-heading" class="flex flex-col gap-2">
+        <h1 id="new-password-heading" class="font-display text-[2.8rem] sm:text-headline lg:text-display text-night-ink leading-none" style="font-variation-settings: &#39;wdth&#39; 122;">
+          Set a new password
+        </h1>
+        <p class="font-body text-[1.12rem] text-dusk-ink">
+          Almost there. Choose a password you don&#39;t use anywhere else.
+        </p>
+      </section>
+
+      <!-- 3. Two Columns of Equal Height -->
+      <section aria-label="New password form and steps" class="grid grid-cols-1 lg:grid-cols-[600px_1fr] gap-14 items-stretch">
+
+        <!-- LEFT (600px): White Card -->
+        <div class="flex flex-col">
+          <div class="flex-1 bg-canvas-white rounded-t-2xl p-10 flex flex-col justify-between gap-7">
+            <div class="flex flex-col gap-6">
+              <h2 class="font-display text-[2rem] font-extrabold text-night-ink leading-none" style="font-variation-settings: &#39;wdth&#39; 120;">
+                Your new password
+              </h2>
+
+              <!-- Account strip -->
+              <div class="bg-pavement px-4 py-3.5 flex items-center gap-3" style="border-radius: 10px;">
+                <span class="material-symbols-outlined text-[22px] text-dusk-ink shrink-0" aria-hidden="true">person</span>
+                <p class="font-body text-[0.98rem] text-night-ink">
+                  For the account <strong class="font-bold">mona.hassan@example.com</strong>
+                </p>
+              </div>
+
+              <!-- New password field -->
+              <form action="../sign-in/SignIn.html" class="flex flex-col gap-5">
+                <div class="flex flex-col gap-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <label for="new-password" class="font-label text-[0.98rem] font-bold text-night-ink">New password</label>
+                    <button type="button" class="font-body text-[0.9rem] font-bold text-awning-cobalt hover:text-night-ink">Show</button>
+                  </div>
+                  <input id="new-password" type="password" value="••••••••••••••" class="w-full h-14 px-4 bg-canvas-white border-[1.5px] border-dusk-ink text-night-ink font-body text-[1.1rem] tracking-widest focus:border-awning-cobalt focus:ring-0" style="border-radius: 10px;">
+                  <div class="flex items-center gap-2 pt-1">
+                    <span class="w-5 h-5 rounded-full bg-night-ink text-canvas-white inline-flex items-center justify-center shrink-0">
+                      <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check</span>
+                    </span>
+                    <span class="font-body text-[0.92rem] font-semibold text-night-ink">At least 8 characters</span>
+                  </div>
+                </div>
+
+                <button type="submit" class="w-full h-14 rounded-full bg-marigold text-night-ink hover:bg-marigold-warm font-label text-[1rem] font-bold transition-colors duration-150">
+                  Save new password
+                </button>
+              </form>
+            </div>
+
+            <div class="border-t border-kerb-line pt-6 flex items-center justify-between gap-3">
+              <span class="font-body text-[0.95rem] text-dusk-ink">Remembered your password?</span>
+              <a href="../sign-in/SignIn.html" class="font-body text-[0.95rem] font-bold text-awning-cobalt underline underline-offset-4 hover:text-night-ink">
+                Back to sign in
+              </a>
+            </div>
+          </div>
+          <div class="w-[calc(100%+16px)] -ms-2 h-3 bg-night-ink rounded-plinth" aria-hidden="true"></div>
+        </div>
+
+        <!-- RIGHT (584px): Solid #dfe3ff Panel -->
+        <div class="flex flex-col">
+          <div class="flex-1 bg-awning-mist rounded-t-2xl p-10 flex flex-col justify-between gap-8">
+            <div class="flex flex-col gap-7">
+              <h2 class="font-display text-[2rem] font-extrabold text-night-ink leading-none" style="font-variation-settings: &#39;wdth&#39; 120;">
+                How password reset works
+              </h2>
+
+              <!-- 3 Steps joined by a 2px #1b1a3a line -->
+              <div class="relative flex flex-col gap-7">
+                <div class="absolute start-7 top-7 bottom-7 w-0.5 bg-night-ink" aria-hidden="true"></div>
+
+                <!-- Step 1 (done) -->
+                <div class="relative flex items-start gap-5">
+                  <div class="w-14 h-14 rounded-full bg-night-ink text-canvas-white flex items-center justify-center shrink-0 z-10">
+                    <span class="material-symbols-outlined text-[26px]" aria-hidden="true">check</span>
+                  </div>
+                  <div class="flex flex-col gap-1 pt-1">
+                    <h3 class="font-title text-[1.15rem] font-bold text-night-ink">Enter your email</h3>
+                    <p class="font-body text-[0.95rem] text-dusk-ink leading-snug">
+                      Use the address you signed up with as a shopper or vendor.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Step 2 (done) -->
+                <div class="relative flex items-start gap-5">
+                  <div class="w-14 h-14 rounded-full bg-night-ink text-canvas-white flex items-center justify-center shrink-0 z-10">
+                    <span class="material-symbols-outlined text-[26px]" aria-hidden="true">check</span>
+                  </div>
+                  <div class="flex flex-col gap-1 pt-1">
+                    <h3 class="font-title text-[1.15rem] font-bold text-night-ink">Open the reset link</h3>
+                    <p class="font-body text-[0.95rem] text-dusk-ink leading-snug">
+                      The link stays valid for 30 minutes and works once.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Step 3 (current) -->
+                <div class="relative flex items-start gap-5">
+                  <div class="w-14 h-14 rounded-full bg-canvas-white border-[3px] border-night-ink text-night-ink flex items-center justify-center shrink-0 z-10">
+                    <span class="font-display text-[1.45rem] font-extrabold leading-none" style="font-variation-settings: &#39;wdth&#39; 125;">3</span>
+                  </div>
+                  <div class="flex flex-col gap-1 pt-1">
+                    <h3 class="font-title text-[1.15rem] font-bold text-night-ink">Set a new password</h3>
+                    <p class="font-body text-[0.95rem] text-dusk-ink leading-snug text-balance">
+                      Your saved bags and store settings stay right where you left them.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tip Strip -->
+            <div class="bg-canvas-white rounded-xl p-4 flex items-center gap-3.5">
+              <span class="material-symbols-outlined text-[24px] text-night-ink shrink-0" aria-hidden="true">lightbulb</span>
+              <p class="font-body text-[0.92rem] text-night-ink leading-snug text-balance">
+                Three or four unrelated words are easy to remember and hard to guess.
+              </p>
+            </div>
+          </div>
+          <div class="w-[calc(100%+16px)] -ms-2 h-3 bg-night-ink rounded-plinth" aria-hidden="true"></div>
+        </div>
+
+      </section>
+
+      <!-- 4. The Street (6 shopfronts, 260px tall, one long 12px #1b1a3a bar) -->
+      <section aria-label="Stores on CommerceHub" class="flex flex-col">
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+
+          <!-- 1. Northwind Knits -->
+          <a href="#northwind-knits" class="h-[260px] flex flex-col">
+            <div class="h-12 rounded-t-2xl px-3 flex items-center justify-center shrink-0" style="background-color: #0f766e;">
+              <span class="text-canvas-white text-[1.05rem] font-bold leading-none truncate" style="font-family: &#39;Zilla Slab&#39;, serif;">Northwind Knits</span>
+            </div>
+            <div class="flex-1 border-x-[8px] overflow-hidden" style="background-color: #d5ece8; border-color: #0f766e;">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAn15ZXaPWz1orIvq6aPhm67SlxMRleJc80VoYBty4ZP77_mMi86gG0Lnk3TuwhYafOyRnItSINVM97gxYjVnrsZCfwOCiI2Q5J5OzGh9Rbj2uhefaGOL6l-_X-SEBzx3A6BaGHrIE3uHHk3VdQXH7vJkYuOH3ZO_C__TzLNGfGDMuE_bJHPTnR2A3znCekQLbX44zl6ADl3oG0UVjZdofC93uwdLenqt3PzcWQtAeQM3Tt0I_ri9cJ4_8kXA" alt="Folded wool sweaters" class="w-full h-full object-cover">
+            </div>
+          </a>
+
+          <!-- 2. Salt Lane Tea -->
+          <a href="#salt-lane-tea" class="h-[260px] flex flex-col">
+            <div class="h-12 rounded-t-2xl px-3 flex items-center justify-center shrink-0" style="background-color: #c9e4ca;">
+              <span class="text-[1.05rem] font-normal leading-none truncate" style="color: #1c3b22; font-family: &#39;Young Serif&#39;, serif;">Salt Lane Tea</span>
+            </div>
+            <div class="flex-1 border-x-[8px] overflow-hidden" style="background-color: #e8f3e8; border-color: #c9e4ca;">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA1bDD-FmPkKSFY5FkLQvwNcNoFl86ZEL-NvMjk_0MMYVvBeoJWyvVOFN0wvrbCs_6cqaPHsw_ydBgCq3jS3HfnqkE_NpNDYuk1TKeaXqiXaZqrIHTHbsxwqe1X3knrJO6pzAMODzfp3JBhrXl0OcIEhTUaVV3nQOGKNormkhmoAQIKkjR1tyaojg6VIVssgan6Ag__7Dz_GN4PqU3pRaTPfjiz4JAB0WSbrYyKM5dsoqKmzgMA" alt="Cast-iron teapot" class="w-full h-full object-cover">
+            </div>
+          </a>
+
+          <!-- 3. Copper Kettle -->
+          <a href="../storefront-sections/code.html" class="h-[260px] flex flex-col">
+            <div class="h-12 rounded-t-2xl px-3 flex items-center justify-center shrink-0" style="background-color: #c8461e;">
+              <span class="text-canvas-white text-[1.35rem] font-extrabold leading-none tracking-wide truncate" style="font-family: &#39;Big Shoulders Display&#39;, sans-serif;">Copper Kettle</span>
+            </div>
+            <div class="flex-1 border-x-[8px] overflow-hidden" style="background-color: #fbe1d6; border-color: #c8461e;">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDt6bvwOtM61AodomXlVMYE6d77Y7EiDJlS1hx21pdvWLJYAIQ8kM4j9JJ5WIYW17QEmxr4gKiyENLRTzaRdQB_dRdZBv0nbzcxCnCawsAaE9eQUEUQuPZYL5u9wfpYn0urEDnkdzO8kZeWhVl76TlcK_-SjIcyYMWdlxYN0YF6PbKxPxSY_Aei8VPtoYtL97WzPg7OqBOo2mSGD2hTV76Q0lDN61FV8QsBRf8RQ4U6kuyTB0-FgtyPQ6VG" alt="Speckled stoneware mugs" class="w-full h-full object-cover">
+            </div>
+          </a>
+
+          <!-- 4. Paper & Pine -->
+          <a href="#paper-and-pine" class="h-[260px] flex flex-col">
+            <div class="h-12 rounded-t-2xl px-3 flex items-center justify-center shrink-0" style="background-color: #2e3a59;">
+              <span class="text-canvas-white text-[1rem] font-bold leading-none truncate" style="font-family: &#39;Courier Prime&#39;, monospace;">Paper &amp; Pine</span>
+            </div>
+            <div class="flex-1 border-x-[8px] overflow-hidden" style="background-color: #e0e4ef; border-color: #2e3a59;">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBOuMTuofvwNSC2S2_PQUtdBzVxtDqljNytdYnpLDNoj3xvOwSf5KuUJGJicg5uTZ4Lr0QkaRZ8tt8RS-d1EcXR-RNQdb1w1rkCWAakNHWVqQwCIklGSCgZhy2dtCDrp8uXXudFYc3Bh6tX90VM4_y5yhBSbkl-pXIZyEI1GBUCZ4Q2oyElQeUhBSVNz2gTlf_p6bBtkozeB6mavTmroFNhZT97milwmxZHYGPYSVZGxYtXQwQTeHvUthdCe0zz0g" alt="Linen-bound notebooks" class="w-full h-full object-cover">
+            </div>
+          </a>
+
+          <!-- 5. Byte Bazaar -->
+          <a href="#byte-bazaar" class="h-[260px] flex flex-col">
+            <div class="h-12 rounded-t-2xl px-3 flex items-center justify-center shrink-0" style="background-color: #7c3aed;">
+              <span class="text-canvas-white text-[0.88rem] font-bold leading-none truncate" style="font-family: &#39;Silkscreen&#39;, monospace;">Byte Bazaar</span>
+            </div>
+            <div class="flex-1 border-x-[8px] overflow-hidden" style="background-color: #ece3fd; border-color: #7c3aed;">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDJkwvhf7sWabgrE3YIZTTNvqWKYXm6BpmgJbWgCKpeFN3QukiBEzBOT8L6vmOFDv-zSmaYKBMz2aQtcUgguSk3_JcsQ51wzW-3IUJMC10pFXUS01DTOyUSanFpgOEpKN3zA9wJ3KL7MAN1okqPyJdiG3vAxRI25TMwVBevVQbnEqugnbcptCWNAyesSjaUuCYq0tL-SgQIrrVGieHlTl_Y9QLAcf_FrOCGHnXe_CB3Eb1ODZp4" alt="Compact mechanical keyboard" class="w-full h-full object-cover">
+            </div>
+          </a>
+
+          <!-- 6. Moss & Mortar -->
+          <a href="#moss-and-mortar" class="h-[260px] flex flex-col">
+            <div class="h-12 rounded-t-2xl px-3 flex items-center justify-center shrink-0" style="background-color: #f4b6c2;">
+              <span class="text-[1.05rem] font-bold leading-none truncate" style="color: #4a1b28; font-family: &#39;Fredoka&#39;, sans-serif;">Moss &amp; Mortar</span>
+            </div>
+            <div class="flex-1 border-x-[8px] overflow-hidden" style="background-color: #fbe4e9; border-color: #f4b6c2;">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA_XJTK2kevoI0i6b6J5FvjJVUGmLcWEYylThVGl6pzuBpzyoQtKdHwA9bOj2SiDQfMGzhjnbki1RR9B3GPKng_BSca1Z-CNA9QLZwSWNPj8vJeKzXSlY_gv4zWy1sdW25Fqp6hqmZg6EpXtOYsiOzHFYPdrafGu4tAWLwIVx57d4PetGDRcr_ic0iUwAlfSMqlVULIJMBiUKuKt9tUZZtSxLVYX_aj-LIibDGMcUWSosPLEWsswWWkGe5S" alt="Plants in clay pots" class="w-full h-full object-cover">
+            </div>
+          </a>
+
+        </div>
+        <div class="w-[calc(100%+16px)] -ms-2 h-3 bg-night-ink rounded-plinth" aria-hidden="true"></div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- 5. Footer -->
+  <footer class="bg-night-ink border-t border-ink-rule text-ink-haze px-4 sm:px-gutter py-7 mt-auto">
+    <div class="max-w-[1240px] mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <p class="font-body text-[0.9rem] text-ink-haze">
+        CommerceHub is a portfolio demo. Payments run in Stripe test mode, and demo data resets every night.
+      </p>
+    </div>
+  </footer>
+
+
+
+</body></html>

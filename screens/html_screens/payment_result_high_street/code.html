@@ -1,0 +1,339 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order confirmed — Copper Kettle — CommerceHub</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'awning-cobalt': '#2234c9',
+        'awning-cobalt-deep': '#1a2aa8',
+        'awning-stripe': '#2b3fd8',
+        'awning-mist': '#dfe3ff',
+        'marigold': '#ffc531',
+        'marigold-deep': '#f5b80f',
+        'pavement': '#eef0f5',
+        'pavement-deep': '#e1e4ee',
+        'canvas-white': '#ffffff',
+        'kerb-line': '#d3d6e3',
+        'night-ink': '#1b1a3a',
+        'dusk-ink': '#5a5878',
+        'ink-raised': '#2a2852',
+        'ink-line': '#4a4878',
+        'ink-mist': '#c9cbe0',
+        'ink-haze': '#a9abc6',
+        'ink-light': '#e4e5f2',
+        'ink-rule': '#34325e',
+        'error-brick': '#b42318',
+      },
+      borderRadius: {
+        'plinth': '4px',
+        'tag': '6px',
+        'fascia': '8px',
+        'well': '14px',
+        'panel': '20px',
+        'full': '999px',
+      },
+      spacing: {
+        'hairline': '4px',
+        'tight': '8px',
+        'street': '12px',
+        'gutter': '28px',
+        'grid': '22px',
+        'section': '112px',
+      },
+      fontFamily: {
+        'display': ['"Anybody"', 'sans-serif'],
+        'headline': ['"Anybody"', 'sans-serif'],
+        'title': ['"Familjen Grotesk"', 'sans-serif'],
+        'body': ['"Familjen Grotesk"', 'sans-serif'],
+        'label': ['"Familjen Grotesk"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['4.4rem', { lineHeight: '0.9', letterSpacing: '-0.035em', fontWeight: '880' }],
+        'headline': ['3.3rem', { lineHeight: '0.95', letterSpacing: '-0.03em', fontWeight: '850' }],
+        'title': ['1.05rem', { lineHeight: '1.3', fontWeight: '600' }],
+        'body': ['17px', { lineHeight: '1.55', fontWeight: '400' }],
+        'label': ['0.98rem', { lineHeight: '1', fontWeight: '700' }],
+        'display-arabic': ['4.1rem', { lineHeight: '1.2', letterSpacing: '0', fontWeight: '400' }],
+        'headline-arabic': ['3rem', { lineHeight: '1.25', letterSpacing: '0', fontWeight: '400' }],
+        'body-arabic': ['17px', { lineHeight: '1.75', letterSpacing: '0', fontWeight: '400' }],
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@100..125,800..900&amp;family=Big+Shoulders+Display:wght@800&amp;family=Familjen+Grotesk:wght@400;600;700&amp;family=Young+Serif&amp;family=Zilla+Slab:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .awning-stripes {
+      background-image: repeating-linear-gradient(90deg, #2234c9 0 48px, #2b3fd8 48px 96px);
+    }
+    .awning-scallop {
+      height: 22px;
+      background-image:
+        radial-gradient(circle at 24px 0, #2234c9 24px, transparent 24.5px),
+        radial-gradient(circle at 72px 0, #2b3fd8 24px, transparent 24.5px);
+      background-size: 96px 24px;
+      background-repeat: repeat-x;
+    }
+  </style>
+</head>
+<body class="bg-pavement text-night-ink font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Header (Account, cart count 3) -->
+  <header class="sticky top-0 z-30 h-16 bg-awning-cobalt-deep text-canvas-white px-4 sm:px-gutter flex items-center">
+    <div class="w-full max-w-[1240px] mx-auto flex items-center justify-between gap-4 min-w-0">
+      <div class="flex items-center gap-8 min-w-0">
+        <a href="#street" class="inline-flex items-center gap-2.5 text-canvas-white focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-[3px] focus-visible:outline-marigold rounded-tag shrink-0">
+          <svg width="24" height="26" viewBox="0 0 24 26" fill="none" aria-hidden="true">
+            <path d="M7.5 8V6a4.5 4.5 0 0 1 9 0v2" stroke="#ffc531" stroke-width="2.5" stroke-linecap="round"></path>
+            <rect x="2.5" y="8" width="19" height="15.5" rx="3" fill="#ffffff"></rect>
+            <rect x="8.5" y="12" width="7" height="2.4" rx="1.2" fill="#1a2aa8"></rect>
+          </svg>
+          <span class="font-display text-[1.28rem] font-extrabold" style="font-variation-settings: &#39;wdth&#39; 120;">CommerceHub</span>
+        </a>
+        <nav aria-label="Primary" class="hidden lg:flex items-center gap-6">
+          <a href="#featured" class="font-body text-[0.95rem] font-semibold text-canvas-white py-1 border-b-2 border-transparent hover:border-canvas-white transition-colors duration-150">Featured</a>
+          <a href="#stores" class="font-body text-[0.95rem] font-semibold text-canvas-white py-1 border-b-2 border-transparent hover:border-canvas-white transition-colors duration-150">Stores</a>
+          <a href="#sell" class="font-body text-[0.95rem] font-semibold text-canvas-white py-1 border-b-2 border-transparent hover:border-canvas-white transition-colors duration-150">Sell on CommerceHub</a>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-5 shrink-0">
+        <a href="#ar" class="font-body text-[0.9rem] font-semibold text-awning-mist hover:text-canvas-white rounded-tag">EN / <span lang="ar">عربي</span></a>
+        <a href="#account" class="hidden sm:inline-flex font-body text-[0.95rem] font-semibold text-canvas-white py-1 border-b-2 border-transparent hover:border-canvas-white transition-colors duration-150">Account</a>
+        <a href="../cart-street/code.html" class="inline-flex items-center gap-2 font-body text-[0.95rem] font-semibold text-canvas-white py-1 border-b-2 border-transparent hover:border-canvas-white transition-colors duration-150 shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_bag</span>
+          <span>Cart</span>
+          <span class="inline-flex items-center justify-center h-6 px-2 rounded-full bg-marigold text-night-ink font-label text-[0.8rem] tabular-nums">3</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1. Taller Awning, full page width -->
+  <section aria-label="Order confirmation banner" class="w-full">
+    <div class="awning-stripes px-4 sm:px-gutter py-12 text-canvas-white">
+      <div class="max-w-[1240px] mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+        <div class="flex flex-col gap-4 max-w-[660px]">
+          <div class="w-16 h-16 rounded-full bg-marigold text-night-ink inline-flex items-center justify-center" aria-hidden="true">
+            <span class="material-symbols-outlined text-[36px]">check</span>
+          </div>
+          <h1 class="font-display text-[2.8rem] sm:text-headline lg:text-display text-canvas-white leading-none" style="font-variation-settings: &#39;wdth&#39; 122;" data-design-text-token="display">
+            Your order is confirmed
+          </h1>
+          <p class="font-body text-[1.15rem] text-canvas-white">
+            Copper Kettle has your order and will get it ready to ship.
+          </p>
+        </div>
+
+        <div class="flex flex-col items-center shrink-0">
+          <svg viewBox="0 0 180 220" class="w-[172px] h-[210px]" aria-hidden="true">
+            <rect x="34" y="34" width="44" height="44" rx="8" fill="#ffffff" stroke="#1b1a3a" stroke-width="2.5"></rect>
+            <path d="M78 44h10a7 7 0 0 1 0 14H78" fill="none" stroke="#1b1a3a" stroke-width="2.5"></path>
+            <ellipse cx="114" cy="50" rx="30" ry="14" fill="#d2613d" stroke="#1b1a3a" stroke-width="2.5"></ellipse>
+            <path d="M62 64V34a28 28 0 0 1 56 0v30" fill="none" stroke="#c99b67" stroke-width="5" stroke-dasharray="7 5" stroke-linecap="round"></path>
+            <polygon points="24,64 140,64 148,210 16,210" fill="#c8461e"></polygon>
+            <polygon points="140,64 162,74 164,210 148,210" fill="#a83a19"></polygon>
+            <polygon points="24,64 140,64 138,78 26,78" fill="#d2613d"></polygon>
+            <polygon points="16,196 148,196 148,210 16,210" fill="#b33e1b"></polygon>
+            <text x="82" y="136" text-anchor="middle" fill="#ffffff" font-family="Big Shoulders Display, sans-serif" font-weight="800" font-size="25">COPPER KETTLE</text>
+            <text x="82" y="160" text-anchor="middle" fill="#ffffff" font-family="Familjen Grotesk, sans-serif" font-weight="400" font-size="14">3 items</text>
+          </svg>
+          <div class="w-[200px] h-3 bg-night-ink rounded-plinth" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+    <div class="awning-scallop w-full" aria-hidden="true"></div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="flex-1 px-4 sm:px-gutter py-12">
+    <div class="max-w-[1240px] mx-auto flex flex-col gap-14">
+
+      <!-- 2. Facts Band (#1b1a3a panel) -->
+      <section aria-label="Order summary facts" class="bg-night-ink text-canvas-white rounded-2xl p-6 sm:p-8">
+        <dl class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+          <div class="flex flex-col gap-1">
+            <dt class="font-body text-[0.9rem] text-ink-haze">Order number</dt>
+            <dd class="font-display text-[1.75rem] leading-none font-extrabold text-canvas-white tabular-nums" style="font-variation-settings: &#39;wdth&#39; 120;">CH-000123</dd>
+          </div>
+          <div class="flex flex-col gap-1">
+            <dt class="font-body text-[0.9rem] text-ink-haze">Date</dt>
+            <dd class="font-display text-[1.75rem] leading-none font-extrabold text-canvas-white" style="font-variation-settings: &#39;wdth&#39; 120;">Dec 12, 2026</dd>
+          </div>
+          <div class="flex flex-col gap-1">
+            <dt class="font-body text-[0.9rem] text-ink-haze">Payment</dt>
+            <dd class="font-display text-[1.75rem] leading-none font-extrabold text-marigold" style="font-variation-settings: &#39;wdth&#39; 120;">Paid</dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- 3. Two Columns of equal height, white panels on #1b1a3a bars -->
+      <section aria-label="Order items and receipt" class="grid grid-cols-1 lg:grid-cols-[760px_1fr] gap-6 items-stretch">
+        <!-- Left 760px: What you bought -->
+        <div class="flex flex-col">
+          <div class="flex-1 bg-canvas-white rounded-t-2xl p-6 sm:p-8 flex flex-col justify-between gap-6">
+            <div>
+              <h2 class="font-display text-[1.75rem] leading-none text-night-ink font-extrabold pb-6" style="font-variation-settings: &#39;wdth&#39; 120;">
+                What you bought
+              </h2>
+              <div class="divide-y divide-kerb-line border-b border-kerb-line">
+                <div class="pb-5 flex items-center gap-5">
+                  <div class="p-2 rounded-well shrink-0" style="background-color: #fbe1d6;">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrCVj7osR0hDgpaZx4HKgSsOeN9T0e1FXoEFyA5PsdIoEBuqs3mMy_CRtTHVTko6Wz4Og9QWPr7D3PfhQr_RvajJMI2V4y8cu9VIMpXhDfZLuYYry8p9jURIHhkvQms4EJ5060Tw49FF7ZrPijBaRckt5IpcTWOiDApFtZ4YRpFCVSGXTMjb-c9GPVp0faLirCQtHkpTq3UT_MLzXLqelfh9lAE0AlVl05zdkgrpvrRDSa6KHJUjUvzpQrtY" alt="Speckled stoneware mug" class="w-[104px] h-[104px] rounded-fascia object-cover">
+                  </div>
+                  <div class="flex-1 min-w-0 flex flex-col gap-1">
+                    <h3 class="font-title text-[1.15rem] font-semibold text-night-ink">Speckled stoneware mug</h3>
+                    <p class="font-body text-[0.95rem] text-dusk-ink">350 ml</p>
+                    <p class="font-body text-[0.95rem] text-dusk-ink tabular-nums">2 × $26.00</p>
+                  </div>
+                  <p class="font-title text-[1.2rem] font-bold text-night-ink tabular-nums shrink-0">$52.00</p>
+                </div>
+
+                <div class="py-5 flex items-center gap-5">
+                  <div class="p-2 rounded-well shrink-0" style="background-color: #fbe1d6;">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrCU1XjUBczuGlmixIK7GXyexYAfw9gnJ-BclfpzgoIYMIvrTzYCQBSlicKBQzMqaA2nOIvgi39lPWhHI2haQGXCUvIesdi0AflWWhsL7EBuXi2QS3_XlUqoRHrMyydi8z2yoAeG_II-K_GR1geFodbixcZ5gSSdRTRhjzzIRaqqNzrQVETnplxI7Q9gZRYAy4p6k985CcqAhgdEnmciendsF-IzmFuQS34HZRHWHmzOO8ZpFOcGo2oN" alt="Ramen bowl" class="w-[104px] h-[104px] rounded-fascia object-cover">
+                  </div>
+                  <div class="flex-1 min-w-0 flex flex-col gap-1">
+                    <h3 class="font-title text-[1.15rem] font-semibold text-night-ink">Ramen bowl</h3>
+                    <p class="font-body text-[0.95rem] text-dusk-ink">1 L</p>
+                    <p class="font-body text-[0.95rem] text-dusk-ink tabular-nums">1 × $34.00</p>
+                  </div>
+                  <p class="font-title text-[1.2rem] font-bold text-night-ink tabular-nums shrink-0">$34.00</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3 pt-2">
+              <span class="material-symbols-outlined text-[22px] text-night-ink shrink-0 mt-0.5" aria-hidden="true">location_on</span>
+              <div>
+                <p class="font-body text-[0.95rem] font-bold text-night-ink">Shipping to</p>
+                <p class="font-body text-[0.98rem] text-dusk-ink">Mona Hassan, 12 Harbour Street, Apt 4, Alexandria 21500, Egypt</p>
+              </div>
+            </div>
+          </div>
+          <div class="w-full h-3 bg-night-ink rounded-plinth" aria-hidden="true"></div>
+        </div>
+
+        <!-- Right 440px: Receipt -->
+        <div class="flex flex-col">
+          <div class="flex-1 bg-canvas-white rounded-t-2xl p-6 sm:p-8 flex flex-col justify-between gap-6">
+            <h2 class="font-display text-[1.75rem] leading-none text-night-ink font-extrabold" style="font-variation-settings: &#39;wdth&#39; 120;">
+              Receipt
+            </h2>
+            <dl class="flex flex-col gap-4">
+              <div class="flex items-baseline justify-between gap-4">
+                <dt class="font-body text-[1rem] text-dusk-ink">Subtotal</dt>
+                <dd class="font-body text-[1rem] font-semibold text-night-ink tabular-nums">$86.00</dd>
+              </div>
+              <div class="flex items-baseline justify-between gap-4">
+                <dt class="font-body text-[1rem] text-dusk-ink">Shipping</dt>
+                <dd class="font-body text-[1rem] font-semibold text-night-ink tabular-nums">$15.00</dd>
+              </div>
+              <div class="flex items-baseline justify-between gap-4">
+                <dt class="font-body text-[1rem] text-dusk-ink">Tax (14%)</dt>
+                <dd class="font-body text-[1rem] font-semibold text-night-ink tabular-nums">$12.04</dd>
+              </div>
+              <div class="border-t-2 border-night-ink pt-4 mt-2 flex items-baseline justify-between gap-4">
+                <dt class="font-body text-[1.35rem] font-bold text-night-ink">Total</dt>
+                <dd class="font-body text-[2.25rem] leading-none font-bold text-night-ink tabular-nums">$113.04</dd>
+              </div>
+            </dl>
+          </div>
+          <div class="w-full h-3 bg-night-ink rounded-plinth" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <!-- 4. Still in your cart -->
+      <section aria-labelledby="still-in-cart" class="flex flex-col gap-6">
+        <h2 id="still-in-cart" class="font-display text-[2rem] sm:text-headline text-night-ink leading-none" style="font-variation-settings: &#39;wdth&#39; 120;">
+          Still in your cart
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+          <!-- Northwind Knits -->
+          <article class="flex flex-col">
+            <div class="h-14 rounded-t-2xl px-6 flex items-center justify-between" style="background-color: #0f766e;">
+              <h3 class="text-canvas-white font-bold text-[1.5rem] leading-none" style="font-family: &#39;Zilla Slab&#39;, serif;">Northwind Knits</h3>
+              <span class="font-body text-[0.9rem] text-canvas-white">2 items</span>
+            </div>
+            <div class="flex-1 border-x-[12px] p-5 flex items-center gap-5" style="background-color: #d5ece8; border-color: #0f766e;">
+              <svg viewBox="0 0 96 116" class="w-20 h-24 shrink-0" aria-hidden="true">
+                <path d="M30 34V18a18 18 0 0 1 36 0v16" fill="none" stroke="#0c5e58" stroke-width="5" stroke-linecap="round"></path>
+                <polygon points="14,34 78,34 84,112 8,112" fill="#0f766e"></polygon>
+                <polygon points="78,34 90,40 92,112 84,112" fill="#0b554f"></polygon>
+                <text x="46" y="74" text-anchor="middle" fill="#ffffff" font-family="Zilla Slab, serif" font-weight="700" font-size="11">Northwind</text>
+                <text x="46" y="88" text-anchor="middle" fill="#ffffff" font-family="Zilla Slab, serif" font-weight="700" font-size="11">Knits</text>
+              </svg>
+              <div class="flex items-center gap-3 shrink-0">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAn15ZXaPWz1orIvq6aPhm67SlxMRleJc80VoYBty4ZP77_mMi86gG0Lnk3TuwhYafOyRnItSINVM97gxYjVnrsZCfwOCiI2Q5J5OzGh9Rbj2uhefaGOL6l-_X-SEBzx3A6BaGHrIE3uHHk3VdQXH7vJkYuOH3ZO_C__TzLNGfGDMuE_bJHPTnR2A3znCekQLbX44zl6ADl3oG0UVjZdofC93uwdLenqt3PzcWQtAeQM3Tt0I_ri9cJ4_8kXA" alt="Merino hoodie" class="w-20 h-20 rounded-well object-cover">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDXnkuilMLuJi82zJQq_ML3EmKobI5UnDN7yoKXaAcV52NH4rpk9e0c0UT3S4XcbopSSfa6Y9C3pScu1dI53W-R8IARE8lwKcX4-oQtdsHjSrw_knqADjJNnMWnuyXGWDCq2Yo97KkdYKdg1Bw3gUlLJVEnvaxQGVZuWSe89DLwWdRXhgj8XBQuOtgNYe42BGIjoXHfgDDaPIGbc89Tdruxj6SZje03QyzNE5JvvE6I9EEDaQk90qEjptQ" alt="Ribbed wool beanie" class="w-20 h-20 rounded-well object-cover">
+              </div>
+              <div class="flex-1 text-end">
+                <p class="font-body text-[1.75rem] leading-none font-bold text-night-ink tabular-nums">$92.00</p>
+                <p class="font-body text-[0.82rem] text-dusk-ink pt-1">excl. tax</p>
+              </div>
+            </div>
+            <div class="w-full h-3 bg-night-ink rounded-plinth" aria-hidden="true"></div>
+          </article>
+
+          <!-- Salt Lane Tea -->
+          <article class="flex flex-col">
+            <div class="h-14 rounded-t-2xl px-6 flex items-center justify-between" style="background-color: #c9e4ca;">
+              <h3 class="font-normal text-[1.5rem] leading-none" style="font-family: &#39;Young Serif&#39;, serif; color: #1c3b22;">Salt Lane Tea</h3>
+              <span class="font-body text-[0.9rem]" style="color: #1c3b22;">1 item</span>
+            </div>
+            <div class="flex-1 border-x-[12px] p-5 flex items-center gap-5" style="background-color: #e8f3e8; border-color: #c9e4ca;">
+              <svg viewBox="0 0 96 116" class="w-20 h-24 shrink-0" aria-hidden="true">
+                <path d="M32 36C32 14 60 14 60 36" fill="none" stroke="#1b1a3a" stroke-width="2.5"></path>
+                <polygon points="14,34 78,34 84,112 8,112" fill="#c9e4ca"></polygon>
+                <polygon points="78,34 90,40 92,112 84,112" fill="#aec7af"></polygon>
+                <text x="46" y="74" text-anchor="middle" fill="#1c3b22" font-family="Young Serif, serif" font-weight="400" font-size="11">Salt Lane</text>
+                <text x="46" y="88" text-anchor="middle" fill="#1c3b22" font-family="Young Serif, serif" font-weight="400" font-size="11">Tea</text>
+              </svg>
+              <div class="flex items-center gap-3 shrink-0">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAvvta9VWAyy8jELDlJ5efRwfS8gOrA0zO3B1JJ2r-keTaV8cygI87CWgfywtkofgd3VYGRWhMAB_ttgo9eJ9V-7zHMC7oIaBFbw1EdiKzTTFa9JXNBHhG8jwLcVi6uyKj9_K-JeHbnXJDIo19F0wz61GlPebAEv1ZkAaV78YAXSfSMGzXlGTe1Q2k7C7lyvfeoPfUWA-lKvYLC2hT33jZ0LvPIv40pfa7-06j_d54wgwfTowt0Evfd" alt="Sencha 100 g tin" class="w-20 h-20 rounded-well object-cover">
+              </div>
+              <div class="flex-1 text-end">
+                <p class="font-body text-[1.75rem] leading-none font-bold text-night-ink tabular-nums">$18.00</p>
+                <p class="font-body text-[0.82rem] text-dusk-ink pt-1">excl. tax</p>
+              </div>
+            </div>
+            <div class="w-full h-3 bg-night-ink rounded-plinth" aria-hidden="true"></div>
+          </article>
+        </div>
+
+        <!-- Action buttons -->
+        <div class="flex flex-wrap items-center gap-4 pt-2">
+          <a href="../cart-street/code.html" class="inline-flex items-center justify-center h-12 px-8 rounded-full bg-marigold hover:bg-marigold-deep text-night-ink font-label text-label transition-colors duration-150 active:translate-y-[1px]">
+            <span data-design-text-token="label">Go to cart</span>
+          </a>
+          <a href="#street" class="inline-flex items-center justify-center h-12 px-8 rounded-full border-2 border-night-ink text-night-ink hover:bg-night-ink hover:text-canvas-white font-label text-label transition-colors duration-150">
+            Keep shopping
+          </a>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-night-ink border-t border-ink-rule text-ink-haze px-4 sm:px-gutter py-7 mt-auto">
+    <div class="max-w-[1240px] mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <p class="font-body text-[0.9rem] text-ink-haze">
+        CommerceHub is a portfolio demo. Payments run in Stripe test mode, and demo data resets every night.
+      </p>
+    </div>
+  </footer>
+
+
+
+</body></html>

@@ -1,0 +1,675 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Balance — Copper Kettle — CommerceHub</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'awning-cobalt': '#2234c9',
+        'awning-cobalt-deep': '#1a2aa8',
+        'awning-stripe': '#2b3fd8',
+        'awning-mist': '#dfe3ff',
+        'marigold': '#ffc531',
+        'marigold-deep': '#f5b80f',
+        'pavement': '#eef0f5',
+        'pavement-deep': '#e1e4ee',
+        'canvas-white': '#ffffff',
+        'kerb-line': '#d3d6e3',
+        'night-ink': '#1b1a3a',
+        'dusk-ink': '#5a5878',
+        'ink-raised': '#2a2852',
+        'ink-line': '#4a4878',
+        'ink-mist': '#c9cbe0',
+        'ink-haze': '#a9abc6',
+        'ink-light': '#e4e5f2',
+        'ink-rule': '#34325e',
+        'error-brick': '#b42318',
+      },
+      borderRadius: {
+        'plinth': '4px',
+        'tag': '6px',
+        'fascia': '8px',
+        'well': '14px',
+        'panel': '20px',
+        'full': '999px',
+      },
+      spacing: {
+        'hairline': '4px',
+        'tight': '8px',
+        'street': '12px',
+        'gutter': '28px',
+        'grid': '22px',
+        'section': '112px',
+      },
+      fontFamily: {
+        'display': ['"Anybody"', 'sans-serif'],
+        'headline': ['"Anybody"', 'sans-serif'],
+        'title': ['"Familjen Grotesk"', 'sans-serif'],
+        'body': ['"Familjen Grotesk"', 'sans-serif'],
+        'label': ['"Familjen Grotesk"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['4.4rem', { lineHeight: '0.9', letterSpacing: '-0.035em', fontWeight: '880' }],
+        'headline': ['3.3rem', { lineHeight: '0.95', letterSpacing: '-0.03em', fontWeight: '850' }],
+        'title': ['1.05rem', { lineHeight: '1.3', fontWeight: '600' }],
+        'body': ['17px', { lineHeight: '1.55', fontWeight: '400' }],
+        'label': ['0.98rem', { lineHeight: '1', fontWeight: '700' }],
+        'display-arabic': ['4.1rem', { lineHeight: '1.2', letterSpacing: '0', fontWeight: '400' }],
+        'headline-arabic': ['3rem', { lineHeight: '1.25', letterSpacing: '0', fontWeight: '400' }],
+        'body-arabic': ['17px', { lineHeight: '1.75', letterSpacing: '0', fontWeight: '400' }],
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@100..125,800..900&amp;family=Familjen+Grotesk:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-pavement text-night-ink font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Vendor Frame Top Bar -->
+  <header class="sticky top-0 z-30 h-16 bg-awning-cobalt-deep text-canvas-white px-4 sm:px-gutter flex items-center">
+    <div class="w-full flex items-center justify-between gap-4 min-w-0">
+      <div class="flex items-center gap-4 min-w-0">
+        <a href="../vendor-overview-rich/code.html" class="inline-flex items-center gap-2.5 text-canvas-white rounded-tag shrink-0">
+          <svg width="24" height="26" viewBox="0 0 24 26" fill="none" aria-hidden="true">
+            <path d="M7.5 8V6a4.5 4.5 0 0 1 9 0v2" stroke="#ffc531" stroke-width="2.5" stroke-linecap="round"></path>
+            <rect x="2.5" y="8" width="19" height="15.5" rx="3" fill="#ffffff"></rect>
+            <rect x="8.5" y="12" width="7" height="2.4" rx="1.2" fill="#1a2aa8"></rect>
+          </svg>
+          <span class="font-display text-[1.28rem] font-extrabold" style="font-variation-settings: &#39;wdth&#39; 120;">CommerceHub</span>
+        </a>
+        <span class="hidden sm:inline border-s border-canvas-white/25 ps-4 font-body text-[0.98rem] font-semibold text-canvas-white whitespace-nowrap">Copper Kettle</span>
+      </div>
+
+      <div class="flex items-center gap-6 shrink-0">
+        <a href="#view-store" class="font-body text-[0.95rem] font-semibold text-canvas-white py-1 border-b-2 border-transparent hover:border-canvas-white transition-colors duration-150">View store</a>
+        <a href="#ar" class="font-body text-[0.9rem] font-semibold text-awning-mist hover:text-canvas-white rounded-tag">EN / <span lang="ar">عربي</span></a>
+        <button type="button" class="inline-flex items-center gap-1.5 font-body text-[0.95rem] font-semibold text-canvas-white py-1 border-b-2 border-transparent hover:border-canvas-white transition-colors duration-150">
+          <span>Account</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">expand_more</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Dashboard Body: 240px Solid #1b1a3a Side Nav + Main Content -->
+  <div class="flex-1 flex flex-col lg:flex-row">
+
+    <!-- Side Navigation ("Balance" is current) -->
+    <aside aria-label="Vendor navigation" class="w-full lg:w-60 shrink-0 bg-night-ink text-ink-light px-4 py-6">
+      <nav class="flex lg:flex-col gap-1.5 overflow-x-auto lg:overflow-visible">
+        <a href="../vendor-overview-rich/code.html" class="inline-flex items-center gap-3 h-10 px-4 rounded-full text-ink-light hover:bg-ink-raised/60 hover:text-canvas-white font-body text-[0.95rem] font-semibold transition-colors duration-150 shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+          <span>Overview</span>
+        </a>
+        <a href="../vendor-products/code.html" class="inline-flex items-center gap-3 h-10 px-4 rounded-full text-ink-light hover:bg-ink-raised/60 hover:text-canvas-white font-body text-[0.95rem] font-semibold transition-colors duration-150 shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span>
+          <span>Products</span>
+        </a>
+        <a href="../vendor-orders/code.html" class="inline-flex items-center gap-3 h-10 px-4 rounded-full text-ink-light hover:bg-ink-raised/60 hover:text-canvas-white font-body text-[0.95rem] font-semibold transition-colors duration-150 shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+          <span>Orders</span>
+        </a>
+        <a href="#balance" aria-current="page" class="inline-flex items-center gap-3 h-10 px-4 rounded-full bg-ink-raised text-canvas-white font-body text-[0.95rem] font-semibold shrink-0">
+          <span class="material-symbols-outlined text-[20px] text-marigold" aria-hidden="true">account_balance_wallet</span>
+          <span>Balance</span>
+        </a>
+        <a href="#landing-page" class="inline-flex items-center gap-3 h-10 px-4 rounded-full text-ink-light hover:bg-ink-raised/60 hover:text-canvas-white font-body text-[0.95rem] font-semibold transition-colors duration-150 shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">storefront</span>
+          <span>Landing page</span>
+        </a>
+        <a href="#coupons" class="inline-flex items-center gap-3 h-10 px-4 rounded-full text-ink-light hover:bg-ink-raised/60 hover:text-canvas-white font-body text-[0.95rem] font-semibold transition-colors duration-150 shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">confirmation_number</span>
+          <span>Coupons</span>
+        </a>
+        <a href="#subscribers" class="inline-flex items-center gap-3 h-10 px-4 rounded-full text-ink-light hover:bg-ink-raised/60 hover:text-canvas-white font-body text-[0.95rem] font-semibold transition-colors duration-150 shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">mail</span>
+          <span>Subscribers</span>
+        </a>
+        <a href="../vendor-store-settings/code.html" class="inline-flex items-center gap-3 h-10 px-4 rounded-full text-ink-light hover:bg-ink-raised/60 hover:text-canvas-white font-body text-[0.95rem] font-semibold transition-colors duration-150 shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+          <span>Store settings</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0 p-6 flex flex-col gap-6">
+
+      <!-- 1. Title -->
+      <div>
+        <h1 class="font-display text-[2.4rem] leading-none text-night-ink font-extrabold" style="font-variation-settings: &#39;wdth&#39; 122;">
+          Balance
+        </h1>
+        <p class="font-body text-[0.98rem] text-dusk-ink pt-1.5">What Copper Kettle has earned, and what is on its way</p>
+      </div>
+
+      <!-- 2. Two tall panels in one row: Available (#1b1a3a) + Pending (#dfe3ff) -->
+      <section aria-label="Available and pending balance" class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+
+        <!-- Left: Available (solid #1b1a3a) -->
+        <div class="bg-night-ink text-canvas-white rounded-2xl p-6 flex flex-col justify-between gap-6 h-full">
+          <div class="flex items-center justify-between gap-4">
+            <h2 class="font-display text-[1.35rem] leading-tight text-canvas-white font-extrabold" style="font-variation-settings: &#39;wdth&#39; 120;">
+              Available
+            </h2>
+            <span class="w-12 h-12 rounded-full bg-ink-raised text-marigold inline-flex items-center justify-center shrink-0" aria-hidden="true">
+              <span class="material-symbols-outlined text-[26px]">account_balance_wallet</span>
+            </span>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <p class="font-display text-[3.4rem] leading-none font-extrabold text-canvas-white tabular-nums" style="font-variation-settings: &#39;wdth&#39; 115;">
+              $1,284.60
+            </p>
+            <p class="font-body text-[1rem] text-ink-haze">Ready to be paid out to you.</p>
+          </div>
+        </div>
+
+        <!-- Right: Pending (solid #dfe3ff) -->
+        <div class="bg-awning-mist text-night-ink rounded-2xl p-6 flex flex-col justify-between gap-6 h-full">
+          <div class="flex items-center justify-between gap-4">
+            <h2 class="font-display text-[1.35rem] leading-tight text-night-ink font-extrabold" style="font-variation-settings: &#39;wdth&#39; 120;">
+              Pending
+            </h2>
+            <span class="w-12 h-12 rounded-full bg-canvas-white text-night-ink inline-flex items-center justify-center shrink-0" aria-hidden="true">
+              <span class="material-symbols-outlined text-[26px]">schedule</span>
+            </span>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <p class="font-display text-[2.8rem] leading-none font-extrabold text-night-ink tabular-nums" style="font-variation-settings: &#39;wdth&#39; 115;">
+              $533.10
+            </p>
+            <p class="font-body text-[0.95rem] text-dusk-ink">Each sale stays on hold for 7 days.</p>
+          </div>
+
+          <!-- Split horizontal bar in three shades of #1b1a3a -->
+          <div class="flex flex-col gap-2.5">
+            <div class="w-full h-5 rounded-full overflow-hidden flex gap-1" aria-hidden="true">
+              <div class="h-full bg-ink-line" style="width: 17.5%;"></div>
+              <div class="h-full bg-night-ink" style="width: 62.1%;"></div>
+              <div class="h-full bg-ink-raised" style="width: 20.4%;"></div>
+            </div>
+            <div class="grid grid-cols-3 gap-3">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-ink-line shrink-0" aria-hidden="true"></span>
+                <span class="font-body text-[0.88rem] font-semibold text-night-ink whitespace-nowrap">Dec 16 <span class="tabular-nums font-bold">$93.48</span></span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-night-ink shrink-0" aria-hidden="true"></span>
+                <span class="font-body text-[0.88rem] font-semibold text-night-ink whitespace-nowrap">Dec 18 <span class="tabular-nums font-bold">$330.88</span></span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-ink-raised shrink-0" aria-hidden="true"></span>
+                <span class="font-body text-[0.88rem] font-semibold text-night-ink whitespace-nowrap">Dec 19 <span class="tabular-nums font-bold">$108.74</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. How it adds up: full-width white panel -->
+      <section aria-label="How it adds up" class="bg-canvas-white rounded-2xl border border-kerb-line p-6 flex flex-col gap-5">
+        <h2 class="font-display text-[1.4rem] leading-tight text-night-ink font-extrabold" style="font-variation-settings: &#39;wdth&#39; 120;">
+          How it adds up
+        </h2>
+
+        <div class="flex flex-col xl:flex-row items-stretch xl:items-center justify-between gap-4">
+          <div class="flex-1 p-4 flex flex-col gap-1">
+            <span class="font-display text-[2rem] leading-none font-extrabold text-night-ink tabular-nums" style="font-variation-settings: &#39;wdth&#39; 115;">$2,940.50</span>
+            <span class="font-body text-[0.98rem] font-bold text-night-ink pt-1">Customers paid</span>
+            <span class="font-body text-[0.86rem] text-dusk-ink">28 orders, without refunded ones</span>
+          </div>
+
+          <span class="font-display text-[2rem] leading-none font-extrabold text-dusk-ink px-1 self-start xl:self-center" aria-hidden="true">−</span>
+
+          <div class="flex-1 p-4 flex flex-col gap-1">
+            <span class="font-display text-[2rem] leading-none font-extrabold text-night-ink tabular-nums" style="font-variation-settings: &#39;wdth&#39; 115;">$110.55</span>
+            <span class="font-body text-[0.98rem] font-bold text-night-ink pt-1">Platform fee</span>
+            <span class="font-body text-[0.86rem] text-dusk-ink">5% of items after discounts</span>
+          </div>
+
+          <span class="font-display text-[2rem] leading-none font-extrabold text-dusk-ink px-1 self-start xl:self-center" aria-hidden="true">−</span>
+
+          <div class="flex-1 p-4 flex flex-col gap-1">
+            <span class="font-display text-[2rem] leading-none font-extrabold text-night-ink tabular-nums" style="font-variation-settings: &#39;wdth&#39; 115;">$1,012.25</span>
+            <span class="font-body text-[0.98rem] font-bold text-night-ink pt-1">Already paid out</span>
+            <span class="font-body text-[0.86rem] text-dusk-ink">2 payouts</span>
+          </div>
+
+          <span class="font-display text-[2rem] leading-none font-extrabold text-night-ink px-1 self-start xl:self-center" aria-hidden="true">=</span>
+
+          <div class="flex-1 rounded-well bg-pavement p-5 flex flex-col gap-1">
+            <span class="font-display text-[2.2rem] leading-none font-extrabold text-night-ink tabular-nums" style="font-variation-settings: &#39;wdth&#39; 115;">$1,817.70</span>
+            <span class="font-body text-[0.98rem] font-bold text-night-ink pt-1">Your balance</span>
+            <span class="font-body text-[0.86rem] text-dusk-ink">Available plus pending</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Two panels in one row: How one sale becomes your share + Paid out to you -->
+      <section aria-label="Sale example and payouts" class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+
+        <!-- Left: How one sale becomes your share -->
+        <div class="bg-canvas-white rounded-2xl border border-kerb-line p-6 flex flex-col justify-between gap-5 h-full">
+          <h2 class="font-display text-[1.35rem] leading-tight text-night-ink font-extrabold" style="font-variation-settings: &#39;wdth&#39; 120;">
+            How one sale becomes your share
+          </h2>
+
+          <div class="flex items-center gap-4">
+            <div class="flex items-center gap-2.5 shrink-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCVj7osR0hDgpaZx4HKgSsOeN9T0e1FXoEFyA5PsdIoEBuqs3mMy_CRtTHVTko6Wz4Og9QWPr7D3PfhQr_RvajJMI2V4y8cu9VIMpXhDfZLuYYry8p9jURIHhkvQms4EJ5060Tw49FF7ZrPijBaRckt5IpcTWOiDApFtZ4YRpFCVSGXTMjb-c9GPVp0faLirCQtHkpTq3UT_MLzXLqelfh9lAE0AlVl05zdkgrpvrRDSa6KHJUjUvzpQrtY" alt="Speckled stoneware mug" class="w-24 h-24 rounded-well object-cover border border-kerb-line">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCU1XjUBczuGlmixIK7GXyexYAfw9gnJ-BclfpzgoIYMIvrTzYCQBSlicKBQzMqaA2nOIvgi39lPWhHI2haQGXCUvIesdi0AflWWhsL7EBuXi2QS3_XlUqoRHrMyydi8z2yoAeG_II-K_GR1geFodbixcZ5gSSdRTRhjzzIRaqqNzrQVETnplxI7Q9gZRYAy4p6k985CcqAhgdEnmciendsF-IzmFuQS34HZRHWHmzOO8ZpFOcGo2oN" alt="Ramen bowl" class="w-24 h-24 rounded-well object-cover border border-kerb-line">
+            </div>
+            <div>
+              <a href="../vendor-order-details/code.html" class="font-display text-[1.15rem] leading-tight font-extrabold text-night-ink hover:text-awning-cobalt tabular-nums whitespace-nowrap" style="font-variation-settings: &#39;wdth&#39; 115;">
+                Order CH-000123
+              </a>
+              <p class="font-body text-[0.9rem] text-dusk-ink pt-0.5">2 mugs, 1 ramen bowl</p>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-3">
+            <div class="flex items-center justify-between font-body text-[1rem]">
+              <span class="text-dusk-ink">Order total</span>
+              <span class="font-semibold text-night-ink tabular-nums">$113.04</span>
+            </div>
+            <div class="flex items-start justify-between gap-4 font-body text-[1rem]">
+              <div>
+                <p class="text-dusk-ink">Platform fee</p>
+                <p class="text-[0.84rem] text-dusk-ink">5% of $86.00. Tax and shipping aren&#39;t counted.</p>
+              </div>
+              <span class="font-semibold text-night-ink tabular-nums shrink-0">−$4.30</span>
+            </div>
+
+            <div class="pt-3 border-t-2 border-night-ink flex items-center justify-between gap-3">
+              <span class="font-body text-[1.05rem] font-bold text-night-ink">Your share</span>
+              <span class="font-display text-[2.2rem] leading-none font-extrabold text-night-ink tabular-nums" style="font-variation-settings: &#39;wdth&#39; 115;">$108.74</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Paid out to you -->
+        <div class="bg-canvas-white rounded-2xl border border-kerb-line p-6 flex flex-col justify-between gap-5 h-full">
+          <div class="flex flex-col gap-2">
+            <h2 class="font-display text-[1.35rem] leading-tight text-night-ink font-extrabold" style="font-variation-settings: &#39;wdth&#39; 120;">
+              Paid out to you
+            </h2>
+            <p class="font-display text-[2.6rem] leading-none font-extrabold text-night-ink tabular-nums" style="font-variation-settings: &#39;wdth&#39; 115;">
+              $1,012.25
+            </p>
+          </div>
+
+          <div class="divide-y divide-kerb-line">
+            <div class="py-3.5 first:pt-0 flex items-center justify-between gap-4">
+              <div class="flex items-center gap-3.5">
+                <span class="w-11 h-11 rounded-well bg-pavement text-night-ink inline-flex items-center justify-center shrink-0" aria-hidden="true">
+                  <span class="material-symbols-outlined text-[22px]">account_balance</span>
+                </span>
+                <div>
+                  <p class="font-body text-[0.98rem] font-bold text-night-ink">Dec 1, 2026</p>
+                  <p class="font-body text-[0.86rem] text-dusk-ink tabular-nums">Reference TR-2041</p>
+                </div>
+              </div>
+              <span class="font-body text-[1.15rem] font-bold text-night-ink tabular-nums">$526.15</span>
+            </div>
+
+            <div class="py-3.5 last:pb-0 flex items-center justify-between gap-4">
+              <div class="flex items-center gap-3.5">
+                <span class="w-11 h-11 rounded-well bg-pavement text-night-ink inline-flex items-center justify-center shrink-0" aria-hidden="true">
+                  <span class="material-symbols-outlined text-[22px]">account_balance</span>
+                </span>
+                <div>
+                  <p class="font-body text-[0.98rem] font-bold text-night-ink">Nov 24, 2026</p>
+                  <p class="font-body text-[0.86rem] text-dusk-ink tabular-nums">Reference TR-2036</p>
+                </div>
+              </div>
+              <span class="font-body text-[1.15rem] font-bold text-night-ink tabular-nums">$486.10</span>
+            </div>
+          </div>
+
+          <div class="rounded-well bg-awning-mist px-4 py-3 flex items-center gap-3">
+            <span class="material-symbols-outlined text-[20px] text-night-ink shrink-0" aria-hidden="true">info</span>
+            <p class="font-body text-[0.9rem] font-semibold text-night-ink">
+              The CommerceHub team pays you outside this site and records it here.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Balance history: large white panel -->
+      <section aria-label="Balance history" class="bg-canvas-white rounded-2xl border border-kerb-line p-6 flex flex-col gap-5">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <h2 class="font-display text-[1.4rem] leading-tight text-night-ink font-extrabold" style="font-variation-settings: &#39;wdth&#39; 120;">
+            Balance history
+          </h2>
+
+          <div class="flex flex-wrap items-center gap-2.5" role="group" aria-label="Filter entries">
+            <button type="button" data-ledger-filter="all" aria-pressed="true" class="inline-flex items-center gap-1.5 h-10 px-4 rounded-full bg-night-ink text-canvas-white font-body text-[0.92rem] font-semibold">All <span class="tabular-nums">34</span></button>
+            <button type="button" data-ledger-filter="Sale" aria-pressed="false" class="inline-flex items-center gap-1.5 h-10 px-4 rounded-full border-[1.5px] border-kerb-line text-night-ink hover:border-night-ink font-body text-[0.92rem] font-semibold transition-colors duration-150">Sales <span class="tabular-nums text-dusk-ink">30</span></button>
+            <button type="button" data-ledger-filter="Refund" aria-pressed="false" class="inline-flex items-center gap-1.5 h-10 px-4 rounded-full border-[1.5px] border-kerb-line text-night-ink hover:border-night-ink font-body text-[0.92rem] font-semibold transition-colors duration-150">Refunds <span class="tabular-nums text-dusk-ink">2</span></button>
+            <button type="button" data-ledger-filter="Payout" aria-pressed="false" class="inline-flex items-center gap-1.5 h-10 px-4 rounded-full border-[1.5px] border-kerb-line text-night-ink hover:border-night-ink font-body text-[0.92rem] font-semibold transition-colors duration-150">Payouts <span class="tabular-nums text-dusk-ink">2</span></button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full border-collapse text-start">
+            <thead>
+              <tr class="h-11 bg-pavement">
+                <th scope="col" class="py-2 ps-4 pe-3 font-body text-[0.88rem] font-semibold text-dusk-ink text-start rounded-s-fascia whitespace-nowrap">Date</th>
+                <th scope="col" class="py-2 px-3 font-body text-[0.88rem] font-semibold text-dusk-ink text-start whitespace-nowrap">Entry</th>
+                <th scope="col" class="py-2 px-3 font-body text-[0.88rem] font-semibold text-dusk-ink text-end whitespace-nowrap">Order total</th>
+                <th scope="col" class="py-2 px-3 font-body text-[0.88rem] font-semibold text-dusk-ink text-end whitespace-nowrap">Platform fee</th>
+                <th scope="col" class="py-2 px-3 font-body text-[0.88rem] font-semibold text-dusk-ink text-end whitespace-nowrap">Amount</th>
+                <th scope="col" class="py-2 ps-5 pe-4 font-body text-[0.88rem] font-semibold text-dusk-ink text-start rounded-e-fascia whitespace-nowrap">Available</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-kerb-line">
+
+              <!-- 1. Dec 12 Sale CH-000123 -->
+              <tr data-ledger-row data-type="Sale" class="h-[72px] hover:bg-pavement/50 transition-colors duration-150">
+                <td class="py-2.5 ps-4 pe-3 font-body text-[0.92rem] text-night-ink whitespace-nowrap">Dec 12</td>
+                <td class="py-2.5 px-3">
+                  <div class="flex items-center gap-3.5">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrCVj7osR0hDgpaZx4HKgSsOeN9T0e1FXoEFyA5PsdIoEBuqs3mMy_CRtTHVTko6Wz4Og9QWPr7D3PfhQr_RvajJMI2V4y8cu9VIMpXhDfZLuYYry8p9jURIHhkvQms4EJ5060Tw49FF7ZrPijBaRckt5IpcTWOiDApFtZ4YRpFCVSGXTMjb-c9GPVp0faLirCQtHkpTq3UT_MLzXLqelfh9lAE0AlVl05zdkgrpvrRDSa6KHJUjUvzpQrtY" alt="Speckled stoneware mug" class="w-12 h-12 rounded-fascia object-cover border border-kerb-line shrink-0">
+                    <div>
+                      <p class="font-body text-[0.95rem] font-bold text-night-ink">Sale</p>
+                      <p class="font-body text-[0.84rem] text-dusk-ink tabular-nums">CH-000123</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="py-2.5 px-3 font-body text-[0.95rem] text-night-ink text-end tabular-nums whitespace-nowrap">$113.04</td>
+                <td class="py-2.5 px-3 font-body text-[0.95rem] text-dusk-ink text-end tabular-nums whitespace-nowrap">−$4.30</td>
+                <td class="py-2.5 px-3 font-body text-[0.95rem] font-bold text-night-ink text-end tabular-nums whitespace-nowrap">+$108.74</td>
+                <td class="py-2.5 ps-5 pe-4">
+                  <span class="inline-flex items-center gap-1.5 font-body text-[0.9rem] font-semibold text-night-ink whitespace-nowrap">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">schedule</span>
+                    <span>On hold until Dec 19</span>
+                  </span>
+                </td>
+              </tr>
+
+              <!-- 2. Dec 11 Sale CH-000120 -->
+              <tr data-ledger-row data-type="Sale" class="h-[72px] hover:bg-pavement/50 transition-colors duration-150">
+                <td class="py-2.5 ps-4 pe-3 font-body text-[0.92rem] text-night-ink whitespace-nowrap">Dec 11</td>
+                <td class="py-2.5 px-3">
+                  <div class="flex items-center gap-3.5">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrC_QoOlJC49IzkhgyPSdWlF8ByWyGObPyVWRYUFeoOTi-_yJaSO-7rhCilsZRuL5wX0BAVc01xH4ruRoWQE-aIh8l67Pmb0LpRxwiNvN4hy9gJiBTtU43PS1bfcYXmsCq_KxPnW9V1tODME7JbO519bG9GHmBpS6aEgg3KvrchjTnmvrgjg1LgqyEfXKxoodO6ybFsD51WawPkiHU1BGj-xlo4CqtP8EpyGkOnNdzpo0OvRLOfjIqT3Q-px536r" alt="Dinner plates" class="w-12 h-12 rounded-fascia object-cover border border-kerb-line shrink-0">
+                    <div>
+                      <p class="font-body text-[0.95rem] font-bold text-night-ink">Sale</p>
+                      <p class="font-body text-[0.84rem] text-dusk-ink tabular-nums">CH-000120</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="py-2.5 px-3 font-body text-[0.95rem] text-night-ink text-end tabular-nums whitespace-nowrap">$345.37</td>
+                <td class="py-2.5 px-3 font-body text-[0.95rem] text-dusk-ink text-end tabular-nums whitespace-nowrap">−$14.49</td>
+                <td class="py-2.5 px-3 font-body text-[0.95rem] font-bold text-night-ink text-end tabular-nums whitespace-nowrap">+$330.88</td>
+                <td class="py-2.5 ps-5 pe-4">
+                  <span class="inline-flex items-center gap-1.5 font-body text-[0.9rem] font-semibold text-night-ink whitespace-nowrap">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">schedule</span>
+                    <span>On hold until Dec 18</span>
+                  </span>
+                </td>
+              </tr>
+
+              <!-- 3. Dec 9 Sale CH-000117 -->
+              <tr data-ledger-row data-type="Sale" class="h-[72px] hover:bg-pavement/50 transition-colors duration-150">
+                <td class="py-2.5 ps-4 pe-3 font-body text-[0.92rem] text-night-ink whitespace-nowrap">Dec 9</td>
+                <td class="py-2.5 px-3">
+                  <div class="flex items-center gap-3.5">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrA1bDD-FmPkKSFY5FkLQvwNcNoFl86ZEL-NvMjk_0MMYVvBeoJWyvVOFN0wvrbCs_6cqaPHsw_ydBgCq3jS3HfnqkE_NpNDYuk1TKeaXqiXaZqrIHTHbsxwqe1X3knrJO6pzAMODzfp3JBhrXl0OcIEhTUaVV3nQOGKNormkhmoAQIKkjR1tyaojg6VIVssgan6Ag__7Dz_GN4PqU3pRaTPfjiz4JAB0WSbrYyKM5dsoqKmzgMA" alt="Stoneware teapot" class="w-12 h-12 rounded-fascia object-cover border border-kerb-line shrink-0">
+                    <div>
+                      <p class="font-body text-[0.95rem] font-bold text-night-ink">Sale</p>
+                      <p class="font-body text-[0.84rem] text-dusk-ink tabular-nums">CH-000117</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="py-2.5 px-3 font-body text-[0.95rem] text-night-ink text-end tabular-nums whitespace-nowrap">$97.08</td>
+                <td class="py-2.5 px-3 font-body text-[0.95rem] text-dusk-ink text-end tabular-nums whitespace-nowrap">−$3.60</td>
+                <td class="py-2.5 px-3 font-body text-[0.95rem] font-bold text-night-ink text-end tabular-nums whitespace-nowrap">+$93.48</td>
+                <td class="py-2.5 ps-5 pe-4">
+                  <span class="inline-flex items-center gap-1.5 font-body text-[0.9rem] font-semibold text-night-ink whitespace-nowrap">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">schedule</span>
+                    <span>On hold until Dec 16</span>
+                  </span>
+                </td>
+              </tr>
+
+              <!-- 4. Dec 8 Refund CH-000112 -->
+              <tr data-ledger-row data-type="Refund" class="h-[72px] hover:bg-pavement/50 transition-colors duration-150">
+                <td class="py-2.5 ps-4 pe-3 font-body text-[0.92rem] text-night-ink whitespace-nowrap">Dec 8</td>
+                <td class="py-2.5 px-3">
+                  <div class="flex items-center gap-3.5">
+                    <span class="w-12 h-12 rounded-fascia bg-pavement text-night-ink inline-flex items-center justify-center shrink-0" aria-hidden="true">
+                      <span class="material-symbols-outlined text-[22px]">undo</span>
+                    </span>
+                    <div>
+                      <p class="font-body text-[0.95rem] font-bold text-night-ink">Refund</p>
+                      <p class="font-body text-[0.84rem] text-dusk-ink tabular-nums">CH-000112</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="py-2.5 px-3 font-body text-[0.95rem] text-dusk-ink text-end whitespace-nowrap">—</td>
+                <td class="py-2.5 px-3 font-body text-[0.95rem] text-dusk-ink text-end whitespace-nowrap">—</td>
+                <td class="py-2.5 px-3 font-body text-[0.95rem] font-bold text-night-ink text-end tabular-nums whitespace-nowrap">−$43.34</td>
+                <td class="py-2.5 ps-5 pe-4">
+                  <span class="inline-flex items-center gap-1.5 font-body text-[0.9rem] font-semibold text-night-ink whitespace-nowrap">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">schedule</span>
+                    <span>On hold until Dec 14</span>
+                  </span>
+                </td>
+              </tr>
+
+              <!-- 5. Dec 7 Sale CH-000112 -->
+              <tr data-ledger-row data-type="Sale" class="h-[72px] hover:bg-pavement/50 transition-colors duration-150">
+                <td class="py-2.5 ps-4 pe-3 font-body text-[0.92rem] text-night-ink whitespace-nowrap">Dec 7</td>
+                <td class="py-2.5 px-3">
+                  <div class="flex items-center gap-3.5">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrDPEVqnc1mIA9oRwl0tXHfPM-0Ab-QcumXh0hEPeSFQVGaO_3ArIA1biZMxn0fhS3q2wid60mvsZAGNAwbOqa8z2CYOsFqTpp-t6bOHmk2mL7EKGb0s6BaqxLRxpPD17ro3JwP31bvtw54JydTOWG78mckLXWABSIinZIqjoWE93z2P_ZH341Pry-w0Ex3zh9QXyRflqaVQL3XaBoJe6utxCs25vV1lP-kl0vcu5y3t_QvFQk2J6JZELEbGCwQ" alt="Pouring jug" class="w-12 h-12 rounded-fascia object-cover border border-kerb-line shrink-0">
+                    <div>
+                      <p class="font-body text-[0.95rem] font-bold text-night-ink">Sale</p>
+                      <p class="font-body text-[0.84rem] text-dusk-ink tabular-nums">CH-000112</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="py-2.5 px-3 font-body text-[0.95rem] text-night-ink text-end tabular-nums whitespace-nowrap">$44.64</td>
+                <td class="py-2.5 px-3 font-body text-[0.95rem] text-dusk-ink text-end tabular-nums whitespace-nowrap">−$1.30</td>
+                <td class="py-2.5 px-3 font-body text-[0.95rem] font-bold text-night-ink text-end tabular-nums whitespace-nowrap">+$43.34</td>
+                <td class="py-2.5 ps-5 pe-4">
+                  <span class="inline-flex items-center gap-1.5 font-body text-[0.9rem] font-semibold text-night-ink whitespace-nowrap">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">schedule</span>
+                    <span>On hold until Dec 14</span>
+                  </span>
+                </td>
+              </tr>
+
+              <!-- 6. Dec 4 Sale CH-000105 -->
+              <tr data-ledger-row data-type="Sale" class="h-[72px] hover:bg-pavement/50 transition-colors duration-150">
+                <td class="py-2.5 ps-4 pe-3 font-body text-[0.92rem] text-night-ink whitespace-nowrap">Dec 4</td>
+                <td class="py-2.5 px-3">
+                  <div class="flex items-center gap-3.5">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrDNH3TsaZpQonX8l1jm6rFF96wDgOgPpVHfLT63sv4CTHyRPL_wjN0rPT6pJf_y-7Fwt8AoruB244ZPQXTfGYD_iv1WdY7tfhSc3aisAIuI6vSD4s4AIgERjRCf_pFzsfOk70ml3jXgt472guzSm_MA65fofapcVTZb6uFpVIZdHLIXyYikVJmNvOOu9_BXfatQpoJeW3qHGrVNv5AqAwotre4TgAfp3WJoezZHXWNuOstCoq0EKnkG-VD9bZ7Z" alt="Pasta plates" class="w-12 h-12 rounded-fascia object-cover border border-kerb-line shrink-0">
+                    <div>
+                      <p class="font-body text-[0.95rem] font-bold text-night-ink">Sale</p>
+                      <p class="font-body text-[0.84rem] text-dusk-ink tabular-nums">CH-000105</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="py-2.5 px-3 font-body text-[0.95rem] text-night-ink text-end tabular-nums whitespace-nowrap">$122.16</td>
+                <td class="py-2.5 px-3 font-body text-[0.95rem] text-dusk-ink text-end tabular-nums whitespace-nowrap">−$4.70</td>
+                <td class="py-2.5 px-3 font-body text-[0.95rem] font-bold text-night-ink text-end tabular-nums whitespace-nowrap">+$117.46</td>
+                <td class="py-2.5 ps-5 pe-4">
+                  <span class="inline-flex items-center gap-1.5 font-body text-[0.9rem] font-semibold text-night-ink whitespace-nowrap">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+                    <span>Since Dec 11</span>
+                  </span>
+                </td>
+              </tr>
+
+              <!-- 7. Dec 3 Sale CH-000101 -->
+              <tr data-ledger-row data-type="Sale" class="h-[72px] hover:bg-pavement/50 transition-colors duration-150">
+                <td class="py-2.5 ps-4 pe-3 font-body text-[0.92rem] text-night-ink whitespace-nowrap">Dec 3</td>
+                <td class="py-2.5 px-3">
+                  <div class="flex items-center gap-3.5">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrDXNEvcrLRQJx735qU6G856kejX6247RwwanoI_8mjmM5swBYAoQitFB84YQdPY10RRV9_IMSsAQrS1eaLSbgnuw6AW2vz4Zem7n9kXhd0z0OgefM_6orQC0k-nGNDaea3fUFbVjS3rvH6DkrSt6cv1fGew-wVyETwNCa5oLU6YIq8w0jPMIQWLHzRVq74IjUfJCMrxClz7DhIo4jXVeIIJmT9ZsbnDy8crujdJ5c0C73CFkM6KePXq7lc37fCcmA" alt="Espresso cups" class="w-12 h-12 rounded-fascia object-cover border border-kerb-line shrink-0">
+                    <div>
+                      <p class="font-body text-[0.95rem] font-bold text-night-ink">Sale</p>
+                      <p class="font-body text-[0.84rem] text-dusk-ink tabular-nums">CH-000101</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="py-2.5 px-3 font-body text-[0.95rem] text-night-ink text-end tabular-nums whitespace-nowrap">$92.52</td>
+                <td class="py-2.5 px-3 font-body text-[0.95rem] text-dusk-ink text-end tabular-nums whitespace-nowrap">−$3.40</td>
+                <td class="py-2.5 px-3 font-body text-[0.95rem] font-bold text-night-ink text-end tabular-nums whitespace-nowrap">+$89.12</td>
+                <td class="py-2.5 ps-5 pe-4">
+                  <span class="inline-flex items-center gap-1.5 font-body text-[0.9rem] font-semibold text-night-ink whitespace-nowrap">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+                    <span>Since Dec 10</span>
+                  </span>
+                </td>
+              </tr>
+
+              <!-- 8. Dec 2 Sale CH-000098 -->
+              <tr data-ledger-row data-type="Sale" class="h-[72px] hover:bg-pavement/50 transition-colors duration-150">
+                <td class="py-2.5 ps-4 pe-3 font-body text-[0.92rem] text-night-ink whitespace-nowrap">Dec 2</td>
+                <td class="py-2.5 px-3">
+                  <div class="flex items-center gap-3.5">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrB5iVGQoNJXe01V8yNsio_2cNyBCJV3WYtnVJF5M6EmGxFKJGvp8i_iN3IzMT5TDaIOntsXWY7YTRM8-jTZHNEjmrMzh9nvR2LUVBeiB_YZeOWSMimyx0DoyHCCyoqNBk7ijOLzvJL2SRP4-3cB2wSMrD-qUP_EGAA0jZrgZ3ivsk-2c-hW7bUl55sc3wmWiG7hFB35XzEQ8Wji_AlzF3QsR-F2u6T3jV1FgGCxvEh2-UjMJVDaU90dRDVpPu2IGpmnZw" alt="Stacking planter" class="w-12 h-12 rounded-fascia object-cover border border-kerb-line shrink-0">
+                    <div>
+                      <p class="font-body text-[0.95rem] font-bold text-night-ink">Sale</p>
+                      <p class="font-body text-[0.84rem] text-dusk-ink tabular-nums">CH-000098</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="py-2.5 px-3 font-body text-[0.95rem] text-night-ink text-end tabular-nums whitespace-nowrap">$69.72</td>
+                <td class="py-2.5 px-3 font-body text-[0.95rem] text-dusk-ink text-end tabular-nums whitespace-nowrap">−$2.40</td>
+                <td class="py-2.5 px-3 font-body text-[0.95rem] font-bold text-night-ink text-end tabular-nums whitespace-nowrap">+$67.32</td>
+                <td class="py-2.5 ps-5 pe-4">
+                  <span class="inline-flex items-center gap-1.5 font-body text-[0.9rem] font-semibold text-night-ink whitespace-nowrap">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+                    <span>Since Dec 9</span>
+                  </span>
+                </td>
+              </tr>
+
+              <!-- 9. Dec 1 Payout TR-2041 -->
+              <tr data-ledger-row data-type="Payout" class="h-[72px] hover:bg-pavement/50 transition-colors duration-150">
+                <td class="py-2.5 ps-4 pe-3 font-body text-[0.92rem] text-night-ink whitespace-nowrap">Dec 1</td>
+                <td class="py-2.5 px-3">
+                  <div class="flex items-center gap-3.5">
+                    <span class="w-12 h-12 rounded-fascia bg-pavement text-night-ink inline-flex items-center justify-center shrink-0" aria-hidden="true">
+                      <span class="material-symbols-outlined text-[22px]">account_balance</span>
+                    </span>
+                    <div>
+                      <p class="font-body text-[0.95rem] font-bold text-night-ink">Payout</p>
+                      <p class="font-body text-[0.84rem] text-dusk-ink tabular-nums">TR-2041</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="py-2.5 px-3 font-body text-[0.95rem] text-dusk-ink text-end whitespace-nowrap">—</td>
+                <td class="py-2.5 px-3 font-body text-[0.95rem] text-dusk-ink text-end whitespace-nowrap">—</td>
+                <td class="py-2.5 px-3 font-body text-[0.95rem] font-bold text-night-ink text-end tabular-nums whitespace-nowrap">−$526.15</td>
+                <td class="py-2.5 ps-5 pe-4">
+                  <span class="inline-flex items-center gap-1.5 font-body text-[0.9rem] font-semibold text-night-ink whitespace-nowrap">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">account_balance</span>
+                    <span>Paid out</span>
+                  </span>
+                </td>
+              </tr>
+
+              <!-- 10. Dec 1 Sale CH-000094 -->
+              <tr data-ledger-row data-type="Sale" class="h-[72px] hover:bg-pavement/50 transition-colors duration-150">
+                <td class="py-2.5 ps-4 pe-3 font-body text-[0.92rem] text-night-ink whitespace-nowrap">Dec 1</td>
+                <td class="py-2.5 px-3">
+                  <div class="flex items-center gap-3.5">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrC10JOqg26yk2A52F5h-7sPeK7mbIOS5qskf78_kIlkBbZ5mkn_Zt669hfRyY4YNtXeShcIbAF7c0BdikVvNlENK14GdjlMyXv2oKMV6IDYcJeT265JWhytTp4_v-CWUAWscnKpVtG_ReXSKILQgFc5zu_gAazZQx96aYKGYON2rfk9Fze9x_aCL28HXp5s2GWIzqnLW3dwmSmLtg5rsOT9QRv4d4MsGhG9D0vTMQqa-WCbMTQm5D306J37V2I" alt="Footed fruit bowl" class="w-12 h-12 rounded-fascia object-cover border border-kerb-line shrink-0">
+                    <div>
+                      <p class="font-body text-[0.95rem] font-bold text-night-ink">Sale</p>
+                      <p class="font-body text-[0.84rem] text-dusk-ink tabular-nums">CH-000094</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="py-2.5 px-3 font-body text-[0.95rem] text-night-ink text-end tabular-nums whitespace-nowrap">$133.56</td>
+                <td class="py-2.5 px-3 font-body text-[0.95rem] text-dusk-ink text-end tabular-nums whitespace-nowrap">−$5.20</td>
+                <td class="py-2.5 px-3 font-body text-[0.95rem] font-bold text-night-ink text-end tabular-nums whitespace-nowrap">+$128.36</td>
+                <td class="py-2.5 ps-5 pe-4">
+                  <span class="inline-flex items-center gap-1.5 font-body text-[0.9rem] font-semibold text-night-ink whitespace-nowrap">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+                    <span>Since Dec 8</span>
+                  </span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Panel footer -->
+        <div class="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-kerb-line">
+          <p id="ledger-showing-label" class="font-body text-[0.92rem] text-dusk-ink tabular-nums">Showing 1 to 10 of 34</p>
+          <div class="flex items-center gap-2.5">
+            <button type="button" disabled class="h-10 px-5 rounded-full border-[1.5px] border-kerb-line text-dusk-ink/60 font-body text-[0.92rem] font-semibold cursor-not-allowed">
+              Previous
+            </button>
+            <button type="button" class="h-10 px-5 rounded-full border-[1.5px] border-night-ink text-night-ink hover:bg-night-ink hover:text-canvas-white font-body text-[0.92rem] font-semibold transition-colors duration-150">
+              Next
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var filterBtns = document.querySelectorAll('[data-ledger-filter]');
+      var rows = document.querySelectorAll('[data-ledger-row]');
+      var showingLabel = document.getElementById('ledger-showing-label');
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var filter = btn.getAttribute('data-ledger-filter');
+          var visible = 0;
+
+          rows.forEach(function (row) {
+            var show = filter === 'all' || row.getAttribute('data-type') === filter;
+            row.style.display = show ? '' : 'none';
+            if (show) visible++;
+          });
+
+          filterBtns.forEach(function (b) {
+            var active = b === btn;
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            var countSpan = b.querySelector('span');
+            if (active) {
+              b.className = 'inline-flex items-center gap-1.5 h-10 px-4 rounded-full bg-night-ink text-canvas-white font-body text-[0.92rem] font-semibold';
+              if (countSpan) countSpan.className = 'tabular-nums';
+            } else {
+              b.className = 'inline-flex items-center gap-1.5 h-10 px-4 rounded-full border-[1.5px] border-kerb-line text-night-ink hover:border-night-ink font-body text-[0.92rem] font-semibold transition-colors duration-150';
+              if (countSpan) countSpan.className = 'tabular-nums text-dusk-ink';
+            }
+          });
+
+          if (showingLabel) {
+            showingLabel.textContent = filter === 'all'
+              ? 'Showing 1 to 10 of 34'
+              : 'Showing 1 to ' + visible + ' of ' + visible;
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

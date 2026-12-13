@@ -1,0 +1,602 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Featured products — CommerceHub Admin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'awning-cobalt': '#2234c9',
+        'awning-cobalt-deep': '#1a2aa8',
+        'awning-stripe': '#2b3fd8',
+        'awning-mist': '#dfe3ff',
+        'marigold': '#ffc531',
+        'marigold-deep': '#f5b80f',
+        'pavement': '#eef0f5',
+        'pavement-deep': '#e1e4ee',
+        'canvas-white': '#ffffff',
+        'kerb-line': '#d3d6e3',
+        'night-ink': '#1b1a3a',
+        'dusk-ink': '#5a5878',
+        'ink-raised': '#2a2852',
+        'ink-line': '#4a4878',
+        'ink-mist': '#c9cbe0',
+        'ink-haze': '#a9abc6',
+        'ink-light': '#e4e5f2',
+        'ink-rule': '#34325e',
+        'error-brick': '#b42318',
+      },
+      borderRadius: {
+        'plinth': '4px',
+        'tag': '6px',
+        'fascia': '8px',
+        'well': '14px',
+        'panel': '20px',
+        'full': '999px',
+      },
+      spacing: {
+        'hairline': '4px',
+        'tight': '8px',
+        'street': '12px',
+        'gutter': '28px',
+        'grid': '22px',
+        'section': '112px',
+      },
+      fontFamily: {
+        'display': ['"Anybody"', 'sans-serif'],
+        'headline': ['"Anybody"', 'sans-serif'],
+        'title': ['"Familjen Grotesk"', 'sans-serif'],
+        'body': ['"Familjen Grotesk"', 'sans-serif'],
+        'label': ['"Familjen Grotesk"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['4.4rem', { lineHeight: '0.9', letterSpacing: '-0.035em', fontWeight: '880' }],
+        'headline': ['3.3rem', { lineHeight: '0.95', letterSpacing: '-0.03em', fontWeight: '850' }],
+        'title': ['1.05rem', { lineHeight: '1.3', fontWeight: '600' }],
+        'body': ['17px', { lineHeight: '1.55', fontWeight: '400' }],
+        'label': ['0.98rem', { lineHeight: '1', fontWeight: '700' }],
+        'display-arabic': ['4.1rem', { lineHeight: '1.2', letterSpacing: '0', fontWeight: '400' }],
+        'headline-arabic': ['3rem', { lineHeight: '1.25', letterSpacing: '0', fontWeight: '400' }],
+        'body-arabic': ['17px', { lineHeight: '1.75', letterSpacing: '0', fontWeight: '400' }],
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@100..125,800..900&amp;family=Familjen+Grotesk:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-pavement text-night-ink font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Admin Frame Top Bar: 64px, #1a2aa8 -->
+  <header class="sticky top-0 z-30 h-16 bg-awning-cobalt-deep text-canvas-white px-4 sm:px-gutter flex items-center">
+    <div class="w-full flex items-center justify-between gap-4 min-w-0">
+      <div class="flex items-center gap-3.5 min-w-0">
+        <a href="../admin-alerts/code.html" class="inline-flex items-center gap-2.5 text-canvas-white rounded-tag shrink-0">
+          <svg width="24" height="26" viewBox="0 0 24 26" fill="none" aria-hidden="true">
+            <path d="M7.5 8V6a4.5 4.5 0 0 1 9 0v2" stroke="#ffc531" stroke-width="2.5" stroke-linecap="round"></path>
+            <rect x="2.5" y="8" width="19" height="15.5" rx="3" fill="#ffffff"></rect>
+            <rect x="8.5" y="12" width="7" height="2.4" rx="1.2" fill="#1a2aa8"></rect>
+          </svg>
+          <span class="font-display text-[1.28rem] font-extrabold" style="font-variation-settings: &#39;wdth&#39; 120;">CommerceHub</span>
+        </a>
+        <span class="inline-flex items-center h-7 px-3 rounded-full border border-canvas-white/60 font-body text-[0.82rem] font-semibold text-canvas-white whitespace-nowrap">
+          Admin
+        </span>
+      </div>
+
+      <div class="flex items-center gap-6 shrink-0">
+        <a href="../about-street/AboutStreet.html" class="font-body text-[0.95rem] font-semibold text-canvas-white py-1 border-b-2 border-transparent hover:border-canvas-white transition-colors duration-150">View site</a>
+        <a href="#ar" class="font-body text-[0.9rem] font-semibold text-awning-mist hover:text-canvas-white rounded-tag">EN / <span lang="ar">عربي</span></a>
+        <button type="button" class="inline-flex items-center gap-1.5 font-body text-[0.95rem] font-semibold text-canvas-white py-1 border-b-2 border-transparent hover:border-canvas-white transition-colors duration-150">
+          <span>Demo admin</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">expand_more</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Demo Strip: full width, 44px, #dfe3ff -->
+  <div class="h-11 bg-awning-mist text-night-ink px-4 sm:px-gutter flex items-center gap-2.5 border-b border-kerb-line">
+    <span class="material-symbols-outlined text-[18px] text-night-ink shrink-0" aria-hidden="true">info</span>
+    <p class="font-body text-[0.9rem] font-semibold text-night-ink">
+      Demo mode: you can explore all actions but not execute them.
+    </p>
+  </div>
+
+  <!-- Admin Dashboard Body: 240px Solid #1b1a3a Side Nav + Main Content -->
+  <div class="flex-1 flex flex-col lg:flex-row">
+
+    <!-- Side Navigation (8 items, "Featured products" is current) -->
+    <aside aria-label="Admin navigation" class="w-full lg:w-60 shrink-0 bg-night-ink text-ink-light px-4 py-6">
+      <nav class="flex lg:flex-col gap-1.5 overflow-x-auto lg:overflow-visible">
+        <a href="#overview" class="inline-flex items-center gap-3 h-10 px-4 rounded-full text-ink-light hover:bg-ink-raised/60 hover:text-canvas-white font-body text-[0.95rem] font-semibold transition-colors duration-150 shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+          <span>Overview</span>
+        </a>
+        <a href="../admin-stores/code.html" class="inline-flex items-center gap-3 h-10 px-4 rounded-full text-ink-light hover:bg-ink-raised/60 hover:text-canvas-white font-body text-[0.95rem] font-semibold transition-colors duration-150 shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">storefront</span>
+          <span>Stores</span>
+        </a>
+        <a href="../admin-orders/code.html" class="inline-flex items-center gap-3 h-10 px-4 rounded-full text-ink-light hover:bg-ink-raised/60 hover:text-canvas-white font-body text-[0.95rem] font-semibold transition-colors duration-150 shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+          <span>Orders</span>
+        </a>
+        <a href="../admin-alerts/code.html" class="inline-flex items-center justify-between gap-3 h-10 px-4 rounded-full text-ink-light hover:bg-ink-raised/60 hover:text-canvas-white font-body text-[0.95rem] font-semibold transition-colors duration-150 shrink-0">
+          <span class="inline-flex items-center gap-3">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">warning</span>
+            <span>Alerts</span>
+          </span>
+          <span class="w-6 h-6 rounded-full bg-canvas-white text-night-ink font-body text-[0.8rem] font-bold inline-flex items-center justify-center tabular-nums">5</span>
+        </a>
+        <a href="../admin-payouts/code.html" class="inline-flex items-center gap-3 h-10 px-4 rounded-full text-ink-light hover:bg-ink-raised/60 hover:text-canvas-white font-body text-[0.95rem] font-semibold transition-colors duration-150 shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_balance_wallet</span>
+          <span>Payouts</span>
+        </a>
+        <a href="../admin-categories/code.html" class="inline-flex items-center gap-3 h-10 px-4 rounded-full text-ink-light hover:bg-ink-raised/60 hover:text-canvas-white font-body text-[0.95rem] font-semibold transition-colors duration-150 shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">category</span>
+          <span>Categories</span>
+        </a>
+        <a href="../admin-featured-products/code.html" aria-current="page" class="inline-flex items-center gap-3 h-10 px-4 rounded-full bg-ink-raised text-canvas-white font-body text-[0.95rem] font-semibold shrink-0">
+          <span class="material-symbols-outlined text-[20px] text-marigold" aria-hidden="true">star</span>
+          <span>Featured products</span>
+        </a>
+        <a href="../admin-users/code.html" class="inline-flex items-center gap-3 h-10 px-4 rounded-full text-ink-light hover:bg-ink-raised/60 hover:text-canvas-white font-body text-[0.95rem] font-semibold transition-colors duration-150 shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+          <span>Users</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0 p-6 flex flex-col gap-6">
+
+      <!-- 1. Title -->
+      <div>
+        <h1 class="font-display text-[2.4rem] leading-none text-night-ink font-extrabold" style="font-variation-settings: &#39;wdth&#39; 122;">
+          Featured products
+        </h1>
+        <p class="font-body text-[0.98rem] text-dusk-ink pt-1.5">What shoppers see first on the home page. Prices are before tax.</p>
+      </div>
+
+      <!-- 2. "Nominated by sellers", two panels in one row -->
+      <section aria-label="Nominated by sellers" class="flex flex-col gap-4">
+        <h2 class="font-display text-[1.4rem] leading-tight text-night-ink font-extrabold" style="font-variation-settings: &#39;wdth&#39; 120;">
+          Nominated by sellers
+        </h2>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+
+          <!-- Left (half width): Solid #1b1a3a "Next to decide" -->
+          <div class="bg-night-ink text-canvas-white rounded-2xl p-6 flex flex-col justify-start gap-6 h-full">
+            <h3 class="font-display text-[1.25rem] leading-tight text-canvas-white font-extrabold" style="font-variation-settings: &#39;wdth&#39; 120;">
+              Next to decide
+            </h3>
+
+            <div class="flex flex-col sm:flex-row items-start gap-6 my-auto">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB_dSonVbl233Ti7Qzlmu6AbNaoaWs09m3evLPlcpblz0ur_PO5MzvN7e0yW3e8AVj3CjlIzKZMk1T0Kxbej_Flm82f1SEKyB6wStQZeJ6z46bpl8T6GqxP-p_Ni0FjdjOv0CfscYk8GNL9TrySWgW_cGARUGYo8IenCwO33BCqJTfLMDuwmav13Xey5JhmgjhIG3hzKIV1keBNHgPcD7qt3gJ2zy2vfu0-O9dEspv94RYknKXu9YtqWMk" alt="Small oat-glazed bud vase with one stem" class="w-56 h-56 rounded-well object-cover border border-ink-rule shrink-0">
+
+              <div class="flex-1 min-w-0 flex flex-col justify-between gap-4 self-stretch">
+                <div class="flex flex-col gap-2">
+                  <p class="font-display text-[1.75rem] leading-tight font-extrabold text-canvas-white" style="font-variation-settings: &#39;wdth&#39; 118;">
+                    Bud vase
+                  </p>
+                  <p class="font-display text-[1.5rem] leading-none font-extrabold text-ink-light tabular-nums" style="font-variation-settings: &#39;wdth&#39; 115;">
+                    $22.00
+                  </p>
+                  <div class="inline-flex items-center gap-2 pt-1">
+                    <span class="w-8 h-8 rounded-fascia bg-[#c8461e] text-canvas-white font-body text-[0.78rem] font-bold inline-flex items-center justify-center shrink-0">CK</span>
+                    <span class="font-body text-[0.94rem] font-semibold text-canvas-white">Copper Kettle</span>
+                  </div>
+                  <p class="font-body text-[0.95rem] text-ink-light pt-1">
+                    A small vase for one or two stems.
+                  </p>
+                  <p class="font-body text-[0.86rem] text-ink-haze">
+                    Nominated Dec 9
+                  </p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3 pt-1">
+                  <button type="button" class="inline-flex items-center justify-center h-11 px-6 rounded-full bg-marigold hover:bg-marigold-deep text-night-ink font-label text-label transition-colors duration-150 active:translate-y-[1px]">
+                    <span data-design-text-token="label">Approve</span>
+                  </button>
+                  <button type="button" class="inline-flex items-center justify-center h-11 px-5 rounded-full border-[1.5px] border-canvas-white text-canvas-white hover:bg-ink-raised font-label text-label transition-colors duration-150">
+                    Reject
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right (half width): White "3 more waiting" -->
+          <div class="bg-canvas-white border border-kerb-line rounded-2xl p-6 flex flex-col justify-between gap-4 h-full">
+            <h3 class="font-display text-[1.25rem] leading-tight text-night-ink font-extrabold" style="font-variation-settings: &#39;wdth&#39; 120;">
+              3 more waiting
+            </h3>
+
+            <div class="flex-1 flex flex-col divide-y divide-kerb-line">
+              <!-- Row 1: Compact mechanical keyboard -->
+              <div class="flex-1 py-3.5 first:pt-0 last:pb-0 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-4 min-w-0">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDJkwvhf7sWabgrE3YIZTTNvqWKYXm6BpmgJbWgCKpeFN3QukiBEzBOT8L6vmOFDv-zSmaYKBMz2aQtcUgguSk3_JcsQ51wzW-3IUJMC10pFXUS01DTOyUSanFpgOEpKN3zA9wJ3KL7MAN1okqPyJdiG3vAxRI25TMwVBevVQbnEqugnbcptCWNAyesSjaUuCYq0tL-SgQIrrVGieHlTl_Y9QLAcf_FrOCGHnXe_CB3Eb1ODZp4" alt="Compact mechanical keyboard" class="w-[104px] h-[104px] rounded-well object-cover border border-kerb-line shrink-0">
+                  <div class="min-w-0 flex flex-col gap-1">
+                    <p class="font-body text-[1.04rem] font-bold text-night-ink leading-tight">Compact mechanical keyboard</p>
+                    <p class="font-display text-[1.05rem] font-extrabold text-night-ink tabular-nums" style="font-variation-settings: &#39;wdth&#39; 115;">$89.00</p>
+                    <div class="flex flex-wrap items-center gap-2 pt-0.5">
+                      <span class="w-8 h-8 rounded-fascia bg-[#7c3aed] text-canvas-white font-body text-[0.76rem] font-bold inline-flex items-center justify-center shrink-0">BB</span>
+                      <span class="font-body text-[0.88rem] font-semibold text-night-ink">Byte Bazaar</span>
+                      <span class="font-body text-[0.84rem] text-dusk-ink">Dec 10</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex flex-col sm:flex-row items-center gap-2 shrink-0">
+                  <button type="button" class="inline-flex items-center justify-center h-9 px-4 rounded-full border-[1.5px] border-night-ink text-night-ink hover:bg-night-ink hover:text-canvas-white font-body text-[0.86rem] font-bold transition-colors duration-150">Approve</button>
+                  <button type="button" class="inline-flex items-center justify-center h-9 px-4 rounded-full border-[1.5px] border-night-ink text-night-ink hover:bg-night-ink hover:text-canvas-white font-body text-[0.86rem] font-bold transition-colors duration-150">Reject</button>
+                </div>
+              </div>
+
+              <!-- Row 2: Cable-knit cardigan -->
+              <div class="flex-1 py-3.5 first:pt-0 last:pb-0 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-4 min-w-0">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAo4JYWY43bemrjfsCpv70OPjw-QGW6JRynyFD_Yv2FGWrDt-2aKWOqI4nyqE6rA1klVAZHxPmk--bnMUdCtPTGxY596SurItF4NYLRXxHGX620Dmt_3Cy0Cei1dN0BZ2p1xTCiXVAC3lnzhTc6HIja6NtgF7AqJp_YLYWi91ERc2fEx1HZZtG97y-Qolt8PJbXZS8tjgz8cP6IO-VcxFcemJ3p1j_9J2WhThqoOZpqdne-qogFTtMUDyid_w" alt="Cable-knit cardigan" class="w-[104px] h-[104px] rounded-well object-cover border border-kerb-line shrink-0">
+                  <div class="min-w-0 flex flex-col gap-1">
+                    <p class="font-body text-[1.04rem] font-bold text-night-ink leading-tight">Cable-knit cardigan</p>
+                    <p class="font-display text-[1.05rem] font-extrabold text-night-ink tabular-nums" style="font-variation-settings: &#39;wdth&#39; 115;">$88.00</p>
+                    <div class="flex flex-wrap items-center gap-2 pt-0.5">
+                      <span class="w-8 h-8 rounded-fascia bg-[#0f766e] text-canvas-white font-body text-[0.76rem] font-bold inline-flex items-center justify-center shrink-0">NK</span>
+                      <span class="font-body text-[0.88rem] font-semibold text-night-ink">Northwind Knits</span>
+                      <span class="font-body text-[0.84rem] text-dusk-ink">Dec 11</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex flex-col sm:flex-row items-center gap-2 shrink-0">
+                  <button type="button" class="inline-flex items-center justify-center h-9 px-4 rounded-full border-[1.5px] border-night-ink text-night-ink hover:bg-night-ink hover:text-canvas-white font-body text-[0.86rem] font-bold transition-colors duration-150">Approve</button>
+                  <button type="button" class="inline-flex items-center justify-center h-9 px-4 rounded-full border-[1.5px] border-night-ink text-night-ink hover:bg-night-ink hover:text-canvas-white font-body text-[0.86rem] font-bold transition-colors duration-150">Reject</button>
+                </div>
+              </div>
+
+              <!-- Row 3: Tea-for-one teapot -->
+              <div class="flex-1 py-3.5 first:pt-0 last:pb-0 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-4 min-w-0">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrA1bDD-FmPkKSFY5FkLQvwNcNoFl86ZEL-NvMjk_0MMYVvBeoJWyvVOFN0wvrbCs_6cqaPHsw_ydBgCq3jS3HfnqkE_NpNDYuk1TKeaXqiXaZqrIHTHbsxwqe1X3knrJO6pzAMODzfp3JBhrXl0OcIEhTUaVV3nQOGKNormkhmoAQIKkjR1tyaojg6VIVssgan6Ag__7Dz_GN4PqU3pRaTPfjiz4JAB0WSbrYyKM5dsoqKmzgMA" alt="Tea-for-one teapot" class="w-[104px] h-[104px] rounded-well object-cover border border-kerb-line shrink-0">
+                  <div class="min-w-0 flex flex-col gap-1">
+                    <p class="font-body text-[1.04rem] font-bold text-night-ink leading-tight">Tea-for-one teapot</p>
+                    <p class="font-display text-[1.05rem] font-extrabold text-night-ink tabular-nums" style="font-variation-settings: &#39;wdth&#39; 115;">$38.00</p>
+                    <div class="flex flex-wrap items-center gap-2 pt-0.5">
+                      <span class="w-8 h-8 rounded-fascia bg-[#c9e4ca] text-[#1c3b22] font-body text-[0.76rem] font-bold inline-flex items-center justify-center shrink-0">ST</span>
+                      <span class="font-body text-[0.88rem] font-semibold text-night-ink">Salt Lane Tea</span>
+                      <span class="font-body text-[0.84rem] text-dusk-ink">Dec 12</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex flex-col sm:flex-row items-center gap-2 shrink-0">
+                  <button type="button" class="inline-flex items-center justify-center h-9 px-4 rounded-full border-[1.5px] border-night-ink text-night-ink hover:bg-night-ink hover:text-canvas-white font-body text-[0.86rem] font-bold transition-colors duration-150">Approve</button>
+                  <button type="button" class="inline-flex items-center justify-center h-9 px-4 rounded-full border-[1.5px] border-night-ink text-night-ink hover:bg-night-ink hover:text-canvas-white font-body text-[0.86rem] font-bold transition-colors duration-150">Reject</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 3. "Featured now", full-width white panel, 4 cols x 2 rows -->
+      <section aria-label="Featured now" class="bg-canvas-white border border-kerb-line rounded-2xl p-6 flex flex-col gap-5">
+        <div class="flex flex-wrap items-baseline justify-between gap-3">
+          <h2 class="font-display text-[1.4rem] leading-tight text-night-ink font-extrabold" style="font-variation-settings: &#39;wdth&#39; 120;">
+            Featured now
+          </h2>
+          <p class="font-body text-[0.94rem] font-semibold text-dusk-ink tabular-nums">
+            8 products, newest first
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 items-stretch">
+
+          <!-- 1. Merino hoodie -->
+          <article class="border border-kerb-line rounded-well p-4 flex flex-col justify-between gap-3 h-full">
+            <div class="flex flex-col gap-3">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAn15ZXaPWz1orIvq6aPhm67SlxMRleJc80VoYBty4ZP77_mMi86gG0Lnk3TuwhYafOyRnItSINVM97gxYjVnrsZCfwOCiI2Q5J5OzGh9Rbj2uhefaGOL6l-_X-SEBzx3A6BaGHrIE3uHHk3VdQXH7vJkYuOH3ZO_C__TzLNGfGDMuE_bJHPTnR2A3znCekQLbX44zl6ADl3oG0UVjZdofC93uwdLenqt3PzcWQtAeQM3Tt0I_ri9cJ4_8kXA" alt="Merino hoodie" class="w-full aspect-square rounded-well object-cover border border-kerb-line">
+              <div>
+                <p class="font-body text-[1rem] font-bold text-night-ink leading-snug">Merino hoodie</p>
+                <p class="font-display text-[1.1rem] font-extrabold text-night-ink tabular-nums pt-0.5" style="font-variation-settings: &#39;wdth&#39; 115;">$64.00</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-8 h-8 rounded-fascia bg-[#0f766e] text-canvas-white font-body text-[0.76rem] font-bold inline-flex items-center justify-center shrink-0">NK</span>
+                <span class="font-body text-[0.88rem] font-semibold text-night-ink">Northwind Knits</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-2 border-t border-kerb-line">
+              <span class="font-body text-[0.84rem] text-dusk-ink">Since Dec 11</span>
+              <button type="button" class="inline-flex items-center justify-center h-8 px-3.5 rounded-full border border-night-ink text-night-ink hover:bg-night-ink hover:text-canvas-white font-body text-[0.82rem] font-semibold transition-colors duration-150">Remove</button>
+            </div>
+          </article>
+
+          <!-- 2. Sencha, 100 g tin -->
+          <article class="border border-kerb-line rounded-well p-4 flex flex-col justify-between gap-3 h-full">
+            <div class="flex flex-col gap-3">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAvvta9VWAyy8jELDlJ5efRwfS8gOrA0zO3B1JJ2r-keTaV8cygI87CWgfywtkofgd3VYGRWhMAB_ttgo9eJ9V-7zHMC7oIaBFbw1EdiKzTTFa9JXNBHhG8jwLcVi6uyKj9_K-JeHbnXJDIo19F0wz61GlPebAEv1ZkAaV78YAXSfSMGzXlGTe1Q2k7C7lyvfeoPfUWA-lKvYLC2hT33jZ0LvPIv40pfa7-06j_d54wgwfTowt0Evfd" alt="Sencha, 100 g tin" class="w-full aspect-square rounded-well object-cover border border-kerb-line">
+              <div>
+                <p class="font-body text-[1rem] font-bold text-night-ink leading-snug">Sencha, 100 g tin</p>
+                <p class="font-display text-[1.1rem] font-extrabold text-night-ink tabular-nums pt-0.5" style="font-variation-settings: &#39;wdth&#39; 115;">$18.00</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-8 h-8 rounded-fascia bg-[#c9e4ca] text-[#1c3b22] font-body text-[0.76rem] font-bold inline-flex items-center justify-center shrink-0">ST</span>
+                <span class="font-body text-[0.88rem] font-semibold text-night-ink">Salt Lane Tea</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-2 border-t border-kerb-line">
+              <span class="font-body text-[0.84rem] text-dusk-ink">Since Dec 10</span>
+              <button type="button" class="inline-flex items-center justify-center h-8 px-3.5 rounded-full border border-night-ink text-night-ink hover:bg-night-ink hover:text-canvas-white font-body text-[0.82rem] font-semibold transition-colors duration-150">Remove</button>
+            </div>
+          </article>
+
+          <!-- 3. Speckled stoneware mug -->
+          <article class="border border-kerb-line rounded-well p-4 flex flex-col justify-between gap-3 h-full">
+            <div class="flex flex-col gap-3">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCVj7osR0hDgpaZx4HKgSsOeN9T0e1FXoEFyA5PsdIoEBuqs3mMy_CRtTHVTko6Wz4Og9QWPr7D3PfhQr_RvajJMI2V4y8cu9VIMpXhDfZLuYYry8p9jURIHhkvQms4EJ5060Tw49FF7ZrPijBaRckt5IpcTWOiDApFtZ4YRpFCVSGXTMjb-c9GPVp0faLirCQtHkpTq3UT_MLzXLqelfh9lAE0AlVl05zdkgrpvrRDSa6KHJUjUvzpQrtY" alt="Speckled stoneware mug" class="w-full aspect-square rounded-well object-cover border border-kerb-line">
+              <div>
+                <p class="font-body text-[1rem] font-bold text-night-ink leading-snug">Speckled stoneware mug</p>
+                <p class="font-display text-[1.1rem] font-extrabold text-night-ink tabular-nums pt-0.5" style="font-variation-settings: &#39;wdth&#39; 115;">$26.00</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-8 h-8 rounded-fascia bg-[#c8461e] text-canvas-white font-body text-[0.76rem] font-bold inline-flex items-center justify-center shrink-0">CK</span>
+                <span class="font-body text-[0.88rem] font-semibold text-night-ink">Copper Kettle</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-2 border-t border-kerb-line">
+              <span class="font-body text-[0.84rem] text-dusk-ink">Since Dec 8</span>
+              <button type="button" class="inline-flex items-center justify-center h-8 px-3.5 rounded-full border border-night-ink text-night-ink hover:bg-night-ink hover:text-canvas-white font-body text-[0.82rem] font-semibold transition-colors duration-150">Remove</button>
+            </div>
+          </article>
+
+          <!-- 4. Dinner plates, set of 4 -->
+          <article class="border border-kerb-line rounded-well p-4 flex flex-col justify-between gap-3 h-full">
+            <div class="flex flex-col gap-3">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrC_QoOlJC49IzkhgyPSdWlF8ByWyGObPyVWRYUFeoOTi-_yJaSO-7rhCilsZRuL5wX0BAVc01xH4ruRoWQE-aIh8l67Pmb0LpRxwiNvN4hy9gJiBTtU43PS1bfcYXmsCq_KxPnW9V1tODME7JbO519bG9GHmBpS6aEgg3KvrchjTnmvrgjg1LgqyEfXKxoodO6ybFsD51WawPkiHU1BGj-xlo4CqtP8EpyGkOnNdzpo0OvRLOfjIqT3Q-px536r" alt="Dinner plates, set of 4" class="w-full aspect-square rounded-well object-cover border border-kerb-line">
+              <div>
+                <p class="font-body text-[1rem] font-bold text-night-ink leading-snug">Dinner plates, set of 4</p>
+                <p class="font-display text-[1.1rem] font-extrabold text-night-ink tabular-nums pt-0.5" style="font-variation-settings: &#39;wdth&#39; 115;">$72.00</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-8 h-8 rounded-fascia bg-[#c8461e] text-canvas-white font-body text-[0.76rem] font-bold inline-flex items-center justify-center shrink-0">CK</span>
+                <span class="font-body text-[0.88rem] font-semibold text-night-ink">Copper Kettle</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-2 border-t border-kerb-line">
+              <span class="font-body text-[0.84rem] text-dusk-ink">Since Dec 7</span>
+              <button type="button" class="inline-flex items-center justify-center h-8 px-3.5 rounded-full border border-night-ink text-night-ink hover:bg-night-ink hover:text-canvas-white font-body text-[0.82rem] font-semibold transition-colors duration-150">Remove</button>
+            </div>
+          </article>
+
+          <!-- 5. Field notebook, dot grid -->
+          <article class="border border-kerb-line rounded-well p-4 flex flex-col justify-between gap-3 h-full">
+            <div class="flex flex-col gap-3">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrASNWTL-1biXMc88WBrMwp6O8Lb5OpYQOMI39N9orQ4lqlLK9_y0VTCn2m91fZe-unzgJxCi8Gdr6IWzo7Qhm7_Mo5W2dJF_KNKSk9tqETAQnikyFapawrGXqOMq-18TGf9BRjoqZ7_QZflQy8ZmcmgB8IUKJPwqw8bOSBMGz8X6TeBWKZ2VMtcgukfHWzKDPwhBMiwvOoBnP49KhfF3VUv_WVDJauKk4kow275Tg_pkrVztmzl6p9XafuP7-zShw" alt="Field notebook, dot grid" class="w-full aspect-square rounded-well object-cover border border-kerb-line">
+              <div>
+                <p class="font-body text-[1rem] font-bold text-night-ink leading-snug">Field notebook, dot grid</p>
+                <p class="font-display text-[1.1rem] font-extrabold text-night-ink tabular-nums pt-0.5" style="font-variation-settings: &#39;wdth&#39; 115;">from $12.00</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-8 h-8 rounded-fascia bg-[#2e3a59] text-canvas-white font-body text-[0.76rem] font-bold inline-flex items-center justify-center shrink-0">PP</span>
+                <span class="font-body text-[0.88rem] font-semibold text-night-ink">Paper &amp; Pine</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-2 border-t border-kerb-line">
+              <span class="font-body text-[0.84rem] text-dusk-ink">Since Dec 5</span>
+              <button type="button" class="inline-flex items-center justify-center h-8 px-3.5 rounded-full border border-night-ink text-night-ink hover:bg-night-ink hover:text-canvas-white font-body text-[0.82rem] font-semibold transition-colors duration-150">Remove</button>
+            </div>
+          </article>
+
+          <!-- 6. Braided USB-C cable, 2 m -->
+          <article class="border border-kerb-line rounded-well p-4 flex flex-col justify-between gap-3 h-full">
+            <div class="flex flex-col gap-3">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCrQmTNENMn0pqiX-h23R1h7_4jFKOfGuApi1wxTOsNLJgJsAWlYQlDBw5kWA7weDeJRg0LA1vgoSYMiU4UF3GdIUSOh9t168qTi-iy63eXiU85b0t-npZFtpJzXTV7w7wC51O4ilIaWWI-KkkXuRC3iWEfMVV2xW8rtQVYIX4b_XQw5kQMpJ9m9Kpk9e--qYdcWeifAbcvfYWB7xQlAyRwD-buYMlo0yD3qp5o7_2xQpNZhRtAy74lf6an" alt="Braided USB-C cable, 2 m" class="w-full aspect-square rounded-well object-cover border border-kerb-line">
+              <div>
+                <p class="font-body text-[1rem] font-bold text-night-ink leading-snug">Braided USB-C cable, 2 m</p>
+                <p class="font-display text-[1.1rem] font-extrabold text-night-ink tabular-nums pt-0.5" style="font-variation-settings: &#39;wdth&#39; 115;">from $15.00</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-8 h-8 rounded-fascia bg-[#7c3aed] text-canvas-white font-body text-[0.76rem] font-bold inline-flex items-center justify-center shrink-0">BB</span>
+                <span class="font-body text-[0.88rem] font-semibold text-night-ink">Byte Bazaar</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-2 border-t border-kerb-line">
+              <span class="font-body text-[0.84rem] text-dusk-ink">Since Dec 3</span>
+              <button type="button" class="inline-flex items-center justify-center h-8 px-3.5 rounded-full border border-night-ink text-night-ink hover:bg-night-ink hover:text-canvas-white font-body text-[0.82rem] font-semibold transition-colors duration-150">Remove</button>
+            </div>
+          </article>
+
+          <!-- 7. Pothos in a clay pot -->
+          <article class="border border-kerb-line rounded-well p-4 flex flex-col justify-between gap-3 h-full">
+            <div class="flex flex-col gap-3">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA_XJTK2kevoI0i6b6J5FvjJVUGmLcWEYylThVGl6pzuBpzyoQtKdHwA9bOj2SiDQfMGzhjnbki1RR9B3GPKng_BSca1Z-CNA9QLZwSWNPj8vJeKzXSlY_gv4zWy1sdW25Fqp6hqmZg6EpXtOYsiOzHFYPdrafGu4tAWLwIVx57d4PetGDRcr_ic0iUwAlfSMqlVULIJMBiUKuKt9tUZZtSxLVYX_aj-LIibDGMcUWSosPLEWsswWWkGe5S" alt="Pothos in a clay pot" class="w-full aspect-square rounded-well object-cover border border-kerb-line">
+              <div>
+                <p class="font-body text-[1rem] font-bold text-night-ink leading-snug">Pothos in a clay pot</p>
+                <p class="font-display text-[1.1rem] font-extrabold text-night-ink tabular-nums pt-0.5" style="font-variation-settings: &#39;wdth&#39; 115;">from $22.00</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-8 h-8 rounded-fascia bg-[#f4b6c2] text-[#4a1b28] font-body text-[0.76rem] font-bold inline-flex items-center justify-center shrink-0">MM</span>
+                <span class="font-body text-[0.88rem] font-semibold text-night-ink">Moss &amp; Mortar</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-2 border-t border-kerb-line">
+              <span class="font-body text-[0.84rem] text-dusk-ink">Since Dec 2</span>
+              <button type="button" class="inline-flex items-center justify-center h-8 px-3.5 rounded-full border border-night-ink text-night-ink hover:bg-night-ink hover:text-canvas-white font-body text-[0.82rem] font-semibold transition-colors duration-150">Remove</button>
+            </div>
+          </article>
+
+          <!-- 8. Copper watering can -->
+          <article class="border border-kerb-line rounded-well p-4 flex flex-col justify-between gap-3 h-full">
+            <div class="flex flex-col gap-3">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAeyQXpI8S_8vgNUI29SfX7xioLkBvWyS99qxluDs3NTkEqKTv0PEZWtjNL3L4wKL5gf_WhyuCfkh8oz8-I4XOjzkiMdA-Oi8Z1ezfkPpwCTRNLbiMDhLbu8RN1Mvgno7ojW7b5bf3sGtYvhhtQJs_r_XUvwWRDyXErBMNLuzcHVoZjEuctzs8laab1sjMAe3YhA3bZBXl6BWx7QV8eMgB89aL8R0_T-hs1QCH4J6f2LSHIewfmvbBHtjM" alt="Copper watering can" class="w-full aspect-square rounded-well object-cover border border-kerb-line">
+              <div>
+                <p class="font-body text-[1rem] font-bold text-night-ink leading-snug">Copper watering can</p>
+                <p class="font-display text-[1.1rem] font-extrabold text-night-ink tabular-nums pt-0.5" style="font-variation-settings: &#39;wdth&#39; 115;">$28.00</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-8 h-8 rounded-fascia bg-[#f4b6c2] text-[#4a1b28] font-body text-[0.76rem] font-bold inline-flex items-center justify-center shrink-0">MM</span>
+                <span class="font-body text-[0.88rem] font-semibold text-night-ink">Moss &amp; Mortar</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-2 border-t border-kerb-line">
+              <span class="font-body text-[0.84rem] text-dusk-ink">Since Nov 30</span>
+              <button type="button" class="inline-flex items-center justify-center h-8 px-3.5 rounded-full border border-night-ink text-night-ink hover:bg-night-ink hover:text-canvas-white font-body text-[0.82rem] font-semibold transition-colors duration-150">Remove</button>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- 4. "Feature any product", full-width panel in solid #dfe3ff -->
+      <section aria-label="Feature any product" class="bg-awning-mist text-night-ink rounded-2xl p-6 flex flex-col gap-5">
+        <h2 class="font-display text-[1.4rem] leading-tight text-night-ink font-extrabold" style="font-variation-settings: &#39;wdth&#39; 120;">
+          Feature any product
+        </h2>
+
+        <!-- Search row -->
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-3 flex-1 min-w-[280px] max-w-xl">
+            <div class="relative flex-1">
+              <span class="material-symbols-outlined text-[20px] text-dusk-ink absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+              <input type="search" value="mug" aria-label="Search products to feature" class="h-[52px] w-full rounded-full border-[1.5px] border-dusk-ink bg-canvas-white pl-11 pr-4 font-body text-[0.98rem] font-semibold text-night-ink focus:border-awning-cobalt focus:ring-2 focus:ring-awning-cobalt/20 focus:outline-none">
+            </div>
+            <button type="button" class="inline-flex items-center justify-center h-[52px] px-6 rounded-full bg-canvas-white border-[1.5px] border-night-ink text-night-ink hover:bg-night-ink hover:text-canvas-white font-body text-[0.95rem] font-bold transition-colors duration-150 shrink-0">
+              Search
+            </button>
+          </div>
+
+          <p class="font-display text-[1.2rem] leading-none font-extrabold text-night-ink tabular-nums" style="font-variation-settings: &#39;wdth&#39; 115;">
+            6 products match
+          </p>
+        </div>
+
+        <!-- Six white boxes, 3 columns x 2 rows -->
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 items-stretch">
+
+          <!-- 1. Speckled stoneware mug (already Featured badge) -->
+          <div class="bg-canvas-white rounded-well p-4 flex items-center gap-4 h-full">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCVj7osR0hDgpaZx4HKgSsOeN9T0e1FXoEFyA5PsdIoEBuqs3mMy_CRtTHVTko6Wz4Og9QWPr7D3PfhQr_RvajJMI2V4y8cu9VIMpXhDfZLuYYry8p9jURIHhkvQms4EJ5060Tw49FF7ZrPijBaRckt5IpcTWOiDApFtZ4YRpFCVSGXTMjb-c9GPVp0faLirCQtHkpTq3UT_MLzXLqelfh9lAE0AlVl05zdkgrpvrRDSa6KHJUjUvzpQrtY" alt="Speckled stoneware mug" class="w-28 h-28 rounded-well object-cover border border-kerb-line shrink-0">
+            <div class="flex-1 min-w-0 flex flex-col justify-between gap-2 self-stretch">
+              <div>
+                <p class="font-body text-[0.98rem] font-bold text-night-ink leading-snug">Speckled stoneware mug</p>
+                <p class="font-display text-[1.05rem] font-extrabold text-night-ink tabular-nums pt-0.5" style="font-variation-settings: &#39;wdth&#39; 115;">$26.00</p>
+                <div class="flex items-center gap-2 pt-1">
+                  <span class="w-8 h-8 rounded-fascia bg-[#c8461e] text-canvas-white font-body text-[0.74rem] font-bold inline-flex items-center justify-center shrink-0">CK</span>
+                  <span class="font-body text-[0.86rem] font-semibold text-night-ink">Copper Kettle</span>
+                </div>
+              </div>
+              <span class="inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-canvas-white border border-night-ink text-night-ink font-body text-[0.82rem] font-semibold w-fit">
+                <span class="material-symbols-outlined text-[15px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+                <span>Featured</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- 2. Celadon tea mug -->
+          <div class="bg-canvas-white rounded-well p-4 flex items-center gap-4 h-full">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAYKbYdGIFP2wW7axxAnO-_6WLKgVB40UEHPsvtAhdnJiEDssWErAH7xMLxa6cUo5ziDrLp6dFGdIPEsvFRDXo-Lz0tWqdCDM0y2x-Qo55arCAZyAijUd1nHco12pQpx_9vco2_RQtmqWNkemJcXr39OayfabcDmMOjVm62AAkdV7BWgJiBtezfSyJRTyFIb9OzWP6P5r6OaJzxGikwQroo9okxP8IjhfMIfqi30T-V1jexdMluhyTHJw" alt="Celadon tea mug" class="w-28 h-28 rounded-well object-cover border border-kerb-line shrink-0">
+            <div class="flex-1 min-w-0 flex flex-col justify-between gap-2 self-stretch">
+              <div>
+                <p class="font-body text-[0.98rem] font-bold text-night-ink leading-snug">Celadon tea mug</p>
+                <p class="font-display text-[1.05rem] font-extrabold text-night-ink tabular-nums pt-0.5" style="font-variation-settings: &#39;wdth&#39; 115;">$19.00</p>
+                <div class="flex items-center gap-2 pt-1">
+                  <span class="w-8 h-8 rounded-fascia bg-[#c9e4ca] text-[#1c3b22] font-body text-[0.74rem] font-bold inline-flex items-center justify-center shrink-0">ST</span>
+                  <span class="font-body text-[0.86rem] font-semibold text-night-ink">Salt Lane Tea</span>
+                </div>
+              </div>
+              <button type="button" class="inline-flex items-center justify-center h-8 px-4 rounded-full border-[1.5px] border-night-ink text-night-ink hover:bg-night-ink hover:text-canvas-white font-body text-[0.84rem] font-bold transition-colors duration-150 w-fit">
+                Feature
+              </button>
+            </div>
+          </div>
+
+          <!-- 3. Enamel pencil mug -->
+          <div class="bg-canvas-white rounded-well p-4 flex items-center gap-4 h-full">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBY1uNM8tpQ8-lz3zidkMEeTZKwhCoIzHE1YQjH4I4HCMJAWU98NUPWZjPyPVk3n2OchLQhOYLKUMui57CLpxLdZ1mA1VTKdB1Qy6blr5o4WLBGJABO6UJhHnzvJmQf0vOqg6BTmhre6Itlg3NvC1FgSjp6TXMJnol0p__O2jN30APALrQCR5kiMQbNbIQGvs1N6uCgdFFmVZBYRIKXbD_Laxj1R077L7NovgoM9XymlkgC7BT8Ian9" alt="Enamel pencil mug" class="w-28 h-28 rounded-well object-cover border border-kerb-line shrink-0">
+            <div class="flex-1 min-w-0 flex flex-col justify-between gap-2 self-stretch">
+              <div>
+                <p class="font-body text-[0.98rem] font-bold text-night-ink leading-snug">Enamel pencil mug</p>
+                <p class="font-display text-[1.05rem] font-extrabold text-night-ink tabular-nums pt-0.5" style="font-variation-settings: &#39;wdth&#39; 115;">$14.00</p>
+                <div class="flex items-center gap-2 pt-1">
+                  <span class="w-8 h-8 rounded-fascia bg-[#2e3a59] text-canvas-white font-body text-[0.74rem] font-bold inline-flex items-center justify-center shrink-0">PP</span>
+                  <span class="font-body text-[0.86rem] font-semibold text-night-ink">Paper &amp; Pine</span>
+                </div>
+              </div>
+              <button type="button" class="inline-flex items-center justify-center h-8 px-4 rounded-full border-[1.5px] border-night-ink text-night-ink hover:bg-night-ink hover:text-canvas-white font-body text-[0.84rem] font-bold transition-colors duration-150 w-fit">
+                Feature
+              </button>
+            </div>
+          </div>
+
+          <!-- 4. Heated mug warmer -->
+          <div class="bg-canvas-white rounded-well p-4 flex items-center gap-4 h-full">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCbjIOAEH99NCihZKGMzjkcF1PGexm8BdJKKim59UagK8M6yu37QPaNBIxaaoMAAvB_WWYL8jPFENJasJ6NiDXFx9Qe6z-xvEZIKBxXlwKnbajdllHRkTCnKFuPxy-VS1LKbiACi8mL7VxY7NwYngJYEfrBMWmlFqaD3bOuxKqh9bEJUTuVqIiNvAAFkVwModyXEDrr_d4IMg2Ep8qmQM2s7eo4A49D_DlV8IRrxYUyetKbFV1YH737Zw" alt="Heated mug warmer" class="w-28 h-28 rounded-well object-cover border border-kerb-line shrink-0">
+            <div class="flex-1 min-w-0 flex flex-col justify-between gap-2 self-stretch">
+              <div>
+                <p class="font-body text-[0.98rem] font-bold text-night-ink leading-snug">Heated mug warmer</p>
+                <p class="font-display text-[1.05rem] font-extrabold text-night-ink tabular-nums pt-0.5" style="font-variation-settings: &#39;wdth&#39; 115;">$24.00</p>
+                <div class="flex items-center gap-2 pt-1">
+                  <span class="w-8 h-8 rounded-fascia bg-[#7c3aed] text-canvas-white font-body text-[0.74rem] font-bold inline-flex items-center justify-center shrink-0">BB</span>
+                  <span class="font-body text-[0.86rem] font-semibold text-night-ink">Byte Bazaar</span>
+                </div>
+              </div>
+              <button type="button" class="inline-flex items-center justify-center h-8 px-4 rounded-full border-[1.5px] border-night-ink text-night-ink hover:bg-night-ink hover:text-canvas-white font-body text-[0.84rem] font-bold transition-colors duration-150 w-fit">
+                Feature
+              </button>
+            </div>
+          </div>
+
+          <!-- 5. Tall latte mug -->
+          <div class="bg-canvas-white rounded-well p-4 flex items-center gap-4 h-full">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCrMU8rLwtl8SDx6wAcWci7akorS8CGRa8aZzDXoNzWIOuQBqmDXCklmBhJZNO0XM0162-To2zHCK7R0w_MXCPkexirYMjnCfIWI3bKaJNl5qxOR83kSIHza5pLitaxe-bVqA_QFubreKSgqL5xjwzlgKqMFXwkYUGCP_VM9r12u8ThiFq9Nh--X8aNU90TaOwjDpMcY_vAdponKoxb6dflnzFqNf1J58qPe_iU2zqhmgLFPQNvq6I" alt="Tall latte mug" class="w-28 h-28 rounded-well object-cover border border-kerb-line shrink-0">
+            <div class="flex-1 min-w-0 flex flex-col justify-between gap-2 self-stretch">
+              <div>
+                <p class="font-body text-[0.98rem] font-bold text-night-ink leading-snug">Tall latte mug</p>
+                <p class="font-display text-[1.05rem] font-extrabold text-night-ink tabular-nums pt-0.5" style="font-variation-settings: &#39;wdth&#39; 115;">$29.00</p>
+                <div class="flex items-center gap-2 pt-1">
+                  <span class="w-8 h-8 rounded-fascia bg-[#c8461e] text-canvas-white font-body text-[0.74rem] font-bold inline-flex items-center justify-center shrink-0">CK</span>
+                  <span class="font-body text-[0.86rem] font-semibold text-night-ink">Copper Kettle</span>
+                </div>
+              </div>
+              <button type="button" class="inline-flex items-center justify-center h-8 px-4 rounded-full border-[1.5px] border-night-ink text-night-ink hover:bg-night-ink hover:text-canvas-white font-body text-[0.84rem] font-bold transition-colors duration-150 w-fit">
+                Feature
+              </button>
+            </div>
+          </div>
+
+          <!-- 6. Seconds mug, mixed glazes -->
+          <div class="bg-canvas-white rounded-well p-4 flex items-center gap-4 h-full">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCEaclKRfQJYwtiNAtUdjcXOjkQk46xI2S3f6ON1MwRPNmztlql8XtsFRUTMy43gynlZBJgMGJ_pj8O8RoSaaTskObRiJdVtl_BCv6Sscp0RSLjLiemEvR7PAoNa4oqe-kIxl3jkYuERG-HO47a7UXYxBQJoSzHn9e26WcBy6UJITtWI4BRd_ZuBPeVyDqvvnUueuCd-I6f1gmT8yGKwM8P67mneVjpkqdcKzGiX_AY1SfO9wDDhUJ7SUo" alt="Seconds mug, mixed glazes" class="w-28 h-28 rounded-well object-cover border border-kerb-line shrink-0">
+            <div class="flex-1 min-w-0 flex flex-col justify-between gap-2 self-stretch">
+              <div>
+                <p class="font-body text-[0.98rem] font-bold text-night-ink leading-snug">Seconds mug, mixed glazes</p>
+                <p class="font-display text-[1.05rem] font-extrabold text-night-ink tabular-nums pt-0.5" style="font-variation-settings: &#39;wdth&#39; 115;">$18.00</p>
+                <div class="flex items-center gap-2 pt-1">
+                  <span class="w-8 h-8 rounded-fascia bg-[#c8461e] text-canvas-white font-body text-[0.74rem] font-bold inline-flex items-center justify-center shrink-0">CK</span>
+                  <span class="font-body text-[0.86rem] font-semibold text-night-ink">Copper Kettle</span>
+                </div>
+              </div>
+              <button type="button" class="inline-flex items-center justify-center h-8 px-4 rounded-full border-[1.5px] border-night-ink text-night-ink hover:bg-night-ink hover:text-canvas-white font-body text-[0.84rem] font-bold transition-colors duration-150 w-fit">
+                Feature
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+
+
+</body></html>

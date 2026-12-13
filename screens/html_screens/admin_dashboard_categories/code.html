@@ -1,0 +1,588 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Categories — CommerceHub Admin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'awning-cobalt': '#2234c9',
+        'awning-cobalt-deep': '#1a2aa8',
+        'awning-stripe': '#2b3fd8',
+        'awning-mist': '#dfe3ff',
+        'marigold': '#ffc531',
+        'marigold-deep': '#f5b80f',
+        'pavement': '#eef0f5',
+        'pavement-deep': '#e1e4ee',
+        'canvas-white': '#ffffff',
+        'kerb-line': '#d3d6e3',
+        'night-ink': '#1b1a3a',
+        'dusk-ink': '#5a5878',
+        'ink-raised': '#2a2852',
+        'ink-line': '#4a4878',
+        'ink-mist': '#c9cbe0',
+        'ink-haze': '#a9abc6',
+        'ink-light': '#e4e5f2',
+        'ink-rule': '#34325e',
+        'error-brick': '#b42318',
+      },
+      borderRadius: {
+        'plinth': '4px',
+        'tag': '6px',
+        'fascia': '8px',
+        'well': '14px',
+        'panel': '20px',
+        'full': '999px',
+      },
+      spacing: {
+        'hairline': '4px',
+        'tight': '8px',
+        'street': '12px',
+        'gutter': '28px',
+        'grid': '22px',
+        'section': '112px',
+      },
+      fontFamily: {
+        'display': ['"Anybody"', 'sans-serif'],
+        'headline': ['"Anybody"', 'sans-serif'],
+        'title': ['"Familjen Grotesk"', 'sans-serif'],
+        'body': ['"Familjen Grotesk"', 'sans-serif'],
+        'label': ['"Familjen Grotesk"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['4.4rem', { lineHeight: '0.9', letterSpacing: '-0.035em', fontWeight: '880' }],
+        'headline': ['3.3rem', { lineHeight: '0.95', letterSpacing: '-0.03em', fontWeight: '850' }],
+        'title': ['1.05rem', { lineHeight: '1.3', fontWeight: '600' }],
+        'body': ['17px', { lineHeight: '1.55', fontWeight: '400' }],
+        'label': ['0.98rem', { lineHeight: '1', fontWeight: '700' }],
+        'display-arabic': ['4.1rem', { lineHeight: '1.2', letterSpacing: '0', fontWeight: '400' }],
+        'headline-arabic': ['3rem', { lineHeight: '1.25', letterSpacing: '0', fontWeight: '400' }],
+        'body-arabic': ['17px', { lineHeight: '1.75', letterSpacing: '0', fontWeight: '400' }],
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@100..125,800..900&amp;family=Familjen+Grotesk:wght@400;600;700&amp;family=Readex+Pro:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-pavement text-night-ink font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Admin Frame Top Bar: 64px, #1a2aa8 -->
+  <header class="sticky top-0 z-30 h-16 bg-awning-cobalt-deep text-canvas-white px-4 sm:px-gutter flex items-center">
+    <div class="w-full flex items-center justify-between gap-4 min-w-0">
+      <div class="flex items-center gap-3.5 min-w-0">
+        <a href="../admin-alerts/code.html" class="inline-flex items-center gap-2.5 text-canvas-white rounded-tag shrink-0">
+          <svg width="24" height="26" viewBox="0 0 24 26" fill="none" aria-hidden="true">
+            <path d="M7.5 8V6a4.5 4.5 0 0 1 9 0v2" stroke="#ffc531" stroke-width="2.5" stroke-linecap="round"></path>
+            <rect x="2.5" y="8" width="19" height="15.5" rx="3" fill="#ffffff"></rect>
+            <rect x="8.5" y="12" width="7" height="2.4" rx="1.2" fill="#1a2aa8"></rect>
+          </svg>
+          <span class="font-display text-[1.28rem] font-extrabold" style="font-variation-settings: &#39;wdth&#39; 120;">CommerceHub</span>
+        </a>
+        <span class="inline-flex items-center h-7 px-3 rounded-full border border-canvas-white/60 font-body text-[0.82rem] font-semibold text-canvas-white whitespace-nowrap">
+          Admin
+        </span>
+      </div>
+
+      <div class="flex items-center gap-6 shrink-0">
+        <a href="../about-street/AboutStreet.html" class="font-body text-[0.95rem] font-semibold text-canvas-white py-1 border-b-2 border-transparent hover:border-canvas-white transition-colors duration-150">View site</a>
+        <a href="#ar" class="font-body text-[0.9rem] font-semibold text-awning-mist hover:text-canvas-white rounded-tag">EN / <span lang="ar">عربي</span></a>
+        <button type="button" class="inline-flex items-center gap-1.5 font-body text-[0.95rem] font-semibold text-canvas-white py-1 border-b-2 border-transparent hover:border-canvas-white transition-colors duration-150">
+          <span>Demo admin</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">expand_more</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Demo Strip: full width, 44px, #dfe3ff -->
+  <div class="h-11 bg-awning-mist text-night-ink px-4 sm:px-gutter flex items-center gap-2.5 border-b border-kerb-line">
+    <span class="material-symbols-outlined text-[18px] text-night-ink shrink-0" aria-hidden="true">info</span>
+    <p class="font-body text-[0.9rem] font-semibold text-night-ink">
+      Demo mode: you can explore all actions but not execute them.
+    </p>
+  </div>
+
+  <!-- Admin Dashboard Body: 240px Solid #1b1a3a Side Nav + Main Content -->
+  <div class="flex-1 flex flex-col lg:flex-row">
+
+    <!-- Side Navigation (8 items, "Categories" is current) -->
+    <aside aria-label="Admin navigation" class="w-full lg:w-60 shrink-0 bg-night-ink text-ink-light px-4 py-6">
+      <nav class="flex lg:flex-col gap-1.5 overflow-x-auto lg:overflow-visible">
+        <a href="#overview" class="inline-flex items-center gap-3 h-10 px-4 rounded-full text-ink-light hover:bg-ink-raised/60 hover:text-canvas-white font-body text-[0.95rem] font-semibold transition-colors duration-150 shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+          <span>Overview</span>
+        </a>
+        <a href="../admin-stores/code.html" class="inline-flex items-center gap-3 h-10 px-4 rounded-full text-ink-light hover:bg-ink-raised/60 hover:text-canvas-white font-body text-[0.95rem] font-semibold transition-colors duration-150 shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">storefront</span>
+          <span>Stores</span>
+        </a>
+        <a href="../admin-orders/code.html" class="inline-flex items-center gap-3 h-10 px-4 rounded-full text-ink-light hover:bg-ink-raised/60 hover:text-canvas-white font-body text-[0.95rem] font-semibold transition-colors duration-150 shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+          <span>Orders</span>
+        </a>
+        <a href="../admin-alerts/code.html" class="inline-flex items-center justify-between gap-3 h-10 px-4 rounded-full text-ink-light hover:bg-ink-raised/60 hover:text-canvas-white font-body text-[0.95rem] font-semibold transition-colors duration-150 shrink-0">
+          <span class="inline-flex items-center gap-3">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">warning</span>
+            <span>Alerts</span>
+          </span>
+          <span class="w-6 h-6 rounded-full bg-canvas-white text-night-ink font-body text-[0.8rem] font-bold inline-flex items-center justify-center tabular-nums">5</span>
+        </a>
+        <a href="../admin-payouts/code.html" class="inline-flex items-center gap-3 h-10 px-4 rounded-full text-ink-light hover:bg-ink-raised/60 hover:text-canvas-white font-body text-[0.95rem] font-semibold transition-colors duration-150 shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_balance_wallet</span>
+          <span>Payouts</span>
+        </a>
+        <a href="../admin-categories/code.html" aria-current="page" class="inline-flex items-center gap-3 h-10 px-4 rounded-full bg-ink-raised text-canvas-white font-body text-[0.95rem] font-semibold shrink-0">
+          <span class="material-symbols-outlined text-[20px] text-marigold" aria-hidden="true">category</span>
+          <span>Categories</span>
+        </a>
+        <a href="../admin-featured-products/code.html" class="inline-flex items-center gap-3 h-10 px-4 rounded-full text-ink-light hover:bg-ink-raised/60 hover:text-canvas-white font-body text-[0.95rem] font-semibold transition-colors duration-150 shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">star</span>
+          <span>Featured products</span>
+        </a>
+        <a href="../admin-users/code.html" class="inline-flex items-center gap-3 h-10 px-4 rounded-full text-ink-light hover:bg-ink-raised/60 hover:text-canvas-white font-body text-[0.95rem] font-semibold transition-colors duration-150 shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+          <span>Users</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0 p-6 flex flex-col gap-6">
+
+      <!-- 1. Title + Counts -->
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h1 class="font-display text-[2.4rem] leading-none text-night-ink font-extrabold" style="font-variation-settings: &#39;wdth&#39; 122;">
+            Categories
+          </h1>
+          <p class="font-body text-[0.98rem] text-dusk-ink pt-1.5">Shared by every store, in two levels</p>
+        </div>
+
+        <div class="flex flex-wrap items-baseline gap-6">
+          <p class="font-display text-[1.45rem] leading-none font-extrabold text-night-ink tabular-nums" style="font-variation-settings: &#39;wdth&#39; 118;">
+            6 main categories
+          </p>
+          <p class="font-display text-[1.45rem] leading-none font-extrabold text-dusk-ink tabular-nums" style="font-variation-settings: &#39;wdth&#39; 118;">
+            16 inside them
+          </p>
+        </div>
+      </div>
+
+      <!-- 2. Two panels in one row: Add a category (2/3 white) + What shoppers will see (1/3 #1b1a3a) -->
+      <section aria-label="Add a category and preview" class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+
+        <!-- Left (2/3): White panel "Add a category" -->
+        <div class="lg:col-span-2 bg-canvas-white border border-kerb-line rounded-2xl p-6 flex flex-col justify-between gap-5 h-full">
+          <h2 class="font-display text-[1.35rem] leading-tight text-night-ink font-extrabold" style="font-variation-settings: &#39;wdth&#39; 120;">
+            Add a category
+          </h2>
+
+          <div class="flex flex-col gap-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="flex flex-col gap-1.5">
+                <label for="cat-en" class="font-body text-[0.9rem] font-bold text-night-ink">English name</label>
+                <input id="cat-en" type="text" value="Pots and planters" class="h-13 h-[52px] w-full rounded-fascia border-[1.5px] border-dusk-ink bg-canvas-white px-4 font-body text-[1rem] text-night-ink focus:border-awning-cobalt focus:ring-2 focus:ring-awning-cobalt/20 focus:outline-none">
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="cat-ar" class="font-body text-[0.9rem] font-bold text-night-ink">Arabic name</label>
+                <input id="cat-ar" type="text" dir="rtl" lang="ar" value="أصص وأحواض زراعة" class="h-[52px] w-full rounded-fascia border-[1.5px] border-dusk-ink bg-canvas-white px-4 font-body-arabic text-[1.02rem] text-night-ink text-right focus:border-awning-cobalt focus:ring-2 focus:ring-awning-cobalt/20 focus:outline-none">
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-2">
+              <label for="cat-parent" class="font-body text-[0.9rem] font-bold text-night-ink">Goes inside</label>
+              <select id="cat-parent" class="h-[52px] w-full rounded-fascia border-[1.5px] border-dusk-ink bg-canvas-white px-4 font-body text-[1rem] text-night-ink focus:border-awning-cobalt focus:ring-2 focus:ring-awning-cobalt/20 focus:outline-none">
+                <option value="Garden" selected>Garden</option>
+                <option value="Clothing">Clothing</option>
+                <option value="Food and drink">Food and drink</option>
+                <option value="Home and kitchen">Home and kitchen</option>
+                <option value="Stationery">Stationery</option>
+                <option value="Electronics">Electronics</option>
+              </select>
+              <div class="flex items-center gap-2 pt-0.5 text-dusk-ink">
+                <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">info</span>
+                <p class="font-body text-[0.88rem]">Only main categories are listed, because categories have two levels at most.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <button type="button" class="inline-flex items-center justify-center h-11 px-6 rounded-full bg-marigold hover:bg-marigold-deep text-night-ink font-label text-label transition-colors duration-150 active:translate-y-[1px]">
+              <span data-design-text-token="label">Add category</span>
+            </button>
+            <button type="button" id="clear-cat-btn" class="inline-flex items-center justify-center h-11 px-5 rounded-full border-[1.5px] border-night-ink text-night-ink hover:bg-night-ink hover:text-canvas-white font-label text-label transition-colors duration-150">
+              Clear
+            </button>
+          </div>
+        </div>
+
+        <!-- Right (1/3): Solid #1b1a3a "What shoppers will see" -->
+        <div class="lg:col-span-1 bg-night-ink text-canvas-white rounded-2xl p-6 flex flex-col justify-between gap-4 h-full">
+          <h2 class="font-display text-[1.25rem] leading-tight text-canvas-white font-extrabold" style="font-variation-settings: &#39;wdth&#39; 120;">
+            What shoppers will see
+          </h2>
+
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAwIZOXi4IQ9ITDcPaRV3TeFGZLr9LqKs2ksZilc6TCR6tST5C7fP3OJE9nhukV3KwxYe4MNL_HeTadvhVp85hoI_S1sbRFKLm1oEq3m_-GCxWgWUByg2xvNo-raCZf_Y3ZwL1fA9liAS5zevZCrE40-XUyzVHs6EuTl-2d9ZQBjDv6wCv7CowAIHQgHsFDimYec3QPlp5dt0E3yUIEBYeKjN5i07PSnUybBGhdr4QMP_xRaFMPT4aXA4P-Sw8" alt="Terracotta pots and planters on a potting bench" class="w-full h-44 rounded-well object-cover border border-ink-rule">
+
+          <div class="flex flex-col gap-3">
+            <div class="flex flex-col gap-1.5">
+              <p class="font-body text-[0.86rem] font-semibold text-ink-haze">In English</p>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="inline-flex items-center h-8 px-3.5 rounded-full bg-canvas-white text-night-ink font-body text-[0.86rem] font-semibold">Houseplants</span>
+                <span class="inline-flex items-center h-8 px-3.5 rounded-full bg-canvas-white text-night-ink font-body text-[0.86rem] font-semibold">Garden tools</span>
+                <span id="preview-en-pill" class="inline-flex items-center h-8 px-3.5 rounded-full bg-awning-mist text-night-ink font-body text-[0.86rem] font-bold">Pots and planters</span>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <p class="font-body text-[0.86rem] font-semibold text-ink-haze">In Arabic</p>
+              <div dir="rtl" lang="ar" class="flex flex-wrap items-center gap-2">
+                <span class="inline-flex items-center h-8 px-3.5 rounded-full bg-canvas-white text-night-ink font-body-arabic text-[0.88rem] font-semibold">نباتات منزلية</span>
+                <span class="inline-flex items-center h-8 px-3.5 rounded-full bg-canvas-white text-night-ink font-body-arabic text-[0.88rem] font-semibold">أدوات الحديقة</span>
+                <span id="preview-ar-pill" class="inline-flex items-center h-8 px-3.5 rounded-full bg-awning-mist text-night-ink font-body-arabic text-[0.88rem] font-bold">أصص وأحواض زراعة</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. "All categories", 2 columns and 3 rows -->
+      <section aria-label="All categories" class="flex flex-col gap-4">
+        <h2 class="font-display text-[1.45rem] leading-tight text-night-ink font-extrabold" style="font-variation-settings: &#39;wdth&#39; 120;">
+          All categories
+        </h2>
+
+        <div class="grid grid-cols-1 xl:grid-cols-2 gap-6 items-stretch">
+
+          <!-- 1. Clothing -->
+          <article class="bg-canvas-white border border-kerb-line rounded-2xl overflow-hidden flex flex-col h-full">
+            <div class="bg-awning-mist p-5 flex items-center justify-between gap-4">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAn15ZXaPWz1orIvq6aPhm67SlxMRleJc80VoYBty4ZP77_mMi86gG0Lnk3TuwhYafOyRnItSINVM97gxYjVnrsZCfwOCiI2Q5J5OzGh9Rbj2uhefaGOL6l-_X-SEBzx3A6BaGHrIE3uHHk3VdQXH7vJkYuOH3ZO_C__TzLNGfGDMuE_bJHPTnR2A3znCekQLbX44zl6ADl3oG0UVjZdofC93uwdLenqt3PzcWQtAeQM3Tt0I_ri9cJ4_8kXA" alt="Folded wool knitwear" class="w-20 h-20 rounded-well object-cover border border-kerb-line shrink-0">
+                <div class="min-w-0">
+                  <h3 class="font-display text-[1.15rem] leading-tight font-extrabold text-night-ink" style="font-variation-settings: &#39;wdth&#39; 115;">Clothing</h3>
+                  <p class="font-body text-[0.9rem] font-semibold text-dusk-ink pt-1 tabular-nums">12 products</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-2.5 shrink-0">
+                <span dir="rtl" lang="ar" class="font-body-arabic text-[1.15rem] font-bold text-night-ink text-right">ملابس</span>
+                <button type="button" class="inline-flex items-center justify-center h-8 px-3 rounded-full bg-canvas-white border border-night-ink text-night-ink hover:bg-night-ink hover:text-canvas-white font-body text-[0.82rem] font-semibold transition-colors duration-150">Edit</button>
+              </div>
+            </div>
+
+            <div class="flex-1 flex flex-col divide-y divide-kerb-line px-5">
+              <div class="flex-1 py-4 flex items-center justify-between gap-4">
+                <div class="flex items-baseline gap-2.5 min-w-0">
+                  <span class="font-body text-[1rem] font-bold text-night-ink">Knitwear</span>
+                  <span class="font-body text-[0.9rem] text-dusk-ink tabular-nums">4</span>
+                </div>
+                <div class="flex items-center gap-3 shrink-0">
+                  <span dir="rtl" lang="ar" class="font-body-arabic text-[1.02rem] font-semibold text-night-ink text-right">ملابس صوفية</span>
+                  <button type="button" class="inline-flex items-center justify-center h-8 px-3.5 rounded-full border border-night-ink text-night-ink hover:bg-night-ink hover:text-canvas-white font-body text-[0.84rem] font-semibold transition-colors duration-150">Edit</button>
+                </div>
+              </div>
+
+              <div class="flex-1 py-4 flex items-center justify-between gap-4">
+                <div class="flex items-baseline gap-2.5 min-w-0">
+                  <span class="font-body text-[1rem] font-bold text-night-ink">Hats and scarves</span>
+                  <span class="font-body text-[0.9rem] text-dusk-ink tabular-nums">4</span>
+                </div>
+                <div class="flex items-center gap-3 shrink-0">
+                  <span dir="rtl" lang="ar" class="font-body-arabic text-[1.02rem] font-semibold text-night-ink text-right">قبعات وأوشحة</span>
+                  <button type="button" class="inline-flex items-center justify-center h-8 px-3.5 rounded-full border border-night-ink text-night-ink hover:bg-night-ink hover:text-canvas-white font-body text-[0.84rem] font-semibold transition-colors duration-150">Edit</button>
+                </div>
+              </div>
+
+              <div class="flex-1 py-4 flex items-center justify-between gap-4">
+                <div class="flex items-baseline gap-2.5 min-w-0">
+                  <span class="font-body text-[1rem] font-bold text-night-ink">Socks and gloves</span>
+                  <span class="font-body text-[0.9rem] text-dusk-ink tabular-nums">4</span>
+                </div>
+                <div class="flex items-center gap-3 shrink-0">
+                  <span dir="rtl" lang="ar" class="font-body-arabic text-[1.02rem] font-semibold text-night-ink text-right">جوارب وقفازات</span>
+                  <button type="button" class="inline-flex items-center justify-center h-8 px-3.5 rounded-full border border-night-ink text-night-ink hover:bg-night-ink hover:text-canvas-white font-body text-[0.84rem] font-semibold transition-colors duration-150">Edit</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. Food and drink -->
+          <article class="bg-canvas-white border border-kerb-line rounded-2xl overflow-hidden flex flex-col h-full">
+            <div class="bg-awning-mist p-5 flex items-center justify-between gap-4">
+              <div class="flex items-center gap-4 min-w-0">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAvvta9VWAyy8jELDlJ5efRwfS8gOrA0zO3B1JJ2r-keTaV8cygI87CWgfywtkofgd3VYGRWhMAB_ttgo9eJ9V-7zHMC7oIaBFbw1EdiKzTTFa9JXNBHhG8jwLcVi6uyKj9_K-JeHbnXJDIo19F0wz61GlPebAEv1ZkAaV78YAXSfSMGzXlGTe1Q2k7C7lyvfeoPfUWA-lKvYLC2hT33jZ0LvPIv40pfa7-06j_d54wgwfTowt0Evfd" alt="Loose-leaf tea and a cup" class="w-20 h-20 rounded-well object-cover border border-kerb-line shrink-0">
+                <div class="min-w-0">
+                  <h3 class="font-display text-[1.15rem] leading-tight font-extrabold text-night-ink" style="font-variation-settings: &#39;wdth&#39; 118;">Food and drink</h3>
+                  <p class="font-body text-[0.92rem] font-semibold text-dusk-ink pt-1 tabular-nums">12 products</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 shrink-0">
+                <span dir="rtl" lang="ar" class="font-body-arabic text-[1.15rem] font-bold text-night-ink text-right">مأكولات ومشروبات</span>
+                <button type="button" class="inline-flex items-center justify-center h-8 px-3.5 rounded-full bg-canvas-white border border-night-ink text-night-ink hover:bg-night-ink hover:text-canvas-white font-body text-[0.84rem] font-semibold transition-colors duration-150">Edit</button>
+              </div>
+            </div>
+
+            <div class="flex-1 flex flex-col divide-y divide-kerb-line px-5">
+              <div class="flex-1 py-4 flex items-center justify-between gap-4">
+                <div class="flex items-baseline gap-2.5 min-w-0">
+                  <span class="font-body text-[1rem] font-bold text-night-ink">Tea</span>
+                  <span class="font-body text-[0.9rem] text-dusk-ink tabular-nums">8</span>
+                </div>
+                <div class="flex items-center gap-3 shrink-0">
+                  <span dir="rtl" lang="ar" class="font-body-arabic text-[1.02rem] font-semibold text-night-ink text-right">شاي</span>
+                  <button type="button" class="inline-flex items-center justify-center h-8 px-3.5 rounded-full border border-night-ink text-night-ink hover:bg-night-ink hover:text-canvas-white font-body text-[0.84rem] font-semibold transition-colors duration-150">Edit</button>
+                </div>
+              </div>
+
+              <div class="flex-1 py-4 flex items-center justify-between gap-4">
+                <div class="flex items-baseline gap-2.5 min-w-0">
+                  <span class="font-body text-[1rem] font-bold text-night-ink">Teaware</span>
+                  <span class="font-body text-[0.9rem] text-dusk-ink tabular-nums">4</span>
+                </div>
+                <div class="flex items-center gap-3 shrink-0">
+                  <span dir="rtl" lang="ar" class="font-body-arabic text-[1.02rem] font-semibold text-night-ink text-right">أدوات الشاي</span>
+                  <button type="button" class="inline-flex items-center justify-center h-8 px-3.5 rounded-full border border-night-ink text-night-ink hover:bg-night-ink hover:text-canvas-white font-body text-[0.84rem] font-semibold transition-colors duration-150">Edit</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. Home and kitchen -->
+          <article class="bg-canvas-white border border-kerb-line rounded-2xl overflow-hidden flex flex-col h-full">
+            <div class="bg-awning-mist p-5 flex items-center justify-between gap-4">
+              <div class="flex items-center gap-4 min-w-0">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDRj8bhW8IhbYVvUvLmX-NaZjIsOohRAJXRmd_Yz0gKI6GATnDJWTUSY1NVwnBpBjObtx4F7pElSqP8Hzxc3rgOgoMm5jK9_PvSreW4-3jzsMxvNyAAYWmMfkv5x7oUjruq1tIGVvfUtAz3NOccNusSE_xFzRnVD9I3kYYi4QxWXrGyZRtiO8CQZeuMgBb_MTd5mib6zBrNNSJY_8Lujz6RDgbyfyFeA75PbuIWgO8vBgx6VtxClkjYPXJs-i4n" alt="Stoneware bowls" class="w-20 h-20 rounded-well object-cover border border-kerb-line shrink-0">
+                <div class="min-w-0">
+                  <h3 class="font-display text-[1.15rem] leading-tight font-extrabold text-night-ink" style="font-variation-settings: &#39;wdth&#39; 118;">Home and kitchen</h3>
+                  <p class="font-body text-[0.92rem] font-semibold text-dusk-ink pt-1 tabular-nums">14 products</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 shrink-0">
+                <span dir="rtl" lang="ar" class="font-body-arabic text-[1.15rem] font-bold text-night-ink text-right">المنزل والمطبخ</span>
+                <button type="button" class="inline-flex items-center justify-center h-8 px-3.5 rounded-full bg-canvas-white border border-night-ink text-night-ink hover:bg-night-ink hover:text-canvas-white font-body text-[0.84rem] font-semibold transition-colors duration-150">Edit</button>
+              </div>
+            </div>
+
+            <div class="flex-1 flex flex-col divide-y divide-kerb-line px-5">
+              <div class="flex-1 py-4 flex items-center justify-between gap-4">
+                <div class="flex items-baseline gap-2.5 min-w-0">
+                  <span class="font-body text-[1rem] font-bold text-night-ink">Mugs and cups</span>
+                  <span class="font-body text-[0.9rem] text-dusk-ink tabular-nums">5</span>
+                </div>
+                <div class="flex items-center gap-3 shrink-0">
+                  <span dir="rtl" lang="ar" class="font-body-arabic text-[1.02rem] font-semibold text-night-ink text-right">أكواب وفناجين</span>
+                  <button type="button" class="inline-flex items-center justify-center h-8 px-3.5 rounded-full border border-night-ink text-night-ink hover:bg-night-ink hover:text-canvas-white font-body text-[0.84rem] font-semibold transition-colors duration-150">Edit</button>
+                </div>
+              </div>
+
+              <div class="flex-1 py-4 flex items-center justify-between gap-4">
+                <div class="flex items-baseline gap-2.5 min-w-0">
+                  <span class="font-body text-[1rem] font-bold text-night-ink">Bowls and plates</span>
+                  <span class="font-body text-[0.9rem] text-dusk-ink tabular-nums">6</span>
+                </div>
+                <div class="flex items-center gap-3 shrink-0">
+                  <span dir="rtl" lang="ar" class="font-body-arabic text-[1.02rem] font-semibold text-night-ink text-right">أوعية وأطباق</span>
+                  <button type="button" class="inline-flex items-center justify-center h-8 px-3.5 rounded-full border border-night-ink text-night-ink hover:bg-night-ink hover:text-canvas-white font-body text-[0.84rem] font-semibold transition-colors duration-150">Edit</button>
+                </div>
+              </div>
+
+              <div class="flex-1 py-4 flex items-center justify-between gap-4">
+                <div class="flex items-baseline gap-2.5 min-w-0">
+                  <span class="font-body text-[1rem] font-bold text-night-ink">Home decor</span>
+                  <span class="font-body text-[0.9rem] text-dusk-ink tabular-nums">3</span>
+                </div>
+                <div class="flex items-center gap-3 shrink-0">
+                  <span dir="rtl" lang="ar" class="font-body-arabic text-[1.02rem] font-semibold text-night-ink text-right">ديكور المنزل</span>
+                  <button type="button" class="inline-flex items-center justify-center h-8 px-3.5 rounded-full border border-night-ink text-night-ink hover:bg-night-ink hover:text-canvas-white font-body text-[0.84rem] font-semibold transition-colors duration-150">Edit</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4. Stationery -->
+          <article class="bg-canvas-white border border-kerb-line rounded-2xl overflow-hidden flex flex-col h-full">
+            <div class="bg-awning-mist p-5 flex items-center justify-between gap-4">
+              <div class="flex items-center gap-4 min-w-0">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrASNWTL-1biXMc88WBrMwp6O8Lb5OpYQOMI39N9orQ4lqlLK9_y0VTCn2m91fZe-unzgJxCi8Gdr6IWzo7Qhm7_Mo5W2dJF_KNKSk9tqETAQnikyFapawrGXqOMq-18TGf9BRjoqZ7_QZflQy8ZmcmgB8IUKJPwqw8bOSBMGz8X6TeBWKZ2VMtcgukfHWzKDPwhBMiwvOoBnP49KhfF3VUv_WVDJauKk4kow275Tg_pkrVztmzl6p9XafuP7-zShw" alt="Notebooks and pens" class="w-20 h-20 rounded-well object-cover border border-kerb-line shrink-0">
+                <div class="min-w-0">
+                  <h3 class="font-display text-[1.15rem] leading-tight font-extrabold text-night-ink" style="font-variation-settings: &#39;wdth&#39; 118;">Stationery</h3>
+                  <p class="font-body text-[0.92rem] font-semibold text-dusk-ink pt-1 tabular-nums">12 products</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 shrink-0">
+                <span dir="rtl" lang="ar" class="font-body-arabic text-[1.15rem] font-bold text-night-ink text-right">قرطاسية</span>
+                <button type="button" class="inline-flex items-center justify-center h-8 px-3.5 rounded-full bg-canvas-white border border-night-ink text-night-ink hover:bg-night-ink hover:text-canvas-white font-body text-[0.84rem] font-semibold transition-colors duration-150">Edit</button>
+              </div>
+            </div>
+
+            <div class="flex-1 flex flex-col divide-y divide-kerb-line px-5">
+              <div class="flex-1 py-4 flex items-center justify-between gap-4">
+                <div class="flex items-baseline gap-2.5 min-w-0">
+                  <span class="font-body text-[1rem] font-bold text-night-ink">Notebooks</span>
+                  <span class="font-body text-[0.9rem] text-dusk-ink tabular-nums">4</span>
+                </div>
+                <div class="flex items-center gap-3 shrink-0">
+                  <span dir="rtl" lang="ar" class="font-body-arabic text-[1.02rem] font-semibold text-night-ink text-right">دفاتر</span>
+                  <button type="button" class="inline-flex items-center justify-center h-8 px-3.5 rounded-full border border-night-ink text-night-ink hover:bg-night-ink hover:text-canvas-white font-body text-[0.84rem] font-semibold transition-colors duration-150">Edit</button>
+                </div>
+              </div>
+
+              <div class="flex-1 py-4 flex items-center justify-between gap-4">
+                <div class="flex items-baseline gap-2.5 min-w-0">
+                  <span class="font-body text-[1rem] font-bold text-night-ink">Pens and pencils</span>
+                  <span class="font-body text-[0.9rem] text-dusk-ink tabular-nums">4</span>
+                </div>
+                <div class="flex items-center gap-3 shrink-0">
+                  <span dir="rtl" lang="ar" class="font-body-arabic text-[1.02rem] font-semibold text-night-ink text-right">أقلام</span>
+                  <button type="button" class="inline-flex items-center justify-center h-8 px-3.5 rounded-full border border-night-ink text-night-ink hover:bg-night-ink hover:text-canvas-white font-body text-[0.84rem] font-semibold transition-colors duration-150">Edit</button>
+                </div>
+              </div>
+
+              <div class="flex-1 py-4 flex items-center justify-between gap-4">
+                <div class="flex items-baseline gap-2.5 min-w-0">
+                  <span class="font-body text-[1rem] font-bold text-night-ink">Desk</span>
+                  <span class="font-body text-[0.9rem] text-dusk-ink tabular-nums">4</span>
+                </div>
+                <div class="flex items-center gap-3 shrink-0">
+                  <span dir="rtl" lang="ar" class="font-body-arabic text-[1.02rem] font-semibold text-night-ink text-right">لوازم المكتب</span>
+                  <button type="button" class="inline-flex items-center justify-center h-8 px-3.5 rounded-full border border-night-ink text-night-ink hover:bg-night-ink hover:text-canvas-white font-body text-[0.84rem] font-semibold transition-colors duration-150">Edit</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 5. Electronics -->
+          <article class="bg-canvas-white border border-kerb-line rounded-2xl overflow-hidden flex flex-col h-full">
+            <div class="bg-awning-mist p-5 flex items-center justify-between gap-4">
+              <div class="flex items-center gap-4 min-w-0">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCrQmTNENMn0pqiX-h23R1h7_4jFKOfGuApi1wxTOsNLJgJsAWlYQlDBw5kWA7weDeJRg0LA1vgoSYMiU4UF3GdIUSOh9t168qTi-iy63eXiU85b0t-npZFtpJzXTV7w7wC51O4ilIaWWI-KkkXuRC3iWEfMVV2xW8rtQVYIX4b_XQw5kQMpJ9m9Kpk9e--qYdcWeifAbcvfYWB7xQlAyRwD-buYMlo0yD3qp5o7_2xQpNZhRtAy74lf6an" alt="Headphones and cables" class="w-20 h-20 rounded-well object-cover border border-kerb-line shrink-0">
+                <div class="min-w-0">
+                  <h3 class="font-display text-[1.15rem] leading-tight font-extrabold text-night-ink" style="font-variation-settings: &#39;wdth&#39; 118;">Electronics</h3>
+                  <p class="font-body text-[0.92rem] font-semibold text-dusk-ink pt-1 tabular-nums">12 products</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 shrink-0">
+                <span dir="rtl" lang="ar" class="font-body-arabic text-[1.15rem] font-bold text-night-ink text-right">إلكترونيات</span>
+                <button type="button" class="inline-flex items-center justify-center h-8 px-3.5 rounded-full bg-canvas-white border border-night-ink text-night-ink hover:bg-night-ink hover:text-canvas-white font-body text-[0.84rem] font-semibold transition-colors duration-150">Edit</button>
+              </div>
+            </div>
+
+            <div class="flex-1 flex flex-col divide-y divide-kerb-line px-5">
+              <div class="flex-1 py-4 flex items-center justify-between gap-4">
+                <div class="flex items-baseline gap-2.5 min-w-0">
+                  <span class="font-body text-[1rem] font-bold text-night-ink">Cables and chargers</span>
+                  <span class="font-body text-[0.9rem] text-dusk-ink tabular-nums">6</span>
+                </div>
+                <div class="flex items-center gap-3 shrink-0">
+                  <span dir="rtl" lang="ar" class="font-body-arabic text-[1.02rem] font-semibold text-night-ink text-right">كابلات وشواحن</span>
+                  <button type="button" class="inline-flex items-center justify-center h-8 px-3.5 rounded-full border border-night-ink text-night-ink hover:bg-night-ink hover:text-canvas-white font-body text-[0.84rem] font-semibold transition-colors duration-150">Edit</button>
+                </div>
+              </div>
+
+              <div class="flex-1 py-4 flex items-center justify-between gap-4">
+                <div class="flex items-baseline gap-2.5 min-w-0">
+                  <span class="font-body text-[1rem] font-bold text-night-ink">Desk tech</span>
+                  <span class="font-body text-[0.9rem] text-dusk-ink tabular-nums">4</span>
+                </div>
+                <div class="flex items-center gap-3 shrink-0">
+                  <span dir="rtl" lang="ar" class="font-body-arabic text-[1.02rem] font-semibold text-night-ink text-right">تقنيات المكتب</span>
+                  <button type="button" class="inline-flex items-center justify-center h-8 px-3.5 rounded-full border border-night-ink text-night-ink hover:bg-night-ink hover:text-canvas-white font-body text-[0.84rem] font-semibold transition-colors duration-150">Edit</button>
+                </div>
+              </div>
+
+              <div class="flex-1 py-4 flex items-center justify-between gap-4">
+                <div class="flex items-baseline gap-2.5 min-w-0">
+                  <span class="font-body text-[1rem] font-bold text-night-ink">Audio</span>
+                  <span class="font-body text-[0.9rem] text-dusk-ink tabular-nums">2</span>
+                </div>
+                <div class="flex items-center gap-3 shrink-0">
+                  <span dir="rtl" lang="ar" class="font-body-arabic text-[1.02rem] font-semibold text-night-ink text-right">صوتيات</span>
+                  <button type="button" class="inline-flex items-center justify-center h-8 px-3.5 rounded-full border border-night-ink text-night-ink hover:bg-night-ink hover:text-canvas-white font-body text-[0.84rem] font-semibold transition-colors duration-150">Edit</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 6. Garden -->
+          <article class="bg-canvas-white border border-kerb-line rounded-2xl overflow-hidden flex flex-col h-full">
+            <div class="bg-awning-mist p-5 flex items-center justify-between gap-4">
+              <div class="flex items-center gap-4 min-w-0">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrA_XJTK2kevoI0i6b6J5FvjJVUGmLcWEYylThVGl6pzuBpzyoQtKdHwA9bOj2SiDQfMGzhjnbki1RR9B3GPKng_BSca1Z-CNA9QLZwSWNPj8vJeKzXSlY_gv4zWy1sdW25Fqp6hqmZg6EpXtOYsiOzHFYPdrafGu4tAWLwIVx57d4PetGDRcr_ic0iUwAlfSMqlVULIJMBiUKuKt9tUZZtSxLVYX_aj-LIibDGMcUWSosPLEWsswWWkGe5S" alt="Houseplants in clay pots" class="w-20 h-20 rounded-well object-cover border border-kerb-line shrink-0">
+                <div class="min-w-0">
+                  <h3 class="font-display text-[1.15rem] leading-tight font-extrabold text-night-ink" style="font-variation-settings: &#39;wdth&#39; 118;">Garden</h3>
+                  <p class="font-body text-[0.92rem] font-semibold text-dusk-ink pt-1 tabular-nums">11 products</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 shrink-0">
+                <span dir="rtl" lang="ar" class="font-body-arabic text-[1.15rem] font-bold text-night-ink text-right">الحديقة</span>
+                <button type="button" class="inline-flex items-center justify-center h-8 px-3.5 rounded-full bg-canvas-white border border-night-ink text-night-ink hover:bg-night-ink hover:text-canvas-white font-body text-[0.84rem] font-semibold transition-colors duration-150">Edit</button>
+              </div>
+            </div>
+
+            <div class="flex-1 flex flex-col divide-y divide-kerb-line px-5">
+              <div class="flex-1 py-4 flex items-center justify-between gap-4">
+                <div class="flex items-baseline gap-2.5 min-w-0">
+                  <span class="font-body text-[1rem] font-bold text-night-ink">Houseplants</span>
+                  <span class="font-body text-[0.9rem] text-dusk-ink tabular-nums">6</span>
+                </div>
+                <div class="flex items-center gap-3 shrink-0">
+                  <span dir="rtl" lang="ar" class="font-body-arabic text-[1.02rem] font-semibold text-night-ink text-right">نباتات منزلية</span>
+                  <button type="button" class="inline-flex items-center justify-center h-8 px-3.5 rounded-full border border-night-ink text-night-ink hover:bg-night-ink hover:text-canvas-white font-body text-[0.84rem] font-semibold transition-colors duration-150">Edit</button>
+                </div>
+              </div>
+
+              <div class="flex-1 py-4 flex items-center justify-between gap-4">
+                <div class="flex items-baseline gap-2.5 min-w-0">
+                  <span class="font-body text-[1rem] font-bold text-night-ink">Garden tools</span>
+                  <span class="font-body text-[0.9rem] text-dusk-ink tabular-nums">5</span>
+                </div>
+                <div class="flex items-center gap-3 shrink-0">
+                  <span dir="rtl" lang="ar" class="font-body-arabic text-[1.02rem] font-semibold text-night-ink text-right">أدوات الحديقة</span>
+                  <button type="button" class="inline-flex items-center justify-center h-8 px-3.5 rounded-full border border-night-ink text-night-ink hover:bg-night-ink hover:text-canvas-white font-body text-[0.84rem] font-semibold transition-colors duration-150">Edit</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var enInput = document.getElementById('cat-en');
+      var arInput = document.getElementById('cat-ar');
+      var enPill = document.getElementById('preview-en-pill');
+      var arPill = document.getElementById('preview-ar-pill');
+      var clearBtn = document.getElementById('clear-cat-btn');
+
+      enInput.addEventListener('input', function () {
+        enPill.textContent = enInput.value.trim() || 'New category';
+      });
+      arInput.addEventListener('input', function () {
+        arPill.textContent = arInput.value.trim() || 'تصنيف جديد';
+      });
+      clearBtn.addEventListener('click', function () {
+        enInput.value = '';
+        arInput.value = '';
+        enPill.textContent = 'New category';
+        arPill.textContent = 'تصنيف جديد';
+      });
+    })();
+  </script>
+
+
+</body></html>

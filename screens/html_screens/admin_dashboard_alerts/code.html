@@ -1,0 +1,532 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alerts — CommerceHub Admin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'awning-cobalt': '#2234c9',
+        'awning-cobalt-deep': '#1a2aa8',
+        'awning-stripe': '#2b3fd8',
+        'awning-mist': '#dfe3ff',
+        'marigold': '#ffc531',
+        'marigold-deep': '#f5b80f',
+        'pavement': '#eef0f5',
+        'pavement-deep': '#e1e4ee',
+        'canvas-white': '#ffffff',
+        'kerb-line': '#d3d6e3',
+        'night-ink': '#1b1a3a',
+        'dusk-ink': '#5a5878',
+        'ink-raised': '#2a2852',
+        'ink-line': '#4a4878',
+        'ink-mist': '#c9cbe0',
+        'ink-haze': '#a9abc6',
+        'ink-light': '#e4e5f2',
+        'ink-rule': '#34325e',
+        'error-brick': '#b42318',
+      },
+      borderRadius: {
+        'plinth': '4px',
+        'tag': '6px',
+        'fascia': '8px',
+        'well': '14px',
+        'panel': '20px',
+        'full': '999px',
+      },
+      spacing: {
+        'hairline': '4px',
+        'tight': '8px',
+        'street': '12px',
+        'gutter': '28px',
+        'grid': '22px',
+        'section': '112px',
+      },
+      fontFamily: {
+        'display': ['"Anybody"', 'sans-serif'],
+        'headline': ['"Anybody"', 'sans-serif'],
+        'title': ['"Familjen Grotesk"', 'sans-serif'],
+        'body': ['"Familjen Grotesk"', 'sans-serif'],
+        'label': ['"Familjen Grotesk"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['4.4rem', { lineHeight: '0.9', letterSpacing: '-0.035em', fontWeight: '880' }],
+        'headline': ['3.3rem', { lineHeight: '0.95', letterSpacing: '-0.03em', fontWeight: '850' }],
+        'title': ['1.05rem', { lineHeight: '1.3', fontWeight: '600' }],
+        'body': ['17px', { lineHeight: '1.55', fontWeight: '400' }],
+        'label': ['0.98rem', { lineHeight: '1', fontWeight: '700' }],
+        'display-arabic': ['4.1rem', { lineHeight: '1.2', letterSpacing: '0', fontWeight: '400' }],
+        'headline-arabic': ['3rem', { lineHeight: '1.25', letterSpacing: '0', fontWeight: '400' }],
+        'body-arabic': ['17px', { lineHeight: '1.75', letterSpacing: '0', fontWeight: '400' }],
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@100..125,800..900&amp;family=Familjen+Grotesk:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-pavement text-night-ink font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Admin Frame Top Bar: 64px, #1a2aa8 -->
+  <header class="sticky top-0 z-30 h-16 bg-awning-cobalt-deep text-canvas-white px-4 sm:px-gutter flex items-center">
+    <div class="w-full flex items-center justify-between gap-4 min-w-0">
+      <div class="flex items-center gap-3.5 min-w-0">
+        <a href="#overview" class="inline-flex items-center gap-2.5 text-canvas-white rounded-tag shrink-0">
+          <svg width="24" height="26" viewBox="0 0 24 26" fill="none" aria-hidden="true">
+            <path d="M7.5 8V6a4.5 4.5 0 0 1 9 0v2" stroke="#ffc531" stroke-width="2.5" stroke-linecap="round"></path>
+            <rect x="2.5" y="8" width="19" height="15.5" rx="3" fill="#ffffff"></rect>
+            <rect x="8.5" y="12" width="7" height="2.4" rx="1.2" fill="#1a2aa8"></rect>
+          </svg>
+          <span class="font-display text-[1.28rem] font-extrabold" style="font-variation-settings: &#39;wdth&#39; 120;">CommerceHub</span>
+        </a>
+        <span class="inline-flex items-center h-7 px-3 rounded-full border border-canvas-white/60 font-body text-[0.82rem] font-semibold text-canvas-white whitespace-nowrap">
+          Admin
+        </span>
+      </div>
+
+      <div class="flex items-center gap-6 shrink-0">
+        <a href="../about-street/AboutStreet.html" class="font-body text-[0.95rem] font-semibold text-canvas-white py-1 border-b-2 border-transparent hover:border-canvas-white transition-colors duration-150">View site</a>
+        <a href="#ar" class="font-body text-[0.9rem] font-semibold text-awning-mist hover:text-canvas-white rounded-tag">EN / <span lang="ar">عربي</span></a>
+        <button type="button" class="inline-flex items-center gap-1.5 font-body text-[0.95rem] font-semibold text-canvas-white py-1 border-b-2 border-transparent hover:border-canvas-white transition-colors duration-150">
+          <span>Demo admin</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">expand_more</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Demo Strip: full width, 44px, #dfe3ff -->
+  <div class="h-11 bg-awning-mist text-night-ink px-4 sm:px-gutter flex items-center gap-2.5 border-b border-kerb-line">
+    <span class="material-symbols-outlined text-[18px] text-night-ink shrink-0" aria-hidden="true">info</span>
+    <p class="font-body text-[0.9rem] font-semibold text-night-ink">
+      Demo mode: you can explore all actions but not execute them.
+    </p>
+  </div>
+
+  <!-- Admin Dashboard Body: 240px Solid #1b1a3a Side Nav + Main Content -->
+  <div class="flex-1 flex flex-col lg:flex-row">
+
+    <!-- Side Navigation (8 items, "Alerts" is current with 5 in white circle) -->
+    <aside aria-label="Admin navigation" class="w-full lg:w-60 shrink-0 bg-night-ink text-ink-light px-4 py-6">
+      <nav class="flex lg:flex-col gap-1.5 overflow-x-auto lg:overflow-visible">
+        <a href="#overview" class="inline-flex items-center gap-3 h-10 px-4 rounded-full text-ink-light hover:bg-ink-raised/60 hover:text-canvas-white font-body text-[0.95rem] font-semibold transition-colors duration-150 shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+          <span>Overview</span>
+        </a>
+        <a href="#stores" class="inline-flex items-center gap-3 h-10 px-4 rounded-full text-ink-light hover:bg-ink-raised/60 hover:text-canvas-white font-body text-[0.95rem] font-semibold transition-colors duration-150 shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">storefront</span>
+          <span>Stores</span>
+        </a>
+        <a href="#orders" class="inline-flex items-center gap-3 h-10 px-4 rounded-full text-ink-light hover:bg-ink-raised/60 hover:text-canvas-white font-body text-[0.95rem] font-semibold transition-colors duration-150 shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+          <span>Orders</span>
+        </a>
+        <a href="#alerts" aria-current="page" class="inline-flex items-center justify-between gap-3 h-10 px-4 rounded-full bg-ink-raised text-canvas-white font-body text-[0.95rem] font-semibold shrink-0">
+          <span class="inline-flex items-center gap-3">
+            <span class="material-symbols-outlined text-[20px] text-marigold" aria-hidden="true">warning</span>
+            <span>Alerts</span>
+          </span>
+          <span class="w-6 h-6 rounded-full bg-canvas-white text-night-ink font-body text-[0.8rem] font-bold inline-flex items-center justify-center tabular-nums">5</span>
+        </a>
+        <a href="#payouts" class="inline-flex items-center gap-3 h-10 px-4 rounded-full text-ink-light hover:bg-ink-raised/60 hover:text-canvas-white font-body text-[0.95rem] font-semibold transition-colors duration-150 shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_balance_wallet</span>
+          <span>Payouts</span>
+        </a>
+        <a href="#categories" class="inline-flex items-center gap-3 h-10 px-4 rounded-full text-ink-light hover:bg-ink-raised/60 hover:text-canvas-white font-body text-[0.95rem] font-semibold transition-colors duration-150 shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">category</span>
+          <span>Categories</span>
+        </a>
+        <a href="#featured" class="inline-flex items-center gap-3 h-10 px-4 rounded-full text-ink-light hover:bg-ink-raised/60 hover:text-canvas-white font-body text-[0.95rem] font-semibold transition-colors duration-150 shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">star</span>
+          <span>Featured products</span>
+        </a>
+        <a href="#users" class="inline-flex items-center gap-3 h-10 px-4 rounded-full text-ink-light hover:bg-ink-raised/60 hover:text-canvas-white font-body text-[0.95rem] font-semibold transition-colors duration-150 shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+          <span>Users</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0 p-6 flex flex-col gap-6">
+
+      <!-- 1. Title -->
+      <div>
+        <h1 class="font-display text-[2.4rem] leading-none text-night-ink font-extrabold" style="font-variation-settings: &#39;wdth&#39; 122;">
+          Alerts
+        </h1>
+        <p class="font-body text-[0.98rem] text-dusk-ink pt-1.5">Payments that need a person to look at them</p>
+      </div>
+
+      <!-- 2. Two panels in one row: Most urgent (2/3, #1b1a3a) + Open alerts (1/3, #dfe3ff) -->
+      <section aria-label="Urgent and open alerts summary" class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+
+        <!-- Left (2/3): Most urgent (#1b1a3a) -->
+        <div class="lg:col-span-2 bg-night-ink text-canvas-white rounded-2xl p-6 flex flex-col justify-between gap-5 h-full">
+          <div class="flex items-center justify-between gap-3">
+            <h2 class="font-display text-[1.25rem] leading-tight text-canvas-white font-extrabold" style="font-variation-settings: &#39;wdth&#39; 120;">
+              Most urgent
+            </h2>
+            <span class="font-body text-[0.88rem] text-ink-haze">Since Dec 12, 9:40 AM</span>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-start gap-6">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAn15ZXaPWz1orIvq6aPhm67SlxMRleJc80VoYBty4ZP77_mMi86gG0Lnk3TuwhYafOyRnItSINVM97gxYjVnrsZCfwOCiI2Q5J5OzGh9Rbj2uhefaGOL6l-_X-SEBzx3A6BaGHrIE3uHHk3VdQXH7vJkYuOH3ZO_C__TzLNGfGDMuE_bJHPTnR2A3znCekQLbX44zl6ADl3oG0UVjZdofC93uwdLenqt3PzcWQtAeQM3Tt0I_ri9cJ4_8kXA" alt="Folded moss green wool hoodie from Northwind Knits" class="w-40 h-40 rounded-well object-cover border border-ink-rule shrink-0">
+
+            <div class="flex-1 min-w-0 flex flex-col gap-3">
+              <div class="flex items-center gap-3.5">
+                <span class="w-11 h-11 rounded-full bg-error-brick text-canvas-white inline-flex items-center justify-center shrink-0" aria-hidden="true">
+                  <span class="material-symbols-outlined text-[24px]">warning</span>
+                </span>
+                <div>
+                  <p class="font-display text-[2.8rem] leading-none font-extrabold text-canvas-white tabular-nums" style="font-variation-settings: &#39;wdth&#39; 115;">
+                    $87.96
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <p class="font-body text-[1.08rem] font-bold text-canvas-white">Adam Reed is still owed this money</p>
+                <p class="font-body text-[0.95rem] text-ink-haze">The refund for order CH-000119 didn&#39;t go through.</p>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-4 pt-1">
+                <div class="flex items-center gap-3">
+                  <span class="w-11 h-11 rounded-fascia bg-[#0f766e] text-canvas-white font-body text-[0.95rem] font-bold inline-flex items-center justify-center shrink-0">NK</span>
+                  <span class="font-body text-[0.95rem] font-semibold text-canvas-white">Northwind Knits</span>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3">
+                  <a href="#order-119" class="inline-flex items-center justify-center h-11 px-6 rounded-full bg-marigold hover:bg-marigold-deep text-night-ink font-label text-label transition-colors duration-150 active:translate-y-[1px]">
+                    <span data-design-text-token="label">Open order</span>
+                  </a>
+                  <button type="button" class="inline-flex items-center justify-center h-11 px-5 rounded-full border-[1.5px] border-canvas-white text-canvas-white hover:bg-ink-raised font-label text-label transition-colors duration-150">
+                    Mark as resolved
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right (1/3): Open alerts (#dfe3ff) -->
+        <div class="lg:col-span-1 bg-awning-mist text-night-ink rounded-2xl p-6 flex flex-col justify-between gap-5 h-full">
+          <div class="flex items-baseline justify-between gap-3">
+            <h2 class="font-display text-[1.25rem] leading-tight text-night-ink font-extrabold" style="font-variation-settings: &#39;wdth&#39; 120;">
+              Open alerts
+            </h2>
+            <span class="font-display text-[3rem] leading-none font-extrabold text-night-ink tabular-nums" style="font-variation-settings: &#39;wdth&#39; 115;">5</span>
+          </div>
+
+          <div class="flex flex-col divide-y divide-night-ink/15">
+            <div class="py-2.5 first:pt-0 flex items-center justify-between gap-3">
+              <span class="inline-flex items-center gap-2.5 font-body text-[0.95rem] font-semibold text-night-ink">
+                <span class="material-symbols-outlined text-[20px] text-error-brick" aria-hidden="true">warning</span>
+                <span>Refund failed</span>
+              </span>
+              <span class="font-body text-[1.05rem] font-bold text-night-ink tabular-nums">1</span>
+            </div>
+
+            <div class="py-2.5 flex items-center justify-between gap-3">
+              <span class="inline-flex items-center gap-2.5 font-body text-[0.95rem] font-semibold text-night-ink">
+                <span class="material-symbols-outlined text-[20px] text-night-ink" aria-hidden="true">schedule</span>
+                <span>Late payment refunded</span>
+              </span>
+              <span class="font-body text-[1.05rem] font-bold text-night-ink tabular-nums">2</span>
+            </div>
+
+            <div class="py-2.5 flex items-center justify-between gap-3">
+              <span class="inline-flex items-center gap-2.5 font-body text-[0.95rem] font-semibold text-night-ink">
+                <span class="material-symbols-outlined text-[20px] text-night-ink" aria-hidden="true">difference</span>
+                <span>Wrong amount refunded</span>
+              </span>
+              <span class="font-body text-[1.05rem] font-bold text-night-ink tabular-nums">1</span>
+            </div>
+
+            <div class="py-2.5 last:pb-0 flex items-center justify-between gap-3">
+              <span class="inline-flex items-center gap-2.5 font-body text-[0.95rem] font-semibold text-night-ink">
+                <span class="material-symbols-outlined text-[20px] text-night-ink" aria-hidden="true">link_off</span>
+                <span>Payment message failed</span>
+              </span>
+              <span class="font-body text-[1.05rem] font-bold text-night-ink tabular-nums">1</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Large white panel: Open 5 / Resolved 12 + 5 alert rows -->
+      <section aria-label="Alerts list" class="bg-canvas-white rounded-2xl border border-kerb-line p-6 flex flex-col gap-4">
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-2">
+          <div class="flex items-center gap-2.5" role="group" aria-label="Alert status">
+            <button type="button" aria-pressed="true" class="inline-flex items-center gap-1.5 h-10 px-4 rounded-full bg-night-ink text-canvas-white font-body text-[0.92rem] font-semibold">
+              <span>Open</span>
+              <span class="tabular-nums">5</span>
+            </button>
+            <button type="button" aria-pressed="false" class="inline-flex items-center gap-1.5 h-10 px-4 rounded-full border-[1.5px] border-kerb-line text-night-ink hover:border-night-ink font-body text-[0.92rem] font-semibold transition-colors duration-150">
+              <span>Resolved</span>
+              <span class="tabular-nums text-dusk-ink">12</span>
+            </button>
+          </div>
+
+          <span class="font-body text-[0.9rem] font-semibold text-dusk-ink">Newest first</span>
+        </div>
+
+        <div class="divide-y divide-kerb-line">
+
+          <!-- Row 1: Refund failed (ONLY #b42318 circle) -->
+          <div class="min-h-[104px] py-4 flex flex-wrap xl:flex-nowrap items-center justify-between gap-5">
+            <div class="flex items-center gap-4 min-w-0 flex-1">
+              <span class="w-14 h-14 rounded-full bg-error-brick text-canvas-white inline-flex items-center justify-center shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-[26px]">warning</span>
+              </span>
+              <div class="min-w-0 flex flex-col gap-0.5">
+                <p class="font-body text-[1.08rem] font-bold text-night-ink">Refund failed</p>
+                <p class="font-body text-[0.95rem] text-dusk-ink">Adam Reed is still owed $87.96.</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3 w-48 shrink-0">
+              <span class="w-11 h-11 rounded-fascia bg-[#0f766e] text-canvas-white font-body text-[0.9rem] font-bold inline-flex items-center justify-center shrink-0">NK</span>
+              <span class="font-body text-[0.95rem] font-semibold text-night-ink whitespace-nowrap">Northwind Knits</span>
+            </div>
+
+            <div class="w-36 shrink-0 flex flex-col gap-0.5">
+              <a href="#order-119" class="font-body text-[0.95rem] font-bold text-awning-cobalt hover:underline tabular-nums whitespace-nowrap">CH-000119</a>
+              <span class="font-body text-[0.84rem] text-dusk-ink whitespace-nowrap">Dec 12, 9:40 AM</span>
+            </div>
+
+            <div class="flex items-center gap-2.5 shrink-0">
+              <a href="#order-119" class="inline-flex items-center justify-center h-10 px-4 rounded-full border-[1.5px] border-night-ink text-night-ink hover:bg-night-ink hover:text-canvas-white font-body text-[0.9rem] font-semibold transition-colors duration-150 whitespace-nowrap">
+                Open order
+              </a>
+              <button type="button" class="inline-flex items-center justify-center h-10 px-4 rounded-full border-[1.5px] border-night-ink text-night-ink hover:bg-night-ink hover:text-canvas-white font-body text-[0.9rem] font-semibold transition-colors duration-150 whitespace-nowrap">
+                Resolve
+              </button>
+            </div>
+          </div>
+
+          <!-- Row 2: Late payment refunded -->
+          <div class="min-h-[104px] py-4 flex flex-wrap xl:flex-nowrap items-center justify-between gap-5">
+            <div class="flex items-center gap-4 min-w-0 flex-1">
+              <span class="w-14 h-14 rounded-full bg-pavement text-night-ink inline-flex items-center justify-center shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-[26px]">schedule</span>
+              </span>
+              <div class="min-w-0 flex flex-col gap-0.5">
+                <p class="font-body text-[1.08rem] font-bold text-night-ink">Late payment refunded</p>
+                <p class="font-body text-[0.95rem] text-dusk-ink">$58.32 arrived 4 minutes after the order expired. It was sent back.</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3 w-48 shrink-0">
+              <span class="w-11 h-11 rounded-fascia bg-[#c9e4ca] text-[#1c3b22] font-body text-[0.9rem] font-bold inline-flex items-center justify-center shrink-0">ST</span>
+              <span class="font-body text-[0.95rem] font-semibold text-night-ink whitespace-nowrap">Salt Lane Tea</span>
+            </div>
+
+            <div class="w-36 shrink-0 flex flex-col gap-0.5">
+              <a href="#order-121" class="font-body text-[0.95rem] font-bold text-awning-cobalt hover:underline tabular-nums whitespace-nowrap">CH-000121</a>
+              <span class="font-body text-[0.84rem] text-dusk-ink whitespace-nowrap">Dec 11, 6:22 PM</span>
+            </div>
+
+            <div class="flex items-center gap-2.5 shrink-0">
+              <a href="#order-121" class="inline-flex items-center justify-center h-10 px-4 rounded-full border-[1.5px] border-night-ink text-night-ink hover:bg-night-ink hover:text-canvas-white font-body text-[0.9rem] font-semibold transition-colors duration-150 whitespace-nowrap">
+                Open order
+              </a>
+              <button type="button" class="inline-flex items-center justify-center h-10 px-4 rounded-full border-[1.5px] border-night-ink text-night-ink hover:bg-night-ink hover:text-canvas-white font-body text-[0.9rem] font-semibold transition-colors duration-150 whitespace-nowrap">
+                Resolve
+              </button>
+            </div>
+          </div>
+
+          <!-- Row 3: Wrong amount refunded -->
+          <div class="min-h-[104px] py-4 flex flex-wrap xl:flex-nowrap items-center justify-between gap-5">
+            <div class="flex items-center gap-4 min-w-0 flex-1">
+              <span class="w-14 h-14 rounded-full bg-pavement text-night-ink inline-flex items-center justify-center shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-[26px]">difference</span>
+              </span>
+              <div class="min-w-0 flex flex-col gap-0.5">
+                <p class="font-body text-[1.08rem] font-bold text-night-ink">Wrong amount refunded</p>
+                <p class="font-body text-[0.95rem] text-dusk-ink">The customer paid $72.26 for an order of $82.26. It was sent back.</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3 w-48 shrink-0">
+              <span class="w-11 h-11 rounded-fascia bg-[#7c3aed] text-canvas-white font-body text-[0.9rem] font-bold inline-flex items-center justify-center shrink-0">BB</span>
+              <span class="font-body text-[0.95rem] font-semibold text-night-ink whitespace-nowrap">Byte Bazaar</span>
+            </div>
+
+            <div class="w-36 shrink-0 flex flex-col gap-0.5">
+              <a href="#order-118" class="font-body text-[0.95rem] font-bold text-awning-cobalt hover:underline tabular-nums whitespace-nowrap">CH-000118</a>
+              <span class="font-body text-[0.84rem] text-dusk-ink whitespace-nowrap">Dec 10, 11:05 AM</span>
+            </div>
+
+            <div class="flex items-center gap-2.5 shrink-0">
+              <a href="#order-118" class="inline-flex items-center justify-center h-10 px-4 rounded-full border-[1.5px] border-night-ink text-night-ink hover:bg-night-ink hover:text-canvas-white font-body text-[0.9rem] font-semibold transition-colors duration-150 whitespace-nowrap">
+                Open order
+              </a>
+              <button type="button" class="inline-flex items-center justify-center h-10 px-4 rounded-full border-[1.5px] border-night-ink text-night-ink hover:bg-night-ink hover:text-canvas-white font-body text-[0.9rem] font-semibold transition-colors duration-150 whitespace-nowrap">
+                Resolve
+              </button>
+            </div>
+          </div>
+
+          <!-- Row 4: Payment message failed (No order linked, ONLY Resolve pill) -->
+          <div class="min-h-[104px] py-4 flex flex-wrap xl:flex-nowrap items-center justify-between gap-5">
+            <div class="flex items-center gap-4 min-w-0 flex-1">
+              <span class="w-14 h-14 rounded-full bg-pavement text-night-ink inline-flex items-center justify-center shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-[26px]">link_off</span>
+              </span>
+              <div class="min-w-0 flex flex-col gap-0.5">
+                <p class="font-body text-[1.08rem] font-bold text-night-ink">Payment message failed</p>
+                <p class="font-body text-[0.95rem] text-dusk-ink">A message from Stripe couldn&#39;t be processed after several tries.</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3 w-48 shrink-0">
+              <span class="font-body text-[0.92rem] font-semibold text-dusk-ink">No store</span>
+            </div>
+
+            <div class="w-36 shrink-0 flex flex-col gap-0.5">
+              <span class="font-body text-[0.92rem] font-semibold text-dusk-ink whitespace-nowrap">No order linked</span>
+              <span class="font-body text-[0.84rem] text-dusk-ink whitespace-nowrap">Dec 9, 3:48 AM</span>
+            </div>
+
+            <div class="flex items-center gap-2.5 shrink-0">
+              <button type="button" class="inline-flex items-center justify-center h-10 px-4 rounded-full border-[1.5px] border-night-ink text-night-ink hover:bg-night-ink hover:text-canvas-white font-body text-[0.9rem] font-semibold transition-colors duration-150 whitespace-nowrap">
+                Resolve
+              </button>
+            </div>
+          </div>
+
+          <!-- Row 5: Late payment refunded (Paper & Pine) -->
+          <div class="min-h-[104px] py-4 flex flex-wrap xl:flex-nowrap items-center justify-between gap-5">
+            <div class="flex items-center gap-4 min-w-0 flex-1">
+              <span class="w-14 h-14 rounded-full bg-pavement text-night-ink inline-flex items-center justify-center shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-[26px]">schedule</span>
+              </span>
+              <div class="min-w-0 flex flex-col gap-0.5">
+                <p class="font-body text-[1.08rem] font-bold text-night-ink">Late payment refunded</p>
+                <p class="font-body text-[0.95rem] text-dusk-ink">$53.76 arrived 11 minutes after the order expired. It was sent back.</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3 w-48 shrink-0">
+              <span class="w-11 h-11 rounded-fascia bg-[#2e3a59] text-canvas-white font-body text-[0.9rem] font-bold inline-flex items-center justify-center shrink-0">PP</span>
+              <span class="font-body text-[0.95rem] font-semibold text-night-ink whitespace-nowrap">Paper &amp; Pine</span>
+            </div>
+
+            <div class="w-36 shrink-0 flex flex-col gap-0.5">
+              <a href="#order-114" class="font-body text-[0.95rem] font-bold text-awning-cobalt hover:underline tabular-nums whitespace-nowrap">CH-000114</a>
+              <span class="font-body text-[0.84rem] text-dusk-ink whitespace-nowrap">Dec 8, 2:15 PM</span>
+            </div>
+
+            <div class="flex items-center gap-2.5 shrink-0">
+              <a href="#order-114" class="inline-flex items-center justify-center h-10 px-4 rounded-full border-[1.5px] border-night-ink text-night-ink hover:bg-night-ink hover:text-canvas-white font-body text-[0.9rem] font-semibold transition-colors duration-150 whitespace-nowrap">
+                Open order
+              </a>
+              <button type="button" class="inline-flex items-center justify-center h-10 px-4 rounded-full border-[1.5px] border-night-ink text-night-ink hover:bg-night-ink hover:text-canvas-white font-body text-[0.9rem] font-semibold transition-colors duration-150 whitespace-nowrap">
+                Resolve
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Resolved lately: full-width panel with "See all 12" -->
+      <section aria-label="Resolved lately" class="bg-canvas-white rounded-2xl border border-kerb-line p-6 flex flex-col gap-5">
+        <div class="flex items-center justify-between gap-4">
+          <h2 class="font-display text-[1.4rem] leading-tight text-night-ink font-extrabold" style="font-variation-settings: &#39;wdth&#39; 120;">
+            Resolved lately
+          </h2>
+          <a href="#resolved-all" class="font-body text-[0.95rem] font-semibold text-awning-cobalt hover:underline">See all 12</a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
+          <!-- Resolved 1 -->
+          <div class="rounded-well bg-pavement p-5 flex flex-col justify-between gap-4 h-full">
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-full bg-canvas-white text-night-ink inline-flex items-center justify-center shrink-0" aria-hidden="true">
+                  <span class="material-symbols-outlined text-[18px]">check</span>
+                </span>
+                <span class="font-body text-[1rem] font-bold text-night-ink">Late payment refunded</span>
+              </div>
+
+              <div class="flex items-center gap-3">
+                <span class="w-11 h-11 rounded-fascia bg-[#f4b6c2] text-[#4a1b28] font-body text-[0.9rem] font-bold inline-flex items-center justify-center shrink-0">MM</span>
+                <div>
+                  <p class="font-body text-[0.92rem] font-semibold text-night-ink">Moss &amp; Mortar</p>
+                  <p class="font-body text-[0.84rem] text-dusk-ink tabular-nums">CH-000102</p>
+                </div>
+              </div>
+
+              <p class="font-body text-[0.94rem] text-night-ink">&#34;Checked in Stripe.&#34;</p>
+            </div>
+
+            <p class="font-body text-[0.84rem] text-dusk-ink">Sara Nabil, Dec 8</p>
+          </div>
+
+          <!-- Resolved 2 -->
+          <div class="rounded-well bg-pavement p-5 flex flex-col justify-between gap-4 h-full">
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-full bg-canvas-white text-night-ink inline-flex items-center justify-center shrink-0" aria-hidden="true">
+                  <span class="material-symbols-outlined text-[18px]">check</span>
+                </span>
+                <span class="font-body text-[1rem] font-bold text-night-ink">Refund failed</span>
+              </div>
+
+              <div class="flex items-center gap-3">
+                <span class="w-11 h-11 rounded-fascia bg-[#7c3aed] text-canvas-white font-body text-[0.9rem] font-bold inline-flex items-center justify-center shrink-0">BB</span>
+                <div>
+                  <p class="font-body text-[0.92rem] font-semibold text-night-ink">Byte Bazaar</p>
+                  <p class="font-body text-[0.84rem] text-dusk-ink tabular-nums">CH-000096</p>
+                </div>
+              </div>
+
+              <p class="font-body text-[0.94rem] text-night-ink">&#34;Sent the refund again in Stripe, and it arrived.&#34;</p>
+            </div>
+
+            <p class="font-body text-[0.84rem] text-dusk-ink">Sara Nabil, Dec 6</p>
+          </div>
+
+          <!-- Resolved 3 -->
+          <div class="rounded-well bg-pavement p-5 flex flex-col justify-between gap-4 h-full">
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-full bg-canvas-white text-night-ink inline-flex items-center justify-center shrink-0" aria-hidden="true">
+                  <span class="material-symbols-outlined text-[18px]">check</span>
+                </span>
+                <span class="font-body text-[1rem] font-bold text-night-ink">Payment message failed</span>
+              </div>
+
+              <div class="flex items-center gap-3">
+                <span class="w-11 h-11 rounded-fascia bg-canvas-white border border-kerb-line text-dusk-ink inline-flex items-center justify-center shrink-0" aria-hidden="true">
+                  <span class="material-symbols-outlined text-[20px]">link_off</span>
+                </span>
+                <div>
+                  <p class="font-body text-[0.92rem] font-semibold text-night-ink">No order linked</p>
+                </div>
+              </div>
+
+              <p class="font-body text-[0.94rem] text-night-ink">&#34;An old test message.&#34;</p>
+            </div>
+
+            <p class="font-body text-[0.84rem] text-dusk-ink">Sara Nabil, Dec 5</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+
+</body></html>

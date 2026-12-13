@@ -1,0 +1,453 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Store theme — Copper Kettle — CommerceHub</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'awning-cobalt': '#2234c9',
+        'awning-cobalt-deep': '#1a2aa8',
+        'awning-stripe': '#2b3fd8',
+        'awning-mist': '#dfe3ff',
+        'marigold': '#ffc531',
+        'marigold-deep': '#f5b80f',
+        'pavement': '#eef0f5',
+        'pavement-deep': '#e1e4ee',
+        'canvas-white': '#ffffff',
+        'kerb-line': '#d3d6e3',
+        'night-ink': '#1b1a3a',
+        'dusk-ink': '#5a5878',
+        'ink-raised': '#2a2852',
+        'ink-line': '#4a4878',
+        'ink-mist': '#c9cbe0',
+        'ink-haze': '#a9abc6',
+        'ink-light': '#e4e5f2',
+        'ink-rule': '#34325e',
+        'error-brick': '#b42318',
+      },
+      borderRadius: {
+        'plinth': '4px',
+        'tag': '6px',
+        'fascia': '8px',
+        'well': '14px',
+        'panel': '20px',
+        'full': '999px',
+      },
+      spacing: {
+        'hairline': '4px',
+        'tight': '8px',
+        'street': '12px',
+        'gutter': '28px',
+        'grid': '22px',
+        'section': '112px',
+      },
+      fontFamily: {
+        'display': ['"Anybody"', 'sans-serif'],
+        'headline': ['"Anybody"', 'sans-serif'],
+        'title': ['"Familjen Grotesk"', 'sans-serif'],
+        'body': ['"Familjen Grotesk"', 'sans-serif'],
+        'label': ['"Familjen Grotesk"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['4.4rem', { lineHeight: '0.9', letterSpacing: '-0.035em', fontWeight: '880' }],
+        'headline': ['3.3rem', { lineHeight: '0.95', letterSpacing: '-0.03em', fontWeight: '850' }],
+        'title': ['1.05rem', { lineHeight: '1.3', fontWeight: '600' }],
+        'body': ['17px', { lineHeight: '1.55', fontWeight: '400' }],
+        'label': ['0.98rem', { lineHeight: '1', fontWeight: '700' }],
+        'display-arabic': ['4.1rem', { lineHeight: '1.2', letterSpacing: '0', fontWeight: '400' }],
+        'headline-arabic': ['3rem', { lineHeight: '1.25', letterSpacing: '0', fontWeight: '400' }],
+        'body-arabic': ['17px', { lineHeight: '1.75', letterSpacing: '0', fontWeight: '400' }],
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@100..125,800..900&amp;family=Big+Shoulders+Display:wght@800&amp;family=Courier+Prime:wght@700&amp;family=Familjen+Grotesk:wght@400;600;700&amp;family=Fredoka:wght@600;700&amp;family=Silkscreen:wght@700&amp;family=Young+Serif&amp;family=Zilla+Slab:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-pavement text-night-ink font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Vendor Frame Top Bar -->
+  <header class="sticky top-0 z-30 h-16 bg-awning-cobalt-deep text-canvas-white px-4 sm:px-gutter flex items-center">
+    <div class="w-full flex items-center justify-between gap-4 min-w-0">
+      <div class="flex items-center gap-4 min-w-0">
+        <a href="../vendor-overview-rich/code.html" class="inline-flex items-center gap-2.5 text-canvas-white rounded-tag shrink-0">
+          <svg width="24" height="26" viewBox="0 0 24 26" fill="none" aria-hidden="true">
+            <path d="M7.5 8V6a4.5 4.5 0 0 1 9 0v2" stroke="#ffc531" stroke-width="2.5" stroke-linecap="round"></path>
+            <rect x="2.5" y="8" width="19" height="15.5" rx="3" fill="#ffffff"></rect>
+            <rect x="8.5" y="12" width="7" height="2.4" rx="1.2" fill="#1a2aa8"></rect>
+          </svg>
+          <span class="font-display text-[1.28rem] font-extrabold" style="font-variation-settings: &#39;wdth&#39; 120;">CommerceHub</span>
+        </a>
+        <span class="hidden sm:inline border-s border-canvas-white/25 ps-4 font-body text-[0.98rem] font-semibold text-canvas-white whitespace-nowrap">Copper Kettle</span>
+      </div>
+
+      <div class="flex items-center gap-6 shrink-0">
+        <a href="../storefront-sections/code.html" class="font-body text-[0.95rem] font-semibold text-canvas-white py-1 border-b-2 border-transparent hover:border-canvas-white transition-colors duration-150">View store</a>
+        <a href="#ar" class="font-body text-[0.9rem] font-semibold text-awning-mist hover:text-canvas-white rounded-tag">EN / <span lang="ar">عربي</span></a>
+        <button type="button" class="inline-flex items-center gap-1.5 font-body text-[0.95rem] font-semibold text-canvas-white py-1 border-b-2 border-transparent hover:border-canvas-white transition-colors duration-150">
+          <span>Account</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">expand_more</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Dashboard Body -->
+  <div class="flex-1 flex flex-col lg:flex-row">
+
+    <!-- Side Navigation ("Landing page" stays current) -->
+    <aside aria-label="Vendor navigation" class="w-full lg:w-60 shrink-0 bg-night-ink text-ink-light px-4 py-6">
+      <nav class="flex lg:flex-col gap-1.5 overflow-x-auto lg:overflow-visible">
+        <a href="../vendor-overview-rich/code.html" class="inline-flex items-center gap-3 h-10 px-4 rounded-full text-ink-light hover:bg-ink-raised/60 hover:text-canvas-white font-body text-[0.95rem] font-semibold transition-colors duration-150 shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+          <span>Overview</span>
+        </a>
+        <a href="../vendor-products/code.html" class="inline-flex items-center gap-3 h-10 px-4 rounded-full text-ink-light hover:bg-ink-raised/60 hover:text-canvas-white font-body text-[0.95rem] font-semibold transition-colors duration-150 shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span>
+          <span>Products</span>
+        </a>
+        <a href="../vendor-orders/code.html" class="inline-flex items-center gap-3 h-10 px-4 rounded-full text-ink-light hover:bg-ink-raised/60 hover:text-canvas-white font-body text-[0.95rem] font-semibold transition-colors duration-150 shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+          <span>Orders</span>
+        </a>
+        <a href="../vendor-balance/code.html" class="inline-flex items-center gap-3 h-10 px-4 rounded-full text-ink-light hover:bg-ink-raised/60 hover:text-canvas-white font-body text-[0.95rem] font-semibold transition-colors duration-150 shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_balance_wallet</span>
+          <span>Balance</span>
+        </a>
+        <a href="../vendor-landing-builder/code.html" aria-current="page" class="inline-flex items-center gap-3 h-10 px-4 rounded-full bg-ink-raised text-canvas-white font-body text-[0.95rem] font-semibold shrink-0">
+          <span class="material-symbols-outlined text-[20px] text-marigold" aria-hidden="true">storefront</span>
+          <span>Landing page</span>
+        </a>
+        <a href="#coupons" class="inline-flex items-center gap-3 h-10 px-4 rounded-full text-ink-light hover:bg-ink-raised/60 hover:text-canvas-white font-body text-[0.95rem] font-semibold transition-colors duration-150 shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">confirmation_number</span>
+          <span>Coupons</span>
+        </a>
+        <a href="#subscribers" class="inline-flex items-center gap-3 h-10 px-4 rounded-full text-ink-light hover:bg-ink-raised/60 hover:text-canvas-white font-body text-[0.95rem] font-semibold transition-colors duration-150 shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">mail</span>
+          <span>Subscribers</span>
+        </a>
+        <a href="../vendor-store-settings/code.html" class="inline-flex items-center gap-3 h-10 px-4 rounded-full text-ink-light hover:bg-ink-raised/60 hover:text-canvas-white font-body text-[0.95rem] font-semibold transition-colors duration-150 shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+          <span>Store settings</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main id="top" class="flex-1 min-w-0 p-6 flex flex-col gap-6">
+
+      <!-- 1. Back link + Title -->
+      <div class="flex flex-col items-start gap-2">
+        <a href="../vendor-landing-builder/code.html" class="font-body text-[0.95rem] font-bold text-awning-cobalt underline underline-offset-4 hover:text-night-ink">
+          Back to landing page
+        </a>
+        <h1 class="font-display text-[2.4rem] leading-none text-night-ink font-extrabold" style="font-variation-settings: &#39;wdth&#39; 122;">
+          Store theme
+        </h1>
+        <p class="font-body text-[0.98rem] text-dusk-ink">
+          The color and lettering on everything that carries your name
+        </p>
+      </div>
+
+      <!-- 2. Two Columns of Equal Height -->
+      <section aria-label="Color, typeface, and shopfront preview" class="grid grid-cols-1 xl:grid-cols-[540px_1fr] gap-6 items-stretch">
+
+        <!-- LEFT (540px): Color + Typeface -->
+        <div class="flex flex-col gap-6">
+
+          <!-- Color Panel -->
+          <div class="bg-canvas-white rounded-2xl border border-kerb-line p-6 flex flex-col gap-5">
+            <h2 class="font-display text-[1.4rem] font-extrabold text-night-ink leading-none" style="font-variation-settings: &#39;wdth&#39; 120;">
+              Color
+            </h2>
+
+            <div class="grid grid-cols-7 gap-2 text-center">
+              <button type="button" aria-pressed="true" class="flex flex-col items-center gap-1.5">
+                <span class="w-14 h-14 rounded-full ring-[3px] ring-night-ink ring-offset-2 flex items-center justify-center" style="background-color: #c8461e;">
+                  <span class="material-symbols-outlined text-[24px] text-canvas-white" aria-hidden="true">check</span>
+                </span>
+                <span class="font-body text-[0.8rem] font-bold text-night-ink">Paprika</span>
+              </button>
+              <button type="button" aria-pressed="false" class="flex flex-col items-center gap-1.5">
+                <span class="w-14 h-14 rounded-full" style="background-color: #0f766e;"></span>
+                <span class="font-body text-[0.8rem] text-dusk-ink">Teal</span>
+              </button>
+              <button type="button" aria-pressed="false" class="flex flex-col items-center gap-1.5">
+                <span class="w-14 h-14 rounded-full" style="background-color: #7c3aed;"></span>
+                <span class="font-body text-[0.8rem] text-dusk-ink">Violet</span>
+              </button>
+              <button type="button" aria-pressed="false" class="flex flex-col items-center gap-1.5">
+                <span class="w-14 h-14 rounded-full" style="background-color: #f4b6c2;"></span>
+                <span class="font-body text-[0.8rem] text-dusk-ink">Blush</span>
+              </button>
+              <button type="button" aria-pressed="false" class="flex flex-col items-center gap-1.5">
+                <span class="w-14 h-14 rounded-full" style="background-color: #c9e4ca;"></span>
+                <span class="font-body text-[0.8rem] text-dusk-ink">Sage</span>
+              </button>
+              <button type="button" aria-pressed="false" class="flex flex-col items-center gap-1.5">
+                <span class="w-14 h-14 rounded-full" style="background-color: #2e3a59;"></span>
+                <span class="font-body text-[0.8rem] text-dusk-ink">Navy</span>
+              </button>
+              <button type="button" aria-pressed="false" class="flex flex-col items-center gap-1.5">
+                <span class="w-14 h-14 rounded-full" style="background-color: #e0a526;"></span>
+                <span class="font-body text-[0.8rem] text-dusk-ink">Mustard</span>
+              </button>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <label for="custom-hex" class="font-label text-[0.92rem] font-bold text-night-ink">Your own color</label>
+              <div class="h-12 px-3.5 bg-canvas-white border-[1.5px] border-dusk-ink flex items-center gap-3" style="border-radius: 10px;">
+                <span class="w-6 h-6 rounded shrink-0" style="background-color: #c8461e;" aria-hidden="true"></span>
+                <input id="custom-hex" type="text" value="#C8461E" class="flex-1 min-w-0 border-0 bg-transparent p-0 font-body text-[1rem] font-semibold text-night-ink focus:ring-0">
+              </div>
+              <p class="font-body text-[0.84rem] text-dusk-ink">
+                Any color works. We choose a text color that stays readable on it.
+              </p>
+            </div>
+          </div>
+
+          <!-- Typeface Panel -->
+          <div class="flex-1 bg-canvas-white rounded-2xl border border-kerb-line p-6 flex flex-col justify-between gap-4">
+            <h2 class="font-display text-[1.4rem] font-extrabold text-night-ink leading-none" style="font-variation-settings: &#39;wdth&#39; 120;">
+              Typeface
+            </h2>
+
+            <div class="grid grid-cols-3 gap-3">
+              <!-- Condensed (selected) -->
+              <button type="button" aria-pressed="true" class="h-[112px] rounded-xl bg-night-ink text-canvas-white p-3 flex flex-col items-center justify-center gap-1.5">
+                <span class="text-[1.75rem] font-extrabold leading-none" style="font-family: &#39;Big Shoulders Display&#39;, sans-serif;">Copper Kettle</span>
+                <span class="font-body text-[0.82rem] text-ink-haze">Condensed</span>
+              </button>
+
+              <!-- Serif -->
+              <button type="button" aria-pressed="false" class="h-[112px] rounded-xl bg-canvas-white border border-kerb-line hover:border-night-ink text-night-ink p-3 flex flex-col items-center justify-center gap-1.5">
+                <span class="text-[1.15rem] font-normal leading-none" style="font-family: &#39;Young Serif&#39;, serif;">Copper Kettle</span>
+                <span class="font-body text-[0.82rem] text-dusk-ink">Serif</span>
+              </button>
+
+              <!-- Slab -->
+              <button type="button" aria-pressed="false" class="h-[112px] rounded-xl bg-canvas-white border border-kerb-line hover:border-night-ink text-night-ink p-3 flex flex-col items-center justify-center gap-1.5">
+                <span class="text-[1.2rem] font-bold leading-none" style="font-family: &#39;Zilla Slab&#39;, serif;">Copper Kettle</span>
+                <span class="font-body text-[0.82rem] text-dusk-ink">Slab</span>
+              </button>
+
+              <!-- Typewriter -->
+              <button type="button" aria-pressed="false" class="h-[112px] rounded-xl bg-canvas-white border border-kerb-line hover:border-night-ink text-night-ink p-3 flex flex-col items-center justify-center gap-1.5">
+                <span class="text-[1.05rem] font-bold leading-none" style="font-family: &#39;Courier Prime&#39;, monospace;">Copper Kettle</span>
+                <span class="font-body text-[0.82rem] text-dusk-ink">Typewriter</span>
+              </button>
+
+              <!-- Rounded -->
+              <button type="button" aria-pressed="false" class="h-[112px] rounded-xl bg-canvas-white border border-kerb-line hover:border-night-ink text-night-ink p-3 flex flex-col items-center justify-center gap-1.5">
+                <span class="text-[1.25rem] font-bold leading-none" style="font-family: &#39;Fredoka&#39;, sans-serif;">Copper Kettle</span>
+                <span class="font-body text-[0.82rem] text-dusk-ink">Rounded</span>
+              </button>
+
+              <!-- Pixel -->
+              <button type="button" aria-pressed="false" class="h-[112px] rounded-xl bg-canvas-white border border-kerb-line hover:border-night-ink text-night-ink p-3 flex flex-col items-center justify-center gap-1.5">
+                <span class="text-[0.88rem] font-bold leading-none" style="font-family: &#39;Silkscreen&#39;, monospace;">Copper Kettle</span>
+                <span class="font-body text-[0.82rem] text-dusk-ink">Pixel</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- RIGHT (588px): Solid #1b1a3a Panel — Your shopfront -->
+        <div class="bg-night-ink text-canvas-white rounded-2xl p-6 flex flex-col justify-between gap-6">
+          <h2 class="font-display text-[1.4rem] font-extrabold text-canvas-white leading-none" style="font-variation-settings: &#39;wdth&#39; 120;">
+            Your shopfront
+          </h2>
+
+          <!-- Large Open Shopfront -->
+          <div class="flex flex-col">
+            <div class="h-16 rounded-t-2xl px-5 flex items-center gap-3.5" style="background-color: #c8461e;">
+              <div class="w-10 h-10 rounded-lg bg-canvas-white flex items-center justify-center shrink-0">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M5 10h11v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4v-6z" stroke="#c8461e" stroke-width="2.2"></path>
+                  <path d="M16 11h2a2 2 0 0 1 0 4h-2" stroke="#c8461e" stroke-width="2.2"></path>
+                  <path d="M8 10V7a3 3 0 0 1 6 0v3" stroke="#c8461e" stroke-width="2.2"></path>
+                </svg>
+              </div>
+              <span class="text-canvas-white text-[2rem] font-extrabold leading-none" style="font-family: &#39;Big Shoulders Display&#39;, sans-serif;">Copper Kettle</span>
+            </div>
+            <div class="border-x-[10px] p-4 grid grid-cols-3 gap-3" style="background-color: #fbe1d6; border-color: #c8461e;">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCVj7osR0hDgpaZx4HKgSsOeN9T0e1FXoEFyA5PsdIoEBuqs3mMy_CRtTHVTko6Wz4Og9QWPr7D3PfhQr_RvajJMI2V4y8cu9VIMpXhDfZLuYYry8p9jURIHhkvQms4EJ5060Tw49FF7ZrPijBaRckt5IpcTWOiDApFtZ4YRpFCVSGXTMjb-c9GPVp0faLirCQtHkpTq3UT_MLzXLqelfh9lAE0AlVl05zdkgrpvrRDSa6KHJUjUvzpQrtY" alt="Speckled mug" class="w-full h-[220px] rounded-well object-cover">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCU1XjUBczuGlmixIK7GXyexYAfw9gnJ-BclfpzgoIYMIvrTzYCQBSlicKBQzMqaA2nOIvgi39lPWhHI2haQGXCUvIesdi0AflWWhsL7EBuXi2QS3_XlUqoRHrMyydi8z2yoAeG_II-K_GR1geFodbixcZ5gSSdRTRhjzzIRaqqNzrQVETnplxI7Q9gZRYAy4p6k985CcqAhgdEnmciendsF-IzmFuQS34HZRHWHmzOO8ZpFOcGo2oN" alt="Ramen bowl" class="w-full h-[220px] rounded-well object-cover">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrC_QoOlJC49IzkhgyPSdWlF8ByWyGObPyVWRYUFeoOTi-_yJaSO-7rhCilsZRuL5wX0BAVc01xH4ruRoWQE-aIh8l67Pmb0LpRxwiNvN4hy9gJiBTtU43PS1bfcYXmsCq_KxPnW9V1tODME7JbO519bG9GHmBpS6aEgg3KvrchjTnmvrgjg1LgqyEfXKxoodO6ybFsD51WawPkiHU1BGj-xlo4CqtP8EpyGkOnNdzpo0OvRLOfjIqT3Q-px536r" alt="Dinner plates" class="w-full h-[220px] rounded-well object-cover">
+            </div>
+            <div class="w-full h-3 bg-ink-line rounded-plinth" aria-hidden="true"></div>
+          </div>
+
+          <!-- Two Tiles Side by Side: Your bag + In the street directory -->
+          <div class="grid grid-cols-[170px_1fr] gap-4 items-stretch">
+            <div class="bg-ink-raised rounded-xl p-4 flex flex-col items-center justify-between gap-2">
+              <span class="font-body text-[0.85rem] font-semibold text-ink-haze self-start">Your bag</span>
+              <svg viewBox="0 0 180 200" class="w-[116px] h-[128px]" aria-hidden="true">
+                <path d="M62 60V36a28 28 0 0 1 56 0v24" fill="none" stroke="#c99b67" stroke-width="5" stroke-dasharray="7 5" stroke-linecap="round"></path>
+                <polygon points="24,60 140,60 148,196 16,196" fill="#c8461e"></polygon>
+                <polygon points="140,60 162,70 164,196 148,196" fill="#a83a19"></polygon>
+                <polygon points="24,60 140,60 138,74 26,74" fill="#d2613d"></polygon>
+                <text x="82" y="132" text-anchor="middle" fill="#ffffff" font-family="Big Shoulders Display, sans-serif" font-weight="800" font-size="25">Copper Kettle</text>
+              </svg>
+            </div>
+
+            <div class="bg-ink-raised rounded-xl p-4 flex flex-col justify-between gap-3">
+              <span class="font-body text-[0.85rem] font-semibold text-ink-haze">In the street directory</span>
+              <div class="flex-1 bg-canvas-white rounded-xl p-4 flex items-stretch gap-3.5 text-night-ink">
+                <div class="w-2.5 rounded-full shrink-0" style="background-color: #c8461e;" aria-hidden="true"></div>
+                <div class="flex flex-col justify-center gap-1">
+                  <span class="text-[1.75rem] font-extrabold leading-none" style="font-family: &#39;Big Shoulders Display&#39;, sans-serif; color: #b23b0b;">Copper Kettle</span>
+                  <span class="font-body text-[0.88rem] text-night-ink">Wheel-thrown mugs, bowls and plates.</span>
+                  <span class="font-body text-[0.82rem] text-dusk-ink">14 products</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- 3. Colors we work out for you -->
+      <section aria-labelledby="derived-colors-heading" class="bg-canvas-white rounded-2xl border border-kerb-line p-6 flex flex-col gap-5">
+        <h2 id="derived-colors-heading" class="font-display text-[1.4rem] font-extrabold text-night-ink leading-none" style="font-variation-settings: &#39;wdth&#39; 120;">
+          Colors we work out for you
+        </h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="flex flex-col gap-2">
+            <div class="h-[120px] rounded-well" style="background-color: #c8461e;"></div>
+            <span class="font-title text-[1rem] font-bold text-night-ink">Your color</span>
+            <span class="font-body text-[0.86rem] text-dusk-ink">Name band, window frame and bag</span>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <div class="h-[120px] rounded-well flex items-center justify-center" style="background-color: #c8461e;">
+              <span class="font-display text-[2.8rem] font-extrabold text-canvas-white leading-none">Aa</span>
+            </div>
+            <span class="font-title text-[1rem] font-bold text-night-ink">Text on your color</span>
+            <span class="font-body text-[0.86rem] text-dusk-ink">White, because it is easy to read here</span>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <div class="h-[120px] rounded-well bg-canvas-white border border-kerb-line flex items-center justify-center">
+              <span class="font-display text-[2.8rem] font-extrabold leading-none" style="color: #b23b0b;">Aa</span>
+            </div>
+            <span class="font-title text-[1rem] font-bold text-night-ink">Text on light areas</span>
+            <span class="font-body text-[0.86rem] text-dusk-ink">A darker shade of your color</span>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <div class="h-[120px] rounded-well" style="background-color: #fbe1d6;"></div>
+            <span class="font-title text-[1rem] font-bold text-night-ink">Window glass</span>
+            <span class="font-body text-[0.86rem] text-dusk-ink">A light tint of your color</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. On your page -->
+      <section aria-labelledby="on-your-page-heading" class="bg-canvas-white rounded-2xl border border-kerb-line p-6 flex flex-col gap-5">
+        <h2 id="on-your-page-heading" class="font-display text-[1.4rem] font-extrabold text-night-ink leading-none" style="font-variation-settings: &#39;wdth&#39; 120;">
+          On your page
+        </h2>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+
+          <!-- Preview 1: Product card -->
+          <div class="flex flex-col gap-3">
+            <span class="font-title text-[1rem] font-bold text-night-ink">Product card</span>
+            <div class="flex-1 rounded-2xl border border-kerb-line overflow-hidden flex flex-col bg-canvas-white">
+              <div class="w-full shrink-0" style="height: 10px; background-color: #c8461e;"></div>
+              <div class="p-4 flex items-center justify-center" style="background-color: #fbe1d6;">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCVj7osR0hDgpaZx4HKgSsOeN9T0e1FXoEFyA5PsdIoEBuqs3mMy_CRtTHVTko6Wz4Og9QWPr7D3PfhQr_RvajJMI2V4y8cu9VIMpXhDfZLuYYry8p9jURIHhkvQms4EJ5060Tw49FF7ZrPijBaRckt5IpcTWOiDApFtZ4YRpFCVSGXTMjb-c9GPVp0faLirCQtHkpTq3UT_MLzXLqelfh9lAE0AlVl05zdkgrpvrRDSa6KHJUjUvzpQrtY" alt="Speckled stoneware mug" class="w-full h-[180px] rounded-well object-cover">
+              </div>
+              <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+                <div class="flex flex-col gap-1">
+                  <span class="inline-flex self-start px-2.5 py-0.5 rounded-tag text-[0.78rem] font-bold text-canvas-white" style="background-color: #c8461e;">Copper Kettle</span>
+                  <span class="font-title text-[1.05rem] font-bold text-night-ink">Speckled stoneware mug</span>
+                </div>
+                <div class="flex items-end justify-between gap-2">
+                  <div class="flex flex-col">
+                    <span class="font-body text-[1.15rem] font-bold text-night-ink tabular-nums">$26.00</span>
+                    <span class="font-body text-[0.78rem] text-dusk-ink">excl. tax</span>
+                  </div>
+                  <span class="inline-flex items-center justify-center h-9 px-5 rounded-full border-2 border-night-ink text-night-ink font-label text-[0.86rem] font-bold">Add</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Preview 2: Headings -->
+          <div class="flex flex-col gap-3">
+            <span class="font-title text-[1rem] font-bold text-night-ink">Headings</span>
+            <div class="flex-1 bg-pavement rounded-2xl p-4 flex flex-col justify-between gap-4">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBdX-i4RJgwwujK0FxDiKbKkkDNpWfgqNiotHWhuRR_8UT5vJTHS1IWjLTFL8hBEme9bs7pgDuqACf4V6BVHO0qtTL1PxeHBMI0yuv5YiMu3GKVama7HTufe5l-RuyqT9Kk-dK6a6qCwNUbdcy4ZNvTb6mMy_qhv65XnBQXZ8L5BPX5RLtpQfMyBkgRCqkipSfGl-1hpMFYH9bLIYCmj5UaIMrMGqVvv745g48fzDErm7IyuUV3h14qHdgD" alt="Stoneware on a wooden shelf" class="w-full h-[196px] rounded-well object-cover">
+              <p class="font-extrabold text-[2.2rem] leading-none" style="font-family: &#39;Big Shoulders Display&#39;, sans-serif; color: #b23b0b;">
+                Made on the wheel, fired twice
+              </p>
+            </div>
+          </div>
+
+          <!-- Preview 3: Newsletter box -->
+          <div class="flex flex-col gap-3">
+            <span class="font-title text-[1rem] font-bold text-night-ink">Newsletter box</span>
+            <div class="flex-1 rounded-2xl overflow-hidden flex flex-col" style="background-color: #fbe1d6;">
+              <div class="w-full shrink-0" style="height: 10px; background-color: #c8461e;"></div>
+              <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+                <div class="flex flex-col gap-2">
+                  <h3 class="font-extrabold text-[2rem] leading-none" style="font-family: &#39;Big Shoulders Display&#39;, sans-serif; color: #b23b0b;">
+                    Hear about the next firing
+                  </h3>
+                  <p class="font-body text-[0.95rem] text-night-ink leading-snug">
+                    One email when a new batch comes out of the kiln. Seconds go to the list first.
+                  </p>
+                </div>
+                <div class="flex flex-col gap-3">
+                  <div class="h-11 px-3.5 rounded-lg bg-canvas-white border border-dusk-ink flex items-center">
+                    <span class="font-body text-[0.9rem] text-dusk-ink">you@example.com</span>
+                  </div>
+                  <div>
+                    <span class="inline-flex items-center justify-center h-10 px-6 rounded-full border-2 border-night-ink text-night-ink font-label text-[0.88rem] font-bold">
+                      Sign me up
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 5. Last Bar: Solid #1b1a3a with Discard and Save changes -->
+      <section aria-label="Save theme" class="bg-night-ink text-canvas-white rounded-2xl p-6 flex flex-wrap items-center justify-between gap-6">
+        <p class="font-display text-[1.45rem] font-extrabold text-canvas-white leading-none" style="font-variation-settings: &#39;wdth&#39; 118;">
+          Shoppers see your new look as soon as you save
+        </p>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <a href="../vendor-landing-builder/code.html" class="inline-flex items-center justify-center h-11 px-6 rounded-full border-2 border-canvas-white text-canvas-white hover:bg-canvas-white hover:text-night-ink font-label text-[0.95rem] font-bold transition-colors duration-150">
+            Discard
+          </a>
+          <button type="button" class="inline-flex items-center justify-center h-12 px-8 rounded-full bg-marigold text-night-ink hover:bg-marigold-warm font-label text-[1rem] font-bold transition-colors duration-150">
+            Save changes
+          </button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+
+
+</body></html>

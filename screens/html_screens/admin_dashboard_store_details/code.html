@@ -1,0 +1,459 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loom &amp; Ladder — CommerceHub Admin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'awning-cobalt': '#2234c9',
+        'awning-cobalt-deep': '#1a2aa8',
+        'awning-stripe': '#2b3fd8',
+        'awning-mist': '#dfe3ff',
+        'marigold': '#ffc531',
+        'marigold-deep': '#f5b80f',
+        'pavement': '#eef0f5',
+        'pavement-deep': '#e1e4ee',
+        'canvas-white': '#ffffff',
+        'kerb-line': '#d3d6e3',
+        'night-ink': '#1b1a3a',
+        'dusk-ink': '#5a5878',
+        'ink-raised': '#2a2852',
+        'ink-line': '#4a4878',
+        'ink-mist': '#c9cbe0',
+        'ink-haze': '#a9abc6',
+        'ink-light': '#e4e5f2',
+        'ink-rule': '#34325e',
+        'error-brick': '#b42318',
+      },
+      borderRadius: {
+        'plinth': '4px',
+        'tag': '6px',
+        'fascia': '8px',
+        'well': '14px',
+        'panel': '20px',
+        'full': '999px',
+      },
+      spacing: {
+        'hairline': '4px',
+        'tight': '8px',
+        'street': '12px',
+        'gutter': '28px',
+        'grid': '22px',
+        'section': '112px',
+      },
+      fontFamily: {
+        'display': ['"Anybody"', 'sans-serif'],
+        'headline': ['"Anybody"', 'sans-serif'],
+        'title': ['"Familjen Grotesk"', 'sans-serif'],
+        'body': ['"Familjen Grotesk"', 'sans-serif'],
+        'label': ['"Familjen Grotesk"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['4.4rem', { lineHeight: '0.9', letterSpacing: '-0.035em', fontWeight: '880' }],
+        'headline': ['3.3rem', { lineHeight: '0.95', letterSpacing: '-0.03em', fontWeight: '850' }],
+        'title': ['1.05rem', { lineHeight: '1.3', fontWeight: '600' }],
+        'body': ['17px', { lineHeight: '1.55', fontWeight: '400' }],
+        'label': ['0.98rem', { lineHeight: '1', fontWeight: '700' }],
+        'display-arabic': ['4.1rem', { lineHeight: '1.2', letterSpacing: '0', fontWeight: '400' }],
+        'headline-arabic': ['3rem', { lineHeight: '1.25', letterSpacing: '0', fontWeight: '400' }],
+        'body-arabic': ['17px', { lineHeight: '1.75', letterSpacing: '0', fontWeight: '400' }],
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@100..125,800..900&amp;family=Familjen+Grotesk:wght@400;600;700&amp;family=Young+Serif&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .font-young-serif { font-family: 'Young Serif', serif; }
+  </style>
+</head>
+<body class="bg-pavement text-night-ink font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Admin Frame Top Bar: 64px, #1a2aa8 -->
+  <header class="sticky top-0 z-30 h-16 bg-awning-cobalt-deep text-canvas-white px-4 sm:px-gutter flex items-center">
+    <div class="w-full flex items-center justify-between gap-4 min-w-0">
+      <div class="flex items-center gap-3.5 min-w-0">
+        <a href="#overview" class="inline-flex items-center gap-2.5 text-canvas-white rounded-tag shrink-0">
+          <svg width="24" height="26" viewBox="0 0 24 26" fill="none" aria-hidden="true">
+            <path d="M7.5 8V6a4.5 4.5 0 0 1 9 0v2" stroke="#ffc531" stroke-width="2.5" stroke-linecap="round"></path>
+            <rect x="2.5" y="8" width="19" height="15.5" rx="3" fill="#ffffff"></rect>
+            <rect x="8.5" y="12" width="7" height="2.4" rx="1.2" fill="#1a2aa8"></rect>
+          </svg>
+          <span class="font-display text-[1.28rem] font-extrabold" style="font-variation-settings: &#39;wdth&#39; 120;">CommerceHub</span>
+        </a>
+        <span class="inline-flex items-center h-7 px-3 rounded-full border border-canvas-white/60 font-body text-[0.82rem] font-semibold text-canvas-white whitespace-nowrap">
+          Admin
+        </span>
+      </div>
+
+      <div class="flex items-center gap-6 shrink-0">
+        <a href="../about-street/AboutStreet.html" class="font-body text-[0.95rem] font-semibold text-canvas-white py-1 border-b-2 border-transparent hover:border-canvas-white transition-colors duration-150">View site</a>
+        <a href="#ar" class="font-body text-[0.9rem] font-semibold text-awning-mist hover:text-canvas-white rounded-tag">EN / <span lang="ar">عربي</span></a>
+        <button type="button" class="inline-flex items-center gap-1.5 font-body text-[0.95rem] font-semibold text-canvas-white py-1 border-b-2 border-transparent hover:border-canvas-white transition-colors duration-150">
+          <span>Demo admin</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">expand_more</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Demo Strip: full width, 44px, #dfe3ff -->
+  <div class="h-11 bg-awning-mist text-night-ink px-4 sm:px-gutter flex items-center gap-2.5 border-b border-kerb-line">
+    <span class="material-symbols-outlined text-[18px] text-night-ink shrink-0" aria-hidden="true">info</span>
+    <p class="font-body text-[0.9rem] font-semibold text-night-ink">
+      Demo mode: you can explore all actions but not execute them.
+    </p>
+  </div>
+
+  <!-- Admin Dashboard Body: 240px Solid #1b1a3a Side Nav + Main Content -->
+  <div class="flex-1 flex flex-col lg:flex-row">
+
+    <!-- Side Navigation ("Stores" is current) -->
+    <aside aria-label="Admin navigation" class="w-full lg:w-60 shrink-0 bg-night-ink text-ink-light px-4 py-6">
+      <nav class="flex lg:flex-col gap-1.5 overflow-x-auto lg:overflow-visible">
+        <a href="#overview" class="inline-flex items-center gap-3 h-10 px-4 rounded-full text-ink-light hover:bg-ink-raised/60 hover:text-canvas-white font-body text-[0.95rem] font-semibold transition-colors duration-150 shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+          <span>Overview</span>
+        </a>
+        <a href="../admin-stores/code.html" aria-current="page" class="inline-flex items-center gap-3 h-10 px-4 rounded-full bg-ink-raised text-canvas-white font-body text-[0.95rem] font-semibold shrink-0">
+          <span class="material-symbols-outlined text-[20px] text-marigold" aria-hidden="true">storefront</span>
+          <span>Stores</span>
+        </a>
+        <a href="#orders" class="inline-flex items-center gap-3 h-10 px-4 rounded-full text-ink-light hover:bg-ink-raised/60 hover:text-canvas-white font-body text-[0.95rem] font-semibold transition-colors duration-150 shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+          <span>Orders</span>
+        </a>
+        <a href="../admin-alerts/code.html" class="inline-flex items-center justify-between gap-3 h-10 px-4 rounded-full text-ink-light hover:bg-ink-raised/60 hover:text-canvas-white font-body text-[0.95rem] font-semibold transition-colors duration-150 shrink-0">
+          <span class="inline-flex items-center gap-3">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">warning</span>
+            <span>Alerts</span>
+          </span>
+          <span class="w-6 h-6 rounded-full bg-canvas-white text-night-ink font-body text-[0.8rem] font-bold inline-flex items-center justify-center tabular-nums">5</span>
+        </a>
+        <a href="#payouts" class="inline-flex items-center gap-3 h-10 px-4 rounded-full text-ink-light hover:bg-ink-raised/60 hover:text-canvas-white font-body text-[0.95rem] font-semibold transition-colors duration-150 shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_balance_wallet</span>
+          <span>Payouts</span>
+        </a>
+        <a href="#categories" class="inline-flex items-center gap-3 h-10 px-4 rounded-full text-ink-light hover:bg-ink-raised/60 hover:text-canvas-white font-body text-[0.95rem] font-semibold transition-colors duration-150 shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">category</span>
+          <span>Categories</span>
+        </a>
+        <a href="#featured" class="inline-flex items-center gap-3 h-10 px-4 rounded-full text-ink-light hover:bg-ink-raised/60 hover:text-canvas-white font-body text-[0.95rem] font-semibold transition-colors duration-150 shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">star</span>
+          <span>Featured products</span>
+        </a>
+        <a href="#users" class="inline-flex items-center gap-3 h-10 px-4 rounded-full text-ink-light hover:bg-ink-raised/60 hover:text-canvas-white font-body text-[0.95rem] font-semibold transition-colors duration-150 shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+          <span>Users</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0 p-6 flex flex-col gap-6">
+
+      <!-- 1. Back link + 72px LO tile + Title + Waiting for review badge -->
+      <div class="flex flex-col gap-3">
+        <a href="../admin-stores/code.html" class="inline-flex items-center gap-1.5 self-start font-body text-[0.95rem] font-semibold text-awning-cobalt hover:underline">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          <span>Back to stores</span>
+        </a>
+
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <span class="w-[72px] h-[72px] rounded-fascia bg-[#0f766e] text-canvas-white font-display text-[1.75rem] font-extrabold inline-flex items-center justify-center shrink-0">LO</span>
+            <div>
+              <h1 class="font-display text-[2.4rem] leading-none text-night-ink font-extrabold" style="font-variation-settings: &#39;wdth&#39; 122;">
+                Loom &amp; Ladder
+              </h1>
+              <p class="font-body text-[0.98rem] text-dusk-ink pt-1.5">Sent again by Mateo Reyes on Dec 11, 2026 at 4:30 PM</p>
+            </div>
+          </div>
+
+          <span class="inline-flex items-center gap-1.5 h-10 px-4 rounded-full bg-canvas-white border-[1.5px] border-night-ink text-night-ink font-body text-[0.9rem] font-semibold whitespace-nowrap">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">schedule</span>
+            <span>Waiting for review</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- 2. Two panels in one row: What shoppers will see (2/3) + Your decision (1/3, #dfe3ff) -->
+      <section aria-label="Shopfront preview and review decision" class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+
+        <!-- Left (2/3): What shoppers will see -->
+        <div class="lg:col-span-2 bg-canvas-white rounded-2xl border border-kerb-line p-6 flex flex-col justify-between gap-4 h-full">
+          <h2 class="font-display text-[1.35rem] leading-tight text-night-ink font-extrabold" style="font-variation-settings: &#39;wdth&#39; 120;">
+            What shoppers will see
+          </h2>
+
+          <!-- 360px tall shopfront -->
+          <div class="flex-1 min-h-[340px] flex flex-col rounded-well overflow-hidden border border-kerb-line">
+            <div class="bg-[#0f766e] px-6 py-4 flex items-center justify-center">
+              <span class="font-young-serif text-[2rem] leading-none text-canvas-white">Loom &amp; Ladder</span>
+            </div>
+
+            <div class="relative flex-1 bg-[#d5ece8] border-x-[12px] border-[#0f766e] p-4 grid grid-cols-3 gap-3.5 items-end overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCMPc2wSmVH04MWhhoNE8NHuG89j0K8w9TlAxOGDv6ux3wPSQzICb_CPJJrM0-CVF5JyhFjA9az7Es52otpq4vED25deIio3d5Fj9LMfEh2Jw4OxgUb-4v4KjRI_C_QyBGpG3NNnXJUdCzA-smfdFI3ueDnw90-9xAae2wk-khCe_0fy60tI-_b6rWTF7-4pvqeGyJ9JBZDja_REQ20IBt2C0M447rD98azoXRrde-D9iDgCUaw6M3H-Yg7itu5" alt="Seagrass basket with braided handles" class="w-full h-56 object-cover rounded-fascia bg-canvas-white">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCIBPymUE6P-U1huwK1cjOix4WHFnTL8C__T0GSw11-bSOgdqIv-b4Qu5rMxAFZShtdnt4ICLsRjV3O1DeGrrfMJlkIE0jJt5qk5ph94ysnlmv4W-0qczStuUxdOoznasCthV6er2FFTq4OQDTz1ZPSucATc-CSlQIPTgVWtO2AZcF0N0zxsw1nAw81OxotLBhVWyCTH19xtjXIGGh4iyJSfNVQsSLfXNe-GxFLega1NNb9vqPeBw" alt="Rolled flat-weave wool rug in cream and rust" class="w-full h-56 object-cover rounded-fascia bg-canvas-white">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBRNYYNiSF23hqwlvAcyIMZQnfvGNfQaOVjIcuL0LLVRJmgMmqnavzYaxIWOrTJeq_M0xh5bp3G_750nOC0E6OmifBRLuiT0ffiyRltOj2GHp-3ouOPlD6PFTm2dTvfuJVOBhyupt2GlQYStTaCQ4LgffqRBTq7KiY9qydcQT2lQ__Cb7G02ff1jaLGPv-LtOIMfdl_w5yvtH5MAoFtrCmrbJo-NTmdaTs_NpAQLMWrjKV9BrahDvOreQzPng" alt="Round lidded woven basket" class="w-full h-56 object-cover rounded-fascia bg-canvas-white">
+
+              <!-- Slatted shutter rolled one quarter down -->
+              <div class="absolute top-0 inset-x-0 h-[28%] bg-[#0b5a54] border-b-4 border-night-ink flex items-center justify-center">
+                <span class="px-4 py-1.5 rounded-full bg-canvas-white text-night-ink font-body text-[0.9rem] font-bold">
+                  Opening soon
+                </span>
+              </div>
+            </div>
+
+            <div class="h-3 bg-night-ink shrink-0" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <!-- Right (1/3): Your decision (#dfe3ff) -->
+        <div class="lg:col-span-1 bg-awning-mist text-night-ink rounded-2xl p-6 flex flex-col justify-between gap-6 h-full">
+          <div class="flex flex-col gap-5">
+            <h2 class="font-display text-[1.25rem] leading-tight text-night-ink font-extrabold" style="font-variation-settings: &#39;wdth&#39; 120;">
+              Your decision
+            </h2>
+
+            <p class="font-display text-[1.8rem] leading-[1.08] font-extrabold text-night-ink" style="font-variation-settings: &#39;wdth&#39; 115;">
+              Is Loom &amp; Ladder ready to open?
+            </p>
+
+            <div class="flex flex-col gap-4">
+              <div class="flex items-start gap-3">
+                <span class="w-9 h-9 rounded-full bg-canvas-white text-night-ink inline-flex items-center justify-center shrink-0" aria-hidden="true">
+                  <span class="material-symbols-outlined text-[20px]">check</span>
+                </span>
+                <p class="font-body text-[0.95rem] text-night-ink">
+                  <strong>Approve:</strong> the store opens right away and can sell.
+                </p>
+              </div>
+
+              <div class="flex items-start gap-3">
+                <span class="w-9 h-9 rounded-full bg-canvas-white text-error-brick inline-flex items-center justify-center shrink-0" aria-hidden="true">
+                  <span class="material-symbols-outlined text-[20px]">close</span>
+                </span>
+                <p class="font-body text-[0.95rem] text-night-ink">
+                  <strong>Reject:</strong> Mateo sees your reason, fixes it and sends it again.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-3">
+            <button type="button" class="w-full h-12 px-6 rounded-full bg-marigold hover:bg-marigold-deep text-night-ink font-label text-label transition-colors duration-150 active:translate-y-[1px]">
+              <span data-design-text-token="label">Approve store</span>
+            </button>
+            <button type="button" class="w-full h-12 px-6 rounded-full bg-canvas-white border-[1.5px] border-error-brick text-error-brick hover:bg-error-brick hover:text-canvas-white font-label text-label transition-colors duration-150">
+              Reject store
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Two panels in one row: What you asked for (#1b1a3a) + What the store says now (white) -->
+      <section aria-label="Rejection note comparison" class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+
+        <!-- Left: What you asked for (#1b1a3a) -->
+        <div class="bg-night-ink text-canvas-white rounded-2xl p-6 flex flex-col justify-between gap-6 h-full">
+          <div class="flex flex-col gap-4">
+            <h2 class="font-display text-[1.35rem] leading-tight text-canvas-white font-extrabold" style="font-variation-settings: &#39;wdth&#39; 120;">
+              What you asked for
+            </h2>
+            <blockquote class="font-body text-[1.5rem] leading-snug font-semibold text-canvas-white">
+              “The description doesn&#39;t say what you sell. Please add a few words about your products.”
+            </blockquote>
+          </div>
+
+          <p class="inline-flex items-center gap-2 font-body text-[0.92rem] text-ink-haze">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">cancel</span>
+            <span>Rejected by Sara Nabil on Dec 9, 11:20 AM</span>
+          </p>
+        </div>
+
+        <!-- Right: What the store says now (white) -->
+        <div class="bg-canvas-white rounded-2xl border border-kerb-line p-6 flex flex-col justify-between gap-5 h-full">
+          <div class="flex flex-col gap-3">
+            <h2 class="font-display text-[1.35rem] leading-tight text-night-ink font-extrabold" style="font-variation-settings: &#39;wdth&#39; 120;">
+              What the store says now
+            </h2>
+            <p class="font-body text-[1.5rem] leading-snug font-semibold text-night-ink">
+              Hand-woven seagrass baskets and flat-weave wool rugs, made in small batches.
+            </p>
+          </div>
+
+          <dl class="divide-y divide-kerb-line border-t border-kerb-line">
+            <div class="py-2.5 flex items-center justify-between gap-4">
+              <dt class="font-body text-[0.92rem] font-bold text-dusk-ink">Store name</dt>
+              <dd class="font-body text-[0.95rem] font-semibold text-night-ink">Loom &amp; Ladder</dd>
+            </div>
+            <div class="py-2.5 flex items-center justify-between gap-4">
+              <dt class="font-body text-[0.92rem] font-bold text-dusk-ink">Web address</dt>
+              <dd class="font-body text-[0.95rem] font-semibold text-night-ink">/s/loom-and-ladder</dd>
+            </div>
+            <div class="py-2.5 flex items-center justify-between gap-4">
+              <dt class="font-body text-[0.92rem] font-bold text-dusk-ink">Logo</dt>
+              <dd class="font-body text-[0.95rem] font-semibold text-night-ink">No logo yet. Shoppers see LO</dd>
+            </div>
+            <div class="py-2.5 last:pb-0 flex items-center justify-between gap-4">
+              <dt class="font-body text-[0.92rem] font-bold text-dusk-ink">Owner</dt>
+              <dd class="font-body text-[0.95rem] font-semibold text-night-ink">Mateo Reyes, mateo.reyes@example.com</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- 4. Two panels in one row: Status history + Balance and activity -->
+      <section aria-label="History and store activity" class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+
+        <!-- Left: Status history -->
+        <div class="bg-canvas-white rounded-2xl border border-kerb-line p-6 flex flex-col gap-5 h-full">
+          <h2 class="font-display text-[1.35rem] leading-tight text-night-ink font-extrabold" style="font-variation-settings: &#39;wdth&#39; 120;">
+            Status history
+          </h2>
+
+          <ol class="relative flex flex-col gap-5">
+            <!-- Connecting vertical line -->
+            <div class="absolute top-5 bottom-5 start-5 w-0.5 bg-kerb-line" aria-hidden="true"></div>
+
+            <li class="relative z-10 flex items-start gap-4">
+              <span class="w-10 h-10 rounded-full bg-night-ink text-canvas-white inline-flex items-center justify-center shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-[20px]">schedule</span>
+              </span>
+              <div class="flex-1 flex items-baseline justify-between gap-2 pt-1.5">
+                <span class="font-body text-[1rem] font-bold text-night-ink">Waiting for your decision</span>
+                <span class="font-body text-[0.88rem] font-semibold text-dusk-ink">Now</span>
+              </div>
+            </li>
+
+            <li class="relative z-10 flex items-start gap-4">
+              <span class="w-10 h-10 rounded-full bg-pavement border border-kerb-line text-night-ink inline-flex items-center justify-center shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-[20px]">undo</span>
+              </span>
+              <div class="flex-1 flex items-baseline justify-between gap-2 pt-1.5">
+                <div>
+                  <p class="font-body text-[0.98rem] font-bold text-night-ink">Sent again</p>
+                  <p class="font-body text-[0.86rem] text-dusk-ink">Mateo Reyes</p>
+                </div>
+                <span class="font-body text-[0.86rem] text-dusk-ink whitespace-nowrap">Dec 11, 4:30 PM</span>
+              </div>
+            </li>
+
+            <li class="relative z-10 flex items-start gap-4">
+              <span class="w-10 h-10 rounded-full bg-pavement border border-kerb-line text-error-brick inline-flex items-center justify-center shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-[20px]">cancel</span>
+              </span>
+              <div class="flex-1 flex flex-col gap-2 pt-1.5">
+                <div class="flex items-baseline justify-between gap-2">
+                  <div>
+                    <p class="font-body text-[0.98rem] font-bold text-night-ink">Rejected</p>
+                    <p class="font-body text-[0.86rem] text-dusk-ink">Sara Nabil</p>
+                  </div>
+                  <span class="font-body text-[0.86rem] text-dusk-ink whitespace-nowrap">Dec 9, 11:20 AM</span>
+                </div>
+                <div class="rounded-fascia bg-pavement px-3.5 py-2.5 font-body text-[0.9rem] text-night-ink">
+                  “The description doesn&#39;t say what you sell. Please add a few words about your products.”
+                </div>
+              </div>
+            </li>
+
+            <li class="relative z-10 flex items-start gap-4">
+              <span class="w-10 h-10 rounded-full bg-pavement border border-kerb-line text-night-ink inline-flex items-center justify-center shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-[20px]">send</span>
+              </span>
+              <div class="flex-1 flex items-baseline justify-between gap-2 pt-1.5">
+                <div>
+                  <p class="font-body text-[0.98rem] font-bold text-night-ink">Sent for review</p>
+                  <p class="font-body text-[0.86rem] text-dusk-ink">Mateo Reyes</p>
+                </div>
+                <span class="font-body text-[0.86rem] text-dusk-ink whitespace-nowrap">Dec 8, 2:05 PM</span>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <!-- Right: Balance and activity -->
+        <div class="bg-canvas-white rounded-2xl border border-kerb-line p-6 flex flex-col justify-between gap-5 h-full">
+          <div class="flex flex-col gap-5">
+            <h2 class="font-display text-[1.35rem] leading-tight text-night-ink font-extrabold" style="font-variation-settings: &#39;wdth&#39; 120;">
+              Balance and activity
+            </h2>
+
+            <!-- Three #eef0f5 boxes -->
+            <div class="grid grid-cols-3 gap-3">
+              <div class="rounded-well bg-pavement p-4 flex flex-col gap-1.5">
+                <span class="material-symbols-outlined text-[20px] text-dusk-ink" aria-hidden="true">account_balance_wallet</span>
+                <span class="font-display text-[1.6rem] leading-none font-extrabold text-night-ink tabular-nums" style="font-variation-settings: &#39;wdth&#39; 115;">$0.00</span>
+                <span class="font-body text-[0.84rem] font-semibold text-dusk-ink">Available</span>
+              </div>
+              <div class="rounded-well bg-pavement p-4 flex flex-col gap-1.5">
+                <span class="material-symbols-outlined text-[20px] text-dusk-ink" aria-hidden="true">schedule</span>
+                <span class="font-display text-[1.6rem] leading-none font-extrabold text-night-ink tabular-nums" style="font-variation-settings: &#39;wdth&#39; 115;">$0.00</span>
+                <span class="font-body text-[0.84rem] font-semibold text-dusk-ink">Pending</span>
+              </div>
+              <div class="rounded-well bg-pavement p-4 flex flex-col gap-1.5">
+                <span class="material-symbols-outlined text-[20px] text-dusk-ink" aria-hidden="true">account_balance</span>
+                <span class="font-display text-[1.6rem] leading-none font-extrabold text-night-ink tabular-nums" style="font-variation-settings: &#39;wdth&#39; 115;">$0.00</span>
+                <span class="font-body text-[0.84rem] font-semibold text-dusk-ink">Paid out</span>
+              </div>
+            </div>
+
+            <!-- Three wide rows -->
+            <div class="divide-y divide-kerb-line">
+              <div class="py-3 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                  <span class="material-symbols-outlined text-[22px] text-night-ink" aria-hidden="true">inventory_2</span>
+                  <span class="font-body text-[1rem] font-bold text-night-ink">Products</span>
+                </div>
+                <span class="font-display text-[1.75rem] leading-none font-extrabold text-night-ink tabular-nums" style="font-variation-settings: &#39;wdth&#39; 115;">3</span>
+              </div>
+
+              <div class="py-3 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                  <span class="material-symbols-outlined text-[22px] text-night-ink" aria-hidden="true">receipt_long</span>
+                  <span class="font-body text-[1rem] font-bold text-night-ink">Orders</span>
+                </div>
+                <span class="font-display text-[1.75rem] leading-none font-extrabold text-night-ink tabular-nums" style="font-variation-settings: &#39;wdth&#39; 115;">0</span>
+              </div>
+
+              <div class="py-3 flex items-center justify-between gap-4">
+                <div class="flex items-start gap-3">
+                  <span class="material-symbols-outlined text-[22px] text-night-ink pt-0.5" aria-hidden="true">mail</span>
+                  <div>
+                    <p class="font-body text-[1rem] font-bold text-night-ink">Newsletter subscribers</p>
+                    <p class="font-body text-[0.84rem] text-dusk-ink">Only the number is shown here, never the emails</p>
+                  </div>
+                </div>
+                <span class="font-display text-[1.75rem] leading-none font-extrabold text-night-ink tabular-nums" style="font-variation-settings: &#39;wdth&#39; 115;">0</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-kerb-line flex flex-wrap items-center justify-between gap-3">
+            <span class="font-body text-[0.88rem] text-dusk-ink">Sales start when the store opens.</span>
+            <div class="flex items-center gap-2.5">
+              <a href="#orders" class="h-10 px-4 rounded-full border-[1.5px] border-night-ink text-night-ink hover:bg-night-ink hover:text-canvas-white font-body text-[0.9rem] font-semibold inline-flex items-center transition-colors duration-150">
+                See orders
+              </a>
+              <a href="#payouts" class="h-10 px-4 rounded-full border-[1.5px] border-night-ink text-night-ink hover:bg-night-ink hover:text-canvas-white font-body text-[0.9rem] font-semibold inline-flex items-center transition-colors duration-150">
+                See payouts
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+
+</body></html>

@@ -1,0 +1,861 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orders — CommerceHub Admin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'awning-cobalt': '#2234c9',
+        'awning-cobalt-deep': '#1a2aa8',
+        'awning-stripe': '#2b3fd8',
+        'awning-mist': '#dfe3ff',
+        'marigold': '#ffc531',
+        'marigold-deep': '#f5b80f',
+        'pavement': '#eef0f5',
+        'pavement-deep': '#e1e4ee',
+        'canvas-white': '#ffffff',
+        'kerb-line': '#d3d6e3',
+        'night-ink': '#1b1a3a',
+        'dusk-ink': '#5a5878',
+        'ink-raised': '#2a2852',
+        'ink-line': '#4a4878',
+        'ink-mist': '#c9cbe0',
+        'ink-haze': '#a9abc6',
+        'ink-light': '#e4e5f2',
+        'ink-rule': '#34325e',
+        'error-brick': '#b42318',
+      },
+      borderRadius: {
+        'plinth': '4px',
+        'tag': '6px',
+        'fascia': '8px',
+        'well': '14px',
+        'panel': '20px',
+        'full': '999px',
+      },
+      spacing: {
+        'hairline': '4px',
+        'tight': '8px',
+        'street': '12px',
+        'gutter': '28px',
+        'grid': '22px',
+        'section': '112px',
+      },
+      fontFamily: {
+        'display': ['"Anybody"', 'sans-serif'],
+        'headline': ['"Anybody"', 'sans-serif'],
+        'title': ['"Familjen Grotesk"', 'sans-serif'],
+        'body': ['"Familjen Grotesk"', 'sans-serif'],
+        'label': ['"Familjen Grotesk"', 'sans-serif'],
+      },
+      fontSize: {
+        'display': ['4.4rem', { lineHeight: '0.9', letterSpacing: '-0.035em', fontWeight: '880' }],
+        'headline': ['3.3rem', { lineHeight: '0.95', letterSpacing: '-0.03em', fontWeight: '850' }],
+        'title': ['1.05rem', { lineHeight: '1.3', fontWeight: '600' }],
+        'body': ['17px', { lineHeight: '1.55', fontWeight: '400' }],
+        'label': ['0.98rem', { lineHeight: '1', fontWeight: '700' }],
+        'display-arabic': ['4.1rem', { lineHeight: '1.2', letterSpacing: '0', fontWeight: '400' }],
+        'headline-arabic': ['3rem', { lineHeight: '1.25', letterSpacing: '0', fontWeight: '400' }],
+        'body-arabic': ['17px', { lineHeight: '1.75', letterSpacing: '0', fontWeight: '400' }],
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@100..125,800..900&amp;family=Familjen+Grotesk:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-pavement text-night-ink font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Admin Frame Top Bar: 64px, #1a2aa8 -->
+  <header class="sticky top-0 z-30 h-16 bg-awning-cobalt-deep text-canvas-white px-4 sm:px-gutter flex items-center">
+    <div class="w-full flex items-center justify-between gap-4 min-w-0">
+      <div class="flex items-center gap-3.5 min-w-0">
+        <a href="../admin-alerts/code.html" class="inline-flex items-center gap-2.5 text-canvas-white rounded-tag shrink-0">
+          <svg width="24" height="26" viewBox="0 0 24 26" fill="none" aria-hidden="true">
+            <path d="M7.5 8V6a4.5 4.5 0 0 1 9 0v2" stroke="#ffc531" stroke-width="2.5" stroke-linecap="round"></path>
+            <rect x="2.5" y="8" width="19" height="15.5" rx="3" fill="#ffffff"></rect>
+            <rect x="8.5" y="12" width="7" height="2.4" rx="1.2" fill="#1a2aa8"></rect>
+          </svg>
+          <span class="font-display text-[1.28rem] font-extrabold" style="font-variation-settings: &#39;wdth&#39; 120;">CommerceHub</span>
+        </a>
+        <span class="inline-flex items-center h-7 px-3 rounded-full border border-canvas-white/60 font-body text-[0.82rem] font-semibold text-canvas-white whitespace-nowrap">
+          Admin
+        </span>
+      </div>
+
+      <div class="flex items-center gap-6 shrink-0">
+        <a href="../about-street/AboutStreet.html" class="font-body text-[0.95rem] font-semibold text-canvas-white py-1 border-b-2 border-transparent hover:border-canvas-white transition-colors duration-150">View site</a>
+        <a href="#ar" class="font-body text-[0.9rem] font-semibold text-awning-mist hover:text-canvas-white rounded-tag">EN / <span lang="ar">عربي</span></a>
+        <button type="button" class="inline-flex items-center gap-1.5 font-body text-[0.95rem] font-semibold text-canvas-white py-1 border-b-2 border-transparent hover:border-canvas-white transition-colors duration-150">
+          <span>Demo admin</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">expand_more</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Demo Strip: full width, 44px, #dfe3ff -->
+  <div class="h-11 bg-awning-mist text-night-ink px-4 sm:px-gutter flex items-center gap-2.5 border-b border-kerb-line">
+    <span class="material-symbols-outlined text-[18px] text-night-ink shrink-0" aria-hidden="true">info</span>
+    <p class="font-body text-[0.9rem] font-semibold text-night-ink">
+      Demo mode: you can explore all actions but not execute them.
+    </p>
+  </div>
+
+  <!-- Admin Dashboard Body: 240px Solid #1b1a3a Side Nav + Main Content -->
+  <div class="flex-1 flex flex-col lg:flex-row">
+
+    <!-- Side Navigation (8 items, "Orders" is current) -->
+    <aside aria-label="Admin navigation" class="w-full lg:w-60 shrink-0 bg-night-ink text-ink-light px-4 py-6">
+      <nav class="flex lg:flex-col gap-1.5 overflow-x-auto lg:overflow-visible">
+        <a href="#overview" class="inline-flex items-center gap-3 h-10 px-4 rounded-full text-ink-light hover:bg-ink-raised/60 hover:text-canvas-white font-body text-[0.95rem] font-semibold transition-colors duration-150 shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+          <span>Overview</span>
+        </a>
+        <a href="../admin-stores/code.html" class="inline-flex items-center gap-3 h-10 px-4 rounded-full text-ink-light hover:bg-ink-raised/60 hover:text-canvas-white font-body text-[0.95rem] font-semibold transition-colors duration-150 shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">storefront</span>
+          <span>Stores</span>
+        </a>
+        <a href="../admin-orders/code.html" aria-current="page" class="inline-flex items-center gap-3 h-10 px-4 rounded-full bg-ink-raised text-canvas-white font-body text-[0.95rem] font-semibold shrink-0">
+          <span class="material-symbols-outlined text-[20px] text-marigold" aria-hidden="true">receipt_long</span>
+          <span>Orders</span>
+        </a>
+        <a href="../admin-alerts/code.html" class="inline-flex items-center justify-between gap-3 h-10 px-4 rounded-full text-ink-light hover:bg-ink-raised/60 hover:text-canvas-white font-body text-[0.95rem] font-semibold transition-colors duration-150 shrink-0">
+          <span class="inline-flex items-center gap-3">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">warning</span>
+            <span>Alerts</span>
+          </span>
+          <span class="w-6 h-6 rounded-full bg-canvas-white text-night-ink font-body text-[0.8rem] font-bold inline-flex items-center justify-center tabular-nums">5</span>
+        </a>
+        <a href="#payouts" class="inline-flex items-center gap-3 h-10 px-4 rounded-full text-ink-light hover:bg-ink-raised/60 hover:text-canvas-white font-body text-[0.95rem] font-semibold transition-colors duration-150 shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_balance_wallet</span>
+          <span>Payouts</span>
+        </a>
+        <a href="#categories" class="inline-flex items-center gap-3 h-10 px-4 rounded-full text-ink-light hover:bg-ink-raised/60 hover:text-canvas-white font-body text-[0.95rem] font-semibold transition-colors duration-150 shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">category</span>
+          <span>Categories</span>
+        </a>
+        <a href="#featured" class="inline-flex items-center gap-3 h-10 px-4 rounded-full text-ink-light hover:bg-ink-raised/60 hover:text-canvas-white font-body text-[0.95rem] font-semibold transition-colors duration-150 shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">star</span>
+          <span>Featured products</span>
+        </a>
+        <a href="#users" class="inline-flex items-center gap-3 h-10 px-4 rounded-full text-ink-light hover:bg-ink-raised/60 hover:text-canvas-white font-body text-[0.95rem] font-semibold transition-colors duration-150 shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+          <span>Users</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 min-w-0 p-6 flex flex-col gap-6">
+
+      <!-- 1. Title -->
+      <div>
+        <h1 class="font-display text-[2.4rem] leading-none text-night-ink font-extrabold" style="font-variation-settings: &#39;wdth&#39; 122;">
+          Orders
+        </h1>
+        <p class="font-body text-[0.98rem] text-dusk-ink pt-1.5">Every order from every store</p>
+      </div>
+
+      <!-- 2. Two panels in one row: Refund failed (#1b1a3a) + All orders (#dfe3ff) -->
+      <section aria-label="Refund alert and store summary" class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+
+        <!-- Left (half width): Solid #1b1a3a "Refund failed" -->
+        <div class="bg-night-ink text-canvas-white rounded-2xl p-6 flex flex-col justify-between gap-5 h-full">
+          <div class="flex items-center justify-between gap-3">
+            <div class="inline-flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-full bg-error-brick text-canvas-white inline-flex items-center justify-center shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-[18px]">error</span>
+              </span>
+              <h2 class="font-display text-[1.25rem] leading-tight text-canvas-white font-extrabold" style="font-variation-settings: &#39;wdth&#39; 120;">
+                Refund failed
+              </h2>
+            </div>
+            <span class="font-body text-[0.88rem] text-ink-haze">Dec 12, 9:40 AM</span>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-start gap-5">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAn15ZXaPWz1orIvq6aPhm67SlxMRleJc80VoYBty4ZP77_mMi86gG0Lnk3TuwhYafOyRnItSINVM97gxYjVnrsZCfwOCiI2Q5J5OzGh9Rbj2uhefaGOL6l-_X-SEBzx3A6BaGHrIE3uHHk3VdQXH7vJkYuOH3ZO_C__TzLNGfGDMuE_bJHPTnR2A3znCekQLbX44zl6ADl3oG0UVjZdofC93uwdLenqt3PzcWQtAeQM3Tt0I_ri9cJ4_8kXA" alt="Folded moss green wool hoodie from Northwind Knits" class="w-40 h-40 rounded-well object-cover border border-ink-rule shrink-0">
+
+            <div class="flex-1 min-w-0 flex flex-col gap-3">
+              <div>
+                <p class="font-display text-[1.25rem] leading-tight font-extrabold text-ink-light tabular-nums" style="font-variation-settings: &#39;wdth&#39; 115;">
+                  CH-000119
+                </p>
+                <p class="font-display text-[2.85rem] leading-none font-extrabold text-canvas-white tabular-nums pt-1" style="font-variation-settings: &#39;wdth&#39; 115;">
+                  $87.96
+                </p>
+              </div>
+
+              <p class="font-body text-[1.02rem] font-semibold text-ink-light">
+                Adam Reed is still owed this money
+              </p>
+
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                <div class="inline-flex items-center gap-2.5">
+                  <span class="w-9 h-9 rounded-fascia bg-[#0f766e] text-canvas-white font-body text-[0.85rem] font-bold inline-flex items-center justify-center shrink-0">NK</span>
+                  <span class="font-body text-[0.95rem] font-semibold text-canvas-white">Northwind Knits</span>
+                </div>
+
+                <a href="../admin-order-details/code.html" class="inline-flex items-center justify-center h-11 px-6 rounded-full bg-marigold hover:bg-marigold-deep text-night-ink font-label text-label transition-colors duration-150 active:translate-y-[1px]">
+                  <span data-design-text-token="label">Open order</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right (half width): Solid #dfe3ff "All orders" -->
+        <div class="bg-awning-mist text-night-ink rounded-2xl p-6 flex flex-col justify-between gap-5 h-full">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <h2 class="font-display text-[1.25rem] leading-tight text-night-ink font-extrabold" style="font-variation-settings: &#39;wdth&#39; 120;">
+                All orders
+              </h2>
+              <div class="flex items-baseline gap-3 pt-2">
+                <span class="font-display text-[2.85rem] leading-none font-extrabold text-night-ink tabular-nums" style="font-variation-settings: &#39;wdth&#39; 118;">123</span>
+                <span class="font-body text-[1rem] font-semibold text-dusk-ink">from 7 stores</span>
+              </div>
+            </div>
+            <button type="button" id="reset-store-tile" class="hidden h-9 px-4 rounded-full border border-night-ink bg-canvas-white text-night-ink font-body text-[0.84rem] font-semibold hover:bg-night-ink hover:text-canvas-white transition-colors duration-150">
+              Show all stores
+            </button>
+          </div>
+
+          <div class="flex flex-col gap-3">
+            <p class="font-body text-[0.92rem] font-semibold text-night-ink">
+              Pick a store to see only its orders
+            </p>
+            <div class="grid grid-cols-4 sm:grid-cols-7 gap-2.5">
+              <button type="button" data-store-tile="Copper Kettle" class="flex flex-col items-center gap-1.5 text-center group rounded-well p-1 transition-colors duration-150">
+                <span class="w-16 h-16 rounded-fascia bg-[#c8461e] text-canvas-white font-display text-[1.2rem] font-extrabold inline-flex items-center justify-center group-hover:scale-[1.03] transition-transform duration-150" style="font-variation-settings: &#39;wdth&#39; 115;">CK</span>
+                <span class="font-body text-[0.78rem] leading-tight font-semibold text-night-ink">Copper Kettle</span>
+              </button>
+
+              <button type="button" data-store-tile="Salt Lane Tea" class="flex flex-col items-center gap-1.5 text-center group rounded-well p-1 transition-colors duration-150">
+                <span class="w-16 h-16 rounded-fascia bg-[#c9e4ca] text-[#1c3b22] font-display text-[1.2rem] font-extrabold inline-flex items-center justify-center group-hover:scale-[1.03] transition-transform duration-150" style="font-variation-settings: &#39;wdth&#39; 115;">ST</span>
+                <span class="font-body text-[0.78rem] leading-tight font-semibold text-night-ink">Salt Lane Tea</span>
+              </button>
+
+              <button type="button" data-store-tile="Northwind Knits" class="flex flex-col items-center gap-1.5 text-center group rounded-well p-1 transition-colors duration-150">
+                <span class="w-16 h-16 rounded-fascia bg-[#0f766e] text-canvas-white font-display text-[1.2rem] font-extrabold inline-flex items-center justify-center group-hover:scale-[1.03] transition-transform duration-150" style="font-variation-settings: &#39;wdth&#39; 115;">NK</span>
+                <span class="font-body text-[0.78rem] leading-tight font-semibold text-night-ink">Northwind Knits</span>
+              </button>
+
+              <button type="button" data-store-tile="Byte Bazaar" class="flex flex-col items-center gap-1.5 text-center group rounded-well p-1 transition-colors duration-150">
+                <span class="w-16 h-16 rounded-fascia bg-[#7c3aed] text-canvas-white font-display text-[1.2rem] font-extrabold inline-flex items-center justify-center group-hover:scale-[1.03] transition-transform duration-150" style="font-variation-settings: &#39;wdth&#39; 115;">BB</span>
+                <span class="font-body text-[0.78rem] leading-tight font-semibold text-night-ink">Byte Bazaar</span>
+              </button>
+
+              <button type="button" data-store-tile="Moss &amp; Mortar" class="flex flex-col items-center gap-1.5 text-center group rounded-well p-1 transition-colors duration-150">
+                <span class="w-16 h-16 rounded-fascia bg-[#f4b6c2] text-[#4a1b28] font-display text-[1.2rem] font-extrabold inline-flex items-center justify-center group-hover:scale-[1.03] transition-transform duration-150" style="font-variation-settings: &#39;wdth&#39; 115;">MM</span>
+                <span class="font-body text-[0.78rem] leading-tight font-semibold text-night-ink">Moss &amp; Mortar</span>
+              </button>
+
+              <button type="button" data-store-tile="Paper &amp; Pine" class="flex flex-col items-center gap-1.5 text-center group rounded-well p-1 transition-colors duration-150">
+                <span class="w-16 h-16 rounded-fascia bg-[#2e3a59] text-canvas-white font-display text-[1.2rem] font-extrabold inline-flex items-center justify-center group-hover:scale-[1.03] transition-transform duration-150" style="font-variation-settings: &#39;wdth&#39; 115;">PP</span>
+                <span class="font-body text-[0.78rem] leading-tight font-semibold text-night-ink">Paper &amp; Pine</span>
+              </button>
+
+              <button type="button" data-store-tile="Rusty Spoke" class="flex flex-col items-center gap-1.5 text-center group rounded-well p-1 transition-colors duration-150">
+                <span class="w-16 h-16 rounded-fascia bg-[#c8461e] text-canvas-white font-display text-[1.2rem] font-extrabold inline-flex items-center justify-center group-hover:scale-[1.03] transition-transform duration-150" style="font-variation-settings: &#39;wdth&#39; 115;">RS</span>
+                <span class="font-body text-[0.78rem] leading-tight font-semibold text-night-ink">Rusty Spoke</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. White panel with filters and table -->
+      <section aria-label="All orders table" class="bg-canvas-white border border-kerb-line rounded-2xl p-6 flex flex-col gap-5">
+
+        <!-- Four wide dropdowns + "123 orders" -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-end">
+          <div class="flex flex-col gap-1.5">
+            <label for="filter-store" class="font-body text-[0.9rem] font-bold text-night-ink">Store</label>
+            <select id="filter-store" class="h-12 w-full rounded-fascia border-[1.5px] border-dusk-ink bg-canvas-white px-3.5 font-body text-[0.95rem] text-night-ink focus:border-awning-cobalt focus:ring-2 focus:ring-awning-cobalt/20 focus:outline-none">
+              <option value="all" selected>All</option>
+              <option value="Copper Kettle">Copper Kettle</option>
+              <option value="Salt Lane Tea">Salt Lane Tea</option>
+              <option value="Northwind Knits">Northwind Knits</option>
+              <option value="Byte Bazaar">Byte Bazaar</option>
+              <option value="Moss &amp; Mortar">Moss &amp; Mortar</option>
+              <option value="Paper &amp; Pine">Paper &amp; Pine</option>
+              <option value="Rusty Spoke">Rusty Spoke</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="filter-order-status" class="font-body text-[0.9rem] font-bold text-night-ink">Order status</label>
+            <select id="filter-order-status" class="h-12 w-full rounded-fascia border-[1.5px] border-dusk-ink bg-canvas-white px-3.5 font-body text-[0.95rem] text-night-ink focus:border-awning-cobalt focus:ring-2 focus:ring-awning-cobalt/20 focus:outline-none">
+              <option value="all" selected>All</option>
+              <option value="Confirmed">Confirmed</option>
+              <option value="Waiting for payment">Waiting for payment</option>
+              <option value="Cancelled">Cancelled</option>
+              <option value="Expired">Expired</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="filter-payment" class="font-body text-[0.9rem] font-bold text-night-ink">Payment</label>
+            <select id="filter-payment" class="h-12 w-full rounded-fascia border-[1.5px] border-dusk-ink bg-canvas-white px-3.5 font-body text-[0.95rem] text-night-ink focus:border-awning-cobalt focus:ring-2 focus:ring-awning-cobalt/20 focus:outline-none">
+              <option value="all" selected>All</option>
+              <option value="Paid">Paid</option>
+              <option value="Unpaid">Unpaid</option>
+              <option value="Refunded">Refunded</option>
+              <option value="Refund failed">Refund failed</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="filter-delivery" class="font-body text-[0.9rem] font-bold text-night-ink">Delivery</label>
+            <select id="filter-delivery" class="h-12 w-full rounded-fascia border-[1.5px] border-dusk-ink bg-canvas-white px-3.5 font-body text-[0.95rem] text-night-ink focus:border-awning-cobalt focus:ring-2 focus:ring-awning-cobalt/20 focus:outline-none">
+              <option value="all" selected>All</option>
+              <option value="Not started">Not started</option>
+              <option value="Processing">Processing</option>
+              <option value="Shipped">Shipped</option>
+              <option value="Delivered">Delivered</option>
+            </select>
+          </div>
+
+          <div class="flex lg:justify-end items-center h-12">
+            <p id="orders-count-label" class="font-display text-[1.5rem] leading-none font-extrabold text-night-ink tabular-nums whitespace-nowrap" style="font-variation-settings: &#39;wdth&#39; 115;">
+              123 orders
+            </p>
+          </div>
+        </div>
+
+        <!-- Orders table -->
+        <div class="overflow-x-auto">
+          <table class="w-full border-collapse text-start">
+            <thead>
+              <tr class="h-11 bg-pavement">
+                <th scope="col" class="py-2 ps-2.5 pe-1.5 font-body text-[0.84rem] font-semibold text-dusk-ink text-start rounded-s-fascia whitespace-nowrap">Order</th>
+                <th scope="col" class="py-2 px-1.5 font-body text-[0.84rem] font-semibold text-dusk-ink text-start whitespace-nowrap">Store</th>
+                <th scope="col" class="py-2 px-1.5 font-body text-[0.84rem] font-semibold text-dusk-ink text-start whitespace-nowrap">Customer</th>
+                <th scope="col" class="py-2 px-1.5 font-body text-[0.84rem] font-semibold text-dusk-ink text-end whitespace-nowrap">Total</th>
+                <th scope="col" class="py-2 ps-2 pe-1.5 font-body text-[0.84rem] font-semibold text-dusk-ink text-start whitespace-nowrap">Order status</th>
+                <th scope="col" class="py-2 px-1.5 font-body text-[0.84rem] font-semibold text-dusk-ink text-start whitespace-nowrap">Payment</th>
+                <th scope="col" class="py-2 ps-1.5 pe-2.5 font-body text-[0.84rem] font-semibold text-dusk-ink text-start rounded-e-fascia whitespace-nowrap">Delivery</th>
+              </tr>
+            </thead>
+            <tbody id="orders-tbody" class="divide-y divide-kerb-line">
+
+              <!-- 1. CH-000123 -->
+              <tr data-order-row data-store="Copper Kettle" data-status="Confirmed" data-payment="Paid" data-delivery="Not started" class="h-[80px] hover:bg-pavement/50 transition-colors duration-150">
+                <td class="py-2.5 ps-2.5 pe-1.5">
+                  <a href="../admin-order-details/code.html" class="flex items-center gap-2.5 group">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrCVj7osR0hDgpaZx4HKgSsOeN9T0e1FXoEFyA5PsdIoEBuqs3mMy_CRtTHVTko6Wz4Og9QWPr7D3PfhQr_RvajJMI2V4y8cu9VIMpXhDfZLuYYry8p9jURIHhkvQms4EJ5060Tw49FF7ZrPijBaRckt5IpcTWOiDApFtZ4YRpFCVSGXTMjb-c9GPVp0faLirCQtHkpTq3UT_MLzXLqelfh9lAE0AlVl05zdkgrpvrRDSa6KHJUjUvzpQrtY" alt="Speckled stoneware mug" class="w-12 h-12 rounded-well object-cover border border-kerb-line shrink-0">
+                    <div>
+                      <p class="font-body text-[0.9rem] font-bold text-night-ink group-hover:text-awning-cobalt tabular-nums whitespace-nowrap">CH-000123</p>
+                      <p class="font-body text-[0.8rem] text-dusk-ink whitespace-nowrap">Dec 12</p>
+                    </div>
+                  </a>
+                </td>
+                <td class="py-2.5 px-1.5">
+                  <div class="inline-flex items-center gap-2">
+                    <span class="w-8 h-8 rounded-fascia bg-[#c8461e] text-canvas-white font-body text-[0.78rem] font-bold inline-flex items-center justify-center shrink-0">CK</span>
+                    <span class="font-body text-[0.88rem] font-semibold text-night-ink whitespace-nowrap">Copper Kettle</span>
+                  </div>
+                </td>
+                <td class="py-2.5 px-1.5">
+                  <p class="font-body text-[0.9rem] font-semibold text-night-ink whitespace-nowrap">Mona Hassan</p>
+                  <p class="font-body text-[0.8rem] text-dusk-ink tabular-nums whitespace-nowrap">3 items</p>
+                </td>
+                <td class="py-2.5 px-1.5 font-body text-[0.9rem] font-bold text-night-ink text-end tabular-nums whitespace-nowrap">$113.04</td>
+                <td class="py-2.5 ps-2 pe-1.5">
+                  <span class="inline-flex items-center gap-1 h-7 px-2.5 rounded-full bg-canvas-white border border-night-ink text-night-ink font-body text-[0.78rem] font-semibold whitespace-nowrap">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">check_circle</span>
+                    <span>Confirmed</span>
+                  </span>
+                </td>
+                <td class="py-2.5 px-1.5">
+                  <span class="inline-flex items-center gap-1 h-7 px-2.5 rounded-full bg-canvas-white border border-night-ink text-night-ink font-body text-[0.78rem] font-semibold whitespace-nowrap">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">payments</span>
+                    <span>Paid</span>
+                  </span>
+                </td>
+                <td class="py-2.5 ps-1.5 pe-2.5">
+                  <span class="inline-flex items-center gap-1 h-7 px-2.5 rounded-full bg-canvas-white border border-night-ink text-night-ink font-body text-[0.78rem] font-semibold whitespace-nowrap">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">radio_button_unchecked</span>
+                    <span>Not started</span>
+                  </span>
+                </td>
+              </tr>
+
+              <!-- 2. CH-000122 -->
+              <tr data-order-row data-store="Copper Kettle" data-status="Waiting for payment" data-payment="Unpaid" data-delivery="Not started" class="h-[80px] hover:bg-pavement/50 transition-colors duration-150">
+                <td class="py-2.5 ps-2.5 pe-1.5">
+                  <a href="../admin-order-details/code.html" class="flex items-center gap-2.5 group">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrCU1XjUBczuGlmixIK7GXyexYAfw9gnJ-BclfpzgoIYMIvrTzYCQBSlicKBQzMqaA2nOIvgi39lPWhHI2haQGXCUvIesdi0AflWWhsL7EBuXi2QS3_XlUqoRHrMyydi8z2yoAeG_II-K_GR1geFodbixcZ5gSSdRTRhjzzIRaqqNzrQVETnplxI7Q9gZRYAy4p6k985CcqAhgdEnmciendsF-IzmFuQS34HZRHWHmzOO8ZpFOcGo2oN" alt="Hand-thrown ceramic ramen bowl" class="w-12 h-12 rounded-well object-cover border border-kerb-line shrink-0">
+                    <div>
+                      <p class="font-body text-[0.9rem] font-bold text-night-ink group-hover:text-awning-cobalt tabular-nums whitespace-nowrap">CH-000122</p>
+                      <p class="font-body text-[0.8rem] text-dusk-ink whitespace-nowrap">Dec 12</p>
+                    </div>
+                  </a>
+                </td>
+                <td class="py-2.5 px-1.5">
+                  <div class="inline-flex items-center gap-2">
+                    <span class="w-8 h-8 rounded-fascia bg-[#c8461e] text-canvas-white font-body text-[0.78rem] font-bold inline-flex items-center justify-center shrink-0">CK</span>
+                    <span class="font-body text-[0.88rem] font-semibold text-night-ink whitespace-nowrap">Copper Kettle</span>
+                  </div>
+                </td>
+                <td class="py-2.5 px-1.5">
+                  <p class="font-body text-[0.9rem] font-semibold text-night-ink whitespace-nowrap">Omar Khaled</p>
+                  <p class="font-body text-[0.8rem] text-dusk-ink tabular-nums whitespace-nowrap">1 item</p>
+                </td>
+                <td class="py-2.5 px-1.5 font-body text-[0.9rem] font-bold text-night-ink text-end tabular-nums whitespace-nowrap">$53.76</td>
+                <td class="py-2.5 ps-2 pe-1.5">
+                  <span class="inline-flex items-center gap-1 h-7 px-2.5 rounded-full bg-canvas-white border border-night-ink text-night-ink font-body text-[0.78rem] font-semibold whitespace-nowrap">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">schedule</span>
+                    <span>Waiting for payment</span>
+                  </span>
+                </td>
+                <td class="py-2.5 px-1.5">
+                  <span class="inline-flex items-center gap-1 h-7 px-2.5 rounded-full bg-canvas-white border border-night-ink text-night-ink font-body text-[0.78rem] font-semibold whitespace-nowrap">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">hourglass_empty</span>
+                    <span>Unpaid</span>
+                  </span>
+                </td>
+                <td class="py-2.5 ps-1.5 pe-2.5">
+                  <span class="inline-flex items-center gap-1 h-7 px-2.5 rounded-full bg-canvas-white border border-night-ink text-night-ink font-body text-[0.78rem] font-semibold whitespace-nowrap">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">radio_button_unchecked</span>
+                    <span>Not started</span>
+                  </span>
+                </td>
+              </tr>
+
+              <!-- 3. CH-000121 -->
+              <tr data-order-row data-store="Salt Lane Tea" data-status="Expired" data-payment="Refunded" data-delivery="Not started" class="h-[80px] hover:bg-pavement/50 transition-colors duration-150">
+                <td class="py-2.5 ps-2.5 pe-1.5">
+                  <a href="../admin-order-details/code.html" class="flex items-center gap-2.5 group">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrA1bDD-FmPkKSFY5FkLQvwNcNoFl86ZEL-NvMjk_0MMYVvBeoJWyvVOFN0wvrbCs_6cqaPHsw_ydBgCq3jS3HfnqkE_NpNDYuk1TKeaXqiXaZqrIHTHbsxwqe1X3knrJO6pzAMODzfp3JBhrXl0OcIEhTUaVV3nQOGKNormkhmoAQIKkjR1tyaojg6VIVssgan6Ag__7Dz_GN4PqU3pRaTPfjiz4JAB0WSbrYyKM5dsoqKmzgMA" alt="Small teapot on a cup" class="w-12 h-12 rounded-well object-cover border border-kerb-line shrink-0">
+                    <div>
+                      <p class="font-body text-[0.9rem] font-bold text-night-ink group-hover:text-awning-cobalt tabular-nums whitespace-nowrap">CH-000121</p>
+                      <p class="font-body text-[0.8rem] text-dusk-ink whitespace-nowrap">Dec 11</p>
+                    </div>
+                  </a>
+                </td>
+                <td class="py-2.5 px-1.5">
+                  <div class="inline-flex items-center gap-2">
+                    <span class="w-8 h-8 rounded-fascia bg-[#c9e4ca] text-[#1c3b22] font-body text-[0.78rem] font-bold inline-flex items-center justify-center shrink-0">ST</span>
+                    <span class="font-body text-[0.88rem] font-semibold text-night-ink whitespace-nowrap">Salt Lane Tea</span>
+                  </div>
+                </td>
+                <td class="py-2.5 px-1.5">
+                  <p class="font-body text-[0.9rem] font-semibold text-night-ink whitespace-nowrap">Rami Aziz</p>
+                  <p class="font-body text-[0.8rem] text-dusk-ink tabular-nums whitespace-nowrap">1 item</p>
+                </td>
+                <td class="py-2.5 px-1.5 font-body text-[0.9rem] font-bold text-night-ink text-end tabular-nums whitespace-nowrap">$58.32</td>
+                <td class="py-2.5 ps-2 pe-1.5">
+                  <span class="inline-flex items-center gap-1 h-7 px-2.5 rounded-full bg-canvas-white border border-dusk-ink text-dusk-ink font-body text-[0.78rem] font-semibold whitespace-nowrap">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">timer_off</span>
+                    <span>Expired</span>
+                  </span>
+                </td>
+                <td class="py-2.5 px-1.5">
+                  <span class="inline-flex items-center gap-1 h-7 px-2.5 rounded-full bg-canvas-white border border-dusk-ink text-dusk-ink font-body text-[0.78rem] font-semibold whitespace-nowrap">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">undo</span>
+                    <span>Refunded</span>
+                  </span>
+                </td>
+                <td class="py-2.5 ps-1.5 pe-2.5">
+                  <span class="inline-flex items-center gap-1 h-7 px-2.5 rounded-full bg-canvas-white border border-night-ink text-night-ink font-body text-[0.78rem] font-semibold whitespace-nowrap">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">radio_button_unchecked</span>
+                    <span>Not started</span>
+                  </span>
+                </td>
+              </tr>
+
+              <!-- 4. CH-000120 -->
+              <tr data-order-row data-store="Copper Kettle" data-status="Confirmed" data-payment="Paid" data-delivery="Processing" class="h-[80px] hover:bg-pavement/50 transition-colors duration-150">
+                <td class="py-2.5 ps-2.5 pe-1.5">
+                  <a href="../admin-order-details/code.html" class="flex items-center gap-2.5 group">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrC_QoOlJC49IzkhgyPSdWlF8ByWyGObPyVWRYUFeoOTi-_yJaSO-7rhCilsZRuL5wX0BAVc01xH4ruRoWQE-aIh8l67Pmb0LpRxwiNvN4hy9gJiBTtU43PS1bfcYXmsCq_KxPnW9V1tODME7JbO519bG9GHmBpS6aEgg3KvrchjTnmvrgjg1LgqyEfXKxoodO6ybFsD51WawPkiHU1BGj-xlo4CqtP8EpyGkOnNdzpo0OvRLOfjIqT3Q-px536r" alt="Stoneware dinner plates" class="w-12 h-12 rounded-well object-cover border border-kerb-line shrink-0">
+                    <div>
+                      <p class="font-body text-[0.9rem] font-bold text-night-ink group-hover:text-awning-cobalt tabular-nums whitespace-nowrap">CH-000120</p>
+                      <p class="font-body text-[0.8rem] text-dusk-ink whitespace-nowrap">Dec 11</p>
+                    </div>
+                  </a>
+                </td>
+                <td class="py-2.5 px-1.5">
+                  <div class="inline-flex items-center gap-2">
+                    <span class="w-8 h-8 rounded-fascia bg-[#c8461e] text-canvas-white font-body text-[0.78rem] font-bold inline-flex items-center justify-center shrink-0">CK</span>
+                    <span class="font-body text-[0.88rem] font-semibold text-night-ink whitespace-nowrap">Copper Kettle</span>
+                  </div>
+                </td>
+                <td class="py-2.5 px-1.5">
+                  <p class="font-body text-[0.9rem] font-semibold text-night-ink whitespace-nowrap">Lina Farouk</p>
+                  <p class="font-body text-[0.8rem] text-dusk-ink tabular-nums whitespace-nowrap">5 items</p>
+                </td>
+                <td class="py-2.5 px-1.5 font-body text-[0.9rem] font-bold text-night-ink text-end tabular-nums whitespace-nowrap">$345.37</td>
+                <td class="py-2.5 ps-2 pe-1.5">
+                  <span class="inline-flex items-center gap-1 h-7 px-2.5 rounded-full bg-canvas-white border border-night-ink text-night-ink font-body text-[0.78rem] font-semibold whitespace-nowrap">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">check_circle</span>
+                    <span>Confirmed</span>
+                  </span>
+                </td>
+                <td class="py-2.5 px-1.5">
+                  <span class="inline-flex items-center gap-1 h-7 px-2.5 rounded-full bg-canvas-white border border-night-ink text-night-ink font-body text-[0.78rem] font-semibold whitespace-nowrap">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">payments</span>
+                    <span>Paid</span>
+                  </span>
+                </td>
+                <td class="py-2.5 ps-1.5 pe-2.5">
+                  <span class="inline-flex items-center gap-1 h-7 px-2.5 rounded-full bg-canvas-white border border-night-ink text-night-ink font-body text-[0.78rem] font-semibold whitespace-nowrap">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">inventory_2</span>
+                    <span>Processing</span>
+                  </span>
+                </td>
+              </tr>
+
+              <!-- 5. CH-000119 (Refund failed) -->
+              <tr data-order-row data-store="Northwind Knits" data-status="Cancelled" data-payment="Refund failed" data-delivery="Not started" class="h-[80px] hover:bg-pavement/50 transition-colors duration-150">
+                <td class="py-2.5 ps-2.5 pe-1.5">
+                  <a href="../admin-order-details/code.html" class="flex items-center gap-2.5 group">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrAn15ZXaPWz1orIvq6aPhm67SlxMRleJc80VoYBty4ZP77_mMi86gG0Lnk3TuwhYafOyRnItSINVM97gxYjVnrsZCfwOCiI2Q5J5OzGh9Rbj2uhefaGOL6l-_X-SEBzx3A6BaGHrIE3uHHk3VdQXH7vJkYuOH3ZO_C__TzLNGfGDMuE_bJHPTnR2A3znCekQLbX44zl6ADl3oG0UVjZdofC93uwdLenqt3PzcWQtAeQM3Tt0I_ri9cJ4_8kXA" alt="Folded moss green wool hoodie" class="w-12 h-12 rounded-well object-cover border border-kerb-line shrink-0">
+                    <div>
+                      <p class="font-body text-[0.9rem] font-bold text-night-ink group-hover:text-awning-cobalt tabular-nums whitespace-nowrap">CH-000119</p>
+                      <p class="font-body text-[0.8rem] text-dusk-ink whitespace-nowrap">Dec 10</p>
+                    </div>
+                  </a>
+                </td>
+                <td class="py-2.5 px-1.5">
+                  <div class="inline-flex items-center gap-2">
+                    <span class="w-8 h-8 rounded-fascia bg-[#0f766e] text-canvas-white font-body text-[0.78rem] font-bold inline-flex items-center justify-center shrink-0">NK</span>
+                    <span class="font-body text-[0.88rem] font-semibold text-night-ink whitespace-nowrap">Northwind Knits</span>
+                  </div>
+                </td>
+                <td class="py-2.5 px-1.5">
+                  <p class="font-body text-[0.9rem] font-semibold text-night-ink whitespace-nowrap">Adam Reed</p>
+                  <p class="font-body text-[0.8rem] text-dusk-ink tabular-nums whitespace-nowrap">1 item</p>
+                </td>
+                <td class="py-2.5 px-1.5 font-body text-[0.9rem] font-bold text-night-ink text-end tabular-nums whitespace-nowrap">$87.96</td>
+                <td class="py-2.5 ps-2 pe-1.5">
+                  <span class="inline-flex items-center gap-1 h-7 px-2.5 rounded-full bg-canvas-white border border-dusk-ink text-dusk-ink font-body text-[0.78rem] font-semibold whitespace-nowrap">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">cancel</span>
+                    <span>Cancelled</span>
+                  </span>
+                </td>
+                <td class="py-2.5 px-1.5">
+                  <span class="inline-flex items-center gap-1 h-7 px-2.5 rounded-full bg-canvas-white border-[1.5px] border-error-brick text-error-brick font-body text-[0.78rem] font-bold whitespace-nowrap">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">error</span>
+                    <span>Refund failed</span>
+                  </span>
+                </td>
+                <td class="py-2.5 ps-1.5 pe-2.5">
+                  <span class="inline-flex items-center gap-1 h-7 px-2.5 rounded-full bg-canvas-white border border-night-ink text-night-ink font-body text-[0.78rem] font-semibold whitespace-nowrap">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">radio_button_unchecked</span>
+                    <span>Not started</span>
+                  </span>
+                </td>
+              </tr>
+
+              <!-- 6. CH-000118 -->
+              <tr data-order-row data-store="Byte Bazaar" data-status="Cancelled" data-payment="Refunded" data-delivery="Not started" class="h-[80px] hover:bg-pavement/50 transition-colors duration-150">
+                <td class="py-2.5 ps-2.5 pe-1.5">
+                  <a href="../admin-order-details/code.html" class="flex items-center gap-2.5 group">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrBCawA9SJNwPv0tJ3Y0O63EKPmuPcx9wEwOxY5oOlvjWS3JILirlKLQyq433-3jzsQaD_ZXNNKZm0Hf7QJuThCY65DIJ4SZCYpLnX0pLn0dc35NIyWYyeL1yM0-NYr44OnbaQf37z0-9ZOG9EbcEYXZ1vQeFKvnu3iDXVq6mC8GtSSmIrRX4WX37v7AutpYarNfATpzH3BLyV8kBzzscVzUXLtaKJg5sgHRZR5j5_v-xuBmDSk_ZQl2Aw48VBY" alt="Compact travel charger" class="w-12 h-12 rounded-well object-cover border border-kerb-line shrink-0">
+                    <div>
+                      <p class="font-body text-[0.9rem] font-bold text-night-ink group-hover:text-awning-cobalt tabular-nums whitespace-nowrap">CH-000118</p>
+                      <p class="font-body text-[0.8rem] text-dusk-ink whitespace-nowrap">Dec 10</p>
+                    </div>
+                  </a>
+                </td>
+                <td class="py-2.5 px-1.5">
+                  <div class="inline-flex items-center gap-2">
+                    <span class="w-8 h-8 rounded-fascia bg-[#7c3aed] text-canvas-white font-body text-[0.78rem] font-bold inline-flex items-center justify-center shrink-0">BB</span>
+                    <span class="font-body text-[0.88rem] font-semibold text-night-ink whitespace-nowrap">Byte Bazaar</span>
+                  </div>
+                </td>
+                <td class="py-2.5 px-1.5">
+                  <p class="font-body text-[0.9rem] font-semibold text-night-ink whitespace-nowrap">Julia Stone</p>
+                  <p class="font-body text-[0.8rem] text-dusk-ink tabular-nums whitespace-nowrap">2 items</p>
+                </td>
+                <td class="py-2.5 px-1.5 font-body text-[0.9rem] font-bold text-night-ink text-end tabular-nums whitespace-nowrap">$82.26</td>
+                <td class="py-2.5 ps-2 pe-1.5">
+                  <span class="inline-flex items-center gap-1 h-7 px-2.5 rounded-full bg-canvas-white border border-dusk-ink text-dusk-ink font-body text-[0.78rem] font-semibold whitespace-nowrap">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">cancel</span>
+                    <span>Cancelled</span>
+                  </span>
+                </td>
+                <td class="py-2.5 px-1.5">
+                  <span class="inline-flex items-center gap-1 h-7 px-2.5 rounded-full bg-canvas-white border border-dusk-ink text-dusk-ink font-body text-[0.78rem] font-semibold whitespace-nowrap">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">undo</span>
+                    <span>Refunded</span>
+                  </span>
+                </td>
+                <td class="py-2.5 ps-1.5 pe-2.5">
+                  <span class="inline-flex items-center gap-1 h-7 px-2.5 rounded-full bg-canvas-white border border-night-ink text-night-ink font-body text-[0.78rem] font-semibold whitespace-nowrap">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">radio_button_unchecked</span>
+                    <span>Not started</span>
+                  </span>
+                </td>
+              </tr>
+
+              <!-- 7. CH-000117 -->
+              <tr data-order-row data-store="Copper Kettle" data-status="Confirmed" data-payment="Paid" data-delivery="Shipped" class="h-[80px] hover:bg-pavement/50 transition-colors duration-150">
+                <td class="py-2.5 ps-2.5 pe-1.5">
+                  <a href="../admin-order-details/code.html" class="flex items-center gap-2.5 group">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrC_QoOlJC49IzkhgyPSdWlF8ByWyGObPyVWRYUFeoOTi-_yJaSO-7rhCilsZRuL5wX0BAVc01xH4ruRoWQE-aIh8l67Pmb0LpRxwiNvN4hy9gJiBTtU43PS1bfcYXmsCq_KxPnW9V1tODME7JbO519bG9GHmBpS6aEgg3KvrchjTnmvrgjg1LgqyEfXKxoodO6ybFsD51WawPkiHU1BGj-xlo4CqtP8EpyGkOnNdzpo0OvRLOfjIqT3Q-px536r" alt="Stoneware dinner plates" class="w-12 h-12 rounded-well object-cover border border-kerb-line shrink-0">
+                    <div>
+                      <p class="font-body text-[0.9rem] font-bold text-night-ink group-hover:text-awning-cobalt tabular-nums whitespace-nowrap">CH-000117</p>
+                      <p class="font-body text-[0.8rem] text-dusk-ink whitespace-nowrap">Dec 9</p>
+                    </div>
+                  </a>
+                </td>
+                <td class="py-2.5 px-1.5">
+                  <div class="inline-flex items-center gap-2">
+                    <span class="w-8 h-8 rounded-fascia bg-[#c8461e] text-canvas-white font-body text-[0.78rem] font-bold inline-flex items-center justify-center shrink-0">CK</span>
+                    <span class="font-body text-[0.88rem] font-semibold text-night-ink whitespace-nowrap">Copper Kettle</span>
+                  </div>
+                </td>
+                <td class="py-2.5 px-1.5">
+                  <p class="font-body text-[0.9rem] font-semibold text-night-ink whitespace-nowrap">Sam Carter</p>
+                  <p class="font-body text-[0.8rem] text-dusk-ink tabular-nums whitespace-nowrap">1 item</p>
+                </td>
+                <td class="py-2.5 px-1.5 font-body text-[0.9rem] font-bold text-night-ink text-end tabular-nums whitespace-nowrap">$97.08</td>
+                <td class="py-2.5 ps-2 pe-1.5">
+                  <span class="inline-flex items-center gap-1 h-7 px-2.5 rounded-full bg-canvas-white border border-night-ink text-night-ink font-body text-[0.78rem] font-semibold whitespace-nowrap">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">check_circle</span>
+                    <span>Confirmed</span>
+                  </span>
+                </td>
+                <td class="py-2.5 px-1.5">
+                  <span class="inline-flex items-center gap-1 h-7 px-2.5 rounded-full bg-canvas-white border border-night-ink text-night-ink font-body text-[0.78rem] font-semibold whitespace-nowrap">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">payments</span>
+                    <span>Paid</span>
+                  </span>
+                </td>
+                <td class="py-2.5 ps-1.5 pe-2.5">
+                  <span class="inline-flex items-center gap-1 h-7 px-2.5 rounded-full bg-canvas-white border border-night-ink text-night-ink font-body text-[0.78rem] font-semibold whitespace-nowrap">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">local_shipping</span>
+                    <span>Shipped</span>
+                  </span>
+                </td>
+              </tr>
+
+              <!-- 8. CH-000116 -->
+              <tr data-order-row data-store="Northwind Knits" data-status="Confirmed" data-payment="Paid" data-delivery="Shipped" class="h-[80px] hover:bg-pavement/50 transition-colors duration-150">
+                <td class="py-2.5 ps-2.5 pe-1.5">
+                  <a href="../admin-order-details/code.html" class="flex items-center gap-2.5 group">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrDXnkuilMLuJi82zJQq_ML3EmKobI5UnDN7yoKXaAcV52NH4rpk9e0c0UT3S4XcbopSSfa6Y9C3pScu1dI53W-R8IARE8lwKcX4-oQtdsHjSrw_knqADjJNnMWnuyXGWDCq2Yo97KkdYKdg1Bw3gUlLJVEnvaxQGVZuWSe89DLwWdRXhgj8XBQuOtgNYe42BGIjoXHfgDDaPIGbc89Tdruxj6SZje03QyzNE5JvvE6I9EEDaQk90qEjptQ" alt="Ribbed wool beanie" class="w-12 h-12 rounded-well object-cover border border-kerb-line shrink-0">
+                    <div>
+                      <p class="font-body text-[0.9rem] font-bold text-night-ink group-hover:text-awning-cobalt tabular-nums whitespace-nowrap">CH-000116</p>
+                      <p class="font-body text-[0.8rem] text-dusk-ink whitespace-nowrap">Dec 9</p>
+                    </div>
+                  </a>
+                </td>
+                <td class="py-2.5 px-1.5">
+                  <div class="inline-flex items-center gap-2">
+                    <span class="w-8 h-8 rounded-fascia bg-[#0f766e] text-canvas-white font-body text-[0.78rem] font-bold inline-flex items-center justify-center shrink-0">NK</span>
+                    <span class="font-body text-[0.88rem] font-semibold text-night-ink whitespace-nowrap">Northwind Knits</span>
+                  </div>
+                </td>
+                <td class="py-2.5 px-1.5">
+                  <p class="font-body text-[0.9rem] font-semibold text-night-ink whitespace-nowrap">Mona Hassan</p>
+                  <p class="font-body text-[0.8rem] text-dusk-ink tabular-nums whitespace-nowrap">2 items</p>
+                </td>
+                <td class="py-2.5 px-1.5 font-body text-[0.9rem] font-bold text-night-ink text-end tabular-nums whitespace-nowrap">$87.96</td>
+                <td class="py-2.5 ps-2 pe-1.5">
+                  <span class="inline-flex items-center gap-1 h-7 px-2.5 rounded-full bg-canvas-white border border-night-ink text-night-ink font-body text-[0.78rem] font-semibold whitespace-nowrap">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">check_circle</span>
+                    <span>Confirmed</span>
+                  </span>
+                </td>
+                <td class="py-2.5 px-1.5">
+                  <span class="inline-flex items-center gap-1 h-7 px-2.5 rounded-full bg-canvas-white border border-night-ink text-night-ink font-body text-[0.78rem] font-semibold whitespace-nowrap">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">payments</span>
+                    <span>Paid</span>
+                  </span>
+                </td>
+                <td class="py-2.5 ps-1.5 pe-2.5">
+                  <span class="inline-flex items-center gap-1 h-7 px-2.5 rounded-full bg-canvas-white border border-night-ink text-night-ink font-body text-[0.78rem] font-semibold whitespace-nowrap">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">local_shipping</span>
+                    <span>Shipped</span>
+                  </span>
+                </td>
+              </tr>
+
+              <!-- 9. CH-000115 -->
+              <tr data-order-row data-store="Moss &amp; Mortar" data-status="Confirmed" data-payment="Paid" data-delivery="Delivered" class="h-[80px] hover:bg-pavement/50 transition-colors duration-150">
+                <td class="py-2.5 ps-2.5 pe-1.5">
+                  <a href="../admin-order-details/code.html" class="flex items-center gap-2.5 group">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrAeyQXpI8S_8vgNUI29SfX7xioLkBvWyS99qxluDs3NTkEqKTv0PEZWtjNL3L4wKL5gf_WhyuCfkh8oz8-I4XOjzkiMdA-Oi8Z1ezfkPpwCTRNLbiMDhLbu8RN1Mvgno7ojW7b5bf3sGtYvhhtQJs_r_XUvwWRDyXErBMNLuzcHVoZjEuctzs8laab1sjMAe3YhA3bZBXl6BWx7QV8eMgB89aL8R0_T-hs1QCH4J6f2LSHIewfmvbBHtjM" alt="Copper indoor watering can" class="w-12 h-12 rounded-well object-cover border border-kerb-line shrink-0">
+                    <div>
+                      <p class="font-body text-[0.9rem] font-bold text-night-ink group-hover:text-awning-cobalt tabular-nums whitespace-nowrap">CH-000115</p>
+                      <p class="font-body text-[0.8rem] text-dusk-ink whitespace-nowrap">Dec 8</p>
+                    </div>
+                  </a>
+                </td>
+                <td class="py-2.5 px-1.5">
+                  <div class="inline-flex items-center gap-2">
+                    <span class="w-8 h-8 rounded-fascia bg-[#f4b6c2] text-[#4a1b28] font-body text-[0.78rem] font-bold inline-flex items-center justify-center shrink-0">MM</span>
+                    <span class="font-body text-[0.88rem] font-semibold text-night-ink whitespace-nowrap">Moss &amp; Mortar</span>
+                  </div>
+                </td>
+                <td class="py-2.5 px-1.5">
+                  <p class="font-body text-[0.9rem] font-semibold text-night-ink whitespace-nowrap">Theo Grant</p>
+                  <p class="font-body text-[0.8rem] text-dusk-ink tabular-nums whitespace-nowrap">2 items</p>
+                </td>
+                <td class="py-2.5 px-1.5 font-body text-[0.9rem] font-bold text-night-ink text-end tabular-nums whitespace-nowrap">$72.00</td>
+                <td class="py-2.5 ps-2 pe-1.5">
+                  <span class="inline-flex items-center gap-1 h-7 px-2.5 rounded-full bg-canvas-white border border-night-ink text-night-ink font-body text-[0.78rem] font-semibold whitespace-nowrap">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">check_circle</span>
+                    <span>Confirmed</span>
+                  </span>
+                </td>
+                <td class="py-2.5 px-1.5">
+                  <span class="inline-flex items-center gap-1 h-7 px-2.5 rounded-full bg-canvas-white border border-night-ink text-night-ink font-body text-[0.78rem] font-semibold whitespace-nowrap">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">payments</span>
+                    <span>Paid</span>
+                  </span>
+                </td>
+                <td class="py-2.5 ps-1.5 pe-2.5">
+                  <span class="inline-flex items-center gap-1 h-7 px-2.5 rounded-full bg-canvas-white border border-night-ink text-night-ink font-body text-[0.78rem] font-semibold whitespace-nowrap">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">task_alt</span>
+                    <span>Delivered</span>
+                  </span>
+                </td>
+              </tr>
+
+              <!-- 10. CH-000114 -->
+              <tr data-order-row data-store="Paper &amp; Pine" data-status="Expired" data-payment="Refunded" data-delivery="Not started" class="h-[80px] hover:bg-pavement/50 transition-colors duration-150">
+                <td class="py-2.5 ps-2.5 pe-1.5">
+                  <a href="../admin-order-details/code.html" class="flex items-center gap-2.5 group">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrC7EOuR_uDlzSXpzQ-9XdJSElmgxdO9vi4fSGii-GGTOso4b8tjL_J8_wN-CLRUWen1I8g8vFMY7mak4a-bpkZX8zTsrfD6e7HpiIJbaOk2q8XRBO_2Kp31ldjwUaGzjk-jckgv1NIw10tcgk-z-DgaSxb5NVw98Il4Bb2UBZCZX5g5NEDsp9_EuLBd3_-Lfr91kcF_8JvLFGBcKhQETVWe9lOo15qHSvldyjaPzbEq-xAk7aoLEo-aww" alt="Machined brass fountain pen" class="w-12 h-12 rounded-well object-cover border border-kerb-line shrink-0">
+                    <div>
+                      <p class="font-body text-[0.9rem] font-bold text-night-ink group-hover:text-awning-cobalt tabular-nums whitespace-nowrap">CH-000114</p>
+                      <p class="font-body text-[0.8rem] text-dusk-ink whitespace-nowrap">Dec 8</p>
+                    </div>
+                  </a>
+                </td>
+                <td class="py-2.5 px-1.5">
+                  <div class="inline-flex items-center gap-2">
+                    <span class="w-8 h-8 rounded-fascia bg-[#2e3a59] text-canvas-white font-body text-[0.78rem] font-bold inline-flex items-center justify-center shrink-0">PP</span>
+                    <span class="font-body text-[0.88rem] font-semibold text-night-ink whitespace-nowrap">Paper &amp; Pine</span>
+                  </div>
+                </td>
+                <td class="py-2.5 px-1.5">
+                  <p class="font-body text-[0.9rem] font-semibold text-night-ink whitespace-nowrap">Eva Lind</p>
+                  <p class="font-body text-[0.8rem] text-dusk-ink tabular-nums whitespace-nowrap">1 item</p>
+                </td>
+                <td class="py-2.5 px-1.5 font-body text-[0.9rem] font-bold text-night-ink text-end tabular-nums whitespace-nowrap">$53.76</td>
+                <td class="py-2.5 ps-2 pe-1.5">
+                  <span class="inline-flex items-center gap-1 h-7 px-2.5 rounded-full bg-canvas-white border border-dusk-ink text-dusk-ink font-body text-[0.78rem] font-semibold whitespace-nowrap">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">timer_off</span>
+                    <span>Expired</span>
+                  </span>
+                </td>
+                <td class="py-2.5 px-1.5">
+                  <span class="inline-flex items-center gap-1 h-7 px-2.5 rounded-full bg-canvas-white border border-dusk-ink text-dusk-ink font-body text-[0.78rem] font-semibold whitespace-nowrap">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">undo</span>
+                    <span>Refunded</span>
+                  </span>
+                </td>
+                <td class="py-2.5 ps-1.5 pe-2.5">
+                  <span class="inline-flex items-center gap-1 h-7 px-2.5 rounded-full bg-canvas-white border border-night-ink text-night-ink font-body text-[0.78rem] font-semibold whitespace-nowrap">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">radio_button_unchecked</span>
+                    <span>Not started</span>
+                  </span>
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Panel Footer -->
+        <div class="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-kerb-line">
+          <p id="showing-label" class="font-body text-[0.9rem] text-dusk-ink tabular-nums">
+            Showing 1 to 10 of 123
+          </p>
+          <div class="flex items-center gap-2.5">
+            <button type="button" disabled class="inline-flex items-center justify-center h-9 px-4 rounded-full border border-kerb-line text-dusk-ink/60 font-body text-[0.88rem] font-semibold cursor-not-allowed">
+              Previous
+            </button>
+            <button type="button" class="inline-flex items-center justify-center h-9 px-4 rounded-full border border-night-ink text-night-ink hover:bg-night-ink hover:text-canvas-white font-body text-[0.88rem] font-semibold transition-colors duration-150">
+              Next
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var storeSelect = document.getElementById('filter-store');
+      var statusSelect = document.getElementById('filter-order-status');
+      var paymentSelect = document.getElementById('filter-payment');
+      var deliverySelect = document.getElementById('filter-delivery');
+      var rows = Array.prototype.slice.call(document.querySelectorAll('[data-order-row]'));
+      var countLabel = document.getElementById('orders-count-label');
+      var showingLabel = document.getElementById('showing-label');
+      var storeTiles = Array.prototype.slice.call(document.querySelectorAll('[data-store-tile]'));
+      var resetTileBtn = document.getElementById('reset-store-tile');
+
+      function applyFilters() {
+        var st = storeSelect.value;
+        var os = statusSelect.value;
+        var pm = paymentSelect.value;
+        var dl = deliverySelect.value;
+        var visibleCount = 0;
+
+        rows.forEach(function (row) {
+          var matchStore = st === 'all' || row.getAttribute('data-store') === st;
+          var matchStatus = os === 'all' || row.getAttribute('data-status') === os;
+          var matchPay = pm === 'all' || row.getAttribute('data-payment') === pm;
+          var matchDel = dl === 'all' || row.getAttribute('data-delivery') === dl;
+          var show = matchStore && matchStatus && matchPay && matchDel;
+          row.classList.toggle('hidden', !show);
+          if (show) visibleCount += 1;
+        });
+
+        var allUnfiltered = st === 'all' && os === 'all' && pm === 'all' && dl === 'all';
+        countLabel.textContent = allUnfiltered ? '123 orders' : (visibleCount + (visibleCount === 1 ? ' order' : ' orders'));
+        showingLabel.textContent = allUnfiltered
+          ? 'Showing 1 to 10 of 123'
+          : ('Showing ' + visibleCount + ' matching ' + (visibleCount === 1 ? 'order' : 'orders'));
+
+        storeTiles.forEach(function (btn) {
+          var isSelected = btn.getAttribute('data-store-tile') === st;
+          btn.classList.toggle('bg-canvas-white', isSelected);
+          btn.classList.toggle('ring-2', isSelected);
+          btn.classList.toggle('ring-night-ink', isSelected);
+        });
+        resetTileBtn.classList.toggle('hidden', st === 'all');
+      }
+
+      storeTiles.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var name = btn.getAttribute('data-store-tile');
+          storeSelect.value = storeSelect.value === name ? 'all' : name;
+          applyFilters();
+        });
+      });
+
+      resetTileBtn.addEventListener('click', function () {
+        storeSelect.value = 'all';
+        applyFilters();
+      });
+
+      [storeSelect, statusSelect, paymentSelect, deliverySelect].forEach(function (el) {
+        el.addEventListener('change', applyFilters);
+      });
+    })();
+  </script>
+
+
+</body></html>
