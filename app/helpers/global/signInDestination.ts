@@ -1,11 +1,12 @@
 import type { DemoRole } from "@/app/lib/global/demoAccounts";
 import type { Locale } from "@/app/lib/global/locales";
+import { routes } from "@/app/lib/global/routes";
 
 // Where each role lands after signing in when no return path is given.
 const roleHome: Record<DemoRole, (locale: Locale) => string> = {
-  customer: (locale) => `/${locale}`,
-  vendor: (locale) => `/${locale}/vendor`,
-  admin: (locale) => `/${locale}/admin`,
+  customer: routes.home,
+  vendor: routes.vendor.overview,
+  admin: routes.admin.overview,
 };
 
 // "next" is the brief's name; spec §7.1 uses "redirect" (/login?redirect=/checkout/…).
