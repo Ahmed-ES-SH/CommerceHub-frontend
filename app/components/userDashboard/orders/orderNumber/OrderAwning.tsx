@@ -1,7 +1,6 @@
 import Link from "next/link";
 import BagShape from "@/app/components/global/BagShape";
 import LocalTime from "@/app/components/global/LocalTime";
-import PillLink from "@/app/components/global/PillLink";
 import StatusBadge from "@/app/components/global/StatusBadge";
 import StoreName from "@/app/components/global/StoreName";
 import { richMessage } from "@/app/helpers/global/richMessage";
@@ -22,7 +21,10 @@ export default function OrderAwning({ order, locale }: Props) {
     <header className="awning focus-on-dark">
       <div className="site-wrap grid gap-6 py-8 md:grid-cols-[1fr_auto] md:items-center md:py-10">
         <div>
-          <Link href={routes.myOrders(locale)} className="inline-flex min-h-11 items-center text-awning-mist underline underline-offset-4">
+          <Link
+            href={routes.myOrders(locale)}
+            className="inline-flex min-h-11 items-center text-awning-mist underline underline-offset-4"
+          >
             {t.back}
           </Link>
           <h1 className="mt-4 text-headline text-canvas-white">
@@ -33,29 +35,11 @@ export default function OrderAwning({ order, locale }: Props) {
               store: unavailable ? (
                 <bdi>{order.store.name}</bdi>
               ) : (
-                <StoreName
-                  store={order.store}
-                  role="directoryCompact"
-                  className="text-canvas-white"
-                />
+                <StoreName store={order.store} role="directoryCompact" className="text-canvas-white" />
               ),
               date: <LocalTime iso={order.placed_at} locale={locale} kind="dateTime" />,
             })}
           </p>
-          {!unavailable && (
-            <PillLink
-              href={routes.store(locale, order.store.slug)}
-              variant="line"
-              className="mt-3 min-h-11 border-canvas-white text-canvas-white"
-            >
-              {t.visitStore}
-            </PillLink>
-          )}
-          {unavailable && (
-            <p className="mt-3 max-w-2xl rounded-xl border border-white/40 p-3 text-canvas-white">
-              {richMessage(t.storeUnavailable, { store: <bdi>{order.store.name}</bdi> })}
-            </p>
-          )}
           <div className="mt-5 grid gap-2 sm:grid-cols-3">
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-canvas-white">{statusText.orderLabel}:</span>

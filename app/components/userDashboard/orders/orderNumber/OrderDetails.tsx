@@ -1,15 +1,16 @@
 "use client";
 
-import DeliveryTrack from "@/app/components/userDashboard/orders/orderNumber/DeliveryTrack";
-import OrderAwning from "@/app/components/userDashboard/orders/orderNumber/OrderAwning";
-import OrderCancellation from "@/app/components/userDashboard/orders/orderNumber/OrderCancellation";
-import OrderItems from "@/app/components/userDashboard/orders/orderNumber/OrderItems";
-import OrderReceipt from "@/app/components/userDashboard/orders/orderNumber/OrderReceipt";
-import OrderTimelinePanel from "@/app/components/userDashboard/orders/orderNumber/OrderTimelinePanel";
 import PillLink from "@/app/components/global/PillLink";
+import DeliveryTrack from "@/app/components/userDashboard/orders/orderNumber/DeliveryTrack";
+import OrderAddressPanel from "@/app/components/userDashboard/orders/orderNumber/OrderAddressPanel";
+import OrderAwning from "@/app/components/userDashboard/orders/orderNumber/OrderAwning";
+import OrderCancelDialog from "@/app/components/userDashboard/orders/orderNumber/OrderCancelDialog";
+import OrderCancelPanel from "@/app/components/userDashboard/orders/orderNumber/OrderCancelPanel";
+import OrderShopWindow from "@/app/components/userDashboard/orders/orderNumber/OrderShopWindow";
+import OrderTimelinePanel from "@/app/components/userDashboard/orders/orderNumber/OrderTimelinePanel";
 import { getMyOrderView } from "@/app/helpers/dashboard/myOrderView";
-import { useTranslation } from "@/app/hooks/global/useTranslations";
 import useCancelMyOrder from "@/app/hooks/dashboard/useCancelMyOrder";
+import { useTranslation } from "@/app/hooks/global/useTranslations";
 import { routes } from "@/app/lib/global/routes";
 import type { Locale } from "@/app/lib/global/locales";
 import type { ShopperOrder } from "@/app/lib/global/orderTypes";
@@ -24,36 +25,29 @@ export default function OrderDetails({ locale, order: initialOrder }: Props) {
 
   return (
     <main id="main" className="flex-1 pb-12">
+      {/* Before DeliveryTrack: effects run in this order, and the notice there can
+          only take the focus once the modal dialog has closed. */}
+      <OrderCancelDialog order={order} locale={locale} cancelState={cancelState} />
       <OrderAwning order={order} locale={locale} />
-      <div className="site-wrap mt-6 grid gap-5 lg:grid-cols-[minmax(0,1.15fr)_minmax(20rem,0.85fr)]">
-        <div className="flex min-w-0 flex-col gap-5">
-          <DeliveryTrack order={order} view={view} locale={locale} />
-          {view.buttons.includes("continuePayment") && (
-            <div className="sticky bottom-2 z-10 rounded-xl border border-kerb-line bg-canvas-white p-3 sm:static sm:border-0 sm:bg-transparent sm:p-0">
-              <PillLink
-                href={routes.checkout(locale, order.store.slug)}
-                variant="accent"
-                className="min-h-11 w-full"
-              >
-                {t.buttons.continuePayment}
-              </PillLink>
-            </div>
-          )}
-          <OrderItems order={order} locale={locale} />
+
+      <div className="site-wrap mt-10 flex flex-col gap-8">
+        <DeliveryTrack order={order} view={view} locale={locale} cancelState={cancelState} />
+        <OrderShopWindow order={order} locale={locale} />
+        <div className="grid items-stretch gap-5 lg:grid-cols-2">
+          <OrderAddressPanel order={order} locale={locale} />
+          <OrderTimelinePanel order={order} locale={locale} />
         </div>
-        <div className="flex min-w-0 flex-col gap-5">
-          <OrderReceipt order={order} locale={locale} />
-          {view.buttons.includes("goToCart") && (
-            <PillLink href={routes.cart(locale)} variant="line" className="min-h-11 w-fit">
-              {t.buttons.goToCart}
-            </PillLink>
-          )}
-          <OrderCancellation order={order} locale={locale} cancelState={cancelState} />
+        <OrderCancelPanel order={order} view={view} locale={locale} cancelState={cancelState} />
+      </div>
+
+      {view.buttons.includes("continuePayment") && (
+        /* The one bar that stays at the bottom of a phone screen. */
+        <div className="sticky bottom-0 z-10 mt-8 border-t border-kerb-line bg-canvas-white px-3 py-3 sm:hidden">
+          <PillLink href={routes.checkout(locale, order.store.slug)} variant="accent" className="min-h-11 w-full">
+            {t.buttons.continuePayment}
+          </PillLink>
         </div>
-      </div>
-      <div className="site-wrap mt-5">
-        <OrderTimelinePanel order={order} locale={locale} />
-      </div>
+      )}
     </main>
   );
 }

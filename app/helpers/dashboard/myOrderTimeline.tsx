@@ -1,7 +1,8 @@
-import { createElement } from "react";
+import type { ReactNode } from "react";
 import type { OrderTimelineEntry } from "@/app/components/global/OrderTimeline";
+import { richMessage } from "@/app/helpers/global/richMessage";
 import type { Messages } from "@/app/lib/global/translations";
-import type { OrderHistoryEntry, ShopperOrder } from "@/app/lib/global/orderTypes";
+import type { OrderHistoryEntry, OrderHistoryReason, ShopperOrder } from "@/app/lib/global/orderTypes";
 import {
   Ban,
   CircleAlert,
@@ -55,14 +56,16 @@ export function getMyOrderTimeline(
   order: ShopperOrder,
   text: TimelineText,
 ): OrderTimelineEntry[] {
+  // The history is oldest first; reversed, events of the same moment stay newest first.
   return [...order.history]
+    .reverse()
     .sort((first, second) => second.at.localeCompare(first.at))
     .map((entry, index) => ({
       id: `${entry.axis}-${entry.at}-${index}`,
-      title: text.events[eventKey(entry)] ?? text.events.statusChanged,
+      title: text.events[eventKey(entry)],
       icon: eventIcon(entry),
       by: actorLabel(entry, order.store.name, text.actors),
-      reason: entry.reason ? text.reasons[entry.reason] ?? null : null,
+      reason: entry.reason ? reasonText(entry.reason, order.store.name, text.reasons) : null,
       at: entry.at,
     }));
 }
@@ -72,9 +75,20 @@ function eventKey(entry: OrderHistoryEntry): keyof TimelineText["events"] {
   return Object.hasOwn(EVENT_KEYS, key) ? EVENT_KEYS[key] : "statusChanged";
 }
 
+/** A store's own cancellation names the store (build notes 18, Timeline). */
+function reasonText(
+  reason: OrderHistoryReason,
+  storeName: string,
+  reasons: TimelineText["reasons"],
+): ReactNode {
+  return reason === "VENDOR_CANCELLED"
+    ? richMessage(reasons[reason], { store: <bdi>{storeName}</bdi> })
+    : reasons[reason];
+}
+
 function eventIcon(entry: OrderHistoryEntry) {
   const Icon = EVENT_ICONS[eventKey(entry)];
-  return createElement(Icon, { "aria-hidden": true, className: "size-5" });
+  return <Icon aria-hidden="true" className="size-5" />;
 }
 
 function actorLabel(
@@ -83,5 +97,5 @@ function actorLabel(
   actors: TimelineText["actors"],
 ): string {
   if (entry.actor_type === "vendor") return storeName;
-  return actors[entry.actor_type] ?? actors.system;
+  return actors[entry.actor_type];
 }
