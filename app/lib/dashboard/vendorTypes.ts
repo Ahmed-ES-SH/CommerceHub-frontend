@@ -93,6 +93,13 @@ export type VendorProductSummary = {
   low_options: VendorStockOption[];
 };
 
+/** What the Adjust stock panel reads of a product. The product form passes one option. */
+export type StockPanelProduct = Pick<VendorProductSummary, "id" | "name" | "icon" | "options"> & {
+  image: Pick<ImageResource, "url" | "alt_text"> | null;
+  /** What the message after a save names, when the panel holds only one option of several. */
+  saved_as?: string;
+};
+
 /** A product with little stock, as the Overview's list shows it (build notes 4). */
 export type VendorLowStock = {
   product_id: string;

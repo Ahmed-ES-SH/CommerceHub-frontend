@@ -36,3 +36,8 @@ export function categoryIcon(slug: string | undefined): ProductIconName {
   if (!slug) return PRODUCT_ICON_FALLBACK;
   return categoryIcons[slug] ?? PRODUCT_ICON_FALLBACK;
 }
+
+/** The columns of the options list from lg: option, SKU, price, old price, stock, delete.
+    The stock column always has room for "Adjust stock". */
+export const optionRowColumns =
+  "lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)_minmax(0,1.1fr)_minmax(0,1.1fr)_minmax(7rem,0.75fr)_2.75rem] lg:gap-x-3";

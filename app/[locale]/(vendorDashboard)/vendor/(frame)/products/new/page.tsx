@@ -9,7 +9,7 @@ import { pickMessages } from "@/app/helpers/global/pickMessages";
 import { hasLocale } from "@/app/lib/global/locales";
 
 // The texts that the client parts of the page read.
-const namespaces = ["productForm", "common"] as const;
+const namespaces = ["productForm", "stockAdjust", "common"] as const;
 
 type NewProductPageProps = {
   params: Promise<{ locale: string }>;

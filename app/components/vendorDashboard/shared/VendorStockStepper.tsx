@@ -33,7 +33,7 @@ export default function VendorStockStepper({
   label: string;
   describedBy?: string;
 }) {
-  const t = useTranslation("vendorProducts.adjust");
+  const t = useTranslation("stockAdjust");
   // null: the box shows the number itself. A string: what the seller is typing.
   const [draft, setDraft] = useState<string | null>(null);
   const floor = signed ? Number.NEGATIVE_INFINITY : 0;

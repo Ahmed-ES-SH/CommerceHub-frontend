@@ -1,6 +1,7 @@
 import Image from "next/image";
 import ProductIcon from "@/app/components/global/ProductIcon";
-import type { VendorProductSummary } from "@/app/lib/dashboard/vendorTypes";
+import { isPickedPhoto } from "@/app/helpers/dashboard/isPickedPhoto";
+import type { StockPanelProduct } from "@/app/lib/dashboard/vendorTypes";
 import { cn } from "@/app/lib/global/utils";
 
 const BOX_SIZE = { table: "size-14", list: "size-16" } as const;
@@ -14,7 +15,7 @@ export default function VendorProductThumb({
   product,
   size,
 }: {
-  product: Pick<VendorProductSummary, "image" | "icon">;
+  product: Pick<StockPanelProduct, "image" | "icon">;
   /** The table's rows are 56px, the phone list's 64px. */
   size: "table" | "list";
 }) {
@@ -35,6 +36,7 @@ export default function VendorProductThumb({
       width={64}
       height={64}
       sizes="64px"
+      unoptimized={isPickedPhoto(product.image.url)}
       className={cn(box, "object-cover")}
     />
   );

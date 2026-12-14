@@ -1,0 +1,88 @@
+"use client";
+
+import { GripVertical } from "lucide-react";
+import Image from "next/image";
+import ProductFormPhotoActions from "@/app/components/vendorDashboard/vendor/products/productId/ProductFormPhotoActions";
+import ProductFormPhotoProgress from "@/app/components/vendorDashboard/vendor/products/productId/ProductFormPhotoProgress";
+import { isPickedPhoto } from "@/app/helpers/dashboard/isPickedPhoto";
+import { photoFieldId } from "@/app/helpers/dashboard/productFormFieldIds";
+import { formatMessage } from "@/app/helpers/global/formatMessage";
+import type {
+  ProductFormPhotosState,
+  ProductFormPhotoView,
+} from "@/app/hooks/dashboard/useProductFormPhotos";
+import type { PhotoTileDrag } from "@/app/hooks/dashboard/useProductPhotoDrag";
+import { useTranslation } from "@/app/hooks/global/useTranslations";
+import { cn } from "@/app/lib/global/utils";
+
+/*
+  One photo with its buttons. The whole tile can be dragged; the handle only
+  shows that it can, because the buttons below do the same with the keyboard
+  and on a touch screen.
+*/
+export default function ProductFormPhoto({
+  photo,
+  index,
+  last,
+  actions,
+  drag,
+}: {
+  photo: ProductFormPhotoView;
+  index: number;
+  last: boolean;
+  /** Left out when the photos can only be seen. */
+  actions?: ProductFormPhotosState;
+  /** Left out when the photo can't be dragged. */
+  drag?: PhotoTileDrag;
+}) {
+  const t = useTranslation("productForm.photos");
+  const number = index + 1;
+
+  return (
+    <li
+      id={photoFieldId(photo.key, "tile")}
+      tabIndex={-1}
+      {...drag?.handlers}
+      className={cn(
+        "flex min-w-0 flex-col gap-2 rounded-[14px]",
+        drag && "cursor-grab",
+        drag?.dragged && "opacity-50",
+        drag?.target && "outline-3 outline-offset-4 outline-awning-cobalt outline-dashed",
+      )}
+    >
+      <div
+        className={cn(
+          "relative aspect-square overflow-hidden rounded-[14px] border border-kerb-line bg-pavement",
+          photo.state === "uploading" && "bg-night-ink",
+          photo.state === "failed" && "border-2 border-error-brick",
+        )}
+      >
+        <Image
+          src={photo.url}
+          alt={formatMessage(t.photo, { number })}
+          fill
+          sizes="(max-width: 560px) 50vw, 15rem"
+          unoptimized={isPickedPhoto(photo.url)}
+          draggable={false}
+          className={cn("object-cover", photo.state !== "done" && "opacity-45")}
+        />
+        {index === 0 && (
+          <span className="absolute start-2 top-2 max-w-[calc(100%-1rem)] rounded-full bg-night-ink px-2.5 py-1 text-[0.8rem] font-semibold text-canvas-white">
+            {t.main}
+          </span>
+        )}
+        {drag && (
+          <span className="absolute end-2 top-2 grid size-7 place-items-center rounded-full border border-kerb-line bg-canvas-white text-night-ink max-sm:hidden pointer-coarse:hidden">
+            <GripVertical className="size-4" aria-hidden="true" focusable="false" />
+          </span>
+        )}
+        {photo.state === "uploading" && (
+          <ProductFormPhotoProgress number={number} percent={Math.round(photo.percent)} />
+        )}
+      </div>
+      {actions && (
+        <ProductFormPhotoActions photo={photo} index={index} last={last} actions={actions} />
+      )}
+    </li>
+  );
+}

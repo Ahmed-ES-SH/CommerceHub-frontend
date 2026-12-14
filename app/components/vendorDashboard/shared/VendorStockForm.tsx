@@ -4,9 +4,9 @@ import { CircleAlert, Info, LoaderCircle } from "lucide-react";
 import { useWatch } from "react-hook-form";
 import PillButton from "@/app/components/global/PillButton";
 import TextareaField from "@/app/components/global/form/TextareaField";
-import VendorStockOptions from "@/app/components/vendorDashboard/vendor/products/VendorStockOptions";
-import VendorStockResult from "@/app/components/vendorDashboard/vendor/products/VendorStockResult";
-import VendorStockSingle from "@/app/components/vendorDashboard/vendor/products/VendorStockSingle";
+import VendorStockOptions from "@/app/components/vendorDashboard/shared/VendorStockOptions";
+import VendorStockResult from "@/app/components/vendorDashboard/shared/VendorStockResult";
+import VendorStockSingle from "@/app/components/vendorDashboard/shared/VendorStockSingle";
 import type { useVendorStockAdjust } from "@/app/hooks/dashboard/useVendorStockAdjust";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import { deltasOf } from "@/app/lib/dashboard/stockAdjustSchema";
@@ -30,7 +30,7 @@ export default function VendorStockForm({
   locale: Locale;
   options: VendorStockOption[];
 }) {
-  const t = useTranslation("vendorProducts.adjust");
+  const t = useTranslation("stockAdjust");
   const { form, busy, failed, changed, rowErrors, nothingError, blocked, submit, requestClose } = adjust;
   const values = useWatch({ control: form.control });
   const amounts = options.map((_, index) => values.amounts?.[index] ?? 0);

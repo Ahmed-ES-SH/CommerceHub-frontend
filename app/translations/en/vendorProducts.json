@@ -35,10 +35,6 @@
     "draft": "Draft",
     "archived": "Archived"
   },
-  "optionsCount": {
-    "one": "{count} option",
-    "other": "{count} options"
-  },
   "shelf": {
     "label": "Shelf summary",
     "on_sale": "On sale",
@@ -119,58 +115,6 @@
   "toast": {
     "archived": "Archived {name}",
     "deleted": "Deleted {name}"
-  },
-  "adjust": {
-    "button": "Adjust stock",
-    "buttonLabel": "Adjust stock for {name}",
-    "suspended": "Not available while your store is suspended.",
-    "title": "Adjust stock",
-    "close": "Close adjust stock panel",
-    "optionLine": "{title}, SKU {sku}",
-    "inStock": "In stock",
-    "reserved": "Reserved",
-    "available": "Available",
-    "reservedNote": "Reserved items are held for orders waiting for payment.",
-    "changedNotice": "Someone just ordered this product, so the numbers changed. Check them and save again.",
-    "modeLabel": "What changed?",
-    "add": "Add stock",
-    "remove": "Remove stock",
-    "amountLabel": "How many?",
-    "decrease": "Decrease amount",
-    "increase": "Increase amount",
-    "optionsLabel": "Stock by option",
-    "optionHeads": {
-      "option": "Option",
-      "inStock": "In stock",
-      "reserved": "Reserved",
-      "available": "Available",
-      "change": "Change",
-      "after": "After"
-    },
-    "optionChange": "Change for {name}",
-    "optionAfter": "After",
-    "noteLabel": "Note",
-    "optional": "(optional)",
-    "notePlaceholder": "A new batch from the kiln",
-    "noteHint": "Shoppers can’t see this.",
-    "after": "In stock after this change",
-    "afterAvailable": "Available to shoppers",
-    "from": "{count} to",
-    "save": "Save change",
-    "saving": "Saving…",
-    "cancel": "Cancel",
-    "errors": {
-      "nothingOne": "Enter how many to add or remove.",
-      "nothingMany": "Change at least one option.",
-      "notWhole": "Use a whole number.",
-      "tooMany": {
-        "one": "You can remove up to {max}. One is reserved for an order waiting for payment.",
-        "other": "You can remove up to {max}. {count} are reserved for orders waiting for payment."
-      },
-      "tooManyFree": "You can remove up to {max}.",
-      "failed": "We couldn’t save this change. Try again."
-    },
-    "toast": "{name}: {count} in stock"
   },
   "failed": {
     "title": "Your products didn't load.",

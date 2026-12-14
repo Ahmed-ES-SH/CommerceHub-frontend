@@ -16,11 +16,11 @@ import {
   removableUpTo,
   type StockAdjustValues,
 } from "@/app/lib/dashboard/stockAdjustSchema";
-import type { VendorProductSummary, VendorStockOption } from "@/app/lib/dashboard/vendorTypes";
+import type { StockPanelProduct, VendorStockOption } from "@/app/lib/dashboard/vendorTypes";
 import type { Locale } from "@/app/lib/global/locales";
 
 /** `open` is apart from the rest, so the panel keeps its words while it closes. */
-type PanelState = { product: VendorProductSummary; options: VendorStockOption[]; open: boolean };
+type PanelState = { product: StockPanelProduct; options: VendorStockOption[]; open: boolean };
 
 /** The form as the API takes it: one signed change for each option, and the trimmed note. */
 function adjustmentOf(options: VendorStockOption[], values: StockAdjustValues): StockAdjustment {
@@ -38,11 +38,11 @@ const blankValues =(optionCount: number): StockAdjustValues => ({
 });
 
 /*
-  The Adjust stock panel of the products page (build notes 5). The numbers of
-  the rows change only after the helper answered. A failed answer keeps the
-  panel open with what was typed; "the stock changed in the meantime" swaps
-  in the new numbers, shows a notice and keeps what was typed too. Leaving
-  with typed numbers asks first.
+  The Adjust stock panel of the products page and of the product form (build
+  notes 5). The numbers of the rows change only after the helper answered. A
+  failed answer keeps the panel open with what was typed; "the stock changed
+  in the meantime" swaps in the new numbers, shows a notice and keeps what was
+  typed too. Leaving with typed numbers asks first.
 */
 export function useVendorStockAdjust({
   locale,
@@ -53,7 +53,7 @@ export function useVendorStockAdjust({
   scenario: string;
   onSaved: (productId: string, options: VendorStockOption[]) => void;
 }) {
-  const t = useTranslation("vendorProducts.adjust");
+  const t = useTranslation("stockAdjust");
   const { showToast } = useToast();
   const [panel, setPanel] = useState<PanelState | null>(null);
   const [busy, setBusy] = useState(false);
@@ -99,7 +99,7 @@ export function useVendorStockAdjust({
     if (optionCount === 1) void form.trigger("amounts.0");
   }, [mode, optionCount, form]);
 
-  function openPanel(product: VendorProductSummary) {
+  function openPanel(product: StockPanelProduct) {
     form.reset(blankValues(product.options.length));
     setFailed(false);
     setChanged(false);
@@ -121,11 +121,12 @@ export function useVendorStockAdjust({
     closePanel();
   }
 
-  function saved(product: VendorProductSummary, savedOptions: VendorStockOption[]) {
+  function saved(product: StockPanelProduct, savedOptions: VendorStockOption[]) {
     onSaved(product.id, savedOptions);
     const inStock = savedOptions.reduce((sum, option) => sum + option.on_hand, 0);
     // The name may be in the other script; the isolate keeps the sentence's order.
-    const message = { name: isolate(product.name), count: formatNumber(inStock, locale) };
+    const name = isolate(product.saved_as ?? product.name);
+    const message = { name, count: formatNumber(inStock, locale) };
     showToast(formatMessage(t.toast, message), null);
     closePanel();
   }

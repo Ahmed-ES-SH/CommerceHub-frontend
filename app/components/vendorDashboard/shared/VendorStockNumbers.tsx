@@ -17,7 +17,7 @@ export default function VendorStockNumbers({
   locale: Locale;
   option: VendorStockOption;
 }) {
-  const t = useTranslation("vendorProducts.adjust");
+  const t = useTranslation("stockAdjust");
   const boxes = [
     { key: "inStock", value: option.on_hand },
     { key: "reserved", value: option.reserved },
