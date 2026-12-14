@@ -1,0 +1,72 @@
+"use client";
+
+import { useCallback, useState } from "react";
+import {
+  couponErrorForScenario,
+  mockApplyCoupon,
+  sampleCoupon,
+  showsCoupon,
+  type AppliedCoupon,
+  type CouponErrorCode,
+} from "@/app/helpers/website/mockApplyCoupon";
+
+/** The coupon the bag carries: the applied one, or the one of the review state. */
+function couponFor(
+  scenario: string,
+  applied: AppliedCoupon | null,
+  removed: boolean,
+): AppliedCoupon | null {
+  if (removed) return null;
+  if (applied) return applied;
+  return scenario === "coupon-applied" ? sampleCoupon : null;
+}
+
+/** The coupon of the bag: what is applied, why it was refused, and the way out. */
+export function useCheckoutCoupon(request: {
+  storeSlug: string;
+  scenario: string;
+  subtotalCents: number;
+}) {
+  const [applied, setApplied] = useState<AppliedCoupon | null>(null);
+  const [refusal, setRefusal] = useState<CouponErrorCode | null>(null);
+  const [removed, setRemoved] = useState(false);
+  const [applying, setApplying] = useState(false);
+  // The shopper has had their say: the error of the review state is over.
+  const [touched, setTouched] = useState(false);
+
+  const apply = useCallback(async (code: string) => {
+    setTouched(true);
+    setApplying(true);
+    const result = await mockApplyCoupon({
+      storeSlug: request.storeSlug,
+      code,
+      subtotalCents: request.subtotalCents,
+      scenario: request.scenario,
+    });
+    setApplying(false);
+    if (!result.ok) {
+      setApplied(null);
+      setRefusal(result.code);
+      return;
+    }
+    setRefusal(null);
+    setRemoved(false);
+    setApplied(result.data);
+  }, [request.scenario, request.storeSlug, request.subtotalCents]);
+
+  const remove = useCallback(() => {
+    setTouched(true);
+    setApplied(null);
+    setRefusal(null);
+    setRemoved(true);
+  }, []);
+
+  return {
+    coupon: couponFor(request.scenario, applied, removed),
+    error: refusal ?? (touched ? null : couponErrorForScenario(request.scenario)),
+    visible: showsCoupon(request.scenario),
+    applying,
+    apply,
+    remove,
+  };
+}

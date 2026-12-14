@@ -2,10 +2,11 @@ import SearchAwning from "@/app/components/website/search/SearchAwning";
 import SearchGrid from "@/app/components/website/search/SearchGrid";
 import SearchState from "@/app/components/website/search/SearchState";
 import SearchStreet from "@/app/components/website/search/SearchStreet";
+import { firstValue } from "@/app/helpers/global/firstValue";
 import { getHomeData } from "@/app/helpers/website/getHomeData";
 import { searchCatalog, SEARCH_MIN_LENGTH } from "@/app/helpers/website/searchCatalog";
 import type { Locale } from "@/app/lib/global/locales";
-import type { ProductCard } from "@/app/lib/website/types";
+import type { ProductCard } from "@/app/lib/global/catalogTypes";
 
 /** Products per page of the results grid: three rows of four. */
 const PER_PAGE = 12;
@@ -16,10 +17,6 @@ type SearchResultsProps = {
   locale: Locale;
   searchParams: PageProps<"/[locale]/search">["searchParams"];
 };
-
-function firstValue(value: string | string[] | undefined): string {
-  return (Array.isArray(value) ? value[0] : value) ?? "";
-}
 
 function groupByStore(products: ProductCard[]): Record<string, ProductCard[]> {
   const groups: Record<string, ProductCard[]> = {};

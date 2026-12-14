@@ -1,9 +1,9 @@
 import AddToCartButton from "@/app/components/website/shared/AddToCartButton";
-import ProductIcon from "@/app/components/website/shared/ProductIcon";
+import ProductIcon from "@/app/components/global/ProductIcon";
 import ProductPrice from "@/app/components/website/shared/ProductPrice";
 import type { Locale } from "@/app/lib/global/locales";
 import { cn } from "@/app/lib/global/utils";
-import type { ProductCard } from "@/app/lib/website/types";
+import type { ProductCard } from "@/app/lib/global/catalogTypes";
 
 type StreetPlinthProps = { product: ProductCard; index: number; locale: Locale };
 

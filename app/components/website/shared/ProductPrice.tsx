@@ -1,6 +1,8 @@
-import Money from "@/app/components/website/shared/Money";
-import { getTranslations } from "@/app/helpers/global/getTranslations";
+"use client";
+
+import Money from "@/app/components/global/Money";
 import { richMessage } from "@/app/helpers/global/richMessage";
+import { useTranslation } from "@/app/hooks/global/useTranslations";
 import type { Locale } from "@/app/lib/global/locales";
 import { cn } from "@/app/lib/global/utils";
 
@@ -21,7 +23,7 @@ export default function ProductPrice({
   size = "card",
   className,
 }: ProductPriceProps) {
-  const t = getTranslations(locale, "common").price;
+  const t = useTranslation("common.price");
   const was =
     compareAtCents && compareAtCents > priceCents ? <Money cents={compareAtCents} locale={locale} /> : null;
 
@@ -31,6 +33,12 @@ export default function ProductPrice({
         <strong className="block text-base font-bold">
           <Money cents={priceCents} locale={locale} />
         </strong>
+        {was && (
+          <s className="text-[0.85rem] text-dusk-ink">
+            <span className="sr-only">{richMessage(t.was, { amount: was })}</span>
+            <span aria-hidden="true">{was}</span>
+          </s>
+        )}
         <small className="block text-[0.78rem] text-dusk-ink">{t.exclTax}</small>
       </span>
     );

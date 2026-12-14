@@ -1,15 +1,15 @@
 import Image from "next/image";
-import PillLink from "@/app/components/website/shared/PillLink";
-import StoreName from "@/app/components/website/shared/StoreName";
+import PillLink from "@/app/components/global/PillLink";
+import StoreName from "@/app/components/global/StoreName";
 import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { formatPlural } from "@/app/helpers/global/formatPlural";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
 import { isolate } from "@/app/helpers/global/isolate";
-import { storeNameSizes } from "@/app/helpers/website/storeNameSizes";
-import { storeThemeStyle } from "@/app/helpers/website/storeThemeStyle";
+import { storeNameSizes } from "@/app/helpers/global/storeNameSizes";
+import { storeThemeStyle } from "@/app/helpers/global/storeThemeStyle";
 import type { Locale } from "@/app/lib/global/locales";
-import { routes } from "@/app/lib/website/routes";
-import type { StoreCard } from "@/app/lib/website/types";
+import { routes } from "@/app/lib/global/routes";
+import type { StoreCard } from "@/app/lib/global/catalogTypes";
 
 type StoreDirectoryRowProps = { locale: Locale; store: StoreCard };
 

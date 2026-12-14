@@ -1,29 +1,29 @@
-import PillLink from "@/app/components/website/shared/PillLink";
+import NotFoundPage from "@/app/components/global/errors/NotFoundPage";
+import ErrorFeatured from "@/app/components/website/shared/ErrorFeatured";
+import ErrorStreet from "@/app/components/website/shared/ErrorStreet";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
+import { getHomeData } from "@/app/helpers/website/getHomeData";
 import type { Locale } from "@/app/lib/global/locales";
-import { routes } from "@/app/lib/website/routes";
+import { routes } from "@/app/lib/global/routes";
 
 /*
-  No store at this slug. Platform layer only (there is no store to color
-  it): a headline, what probably happened, and the way back to the street.
-  The empty-state outline is the 2px dashed Kerb Line (DESIGN.md, Cards).
+  No store at this slug (build notes 15). The words are the store's own
+  (storefront.notFound) and the page is the one every unknown address
+  shows, so the street and the dark panel stand here too.
 */
-export default function StoreNotFound({ locale }: { locale: Locale }) {
+export default async function StoreNotFound({ locale }: { locale: Locale }) {
   const t = getTranslations(locale, "storefront").notFound;
+  const errorPages = getTranslations(locale, "errorPages");
+  const data = await getHomeData();
+
   return (
-    <main id="main" className="flex-1 pt-20 pb-28 max-sm:pt-12 max-sm:pb-21">
-      <div className="site-wrap">
-        <div className="rounded-[14px] border-2 border-dashed border-kerb-line p-9 max-sm:p-6">
-          <h1 className="text-headline max-w-[18ch]">{t.title}</h1>
-          <p className="mt-4 mb-7 max-w-[54ch] text-dusk-ink">{t.body}</p>
-          <div className="flex flex-wrap gap-3">
-            <PillLink variant="accent" href={routes.home(locale)}>
-              {t.home}
-            </PillLink>
-            <PillLink href={routes.stores(locale)}>{t.stores}</PillLink>
-          </div>
-        </div>
-      </div>
-    </main>
+    <NotFoundPage
+      locale={locale}
+      heading={t.title}
+      body={t.body}
+      action={{ label: t.home, href: routes.home(locale) }}
+      street={<ErrorStreet stores={data.stores} empty="empty" emptyLabel={errorPages.storeNotFound.emptyLabel} />}
+      featured={data.featured.length ? <ErrorFeatured products={data.featured} locale={locale} /> : undefined}
+    />
   );
 }

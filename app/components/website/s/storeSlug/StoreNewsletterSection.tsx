@@ -3,18 +3,18 @@
 import { useId, useRef, useState, type FormEvent } from "react";
 import type { SectionContext } from "@/app/components/website/s/storeSlug/storeSectionRegistry";
 import PillButton from "@/app/components/global/PillButton";
-import StoreHeading from "@/app/components/website/shared/StoreHeading";
+import StoreHeading from "@/app/components/global/StoreHeading";
 import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { isEmailShaped } from "@/app/helpers/global/isEmailShaped";
 import { isolate } from "@/app/helpers/global/isolate";
 import { richMessage } from "@/app/helpers/global/richMessage";
-import { storeThemeStyle } from "@/app/helpers/website/storeThemeStyle";
+import { storeThemeStyle } from "@/app/helpers/global/storeThemeStyle";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
-import { useToast } from "@/app/hooks/website/useToast";
+import { useToast } from "@/app/hooks/global/useToast";
 import { cn } from "@/app/lib/global/utils";
-import type { NewsletterSectionProps } from "@/app/lib/website/types";
+import type { NewsletterCtaSectionProps } from "@/app/lib/global/storeSections/storeSectionSchemas";
 
-type StoreNewsletterSectionProps = SectionContext & { data: NewsletterSectionProps };
+type StoreNewsletterSectionProps = SectionContext & { data: NewsletterCtaSectionProps };
 
 // The API's limit for a newsletter email (spec 5.4).
 const EMAIL_MAX_LENGTH = 255;
@@ -54,7 +54,7 @@ export default function StoreNewsletterSection({ store, sectionId, data }: Store
   return (
     <section aria-labelledby={headingId} className="pt-28 first:pt-16 max-sm:pt-21 max-sm:first:pt-12">
       <div className="site-wrap" style={storeThemeStyle(store.theme)}>
-        <div className="grid grid-cols-2 items-end gap-x-14 gap-y-7 rounded-[14px] border-t-[10px] border-store bg-store-tint p-9 max-md:grid-cols-1 max-sm:p-6">
+        <div className="grid grid-cols-2 items-end gap-x-14 gap-y-7 rounded-xl border-t-[10px] border-store bg-store-tint p-9 max-md:grid-cols-1 max-sm:p-6">
           <div>
             <StoreHeading store={store} size="section" id={headingId} className="max-w-[18ch]">
               {data.heading}

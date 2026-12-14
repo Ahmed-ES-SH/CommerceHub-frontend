@@ -1,16 +1,16 @@
-import ProductIcon from "@/app/components/website/shared/ProductIcon";
+import ProductIcon from "@/app/components/global/ProductIcon";
 import StoreBreadcrumb from "@/app/components/website/shared/StoreBreadcrumb";
-import StoreName from "@/app/components/website/shared/StoreName";
-import StoreShutter from "@/app/components/website/shared/StoreShutter";
+import StoreName from "@/app/components/global/StoreName";
+import StoreShutter from "@/app/components/global/StoreShutter";
 import { formatPlural } from "@/app/helpers/global/formatPlural";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
 import { richMessage } from "@/app/helpers/global/richMessage";
 import { getStoreProducts } from "@/app/helpers/website/getStoreProducts";
-import { storeNameSizes } from "@/app/helpers/website/storeNameSizes";
-import { storeThemeStyle } from "@/app/helpers/website/storeThemeStyle";
+import { storeNameSizes } from "@/app/helpers/global/storeNameSizes";
+import { storeThemeStyle } from "@/app/helpers/global/storeThemeStyle";
 import type { Locale } from "@/app/lib/global/locales";
 import { cn } from "@/app/lib/global/utils";
-import type { StoreCard } from "@/app/lib/website/types";
+import type { StoreCard } from "@/app/lib/global/catalogTypes";
 
 type StoreHeaderProps = {
   store: StoreCard;

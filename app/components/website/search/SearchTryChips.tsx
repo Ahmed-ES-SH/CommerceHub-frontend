@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
 import type { Locale } from "@/app/lib/global/locales";
-import { routes } from "@/app/lib/website/routes";
+import { routes } from "@/app/lib/global/routes";
 
 // "Try" chips under the refine field (DESIGN.md, Chips): each runs its search at once.
 export default function SearchTryChips({ locale }: { locale: Locale }) {

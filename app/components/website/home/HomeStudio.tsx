@@ -1,8 +1,8 @@
 import HomeMaker from "@/app/components/website/home/HomeMaker";
-import PillLink from "@/app/components/website/shared/PillLink";
+import PillLink from "@/app/components/global/PillLink";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
 import type { Locale } from "@/app/lib/global/locales";
-import { routes } from "@/app/lib/website/routes";
+import { routes } from "@/app/lib/global/routes";
 
 /*
   "Letter your own front" (DESIGN.md, Studio Band): a full-bleed Night Ink

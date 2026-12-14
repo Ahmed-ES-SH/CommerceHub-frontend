@@ -1,34 +1,48 @@
 import type { SectionContext } from "@/app/components/website/s/storeSlug/storeSectionRegistry";
-import StoreHeading from "@/app/components/website/shared/StoreHeading";
-import { storeThemeStyle } from "@/app/helpers/website/storeThemeStyle";
-import type { TextSectionProps } from "@/app/lib/website/types";
+import StoreTextWithPhoto from "@/app/components/website/s/storeSlug/StoreTextWithPhoto";
+import StoreTextWithoutPhoto from "@/app/components/website/s/storeSlug/StoreTextWithoutPhoto";
+import { splitParagraphs } from "@/app/helpers/global/splitParagraphs";
+import { storeThemeStyle } from "@/app/helpers/global/storeThemeStyle";
+import { getStoreImage } from "@/app/helpers/website/getStoreImage";
+import type { TextImageSectionProps } from "@/app/lib/global/storeSections/storeSectionSchemas";
 
-type StoreTextSectionProps = SectionContext & { data: TextSectionProps };
+type StoreTextSectionProps = SectionContext & { data: TextImageSectionProps };
 
 /*
-  About / text section, set like a directory row (DESIGN.md, Store
-  Directory): a 2px Night Ink rule, a 10px post in the store's color, the
-  vendor's heading in the store's face, and plain-text paragraphs at a
-  reading measure. Paragraphs are text nodes, never HTML.
+  Text and image: the seller's text with the store's own product photo
+  beside it. The photo is optional, so the section picks one of two
+  layouts: with a photo the halves share the panel, without one it keeps
+  the directory-row look of the built text section.
 */
-export default function StoreTextSection({ store, sectionId, data }: StoreTextSectionProps) {
+export default async function StoreTextSection({ store, sectionId, data }: StoreTextSectionProps) {
   const headingId = `${sectionId}-heading`;
+  const hasHeading = data.heading !== null;
+  const paragraphs = splitParagraphs(data.body);
+  const photo = await getStoreImage(store.slug, data.image_key);
+
   return (
-    <section aria-labelledby={headingId} className="pt-28 first:pt-16 max-sm:pt-21 max-sm:first:pt-12">
+    <section
+      aria-labelledby={hasHeading ? headingId : undefined}
+      className="pt-28 first:pt-16 max-sm:pt-21 max-sm:first:pt-12"
+    >
       <div className="site-wrap" style={storeThemeStyle(store.theme)}>
-        <div className="grid grid-cols-[10px_minmax(0,0.85fr)_minmax(0,1.15fr)] gap-x-[26px] gap-y-5 border-t-2 border-night-ink pt-9 max-md:grid-cols-[8px_minmax(0,1fr)] max-md:gap-x-[18px]">
-          <span aria-hidden="true" className="row-span-1 self-stretch rounded-[3px] bg-store max-md:row-span-2" />
-          <StoreHeading store={store} size="section" id={headingId} className="max-w-[14ch] max-md:max-w-[20ch]">
-            {data.heading}
-          </StoreHeading>
-          <div className="max-w-[62ch] space-y-4 text-[1.06rem] max-md:col-start-2 max-sm:text-base">
-            {data.paragraphs.map((paragraph, index) => (
-              <p key={index}>
-                <bdi>{paragraph}</bdi>
-              </p>
-            ))}
-          </div>
-        </div>
+        {photo ? (
+          <StoreTextWithPhoto
+            store={store}
+            heading={data.heading}
+            headingId={headingId}
+            paragraphs={paragraphs}
+            photo={photo}
+            imageAtEnd={data.image_side === "right"}
+          />
+        ) : (
+          <StoreTextWithoutPhoto
+            store={store}
+            heading={data.heading}
+            headingId={headingId}
+            paragraphs={paragraphs}
+          />
+        )}
       </div>
     </section>
   );

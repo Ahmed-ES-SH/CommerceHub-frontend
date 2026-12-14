@@ -1,9 +1,10 @@
-import PillLink from "@/app/components/website/shared/PillLink";
+import EmptyPanel from "@/app/components/global/EmptyPanel";
+import PillLink from "@/app/components/global/PillLink";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
 import { richMessage } from "@/app/helpers/global/richMessage";
 import type { Locale } from "@/app/lib/global/locales";
-import { routes } from "@/app/lib/website/routes";
-import type { CategoryRef } from "@/app/lib/website/types";
+import { routes } from "@/app/lib/global/routes";
+import type { CategoryRef } from "@/app/lib/global/catalogTypes";
 
 type StoresEmptyProps = {
   locale: Locale;
@@ -20,14 +21,14 @@ export default function StoresEmpty({ locale, category }: StoresEmptyProps) {
   const t = getTranslations(locale, "directory").empty;
 
   return (
-    <div className="rounded-[14px] border-2 border-dashed border-kerb-line p-9 max-sm:p-6">
-      <h2 className="mb-1.5 text-[1.25rem] font-bold">
-        {category ? richMessage(t.title, { category: <bdi>{category.name}</bdi> }) : t.unknown}
-      </h2>
-      <p className="mb-4 text-dusk-ink">{t.body}</p>
-      <PillLink href={routes.stores(locale)} scroll={false}>
-        {t.clear}
-      </PillLink>
-    </div>
+    <EmptyPanel
+      title={category ? richMessage(t.title, { category: <bdi>{category.name}</bdi> }) : t.unknown}
+      body={t.body}
+      action={
+        <PillLink href={routes.stores(locale)} scroll={false} className="mt-4">
+          {t.clear}
+        </PillLink>
+      }
+    />
   );
 }

@@ -5,7 +5,7 @@ import { useState } from "react";
 import PillButton from "@/app/components/global/PillButton";
 import { useLocale } from "@/app/hooks/global/useLocale";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
-import { routes } from "@/app/lib/website/routes";
+import { routes } from "@/app/lib/global/routes";
 
 /*
   The refine field: the awning's white search shell (DESIGN.md, Inputs), the

@@ -6,7 +6,7 @@ import { possessive } from "@/app/helpers/global/possessive";
 import { richMessage } from "@/app/helpers/global/richMessage";
 import { useLocale } from "@/app/hooks/global/useLocale";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
-import type { ProductCard, StoreCard } from "@/app/lib/website/types";
+import type { ProductCard, StoreCard } from "@/app/lib/global/catalogTypes";
 
 type StreetNoteProps = {
   stores: StoreCard[];

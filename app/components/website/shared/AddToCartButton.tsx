@@ -6,7 +6,7 @@ import { isolate } from "@/app/helpers/global/isolate";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import { useAddToCart } from "@/app/hooks/website/useAddToCart";
 import type { PillVariant } from "@/app/lib/global/pillButton";
-import type { ProductCard } from "@/app/lib/website/types";
+import type { ProductCard } from "@/app/lib/global/catalogTypes";
 
 type AddToCartButtonProps = {
   product: ProductCard;
