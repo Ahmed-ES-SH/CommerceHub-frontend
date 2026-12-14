@@ -14,9 +14,9 @@ Checked against the code on 2026-12-14. Update this file in the same commit that
 | Auth | 3 | 2 | 0 |
 | Shopper | 0 | 3 | 0 |
 | Vendor dashboard | 0 | 9 | 5 |
-| Admin dashboard | 0 | 2 | 8 |
+| Admin dashboard | 0 | 8 | 2 |
 | Emails | 0 | 0 | 4 |
-| **Total** | **7** | **25** | **17** |
+| **Total** | **7** | **31** | **11** |
 
 ## Finished
 
@@ -53,10 +53,10 @@ From `screens/docs/DECISIONS.md`. All four are in the code and wait for the owne
 | W5 | Account menu in the header | Part of `SiteHeader` | `home_signed_in_account_menu` | 16 | `global/AccountMenu.tsx` |  |
 | W2 | Storefront: categories, banner, text and image, FAQ | `/s/[storeSlug]` | `copper_kettle_storefront` | 16 | `website/s/storeSlug/` |  |
 | A1 | Set a new password | `/reset-password` | `auth_set_a_new_password` | 17 | `auth/reset-password/` |  |
-| W6 | Newsletter unsubscribe | `/unsubscribe` | `newsletter_unsubscribe_copper_kettle` | 21 | `website/unsubscribe/` |  |
-| C4 | My orders | `/orders` | `my_orders_mona_hassan` | 18 | `userDashboard/orders/` |  |
-| C5 | Order details | `/orders/[orderNumber]` | `order_details_copper_kettle` | 18 | `userDashboard/orders/orderNumber/` |  |
-| C6 | Account settings | `/account` | `account_settings_mona_hassan` | 17 | `userDashboard/account/` |  |
+| W6 | Newsletter unsubscribe | `/unsubscribe` | `newsletter_unsubscribe_copper_kettle` | 21 | `website/unsubscribe/` | Compared with the notes on 2026-12-14, not seen in a browser yet |
+| C4 | My orders | `/orders` | `my_orders_mona_hassan` | 18 | `userDashboard/orders/` | Compared with the notes on 2026-12-14, not seen in a browser yet |
+| C5 | Order details | `/orders/[orderNumber]` | `order_details_copper_kettle` | 18 | `userDashboard/orders/orderNumber/` | Compared with the notes on 2026-12-14, not seen in a browser yet |
+| C6 | Account settings | `/account` | `account_settings_mona_hassan` | 17 | `userDashboard/account/` | Compared with the notes on 2026-12-14, not seen in a browser yet |
 | V1, V3 | **Dashboard frame** and Overview | `/vendor` | `vendor_dashboard_overview_full` | 04 | `vendorDashboard/vendor/` | "Your store in numbers" comes later (T068) |
 | V2 | Create store, fix and resend | `/vendor/create-store` | `vendor_create_store` | 08 | `vendorDashboard/vendor/create-store/` |  |
 | V4 | Products list | `/vendor/products` | `vendor_dashboard_products` | 05 | `vendorDashboard/vendor/products/` | "Home page" column and "Nominate" come later (T067) |
@@ -66,8 +66,14 @@ From `screens/docs/DECISIONS.md`. All four are in the code and wait for the owne
 | V8 | Order details | `/vendor/orders/[orderNumber]` | `vendor_dashboard_order_details` | 07 | `vendorDashboard/vendor/orders/orderNumber/` |  |
 | V9 | Balance | `/vendor/balance` | `vendor_dashboard_balance` | 09 | `vendorDashboard/vendor/balance/` |  |
 | V10 | Store settings | `/vendor/settings` | `vendor_dashboard_store_settings` | 08 | `vendorDashboard/vendor/settings/` |  |
-| D1, D7 | **Dashboard frame**, demo mode and Alerts | `/admin/alerts` | `admin_dashboard_alerts` | 10 | `adminDashboard/admin/alerts/` | The menu shows four pages that don't exist yet: Orders, Payouts, Users and Categories |
-| D2 | Stores and review queue | `/admin/stores` | `admin_dashboard_stores` | 11 | `adminDashboard/admin/stores/` | Store details (D3) doesn't exist yet, so its links are broken |
+| D1, D7 | **Dashboard frame**, demo mode and Alerts | `/admin/alerts` | `admin_dashboard_alerts` | 10 | `adminDashboard/admin/alerts/` |  |
+| D2 | Stores and review queue | `/admin/stores` | `admin_dashboard_stores` | 11 | `adminDashboard/admin/stores/` |  |
+| D3 | Store details and review | `/admin/stores/[storeId]`* | `admin_dashboard_store_details` | 11 | `adminDashboard/admin/stores/storeId/` | Not compared with the build notes yet |
+| D5 | Orders list | `/admin/orders`* | `admin_dashboard_orders` | 12 | `adminDashboard/admin/orders/` | Not compared with the build notes yet |
+| D6 | Order details | `/admin/orders/[orderNumber]`* | `admin_dashboard_order_details` | 12 | `adminDashboard/admin/orders/orderNumber/` | Not compared with the build notes yet |
+| D8 | Payouts | `/admin/payouts`* | `admin_dashboard_payouts` | 13 | `adminDashboard/admin/payouts/` | Not compared with the build notes yet |
+| D9 | Users list | `/admin/users`* | `admin_dashboard_users` | 13 | `adminDashboard/admin/users/` | Not compared with the build notes yet |
+| D4 | Categories | `/admin/categories`* | `admin_dashboard_categories` | 14 | `adminDashboard/admin/categories/` | Not compared with the build notes yet |
 
 ## Waitlist
 
@@ -79,18 +85,9 @@ Nothing left. Every page of the first release is built.
 
 ### 2. Admin dashboard (P0)
 
-The frame is built. Turn a page's switch in `app/lib/dashboard/adminNav.ts` on only when the page exists: Orders, Payouts, Users and Categories are already on.
+Nothing left. Every page of the first release is built.
 
-**2026-12-14:** all eight rows below are built on sample data and reviewed by L0. They stay here until the owner has looked at them in `/en` and `/ar`.
-
-| ID | Page | Route | Design | Notes | Level |
-|---|---|---|---|---|---|
-| D3 | Store details and review | `/admin/stores/[storeId]`* | `admin_dashboard_store_details` | 11 | L2 |
-| D5 | Orders list | `/admin/orders`* | `admin_dashboard_orders` | 12 | L3 |
-| D6 | Order details | `/admin/orders/[orderNumber]`* | `admin_dashboard_order_details` | 12 | L2 |
-| D8 | Payouts | `/admin/payouts`* | `admin_dashboard_payouts` | 13 | L2 |
-| D9 | Users list | `/admin/users`* | `admin_dashboard_users` | 13 | L3 |
-| D4 | Categories | `/admin/categories`* | `admin_dashboard_categories` | 14 | L2 |
+Turn a page's switch in `app/lib/dashboard/adminNav.ts` on only when the page exists.
 
 ### 3. After the first release (P1)
 
