@@ -59,47 +59,24 @@ function firstVersion(errors: FieldErrors<ProductFormValues>): VersionFieldError
   return versions?.[0];
 }
 
-function fieldMessage(
-  field: ProductFormField,
-  errors: FieldErrors<ProductFormValues>,
-): string | undefined {
+function fieldMessages(errors: FieldErrors<ProductFormValues>): ProductFormFieldErrors {
   const version = firstVersion(errors);
-  switch (field) {
-    case "name":
-      return errors.name?.message;
-    case "slug":
-      return errors.slug?.message;
-    case "description":
-      return errors.description?.message;
-    case "category":
-      return errors.categoryId?.message;
-    case "sku":
-      return version?.sku?.message;
-    case "price":
-      return version?.priceCents?.message;
-    case "compareAt":
-      return version?.compareAtPriceCents?.message;
-    case "stock":
-      return version?.onHand?.message;
-  }
-}
-
-export default function useProductFormErrors(form: UseFormReturn<ProductFormValues>) {
-  const t = useTranslation("productForm");
-  const locale = useLocale();
-  const fieldErrors = form.formState.errors;
-  const version = firstVersion(fieldErrors);
-
-  const errors: ProductFormFieldErrors = {
-    name: fieldErrors.name?.message,
-    slug: fieldErrors.slug?.message,
-    description: fieldErrors.description?.message,
-    category: fieldErrors.categoryId?.message,
+  return {
+    name: errors.name?.message,
+    slug: errors.slug?.message,
+    description: errors.description?.message,
+    category: errors.categoryId?.message,
     sku: version?.sku?.message,
     price: version?.priceCents?.message,
     compareAt: version?.compareAtPriceCents?.message,
     stock: version?.onHand?.message,
   };
+}
+
+export default function useProductFormErrors(form: UseFormReturn<ProductFormValues>) {
+  const t = useTranslation("productForm");
+  const locale = useLocale();
+  const errors = fieldMessages(form.formState.errors);
 
   const labels: Record<ProductFormField, string> = {
     name: t.fields.name,
@@ -121,9 +98,9 @@ export default function useProductFormErrors(form: UseFormReturn<ProductFormValu
     document.getElementById(FIELD_IDS[field])?.focus();
   };
 
-  const focusFirstError = (invalid?: FieldErrors<ProductFormValues>) => {
-    const target = invalid ?? fieldErrors;
-    const field = FIELD_ORDER.find((candidate) => fieldMessage(candidate, target));
+  const focusFirstError = (invalid: FieldErrors<ProductFormValues>) => {
+    const messages = fieldMessages(invalid);
+    const field = FIELD_ORDER.find((candidate) => messages[candidate]);
     if (field) focusField(field);
   };
 

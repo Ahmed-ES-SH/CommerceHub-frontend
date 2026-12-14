@@ -64,9 +64,9 @@ export function useProductForm(seed: ProductFormSeed) {
   const dirty = form.formState.isDirty;
 
   /*
-    Next.js keeps a page it leaves (cacheComponents), typed values included.
-    So a saved new product leaves an empty form for the next one, and a saved
-    edit starts again from what was saved.
+    The Back button brings this page back as it was left (FreshVisit). So a
+    saved new product leaves an empty form, never one that saves it twice,
+    and a saved edit starts again from what was saved.
   */
   const startAgain = useCallback(
     (saved: ProductFormValues) => {

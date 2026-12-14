@@ -1,8 +1,5 @@
 import { z } from "zod";
-import {
-  STORE_SLUG_MAX,
-  STORE_SLUG_PATTERN,
-} from "@/app/lib/dashboard/createStoreSchema";
+import { STORE_SLUG_PATTERN } from "@/app/lib/dashboard/createStoreSchema";
 import type { VendorProduct } from "@/app/lib/dashboard/vendorTypes";
 
 /*
@@ -12,7 +9,11 @@ import type { VendorProduct } from "@/app/lib/dashboard/vendorTypes";
   schema.
 */
 
-export const PRODUCT_NAME_MAX = 120;
+/** The limits the API enforces (StoreProductRequest, CatalogLimits). */
+export const PRODUCT_NAME_MAX = 160;
+export const PRODUCT_SLUG_MAX = 180;
+export const PRODUCT_DESCRIPTION_MAX = 10_000;
+export const PRODUCT_SKU_MAX = 64;
 
 export type ProductFormSchemaMessages = {
   nameRequired: string;
@@ -20,8 +21,10 @@ export type ProductFormSchemaMessages = {
   slugRequired: string;
   slugPattern: string;
   slugTooLong: string;
+  descriptionTooLong: string;
   categoryRequired: string;
   skuRequired: string;
+  skuTooLong: string;
   priceRequired: string;
   oldPriceUnreadable: string;
   stockWhole: string;
@@ -34,7 +37,11 @@ const versionSchema = (messages: ProductFormSchemaMessages) =>
   z
     .object({
       id: z.string().optional(),
-      sku: z.string().trim().min(1, { error: messages.skuRequired }),
+      sku: z
+        .string()
+        .trim()
+        .min(1, { error: messages.skuRequired })
+        .max(PRODUCT_SKU_MAX, { error: messages.skuTooLong }),
       priceCents: z
         .number({ error: messages.priceRequired })
         .nullable()
@@ -74,9 +81,9 @@ export function productFormSchema(messages: ProductFormSchemaMessages) {
       .string()
       .trim()
       .min(1, { error: messages.slugRequired })
-      .max(STORE_SLUG_MAX, { error: messages.slugTooLong })
+      .max(PRODUCT_SLUG_MAX, { error: messages.slugTooLong })
       .regex(STORE_SLUG_PATTERN, { error: messages.slugPattern }),
-    description: z.string(),
+    description: z.string().max(PRODUCT_DESCRIPTION_MAX, { error: messages.descriptionTooLong }),
     categoryId: z.string().min(1, { error: messages.categoryRequired }),
     status: z.enum(["active", "draft", "archived"]),
     versions: z

@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: EditProductPageProps): Promis
   const { locale } = await params;
   if (!hasLocale(locale)) return {};
   const t = getTranslations(locale, "productForm");
-  return { title: t.metaTitle, description: t.metaDescription };
+  return { title: t.metaTitle.edit, description: t.metaDescription };
 }
 
 /*

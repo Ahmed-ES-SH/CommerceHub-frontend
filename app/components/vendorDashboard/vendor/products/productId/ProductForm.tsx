@@ -106,7 +106,6 @@ export default function ProductForm({
             discardLabel={t.bar.cancel}
             busy={save.saving}
             busyLabel={t.bar.saving}
-            onSave={save.submit}
             onDiscard={() => form.requestLeave(routes.vendor.products(locale))}
           />
         )}

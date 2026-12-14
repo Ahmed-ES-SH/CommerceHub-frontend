@@ -1,5 +1,6 @@
 "use client";
 
+import FreshVisit from "@/app/components/global/FreshVisit";
 import AccountForms from "@/app/components/userDashboard/account/AccountForms";
 import AccountPanelsPlaceholder from "@/app/components/userDashboard/account/AccountPanelsPlaceholder";
 import { useAccountProfile } from "@/app/hooks/dashboard/useAccountProfile";
@@ -17,12 +18,14 @@ export default function AccountPanels({ locale, data }: { locale: Locale; data: 
   if (profile.kind !== "ready") return <AccountPanelsPlaceholder />;
 
   return (
-    <AccountForms
-      locale={locale}
-      data={data}
-      me={profile.me}
-      signedIn={profile.signedIn}
-      scenario={scenario}
-    />
+    <FreshVisit>
+      <AccountForms
+        locale={locale}
+        data={data}
+        me={profile.me}
+        signedIn={profile.signedIn}
+        scenario={scenario}
+      />
+    </FreshVisit>
   );
 }

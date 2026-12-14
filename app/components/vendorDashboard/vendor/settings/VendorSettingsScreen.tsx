@@ -1,3 +1,4 @@
+import FreshVisit from "@/app/components/global/FreshVisit";
 import VendorSettingsFailure from "@/app/components/vendorDashboard/vendor/settings/VendorSettingsFailure";
 import VendorSettingsForm from "@/app/components/vendorDashboard/vendor/settings/VendorSettingsForm";
 import VendorSettingsHeading from "@/app/components/vendorDashboard/vendor/settings/VendorSettingsHeading";
@@ -43,7 +44,9 @@ export default async function VendorSettingsScreen({
         active={settings.status === "active"}
         slug={settings.slug}
       />
-      <VendorSettingsForm settings={settings} scenario={scenario} />
+      <FreshVisit>
+        <VendorSettingsForm settings={settings} scenario={scenario} />
+      </FreshVisit>
     </>
   );
 }

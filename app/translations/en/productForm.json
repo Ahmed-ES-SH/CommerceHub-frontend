@@ -1,5 +1,8 @@
 {
-  "metaTitle": "Product details — CommerceHub",
+  "metaTitle": {
+    "new": "Add product — CommerceHub",
+    "edit": "Edit product — CommerceHub"
+  },
   "metaDescription": "Add or edit a product.",
   "title": {
     "new": "Add product",
@@ -23,12 +26,14 @@
     "addressTooLong": "Use an address of {max} characters at most.",
     "addressTaken": "Another product already uses this address. Try {suggestion}.",
     "description": "Description",
+    "descriptionTooLong": "Use a description of {max} characters at most.",
     "category": "Category",
     "categoryPlaceholder": "Choose a category",
     "categoryRequired": "Choose a category.",
     "status": "Status",
     "sku": "SKU",
     "skuRequired": "Enter a SKU for this option.",
+    "skuTooLong": "Use a SKU of {max} characters at most.",
     "skuTaken": "{product} already uses this SKU. Each option needs its own.",
     "price": "Price",
     "priceRequired": "Enter a price.",

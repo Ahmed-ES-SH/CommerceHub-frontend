@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
+import FreshVisit from "@/app/components/global/FreshVisit";
 import CreateStoreForm from "@/app/components/vendorDashboard/vendor/create-store/CreateStoreForm";
 import CreateStoreHero from "@/app/components/vendorDashboard/vendor/create-store/CreateStoreHero";
 import CreateStoreLoading from "@/app/components/vendorDashboard/vendor/create-store/CreateStoreLoading";
@@ -135,15 +136,17 @@ export default function CreateStoreScreen({
         <div className="site-wrap flex flex-col gap-6 pt-8">
           {state.kind === "loading" && <CreateStoreLoading />}
           {state.kind === "form" && (
-            <CreateStoreForm
-              key={formKey}
-              mode={state.mode}
-              seed={seed}
-              scenario={scenario}
-              limitReached={scenario === "tooMany"}
-              rejectionReason={reason}
-              retryAt={pageData.retryAt}
-            />
+            <FreshVisit>
+              <CreateStoreForm
+                key={formKey}
+                mode={state.mode}
+                seed={seed}
+                scenario={scenario}
+                limitReached={scenario === "tooMany"}
+                rejectionReason={reason}
+                retryAt={pageData.retryAt}
+              />
+            </FreshVisit>
           )}
         </div>
       </main>
