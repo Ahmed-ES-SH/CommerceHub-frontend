@@ -2,8 +2,10 @@
 
 import MoneyField from "@/app/components/global/form/MoneyField";
 import TextField from "@/app/components/global/form/TextField";
-import { formatNumber } from "@/app/helpers/global/formatNumber";
-import { useLocale } from "@/app/hooks/global/useLocale";
+import ProductFormSavedStock from "@/app/components/vendorDashboard/vendor/products/productId/ProductFormSavedStock";
+import { versionFieldId } from "@/app/helpers/dashboard/productFormFieldIds";
+import { optionLabel } from "@/app/helpers/dashboard/productOptionLabel";
+import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import type { ProductFormErrors } from "@/app/hooks/dashboard/useProductFormErrors";
 import type { ProductFormState } from "@/app/hooks/dashboard/useProductForm";
@@ -11,31 +13,42 @@ import { PRODUCT_SKU_MAX } from "@/app/lib/dashboard/productFormSchema";
 
 /*
   One version's four fields (build notes 6): SKU, price, old price and stock.
-  A saved option's stock is a number, not a field, until the Adjust stock
-  panel lands in part 3.
+  A saved version's stock is a number, not a field: it only changes through
+  Adjust stock. In a row of the options list every field's name includes the
+  option, and from lg the column's title stands in for the labels.
 */
 export default function ProductFormVersion({
   form,
   errors,
   index,
-  saved,
+  inRow = false,
 }: {
   form: ProductFormState;
   errors: ProductFormErrors;
   index: number;
-  saved: boolean;
+  inRow?: boolean;
 }) {
   const t = useTranslation("productForm");
-  const locale = useLocale();
-  const version = form.versions?.[index];
+  const stock = useTranslation("stockAdjust");
+  const version = form.options.versions[index];
   if (!version) return null;
 
+  const messages = errors.version(index);
+  const option = optionLabel(version.attributes, t);
+  const nameOf = (field: string) =>
+    inRow ? formatMessage(t.options.fieldOf, { field, option }) : undefined;
+  const labelClassName = inRow ? "lg:sr-only" : undefined;
+  const hint = inRow ? undefined : t.fields.exclTax;
+  const moneyClassName = inRow ? "lg:ps-2.5 lg:pe-12" : undefined;
+
   return (
-    <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+    <>
       <TextField
-        id={`version-${index}-sku`}
+        id={versionFieldId(version.key, "sku")}
         label={t.fields.sku}
-        error={errors.errors.sku}
+        labelClassName={labelClassName}
+        aria-label={nameOf(t.fields.sku)}
+        error={messages.sku}
         dir="ltr"
         autoComplete="off"
         spellCheck={false}
@@ -46,38 +59,49 @@ export default function ProductFormVersion({
       />
 
       <MoneyField
-        id={`version-${index}-price`}
+        id={versionFieldId(version.key, "price")}
         label={t.fields.price}
-        error={errors.errors.price}
-        hint={t.fields.exclTax}
+        labelClassName={labelClassName}
+        aria-label={nameOf(t.fields.price)}
+        error={messages.price}
+        hint={hint}
+        className={moneyClassName}
         value={version.priceCents}
         readOnly={form.readOnly}
         onValueChange={(cents) => form.setVersionPrice(index, cents)}
       />
 
       <MoneyField
-        id={`version-${index}-compare`}
+        id={versionFieldId(version.key, "compareAt")}
         label={t.fields.oldPrice}
-        error={errors.errors.compareAt}
-        hint={t.fields.exclTax}
+        labelClassName={labelClassName}
+        aria-label={nameOf(t.fields.oldPrice)}
+        error={messages.compareAt}
+        hint={hint}
+        className={moneyClassName}
         value={version.compareAtPriceCents}
         readOnly={form.readOnly}
         reportUnreadable
         onValueChange={(cents) => form.setVersionCompareAt(index, cents)}
       />
 
-      {saved ? (
-        <div className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-4 gap-y-2">
-          <span className="min-h-6 text-[0.9rem] font-semibold">{t.fields.inStock}</span>
-          <span dir="ltr" className="tnum text-base text-night-ink">
-            {formatNumber(version.onHand, locale)}
-          </span>
-        </div>
+      {version.id ? (
+        <ProductFormSavedStock
+          units={form.stock.onHand(version)}
+          inRow={inRow}
+          // For one version the number stands alone, so the button needs no name.
+          buttonLabel={
+            inRow ? formatMessage(stock.buttonLabel, { name: option }) : undefined
+          }
+          onAdjust={form.readOnly ? undefined : () => form.stock.open(version)}
+        />
       ) : (
         <TextField
-          id={`version-${index}-stock`}
+          id={versionFieldId(version.key, "stock")}
           label={t.fields.inStock}
-          error={errors.errors.stock}
+          labelClassName={labelClassName}
+          aria-label={nameOf(t.fields.inStock)}
+          error={messages.stock}
           type="number"
           inputMode="numeric"
           min={0}
@@ -93,6 +117,6 @@ export default function ProductFormVersion({
           }
         />
       )}
-    </div>
+    </>
   );
 }
