@@ -25,7 +25,11 @@ These rules come first. If another line in this file disagrees, follow these.
 - **Never run a build** (`npm run build`, `next build`), and never tell a delegated agent to run one. Build testing waits until every screen in `screens/SCREENS-STATUS.md` is finished; then the owner decides.
 - **Never install or uninstall packages.** Give the owner the exact command (`npm install ...` or `npm uninstall ...`), say why it is needed, and wait.
 - **Never run a command that can print a lot of text.** Limit output (`head`, `grep -m`, `--stat`, `wc -l`) and read long files at most 100 lines at a time.
-- **Claude Code checks work in only two ways:** the `clean-code-guard` and `test-guard` skills, and its own careful reading of the diff. If the Skill tool does not list them, read `~/.agents/skills/<name>/SKILL.md` and follow it. It doesn't run other test or check commands. If one is needed, give the owner the command.
+- **Claude Code checks work in only two ways:** the `clean-code-guard` and `test-guard` skills, and its own careful reading of the diff. It doesn't run other test or check commands. If one is needed, give the owner the command.
+- **Run both guard skills every time, in every session** (owner's rule, 2026-12-13). After each finished task, and before ending any response that changed code, run `clean-code-guard` on the changed code and `test-guard` on the changed tests. Fix what they find, then close the response with one result line for each, for example `clean-code-guard: 2 fixed, 1 flagged` and `test-guard: no test changes`.
+  - If the Skill tool doesn't list them, read `.claude/skills/<name>/SKILL.md` or `~/.agents/skills/<name>/SKILL.md` and follow it.
+  - If they aren't installed at all, say so and give the owner the commands. They come from [amElnagdy/guard-skills](https://github.com/amElnagdy/guard-skills):
+    `npx skills add amElnagdy/guard-skills --skill clean-code-guard --agent claude-code` and the same with `--skill test-guard`.
 - **Ask before any big choice** (architecture, new dependency, changed scope, deleting work). Small choices with an obvious answer don't need a question.
 
 <!-- END:command-rules -->
