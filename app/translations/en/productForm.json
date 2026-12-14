@@ -66,13 +66,88 @@
     "storeWaiting": "Shoppers will see it once your store is approved.",
     "addPhoto": "Add a photo, so shoppers can see what they buy."
   },
-  "options": {
-    "oneVersion": "One version",
-    "archived": "Archived",
-    "count": {
-      "one": "This product has {count} option.",
-      "other": "This product has {count} options."
+  "photos": {
+    "title": "Photos",
+    "note": "The first photo is the main one. All options share these photos.",
+    "none": "No photos yet.",
+    "main": "Main photo",
+    "add": "Add photos",
+    "sizeLimit": "Up to 5 MB each",
+    "full": "8 photos, the most a product can have.",
+    "photo": "Photo {number}",
+    "place": "Photo {number} of {total}",
+    "moveEarlier": "Move photo {number} earlier",
+    "moveLater": "Move photo {number} later",
+    "remove": "Remove",
+    "removePhoto": "Remove photo {number}",
+    "uploading": "Uploading, {percent}%",
+    "uploadingPhoto": "Uploading photo {number}",
+    "failed": "{file} didn't upload.",
+    "tryAgain": "Try again",
+    "tryAgainPhoto": "Try again, photo {number}",
+    "refused": {
+      "tooLarge": "{file} is larger than 5 MB. Choose a smaller photo.",
+      "notImage": "{file} is not a photo. Choose an image file.",
+      "otherImage": "{file} can't be used. Choose a JPG, PNG or WebP photo."
+    },
+    "overLimit": {
+      "one": "{count} photo wasn't added. A product can have 8 at most.",
+      "other": "{count} photos weren't added. A product can have 8 at most."
     }
+  },
+  "options": {
+    "mode": "How the product is sold",
+    "oneVersion": "One version",
+    "several": "Several options",
+    "cannotSwitch": "Saved options can't become one version. You can archive them.",
+    "switch": {
+      "title": "Switch to one version?",
+      "description": {
+        "one": "The option and its price and stock are removed.",
+        "other": "The {count} options and their prices and stock are removed."
+      },
+      "confirm": "Switch",
+      "cancel": "Keep options"
+    },
+    "kind": "Option {number}",
+    "name": "Option name",
+    "nameNumbered": "Option name {number}",
+    "nameRequired": "Enter a name for this option.",
+    "nameTaken": "Another option already has this name.",
+    "textTooLong": "Use {max} characters at most.",
+    "textCharacters": "Write it without \":\" or \"|\".",
+    "values": "Values",
+    "newValue": "New value",
+    "addValue": "Add value",
+    "add": "Add",
+    "valueRequired": "Enter a value.",
+    "valuesRequired": "Add at least one value.",
+    "removeValue": "Remove {value}",
+    "removeKind": "Remove option",
+    "addKind": "Add another option",
+    "kindsFull": "A product can have 3 kinds of options at most.",
+    "full": "A product can have 50 options at most. Remove a value first.",
+    "alreadyListed": "{option} is already in the list.",
+    "option": "Option",
+    "unnamed": "This option",
+    "joiner": ", ",
+    "fieldOf": "{field}, {option}",
+    "delete": "Delete {option}",
+    "archive": "Archive {option}",
+    "archived": "Archived",
+    "archivedOne": "{option} is archived. Shoppers no longer see it.",
+    "archivedSeveral": {
+      "one": "{count} option is archived. Shoppers no longer see it.",
+      "other": "{count} options are archived. Shoppers no longer see them."
+    },
+    "bringBack": "Bring back",
+    "bringBackOption": "Bring back {option}"
+  },
+  "totals": {
+    "options": "Options",
+    "priceRange": "Price range",
+    "range": "{from} to {to}",
+    "noPrice": "–"
   },
   "preview": {
     "defaultName": "Your product"
@@ -93,7 +168,11 @@
     "save": "Save product",
     "saving": "Saving…",
     "savedToast": "Saved {name}",
-    "failed": "Your changes weren't saved. Check your connection and try again."
+    "failed": "Your changes weren't saved. Check your connection and try again.",
+    "uploading": {
+      "one": "{count} photo is still uploading.",
+      "other": "{count} photos are still uploading."
+    }
   },
   "summary": {
     "one": "Fix {count} thing before saving",

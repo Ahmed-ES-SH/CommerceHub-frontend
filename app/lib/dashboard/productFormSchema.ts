@@ -1,12 +1,11 @@
 import { z } from "zod";
+import { normalText, valuesKey } from "@/app/helpers/dashboard/productOptionText";
 import { STORE_SLUG_PATTERN } from "@/app/lib/dashboard/createStoreSchema";
-import type { VendorProduct } from "@/app/lib/dashboard/vendorTypes";
 
 /*
   The shape of a product a seller sends (specs/001-remaining-screens/
-  data-model.md, Product and Variant). The versions are a list from the
-  start: part 1 fills one entry, part 2 adds rows without changing the
-  schema.
+  data-model.md, Product and Variant). A product is sold as one version, or as
+  several options: a row for each combination of the values of its kinds.
 */
 
 /** The limits the API enforces (StoreProductRequest, CatalogLimits). */
@@ -16,6 +15,64 @@ export const PRODUCT_DESCRIPTION_MAX = 10_000;
 export const PRODUCT_SKU_MAX = 64;
 export const PRODUCT_PRICE_MAX_CENTS = 10_000_000_000;
 export const PRODUCT_STOCK_MAX = 1_000_000;
+export const PRODUCT_OPTION_KINDS_MAX = 3;
+/** Archived options don't count. */
+export const PRODUCT_OPTIONS_MAX = 50;
+/** For a kind's name and for a value. */
+export const PRODUCT_OPTION_TEXT_MAX = 50;
+export const PRODUCT_PHOTOS_MAX = 8;
+export const PRODUCT_PHOTO_MAX_BYTES = 5 * 1024 * 1024;
+export const PRODUCT_PHOTO_TYPES = ["image/jpeg", "image/png", "image/webp"] as const;
+
+/** Why a kind's name or a value can't be used. The API keeps ":" and "|" for itself. */
+export function optionTextProblem(text: string): "empty" | "tooLong" | "characters" | null {
+  const trimmed = text.trim();
+  if (trimmed === "") return "empty";
+  if (trimmed.length > PRODUCT_OPTION_TEXT_MAX) return "tooLong";
+  return /[:|]/.test(trimmed) ? "characters" : null;
+}
+
+const attributeSchema = z.object({
+  /** The key of the kind in `optionKinds`. */
+  kind: z.string(),
+  name: z.string().trim(),
+  value: z.string().trim(),
+});
+
+const optionKindSchema = z.object({
+  key: z.string(),
+  name: z.string().trim(),
+  values: z.array(z.string()),
+});
+
+const photoSchema = z.object({
+  key: z.string(),
+  /** null until the upload is done. */
+  id: z.string().nullable(),
+  url: z.string(),
+  /** The picked file's name. Empty for a photo that was already saved. */
+  fileName: z.string(),
+});
+
+// Only the types are checked here. The rules are in `versionProblems`, because an
+// archived option skips them, and because a wrong type would skip the checks
+// between options. An empty or unreadable number is NaN.
+const versionSchema = z.object({
+  key: z.string(),
+  /** Present once the option is saved. */
+  id: z.string().optional(),
+  attributes: z.array(attributeSchema),
+  status: z.enum(["active", "archived"]),
+  sku: z.string().trim(),
+  priceCents: z.union([z.number(), z.nan()]).nullable(),
+  compareAtPriceCents: z.union([z.number(), z.nan()]).nullable(),
+  onHand: z.union([z.number(), z.nan()]),
+});
+
+export type ProductFormPhoto = z.infer<typeof photoSchema>;
+export type ProductOptionKind = z.infer<typeof optionKindSchema>;
+export type ProductFormVersionValues = z.infer<typeof versionSchema>;
+type Attributes = ProductFormVersionValues["attributes"];
 
 export type ProductFormSchemaMessages = {
   nameRequired: string;
@@ -27,6 +84,8 @@ export type ProductFormSchemaMessages = {
   categoryRequired: string;
   skuRequired: string;
   skuTooLong: string;
+  /** Names the other option of this product that has the same SKU. */
+  skuUsed: (other: Attributes) => string;
   priceRequired: string;
   priceTooHigh: string;
   oldPriceUnreadable: string;
@@ -35,107 +94,136 @@ export type ProductFormSchemaMessages = {
   /** The price is written in the page's money format. */
   compareAtNotHigher: (priceCents: number) => string;
   versionRequired: string;
+  combinationUsed: (attributes: Attributes) => string;
+  kindName: Record<"empty" | "tooLong" | "characters" | "taken", string>;
+  kindValuesRequired: string;
 };
 
-const versionSchema = (messages: ProductFormSchemaMessages) =>
-  z
-    .object({
-      id: z.string().optional(),
-      sku: z
-        .string()
-        .trim()
-        .min(1, { error: messages.skuRequired })
-        .max(PRODUCT_SKU_MAX, { error: messages.skuTooLong }),
-      priceCents: z
-        .number({ error: messages.priceRequired })
-        .nullable()
-        .superRefine((value, context) => {
-          if (value === null || !Number.isInteger(value) || value < 0) {
-            context.addIssue({ code: "custom", message: messages.priceRequired });
-          } else if (value > PRODUCT_PRICE_MAX_CENTS) {
-            context.addIssue({ code: "custom", message: messages.priceTooHigh });
-          }
-        }),
-      compareAtPriceCents: z
-        .number({ error: messages.oldPriceUnreadable })
-        .max(PRODUCT_PRICE_MAX_CENTS, { error: messages.priceTooHigh })
-        .nullable(),
-      // An empty field is NaN. It is refused by the rule, not by the type, because
-      // a wrong type would skip the old price check below.
-      onHand: z
-        .union([z.number(), z.nan()], { error: messages.stockWhole })
-        .refine((value) => Number.isSafeInteger(value) && value >= 0, {
-          error: messages.stockWhole,
-        })
-        .refine((value) => !(value > PRODUCT_STOCK_MAX), { error: messages.stockTooHigh }),
-    })
-    .superRefine((version, context) => {
-      if (version.compareAtPriceCents === null || version.priceCents === null) return;
-      if (version.compareAtPriceCents <= version.priceCents) {
-        context.addIssue({
-          code: "custom",
-          path: ["compareAtPriceCents"],
-          message: messages.compareAtNotHigher(version.priceCents),
-        });
-      }
-    });
+type Problem = { path: (string | number)[]; message: string };
 
-export function productFormSchema(messages: ProductFormSchemaMessages) {
-  return z.object({
-    name: z
-      .string()
-      .trim()
-      .min(1, { error: messages.nameRequired })
-      .max(PRODUCT_NAME_MAX, { error: messages.nameTooLong }),
-    slug: z
-      .string()
-      .trim()
-      .min(1, { error: messages.slugRequired })
-      .max(PRODUCT_SLUG_MAX, { error: messages.slugTooLong })
-      .regex(STORE_SLUG_PATTERN, { error: messages.slugPattern }),
-    description: z.string().max(PRODUCT_DESCRIPTION_MAX, { error: messages.descriptionTooLong }),
-    categoryId: z.string().min(1, { error: messages.categoryRequired }),
-    status: z.enum(["active", "draft", "archived"]),
-    versions: z
-      .array(versionSchema(messages))
-      .min(1, { error: messages.versionRequired }),
+function versionProblems(
+  version: ProductFormVersionValues,
+  messages: ProductFormSchemaMessages,
+): Problem[] {
+  const { sku, priceCents, compareAtPriceCents, onHand } = version;
+  const problems: Problem[] = [];
+  const refuse = (field: string, message: string) => problems.push({ path: [field], message });
+
+  if (sku === "") refuse("sku", messages.skuRequired);
+  else if (sku.length > PRODUCT_SKU_MAX) refuse("sku", messages.skuTooLong);
+
+  if (priceCents === null || !Number.isInteger(priceCents) || priceCents < 0) {
+    refuse("priceCents", messages.priceRequired);
+  } else if (priceCents > PRODUCT_PRICE_MAX_CENTS) {
+    refuse("priceCents", messages.priceTooHigh);
+  }
+
+  if (Number.isNaN(compareAtPriceCents)) {
+    refuse("compareAtPriceCents", messages.oldPriceUnreadable);
+  } else if (compareAtPriceCents !== null && compareAtPriceCents > PRODUCT_PRICE_MAX_CENTS) {
+    refuse("compareAtPriceCents", messages.priceTooHigh);
+  } else if (
+    compareAtPriceCents !== null &&
+    priceCents !== null &&
+    compareAtPriceCents <= priceCents
+  ) {
+    refuse("compareAtPriceCents", messages.compareAtNotHigher(priceCents));
+  }
+
+  if (!Number.isSafeInteger(onHand) || onHand < 0) refuse("onHand", messages.stockWhole);
+  else if (onHand > PRODUCT_STOCK_MAX) refuse("onHand", messages.stockTooHigh);
+  return problems;
+}
+
+/** Each SKU once in the product. Archived options keep theirs, so they count too. */
+function skuProblems(
+  versions: ProductFormVersionValues[],
+  messages: ProductFormSchemaMessages,
+): Problem[] {
+  return versions.flatMap((version, index) => {
+    if (version.status === "archived" || version.sku === "") return [];
+    const other = versions.find((each) => each !== version && each.sku === version.sku);
+    if (!other) return [];
+    return [{ path: [index, "sku"], message: messages.skuUsed(other.attributes) }];
   });
 }
 
-export type ProductFormValues = z.infer<ReturnType<typeof productFormSchema>>;
-export type ProductFormVersionValues = ProductFormValues["versions"][number];
-
-const emptyVersion = (): ProductFormVersionValues => ({
-  sku: "",
-  priceCents: null,
-  compareAtPriceCents: null,
-  onHand: 0,
-});
-
-/** What the form starts from: an empty product, or the saved one. */
-export function productFormDefaults(product: VendorProduct | null): ProductFormValues {
-  if (!product) {
-    return {
-      name: "",
-      slug: "",
-      description: "",
-      categoryId: "",
-      status: "active",
-      versions: [emptyVersion()],
-    };
-  }
-  return {
-    name: product.name,
-    slug: product.slug,
-    description: product.description,
-    categoryId: product.category?.id ?? "",
-    status: product.status,
-    versions: product.variants.map((variant) => ({
-      id: variant.id,
-      sku: variant.sku,
-      priceCents: variant.price_cents,
-      compareAtPriceCents: variant.compare_at_price_cents,
-      onHand: variant.on_hand,
-    })),
-  };
+function combinationProblems(
+  versions: ProductFormVersionValues[],
+  messages: ProductFormSchemaMessages,
+): Problem[] {
+  const seen = new Set<string>();
+  return versions.flatMap((version, index) => {
+    if (version.status === "archived") return [];
+    const combination = valuesKey(version.attributes);
+    if (!seen.has(combination)) {
+      seen.add(combination);
+      return [];
+    }
+    return [{ path: [index, "attributes"], message: messages.combinationUsed(version.attributes) }];
+  });
 }
+
+function kindProblems(
+  kinds: ProductOptionKind[],
+  messages: ProductFormSchemaMessages,
+): Problem[] {
+  const problems: Problem[] = [];
+  const names = new Set<string>();
+  kinds.forEach((kind, index) => {
+    const name = normalText(kind.name);
+    const problem = optionTextProblem(kind.name) ?? (names.has(name) ? "taken" : null);
+    if (problem) problems.push({ path: [index, "name"], message: messages.kindName[problem] });
+    names.add(name);
+    if (kind.values.length === 0) {
+      problems.push({ path: [index, "values"], message: messages.kindValuesRequired });
+    }
+  });
+  return problems;
+}
+
+export function productFormSchema(messages: ProductFormSchemaMessages) {
+  return z
+    .object({
+      name: z
+        .string()
+        .trim()
+        .min(1, { error: messages.nameRequired })
+        .max(PRODUCT_NAME_MAX, { error: messages.nameTooLong }),
+      slug: z
+        .string()
+        .trim()
+        .min(1, { error: messages.slugRequired })
+        .max(PRODUCT_SLUG_MAX, { error: messages.slugTooLong })
+        .regex(STORE_SLUG_PATTERN, { error: messages.slugPattern }),
+      description: z.string().max(PRODUCT_DESCRIPTION_MAX, { error: messages.descriptionTooLong }),
+      categoryId: z.string().min(1, { error: messages.categoryRequired }),
+      status: z.enum(["active", "draft", "archived"]),
+      /** In display order: the first one is the main photo. */
+      photos: z.array(photoSchema),
+      optionMode: z.enum(["one", "several"]),
+      optionKinds: z.array(optionKindSchema),
+      versions: z.array(versionSchema),
+    })
+    .superRefine(({ optionMode, optionKinds, versions }, context) => {
+      const report = (list: string, problems: Problem[]) => {
+        for (const { path, message } of problems) {
+          context.addIssue({ code: "custom", path: [list, ...path], message });
+        }
+      };
+      if (versions.every((version) => version.status === "archived")) {
+        report("versions", [{ path: [], message: messages.versionRequired }]);
+      }
+      versions.forEach((version, index) => {
+        if (version.status === "archived") return;
+        const problems = versionProblems(version, messages);
+        report("versions", problems.map(({ path, message }) => ({ path: [index, ...path], message })));
+      });
+      report("versions", skuProblems(versions, messages));
+      if (optionMode === "one") return;
+      report("optionKinds", kindProblems(optionKinds, messages));
+      report("versions", combinationProblems(versions, messages));
+    });
+}
+
+export type ProductFormValues = z.infer<ReturnType<typeof productFormSchema>>;
