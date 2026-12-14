@@ -14,6 +14,8 @@ export const PRODUCT_NAME_MAX = 160;
 export const PRODUCT_SLUG_MAX = 180;
 export const PRODUCT_DESCRIPTION_MAX = 10_000;
 export const PRODUCT_SKU_MAX = 64;
+export const PRODUCT_PRICE_MAX_CENTS = 10_000_000_000;
+export const PRODUCT_STOCK_MAX = 1_000_000;
 
 export type ProductFormSchemaMessages = {
   nameRequired: string;
@@ -26,8 +28,10 @@ export type ProductFormSchemaMessages = {
   skuRequired: string;
   skuTooLong: string;
   priceRequired: string;
+  priceTooHigh: string;
   oldPriceUnreadable: string;
   stockWhole: string;
+  stockTooHigh: string;
   /** The price is written in the page's money format. */
   compareAtNotHigher: (priceCents: number) => string;
   versionRequired: string;
@@ -48,16 +52,22 @@ const versionSchema = (messages: ProductFormSchemaMessages) =>
         .superRefine((value, context) => {
           if (value === null || !Number.isInteger(value) || value < 0) {
             context.addIssue({ code: "custom", message: messages.priceRequired });
+          } else if (value > PRODUCT_PRICE_MAX_CENTS) {
+            context.addIssue({ code: "custom", message: messages.priceTooHigh });
           }
         }),
-      compareAtPriceCents: z.number({ error: messages.oldPriceUnreadable }).nullable(),
+      compareAtPriceCents: z
+        .number({ error: messages.oldPriceUnreadable })
+        .max(PRODUCT_PRICE_MAX_CENTS, { error: messages.priceTooHigh })
+        .nullable(),
       // An empty field is NaN. It is refused by the rule, not by the type, because
       // a wrong type would skip the old price check below.
       onHand: z
         .union([z.number(), z.nan()], { error: messages.stockWhole })
         .refine((value) => Number.isSafeInteger(value) && value >= 0, {
           error: messages.stockWhole,
-        }),
+        })
+        .refine((value) => !(value > PRODUCT_STOCK_MAX), { error: messages.stockTooHigh }),
     })
     .superRefine((version, context) => {
       if (version.compareAtPriceCents === null || version.priceCents === null) return;

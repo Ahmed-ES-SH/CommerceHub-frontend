@@ -19,6 +19,9 @@ type AccountFormsProps = {
   me: Me;
   signedIn: boolean;
   scenario: string;
+  /** The address changed on this visit to the site, not confirmed yet. */
+  changedEmail: string | null;
+  onEmailChanged: (email: string) => void;
 };
 
 /*
@@ -27,12 +30,22 @@ type AccountFormsProps = {
   details sit beside the orders, the password beside the language, and the
   store spans the foot.
 */
-export default function AccountForms({ locale, data, me, signedIn, scenario }: AccountFormsProps) {
+export default function AccountForms({
+  locale,
+  data,
+  me,
+  signedIn,
+  scenario,
+  changedEmail,
+  onEmailChanged,
+}: AccountFormsProps) {
   const details = useAccountDetailsForm({
     me,
     signedIn,
     scenario,
     emailConfirmed: data.emailConfirmed,
+    changedEmail,
+    onEmailChanged,
   });
   const password = useAccountPasswordForm(scenario);
   // Text typed in either form and not saved: leaving the page, or changing

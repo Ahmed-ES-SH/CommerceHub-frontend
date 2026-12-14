@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import FreshVisit from "@/app/components/global/FreshVisit";
 import AccountForms from "@/app/components/userDashboard/account/AccountForms";
 import AccountPanelsPlaceholder from "@/app/components/userDashboard/account/AccountPanelsPlaceholder";
@@ -14,6 +15,8 @@ import type { Locale } from "@/app/lib/global/locales";
 */
 export default function AccountPanels({ locale, data }: { locale: Locale; data: AccountPageData }) {
   const { profile, scenario } = useAccountProfile(locale, data);
+  // Kept outside FreshVisit: a new address stays unconfirmed when the forms start again.
+  const [changedEmail, setChangedEmail] = useState<string | null>(null);
 
   if (profile.kind !== "ready") return <AccountPanelsPlaceholder />;
 
@@ -25,6 +28,8 @@ export default function AccountPanels({ locale, data }: { locale: Locale; data: 
         me={profile.me}
         signedIn={profile.signedIn}
         scenario={scenario}
+        changedEmail={changedEmail}
+        onEmailChanged={setChangedEmail}
       />
     </FreshVisit>
   );

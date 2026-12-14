@@ -54,9 +54,8 @@ function nextFreeSlug(slug: string): string {
 /*
   SWAP POINT for the BFF: a new product is one POST to /api/vendor/products
   with its versions. A saved one is a PATCH to /api/vendor/products/{id} for
-  the details, then a PATCH to .../variants/{variantId} for each version that
-  changed. Versions that did not change are not sent, so they stay as they
-  are. When one call fails, answer with its code: saving again repeats the
+  the details, then a PATCH to .../variants/{variantId} for each version in
+  `versions`. When one call fails, answer with its code: saving again repeats the
   same values, so a half-finished save is completed by the next one. The
   states are opened with "?mock=addressTaken", "?mock=skuTaken" and "?mock=saveFailed".
 */

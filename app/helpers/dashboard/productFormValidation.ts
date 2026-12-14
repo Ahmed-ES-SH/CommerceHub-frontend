@@ -1,10 +1,13 @@
 import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { formatMoney } from "@/app/helpers/global/formatMoney";
+import { formatNumber } from "@/app/helpers/global/formatNumber";
 import {
   PRODUCT_DESCRIPTION_MAX,
   PRODUCT_NAME_MAX,
+  PRODUCT_PRICE_MAX_CENTS,
   PRODUCT_SKU_MAX,
   PRODUCT_SLUG_MAX,
+  PRODUCT_STOCK_MAX,
   type ProductFormSchemaMessages,
 } from "@/app/lib/dashboard/productFormSchema";
 import type { Locale } from "@/app/lib/global/locales";
@@ -30,8 +33,14 @@ export function productFormSchemaMessages(
     skuRequired: texts.fields.skuRequired,
     skuTooLong: formatMessage(texts.fields.skuTooLong, { max: PRODUCT_SKU_MAX }),
     priceRequired: texts.fields.priceRequired,
+    priceTooHigh: formatMessage(texts.fields.priceTooHigh, {
+      max: formatMoney(PRODUCT_PRICE_MAX_CENTS, locale),
+    }),
     oldPriceUnreadable: texts.fields.oldPriceUnreadable,
     stockWhole: texts.fields.stockWhole,
+    stockTooHigh: formatMessage(texts.fields.stockTooHigh, {
+      max: formatNumber(PRODUCT_STOCK_MAX, locale),
+    }),
     compareAtNotHigher: (priceCents) =>
       formatMessage(texts.fields.oldPriceNotHigher, {
         price: formatMoney(priceCents, locale),

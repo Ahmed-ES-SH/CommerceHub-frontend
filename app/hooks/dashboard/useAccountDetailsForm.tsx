@@ -20,6 +20,8 @@ type Options = {
   signedIn: boolean;
   scenario: string;
   emailConfirmed: boolean;
+  changedEmail: string | null;
+  onEmailChanged: (email: string) => void;
 };
 
 /*
@@ -28,7 +30,14 @@ type Options = {
   address then counts as not confirmed. The session in the browser takes the
   new name and email, so the header shows them.
 */
-export default function useAccountDetailsForm({ me, signedIn, scenario, emailConfirmed }: Options) {
+export default function useAccountDetailsForm({
+  me,
+  signedIn,
+  scenario,
+  emailConfirmed,
+  changedEmail,
+  onEmailChanged,
+}: Options) {
   const t = useTranslation("account");
   const { showToast } = useToast();
   const form = useForm<AccountDetailsValues>({
@@ -40,7 +49,6 @@ export default function useAccountDetailsForm({ me, signedIn, scenario, emailCon
   const [busy, setBusy] = useState(false);
   const [dialogError, setDialogError] = useState<string | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
-  const [changedEmail, setChangedEmail] = useState<string | null>(null);
 
   const newEmail = useWatch({ control: form.control, name: "email" });
   const unconfirmedEmail = changedEmail ?? (emailConfirmed ? null : me.email);
@@ -76,7 +84,7 @@ export default function useAccountDetailsForm({ me, signedIn, scenario, emailCon
     const answer = await changeAccountEmail(email, password, scenario);
     if (answer.ok) {
       keepSession({ name, email });
-      setChangedEmail(email);
+      onEmailChanged(email);
       return true;
     }
     if (answer.code === "EMAIL_TAKEN") {
