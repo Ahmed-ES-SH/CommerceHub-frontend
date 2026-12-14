@@ -1,0 +1,71 @@
+{
+  "metaTitle": "Overview — CommerceHub",
+  "metaDescription": "Your store’s orders and balance at a glance.",
+  "loading": "Loading…",
+  "heading": {
+    "title": "Overview",
+    "addProduct": "Add product",
+    "suspendedNote": "Not available while your store is suspended."
+  },
+  "attention": {
+    "ordersToPrepare": {
+      "one": "You have {count} order ready to prepare.",
+      "other": "You have {count} orders ready to prepare."
+    },
+    "seeOrder": "See order"
+  },
+  "setup": {
+    "title": "Get your store ready",
+    "done": "Done",
+    "steps": {
+      "logo": {
+        "title": "Add your logo",
+        "text": "Without one, shoppers see your store's initials.",
+        "action": "Add logo"
+      },
+      "product": {
+        "title": "Add your first product",
+        "text": "Include photos, a price and how many you have.",
+        "action": "Add product"
+      },
+      "landingPage": {
+        "title": "Build your landing page",
+        "text": "Choose the sections shoppers see first.",
+        "action": "Start"
+      }
+    }
+  },
+  "balance": {
+    "title": "Balance",
+    "available": "Available",
+    "readyToPayOut": "Ready to be paid out.",
+    "pending": "Pending",
+    "onHold": "Each sale is added here, minus the 5% platform fee. It stays on hold for 7 days.",
+    "onHoldUntil": "Each sale stays on hold for 7 days. {amount} is available on {date}.",
+    "oweTitle": "You owe CommerceHub",
+    "oweText": "These orders were refunded after you were paid for them. Your next sales pay this off. You don't need to send money.",
+    "oweAvailable": "Available: {amount}",
+    "seeBalance": "See balance"
+  },
+  "orders": {
+    "title": "Recent orders",
+    "seeAll": "See all orders",
+    "emptyTitle": "No orders yet",
+    "emptyText": "Orders appear here as soon as someone buys from you.",
+    "columns": {
+      "order": "Order",
+      "date": "Date",
+      "customer": "Customer",
+      "total": "Total",
+      "orderStatus": "Order status",
+      "payment": "Payment",
+      "delivery": "Delivery"
+    }
+  },
+  "failed": {
+    "title": "Your store didn't load.",
+    "body": "Try again.",
+    "tryAgain": "Try again",
+    "retrying": "Trying again…"
+  }
+}

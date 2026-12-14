@@ -1,0 +1,195 @@
+{
+  "metaTitle": "Orders — CommerceHub",
+  "metaDescription": "Everything shoppers bought from your store.",
+  "orderMetaTitle": "Order {number} — CommerceHub",
+  "orderMetaDescription": "Pack, ship and follow one order of your store.",
+  "heading": {
+    "title": "Orders",
+    "subtitle": "Everything shoppers bought from your store"
+  },
+  "next": {
+    "title": "Next to prepare",
+    "open": "Open order",
+    "who": "{name}, {city}",
+    "none": "Nothing to prepare. New paid orders appear here.",
+    "summary": "{items}, {total}, placed {date}",
+    "items": { "one": "{count} item", "other": "{count} items" }
+  },
+  "numbers": {
+    "title": "Confirmed orders"
+  },
+  "filters": {
+    "label": "Order filters",
+    "button": "Filters",
+    "status": "Order status",
+    "payment": "Payment",
+    "delivery": "Delivery",
+    "all": "All",
+    "total": { "one": "{count} order", "other": "{count} orders" }
+  },
+  "columns": {
+    "order": "Order",
+    "customer": "Customer",
+    "items": "Items",
+    "total": "Total",
+    "orderStatus": "Order status",
+    "payment": "Payment",
+    "delivery": "Delivery"
+  },
+  "pagination": {
+    "label": "Pages of orders",
+    "previous": "Previous",
+    "next": "Next",
+    "status": "Showing {from} to {to} of {total}"
+  },
+  "empty": {
+    "title": "No orders yet",
+    "body": "Orders appear here as soon as someone buys from you."
+  },
+  "noResults": {
+    "title": "No orders match these filters.",
+    "clear": "Clear filters"
+  },
+  "failed": {
+    "title": "Orders didn't load.",
+    "body": "Try again.",
+    "tryAgain": "Try again",
+    "retrying": "Trying again…"
+  },
+  "loading": "Loading orders…",
+  "details": {
+    "back": "Back to orders",
+    "title": "Order {number}",
+    "placed": "Placed by {name} on {date}",
+    "failed": {
+      "title": "This order didn't load.",
+      "body": "Try again."
+    },
+    "delivery": {
+      "title": "Delivery",
+      "steps": "Delivery steps",
+      "current": "Current step",
+      "buttons": {
+        "processing": "Start processing",
+        "shipped": "Mark as shipped",
+        "delivered": "Mark as delivered"
+      },
+      "notes": {
+        "waitForPayment": "Wait for the payment before you pack this order.",
+        "forwardOnly": "Delivery only moves forward.",
+        "forwardOnlyCancel": "Delivery only moves forward. Once you start processing, the order can't be cancelled.",
+        "processingStarted": "Processing has started, so this order can't be cancelled.",
+        "delivered": "Delivered on {date}.",
+        "endedUnpaid": "This order ended without a payment. Don't send it.",
+        "lateRefund": "The payment arrived too late, so the customer gets it back. Don't send this order.",
+        "cancelled": "This order was cancelled. Don't send it.",
+        "unavailable": "This order's state can't be shown right now."
+      }
+    },
+    "items": {
+      "title": "Items to pack",
+      "count": { "one": "{count} item", "other": "{count} items" },
+      "quantity": "{count} ×",
+      "variant": "{variant} · SKU {sku}",
+      "each": "{price} each"
+    },
+    "address": {
+      "title": "Ship to",
+      "copy": "Copy address",
+      "copied": "Address copied",
+      "copyFailed": "The address couldn't be copied."
+    },
+    "receipt": {
+      "title": "Customer paid",
+      "subtotal": "Subtotal",
+      "discount": "Discount ({code})",
+      "shipping": "Shipping",
+      "tax": "Tax (14%)",
+      "total": "Total"
+    },
+    "earn": {
+      "title": "You earn",
+      "orderTotal": "Order total",
+      "fee": "Platform fee",
+      "feeNote": "5% of {base}",
+      "share": "Your share",
+      "onHold": "On hold for 7 days. Available on {date}.",
+      "availableSince": "Available since {date}.",
+      "nothingYet": "Nothing yet. Your share is added when the order is paid.",
+      "nothingAdded": "Nothing was added to your balance.",
+      "takenBack": "Taken back, because the order was cancelled.",
+      "refundFailed": "The customer's refund didn't go through yet. The CommerceHub team is working on it. You don't need to do anything."
+    },
+    "timeline": {
+      "title": "What happened",
+      "label": "Changes to this order, newest first",
+      "events": {
+        "orderPlaced": "Order placed",
+        "paymentReceived": "Payment received",
+        "paymentFailed": "Payment failed",
+        "orderConfirmed": "Order confirmed",
+        "processingStarted": "Processing started",
+        "orderShipped": "Order shipped",
+        "orderDelivered": "Order delivered",
+        "paymentRefunded": "Payment refunded",
+        "orderCancelled": "Order cancelled",
+        "orderEnded": "Order ended",
+        "refundStarted": "Refund started",
+        "refundFailed": "Refund failed",
+        "statusChanged": "Order updated"
+      },
+      "actors": {
+        "vendor": "You",
+        "admin": "CommerceHub team",
+        "system": "CommerceHub",
+        "stripe": "Stripe"
+      },
+      "reasons": {
+        "SESSION_EXPIRED": "The time to pay ran out",
+        "ASYNC_PAYMENT_FAILED": "The payment failed",
+        "CUSTOMER_ABANDONED": "The customer didn't finish paying",
+        "STORE_SUSPENDED": "The store was suspended",
+        "CUSTOMER_CANCELLED": "Cancelled by the customer",
+        "VENDOR_CANCELLED": "Cancelled by you",
+        "ADMIN_CANCELLED": "Cancelled by the CommerceHub team",
+        "AMOUNT_MISMATCH": "The amount paid didn't match the order",
+        "ORDER_NOT_PAYABLE": "The payment arrived after the order ended"
+      }
+    },
+    "cancel": {
+      "title": "Can't send this order?",
+      "body": "Cancel it and the customer gets the full {total} back. The items return to your stock.",
+      "button": "Cancel and refund",
+      "suspended": "You can't cancel orders while your store is suspended. The customer or CommerceHub still can."
+    },
+    "dialog": {
+      "notYet": "Not yet",
+      "close": "Close",
+      "busy": "Saving…",
+      "processing": {
+        "title": "Start processing {number}?",
+        "text": "After this, the order can't be cancelled.",
+        "textNoCancel": "You can't change it back.",
+        "confirm": "Start processing"
+      },
+      "shipped": {
+        "title": "Mark {number} as shipped?",
+        "text": "You can't change it back.",
+        "confirm": "Mark as shipped"
+      },
+      "delivered": {
+        "title": "Mark {number} as delivered?",
+        "text": "You can't change it back.",
+        "confirm": "Mark as delivered"
+      },
+      "cancel": {
+        "title": "Cancel order {number}?",
+        "text": "{name} gets the full {total} back, and your {share} share is taken out of your balance. The items return to your stock. This can't be undone.",
+        "confirm": "Cancel and refund",
+        "keep": "Keep order"
+      },
+      "failed": "We couldn't save that. Try again.",
+      "changed": "This order changed while you were looking at it. Check it and try again."
+    }
+  }
+}

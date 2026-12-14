@@ -9,7 +9,7 @@ import { richMessage } from "@/app/helpers/global/richMessage";
 import { useLocale } from "@/app/hooks/global/useLocale";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import { useHomeSearch } from "@/app/hooks/website/useHomeSearch";
-import { routes } from "@/app/lib/website/routes";
+import { routes } from "@/app/lib/global/routes";
 
 /*
   "Featured this week". While a search runs, its results replace this grid

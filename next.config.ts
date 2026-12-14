@@ -4,7 +4,7 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
-  // Demo product and storefront photos (app/lib/website/mockData/images.ts).
+  // Demo product and storefront photos (app/lib/global/mockData/images.ts).
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "images.unsplash.com", pathname: "/**" },

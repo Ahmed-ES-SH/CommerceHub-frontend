@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Street from "@/app/components/website/shared/Street";
 import { mostMatchedFront, useStreetFronts, type OpenFront } from "@/app/hooks/website/useStreetFronts";
-import type { ProductCard, StoreCard } from "@/app/lib/website/types";
+import type { ProductCard, StoreCard } from "@/app/lib/global/catalogTypes";
 
 type SearchStreetProps = {
   stores: StoreCard[];

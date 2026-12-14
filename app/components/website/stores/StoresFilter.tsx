@@ -1,9 +1,9 @@
-import PillLink from "@/app/components/website/shared/PillLink";
+import PillLink from "@/app/components/global/PillLink";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
 import type { Locale } from "@/app/lib/global/locales";
 import { cn } from "@/app/lib/global/utils";
-import { routes } from "@/app/lib/website/routes";
-import type { CategoryRef } from "@/app/lib/website/types";
+import { routes } from "@/app/lib/global/routes";
+import type { CategoryRef } from "@/app/lib/global/catalogTypes";
 
 type StoresFilterProps = {
   locale: Locale;

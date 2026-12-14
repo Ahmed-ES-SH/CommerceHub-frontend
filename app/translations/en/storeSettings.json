@@ -1,0 +1,101 @@
+{
+  "metaTitle": "Store settings — CommerceHub",
+  "metaDescription": "Change your store’s name, logo and description.",
+  "heading": {
+    "title": "Store settings",
+    "subtitle": "How {store} appears on the street",
+    "viewStore": "View store"
+  },
+  "loading": "Loading store settings…",
+  "failed": {
+    "title": "Store settings didn't load.",
+    "body": "Try again.",
+    "tryAgain": "Try again",
+    "retrying": "Trying again…"
+  },
+  "details": {
+    "title": "Store details",
+    "name": "Store name",
+    "nameCount": "{count} of {max} characters",
+    "address": "Web address",
+    "addressLocked": "The address can't be changed, so saved links keep working.",
+    "addressLockedLabel": "Locked",
+    "copyLink": "Copy link",
+    "linkCopied": "Link copied",
+    "copyFailed": "We couldn't copy the link. Copy it from the address bar.",
+    "description": "Description",
+    "readOnly": "Your store is suspended, so these details can't be changed.",
+    "readOnlyRejected": "Your store wasn't approved. Fix it and send it again from Create store."
+  },
+  "logo": {
+    "title": "Logo",
+    "note": "Up to 2 MB. We never crop your logo.",
+    "alt": "{store} logo",
+    "choose": "Add logo",
+    "replace": "Replace logo",
+    "remove": "Remove",
+    "uploading": "Uploading your logo…",
+    "initialsNote": "Without a logo, shoppers see your initials.",
+    "noLogoNote": "Shoppers see your initials until you add a logo.",
+    "pendingNote": "The new logo replaces the old one when you save.",
+    "removedNote": "The logo goes when you save. Shoppers will see your initials."
+  },
+  "previews": {
+    "title": "Where shoppers see it",
+    "front": "Your shopfront",
+    "directory": "The street directory",
+    "bags": "Your bags",
+    "openingSoon": "Opening soon",
+    "products": { "one": "{count} product", "other": "{count} products" }
+  },
+  "status": {
+    "title": "Store status",
+    "reasonLabel": "Reason",
+    "active": {
+      "label": "Active",
+      "body": "Shoppers can visit and buy.",
+      "approved": "Approved on {date}"
+    },
+    "pending": {
+      "label": "Waiting for review",
+      "body": "Shoppers will see your store once it is approved."
+    },
+    "rejected": {
+      "label": "Not approved",
+      "body": "Shoppers can't see your store.",
+      "resend": "Fix and resend"
+    },
+    "suspended": {
+      "label": "Suspended",
+      "body": "Shoppers can't see your store. You can still update deliveries."
+    }
+  },
+  "bar": {
+    "saved": "All changes saved",
+    "unsaved": "You have unsaved changes",
+    "save": "Save changes",
+    "saving": "Saving…",
+    "discard": "Discard",
+    "savedToast": "Store settings saved",
+    "failed": "We couldn't save your changes. What you typed is still here. Try again.",
+    "suspended": "Your store was suspended, so nothing was saved."
+  },
+  "delete": {
+    "title": "Delete store",
+    "body": "This removes your shopfront, products and coupons for good. A store that has orders can't be deleted.",
+    "button": "Delete store",
+    "hasOrders": "{store} has orders, so it can't be deleted. Customers keep their order history.",
+    "demo": "This is a shared demo store, so it can't be deleted.",
+    "dialog": {
+      "title": "Delete {store}?",
+      "text": "Your shopfront, products, photos, coupons and subscribers are deleted for good. This can't be undone.",
+      "label": "Type {slug} to confirm",
+      "mismatch": "Type {slug} exactly as shown to confirm.",
+      "confirm": "Delete store",
+      "busy": "Deleting…",
+      "keep": "Keep store",
+      "close": "Close",
+      "failed": "We couldn't delete the store. Try again."
+    }
+  }
+}

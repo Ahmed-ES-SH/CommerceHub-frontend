@@ -1,12 +1,13 @@
 import Link from "next/link";
-import PillLink from "@/app/components/website/shared/PillLink";
+import EmptyPanel from "@/app/components/global/EmptyPanel";
+import PillLink from "@/app/components/global/PillLink";
 import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { formatPlural } from "@/app/helpers/global/formatPlural";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
 import { richMessage } from "@/app/helpers/global/richMessage";
 import { SEARCH_MIN_LENGTH } from "@/app/helpers/website/searchCatalog";
 import type { Locale } from "@/app/lib/global/locales";
-import { routes } from "@/app/lib/website/routes";
+import { routes } from "@/app/lib/global/routes";
 
 type SearchStateProps = {
   locale: Locale;
@@ -45,17 +46,16 @@ export default function SearchState({ locale, query, term }: SearchStateProps) {
   return (
     <section id="results" aria-labelledby="results-heading" className="scroll-mt-20 pt-16 pb-28 max-sm:pt-12 max-sm:pb-21">
       <div className="site-wrap">
-        <div className="rounded-[14px] border-2 border-dashed border-kerb-line p-9 max-sm:p-6">
-          <h2 id="results-heading" className="mb-1.5 text-[1.25rem] font-bold">
-            {richMessage(copy.title, { term: quoted(query) })}
-          </h2>
-          <p className="max-w-[54ch] text-dusk-ink">{richMessage(copy.body, values)}</p>
-          {query && (
+        <EmptyPanel
+          titleId="results-heading"
+          title={richMessage(copy.title, { term: quoted(query) })}
+          body={<span className="block max-w-[54ch]">{richMessage(copy.body, values)}</span>}
+          action={query ? (
             <PillLink href={routes.search(locale)} scroll={false} className="mt-4">
               {t.clear}
             </PillLink>
-          )}
-        </div>
+          ) : undefined}
+        />
       </div>
     </section>
   );

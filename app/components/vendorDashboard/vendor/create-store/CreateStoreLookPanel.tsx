@@ -1,0 +1,24 @@
+"use client";
+
+import CreateStoreColorField from "@/app/components/vendorDashboard/vendor/create-store/CreateStoreColorField";
+import CreateStoreTypefaceCards from "@/app/components/vendorDashboard/vendor/create-store/CreateStoreTypefaceCards";
+import { useTranslation } from "@/app/hooks/global/useTranslations";
+import type { CreateStoreFormState } from "@/app/hooks/dashboard/useCreateStoreForm";
+
+/*
+  The second panel of the page: the color and the typeface of the store
+  (build notes 08).
+*/
+export default function CreateStoreLookPanel({ form }: { form: CreateStoreFormState }) {
+  const t = useTranslation("createStore");
+
+  return (
+    <section className="flex flex-col gap-5 rounded-2xl border border-kerb-line bg-canvas-white p-8 max-sm:p-5">
+      <h2 className="font-heading text-[1.45rem] leading-tight font-extrabold [font-stretch:120%]">
+        {t.panels.look}
+      </h2>
+      <CreateStoreColorField form={form} />
+      <CreateStoreTypefaceCards form={form} />
+    </section>
+  );
+}

@@ -1,0 +1,70 @@
+{
+  "metaTitle": "Page not found — CommerceHub",
+  "metaDescription": "Nothing stands at this address.",
+  "search": {
+    "label": "Search all stores",
+    "placeholder": "Mugs, tea, wool, plants…",
+    "submit": "Search all stores"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "Nothing stands at this address. The link may be mistyped, or the page may have moved.",
+    "emptyLabel": "No page here",
+    "home": "Go to home page"
+  },
+  "storeNotFound": {
+    "emptyLabel": "No store here"
+  },
+  "productNotFound": {
+    "title": "Product not found",
+    "body": "{store} doesn't sell this product now. Look at what else is in the store.",
+    "emptyLabel": "No product here",
+    "visit": "Visit {store}"
+  },
+  "storeUnavailable": {
+    "metaTitle": "{store} is unavailable — CommerceHub",
+    "metaDescription": "This store cannot sell at the moment. The other stores on the street are open.",
+    "title": "{store} is unavailable right now",
+    "body": "You can't visit or buy from this store at the moment. The other stores on the street are open.",
+    "seeEveryStore": "See every store",
+    "shopLabel": "Store unavailable",
+    "openOnStreet": "Open on the street",
+    "openCount": {
+      "one": "{count} store you can visit now.",
+      "other": "{count} stores you can visit now."
+    },
+    "shoppedHere": "If you already shopped here",
+    "paidTitle": "You paid for an order",
+    "paidBody": "You can still follow its delivery. If the store hasn't started on it, you can cancel it for a full refund.",
+    "unpaidTitle": "You didn't finish paying",
+    "unpaidBody": "That order has ended, and you weren't charged.",
+    "cartTitle": "Its items are in your cart",
+    "cartBody": "They stay there, but you can't check them out while the store is unavailable.",
+    "seeMyOrders": "See my orders"
+  },
+  "error": {
+    "title": "This page didn't load",
+    "body": "Something went wrong on our side. Try again, or come back in a few minutes.",
+    "retry": "Try again",
+    "retrying": "Trying again…",
+    "stillFailed": "It still didn't load. Try again in a few minutes.",
+    "emptyLabel": "This one didn't open",
+    "home": "Go to home page"
+  },
+  "street": {
+    "label": "Stores on the street",
+    "note": "These stores are open. Pick a front to visit one."
+  },
+  "featured": {
+    "title": "Featured this week",
+    "seeEvery": "See every store"
+  },
+  "lookingFor": {
+    "title": "Looking for something of yours?",
+    "orderTitle": "An order",
+    "orderBody": "Sign in to see every order you placed, from any store.",
+    "cartTitle": "Your cart",
+    "cartBody": "Your bags are where you left them.",
+    "cartAction": "Go to cart"
+  }
+}

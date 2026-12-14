@@ -5,8 +5,8 @@ import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { formatNumber } from "@/app/helpers/global/formatNumber";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
 import type { Locale } from "@/app/lib/global/locales";
-import { routes } from "@/app/lib/website/routes";
-import type { Paginated, ProductCard as ProductCardData } from "@/app/lib/website/types";
+import { routes } from "@/app/lib/global/routes";
+import type { Paginated, ProductCard as ProductCardData } from "@/app/lib/global/catalogTypes";
 
 type SearchGridProps = {
   locale: Locale;

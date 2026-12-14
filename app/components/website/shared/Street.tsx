@@ -5,7 +5,7 @@ import StreetFront from "@/app/components/website/shared/StreetFront";
 import StreetNote from "@/app/components/website/shared/StreetNote";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import type { OpenFront } from "@/app/hooks/website/useStreetFronts";
-import type { ProductCard, StoreCard } from "@/app/lib/website/types";
+import type { ProductCard, StoreCard } from "@/app/lib/global/catalogTypes";
 
 // The entrance: shutters start rolling up 450ms after load, 110ms apart, for 800ms.
 const ENTRANCE_START_MS = 450;

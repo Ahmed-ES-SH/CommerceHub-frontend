@@ -11,6 +11,7 @@
   "grid": {
     "filterLabel": "اعرض المنتجات حسب الفئة",
     "all": "الكل",
+    "productsHeading": "المنتجات",
     "showing": {
       "zero": "لا منتجات معروضة",
       "one": "منتج واحد معروض",
@@ -45,6 +46,19 @@
     "audio": "صوتيات",
     "houseplants": "نباتات منزلية",
     "garden-tools": "أدوات الحديقة"
+  },
+  "categoriesGrid": {
+    "products": {
+      "zero": "لا منتجات",
+      "one": "منتج واحد",
+      "two": "منتجان",
+      "few": "{count} منتجات",
+      "many": "{count} منتجًا",
+      "other": "{count} منتج"
+    }
+  },
+  "faq": {
+    "label": "الأسئلة الشائعة"
   },
   "notFound": {
     "title": "لا متجر في هذا العنوان",

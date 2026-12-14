@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { ProductCard, StoreCard } from "@/app/lib/website/types";
+import type { ProductCard, StoreCard } from "@/app/lib/global/catalogTypes";
 
 export type OpenFront = (slug: string, options?: { focus?: boolean }) => void;
 

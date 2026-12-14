@@ -1,0 +1,216 @@
+{
+  "metaTitle": "الطلبات — CommerceHub",
+  "metaDescription": "كل ما اشتراه المتسوّقون من متجرك.",
+  "orderMetaTitle": "الطلب {number} — CommerceHub",
+  "orderMetaDescription": "جهّز طلبًا من متجرك واشحنه وتابعه.",
+  "heading": {
+    "title": "الطلبات",
+    "subtitle": "كل ما اشتراه المتسوّقون من متجرك"
+  },
+  "next": {
+    "title": "الطلب التالي للتجهيز",
+    "open": "افتح الطلب",
+    "who": "{name}، {city}",
+    "none": "لا شيء للتجهيز. تظهر هنا الطلبات المدفوعة الجديدة.",
+    "summary": "{items}، {total}، طُلب في {date}",
+    "items": {
+      "zero": "لا قطع",
+      "one": "قطعة واحدة",
+      "two": "قطعتان",
+      "few": "{count} قطع",
+      "many": "{count} قطعة",
+      "other": "{count} قطعة"
+    }
+  },
+  "numbers": {
+    "title": "الطلبات المؤكّدة"
+  },
+  "filters": {
+    "label": "تصفية الطلبات",
+    "button": "التصفية",
+    "status": "حالة الطلب",
+    "payment": "الدفع",
+    "delivery": "التوصيل",
+    "all": "الكل",
+    "total": {
+      "zero": "لا طلبات",
+      "one": "طلب واحد",
+      "two": "طلبان",
+      "few": "{count} طلبات",
+      "many": "{count} طلبًا",
+      "other": "{count} طلب"
+    }
+  },
+  "columns": {
+    "order": "الطلب",
+    "customer": "العميل",
+    "items": "القطع",
+    "total": "الإجمالي",
+    "orderStatus": "حالة الطلب",
+    "payment": "الدفع",
+    "delivery": "التوصيل"
+  },
+  "pagination": {
+    "label": "صفحات الطلبات",
+    "previous": "السابق",
+    "next": "التالي",
+    "status": "المعروض {from} إلى {to} من {total}"
+  },
+  "empty": {
+    "title": "لا طلبات بعد",
+    "body": "تظهر الطلبات هنا بمجرد أن يشتري أحد من متجرك."
+  },
+  "noResults": {
+    "title": "لا طلبات تطابق هذه التصفية.",
+    "clear": "امسح التصفية"
+  },
+  "failed": {
+    "title": "تعذّر تحميل الطلبات.",
+    "body": "حاول مرة أخرى.",
+    "tryAgain": "حاول مرة أخرى",
+    "retrying": "تتم المحاولة…"
+  },
+  "loading": "يتم تحميل الطلبات…",
+  "details": {
+    "back": "العودة إلى الطلبات",
+    "title": "الطلب {number}",
+    "placed": "طلبه {name} في {date}",
+    "failed": {
+      "title": "تعذّر تحميل هذا الطلب.",
+      "body": "حاول مرة أخرى."
+    },
+    "delivery": {
+      "title": "التوصيل",
+      "steps": "مراحل التوصيل",
+      "current": "المرحلة الحالية",
+      "buttons": {
+        "processing": "ابدأ التجهيز",
+        "shipped": "حدّده كمشحون",
+        "delivered": "حدّده كمُسلَّم"
+      },
+      "notes": {
+        "waitForPayment": "انتظر وصول الدفع قبل تجهيز هذا الطلب.",
+        "forwardOnly": "لا يمكن الرجوع إلى مرحلة سابقة في التوصيل.",
+        "forwardOnlyCancel": "لا يمكن الرجوع إلى مرحلة سابقة في التوصيل. بعد بدء التجهيز لا يمكن إلغاء الطلب.",
+        "processingStarted": "بدأ التجهيز، لذلك لا يمكن إلغاء هذا الطلب.",
+        "delivered": "تم التوصيل في {date}.",
+        "endedUnpaid": "انتهى هذا الطلب دون دفع. لا تُرسله.",
+        "lateRefund": "وصل الدفع متأخرًا، لذلك سيستعيد العميل مبلغه. لا تُرسل هذا الطلب.",
+        "cancelled": "أُلغي هذا الطلب. لا تُرسله.",
+        "unavailable": "لا يمكن عرض حالة هذا الطلب الآن."
+      }
+    },
+    "items": {
+      "title": "القطع المطلوب تجهيزها",
+      "count": {
+        "zero": "لا قطع",
+        "one": "قطعة واحدة",
+        "two": "قطعتان",
+        "few": "{count} قطع",
+        "many": "{count} قطعة",
+        "other": "{count} قطعة"
+      },
+      "quantity": "{count} ×",
+      "variant": "{variant} · رمز {sku}",
+      "each": "{price} للقطعة"
+    },
+    "address": {
+      "title": "الشحن إلى",
+      "copy": "انسخ العنوان",
+      "copied": "نُسخ العنوان",
+      "copyFailed": "تعذّر نسخ العنوان."
+    },
+    "receipt": {
+      "title": "ما دفعه العميل",
+      "subtotal": "المجموع الفرعي",
+      "discount": "الخصم ({code})",
+      "shipping": "الشحن",
+      "tax": "الضريبة (14%)",
+      "total": "الإجمالي"
+    },
+    "earn": {
+      "title": "ما تكسبه",
+      "orderTotal": "إجمالي الطلب",
+      "fee": "عمولة المنصة",
+      "feeNote": "5% من {base}",
+      "share": "حصتك",
+      "onHold": "معلّق لمدة 7 أيام. يصبح متاحًا في {date}.",
+      "availableSince": "متاح منذ {date}.",
+      "nothingYet": "لا شيء بعد. تُضاف حصتك عند دفع الطلب.",
+      "nothingAdded": "لم يُضف شيء إلى رصيدك.",
+      "takenBack": "استُرجعت، لأن الطلب أُلغي.",
+      "refundFailed": "لم تنجح عملية استرداد العميل بعد. يعمل فريق CommerceHub على حلّها، ولا تحتاج إلى فعل أي شيء."
+    },
+    "timeline": {
+      "title": "ما الذي حدث",
+      "label": "التغييرات على هذا الطلب، الأحدث أولًا",
+      "events": {
+        "orderPlaced": "أُرسل الطلب",
+        "paymentReceived": "وصل الدفع",
+        "paymentFailed": "فشل الدفع",
+        "orderConfirmed": "تأكّد الطلب",
+        "processingStarted": "بدأ التجهيز",
+        "orderShipped": "شُحن الطلب",
+        "orderDelivered": "تم توصيل الطلب",
+        "paymentRefunded": "أُعيد المبلغ",
+        "orderCancelled": "أُلغي الطلب",
+        "orderEnded": "انتهى الطلب",
+        "refundStarted": "بدأ الاسترداد",
+        "refundFailed": "فشل الاسترداد",
+        "statusChanged": "تحديث الطلب"
+      },
+      "actors": {
+        "vendor": "أنت",
+        "admin": "فريق CommerceHub",
+        "system": "CommerceHub",
+        "stripe": "Stripe"
+      },
+      "reasons": {
+        "SESSION_EXPIRED": "انتهى وقت الدفع",
+        "ASYNC_PAYMENT_FAILED": "فشل الدفع",
+        "CUSTOMER_ABANDONED": "لم يُكمل العميل الدفع",
+        "STORE_SUSPENDED": "عُلّق المتجر",
+        "CUSTOMER_CANCELLED": "ألغاه العميل",
+        "VENDOR_CANCELLED": "ألغيته أنت",
+        "ADMIN_CANCELLED": "ألغاه فريق CommerceHub",
+        "AMOUNT_MISMATCH": "المبلغ المدفوع لا يطابق الطلب",
+        "ORDER_NOT_PAYABLE": "وصل الدفع بعد انتهاء الطلب"
+      }
+    },
+    "cancel": {
+      "title": "لا يمكنك إرسال هذا الطلب؟",
+      "body": "ألغِه ليستعيد العميل المبلغ كاملًا {total}. تعود القطع إلى مخزونك.",
+      "button": "ألغِ الطلب وأعِد المبلغ",
+      "suspended": "لا يمكنك إلغاء الطلبات ما دام متجرك معلّقًا. لا يزال بإمكان العميل أو CommerceHub إلغاؤها."
+    },
+    "dialog": {
+      "notYet": "ليس الآن",
+      "close": "إغلاق",
+      "busy": "يتم الحفظ…",
+      "processing": {
+        "title": "هل تبدأ تجهيز {number}؟",
+        "text": "بعد ذلك لا يمكن إلغاء الطلب.",
+        "textNoCancel": "لا يمكنك التراجع عن ذلك.",
+        "confirm": "ابدأ التجهيز"
+      },
+      "shipped": {
+        "title": "هل تحدّد {number} كمشحون؟",
+        "text": "لا يمكنك التراجع عن ذلك.",
+        "confirm": "حدّده كمشحون"
+      },
+      "delivered": {
+        "title": "هل تحدّد {number} كمُسلَّم؟",
+        "text": "لا يمكنك التراجع عن ذلك.",
+        "confirm": "حدّده كمُسلَّم"
+      },
+      "cancel": {
+        "title": "هل تُلغي الطلب {number}؟",
+        "text": "يستعيد {name} المبلغ كاملًا {total}، وتُخصم حصتك {share} من رصيدك. تعود القطع إلى مخزونك. لا يمكن التراجع عن ذلك.",
+        "confirm": "ألغِ الطلب وأعِد المبلغ",
+        "keep": "أبقِ الطلب"
+      },
+      "failed": "تعذّر الحفظ. حاول مرة أخرى.",
+      "changed": "تغيّر هذا الطلب أثناء مشاهدتك له. راجعه ثم حاول مرة أخرى."
+    }
+  }
+}

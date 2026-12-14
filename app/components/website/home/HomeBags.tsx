@@ -1,18 +1,18 @@
 "use client";
 
 import CartBag from "@/app/components/website/shared/CartBag";
-import Money from "@/app/components/website/shared/Money";
-import PillLink from "@/app/components/website/shared/PillLink";
+import Money from "@/app/components/global/Money";
+import PillLink from "@/app/components/global/PillLink";
 import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { formatPlural } from "@/app/helpers/global/formatPlural";
 import { isolate } from "@/app/helpers/global/isolate";
 import { richMessage } from "@/app/helpers/global/richMessage";
 import { useLocale } from "@/app/hooks/global/useLocale";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
-import { useCart } from "@/app/hooks/website/useCart";
-import { useCartBags } from "@/app/hooks/website/useCartBags";
-import { useToast } from "@/app/hooks/website/useToast";
-import { routes } from "@/app/lib/website/routes";
+import { useCart } from "@/app/hooks/global/useCart";
+import { useCartBags } from "@/app/hooks/global/useCartBags";
+import { useToast } from "@/app/hooks/global/useToast";
+import { routes } from "@/app/lib/global/routes";
 
 /*
   The live cart as bags on a Night Ink shelf, one per store, each with its

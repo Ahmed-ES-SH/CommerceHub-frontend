@@ -11,6 +11,7 @@
   "grid": {
     "filterLabel": "Show products by category",
     "all": "All",
+    "productsHeading": "Products",
     "showing": {
       "one": "Showing {count} product",
       "other": "Showing {count} products"
@@ -41,6 +42,15 @@
     "audio": "Audio",
     "houseplants": "Houseplants",
     "garden-tools": "Garden tools"
+  },
+  "categoriesGrid": {
+    "products": {
+      "one": "{count} product",
+      "other": "{count} products"
+    }
+  },
+  "faq": {
+    "label": "Frequently asked questions"
   },
   "notFound": {
     "title": "No store at this address",

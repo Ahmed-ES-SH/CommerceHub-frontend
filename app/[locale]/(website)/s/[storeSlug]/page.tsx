@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import StoreSections from "@/app/components/website/s/storeSlug/StoreSections";
 import StoreHeader from "@/app/components/website/shared/StoreHeader";
+import StoreUnavailablePage from "@/app/components/website/shared/StoreUnavailablePage";
 import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
 import { getStore } from "@/app/helpers/website/getStore";
 import { getStores } from "@/app/helpers/website/getStores";
+import { unavailableMetadata } from "@/app/helpers/website/unavailableMetadata";
 import { hasLocale } from "@/app/lib/global/locales";
 
 // Navigations here may block on the store slug. Reading it inside Suspense
@@ -24,8 +26,12 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/s/[storeSlug]">): Promise<Metadata> {
   const { locale, storeSlug } = await params;
-  const storefront = hasLocale(locale) ? await getStore(storeSlug) : null;
+  if (!hasLocale(locale)) return {};
+  const storefront = await getStore(storeSlug);
   if (!storefront) return {};
+  if ("unavailable" in storefront) {
+    return unavailableMetadata(locale, storefront.store.name);
+  }
   const t = getTranslations(locale, "storefront").meta;
   return {
     title: formatMessage(t.title, { store: storefront.store.name }),
@@ -35,16 +41,25 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/s/[store
 
 // A store's own page (/s/{store-slug}): its open front as the page header,
 // then its published landing page, section by section.
-export default async function StorefrontPage({ params }: PageProps<"/[locale]/s/[storeSlug]">) {
+export default async function StorefrontPage({ params, searchParams }: PageProps<"/[locale]/s/[storeSlug]">) {
   const { locale, storeSlug } = await params;
   if (!hasLocale(locale)) notFound();
   const storefront = await getStore(storeSlug);
   if (!storefront) notFound();
+  // A suspended store shows Store unavailable, not its own goods.
+  if ("unavailable" in storefront) {
+    return <StoreUnavailablePage locale={locale} name={storefront.store.name} />;
+  }
 
   return (
     <main id="main" className="flex-1">
       <StoreHeader store={storefront.store} locale={locale} />
-      <StoreSections store={storefront.store} locale={locale} sections={storefront.page.sections} />
+      <StoreSections
+        store={storefront.store}
+        locale={locale}
+        sections={storefront.page.sections}
+        searchParams={searchParams}
+      />
     </main>
   );
 }

@@ -1,10 +1,10 @@
-import BagShape from "@/app/components/website/shared/BagShape";
-import ProductIcon from "@/app/components/website/shared/ProductIcon";
-import StoreName from "@/app/components/website/shared/StoreName";
-import { storeThemeStyle } from "@/app/helpers/website/storeThemeStyle";
+import BagShape from "@/app/components/global/BagShape";
+import ProductIcon from "@/app/components/global/ProductIcon";
+import StoreName from "@/app/components/global/StoreName";
+import { storeThemeStyle } from "@/app/helpers/global/storeThemeStyle";
 import { cn } from "@/app/lib/global/utils";
-import type { ProductIconName } from "@/app/lib/website/productIcons";
-import type { StoreRef } from "@/app/lib/website/types";
+import type { ProductIconName } from "@/app/lib/global/productIcons";
+import type { StoreRef } from "@/app/lib/global/catalogTypes";
 
 type CartBagProps = {
   store: StoreRef;

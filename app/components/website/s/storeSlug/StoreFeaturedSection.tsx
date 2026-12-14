@@ -2,8 +2,9 @@ import StoreFeaturedPlinth from "@/app/components/website/s/storeSlug/StoreFeatu
 import StoreSectionHead from "@/app/components/website/s/storeSlug/StoreSectionHead";
 import type { SectionContext } from "@/app/components/website/s/storeSlug/storeSectionRegistry";
 import { getStoreProducts } from "@/app/helpers/website/getStoreProducts";
-import { storeThemeStyle } from "@/app/helpers/website/storeThemeStyle";
-import type { FeaturedSectionProps, ProductCard } from "@/app/lib/website/types";
+import { storeThemeStyle } from "@/app/helpers/global/storeThemeStyle";
+import type { ProductCard } from "@/app/lib/global/catalogTypes";
+import type { FeaturedSectionProps } from "@/app/lib/global/storeSections/storeSectionSchemas";
 
 type StoreFeaturedSectionProps = SectionContext & { data: FeaturedSectionProps };
 

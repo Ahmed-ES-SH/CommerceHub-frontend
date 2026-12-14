@@ -10,6 +10,24 @@
     "cart": "السلة",
     "cartLabel": "السلة، فيها {items}"
   },
+  "account": {
+    "menuLabel": "قائمة حسابي",
+    "account": "حسابي",
+    "createAccount": "أنشئ حسابًا",
+    "myOrders": "طلباتي",
+    "accountSettings": "إعدادات الحساب",
+    "sellerDashboard": "لوحة تحكم متجرك",
+    "adminDashboard": "لوحة الإدارة",
+    "openStore": "افتح متجرك",
+    "signOut": "تسجيل الخروج",
+    "signingOut": "جارٍ تسجيل الخروج…",
+    "signedOut": "تم تسجيل خروجك",
+    "signOutFailed": "ما زلت مسجّل الدخول. تحقّق من اتصالك وحاول مرة أخرى.",
+    "demoLine": "حساب تجريبي. تعود بياناته إلى حالتها الأولى كل ليلة.",
+    "storeWaiting": "بانتظار المراجعة",
+    "storeRejected": "لم تتم الموافقة",
+    "storeSuspended": "موقوف"
+  },
   "language": {
     "label": "اللغة",
     "switchTo": "اعرض هذه الصفحة {language}",
@@ -26,8 +44,18 @@
     "disclosure": "CommerceHub مشروع تجريبي ضمن معرض أعمال. يعمل الدفع في وضع الاختبار من Stripe، وتعود البيانات التجريبية إلى حالتها الأولى كل ليلة.",
     "nav": "روابط التذييل",
     "demoAccounts": "حسابات تجريبية",
-    "howBuilt": "كيف بُني",
     "openStore": "افتح متجرك"
+  },
+  "form": {
+    "errorSummary": "أصلِح ما يلي قبل المتابعة:",
+    "currency": "USD"
+  },
+  "unsaved": {
+    "title": "المغادرة من دون حفظ؟",
+    "description": "لديك تغييرات غير محفوظة. إن غادرت الآن فستضيع.",
+    "confirm": "غادر",
+    "cancel": "تابع التعديل",
+    "close": "إغلاق"
   },
   "toast": {
     "viewCart": "اعرض السلة",

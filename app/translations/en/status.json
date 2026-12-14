@@ -1,0 +1,32 @@
+{
+  "orderLabel": "Order",
+  "order": {
+    "pending_payment": "Waiting for payment",
+    "confirmed": "Confirmed",
+    "expired": "Expired",
+    "cancelled": "Cancelled"
+  },
+  "paymentLabel": "Payment",
+  "payment": {
+    "unpaid": "Unpaid",
+    "paid": "Paid",
+    "failed": "Failed",
+    "refund_pending": "Refund in progress",
+    "refunded": "Refunded",
+    "refund_failed": "Refund failed"
+  },
+  "deliveryLabel": "Delivery",
+  "delivery": {
+    "unfulfilled": "Not started",
+    "processing": "Processing",
+    "shipped": "Shipped",
+    "delivered": "Delivered"
+  },
+  "storeLabel": "Store status",
+  "store": {
+    "pending": "Waiting for review",
+    "active": "Active",
+    "rejected": "Rejected",
+    "suspended": "Suspended"
+  }
+}

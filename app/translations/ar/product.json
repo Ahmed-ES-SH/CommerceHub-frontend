@@ -1,0 +1,41 @@
+{
+  "metaDescription": "منتج من متجر مستقل على CommerceHub.",
+  "visitStore": "زُر المتجر",
+  "description": "الوصف",
+  "noPhotos": "لا توجد صور للمنتج",
+  "viewPhoto": "عرض الصورة {number} من أصل {total}",
+  "checkingStock": "جارٍ التحقق من المخزون…",
+  "stockFailed": "تعذّر التحقق من المخزون.",
+  "tryAgain": "حاول مرة أخرى",
+  "soldOut": "نفد المخزون",
+  "optionSoldOut": "نفد مخزون الخيار {option}. جرّب خيارًا آخر.",
+  "onlyLeft": {
+    "zero": "لا قطع متبقية",
+    "one": "لم يتبقَّ سوى قطعة واحدة",
+    "two": "لم يتبقَّ سوى قطعتين",
+    "few": "لم يتبقَّ سوى {count} قطع",
+    "many": "لم يتبقَّ سوى {count} قطعة",
+    "other": "لم يتبقَّ سوى {count} قطعة"
+  },
+  "inStock": "متوفر",
+  "decreaseQuantity": "تقليل الكمية",
+  "increaseQuantity": "زيادة الكمية",
+  "quantityLimit": "يمكنك شراء 10 قطع كحد أقصى من المنتج الواحد.",
+  "addToBag": "أضِف إلى الكيس",
+  "bagNote": "يوضع هذا في كيس {store}، وتدفع ثمنه وحده.",
+  "bagWorks": {
+    "title": "كيف يعمل هذا الكيس",
+    "packed": "يُعبأ من {store}",
+    "paid": "يُدفع ثمنه منفصلًا عن أكياسك الأخرى",
+    "shipping": "الشحن {shipping}، ومجاني للطلبات من {threshold} فأكثر"
+  },
+  "moreFrom": "المزيد من {store}",
+  "seeAllProducts": {
+    "zero": "لا منتجات",
+    "one": "اعرض المنتج الوحيد",
+    "two": "اعرض المنتجين",
+    "few": "اعرض كل المنتجات وعددها {count}",
+    "many": "اعرض كل المنتجات وعددها {count}",
+    "other": "اعرض كل المنتجات وعددها {count}"
+  }
+}

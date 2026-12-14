@@ -12,6 +12,7 @@ import { isolate } from "@/app/helpers/global/isolate";
 import { validateEmail, type EmailError } from "@/app/helpers/global/validateCredentials";
 import { useLocale } from "@/app/hooks/global/useLocale";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
+import { routes } from "@/app/lib/global/routes";
 
 type ForgotPasswordFormProps = { labelledBy: string };
 
@@ -97,7 +98,7 @@ export default function ForgotPasswordForm({ labelledBy }: ForgotPasswordFormPro
 
       <p className="m-0 mt-6 border-t border-kerb-line pt-5 text-[0.95rem]">
         {t.backPrompt}{" "}
-        <Link href={`/${locale}/login`} className="font-bold text-awning-cobalt underline underline-offset-4">
+        <Link href={routes.login(locale)} className="font-bold text-awning-cobalt underline underline-offset-4">
           {t.backLink}
         </Link>
       </p>

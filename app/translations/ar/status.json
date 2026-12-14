@@ -1,0 +1,32 @@
+{
+  "orderLabel": "الطلب",
+  "order": {
+    "pending_payment": "بانتظار الدفع",
+    "confirmed": "مؤكّد",
+    "expired": "منتهٍ",
+    "cancelled": "ملغى"
+  },
+  "paymentLabel": "الدفع",
+  "payment": {
+    "unpaid": "غير مدفوع",
+    "paid": "مدفوع",
+    "failed": "فشل الدفع",
+    "refund_pending": "الاسترداد جارٍ",
+    "refunded": "مُسترد",
+    "refund_failed": "فشل الاسترداد"
+  },
+  "deliveryLabel": "التوصيل",
+  "delivery": {
+    "unfulfilled": "لم يبدأ",
+    "processing": "قيد التجهيز",
+    "shipped": "تم الشحن",
+    "delivered": "تم التوصيل"
+  },
+  "storeLabel": "حالة المتجر",
+  "store": {
+    "pending": "بانتظار المراجعة",
+    "active": "نشط",
+    "rejected": "مرفوض",
+    "suspended": "موقوف"
+  }
+}

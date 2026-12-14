@@ -1,7 +1,9 @@
 "use client";
 
-import { useLocale } from "@/app/hooks/global/useLocale";
-import { messagesFor, type Messages } from "@/app/lib/global/translations";
+import { createContext, useContext } from "react";
+// Types only: importing a value from here would send every text in both
+// languages to the browser.
+import type { Messages } from "@/app/lib/global/translations";
 
 // ==============================
 // Types
@@ -57,8 +59,17 @@ function getNestedValue<T, P extends NestedKeys<T>>(
 // Hook
 // ==============================
 
+/** The texts this page may read. Needs <TranslationsProvider> (mounted by each layout). */
+export const TranslationsContext = createContext<Partial<Messages> | null>(null);
+
 // Client components: useTranslation("home.street") returns that subtree.
 export function useTranslation<P extends TranslationKey>(path: P) {
-  const locale = useLocale();
-  return getNestedValue(messagesFor(locale), path);
+  const messages = useContext(TranslationsContext);
+  if (!messages) throw new Error("useTranslation() needs <TranslationsProvider> above it");
+  const namespace = path.split(".")[0];
+  if (!(namespace in messages)) {
+    throw new Error(`useTranslation("${path}"): pass "${namespace}" to a <TranslationsProvider> above it`);
+  }
+  // The namespace was just checked, so the full shape holds for this path.
+  return getNestedValue(messages as Messages, path);
 }

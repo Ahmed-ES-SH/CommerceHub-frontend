@@ -1,0 +1,123 @@
+{
+  "metaTitle": "Balance — CommerceHub",
+  "metaDescription": "Your sales, refunds and payouts.",
+  "loading": "Loading your balance…",
+  "heading": {
+    "title": "Balance",
+    "subtitle": "What {store} has earned, and what is on its way"
+  },
+  "available": {
+    "title": "Available",
+    "readyToPayOut": "Ready to be paid out to you."
+  },
+  "owe": {
+    "title": "You owe CommerceHub",
+    "available": "Available: {amount}",
+    "text": "These orders were refunded after you were paid for them. Your next sales pay this off. You don't need to send money.",
+    "refundsTitle": "Refunds that caused this"
+  },
+  "pending": {
+    "title": "Pending",
+    "hold": "Each sale stays on hold for 7 days.",
+    "nothing": "Nothing is on hold right now.",
+    "barLabel": "When the money on hold becomes available",
+    "later": "Later"
+  },
+  "sum": {
+    "title": "How it adds up",
+    "minus": "minus",
+    "equals": "equals",
+    "customersPaid": {
+      "label": "Customers paid",
+      "note": {
+        "one": "{count} order, without refunded ones",
+        "other": "{count} orders, without refunded ones"
+      }
+    },
+    "fee": {
+      "label": "Platform fee",
+      "note": "5% of items after discounts"
+    },
+    "paidOut": {
+      "label": "Already paid out",
+      "note": {
+        "one": "{count} payout",
+        "other": "{count} payouts"
+      }
+    },
+    "balance": {
+      "label": "Your balance",
+      "note": "Available plus pending"
+    }
+  },
+  "newStore": {
+    "title": "No sales yet",
+    "body": "When someone buys from you, your share appears here. It stays on hold for 7 days, then it is ready to be paid out."
+  },
+  "example": {
+    "title": "How one sale becomes your share",
+    "badge": "Example",
+    "order": "Order {number}",
+    "orderTotal": "Order total",
+    "fee": "Platform fee",
+    "feeNote": "5% of {amount}. Tax and shipping aren't counted.",
+    "share": "Your share"
+  },
+  "payouts": {
+    "title": "Paid out to you",
+    "reference": "Reference {reference}",
+    "info": "The CommerceHub team pays you outside this site and records it here.",
+    "empty": "No payouts yet. The CommerceHub team records them here.",
+    "seeAll": "See all payouts"
+  },
+  "history": {
+    "title": "Balance history",
+    "tableCaption": "Sales, refunds and payouts",
+    "filters": {
+      "label": "Filter entries",
+      "all": "All",
+      "sale": "Sales",
+      "refund": "Refunds",
+      "payout": "Payouts"
+    },
+    "columns": {
+      "date": "Date",
+      "entry": "Entry",
+      "orderTotal": "Order total",
+      "fee": "Platform fee",
+      "amount": "Amount",
+      "available": "Available"
+    },
+    "kinds": {
+      "sale": "Sale",
+      "refund": "Refund",
+      "payout": "Payout"
+    },
+    "availability": {
+      "onHoldUntil": "On hold until {date}",
+      "since": "Since {date}",
+      "paidOut": "Paid out"
+    },
+    "details": {
+      "orderTotal": "Order total {amount}",
+      "fee": "Platform fee {amount}"
+    },
+    "empty": {
+      "sale": "No sales yet.",
+      "refund": "No refunds yet.",
+      "payout": "No payouts yet."
+    },
+    "pagination": {
+      "label": "Balance history pages",
+      "previous": "Previous",
+      "next": "Next",
+      "status": "Showing {from} to {to} of {total}"
+    }
+  },
+  "failed": {
+    "title": "Your balance didn't load.",
+    "body": "Try again.",
+    "tryAgain": "Try again",
+    "retrying": "Trying again…"
+  }
+}

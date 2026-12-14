@@ -1,0 +1,82 @@
+{
+  "metaTitle": "Stores — CommerceHub",
+  "metaDescription": "Review new stores and look after open ones.",
+  "title": "Stores",
+  "subtitle": "Every store on the street, and the ones waiting to open",
+  "loading": "Loading stores…",
+  "queue": {
+    "label": "Stores waiting for review",
+    "title": "Waiting for review",
+    "oldestFirst": "Oldest first",
+    "seeAll": "See all {count}",
+    "firstTime": "First time",
+    "sentAgainAfterRejection": "Sent again after a rejection",
+    "sent": "Sent",
+    "sentAgain": "Sent again",
+    "review": "Review store",
+    "openingSoon": "Opening soon",
+    "emptyTitle": "No stores to review",
+    "emptyText": "New stores appear here as soon as a seller sends one."
+  },
+  "all": {
+    "title": "All stores"
+  },
+  "search": {
+    "label": "Search by store, web address or owner"
+  },
+  "filters": {
+    "label": "Filter stores by status",
+    "all": "All",
+    "pending": "Waiting for review",
+    "active": "Active",
+    "suspended": "Suspended",
+    "rejected": "Rejected",
+    "menu": "Status",
+    "menuLabel": "Choose a status"
+  },
+  "table": {
+    "caption": "All stores",
+    "store": "Store",
+    "owner": "Owner",
+    "status": "Status",
+    "lastChange": "Last change"
+  },
+  "change": {
+    "approved": "Approved",
+    "submitted": "Sent",
+    "resubmitted": "Sent again",
+    "rejected": "Rejected",
+    "suspended": "Suspended",
+    "reactivated": "Reactivated"
+  },
+  "noResults": {
+    "text": "No stores match your search.",
+    "clear": "Clear search"
+  },
+  "noStatus": {
+    "text": "There are no stores with this status.",
+    "showAll": "Show all stores"
+  },
+  "none": {
+    "title": "No stores yet",
+    "text": "Stores appear here once a seller creates one."
+  },
+  "pagination": {
+    "label": "Stores pages",
+    "previous": "Previous",
+    "next": "Next",
+    "status": "Showing {from} to {to} of {total}"
+  },
+  "failed": {
+    "title": "Stores didn’t load",
+    "body": "Nothing has changed. Try again in a moment.",
+    "tryAgain": "Try again",
+    "retrying": "Trying again…"
+  },
+  "queueFailed": {
+    "title": "The review queue didn’t load",
+    "body": "Stores waiting for review are still waiting. Try again in a moment.",
+    "tryAgain": "Try again",
+    "retrying": "Trying again…"
+  }
+}

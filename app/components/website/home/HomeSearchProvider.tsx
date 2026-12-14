@@ -4,7 +4,7 @@ import { useEffect, useEffectEvent, useMemo, useRef, useState, type ReactNode } 
 import { searchCatalog, SEARCH_MIN_LENGTH } from "@/app/helpers/website/searchCatalog";
 import { HomeSearchContext, type HomeSearchState } from "@/app/hooks/website/useHomeSearch";
 import { mostMatchedFront, useStreetFronts } from "@/app/hooks/website/useStreetFronts";
-import type { HomeData, ProductCard } from "@/app/lib/website/types";
+import type { HomeData, ProductCard } from "@/app/lib/global/catalogTypes";
 
 /** Pause after typing before the street walks to a store that has matches. */
 const WALK_DELAY_MS = 320;

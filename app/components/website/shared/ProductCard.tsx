@@ -1,13 +1,13 @@
 import Link from "next/link";
 import AddToCartButton from "@/app/components/website/shared/AddToCartButton";
-import ProductIcon from "@/app/components/website/shared/ProductIcon";
+import ProductIcon from "@/app/components/global/ProductIcon";
 import ProductPrice from "@/app/components/website/shared/ProductPrice";
-import StoreName from "@/app/components/website/shared/StoreName";
-import { storeThemeStyle } from "@/app/helpers/website/storeThemeStyle";
+import StoreName from "@/app/components/global/StoreName";
+import { storeThemeStyle } from "@/app/helpers/global/storeThemeStyle";
 import type { Locale } from "@/app/lib/global/locales";
 import { cn } from "@/app/lib/global/utils";
-import { routes } from "@/app/lib/website/routes";
-import type { ProductCard as ProductCardData } from "@/app/lib/website/types";
+import { routes } from "@/app/lib/global/routes";
+import type { ProductCard as ProductCardData } from "@/app/lib/global/catalogTypes";
 
 type ProductCardProps = {
   product: ProductCardData;
@@ -26,7 +26,7 @@ type ProductCardProps = {
 export default function ProductCard({
   product,
   locale,
-  href,
+  href = routes.product(locale, product.store.slug, product.slug),
   headingLevel: Heading = "h3",
   className,
 }: ProductCardProps) {

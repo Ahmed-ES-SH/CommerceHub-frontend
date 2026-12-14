@@ -9,7 +9,7 @@ import { getCategories } from "@/app/helpers/website/getCategories";
 import { getStoreProducts } from "@/app/helpers/website/getStoreProducts";
 import { getStores } from "@/app/helpers/website/getStores";
 import type { Locale } from "@/app/lib/global/locales";
-import type { CategoryTree, StoreCard } from "@/app/lib/website/types";
+import type { CategoryTree, StoreCard } from "@/app/lib/global/catalogTypes";
 
 type StoresListingProps = {
   locale: Locale;

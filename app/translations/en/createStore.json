@@ -1,0 +1,92 @@
+{
+  "metaTitle": "Open your store — CommerceHub",
+  "metaDescription": "Set up your shopfront and send it for review.",
+  "hero": {
+    "title": "Open your store",
+    "lede": "Set up your shopfront. Our team reviews every store before it opens.",
+    "resendTitle": "Fix and resend your store",
+    "resendLede": "Change what's needed and send it for review again."
+  },
+  "panels": {
+    "store": "Your store",
+    "look": "Your look",
+    "shopfront": "Your shopfront",
+    "next": "What happens next",
+    "goodToKnow": "Good to know"
+  },
+  "rejected": {
+    "title": "Your store wasn't approved"
+  },
+  "fields": {
+    "name": "Store name",
+    "nameCount": "{count} of {max} characters",
+    "nameRequired": "Enter a name for your store.",
+    "nameTooLong": "Use a name of {max} characters at most.",
+    "address": "Web address",
+    "addressPattern": "Use lowercase Latin letters, numbers and hyphens.",
+    "addressTooLong": "Use an address of {max} characters at most.",
+    "addressTaken": "This address is taken. Try {suggestion}.",
+    "addressChecking": "Checking…",
+    "addressFree": "This address is free. You can't change it later.",
+    "addressLocked": "The address can't be changed, so saved links keep working.",
+    "copyLink": "Copy link",
+    "linkCopied": "Link copied",
+    "description": "Description",
+    "descriptionRequired": "Tell shoppers what you sell.",
+    "descriptionTooLong": "Use a description of {max} characters at most.",
+    "color": "Color",
+    "ownColor": "Your own color",
+    "colorInvalid": "Enter a color code, like #F4B6C2.",
+    "colorNote": "We choose a text color that stays readable on it.",
+    "typeface": "Typeface",
+    "typefaceNote": "An Arabic store name uses Readex Pro in every typeface.",
+    "logo": "Logo",
+    "logoNote": "Up to 2 MB. We never crop your logo.",
+    "logoChoose": "Choose a logo",
+    "logoRemove": "Remove",
+    "logoAlt": "The logo of {store}",
+    "logoTooLarge": "{file} is larger than 2 MB. Choose a smaller file.",
+    "logoNotAnImage": "{file} is not an image. Choose an image file.",
+    "copyFailed": "We couldn't copy the link. Copy it from the address bar."
+  },
+  "preview": {
+    "defaultName": "Your Store",
+    "openingSoon": "Opening soon",
+    "bag": "Your bag",
+    "directory": "In the street directory"
+  },
+  "steps": {
+    "one": "Send your store for review",
+    "two": "Add your logo and products while you wait",
+    "three": "We approve it and your shutter rolls up"
+  },
+  "facts": {
+    "oneStore": "One account can open one store.",
+    "payments": "No payment setup. CommerceHub collects the payments.",
+    "fee": "We keep 5% of each sale, before tax and shipping."
+  },
+  "actions": {
+    "send": "Send for review",
+    "sendAgain": "Send again",
+    "sending": "Sending…",
+    "tooMany": "You've sent your store 3 times in 24 hours. You can send it again tomorrow at {time}.",
+    "failed": "We couldn't send your store. Try again."
+  },
+  "swatches": {
+    "paprika": "Paprika",
+    "teal": "Teal",
+    "violet": "Violet",
+    "blush": "Blush",
+    "sage": "Sage",
+    "navy": "Navy",
+    "mustard": "Mustard"
+  },
+  "faces": {
+    "condensed": "Condensed",
+    "serif": "Serif",
+    "slab": "Slab",
+    "typewriter": "Typewriter",
+    "rounded": "Rounded",
+    "pixel": "Pixel"
+  }
+}

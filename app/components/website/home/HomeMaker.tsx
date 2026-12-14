@@ -4,7 +4,7 @@ import { useId, useState } from "react";
 import HomeMakerPreview from "@/app/components/website/home/HomeMakerPreview";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import { storeNameStyle } from "@/app/lib/global/storeFaces";
-import { STORE_NAME_MAX, studioFaces, studioSwatches } from "@/app/lib/website/studioOptions";
+import { STORE_NAME_MAX, studioFaces, studioSwatches } from "@/app/lib/global/studioOptions";
 
 const radio = "peer absolute size-px opacity-0";
 

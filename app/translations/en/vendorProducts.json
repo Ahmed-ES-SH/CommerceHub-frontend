@@ -1,0 +1,181 @@
+{
+  "metaTitle": "Products — CommerceHub",
+  "metaDescription": "Everything on your store’s shelf.",
+  "loading": "Loading…",
+  "heading": {
+    "title": "Products",
+    "subtitle": "Everything on your store’s shelf.",
+    "addProduct": "Add product",
+    "suspendedNote": "Not available while your store is suspended."
+  },
+  "filters": {
+    "label": "Filter by status",
+    "all": "All",
+    "active": "Active",
+    "draft": "Draft",
+    "archived": "Archived"
+  },
+  "search": {
+    "label": "Search your products",
+    "placeholder": "Search your products"
+  },
+  "table": {
+    "caption": "Your products"
+  },
+  "columns": {
+    "product": "Product",
+    "category": "Category",
+    "price": "Price",
+    "available": "Available",
+    "status": "Status",
+    "actions": "Actions"
+  },
+  "status": {
+    "active": "Active",
+    "draft": "Draft",
+    "archived": "Archived"
+  },
+  "optionsCount": {
+    "one": "{count} option",
+    "other": "{count} options"
+  },
+  "shelf": {
+    "label": "Shelf summary",
+    "on_sale": "On sale",
+    "low": "Low in stock",
+    "sold_out": "Sold out",
+    "drafts": "Drafts"
+  },
+  "stock": {
+    "available": "{count} available",
+    "low": "Low stock",
+    "soldOut": "Sold out",
+    "optionLeft": "{name}: {count} left",
+    "moreLow": {
+      "one": "and {count} more",
+      "other": "and {count} more"
+    }
+  },
+  "price": {
+    "range": "From {from} to {to}"
+  },
+  "rowMenu": {
+    "label": "More actions for {name}",
+    "menuLabel": "Product actions",
+    "edit": "Edit",
+    "viewDetails": "View details",
+    "viewInStore": "View in store",
+    "archive": "Archive",
+    "delete": "Delete"
+  },
+  "pagination": {
+    "label": "Products pages",
+    "previous": "Previous",
+    "next": "Next",
+    "status": "Showing {from} to {to} of {total}"
+  },
+  "empty": {
+    "noProducts": {
+      "title": "No products yet",
+      "body": "Add your first product with photos, a price and how many you have.",
+      "action": "Add product"
+    },
+    "noResults": {
+      "title": "No products match “{term}”",
+      "body": "Check the spelling, or search for a shorter word.",
+      "clear": "Clear search"
+    },
+    "inFilter": {
+      "title": "No products here",
+      "body": "No product has this status right now.",
+      "clear": "Show all products"
+    }
+  },
+  "dialogs": {
+    "cancel": "Cancel",
+    "close": "Close",
+    "archive": {
+      "title": "Archive {name}?",
+      "text": "Shoppers will no longer see it, and it is removed from carts. Past orders keep it.",
+      "confirm": "Archive",
+      "busy": "Archiving…",
+      "failed": "We couldn't archive this product. Try again."
+    },
+    "delete": {
+      "title": "Delete {name}?",
+      "text": "Its photos, options and stock are deleted too. This can't be undone.",
+      "confirm": "Delete",
+      "busy": "Deleting…",
+      "failed": "We couldn't delete this product. Try again."
+    },
+    "inOrders": {
+      "title": "{name} can't be deleted",
+      "text": "It is part of past orders, so they need to keep it. You can archive it instead, and shoppers will no longer see it.",
+      "confirm": "Archive instead",
+      "busy": "Archiving…",
+      "failed": "We couldn't archive this product. Try again."
+    }
+  },
+  "toast": {
+    "archived": "Archived {name}",
+    "deleted": "Deleted {name}"
+  },
+  "adjust": {
+    "button": "Adjust stock",
+    "buttonLabel": "Adjust stock for {name}",
+    "suspended": "Not available while your store is suspended.",
+    "title": "Adjust stock",
+    "close": "Close adjust stock panel",
+    "optionLine": "{title}, SKU {sku}",
+    "inStock": "In stock",
+    "reserved": "Reserved",
+    "available": "Available",
+    "reservedNote": "Reserved items are held for orders waiting for payment.",
+    "changedNotice": "Someone just ordered this product, so the numbers changed. Check them and save again.",
+    "modeLabel": "What changed?",
+    "add": "Add stock",
+    "remove": "Remove stock",
+    "amountLabel": "How many?",
+    "decrease": "Decrease amount",
+    "increase": "Increase amount",
+    "optionsLabel": "Stock by option",
+    "optionHeads": {
+      "option": "Option",
+      "inStock": "In stock",
+      "reserved": "Reserved",
+      "available": "Available",
+      "change": "Change",
+      "after": "After"
+    },
+    "optionChange": "Change for {name}",
+    "optionAfter": "After",
+    "noteLabel": "Note",
+    "optional": "(optional)",
+    "notePlaceholder": "A new batch from the kiln",
+    "noteHint": "Shoppers can’t see this.",
+    "after": "In stock after this change",
+    "afterAvailable": "Available to shoppers",
+    "from": "{count} to",
+    "save": "Save change",
+    "saving": "Saving…",
+    "cancel": "Cancel",
+    "errors": {
+      "nothingOne": "Enter how many to add or remove.",
+      "nothingMany": "Change at least one option.",
+      "notWhole": "Use a whole number.",
+      "tooMany": {
+        "one": "You can remove up to {max}. One is reserved for an order waiting for payment.",
+        "other": "You can remove up to {max}. {count} are reserved for orders waiting for payment."
+      },
+      "tooManyFree": "You can remove up to {max}.",
+      "failed": "We couldn’t save this change. Try again."
+    },
+    "toast": "{name}: {count} in stock"
+  },
+  "failed": {
+    "title": "Your products didn't load.",
+    "body": "Try again.",
+    "tryAgain": "Try again",
+    "retrying": "Trying again…"
+  }
+}

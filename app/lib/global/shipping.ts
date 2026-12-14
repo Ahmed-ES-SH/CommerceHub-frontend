@@ -1,0 +1,2 @@
+export const SHIPPING_FEE_CENTS = 1500;
+export const FREE_SHIPPING_MIN_CENTS = 30000;

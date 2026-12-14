@@ -1,11 +1,16 @@
-import { mockCatalogStores, mockProducts, type MockProduct } from "@/app/lib/website/mockData";
-import type { ProductCard, StoreCard, StoreRef } from "@/app/lib/website/types";
+import { mockAllStores, mockProducts, type MockProduct } from "@/app/lib/global/mockData";
+import type { ProductCard, StoreCard, StoreRef } from "@/app/lib/global/catalogTypes";
 
 /*
   Lookups over the mock catalog, shared by the data helpers in this folder.
   When the real API lands, the helpers call it instead and this file goes.
 */
-export const storeBySlug = new Map(mockCatalogStores.map((store) => [store.slug, store]));
+
+/**
+ * Every store, whatever its status: a store that may not sell is still
+ * found, and the helper that reads it decides what the public sees.
+ */
+export const storeBySlug = new Map(mockAllStores.map((store) => [store.slug, store]));
 
 export function storeRef(store: StoreCard): StoreRef {
   return { slug: store.slug, name: store.name, theme: store.theme };

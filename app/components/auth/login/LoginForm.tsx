@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import AuthError from "@/app/components/auth/shared/AuthError";
 import AuthField from "@/app/components/auth/shared/AuthField";
-import PasswordField from "@/app/components/auth/shared/PasswordField";
+import PasswordField from "@/app/components/global/form/PasswordField";
 import LoginDemoButton from "@/app/components/auth/login/LoginDemoButton";
 import LoginDemoDialog from "@/app/components/auth/login/LoginDemoDialog";
 import PillButton from "@/app/components/global/PillButton";
@@ -13,6 +13,7 @@ import { isolate } from "@/app/helpers/global/isolate";
 import { useLocale } from "@/app/hooks/global/useLocale";
 import type { SignInForm } from "@/app/hooks/global/useSignInForm";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
+import { routes } from "@/app/lib/global/routes";
 
 const TITLE_ID = "login-form-title";
 const DEMO_HASH = "#demo-accounts";
@@ -93,7 +94,7 @@ export default function LoginForm({ form }: LoginFormProps) {
             {t.remember}
           </label>
           <Link
-            href={`/${locale}/forgot-password`}
+            href={routes.forgotPassword(locale)}
             className="text-[0.88rem] font-semibold text-awning-cobalt underline underline-offset-2 hover:text-awning-cobalt-deep"
           >
             {t.forgot}
@@ -113,7 +114,7 @@ export default function LoginForm({ form }: LoginFormProps) {
 
       <p className="mt-6 border-t border-kerb-line pt-5 text-[0.95rem]">
         {t.noAccount}{" "}
-        <Link href={`/${locale}/register`} className="font-bold text-awning-cobalt underline underline-offset-4">
+        <Link href={routes.register(locale)} className="font-bold text-awning-cobalt underline underline-offset-4">
           {t.register}
         </Link>
       </p>

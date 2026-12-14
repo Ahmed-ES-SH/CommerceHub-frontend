@@ -1,0 +1,37 @@
+{
+  "metaTitle": "Seller dashboard — CommerceHub",
+  "metaDescription": "Run your store on CommerceHub.",
+  "frame": {
+    "nav": "Dashboard navigation",
+    "menu": "Menu",
+    "close": "Close menu"
+  },
+  "nav": {
+    "overview": "Overview",
+    "products": "Products",
+    "orders": "Orders",
+    "balance": "Balance",
+    "landingPage": "Landing page",
+    "coupons": "Coupons",
+    "subscribers": "Subscribers",
+    "settings": "Store settings"
+  },
+  "topBar": {
+    "viewStore": "View store"
+  },
+  "banners": {
+    "reasonLabel": "Reason:",
+    "pending": {
+      "title": "Your store is waiting for review",
+      "text": "We're checking it before it opens. You can add products now. Shoppers will see your store once it is approved."
+    },
+    "rejected": {
+      "title": "Your store wasn't approved",
+      "action": "Fix and resend"
+    },
+    "suspended": {
+      "title": "Your store is suspended",
+      "text": "Shoppers can't see your store. You can still update delivery on existing orders. Everything else is read-only."
+    }
+  }
+}

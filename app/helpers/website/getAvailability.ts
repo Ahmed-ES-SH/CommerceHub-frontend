@@ -1,11 +1,11 @@
-import { mockProducts } from "@/app/lib/website/mockData";
-import type { VariantAvailability } from "@/app/lib/website/types";
+import { mockProducts } from "@/app/lib/global/mockData";
+import type { VariantAvailability } from "@/app/lib/global/catalogTypes";
 
 const variants = new Map(
   mockProducts.flatMap((product) => product.variants).map((variant) => [variant.id, variant]),
 );
 
-/** GET /variants/availability?ids=: live stock for cart and checkout. */
+/** SWAP POINT: GET /variants/availability?ids= for live stock at the API boundary. */
 export async function getAvailability(variantIds: string[]): Promise<VariantAvailability[]> {
   return variantIds.flatMap((id) => {
     const variant = variants.get(id);

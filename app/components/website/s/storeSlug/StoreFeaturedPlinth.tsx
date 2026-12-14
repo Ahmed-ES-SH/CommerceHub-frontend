@@ -1,11 +1,11 @@
 import Link from "next/link";
 import AddToCartButton from "@/app/components/website/shared/AddToCartButton";
-import ProductIcon from "@/app/components/website/shared/ProductIcon";
+import ProductIcon from "@/app/components/global/ProductIcon";
 import ProductPrice from "@/app/components/website/shared/ProductPrice";
 import type { Locale } from "@/app/lib/global/locales";
 import { cn } from "@/app/lib/global/utils";
-import { routes } from "@/app/lib/website/routes";
-import type { ProductCard } from "@/app/lib/website/types";
+import { routes } from "@/app/lib/global/routes";
+import type { ProductCard } from "@/app/lib/global/catalogTypes";
 
 type StoreFeaturedPlinthProps = { product: ProductCard; index: number; locale: Locale };
 

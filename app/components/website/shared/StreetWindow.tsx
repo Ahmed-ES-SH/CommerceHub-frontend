@@ -1,14 +1,14 @@
 "use client";
 
-import PillLink from "@/app/components/website/shared/PillLink";
+import PillLink from "@/app/components/global/PillLink";
 import StreetPlinth from "@/app/components/website/shared/StreetPlinth";
 import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { formatPlural } from "@/app/helpers/global/formatPlural";
 import { richMessage } from "@/app/helpers/global/richMessage";
 import { useLocale } from "@/app/hooks/global/useLocale";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
-import { routes } from "@/app/lib/website/routes";
-import type { ProductCard, StoreCard } from "@/app/lib/website/types";
+import { routes } from "@/app/lib/global/routes";
+import type { ProductCard, StoreCard } from "@/app/lib/global/catalogTypes";
 
 type StreetWindowProps = {
   store: StoreCard;

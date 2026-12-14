@@ -10,6 +10,24 @@
     "cart": "Cart",
     "cartLabel": "Cart, {items}"
   },
+  "account": {
+    "menuLabel": "Account menu",
+    "account": "Account",
+    "createAccount": "Create an account",
+    "myOrders": "My orders",
+    "accountSettings": "Account settings",
+    "sellerDashboard": "Seller dashboard",
+    "adminDashboard": "Admin dashboard",
+    "openStore": "Open a store",
+    "signOut": "Sign out",
+    "signingOut": "Signing out…",
+    "signedOut": "You're signed out",
+    "signOutFailed": "You're still signed in. Check your connection and try again.",
+    "demoLine": "Demo account. Its data resets every night.",
+    "storeWaiting": "Waiting for review",
+    "storeRejected": "Not approved",
+    "storeSuspended": "Suspended"
+  },
   "language": {
     "label": "Language",
     "switchTo": "Show this page {language}",
@@ -26,8 +44,18 @@
     "disclosure": "CommerceHub is a portfolio demo. Payments run in Stripe test mode, and demo data resets every night.",
     "nav": "Footer",
     "demoAccounts": "Demo accounts",
-    "howBuilt": "How it's built",
     "openStore": "Open a store"
+  },
+  "form": {
+    "errorSummary": "Fix the following before continuing:",
+    "currency": "USD"
+  },
+  "unsaved": {
+    "title": "Leave without saving?",
+    "description": "You have unsaved changes. If you leave now, they will be lost.",
+    "confirm": "Leave",
+    "cancel": "Keep editing",
+    "close": "Close"
   },
   "toast": {
     "viewCart": "View cart",
