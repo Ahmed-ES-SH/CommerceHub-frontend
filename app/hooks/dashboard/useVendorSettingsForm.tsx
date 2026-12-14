@@ -56,7 +56,8 @@ export default function useVendorSettingsForm(settings: VendorStoreSettings, sce
   function removeLogoNow() {
     logoPreview.updateLogoPreview(null);
     form.setValue("logo", null, { shouldDirty: true, shouldValidate: true });
-    form.setValue("removeLogo", true, { shouldDirty: true });
+    // Only a saved logo can be removed; a picked one is just dropped.
+    form.setValue("removeLogo", saved.logo !== null, { shouldDirty: true });
   }
 
   function discard() {
