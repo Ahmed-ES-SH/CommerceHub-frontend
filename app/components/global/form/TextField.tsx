@@ -6,6 +6,7 @@ import { cn } from "@/app/lib/global/utils";
 export type TextFieldProps = Omit<ComponentProps<"input">, "id"> & {
   id: string;
   label: ReactNode;
+  labelClassName?: string;
   error?: ReactNode;
   hint?: ReactNode;
   labelAction?: ReactNode;
@@ -14,6 +15,7 @@ export type TextFieldProps = Omit<ComponentProps<"input">, "id"> & {
 export default function TextField({
   id,
   label,
+  labelClassName,
   error,
   hint,
   labelAction,
@@ -25,6 +27,7 @@ export default function TextField({
     <FieldWrapper
       id={id}
       label={label}
+      labelClassName={labelClassName}
       error={error}
       hint={hint}
       labelAction={labelAction}
