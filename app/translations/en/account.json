@@ -1,0 +1,111 @@
+{
+  "metaTitle": "Account settings — CommerceHub",
+  "metaDescription": "Change your details, password and language.",
+  "title": "Account settings",
+  "lede": "One account for every store on the street.",
+  "loading": "Loading your account…",
+  "failed": {
+    "title": "Your account didn't load",
+    "body": "Check your connection and try again.",
+    "tryAgain": "Try again",
+    "retrying": "Trying again…"
+  },
+  "errors": {
+    "wrongPassword": "This password is wrong. Try again.",
+    "tooMany": "Too many tries. Wait a few minutes and try again."
+  },
+  "details": {
+    "title": "Your details",
+    "name": "Name",
+    "nameHint": "Stores see this name on your orders.",
+    "email": "Email",
+    "emailHint": "You sign in with this address.",
+    "unconfirmed": "Not confirmed yet. We sent a code to {email}.",
+    "confirmEmail": "Confirm email",
+    "save": "Save details",
+    "saving": "Saving…",
+    "saved": "Details saved",
+    "emailChanged": "Email changed",
+    "errors": {
+      "nameRequired": "Enter your name.",
+      "nameTooLong": "Use 120 characters or fewer.",
+      "emailInvalid": "Enter a full email address, like name@example.com.",
+      "emailTooLong": "Use 255 characters or fewer.",
+      "emailTaken": "Another account uses this email. Enter a different one.",
+      "saveFailed": "Your changes weren't saved. Check your connection and try again."
+    }
+  },
+  "emailDialog": {
+    "title": "Change your email?",
+    "text": "You'll sign in with {email} from now on.",
+    "password": "Current password",
+    "passwordMissing": "Enter your current password.",
+    "confirm": "Change email",
+    "busy": "Changing…",
+    "keep": "Keep it",
+    "close": "Close"
+  },
+  "password": {
+    "title": "Password",
+    "current": "Current password",
+    "next": "New password",
+    "nextHint": "At least 8 characters",
+    "change": "Change password",
+    "changing": "Changing…",
+    "changed": "Password changed",
+    "forgot": "Forgot your current password?",
+    "errors": {
+      "currentMissing": "Enter your current password.",
+      "newMissing": "Enter a new password.",
+      "newShort": "Use at least 8 characters.",
+      "same": "Choose a password that is different from the current one.",
+      "saveFailed": "Your password wasn't changed. Check your connection and try again."
+    }
+  },
+  "demo": {
+    "notice": "This is a shared demo account, so its email and password can't be changed."
+  },
+  "language": {
+    "title": "Language",
+    "text": "We use it on every page and in the emails we send you.",
+    "names": {
+      "en": "English",
+      "ar": "العربية"
+    },
+    "directions": {
+      "en": "Left to right",
+      "ar": "Right to left"
+    },
+    "changedTo": {
+      "en": "CommerceHub is now in English",
+      "ar": "CommerceHub is now in Arabic"
+    },
+    "saveFailed": "The language changed on this device, but we couldn't save it to your account."
+  },
+  "orders": {
+    "title": "Your orders",
+    "line": "{orders} from {stores}",
+    "word": {
+      "one": "order",
+      "other": "orders"
+    },
+    "stores": {
+      "one": "{count} store",
+      "other": "{count} stores"
+    },
+    "see": "See my orders",
+    "empty": {
+      "title": "No orders yet",
+      "body": "Your orders from every store appear here.",
+      "findStore": "Find a store"
+    }
+  },
+  "store": {
+    "openTitle": "Open your own store",
+    "openText": "Any account can open one store. Choose your color and lettering, then our team reviews it before it opens.",
+    "open": "Open a store",
+    "soon": "Opening soon",
+    "ownText": "Change its name, logo and description in the seller dashboard.",
+    "goToDashboard": "Go to seller dashboard"
+  }
+}

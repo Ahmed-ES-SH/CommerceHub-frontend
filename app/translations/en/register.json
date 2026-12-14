@@ -1,0 +1,84 @@
+{
+  "metaTitle": "Create account — CommerceHub",
+  "metaDescription": "Open an account to shop, or to open your own store.",
+  "title": "Create account",
+  "lede": "Choose whether you are signing up to shop or to open a store.",
+  "accountTypeLabel": "Account type",
+  "accountTypes": {
+    "shopper": {
+      "label": "Shopper",
+      "description": "Shop every store on the street."
+    },
+    "vendor": {
+      "label": "Vendor",
+      "description": "Open your own shopfront."
+    }
+  },
+  "nameLabel": "Full name",
+  "passwordHint": "At least 8 characters",
+  "storeNameLabel": "Store name",
+  "storeNameHint": "Shown on your fascia, your window and your bags.",
+  "storeNameCounter": "{count} of {max} characters",
+  "colorLabel": "Store color",
+  "faceLabel": "Store typeface",
+  "submitShopper": "Create shopper account",
+  "submitVendor": "Create vendor account",
+  "pending": "Creating account…",
+  "haveAccount": "Already have an account?",
+  "signIn": "Sign in",
+  "errors": {
+    "nameMissing": "Enter your name.",
+    "nameTooLong": "Use 120 characters or fewer.",
+    "passwordTooShort": "Use at least 8 characters.",
+    "storeNameMissing": "Enter a store name.",
+    "storeNameTooLong": "Use 20 characters or fewer.",
+    "emailTaken": "This email already has an account.",
+    "couldNotCreate": "Your account wasn't created. Check your connection and try again.",
+    "tooManyTries": "Too many tries. Wait a minute, then try again."
+  },
+  "shopperAside": {
+    "title": "One account, every shopfront",
+    "steps": {
+      "walk": {
+        "title": "Walk the whole street",
+        "body": "Add items from any independent shopfront."
+      },
+      "bags": {
+        "title": "Each store packs its own bag",
+        "body": "Every bag keeps its own subtotal, shipping and payment."
+      },
+      "pay": {
+        "title": "Check out one bag at a time",
+        "body": "Paying one store leaves your other bags ready whenever you return."
+      }
+    },
+    "noteTitle": "Opening a store?",
+    "noteBody": "Switch to Vendor to pick your store color, choose a typeface, and preview your shopfront."
+  },
+  "vendorAside": {
+    "title": "Letter your own front",
+    "defaultName": "Your Store",
+    "openingSoon": "Opening soon",
+    "facts": {
+      "type": "Your color and type on everything that carries your name",
+      "stock": "Stock is held the moment a customer checks out, so you never oversell",
+      "review": "The CommerceHub team reviews every store before your shutter rolls up"
+    }
+  },
+  "swatches": {
+    "paprika": "Paprika",
+    "teal": "Teal",
+    "violet": "Violet",
+    "blush": "Blush",
+    "sage": "Sage",
+    "navy": "Navy",
+    "mustard": "Mustard"
+  },
+  "faces": {
+    "condensed": "Condensed",
+    "serif": "Serif",
+    "typewriter": "Typewriter",
+    "rounded": "Rounded",
+    "pixel": "Pixel"
+  }
+}

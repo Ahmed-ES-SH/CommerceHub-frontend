@@ -1,0 +1,76 @@
+{
+  "metaTitle": "Your payment — CommerceHub",
+  "metaDescription": "See whether your payment went through.",
+  "states": {
+    "confirmed": {
+      "title": "Your order is confirmed",
+      "text": "{store} has your order and will get it ready to ship."
+    },
+    "confirming": {
+      "title": "Confirming your payment",
+      "text": "This usually takes a few seconds. Please keep this page open."
+    },
+    "takingLonger": {
+      "title": "Still confirming your payment",
+      "text": "This is taking longer than usual. Please don't pay again. If your payment went through, your order will be confirmed even if you close this page."
+    },
+    "notPaid": {
+      "title": "Your order isn't paid yet",
+      "text": "We're holding your items until {time}. Total: {total}.",
+      "textWithoutHold": "Total: {total}."
+    },
+    "expired": {
+      "title": "This order has expired",
+      "text": "You weren't charged, and your items are still in your cart."
+    },
+    "cancelled": {
+      "title": "This order was cancelled",
+      "text": "You weren't charged, and your items are still in your cart."
+    },
+    "alreadyPaid": {
+      "title": "Your payment already went through",
+      "text": "We couldn't cancel order {order} because it is paid. It is now confirmed."
+    },
+    "refunding": {
+      "title": "We're refunding your payment",
+      "text": "The full amount is going back to your card. You don't need to do anything."
+    },
+    "refunded": {
+      "title": "Your payment was refunded",
+      "text": "The full amount went back to your card."
+    },
+    "refundFailed": {
+      "title": "We couldn't return your payment yet",
+      "text": "We're working on it."
+    }
+  },
+  "latePayment": "Your payment arrived after the order expired, so we couldn't accept it.",
+  "orderNumber": "Order number",
+  "date": "Date",
+  "shippingTo": "Shipping to",
+  "subtotal": "Subtotal",
+  "discount": "Discount",
+  "shipping": "Shipping",
+  "free": "Free",
+  "taxLabel": "Tax (14%)",
+  "total": "Total",
+  "exclTax": "excl. tax",
+  "items": {
+    "one": "{count} item",
+    "other": "{count} items"
+  },
+  "stillInCart": "Still in your cart",
+  "goToCart": "Go to cart",
+  "keepShopping": "Keep shopping",
+  "continuePayment": "Continue payment",
+  "cancelOrder": "Cancel this order",
+  "cancelling": "Cancelling…",
+  "cancelNote": "If you cancel, the items stay in your cart.",
+  "cancelNotCancellable": "This order can't be cancelled anymore.",
+  "cancelFailed": "We couldn't cancel this order. Please try again.",
+  "checkAgain": "Check again",
+  "seeOrder": "See order",
+  "checkingPayment": "Checking your payment…",
+  "itemsHeading": "What you bought",
+  "receiptHeading": "Receipt"
+}

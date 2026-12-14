@@ -1,0 +1,33 @@
+{
+  "metaDescription": "A product from an independent store on CommerceHub.",
+  "visitStore": "Visit store",
+  "description": "Description",
+  "noPhotos": "No product photos",
+  "viewPhoto": "View photo {number} of {total}",
+  "checkingStock": "Checking stock…",
+  "stockFailed": "We couldn't check the stock.",
+  "tryAgain": "Try again",
+  "soldOut": "Sold out",
+  "optionSoldOut": "{option} is sold out. Try another option.",
+  "onlyLeft": {
+    "one": "Only {count} left",
+    "other": "Only {count} left"
+  },
+  "inStock": "In stock",
+  "decreaseQuantity": "Decrease quantity",
+  "increaseQuantity": "Increase quantity",
+  "quantityLimit": "You can buy up to 10 of one item.",
+  "addToBag": "Add to bag",
+  "bagNote": "This goes in your {store} bag and is paid on its own.",
+  "bagWorks": {
+    "title": "How this bag works",
+    "packed": "Packed by {store}",
+    "paid": "Paid on its own, apart from your other bags",
+    "shipping": "Shipping is {shipping}, free from {threshold}"
+  },
+  "moreFrom": "More from {store}",
+  "seeAllProducts": {
+    "one": "See all {count} product",
+    "other": "See all {count} products"
+  }
+}

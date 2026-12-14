@@ -19,6 +19,44 @@ export type Messages = {
   auth: typeof import("@/app/translations/en/auth.json");
   street: typeof import("@/app/translations/en/street.json");
   search: typeof import("@/app/translations/en/search.json");
+  // Shared
+  status: typeof import("@/app/translations/en/status.json");
+  errorPages: typeof import("@/app/translations/en/errorPages.json");
+  // Website
+  product: typeof import("@/app/translations/en/product.json");
+  cart: typeof import("@/app/translations/en/cart.json");
+  checkout: typeof import("@/app/translations/en/checkout.json");
+  paymentResult: typeof import("@/app/translations/en/paymentResult.json");
+  unsubscribe: typeof import("@/app/translations/en/unsubscribe.json");
+  // Auth
+  register: typeof import("@/app/translations/en/register.json");
+  resetPassword: typeof import("@/app/translations/en/resetPassword.json");
+  // Shopper
+  myOrders: typeof import("@/app/translations/en/myOrders.json");
+  account: typeof import("@/app/translations/en/account.json");
+  // Vendor dashboard
+  vendorFrame: typeof import("@/app/translations/en/vendorFrame.json");
+  vendorOverview: typeof import("@/app/translations/en/vendorOverview.json");
+  createStore: typeof import("@/app/translations/en/createStore.json");
+  vendorProducts: typeof import("@/app/translations/en/vendorProducts.json");
+  productForm: typeof import("@/app/translations/en/productForm.json");
+  vendorOrders: typeof import("@/app/translations/en/vendorOrders.json");
+  vendorBalance: typeof import("@/app/translations/en/vendorBalance.json");
+  storeSettings: typeof import("@/app/translations/en/storeSettings.json");
+  landingPage: typeof import("@/app/translations/en/landingPage.json");
+  storeTheme: typeof import("@/app/translations/en/storeTheme.json");
+  coupons: typeof import("@/app/translations/en/coupons.json");
+  subscribers: typeof import("@/app/translations/en/subscribers.json");
+  // Admin dashboard
+  adminFrame: typeof import("@/app/translations/en/adminFrame.json");
+  adminOverview: typeof import("@/app/translations/en/adminOverview.json");
+  alerts: typeof import("@/app/translations/en/alerts.json");
+  adminStores: typeof import("@/app/translations/en/adminStores.json");
+  adminOrders: typeof import("@/app/translations/en/adminOrders.json");
+  payouts: typeof import("@/app/translations/en/payouts.json");
+  users: typeof import("@/app/translations/en/users.json");
+  categories: typeof import("@/app/translations/en/categories.json");
+  featured: typeof import("@/app/translations/en/featured.json");
 };
 
 export type Namespace = keyof Messages;

@@ -1,0 +1,89 @@
+{
+  "metaTitle": "طلباتي — CommerceHub",
+  "metaDescription": "طلباتك من كل المتاجر.",
+  "title": "طلباتي",
+  "summary": {
+    "withStores": "{orders} من {stores}، الأحدث أولًا.",
+    "ordersOnly": "{orders}، الأحدث أولًا."
+  },
+  "counts": {
+    "orders": {
+      "zero": "لا طلبات",
+      "one": "طلب واحد",
+      "two": "طلبان",
+      "few": "{count} طلبات",
+      "many": "{count} طلبًا",
+      "other": "{count} طلب"
+    },
+    "stores": {
+      "zero": "لا متاجر",
+      "one": "متجر واحد",
+      "two": "متجران",
+      "few": "{count} متاجر",
+      "many": "{count} متجرًا",
+      "other": "{count} متجر"
+    }
+  },
+  "listLabel": "طلباتك",
+  "seeOrder": "اعرض الطلب",
+  "separator": "، ",
+  "seeOrderLabel": "اعرض الطلب {number} من {store}",
+  "payBefore": "ادفع قبل {time}",
+  "continuePayment": "تابع الدفع",
+  "goToCart": "اذهب إلى السلة",
+  "andMore": {
+    "zero": "و{count} أخرى",
+    "one": "وواحد آخر",
+    "two": "واثنان آخران",
+    "few": "و{count} أخرى",
+    "many": "و{count} آخرًا",
+    "other": "و{count} آخر"
+  },
+  "pagination": {
+    "label": "صفحات الطلبات",
+    "previous": "السابق",
+    "next": "التالي",
+    "status": "المعروض {from} إلى {to} من {total}"
+  },
+  "empty": {
+    "title": "لا طلبات بعد",
+    "body": "اشترِ من أي متجر وستجد طلبك هنا.",
+    "findStore": "ابحث عن متجر"
+  },
+  "failed": {
+    "title": "لم تُحمَّل طلباتك.",
+    "body": "حاول مرة أخرى.",
+    "tryAgain": "حاول مرة أخرى",
+    "retrying": "أحاول مرة أخرى…"
+  },
+  "loading": "جارٍ تحميل طلباتك…",
+  "stillInCart": {
+    "title": "ما زال في سلتك",
+    "note": "كل كيس طلب مستقل. ادفع لكيس واحد في كل مرة.",
+    "moreBags": {
+      "zero": "ولا أكياس أخرى",
+      "one": "وكيس آخر",
+      "two": "وكيسان آخران",
+      "few": "و{count} أكياس أخرى",
+      "many": "و{count} كيسًا آخر",
+      "other": "و{count} كيس آخر"
+    }
+  },
+  "details": {
+    "metaTitle": "الطلب {number} — طلباتي",
+    "back": "العودة إلى طلباتي", "order": "الطلب", "items": "ما اشتريته", "receipt": "تفاصيل الدفع",
+    "subtotal": "المجموع الفرعي", "discount": "الخصم", "shipping": "الشحن", "free": "مجاني", "tax": "الضريبة", "taxRate": "الضريبة (14%)",
+    "total": "الإجمالي", "paid": "الدفع", "paidOn": "دُفع في", "notPaid": "غير مدفوع", "shipTo": "الشحن إلى", "timeline": "ما حدث",
+    "storeUnavailable": "متجر {store} غير متاح الآن. لا يزال طلبك صالحًا.",
+    "placedOn": "من {store}، بتاريخ {date}", "visitStore": "زُر المتجر", "variant": "الخيار: {name}", "quantity": "الكمية {count}", "refunded": "أُعيد المبلغ في", "delivery": "أين وصل طلبك",
+    "waitingPayment": "لم يُدفع طلبك بعد. نحتفظ بأغراضك حتى {time}.", "waitingNoDeadline": "لم يُدفع طلبك بعد.", "notStarted": "وصل طلبك إلى {store}، ولم يبدأ تجهيزه بعد.", "processing": "يجهّز {store} طلبك الآن.", "shipped": "شحن {store} طلبك في {date}.", "delivered": "أكّد {store} توصيل طلبك في {date}.",
+    "endedUnpaid": "انتهى هذا الطلب قبل دفعه. لم تُخصم أي أموال.", "lateRefunding": "وصل دفعك بعد انتهاء الطلب. المبلغ كاملًا في طريقه إليك: {amount}.", "lateRefunded": "وصل دفعك بعد انتهاء الطلب. أعدنا إليك المبلغ كاملًا: {amount}.", "cancelledRefunding": "أُلغي هذا الطلب. المبلغ كاملًا في طريقه إليك: {amount}.", "cancelledRefunded": "أُلغي هذا الطلب. أعدنا إليك المبلغ كاملًا: {amount}.", "refundFailed": "لم يكتمل استرداد {amount}. وصل تنبيه إلى فريقنا وهو يعمل على حلّه. لا يلزمك فعل أي شيء.", "statusUnavailable": "لا يمكننا عرض تفاصيل التوصيل لهذا الطلب الآن.",
+    "panel": {"cancelTitle": "تريد إلغاء الطلب؟", "cancelText": "يمكنك الإلغاء قبل أن يبدأ {store} التجهيز. ستسترد المبلغ كاملًا: {amount}.", "processing": "بدأ {store} تجهيز هذا الطلب، لذلك لا يمكن إلغاؤه.", "shipped": "شُحن هذا الطلب، لذلك لا يمكن إلغاؤه."},
+    "buttons": {"continuePayment": "تابع الدفع", "cancelUnpaid": "ألغِ هذا الطلب", "goToCart": "اذهب إلى السلة", "cancelRefund": "ألغِ الطلب واسترد المبلغ", "keepOrder": "أبقِ الطلب", "cancel": "ألغِ الطلب"},
+    "dialog": {"refundTitle": "إلغاء الطلب {number}؟", "refundText": "ستسترد المبلغ كاملًا: {amount} إلى البطاقة التي دفعت بها. لا يمكن التراجع عن ذلك.", "couponText": "سيُحتسب استخدام القسيمة {code}. لن تتمكن من استخدامها مجددًا.", "unpaidTitle": "إلغاء الطلب {number}؟", "unpaidText": "لم تدفع، لذا لن تُخصم أموال. ستبقى الأغراض في سلتك.", "busy": "جارٍ الإلغاء…", "cancelledRefund": "أُلغي الطلب. المبلغ في طريقه إليك.", "cancelledUnpaid": "أُلغي الطلب. لم تُخصم أي أموال.", "tooLate": "بدأ {store} تجهيز هذا الطلب، ولم يعد بالإمكان إلغاؤه.", "alreadyPaid": "تم الدفع بالفعل، لذا تأكّد الطلب. لا يزال بإمكانك إلغاؤه واسترداد أموالك.", "failed": "لم يُلغَ طلبك. تحقق من اتصالك وحاول مجددًا."},
+    "events": {"orderPlaced": "أُرسل الطلب", "paymentReceived": "وصل الدفع", "paymentFailed": "فشل الدفع", "orderConfirmed": "تأكّد الطلب", "processingStarted": "بدأ التجهيز", "orderShipped": "شُحن الطلب", "orderDelivered": "تم توصيل الطلب", "paymentRefunded": "أُعيد المبلغ", "orderCancelled": "أُلغي الطلب", "orderEnded": "انتهى الطلب", "refundStarted": "بدأ الاسترداد", "refundFailed": "فشل الاسترداد", "statusChanged": "تحديث الطلب"},
+    "pending_payment": "بانتظار الدفع", "confirmed": "مؤكّد", "expired": "منتهٍ", "cancelled": "ملغى",
+    "actors": {"customer":"أنت", "vendor":"المتجر", "admin":"فريق CommerceHub", "system":"CommerceHub", "stripe":"Stripe"},
+    "reasons": {"SESSION_EXPIRED":"انتهى وقت الدفع", "ASYNC_PAYMENT_FAILED":"فشل الدفع", "CUSTOMER_ABANDONED":"ألغيت قبل الدفع أو عدّلت سلتك وأعدت الطلب", "STORE_SUSPENDED":"أصبح المتجر غير متاح", "CUSTOMER_CANCELLED":"ألغيت الطلب", "VENDOR_CANCELLED":"ألغى المتجر الطلب", "ADMIN_CANCELLED":"ألغى فريق CommerceHub الطلب", "AMOUNT_MISMATCH":"المبلغ المدفوع لا يطابق الطلب", "ORDER_NOT_PAYABLE":"وصل الدفع بعد انتهاء الطلب"}
+  }
+}

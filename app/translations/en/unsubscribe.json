@@ -1,0 +1,56 @@
+{
+  "metaTitle": "Unsubscribe — CommerceHub",
+  "metaDescription": "Stop a store’s newsletter.",
+  "awning": {
+    "question": "Stop emails from {store}?",
+    "lede": "One click is enough. You don’t need to sign in.",
+    "doneTitle": "You’re unsubscribed",
+    "doneLede": "{store}’s newsletter stops here.",
+    "invalidTitle": "This unsubscribe link doesn’t work",
+    "invalidLede": "Part of the link may be missing."
+  },
+  "shop": {
+    "visit": "Visit store"
+  },
+  "question": {
+    "addressLabel": "This address leaves the list",
+    "text": "You won’t get {store}’s newsletter anymore.",
+    "unsubscribe": "Unsubscribe",
+    "unsubscribing": "Unsubscribing…",
+    "keep": "Keep getting emails",
+    "failed": "Nothing was changed. Something went wrong on our side. Try again.",
+    "tooMany": "Wait a minute, then press Unsubscribe again."
+  },
+  "done": {
+    "emailOffList": "{email} is off the list",
+    "storeNote": "{store} sends its emails with its own tool. One that is already on its way may still arrive.",
+    "deletedNote": "This store has closed, and its list was deleted.",
+    "visit": "Visit {store}",
+    "goHome": "Go to the home page"
+  },
+  "invalid": {
+    "text": "Nothing was changed. Open the link again from the email, or copy the whole link into your browser.",
+    "hint": "If it still doesn’t work, use the link in a newer email from the same store.",
+    "goHome": "Go to the home page"
+  },
+  "changes": {
+    "title": "What changes, and what doesn’t",
+    "ordersTitle": "Your orders",
+    "ordersText": "You still get emails about orders you place.",
+    "storesTitle": "Other stores",
+    "storesText": "Newsletters from other stores don’t change.",
+    "againTitle": "Changed your mind?",
+    "againText": "You can sign up again on {store}’s page."
+  },
+  "shelf": {
+    "title": "On the shelf at {store}",
+    "seeAll": {
+      "one": "See all {count} product",
+      "other": "See all {count} products"
+    }
+  },
+  "moreStores": {
+    "title": "More fronts on the street",
+    "visit": "Visit"
+  }
+}
