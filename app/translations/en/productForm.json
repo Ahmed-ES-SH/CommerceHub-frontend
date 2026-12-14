@@ -1,4 +1,108 @@
 {
   "metaTitle": "Product details — CommerceHub",
-  "metaDescription": "Add or edit a product."
+  "metaDescription": "Add or edit a product.",
+  "title": {
+    "new": "Add product",
+    "edit": "Edit product"
+  },
+  "back": "Back to products",
+  "subtitleNew": "A new piece for the {store} shelf",
+  "loading": "Loading…",
+  "panels": {
+    "basics": "Basics",
+    "options": "Options and prices",
+    "preview": "What shoppers see"
+  },
+  "fields": {
+    "name": "Name",
+    "nameRequired": "Enter a name for the product.",
+    "nameTooLong": "Use a name of {max} characters at most.",
+    "address": "Web address",
+    "addressRequired": "Enter a web address.",
+    "addressPattern": "Use lowercase Latin letters, numbers and hyphens.",
+    "addressTooLong": "Use an address of {max} characters at most.",
+    "addressTaken": "Another product already uses this address. Try {suggestion}.",
+    "description": "Description",
+    "category": "Category",
+    "categoryPlaceholder": "Choose a category",
+    "categoryRequired": "Choose a category.",
+    "status": "Status",
+    "sku": "SKU",
+    "skuRequired": "Enter a SKU for this option.",
+    "skuTaken": "{product} already uses this SKU. Each option needs its own.",
+    "price": "Price",
+    "priceRequired": "Enter a price.",
+    "exclTax": "excl. tax",
+    "oldPrice": "Old price (optional)",
+    "oldPriceNotHigher": "The old price must be higher than {price}.",
+    "inStock": "In stock",
+    "stockWhole": "Enter a whole number, 0 or more.",
+    "versionRequired": "Keep at least one option.",
+    "priceNote": "Prices are before tax. An old price is shown crossed out, and must be higher than the price."
+  },
+  "statusChoices": {
+    "active": {
+      "label": "Active",
+      "description": "On sale in your store."
+    },
+    "draft": {
+      "label": "Draft",
+      "description": "Only you can see it."
+    },
+    "archived": {
+      "label": "Archived",
+      "description": "Shoppers no longer see it. Past orders keep it."
+    }
+  },
+  "statusNote": {
+    "storeWaiting": "Shoppers will see it once your store is approved.",
+    "addPhoto": "Add a photo, so shoppers can see what they buy."
+  },
+  "options": {
+    "oneVersion": "One version",
+    "archived": "Archived",
+    "count": {
+      "one": "This product has {count} option.",
+      "other": "This product has {count} options."
+    }
+  },
+  "preview": {
+    "defaultName": "Your product"
+  },
+  "suspended": {
+    "note": "Your store is suspended, so you can't change your products. Contact us to reopen it."
+  },
+  "unsaved": {
+    "title": "Leave without saving?",
+    "description": "Your changes to {name} will be lost.",
+    "descriptionNoName": "Your changes to this product will be lost."
+  },
+  "bar": {
+    "notSaved": "Not saved yet",
+    "saved": "All changes saved",
+    "unsaved": "You have unsaved changes",
+    "cancel": "Cancel",
+    "save": "Save product",
+    "saving": "Saving…",
+    "savedToast": "Saved {name}",
+    "failed": "Your changes weren't saved. Check your connection and try again."
+  },
+  "summary": {
+    "one": "Fix {count} thing before saving",
+    "other": "Fix {count} things before saving"
+  },
+  "failed": {
+    "title": "We couldn't load this product",
+    "body": "Check your connection and try again.",
+    "tryAgain": "Try again",
+    "retrying": "Trying again…"
+  },
+  "categoryParents": {
+    "clothing": "Clothing",
+    "food-and-drink": "Food and drink",
+    "home-and-kitchen": "Home and kitchen",
+    "stationery": "Stationery",
+    "electronics": "Electronics",
+    "garden": "Garden"
+  }
 }

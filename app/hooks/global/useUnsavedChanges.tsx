@@ -5,7 +5,12 @@ import { useRouter } from "next/navigation";
 import ConfirmDialog from "@/app/components/global/ConfirmDialog";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 
-export default function useUnsavedChanges(dirty: boolean) {
+type UnsavedChangesCopy = {
+  title?: string;
+  description?: string;
+};
+
+export default function useUnsavedChanges(dirty: boolean, copyOverrides?: UnsavedChangesCopy) {
   const router = useRouter();
   const copy = useTranslation("common.unsaved");
   const [pendingHref, setPendingHref] = useState<string | null>(null);
@@ -62,12 +67,20 @@ export default function useUnsavedChanges(dirty: boolean) {
     if (!open) setPendingHref(null);
   };
 
+  const requestLeave = (href: string) => {
+    if (!dirty) {
+      router.push(href);
+      return;
+    }
+    setPendingHref(href);
+  };
+
   const dialog = (
     <ConfirmDialog
       open={pendingHref !== null}
       onOpenChange={closeDialog}
-      title={copy.title}
-      description={copy.description}
+      title={copyOverrides?.title ?? copy.title}
+      description={copyOverrides?.description ?? copy.description}
       confirmLabel={copy.confirm}
       cancelLabel={copy.cancel}
       closeLabel={copy.close}
@@ -75,5 +88,5 @@ export default function useUnsavedChanges(dirty: boolean) {
     />
   );
 
-  return { dialog };
+  return { dialog, requestLeave };
 }

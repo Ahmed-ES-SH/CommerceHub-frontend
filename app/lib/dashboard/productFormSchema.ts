@@ -1,0 +1,120 @@
+import { z } from "zod";
+import {
+  STORE_SLUG_MAX,
+  STORE_SLUG_PATTERN,
+} from "@/app/lib/dashboard/createStoreSchema";
+import type { VendorProduct } from "@/app/lib/dashboard/vendorTypes";
+
+/*
+  The shape of a product a seller sends (specs/001-remaining-screens/
+  data-model.md, Product and Variant). The versions are a list from the
+  start: part 1 fills one entry, part 2 adds rows without changing the
+  schema.
+*/
+
+export const PRODUCT_NAME_MAX = 120;
+
+export type ProductFormSchemaMessages = {
+  nameRequired: string;
+  nameTooLong: string;
+  slugRequired: string;
+  slugPattern: string;
+  slugTooLong: string;
+  categoryRequired: string;
+  skuRequired: string;
+  priceRequired: string;
+  stockWhole: string;
+  /** The price is written in the page's money format. */
+  compareAtNotHigher: (priceCents: number) => string;
+  versionRequired: string;
+};
+
+const versionSchema = (messages: ProductFormSchemaMessages) =>
+  z
+    .object({
+      id: z.string().optional(),
+      sku: z.string().trim().min(1, { error: messages.skuRequired }),
+      priceCents: z
+        .number({ error: messages.priceRequired })
+        .nullable()
+        .superRefine((value, context) => {
+          if (value === null || !Number.isInteger(value) || value < 0) {
+            context.addIssue({ code: "custom", message: messages.priceRequired });
+          }
+        }),
+      compareAtPriceCents: z.number().nullable(),
+      onHand: z
+        .number({ error: messages.stockWhole })
+        .int({ error: messages.stockWhole })
+        .min(0, { error: messages.stockWhole }),
+    })
+    .superRefine((version, context) => {
+      if (version.compareAtPriceCents === null || version.priceCents === null) return;
+      if (version.compareAtPriceCents <= version.priceCents) {
+        context.addIssue({
+          code: "custom",
+          path: ["compareAtPriceCents"],
+          message: messages.compareAtNotHigher(version.priceCents),
+        });
+      }
+    });
+
+export function productFormSchema(messages: ProductFormSchemaMessages) {
+  return z.object({
+    name: z
+      .string()
+      .trim()
+      .min(1, { error: messages.nameRequired })
+      .max(PRODUCT_NAME_MAX, { error: messages.nameTooLong }),
+    slug: z
+      .string()
+      .trim()
+      .min(1, { error: messages.slugRequired })
+      .max(STORE_SLUG_MAX, { error: messages.slugTooLong })
+      .regex(STORE_SLUG_PATTERN, { error: messages.slugPattern }),
+    description: z.string(),
+    categoryId: z.string().min(1, { error: messages.categoryRequired }),
+    status: z.enum(["active", "draft", "archived"]),
+    versions: z
+      .array(versionSchema(messages))
+      .min(1, { error: messages.versionRequired }),
+  });
+}
+
+export type ProductFormValues = z.infer<ReturnType<typeof productFormSchema>>;
+export type ProductFormVersionValues = ProductFormValues["versions"][number];
+
+const emptyVersion = (): ProductFormVersionValues => ({
+  sku: "",
+  priceCents: null,
+  compareAtPriceCents: null,
+  onHand: 0,
+});
+
+/** What the form starts from: an empty product, or the saved one. */
+export function productFormDefaults(product: VendorProduct | null): ProductFormValues {
+  if (!product) {
+    return {
+      name: "",
+      slug: "",
+      description: "",
+      categoryId: "",
+      status: "active",
+      versions: [emptyVersion()],
+    };
+  }
+  return {
+    name: product.name,
+    slug: product.slug,
+    description: product.description,
+    categoryId: product.category?.id ?? "",
+    status: product.status,
+    versions: product.variants.map((variant) => ({
+      id: variant.id,
+      sku: variant.sku,
+      priceCents: variant.price_cents,
+      compareAtPriceCents: variant.compare_at_price_cents,
+      onHand: variant.on_hand,
+    })),
+  };
+}
