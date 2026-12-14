@@ -1,0 +1,217 @@
+{
+  "metaTitle": "الطلب {number} — CommerceHub",
+  "metaDescription": "طلب واحد، وتنبيهه، وأين مبلغه الآن.",
+  "back": "العودة إلى الطلبات",
+  "title": "الطلب {number}",
+  "placed": "أرسله {customer} في {date}",
+  "loading": "جارٍ تحميل الطلب…",
+  "failed": {
+    "title": "تعذّر تحميل هذا الطلب.",
+    "body": "حاول مرة أخرى.",
+    "tryAgain": "حاول مرة أخرى",
+    "retrying": "جارٍ المحاولة…"
+  },
+  "alert": {
+    "stillOwed": "لم يصل هذا المبلغ إلى {customer} بعد",
+    "sentBack": "أُعيد إلى {customer}",
+    "beingSentBack": "تجري إعادته إلى {customer}",
+    "notSentBack": "لم يُعَد هذا المبلغ إلى {customer} بعد",
+    "lateBy": {
+      "zero": "وصل المبلغ بعد انتهاء صلاحية الطلب مباشرةً.",
+      "one": "وصل المبلغ بعد انتهاء صلاحية الطلب بدقيقة واحدة.",
+      "two": "وصل المبلغ بعد انتهاء صلاحية الطلب بدقيقتين.",
+      "few": "وصل المبلغ بعد انتهاء صلاحية الطلب بـ{count} دقائق.",
+      "many": "وصل المبلغ بعد انتهاء صلاحية الطلب بـ{count} دقيقة.",
+      "other": "وصل المبلغ بعد انتهاء صلاحية الطلب بـ{count} دقيقة."
+    },
+    "orderTotal": "كان إجمالي الطلب {total}.",
+    "webhook": "تعذّرت معالجة رسالة من Stripe بعد عدة محاولات.",
+    "todo": "ما المطلوب منك",
+    "findPayment": "ابحث عن هذه الدفعة في Stripe.",
+    "sendAgain": "أعِد إرسال {amount}، أو ادفع المبلغ إلى {customer} بطريقة أخرى.",
+    "answerDispute": "ردّ على الاعتراض هناك، ولا ترسل المبلغ مرة أخرى.",
+    "comeBack": "عُد إلى هنا وحدّد التنبيه كمحلول.",
+    "checkRefund": "تأكد في Stripe من وصول المبلغ المُعاد، ثم حدّد التنبيه كمحلول.",
+    "compare": "قارن هذا الطلب بالدفعة في Stripe، ثم حدّد التنبيه كمحلول.",
+    "resolve": "حدّده كمحلول",
+    "seeAll": "اعرض كل التنبيهات",
+    "resolvedBy": "حلّ {name} التنبيه في {date}",
+    "resolvedByYou": "حللتَ التنبيه في {date}",
+    "formerAdmin": "مشرف سابق"
+  },
+  "refundReasons": {
+    "declined": "رفض البنك عملية الاسترداد.",
+    "expired_or_canceled_card": "انتهت صلاحية بطاقة العميل أو أُلغيت.",
+    "lost_or_stolen_card": "أُبلغ عن فقدان بطاقة العميل أو سرقتها.",
+    "insufficient_funds": "ظل رصيد CommerceHub في Stripe منخفضًا لفترة طويلة.",
+    "charge_for_pending_refund_disputed": "اعترض العميل على الدفعة لدى بنكه. ردّ على الاعتراض في Stripe بدلًا من إرسال المبلغ مرة أخرى.",
+    "merchant_request": "أُوقف الاسترداد في Stripe.",
+    "unknown": "لم يوضّح Stripe السبب."
+  },
+  "items": {
+    "title": "القطع",
+    "count": {
+      "zero": "لا قطع",
+      "one": "قطعة واحدة",
+      "two": "قطعتان",
+      "few": "{count} قطع",
+      "many": "{count} قطعة",
+      "other": "{count} قطعة"
+    },
+    "quantity": "{count} ×",
+    "sku": "رمز {sku}",
+    "each": "{price} للقطعة",
+    "restocked": "عاد إلى المخزون في {date}"
+  },
+  "customer": {
+    "title": "العميل"
+  },
+  "store": {
+    "title": "المتجر",
+    "open": "افتح صفحة المتجر"
+  },
+  "receipt": {
+    "title": "ما دفعه العميل",
+    "titleUnpaid": "إجمالي الطلب",
+    "subtotal": "المجموع الفرعي",
+    "discount": "الخصم ({code})",
+    "shipping": "الشحن",
+    "tax": "الضريبة (14%)",
+    "total": "الإجمالي",
+    "paidOn": "دُفع في {date}",
+    "otherAmount": "دفع {customer} مبلغ {amount}"
+  },
+  "money": {
+    "title": "أين المبلغ الآن",
+    "nothingYet": "لا شيء بعد. لم يدفع العميل.",
+    "noPayment": "لم يصل أي مبلغ.",
+    "paymentFailed": "فشل الدفع. لم يصل أي مبلغ.",
+    "unavailable": "لا يمكن عرض حالة هذا المبلغ الآن.",
+    "returning": "تجري إعادته إلى {customer}",
+    "returned": "أُعيد إلى {customer}",
+    "stillOwed": "ما زال مستحقًا للعميل",
+    "held": "يحتفظ به CommerceHub لصالح {customer}",
+    "share": "حصة {store}",
+    "shareTakenBack": "حصة {store}، استُردت في {date}",
+    "fee": "عمولة المنصة",
+    "feeGivenBack": "عمولة المنصة، أُعيدت في {date}",
+    "onHold": "معلّق حتى {date}",
+    "available": "متاح منذ {date}",
+    "returnedSoFar": "ما أُعيد إلى {customer} حتى الآن"
+  },
+  "timeline": {
+    "title": "ما الذي حدث",
+    "label": "التغييرات على هذا الطلب، الأحدث أولًا",
+    "changed": "ما الذي تغيّر",
+    "why": "السبب",
+    "change": "{part}: من «{from}» إلى «{to}»",
+    "firstChange": "{part}: «{to}»",
+    "actors": {
+      "admin": "فريق CommerceHub",
+      "system": "CommerceHub",
+      "stripe": "Stripe"
+    },
+    "fromStripe": "رسالة من Stripe: {text}",
+    "notFromStripe": "{text} لا توجد رسالة من Stripe.",
+    "events": {
+      "orderPlaced": {
+        "title": "أُرسل الطلب",
+        "why": "انتقل العميل إلى صفحة الدفع."
+      },
+      "paymentReceived": {
+        "title": "وصل الدفع",
+        "why": "دفع {customer} مبلغ {paid}، وهو يطابق إجمالي الطلب."
+      },
+      "latePayment": {
+        "title": "وصل دفع متأخر",
+        "why": "دفع {customer} مبلغ {paid} بعد انتهاء صلاحية الطلب. يُعاد المبلغ تلقائيًا."
+      },
+      "wrongAmount": {
+        "title": "وصل مبلغ غير مطابق",
+        "why": "دفع {customer} مبلغ {paid}، لكن إجمالي الطلب {total}. يُعاد المبلغ تلقائيًا."
+      },
+      "paymentFailed": {
+        "title": "فشل الدفع",
+        "why": "لم تنجح عملية الدفع."
+      },
+      "timeRanOut": {
+        "title": "انتهت صلاحية الطلب",
+        "why": "انتهى وقت الدفع."
+      },
+      "expiredPaymentFailed": {
+        "title": "انتهت صلاحية الطلب",
+        "why": "لم تنجح عملية الدفع."
+      },
+      "abandoned": {
+        "title": "انتهت صلاحية الطلب",
+        "why": "لم يُكمل العميل الدفع، أو بدأ طلبًا جديدًا."
+      },
+      "storeSuspended": {
+        "title": "انتهت صلاحية الطلب",
+        "why": "أُوقف المتجر قبل أن يدفع العميل."
+      },
+      "customerCancelled": {
+        "title": "أُلغي الطلب",
+        "why": "ألغاه العميل قبل بدء التجهيز."
+      },
+      "vendorCancelled": {
+        "title": "أُلغي الطلب",
+        "why": "ألغاه البائع قبل بدء التجهيز."
+      },
+      "adminCancelled": {
+        "title": "أُلغي الطلب",
+        "why": "ألغاه فريق CommerceHub قبل بدء التجهيز."
+      },
+      "mismatchCancelled": {
+        "title": "أُلغي الطلب",
+        "why": "المبلغ المدفوع لا يطابق إجمالي الطلب."
+      },
+      "refundStarted": {
+        "title": "بدأ الاسترداد",
+        "why": "تجري إعادة المبلغ إلى {customer}."
+      },
+      "refundArrived": {
+        "title": "وصل المبلغ المُعاد",
+        "why": "أُعيد {paid} إلى {customer}."
+      },
+      "refundFailed": {
+        "title": "فشل الاسترداد",
+        "why": "لم تنجح إعادة {paid}. {reason}"
+      },
+      "processingStarted": {
+        "title": "بدأ التجهيز",
+        "why": "حدّثه البائع."
+      },
+      "shipped": {
+        "title": "شُحن الطلب",
+        "why": "حدّثه البائع."
+      },
+      "delivered": {
+        "title": "تم توصيل الطلب",
+        "why": "حدّثه البائع."
+      },
+      "statusChanged": {
+        "title": "تحديث الطلب",
+        "why": "تغيّرت حالة هذا الطلب."
+      }
+    }
+  },
+  "cancel": {
+    "title": "هل تريد إلغاء هذا الطلب؟",
+    "body": "يستعيد {customer} المبلغ كاملًا، {total}. وتعود القطع إلى مخزون {store}.",
+    "button": "ألغِ الطلب وأعِد المبلغ",
+    "started": "بدأ التجهيز، لذلك لا يمكن إلغاء هذا الطلب."
+  },
+  "dialog": {
+    "title": "هل تريد إلغاء الطلب {number}؟",
+    "text": "يستعيد {customer} المبلغ كاملًا، {total}. ويخسر {store} حصته من هذا الطلب، {share}. وتعود القطع إلى مخزونه. لا يمكن التراجع عن هذا.",
+    "coupon": "لا يمكن للعميل استخدام القسيمة {code} مرة أخرى.",
+    "confirm": "ألغِ الطلب وأعِد المبلغ",
+    "keep": "أبقِ الطلب",
+    "busy": "جارٍ الإلغاء…",
+    "close": "أغلق",
+    "done": "أُلغي الطلب {number}. المبلغ في طريقه إلى العميل.",
+    "changed": "لم يعد من الممكن إلغاء هذا الطلب. تغيّرت حالته أثناء اطلاعك عليه.",
+    "failed": "لم يُلغَ الطلب. حاول مرة أخرى."
+  }
+}

@@ -2,17 +2,13 @@
 
 import { Info } from "lucide-react";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
-import { useSession } from "@/app/hooks/global/useSession";
-import { useMockScenario } from "@/app/hooks/global/useMockScenario";
+import { useAdminActionScenario } from "@/app/hooks/dashboard/useAdminActionScenario";
 
 export default function AdminDemoStrip() {
-  const session = useSession();
-  const scenario = useMockScenario();
+  const scenario = useAdminActionScenario();
   const message = useTranslation("adminFrame.demoStrip");
 
-  if (scenario !== "demo" && (session.status !== "signedIn" || !session.me.is_platform_admin || !session.me.is_demo)) {
-    return null;
-  }
+  if (scenario !== "demo") return null;
 
   return (
     <aside className="sticky top-16 z-30 flex min-h-11 items-center gap-2 bg-marigold px-4 py-2 font-semibold text-night-ink">

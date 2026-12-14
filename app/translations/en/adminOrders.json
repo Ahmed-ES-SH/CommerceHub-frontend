@@ -1,4 +1,75 @@
 {
   "metaTitle": "Orders — CommerceHub",
-  "metaDescription": "Orders from every store."
+  "metaDescription": "Every order from every store.",
+  "title": "Orders",
+  "subtitle": "Every order from every store",
+  "loading": "Loading orders…",
+  "refundFailed": {
+    "title": "Refund failed",
+    "seeAll": "See all {count}",
+    "stillOwed": "{customer} is still owed this money",
+    "open": "Open order"
+  },
+  "allOrders": {
+    "title": "All orders",
+    "fromStores": {
+      "one": "from {count} store",
+      "other": "from {count} stores"
+    },
+    "pickStore": "Pick a store to see only its orders"
+  },
+  "filters": {
+    "label": "Filter orders",
+    "button": "Filters",
+    "store": "Store",
+    "status": "Order status",
+    "payment": "Payment",
+    "delivery": "Delivery",
+    "all": "All",
+    "noStore": "No store has this name."
+  },
+  "count": {
+    "all": {
+      "one": "{count} order",
+      "other": "{count} orders"
+    },
+    "filtered": {
+      "one": "{matching} of {count} order",
+      "other": "{matching} of {count} orders"
+    }
+  },
+  "table": {
+    "caption": "Orders from every store",
+    "order": "Order",
+    "store": "Store",
+    "customer": "Customer",
+    "total": "Total",
+    "orderStatus": "Order status",
+    "payment": "Payment",
+    "delivery": "Delivery",
+    "items": {
+      "one": "{count} item",
+      "other": "{count} items"
+    }
+  },
+  "none": {
+    "title": "No orders yet",
+    "text": "Orders appear here as soon as a shopper buys from any store."
+  },
+  "noMatch": {
+    "text": "No orders match these filters.",
+    "clear": "Clear filters"
+  },
+  "pagination": {
+    "label": "Orders pages",
+    "previous": "Previous",
+    "next": "Next",
+    "status": "Showing {from} to {to} of {total}"
+  },
+  "failed": {
+    "title": "Orders didn’t load.",
+    "body": "Try again.",
+    "tryAgain": "Try again",
+    "retrying": "Trying again…"
+  }
 }

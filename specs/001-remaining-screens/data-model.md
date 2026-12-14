@@ -107,7 +107,7 @@ pending → active | rejected     rejected → pending (3 times in 24 hours)    
 | Field | Rule |
 |---|---|
 | `Alert.type` | `refund_failed`, `auto_refund_order_not_payable`, `auto_refund_amount_mismatch`, `webhook_processing_failed` |
-| `Alert.resolution_note` | Optional, up to 2,000. A resolved alert can't be opened again |
+| `Alert.resolution_note` | Optional, up to 1,000. A resolved alert can't be opened again |
 | `Category.name`, `Category.name_ar` | Both required, up to 100, unique in the same place |
 | `Category.parent_id` | Empty for a main category. Two levels at most |
 | `Category.is_active` | `false` shows "Hidden" |

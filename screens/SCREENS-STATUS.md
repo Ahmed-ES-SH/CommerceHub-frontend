@@ -81,6 +81,8 @@ Nothing left. Every page of the first release is built.
 
 The frame is built. Turn a page's switch in `app/lib/dashboard/adminNav.ts` on only when the page exists: Orders, Payouts, Users and Categories are already on.
 
+**2026-12-14:** all eight rows below are built on sample data and reviewed by L0. They stay here until the owner has looked at them in `/en` and `/ar`.
+
 | ID | Page | Route | Design | Notes | Level |
 |---|---|---|---|---|---|
 | D3 | Store details and review | `/admin/stores/[storeId]`* | `admin_dashboard_store_details` | 11 | L2 |

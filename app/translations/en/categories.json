@@ -1,4 +1,114 @@
 {
   "metaTitle": "Categories — CommerceHub",
-  "metaDescription": "The kinds of products stores can sell."
+  "metaDescription": "The kinds of products stores can sell.",
+  "title": "Categories",
+  "subtitle": "Shared by every store, in two levels",
+  "loading": "Loading categories…",
+  "counts": {
+    "main": {
+      "one": "{count} main category",
+      "other": "{count} main categories"
+    },
+    "inside": {
+      "one": "{count} inside them",
+      "other": "{count} inside them"
+    },
+    "products": {
+      "one": "{count} product",
+      "other": "{count} products"
+    }
+  },
+  "form": {
+    "addTitle": "Add a category",
+    "editTitle": "Edit {name}",
+    "names": {
+      "en": "English name",
+      "ar": "Arabic name"
+    },
+    "parent": "Goes inside",
+    "noParent": "Nothing, make it a main category",
+    "parentHint": "Only main categories are listed, because categories have two levels at most.",
+    "parentLocked": "{name} has categories inside it, so it can't go inside another one.",
+    "add": "Add category",
+    "clear": "Clear",
+    "save": "Save changes",
+    "cancel": "Cancel",
+    "saving": "Saving…"
+  },
+  "actions": {
+    "delete": "Delete category",
+    "hide": "Hide category",
+    "show": "Show category"
+  },
+  "errors": {
+    "noEnglishName": "Enter the English name.",
+    "noArabicName": "Enter the Arabic name.",
+    "notArabic": "Write this name in Arabic.",
+    "tooLong": "Use at most 100 characters.",
+    "taken": "{parent} already has a category called “{name}”. Use a different name.",
+    "takenMain": "There is already a main category called “{name}”. Use a different name.",
+    "thirdLevel": "Categories have two levels at most. Choose a main category.",
+    "hasProducts": {
+      "one": "{name} has {count} product, so it can't become a main category. Products belong to the second level.",
+      "other": "{name} has {count} products, so it can't become a main category. Products belong to the second level."
+    },
+    "notSaved": "The category wasn't saved. Try again."
+  },
+  "messages": {
+    "added": "Category added",
+    "saved": "Category saved",
+    "deleted": "Category deleted",
+    "hidden": "Category hidden",
+    "shown": "Category shown again"
+  },
+  "dialogs": {
+    "close": "Close",
+    "delete": {
+      "title": "Delete {name}?",
+      "text": "This can't be undone.",
+      "confirm": "Delete category",
+      "busy": "Deleting…",
+      "cancel": "Keep category",
+      "failed": "The category wasn't deleted. Try again."
+    },
+    "hide": {
+      "title": "Hide {name}?",
+      "text": "Sellers can't choose it for new products. Products that already use it stay on sale.",
+      "confirm": "Hide category",
+      "busy": "Hiding…",
+      "cancel": "Keep it",
+      "failed": "The category wasn't hidden. Try again."
+    },
+    "discard": {
+      "title": "Discard your changes?",
+      "text": "The changes to {name} aren't saved.",
+      "textNew": "The new category isn't saved.",
+      "confirm": "Discard",
+      "cancel": "Keep editing"
+    }
+  },
+  "preview": {
+    "title": "What shoppers will see",
+    "in": {
+      "en": "In English",
+      "ar": "In Arabic"
+    },
+    "empty": "Type a name to see it here."
+  },
+  "list": {
+    "title": "All categories",
+    "edit": "Edit",
+    "editNamed": "Edit {name}",
+    "hidden": "Hidden",
+    "nothingInside": "Nothing inside yet. Sellers can't use this category until you add one.",
+    "addHere": "Add a category here",
+    "emptyTitle": "No categories yet.",
+    "emptyText": "Sellers can't add products until there is a main category with one category inside it."
+  },
+  "failed": {
+    "title": "Categories didn't load.",
+    "body": "Try again.",
+    "tryAgain": "Try again",
+    "retrying": "Trying again…"
+  }
 }

@@ -3,16 +3,21 @@ import { pageOf } from "@/app/helpers/global/pageOf";
 import { adminAlerts } from "@/app/lib/dashboard/mockData/adminAlerts";
 import { ADMIN_PAGE_SIZES } from "@/app/lib/dashboard/adminConstants";
 import type { AdminAddress, AdminAlert, AdminScenario } from "@/app/lib/dashboard/adminTypes";
+import { demoSafeResolution } from "@/app/helpers/dashboard/adminAlertDemo";
 import { hiddenPerson, shouldHideAccount } from "@/app/helpers/dashboard/hidePeople";
 
 export type AdminAlertFilters = AdminAddress & { state?: string; page?: string | string[] };
 
+/** For the demo admin: the resolving admin and the note are hidden, and a real customer's name and email too. */
 function demoSafeAlert(alert: AdminAlert): AdminAlert {
-  if (!shouldHideAccount(alert.customer.email)) return alert;
-  return {
-    ...alert,
-    customer: { ...alert.customer, ...hiddenPerson },
-  };
+  const safe = { ...alert, ...demoSafeResolution(alert) };
+  if (!shouldHideAccount(alert.customer.email)) return safe;
+  return { ...safe, customer: { ...safe.customer, ...hiddenPerson } };
+}
+
+/** The page and its dialog never show the email, so it does not leave the server. */
+function withoutEmail(alert: AdminAlert): AdminAlert {
+  return { ...alert, customer: { ...alert.customer, email: "" } };
 }
 
 function alertsForScenario(scenario: AdminScenario): AdminAlert[] {
@@ -41,7 +46,7 @@ export async function getAdminAlerts(filters: AdminAlertFilters) {
   const scenario = await adminReadScenario(filters);
   const requestedState = filters.state === "open" || filters.state === "resolved" ? filters.state : null;
   const alerts = alertsForScenario(scenario);
-  const safeAlerts = scenario === "demo" ? alerts.map(demoSafeAlert) : alerts;
+  const safeAlerts = (scenario === "demo" ? alerts.map(demoSafeAlert) : alerts).map(withoutEmail);
   const counts = alertCounts(safeAlerts);
   const mostUrgent = safeAlerts
     .filter((alert) => alert.state === "open" && alert.type === "refund_failed")

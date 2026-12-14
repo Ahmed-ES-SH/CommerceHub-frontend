@@ -78,5 +78,131 @@
     "body": "Stores waiting for review are still waiting. Try again in a moment.",
     "tryAgain": "Try again",
     "retrying": "Trying again…"
+  },
+  "details": {
+    "metaTitle": "Store details — CommerceHub",
+    "metaDescription": "One store: its status, what it says, its history and its balance.",
+    "loading": "Loading the store…",
+    "back": "Back to stores",
+    "line": {
+      "submitted": "Sent by {name} on {date} at {time}",
+      "resubmitted": "Sent again by {name} on {date} at {time}",
+      "approved": "Approved on {date}",
+      "reactivated": "Reactivated on {date}",
+      "suspended": "Suspended on {date}",
+      "rejected": "Rejected on {date}"
+    },
+    "front": {
+      "title": "What shoppers will see",
+      "openingSoon": "Opening soon",
+      "unavailable": "Store unavailable"
+    },
+    "decision": {
+      "title": "Your decision",
+      "question": "Is {store} ready to open?",
+      "approveLead": "Approve:",
+      "approveText": "the store opens right away and can sell.",
+      "rejectLead": "Reject:",
+      "rejectText": "{name} sees your reason, fixes it and sends it again.",
+      "activeTitle": "{store} is open",
+      "activeText": "Shoppers can visit and buy.",
+      "view": "View store",
+      "suspendedTitle": "{store} is suspended",
+      "suspendedBy": "Suspended by {name} on {date}",
+      "rejectedTitle": "{store} was rejected",
+      "rejectedBy": "Rejected by {name} on {date}",
+      "rejectedNext": "The seller has to fix it and send it again."
+    },
+    "asked": {
+      "title": "What you asked for",
+      "by": "Rejected by {name} on {date} at {time}"
+    },
+    "says": {
+      "now": "What the store says now",
+      "details": "Store details",
+      "name": "Store name",
+      "address": "Web address",
+      "logo": "Logo",
+      "logoAlt": "Logo of {store}",
+      "noLogo": "No logo yet. Shoppers see {initials}",
+      "owner": "Owner"
+    },
+    "history": {
+      "title": "Status history",
+      "waiting": "Waiting for your decision",
+      "now": "Now",
+      "formerAdmin": "A former admin",
+      "submitted": "Sent for review",
+      "resubmitted": "Sent again",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "suspended": "Suspended",
+      "reactivated": "Reactivated"
+    },
+    "balance": {
+      "title": "Balance and activity",
+      "available": "Available",
+      "pending": "Pending",
+      "paidOut": "Paid out",
+      "negative": "This store owes this amount. New sales cover it first.",
+      "products": "Products",
+      "orders": "Orders",
+      "subscribers": "Newsletter subscribers",
+      "subscribersHint": "Only the number is shown here, never the emails",
+      "notOpenYet": "Sales start when the store opens.",
+      "seeOrders": "See orders",
+      "seePayouts": "See payouts"
+    },
+    "failed": {
+      "title": "This store didn’t load",
+      "body": "Nothing has changed. Try again.",
+      "tryAgain": "Try again",
+      "retrying": "Trying again…"
+    },
+    "dialogs": {
+      "cancel": "Cancel",
+      "close": "Close",
+      "notSaved": "Nothing was saved. Check your connection and try again.",
+      "storeChanged": "{owner} changed this store while you were reading it. Read it again, then decide.",
+      "statusChanged": "This store's status changed while you were looking at it. Check it and try again.",
+      "tooLong": "Use 1,000 characters or fewer.",
+      "approve": {
+        "title": "Approve {store}?",
+        "text": "The store opens right away. Shoppers can find it and buy from it.",
+        "confirm": "Approve store",
+        "busy": "Approving…",
+        "done": "{store} is open"
+      },
+      "reject": {
+        "title": "Reject {store}?",
+        "text": "The store stays closed. {owner} can fix it and send it again.",
+        "label": "What needs to change?",
+        "hint": "{first} sees this text. 1,000 characters at most.",
+        "required": "Write what needs to change, so the seller can fix it.",
+        "confirm": "Reject store",
+        "busy": "Rejecting…",
+        "done": "{store} was rejected"
+      },
+      "suspend": {
+        "title": "Suspend {store}?",
+        "closes": "The storefront closes. Shoppers see a page that says the store is unavailable.",
+        "unpaid": "Orders that aren't paid yet expire.",
+        "paid": "Paid orders can still be delivered. You and the customer can still cancel them before processing starts.",
+        "readOnly": "The seller can only update delivery. Everything else is read-only.",
+        "label": "Why are you suspending this store?",
+        "hint": "{owner} sees this text.",
+        "required": "Write a reason, so the seller knows why.",
+        "confirm": "Suspend store",
+        "busy": "Suspending…",
+        "done": "{store} is suspended"
+      },
+      "reactivate": {
+        "title": "Reactivate {store}?",
+        "text": "The store opens again right away, and the seller can edit and sell as before. Orders that expired stay expired.",
+        "confirm": "Reactivate store",
+        "busy": "Reactivating…",
+        "done": "{store} is open again"
+      }
+    }
   }
 }

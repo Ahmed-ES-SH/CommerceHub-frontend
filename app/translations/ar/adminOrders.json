@@ -1,4 +1,91 @@
 {
   "metaTitle": "الطلبات — CommerceHub",
-  "metaDescription": "طلبات كل المتاجر."
+  "metaDescription": "كل الطلبات من كل المتاجر.",
+  "title": "الطلبات",
+  "subtitle": "كل الطلبات من كل المتاجر",
+  "loading": "جارٍ تحميل الطلبات…",
+  "refundFailed": {
+    "title": "فشل الاسترداد",
+    "seeAll": "عرض الكل ({count})",
+    "stillOwed": "لم يصل هذا المبلغ إلى {customer} بعد",
+    "open": "افتح الطلب"
+  },
+  "allOrders": {
+    "title": "كل الطلبات",
+    "fromStores": {
+      "zero": "من دون متاجر",
+      "one": "من متجر واحد",
+      "two": "من متجرين",
+      "few": "من {count} متاجر",
+      "many": "من {count} متجرًا",
+      "other": "من {count} متجر"
+    },
+    "pickStore": "اختر متجرًا لعرض طلباته فقط"
+  },
+  "filters": {
+    "label": "فلترة الطلبات",
+    "button": "الفلاتر",
+    "store": "المتجر",
+    "status": "حالة الطلب",
+    "payment": "الدفع",
+    "delivery": "التوصيل",
+    "all": "الكل",
+    "noStore": "لا يوجد متجر بهذا الاسم."
+  },
+  "count": {
+    "all": {
+      "zero": "لا طلبات",
+      "one": "طلب واحد",
+      "two": "طلبان",
+      "few": "{count} طلبات",
+      "many": "{count} طلبًا",
+      "other": "{count} طلب"
+    },
+    "filtered": {
+      "zero": "لا طلبات",
+      "one": "{matching} من طلب واحد",
+      "two": "{matching} من طلبين",
+      "few": "{matching} من {count} طلبات",
+      "many": "{matching} من {count} طلبًا",
+      "other": "{matching} من {count} طلب"
+    }
+  },
+  "table": {
+    "caption": "الطلبات من كل المتاجر",
+    "order": "الطلب",
+    "store": "المتجر",
+    "customer": "العميل",
+    "total": "الإجمالي",
+    "orderStatus": "حالة الطلب",
+    "payment": "الدفع",
+    "delivery": "التوصيل",
+    "items": {
+      "zero": "لا قطع",
+      "one": "قطعة واحدة",
+      "two": "قطعتان",
+      "few": "{count} قطع",
+      "many": "{count} قطعة",
+      "other": "{count} قطعة"
+    }
+  },
+  "none": {
+    "title": "لا توجد طلبات بعد",
+    "text": "تظهر الطلبات هنا حالما يشتري متسوّق من أي متجر."
+  },
+  "noMatch": {
+    "text": "لا توجد طلبات تطابق هذه الفلاتر.",
+    "clear": "امسح الفلاتر"
+  },
+  "pagination": {
+    "label": "صفحات الطلبات",
+    "previous": "السابق",
+    "next": "التالي",
+    "status": "عرض {from} إلى {to} من {total}"
+  },
+  "failed": {
+    "title": "تعذّر تحميل الطلبات.",
+    "body": "حاول مرة أخرى.",
+    "tryAgain": "حاول مرة أخرى",
+    "retrying": "جارٍ المحاولة…"
+  }
 }
