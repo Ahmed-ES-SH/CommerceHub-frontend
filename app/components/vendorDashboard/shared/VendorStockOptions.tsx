@@ -1,7 +1,7 @@
 "use client";
 
 import type { Control } from "react-hook-form";
-import VendorStockOptionRow from "@/app/components/vendorDashboard/vendor/products/VendorStockOptionRow";
+import VendorStockOptionRow from "@/app/components/vendorDashboard/shared/VendorStockOptionRow";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import type { StockAdjustValues } from "@/app/lib/dashboard/stockAdjustSchema";
 import { OPTION_COLUMNS } from "@/app/lib/dashboard/stockPanelStyles";
@@ -32,7 +32,7 @@ export default function VendorStockOptions({
   rowErrors: (string | undefined)[];
   disabled: boolean;
 }) {
-  const t = useTranslation("vendorProducts.adjust");
+  const t = useTranslation("stockAdjust");
 
   return (
     <div className="flex flex-col gap-2">

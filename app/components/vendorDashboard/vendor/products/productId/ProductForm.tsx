@@ -6,9 +6,12 @@ import SaveBar from "@/app/components/global/form/SaveBar";
 import PillLink from "@/app/components/global/PillLink";
 import ProductFormBasics from "@/app/components/vendorDashboard/vendor/products/productId/ProductFormBasics";
 import ProductFormOptions from "@/app/components/vendorDashboard/vendor/products/productId/ProductFormOptions";
+import ProductFormPhotos from "@/app/components/vendorDashboard/vendor/products/productId/ProductFormPhotos";
 import ProductFormPreview from "@/app/components/vendorDashboard/vendor/products/productId/ProductFormPreview";
 import ProductFormSuspendedNote from "@/app/components/vendorDashboard/vendor/products/productId/ProductFormSuspendedNote";
+import VendorStockDialog from "@/app/components/vendorDashboard/shared/VendorStockDialog";
 import { formatMessage } from "@/app/helpers/global/formatMessage";
+import { formatPlural } from "@/app/helpers/global/formatPlural";
 import { isolate } from "@/app/helpers/global/isolate";
 import useProductFormErrors from "@/app/hooks/dashboard/useProductFormErrors";
 import useProductFormSave from "@/app/hooks/dashboard/useProductFormSave";
@@ -19,9 +22,10 @@ import type { ProductFormData } from "@/app/helpers/dashboard/getProductFormData
 import { routes } from "@/app/lib/global/routes";
 
 /*
-  The vendor product form (screen V5, build notes 6). Part 1 covers the
-  basics, one version, the status, the preview, saving and the store states;
-  the photos slot sits between Basics and Options for part 3.
+  The vendor product form (screen V5, build notes 6): the basics, the status,
+  the photos, one version or several options, the preview, saving and the
+  store states. The dialogs stand outside the form: Adjust stock is a form of
+  its own.
 */
 export default function ProductForm({
   data,
@@ -40,8 +44,9 @@ export default function ProductForm({
     theme: data.theme,
     categories: data.categories,
     readOnly,
+    scenario,
   });
-  const errors = useProductFormErrors(form.form);
+  const errors = useProductFormErrors(form);
   const save = useProductFormSave({ productForm: form, errors, scenario });
 
   const title = data.mode === "edit" ? t.title.edit : t.title.new;
@@ -49,7 +54,13 @@ export default function ProductForm({
     data.mode === "edit" && data.product
       ? data.product.name
       : formatMessage(t.subtitleNew, { store: isolate(data.store.name) });
-  const status = data.mode === "new" ? t.bar.notSaved : form.dirty ? t.bar.unsaved : t.bar.saved;
+  const { uploadingCount } = form.photos;
+
+  function barStatus(): string {
+    if (uploadingCount > 0) return formatPlural(t.bar.uploading, uploadingCount, locale);
+    if (data.mode === "new") return t.bar.notSaved;
+    return form.dirty ? t.bar.unsaved : t.bar.saved;
+  }
 
   return (
     <>
@@ -90,7 +101,14 @@ export default function ProductForm({
             <div className="lg:col-span-2">
               <ProductFormBasics form={form} errors={errors} />
             </div>
-            <div className="order-2 lg:order-none lg:col-span-3 lg:row-start-2">
+            <div className="order-1 min-w-0 lg:order-none lg:col-span-3 lg:row-start-2">
+              <ProductFormPhotos
+                photos={form.photos}
+                readOnly={form.readOnly}
+                locked={save.saving}
+              />
+            </div>
+            <div className="order-2 lg:order-none lg:col-span-3 lg:row-start-3">
               <ProductFormOptions form={form} errors={errors} />
             </div>
             <div className="order-3 lg:order-none lg:col-span-1 lg:col-start-3 lg:row-start-1">
@@ -101,9 +119,10 @@ export default function ProductForm({
 
         {!readOnly && (
           <SaveBar
-            status={status}
+            status={barStatus()}
             saveLabel={t.bar.save}
             discardLabel={t.bar.cancel}
+            saveDisabled={uploadingCount > 0}
             busy={save.saving}
             busyLabel={t.bar.saving}
             onDiscard={() => form.requestLeave(routes.vendor.products(locale))}
@@ -111,6 +130,7 @@ export default function ProductForm({
         )}
       </form>
       {form.unsavedDialog}
+      <VendorStockDialog adjust={form.stock.adjust} locale={locale} />
     </>
   );
 }

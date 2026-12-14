@@ -1,9 +1,11 @@
+import { optionLabel } from "@/app/helpers/dashboard/productOptionLabel";
 import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { formatMoney } from "@/app/helpers/global/formatMoney";
 import { formatNumber } from "@/app/helpers/global/formatNumber";
 import {
   PRODUCT_DESCRIPTION_MAX,
   PRODUCT_NAME_MAX,
+  PRODUCT_OPTION_TEXT_MAX,
   PRODUCT_PRICE_MAX_CENTS,
   PRODUCT_SKU_MAX,
   PRODUCT_SLUG_MAX,
@@ -32,6 +34,8 @@ export function productFormSchemaMessages(
     categoryRequired: texts.fields.categoryRequired,
     skuRequired: texts.fields.skuRequired,
     skuTooLong: formatMessage(texts.fields.skuTooLong, { max: PRODUCT_SKU_MAX }),
+    skuUsed: (other) =>
+      formatMessage(texts.fields.skuTaken, { product: optionLabel(other, texts) }),
     priceRequired: texts.fields.priceRequired,
     priceTooHigh: formatMessage(texts.fields.priceTooHigh, {
       max: formatMoney(PRODUCT_PRICE_MAX_CENTS, locale),
@@ -46,5 +50,14 @@ export function productFormSchemaMessages(
         price: formatMoney(priceCents, locale),
       }),
     versionRequired: texts.fields.versionRequired,
+    combinationUsed: (attributes) =>
+      formatMessage(texts.options.alreadyListed, { option: optionLabel(attributes, texts) }),
+    kindName: {
+      empty: texts.options.nameRequired,
+      tooLong: formatMessage(texts.options.textTooLong, { max: PRODUCT_OPTION_TEXT_MAX }),
+      characters: texts.options.textCharacters,
+      taken: texts.options.nameTaken,
+    },
+    kindValuesRequired: texts.options.valuesRequired,
   };
 }

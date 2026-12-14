@@ -2,7 +2,7 @@
 
 import { CircleAlert } from "lucide-react";
 import { Controller, type Control } from "react-hook-form";
-import VendorStockStepper from "@/app/components/vendorDashboard/vendor/products/VendorStockStepper";
+import VendorStockStepper from "@/app/components/vendorDashboard/shared/VendorStockStepper";
 import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { formatNumber } from "@/app/helpers/global/formatNumber";
 import { isolate } from "@/app/helpers/global/isolate";
@@ -35,7 +35,7 @@ export default function VendorStockOptionRow({
   error: string | undefined;
   disabled: boolean;
 }) {
-  const t = useTranslation("vendorProducts.adjust");
+  const t = useTranslation("stockAdjust");
   const errorId = `stock-option-${option.id}-error`;
   const units = [
     { key: "inStock", value: option.on_hand },

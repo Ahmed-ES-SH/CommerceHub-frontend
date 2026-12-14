@@ -122,7 +122,7 @@ export default function ProductFormBasics({
         />
         <ProductFormStatusNote
           store={form.store}
-          hasPhoto={(form.product?.images.length ?? 0) > 0}
+          hasPhoto={form.photos.list.length > 0}
         />
       </div>
     </section>

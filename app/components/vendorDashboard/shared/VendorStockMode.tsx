@@ -21,7 +21,7 @@ export default function VendorStockMode({
   onChange: (mode: StockMode) => void;
   disabled: boolean;
 }) {
-  const t = useTranslation("vendorProducts.adjust");
+  const t = useTranslation("stockAdjust");
   const labelId = useId();
   const buttons = useRef<Record<StockMode, HTMLButtonElement | null>>({ add: null, remove: null });
 

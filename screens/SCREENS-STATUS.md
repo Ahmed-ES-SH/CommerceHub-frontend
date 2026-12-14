@@ -1,21 +1,22 @@
 # Screens: finished and waitlist
 
-Checked against the code on 2026-12-13. Update this file in the same commit that lands a page.
+Checked against the code on 2026-12-14. Update this file in the same commit that lands a page.
 
 - **Design** is a folder in `screens/html_screens/`. **Notes** is the number of the file in `screens/docs/build-notes/`.
 - **Finished** means the interface is built in English and Arabic. It runs on mock data: nothing is connected to the API yet.
+- **Built, waiting for review** means the same, but the checks and the owner's look in both languages are still open. After them, move the row to Finished. The check on 2026-12-14 looked for the files, not for every state.
 - **Level** is the suggested delegation level for the interface only (see `AGENTS.md`). Connecting auth, cart, checkout or payments is separate L1 work.
 - Routes are below `/[locale]`. Routes marked * are suggestions, because the PRD only fixes `/vendor` and `/admin`.
 
-| | Finished | Waiting |
-|---|---|---|
-| Website | 4 | 9 |
-| Auth | 3 | 2 |
-| Shopper | 0 | 3 |
-| Vendor dashboard | 0 | 14 |
-| Admin dashboard | 0 | 10 |
-| Emails | 0 | 4 |
-| **Total** | **7** | **42** |
+| | Finished | Built, waiting for review | Not built |
+|---|---|---|---|
+| Website | 4 | 9 | 0 |
+| Auth | 3 | 2 | 0 |
+| Shopper | 0 | 3 | 0 |
+| Vendor dashboard | 0 | 9 | 5 |
+| Admin dashboard | 0 | 2 | 8 |
+| Emails | 0 | 0 | 4 |
+| **Total** | **7** | **25** | **17** |
 
 ## Finished
 
@@ -24,65 +25,66 @@ Checked against the code on 2026-12-13. Update this file in the same commit that
 | Home | `/` | `design-drafts/home-draft-6-high-street.html` | `website/home/` | |
 | Search results | `/search` | None | `website/search/` | |
 | Store directory | `/stores` | None | `website/stores/` | |
-| Storefront | `/s/[storeSlug]` | `copper_kettle_storefront` shows the new sections only | `website/s/storeSlug/` | Four sections are missing, see W2 |
+| Storefront | `/s/[storeSlug]` | `copper_kettle_storefront` shows the new sections only | `website/s/storeSlug/` | New sections are waiting for review, see W2 |
 | Sign in | `/login` | `sign_in` | `auth/login/` | |
 | Forgot password | `/forgot-password` | `forgot_password` | `auth/forgot-password/` | |
-| Verify email | `/verify-email` | `verify_email` | `auth/verify-email/` | Wrong texts, see fix 1 |
+| Verify email | `/verify-email` | `verify_email` | `auth/verify-email/` | |
 
 ### Fixes in finished pages
 
-From `screens/docs/DECISIONS.md`. All four are still open in the code.
+From `screens/docs/DECISIONS.md`. All four are in the code and wait for the owner's look.
 
-1. **Verify email:** the texts say the code activates the account and unlocks bags and store tools. Buying doesn't need a confirmed email, so `formHint`, `metaDescription`, `doneBody` and `steps.start.body` must change in both `auth.json` files.
-2. **Storefront:** turn the `text` section into "Text and image" (do it with W2).
-3. **`textOnColor()`:** make mid-tone store colors slightly darker, so the text reaches 4.5:1.
-4. **Footer:** hide "How it's built" until the case study is public. It links to `/about`, which doesn't exist.
+1. **Verify email:** the texts no longer say that the code activates the account or unlocks anything, in both languages.
+2. **Storefront:** the `text` section is now "Text and image" (`text_image`).
+3. **Store colors:** `storeColors()` in `app/helpers/global/storeColors.ts` darkens mid-tones until the text reaches 4.5:1. It replaces `textOnColor()`.
+4. **Footer:** the "How it's built" link is gone.
+
+## Built, waiting for review
+
+| ID | Page | Route | Design | Notes | Components | Still open |
+|---|---|---|---|---|---|---|
+|  | Register | `/register` | `register` | None | `auth/register/` |  |
+| W1 | Product page | `/s/[storeSlug]/products/[productSlug]` | `product_high_street` | 02 | `website/s/storeSlug/products/productSlug/` |  |
+| C1 | Cart | `/cart` | `cart_high_street` | 01 | `website/cart/` |  |
+| C2 | Checkout | `/checkout/[storeSlug]` | `checkout_high_street` | 03 | `website/checkout/storeSlug/` |  |
+| C3 | Payment result | `/checkout/[storeSlug]/return` | `payment_result_high_street` | 03 | `website/checkout/storeSlug/return/` |  |
+| W4 | Page not found, general error | `not-found.tsx`, `error.tsx` | `page_not_found_high_street` | 15 | `global/errors/` |  |
+| W3 | Store unavailable | `/s/[storeSlug]` when suspended | `store_unavailable_rusty_spoke` | 15 | `website/shared/` |  |
+| W5 | Account menu in the header | Part of `SiteHeader` | `home_signed_in_account_menu` | 16 | `global/AccountMenu.tsx` |  |
+| W2 | Storefront: categories, banner, text and image, FAQ | `/s/[storeSlug]` | `copper_kettle_storefront` | 16 | `website/s/storeSlug/` |  |
+| A1 | Set a new password | `/reset-password` | `auth_set_a_new_password` | 17 | `auth/reset-password/` |  |
+| W6 | Newsletter unsubscribe | `/unsubscribe` | `newsletter_unsubscribe_copper_kettle` | 21 | `website/unsubscribe/` |  |
+| C4 | My orders | `/orders` | `my_orders_mona_hassan` | 18 | `userDashboard/orders/` |  |
+| C5 | Order details | `/orders/[orderNumber]` | `order_details_copper_kettle` | 18 | `userDashboard/orders/orderNumber/` |  |
+| C6 | Account settings | `/account` | `account_settings_mona_hassan` | 17 | `userDashboard/account/` |  |
+| V1, V3 | **Dashboard frame** and Overview | `/vendor` | `vendor_dashboard_overview_full` | 04 | `vendorDashboard/vendor/` | "Your store in numbers" comes later (T068) |
+| V2 | Create store, fix and resend | `/vendor/create-store` | `vendor_create_store` | 08 | `vendorDashboard/vendor/create-store/` |  |
+| V4 | Products list | `/vendor/products` | `vendor_dashboard_products` | 05 | `vendorDashboard/vendor/products/` | "Home page" column and "Nominate" come later (T067) |
+| V5 | Add or edit product | `/vendor/products/new`, `/vendor/products/[productId]` | `vendor_dashboard_add_product` | 06 | `vendorDashboard/vendor/products/productId/` | The API can't take photos before the form is saved (`api-gaps.md`) |
+| V6 | Adjust stock | Panel in `/vendor/products` and in the product form | `vendor_dashboard_adjust_stock` | 05 | `vendorDashboard/shared/` |  |
+| V7 | Orders list | `/vendor/orders` | `vendor_dashboard_orders` | 07 | `vendorDashboard/vendor/orders/` |  |
+| V8 | Order details | `/vendor/orders/[orderNumber]` | `vendor_dashboard_order_details` | 07 | `vendorDashboard/vendor/orders/orderNumber/` |  |
+| V9 | Balance | `/vendor/balance` | `vendor_dashboard_balance` | 09 | `vendorDashboard/vendor/balance/` |  |
+| V10 | Store settings | `/vendor/settings` | `vendor_dashboard_store_settings` | 08 | `vendorDashboard/vendor/settings/` |  |
+| D1, D7 | **Dashboard frame**, demo mode and Alerts | `/admin/alerts` | `admin_dashboard_alerts` | 10 | `adminDashboard/admin/alerts/` | The menu shows four pages that don't exist yet: Orders, Payouts, Users and Categories |
+| D2 | Stores and review queue | `/admin/stores` | `admin_dashboard_stores` | 11 | `adminDashboard/admin/stores/` | Store details (D3) doesn't exist yet, so its links are broken |
 
 ## Waitlist
 
 In build order. P0 is needed for the first release, P1 comes after it.
 
-### 1. Buying journey and website (P0)
+### 1. Vendor dashboard (P0)
 
-| ID | Page | Route | Design | Notes | Level |
-|---|---|---|---|---|---|
-| | Register | `/register` | `register` | None | L2 |
-| W1 | Product page | `/s/[storeSlug]/products/[productSlug]` | `product_high_street` | 02 | L2 |
-| C1 | Cart | `/cart` | `cart_high_street` | 01 | L2 |
-| C2 | Checkout | `/checkout/[storeSlug]` | `checkout_high_street` | 03 | L2 |
-| C3 | Payment result | `/checkout/[storeSlug]/return` | `payment_result_high_street` | 03 | L3 |
-| W4 | Page not found, general error | `not-found.tsx`, `error.tsx` | `page_not_found_high_street` | 15 | L3 |
-| W3 | Store unavailable | `/s/[storeSlug]` when suspended | `store_unavailable_rusty_spoke` | 15 | L3 |
-| W5 | Account menu in the header | Part of `SiteHeader` | `home_signed_in_account_menu` | 16 | L3 |
-| W2 | Storefront: categories, banner, text and image, FAQ | `/s/[storeSlug]` | `copper_kettle_storefront` | 16 | L2 |
-| A1 | Set a new password | `/reset-password` | `auth_set_a_new_password` | 17 | L3 |
+Nothing left. Every page of the first release is built.
 
-### 2. Vendor dashboard (P0)
+### 2. Admin dashboard (P0)
 
-Build the frame first. Every other vendor page depends on its navigation, store status banners and status badges.
-
-| ID | Page | Route | Design | Notes | Level |
-|---|---|---|---|---|---|
-| V1, V3 | **Dashboard frame** and Overview | `/vendor` | `vendor_dashboard_overview_full` | 04 | L2 |
-| V2 | Create store, fix and resend | `/vendor/create-store`* | `vendor_create_store` | 08 | L2 |
-| V4 | Products list | `/vendor/products`* | `vendor_dashboard_products` | 05 | L3 |
-| V6 | Adjust stock | Dialog or page under products* | `vendor_dashboard_adjust_stock` | 05 | L3 |
-| V5 | Add or edit product | `/vendor/products/new`* | `vendor_dashboard_add_product` | 06 | L2 |
-| V7 | Orders list | `/vendor/orders`* | `vendor_dashboard_orders` | 07 | L3 |
-| V8 | Order details | `/vendor/orders/[orderNumber]`* | `vendor_dashboard_order_details` | 07 | L2 |
-| V9 | Balance | `/vendor/balance`* | `vendor_dashboard_balance` | 09 | L3 |
-| V10 | Store settings | `/vendor/settings`* | `vendor_dashboard_store_settings` | 08 | L2 |
-
-### 3. Admin dashboard (P0)
-
-Build the frame first here too. Reuse the vendor frame and badges through `app/components/global/`.
+The frame is built. Turn a page's switch in `app/lib/dashboard/adminNav.ts` on only when the page exists: Orders, Payouts, Users and Categories are already on.
 
 **2026-12-14:** all eight rows below are built on sample data and reviewed by L0. They stay here until the owner has looked at them in `/en` and `/ar`.
 
 | ID | Page | Route | Design | Notes | Level |
 |---|---|---|---|---|---|
-| D1, D7 | **Dashboard frame**, demo mode and Alerts | `/admin/alerts`* | `admin_dashboard_alerts` | 10 | L2 |
-| D2 | Stores and review queue | `/admin/stores`* | `admin_dashboard_stores` | 11 | L3 |
 | D3 | Store details and review | `/admin/stores/[storeId]`* | `admin_dashboard_store_details` | 11 | L2 |
 | D5 | Orders list | `/admin/orders`* | `admin_dashboard_orders` | 12 | L3 |
 | D6 | Order details | `/admin/orders/[orderNumber]`* | `admin_dashboard_order_details` | 12 | L2 |
@@ -90,14 +92,10 @@ Build the frame first here too. Reuse the vendor frame and badges through `app/c
 | D9 | Users list | `/admin/users`* | `admin_dashboard_users` | 13 | L3 |
 | D4 | Categories | `/admin/categories`* | `admin_dashboard_categories` | 14 | L2 |
 
-### 4. After the first release (P1)
+### 3. After the first release (P1)
 
 | ID | Page | Route | Design | Notes | Level |
 |---|---|---|---|---|---|
-| C4 | My orders | `/orders`* | `my_orders_mona_hassan` | 18 | L3 |
-| C5 | Order details | `/orders/[orderNumber]`* | `order_details_copper_kettle` | 18 | L2 |
-| C6 | Account settings | `/account`* | `account_settings_mona_hassan` | 17 | L2 |
-| W6 | Newsletter unsubscribe | `/unsubscribe`* | `newsletter_unsubscribe_copper_kettle` | 21 | L3 |
 | V11 | Landing page builder | `/vendor/landing-page`* | `vendor_dashboard_landing_page` | 19 | L2 |
 | V12 | Store theme | `/vendor/theme`* | `vendor_dashboard_store_theme` | 19 | L2 |
 | V13 | Coupons list | `/vendor/coupons`* | `vendor_dashboard_coupons` | 20 | L3 |
@@ -106,7 +104,7 @@ Build the frame first here too. Reuse the vendor frame and badges through `app/c
 | D10 | Featured products | `/admin/featured`* | `admin_dashboard_featured_products` | 14 | L2 |
 | D11 | Overview | `/admin` | `admin_dashboard_overview` | 22 | L3 |
 
-### 5. Emails (P1)
+### 4. Emails (P1)
 
 Sent from a queued job, so these are templates for the backend, not pages in `app/`.
 

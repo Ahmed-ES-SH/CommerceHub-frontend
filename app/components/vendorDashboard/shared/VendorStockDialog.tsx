@@ -1,9 +1,9 @@
 "use client";
 
 import ConfirmDialog from "@/app/components/global/ConfirmDialog";
-import VendorProductThumb from "@/app/components/vendorDashboard/vendor/products/VendorProductThumb";
-import VendorStockForm from "@/app/components/vendorDashboard/vendor/products/VendorStockForm";
-import VendorStockPanel from "@/app/components/vendorDashboard/vendor/products/VendorStockPanel";
+import VendorProductThumb from "@/app/components/vendorDashboard/shared/VendorProductThumb";
+import VendorStockForm from "@/app/components/vendorDashboard/shared/VendorStockForm";
+import VendorStockPanel from "@/app/components/vendorDashboard/shared/VendorStockPanel";
 import { formatPlural } from "@/app/helpers/global/formatPlural";
 import { richMessage } from "@/app/helpers/global/richMessage";
 import type { useVendorStockAdjust } from "@/app/hooks/dashboard/useVendorStockAdjust";
@@ -25,8 +25,7 @@ export default function VendorStockDialog({
   adjust: Adjust;
   locale: Locale;
 }) {
-  const t = useTranslation("vendorProducts.adjust");
-  const optionsCount = useTranslation("vendorProducts.optionsCount");
+  const t = useTranslation("stockAdjust");
   const unsaved = useTranslation("common.unsaved");
   const { panel, busy, typed, leaveOpen, setLeaveOpen, requestClose, leave } = adjust;
   // Reloading the page or following a link with numbers typed asks first too.
@@ -58,7 +57,7 @@ export default function VendorStockDialog({
                       title: <bdi>{only.title}</bdi>,
                       sku: <bdi dir="ltr">{only.sku}</bdi>,
                     })
-                  : formatPlural(optionsCount, options.length, locale)}
+                  : formatPlural(t.optionsCount, options.length, locale)}
               </p>
             </div>
           </div>

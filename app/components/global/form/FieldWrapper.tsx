@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import FieldError from "@/app/components/global/form/FieldError";
+import { cn } from "@/app/lib/global/utils";
 
 export const FIELD_CONTROL_CLASS =
   "w-full rounded-[10px] border-[1.5px] border-dusk-ink bg-canvas-white px-3.5 text-base text-night-ink transition-colors duration-150 focus-visible:border-awning-cobalt aria-invalid:border-error-brick aria-invalid:border-2 disabled:cursor-not-allowed disabled:opacity-50";
@@ -13,6 +14,7 @@ export type FieldControlA11yProps = {
 export type FieldWrapperProps = {
   id: string;
   label: ReactNode;
+  labelClassName?: string;
   error?: ReactNode;
   hint?: ReactNode;
   labelAction?: ReactNode;
@@ -28,6 +30,7 @@ export type FieldWrapperProps = {
 export default function FieldWrapper({
   id,
   label,
+  labelClassName,
   error,
   hint,
   labelAction,
@@ -42,7 +45,10 @@ export default function FieldWrapper({
 
   return (
     <div className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-4 gap-y-2">
-      <label htmlFor={id} className="col-start-1 row-start-1 min-h-6 text-[0.9rem] font-semibold">
+      <label
+        htmlFor={id}
+        className={cn("col-start-1 row-start-1 min-h-6 text-[0.9rem] font-semibold", labelClassName)}
+      >
         {label}
       </label>
       {children({

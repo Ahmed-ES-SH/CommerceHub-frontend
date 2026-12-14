@@ -20,7 +20,7 @@ export default function VendorStockResultLine({
   locale: Locale;
   divided?: boolean;
 }) {
-  const t = useTranslation("vendorProducts.adjust");
+  const t = useTranslation("stockAdjust");
 
   return (
     <div

@@ -1,6 +1,6 @@
 "use client";
 
-import VendorStockResultLine from "@/app/components/vendorDashboard/vendor/products/VendorStockResultLine";
+import VendorStockResultLine from "@/app/components/vendorDashboard/shared/VendorStockResultLine";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import { stockAfter } from "@/app/lib/dashboard/stockAdjustSchema";
 import type { VendorStockOption } from "@/app/lib/dashboard/vendorTypes";
@@ -22,7 +22,7 @@ export default function VendorStockResult({
   options: VendorStockOption[];
   deltas: number[];
 }) {
-  const t = useTranslation("vendorProducts.adjust");
+  const t = useTranslation("stockAdjust");
   const afters = options.map((option, index) => stockAfter(option, deltas[index] ?? 0));
 
   return (

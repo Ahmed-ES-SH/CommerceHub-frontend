@@ -40,6 +40,8 @@ export type Messages = {
   createStore: typeof import("@/app/translations/en/createStore.json");
   vendorProducts: typeof import("@/app/translations/en/vendorProducts.json");
   productForm: typeof import("@/app/translations/en/productForm.json");
+  // Adjust stock, on the products page and in the product form
+  stockAdjust: typeof import("@/app/translations/en/stockAdjust.json");
   vendorOrders: typeof import("@/app/translations/en/vendorOrders.json");
   vendorBalance: typeof import("@/app/translations/en/vendorBalance.json");
   storeSettings: typeof import("@/app/translations/en/storeSettings.json");

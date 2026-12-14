@@ -13,6 +13,7 @@ type NativeInputProps = Omit<ComponentProps<"input">, "id" | "type" | "value" | 
 export type MoneyFieldProps = NativeInputProps & {
   id: string;
   label: ReactNode;
+  labelClassName?: string;
   value?: number | null;
   onValueChange?: (cents: number | null) => void;
   /** Sends NaN, not null, for text that is no amount, so an optional field can refuse it. */
@@ -25,6 +26,7 @@ export type MoneyFieldProps = NativeInputProps & {
 export default function MoneyField({
   id,
   label,
+  labelClassName,
   value,
   onValueChange,
   reportUnreadable = false,
@@ -50,6 +52,7 @@ export default function MoneyField({
     <FieldWrapper
       id={id}
       label={label}
+      labelClassName={labelClassName}
       error={error}
       hint={hint}
       labelAction={labelAction}
