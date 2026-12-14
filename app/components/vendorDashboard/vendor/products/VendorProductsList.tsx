@@ -6,7 +6,7 @@ import VendorProductPrice from "@/app/components/vendorDashboard/vendor/products
 import VendorProductRowMenu from "@/app/components/vendorDashboard/vendor/products/VendorProductRowMenu";
 import VendorProductStatus from "@/app/components/vendorDashboard/vendor/products/VendorProductStatus";
 import VendorProductStock from "@/app/components/vendorDashboard/vendor/products/VendorProductStock";
-import VendorProductThumb from "@/app/components/vendorDashboard/vendor/products/VendorProductThumb";
+import VendorProductThumb from "@/app/components/vendorDashboard/shared/VendorProductThumb";
 import type { VendorProductRowsProps } from "@/app/components/vendorDashboard/vendor/products/VendorProductsTable";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import { routes } from "@/app/lib/global/routes";

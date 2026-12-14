@@ -6,7 +6,7 @@ import VendorProductPrice from "@/app/components/vendorDashboard/vendor/products
 import VendorProductRowMenu from "@/app/components/vendorDashboard/vendor/products/VendorProductRowMenu";
 import VendorProductStatus from "@/app/components/vendorDashboard/vendor/products/VendorProductStatus";
 import VendorProductStock from "@/app/components/vendorDashboard/vendor/products/VendorProductStock";
-import VendorProductThumb from "@/app/components/vendorDashboard/vendor/products/VendorProductThumb";
+import VendorProductThumb from "@/app/components/vendorDashboard/shared/VendorProductThumb";
 import { formatPlural } from "@/app/helpers/global/formatPlural";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import type { VendorProductSummary } from "@/app/lib/dashboard/vendorTypes";
@@ -46,6 +46,7 @@ export default function VendorProductsTable({
   onAdjust,
 }: VendorProductRowsProps) {
   const t = useTranslation("vendorProducts");
+  const optionsCount = useTranslation("stockAdjust.optionsCount");
 
   return (
     <div className="hidden lg:block">
@@ -88,7 +89,7 @@ export default function VendorProductsTable({
                     </Link>
                     <p className="line-clamp-1 text-[0.88rem] text-dusk-ink">
                       {product.options.length > 1 ? (
-                        formatPlural(t.optionsCount, product.options.length, locale)
+                        formatPlural(optionsCount, product.options.length, locale)
                       ) : (
                         <bdi>{product.description}</bdi>
                       )}

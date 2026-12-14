@@ -2,9 +2,9 @@
 
 import { CircleAlert } from "lucide-react";
 import { Controller, type Control } from "react-hook-form";
-import VendorStockMode from "@/app/components/vendorDashboard/vendor/products/VendorStockMode";
-import VendorStockNumbers from "@/app/components/vendorDashboard/vendor/products/VendorStockNumbers";
-import VendorStockStepper from "@/app/components/vendorDashboard/vendor/products/VendorStockStepper";
+import VendorStockMode from "@/app/components/vendorDashboard/shared/VendorStockMode";
+import VendorStockNumbers from "@/app/components/vendorDashboard/shared/VendorStockNumbers";
+import VendorStockStepper from "@/app/components/vendorDashboard/shared/VendorStockStepper";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import type { StockAdjustValues } from "@/app/lib/dashboard/stockAdjustSchema";
 import type { VendorStockOption } from "@/app/lib/dashboard/vendorTypes";
@@ -31,7 +31,7 @@ export default function VendorStockSingle({
   error: string | undefined;
   disabled: boolean;
 }) {
-  const t = useTranslation("vendorProducts.adjust");
+  const t = useTranslation("stockAdjust");
 
   return (
     <>

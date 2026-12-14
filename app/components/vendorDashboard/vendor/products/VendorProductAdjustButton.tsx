@@ -21,7 +21,7 @@ export default function VendorProductAdjustButton({
   readOnly: boolean;
   onAdjust: (product: VendorProductSummary) => void;
 }) {
-  const t = useTranslation("vendorProducts.adjust");
+  const t = useTranslation("stockAdjust");
   // No option on the shelf means no units to count.
   if (product.status === "archived" || product.options.length === 0) return null;
   const label = formatMessage(t.buttonLabel, { name: isolate(product.name) });

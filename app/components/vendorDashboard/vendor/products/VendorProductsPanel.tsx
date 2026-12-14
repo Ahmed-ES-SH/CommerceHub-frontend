@@ -9,7 +9,7 @@ import VendorProductsList from "@/app/components/vendorDashboard/vendor/products
 import VendorProductsSearch from "@/app/components/vendorDashboard/vendor/products/VendorProductsSearch";
 import VendorProductsTable from "@/app/components/vendorDashboard/vendor/products/VendorProductsTable";
 import VendorShelfNumbers from "@/app/components/vendorDashboard/vendor/products/VendorShelfNumbers";
-import VendorStockDialog from "@/app/components/vendorDashboard/vendor/products/VendorStockDialog";
+import VendorStockDialog from "@/app/components/vendorDashboard/shared/VendorStockDialog";
 import type { VendorProductList } from "@/app/helpers/dashboard/getVendorProducts";
 import {
   applyProductChanges,
