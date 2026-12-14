@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import FreshVisit from "@/app/components/global/FreshVisit";
 import ProductForm from "@/app/components/vendorDashboard/vendor/products/productId/ProductForm";
 import ProductFormFailure from "@/app/components/vendorDashboard/vendor/products/productId/ProductFormFailure";
 import { getProductFormData } from "@/app/helpers/dashboard/getProductFormData";
@@ -29,5 +30,9 @@ export default async function ProductFormScreen({
     return <ProductFormFailure />;
   }
 
-  return <ProductForm data={outcome.data} scenario={getMockScenario(params)} />;
+  return (
+    <FreshVisit>
+      <ProductForm data={outcome.data} scenario={getMockScenario(params)} />
+    </FreshVisit>
+  );
 }

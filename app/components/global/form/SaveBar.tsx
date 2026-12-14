@@ -1,11 +1,11 @@
 import type { ReactNode } from "react";
 import PillButton from "@/app/components/global/PillButton";
 
+/** Sits inside its form: the save button submits it, so Enter saves too. */
 type SaveBarProps = {
   status: ReactNode;
   saveLabel: string;
   discardLabel: string;
-  onSave: () => void;
   onDiscard: () => void;
   busy?: boolean;
   busyLabel?: string;
@@ -16,7 +16,6 @@ export default function SaveBar({
   status,
   saveLabel,
   discardLabel,
-  onSave,
   onDiscard,
   busy = false,
   busyLabel,
@@ -38,8 +37,7 @@ export default function SaveBar({
           {discardLabel}
         </PillButton>
         <PillButton
-          type="button"
-          onClick={onSave}
+          type="submit"
           disabled={busy || saveDisabled}
           aria-busy={busy || undefined}
           variant="accent"

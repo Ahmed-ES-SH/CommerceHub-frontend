@@ -1,5 +1,8 @@
 {
-  "metaTitle": "تفاصيل المنتج — CommerceHub",
+  "metaTitle": {
+    "new": "أضِف منتجًا — CommerceHub",
+    "edit": "عدّل المنتج — CommerceHub"
+  },
   "metaDescription": "أضف منتجًا أو عدّله.",
   "title": {
     "new": "أضِف منتجًا",
@@ -23,20 +26,25 @@
     "addressTooLong": "استخدم عنوانًا لا يزيد على {max} حرفًا.",
     "addressTaken": "منتج آخر يستخدم هذا العنوان. جرّب {suggestion}.",
     "description": "الوصف",
+    "descriptionTooLong": "استخدم وصفًا لا يزيد على {max} حرف.",
     "category": "الفئة",
     "categoryPlaceholder": "اختر فئة",
     "categoryRequired": "اختر فئة.",
     "status": "الحالة",
     "sku": "رمز المنتج (SKU)",
     "skuRequired": "أدخل رمز المنتج (SKU) لهذا الخيار.",
+    "skuTooLong": "استخدم رمزًا لا يزيد على {max} حرفًا.",
     "skuTaken": "{product} يستخدم هذا الرمز. كل خيار يحتاج رمزًا خاصًا به.",
     "price": "السعر",
     "priceRequired": "أدخل سعرًا.",
+    "priceTooHigh": "أدخل {max} أو أقل.",
     "exclTax": "غير شامل الضريبة",
     "oldPrice": "السعر القديم (اختياري)",
     "oldPriceNotHigher": "يجب أن يكون السعر القديم أعلى من {price}.",
+    "oldPriceUnreadable": "اكتب السعر القديم بالأرقام 0-9، مثل 45.00، أو اتركه فارغًا.",
     "inStock": "في المخزون",
     "stockWhole": "أدخل عددًا صحيحًا، 0 أو أكثر.",
+    "stockTooHigh": "أدخل {max} أو أقل.",
     "versionRequired": "أبقِ خيارًا واحدًا على الأقل.",
     "priceNote": "الأسعار قبل الضريبة. يظهر السعر القديم مشطوبًا، ويجب أن يكون أعلى من السعر."
   },

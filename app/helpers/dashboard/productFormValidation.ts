@@ -1,17 +1,17 @@
 import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { formatMoney } from "@/app/helpers/global/formatMoney";
+import { formatNumber } from "@/app/helpers/global/formatNumber";
 import {
+  PRODUCT_DESCRIPTION_MAX,
   PRODUCT_NAME_MAX,
+  PRODUCT_PRICE_MAX_CENTS,
+  PRODUCT_SKU_MAX,
+  PRODUCT_SLUG_MAX,
+  PRODUCT_STOCK_MAX,
   type ProductFormSchemaMessages,
 } from "@/app/lib/dashboard/productFormSchema";
-import { STORE_SLUG_MAX } from "@/app/lib/dashboard/createStoreSchema";
 import type { Locale } from "@/app/lib/global/locales";
 import type { Messages } from "@/app/lib/global/translations";
-
-/*
-  The checks of the product form: the words the schema uses and the message
-  of every field that is wrong.
-*/
 
 export type ProductFormTexts = Messages["productForm"];
 
@@ -25,11 +25,22 @@ export function productFormSchemaMessages(
     nameTooLong: formatMessage(texts.fields.nameTooLong, { max: PRODUCT_NAME_MAX }),
     slugRequired: texts.fields.addressRequired,
     slugPattern: texts.fields.addressPattern,
-    slugTooLong: formatMessage(texts.fields.addressTooLong, { max: STORE_SLUG_MAX }),
+    slugTooLong: formatMessage(texts.fields.addressTooLong, { max: PRODUCT_SLUG_MAX }),
+    descriptionTooLong: formatMessage(texts.fields.descriptionTooLong, {
+      max: PRODUCT_DESCRIPTION_MAX,
+    }),
     categoryRequired: texts.fields.categoryRequired,
     skuRequired: texts.fields.skuRequired,
+    skuTooLong: formatMessage(texts.fields.skuTooLong, { max: PRODUCT_SKU_MAX }),
     priceRequired: texts.fields.priceRequired,
+    priceTooHigh: formatMessage(texts.fields.priceTooHigh, {
+      max: formatMoney(PRODUCT_PRICE_MAX_CENTS, locale),
+    }),
+    oldPriceUnreadable: texts.fields.oldPriceUnreadable,
     stockWhole: texts.fields.stockWhole,
+    stockTooHigh: formatMessage(texts.fields.stockTooHigh, {
+      max: formatNumber(PRODUCT_STOCK_MAX, locale),
+    }),
     compareAtNotHigher: (priceCents) =>
       formatMessage(texts.fields.oldPriceNotHigher, {
         price: formatMoney(priceCents, locale),

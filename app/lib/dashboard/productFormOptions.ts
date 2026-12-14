@@ -1,9 +1,8 @@
 import type { ProductIconName } from "@/app/lib/global/productIcons";
 
 /*
-  The fixed choices of the product form (build notes 6): the status cards,
-  the icon a category falls back to when the product has no photo, and the
-  limits the sample save honours.
+  The fixed choices of the product form (build notes 6): the status cards
+  and the icon a category falls back to when the product has no photo.
 */
 
 /** A new product may be active or a draft; only a saved one may be archived. */

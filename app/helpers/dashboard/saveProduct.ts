@@ -12,7 +12,8 @@ export type SaveProductVersionInput = {
   sku: string;
   priceCents: number | null;
   compareAtPriceCents: number | null;
-  onHand: number;
+  /** Only for a new option: a saved one changes through Adjust stock. */
+  onHand?: number;
 };
 
 export type SaveProductInput = {
@@ -51,11 +52,12 @@ function nextFreeSlug(slug: string): string {
 }
 
 /*
-  SWAP POINT for the BFF: replace the body with a POST to
-  /api/vendor/products, or a PATCH to /api/vendor/products/{id}, which sends
-  every version in `versions` (so a saved product keeps all its options) and
-  answers with the saved product or one of the codes below. The states are
-  opened with "?mock=addressTaken", "?mock=skuTaken" and "?mock=saveFailed".
+  SWAP POINT for the BFF: a new product is one POST to /api/vendor/products
+  with its versions. A saved one is a PATCH to /api/vendor/products/{id} for
+  the details, then a PATCH to .../variants/{variantId} for each version in
+  `versions`. When one call fails, answer with its code: saving again repeats the
+  same values, so a half-finished save is completed by the next one. The
+  states are opened with "?mock=addressTaken", "?mock=skuTaken" and "?mock=saveFailed".
 */
 export async function saveProduct(input: SaveProductInput): Promise<SaveProductResult> {
   await new Promise((resolve) => setTimeout(resolve, SAVE_LATENCY_MS));

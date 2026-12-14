@@ -14,7 +14,10 @@ import {
   productEditStatusChoices,
   productStatusChoices,
 } from "@/app/lib/dashboard/productFormOptions";
-import { PRODUCT_NAME_MAX } from "@/app/lib/dashboard/productFormSchema";
+import {
+  PRODUCT_DESCRIPTION_MAX,
+  PRODUCT_NAME_MAX,
+} from "@/app/lib/dashboard/productFormSchema";
 import type { VendorProductStatus } from "@/app/lib/dashboard/vendorTypes";
 import { cn } from "@/app/lib/global/utils";
 
@@ -78,6 +81,7 @@ export default function ProductFormBasics({
             {...controlProps}
             rows={3}
             dir="auto"
+            maxLength={PRODUCT_DESCRIPTION_MAX}
             value={form.description}
             readOnly={form.readOnly}
             onChange={(event) => form.changeDescription(event.target.value)}

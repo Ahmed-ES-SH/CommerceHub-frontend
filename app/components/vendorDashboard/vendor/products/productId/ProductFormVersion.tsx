@@ -7,6 +7,7 @@ import { useLocale } from "@/app/hooks/global/useLocale";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import type { ProductFormErrors } from "@/app/hooks/dashboard/useProductFormErrors";
 import type { ProductFormState } from "@/app/hooks/dashboard/useProductForm";
+import { PRODUCT_SKU_MAX } from "@/app/lib/dashboard/productFormSchema";
 
 /*
   One version's four fields (build notes 6): SKU, price, old price and stock.
@@ -38,6 +39,7 @@ export default function ProductFormVersion({
         dir="ltr"
         autoComplete="off"
         spellCheck={false}
+        maxLength={PRODUCT_SKU_MAX}
         value={version.sku}
         readOnly={form.readOnly}
         onChange={(event) => form.setVersionSku(index, event.target.value)}
@@ -60,6 +62,7 @@ export default function ProductFormVersion({
         hint={t.fields.exclTax}
         value={version.compareAtPriceCents}
         readOnly={form.readOnly}
+        reportUnreadable
         onValueChange={(cents) => form.setVersionCompareAt(index, cents)}
       />
 

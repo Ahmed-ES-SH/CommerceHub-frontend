@@ -59,8 +59,22 @@ export function useProductForm(seed: ProductFormSeed) {
   const categoryId = useWatch({ control: form.control, name: "categoryId" });
   const status = useWatch({ control: form.control, name: "status" });
   const versions = useWatch({ control: form.control, name: "versions" });
-  const slugTouched = useRef(false);
+  // A saved product's address is already shared, so a new name never moves it.
+  const slugTouched = useRef(seed.mode === "edit");
   const dirty = form.formState.isDirty;
+
+  /*
+    The Back button brings this page back as it was left (FreshVisit). So a
+    saved new product leaves an empty form, never one that saves it twice,
+    and a saved edit starts again from what was saved.
+  */
+  const startAgain = useCallback(
+    (saved: ProductFormValues) => {
+      slugTouched.current = seed.mode === "edit";
+      form.reset(seed.mode === "edit" ? saved : defaults);
+    },
+    [form, defaults, seed.mode],
+  );
 
   const typedName = (name ?? "").trim();
   const { dialog: unsavedDialog, requestLeave } = useUnsavedChanges(dirty, {
@@ -74,7 +88,13 @@ export function useProductForm(seed: ProductFormSeed) {
     (value: string) => {
       form.setValue("name", value, fieldOptions);
       if (slugTouched.current) return;
-      form.setValue("slug", suggestStoreSlug(value), fieldOptions);
+      const suggested = suggestStoreSlug(value);
+      // The seller never touched this field, so an empty suggestion is no error yet.
+      form.setValue("slug", suggested, {
+        shouldDirty: true,
+        shouldValidate: suggested !== "",
+      });
+      if (suggested === "") form.clearErrors("slug");
     },
     [form],
   );
@@ -112,6 +132,8 @@ export function useProductForm(seed: ProductFormSeed) {
   const setVersionPrice = useCallback(
     (index: number, cents: number | null) => {
       form.setValue(`versions.${index}.priceCents`, cents, fieldOptions);
+      // The old price is checked against the price, so its message follows too.
+      void form.trigger(`versions.${index}.compareAtPriceCents`);
     },
     [form],
   );
@@ -147,6 +169,7 @@ export function useProductForm(seed: ProductFormSeed) {
     dirty,
     unsavedDialog,
     requestLeave,
+    startAgain,
     changeName,
     changeSlug,
     changeDescription,
