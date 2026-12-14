@@ -1,17 +1,22 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useCallback, useMemo, useRef } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
+import { productFormDefaults } from "@/app/helpers/dashboard/productFormDefaults";
 import { productFormSchemaMessages } from "@/app/helpers/dashboard/productFormValidation";
 import { suggestStoreSlug } from "@/app/helpers/dashboard/storeSlug";
 import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { isolate } from "@/app/helpers/global/isolate";
+import useProductFormOptions from "@/app/hooks/dashboard/useProductFormOptions";
+import useProductFormPhotos from "@/app/hooks/dashboard/useProductFormPhotos";
+import useProductFormRows from "@/app/hooks/dashboard/useProductFormRows";
+import useProductFormStock from "@/app/hooks/dashboard/useProductFormStock";
+import useProductFormVersions from "@/app/hooks/dashboard/useProductFormVersions";
 import { useLocale } from "@/app/hooks/global/useLocale";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import useUnsavedChanges from "@/app/hooks/global/useUnsavedChanges";
 import {
-  productFormDefaults,
   productFormSchema,
   type ProductFormValues,
 } from "@/app/lib/dashboard/productFormSchema";
@@ -30,6 +35,8 @@ export type ProductFormSeed = {
   theme: StoreTheme;
   categories: ProductCategoryOption[];
   readOnly: boolean;
+  /** The development state switch (app/helpers/global/getMockScenario.ts). */
+  scenario: string;
 };
 
 const fieldOptions = { shouldDirty: true, shouldValidate: true };
@@ -37,7 +44,8 @@ const fieldOptions = { shouldDirty: true, shouldValidate: true };
 /*
   The product form's state (build notes 6): the schema in the page's words,
   the values it starts from, the address that follows the name until the
-  seller types one, and the warning before leaving with changes.
+  seller types one, the photos, the options and their stock, and the warning
+  before leaving with changes.
 */
 export function useProductForm(seed: ProductFormSeed) {
   const locale = useLocale();
@@ -58,7 +66,25 @@ export function useProductForm(seed: ProductFormSeed) {
   const description = useWatch({ control: form.control, name: "description" });
   const categoryId = useWatch({ control: form.control, name: "categoryId" });
   const status = useWatch({ control: form.control, name: "status" });
-  const versions = useWatch({ control: form.control, name: "versions" });
+  // What was last saved: the options go back to it when they are archived.
+  const [baseline, setBaseline] = useState(defaults);
+  const versionFields = useProductFormVersions(form);
+  const options = useProductFormOptions(form, baseline);
+  const { clearNotice } = options;
+  const rows = useProductFormRows();
+  const photos = useProductFormPhotos({
+    form,
+    productId: seed.product?.id,
+    scenario: seed.scenario,
+    focus: rows.focus,
+  });
+  const { startAgain: startPhotosAgain } = photos;
+  const stock = useProductFormStock({
+    product: seed.product,
+    name,
+    photoUrl: photos.list[0]?.url,
+    scenario: seed.scenario,
+  });
   // A saved product's address is already shared, so a new name never moves it.
   const slugTouched = useRef(seed.mode === "edit");
   const dirty = form.formState.isDirty;
@@ -70,10 +96,14 @@ export function useProductForm(seed: ProductFormSeed) {
   */
   const startAgain = useCallback(
     (saved: ProductFormValues) => {
+      const start = seed.mode === "edit" ? saved : defaults;
       slugTouched.current = seed.mode === "edit";
-      form.reset(seed.mode === "edit" ? saved : defaults);
+      setBaseline(start);
+      clearNotice();
+      form.reset(start);
+      startPhotosAgain(start.photos);
     },
-    [form, defaults, seed.mode],
+    [form, defaults, seed.mode, clearNotice, startPhotosAgain],
   );
 
   const typedName = (name ?? "").trim();
@@ -122,36 +152,6 @@ export function useProductForm(seed: ProductFormSeed) {
     [form],
   );
 
-  const setVersionSku = useCallback(
-    (index: number, value: string) => {
-      form.setValue(`versions.${index}.sku`, value, fieldOptions);
-    },
-    [form],
-  );
-
-  const setVersionPrice = useCallback(
-    (index: number, cents: number | null) => {
-      form.setValue(`versions.${index}.priceCents`, cents, fieldOptions);
-      // The old price is checked against the price, so its message follows too.
-      void form.trigger(`versions.${index}.compareAtPriceCents`);
-    },
-    [form],
-  );
-
-  const setVersionCompareAt = useCallback(
-    (index: number, cents: number | null) => {
-      form.setValue(`versions.${index}.compareAtPriceCents`, cents, fieldOptions);
-    },
-    [form],
-  );
-
-  const setVersionStock = useCallback(
-    (index: number, value: number) => {
-      form.setValue(`versions.${index}.onHand`, value, fieldOptions);
-    },
-    [form],
-  );
-
   return {
     form,
     mode: seed.mode,
@@ -165,7 +165,10 @@ export function useProductForm(seed: ProductFormSeed) {
     description,
     categoryId,
     status,
-    versions,
+    photos,
+    options,
+    stock,
+    rows,
     dirty,
     unsavedDialog,
     requestLeave,
@@ -175,10 +178,7 @@ export function useProductForm(seed: ProductFormSeed) {
     changeDescription,
     changeCategory,
     changeStatus,
-    setVersionSku,
-    setVersionPrice,
-    setVersionCompareAt,
-    setVersionStock,
+    ...versionFields,
   };
 }
 
