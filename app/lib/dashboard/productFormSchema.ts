@@ -23,6 +23,7 @@ export type ProductFormSchemaMessages = {
   categoryRequired: string;
   skuRequired: string;
   priceRequired: string;
+  oldPriceUnreadable: string;
   stockWhole: string;
   /** The price is written in the page's money format. */
   compareAtNotHigher: (priceCents: number) => string;
@@ -42,11 +43,14 @@ const versionSchema = (messages: ProductFormSchemaMessages) =>
             context.addIssue({ code: "custom", message: messages.priceRequired });
           }
         }),
-      compareAtPriceCents: z.number().nullable(),
+      compareAtPriceCents: z.number({ error: messages.oldPriceUnreadable }).nullable(),
+      // An empty field is NaN. It is refused by the rule, not by the type, because
+      // a wrong type would skip the old price check below.
       onHand: z
-        .number({ error: messages.stockWhole })
-        .int({ error: messages.stockWhole })
-        .min(0, { error: messages.stockWhole }),
+        .union([z.number(), z.nan()], { error: messages.stockWhole })
+        .refine((value) => Number.isSafeInteger(value) && value >= 0, {
+          error: messages.stockWhole,
+        }),
     })
     .superRefine((version, context) => {
       if (version.compareAtPriceCents === null || version.priceCents === null) return;

@@ -35,6 +35,7 @@
     "exclTax": "excl. tax",
     "oldPrice": "Old price (optional)",
     "oldPriceNotHigher": "The old price must be higher than {price}.",
+    "oldPriceUnreadable": "Write the old price in digits 0-9, such as 45.00, or leave it empty.",
     "inStock": "In stock",
     "stockWhole": "Enter a whole number, 0 or more.",
     "versionRequired": "Keep at least one option.",

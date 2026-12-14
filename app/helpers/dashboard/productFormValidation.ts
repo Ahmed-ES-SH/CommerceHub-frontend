@@ -29,6 +29,7 @@ export function productFormSchemaMessages(
     categoryRequired: texts.fields.categoryRequired,
     skuRequired: texts.fields.skuRequired,
     priceRequired: texts.fields.priceRequired,
+    oldPriceUnreadable: texts.fields.oldPriceUnreadable,
     stockWhole: texts.fields.stockWhole,
     compareAtNotHigher: (priceCents) =>
       formatMessage(texts.fields.oldPriceNotHigher, {

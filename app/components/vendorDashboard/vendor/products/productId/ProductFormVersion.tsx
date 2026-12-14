@@ -60,6 +60,7 @@ export default function ProductFormVersion({
         hint={t.fields.exclTax}
         value={version.compareAtPriceCents}
         readOnly={form.readOnly}
+        reportUnreadable
         onValueChange={(cents) => form.setVersionCompareAt(index, cents)}
       />
 

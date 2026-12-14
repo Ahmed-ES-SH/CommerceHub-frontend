@@ -15,6 +15,8 @@ export type MoneyFieldProps = NativeInputProps & {
   label: ReactNode;
   value?: number | null;
   onValueChange?: (cents: number | null) => void;
+  /** Sends NaN, not null, for text that is no amount, so an optional field can refuse it. */
+  reportUnreadable?: boolean;
   error?: ReactNode;
   hint?: ReactNode;
   labelAction?: ReactNode;
@@ -25,6 +27,7 @@ export default function MoneyField({
   label,
   value,
   onValueChange,
+  reportUnreadable = false,
   error,
   hint,
   labelAction,
@@ -39,7 +42,7 @@ export default function MoneyField({
   const currencyId = `${id}-currency`;
 
   useEffect(() => {
-    if (value !== lastSentValue.current) setText(formatMoneyInput(value));
+    if (!Object.is(value, lastSentValue.current)) setText(formatMoneyInput(value));
     lastSentValue.current = value;
   }, [value]);
 
@@ -62,8 +65,10 @@ export default function MoneyField({
             dir="ltr"
             value={text}
             onChange={(event) => {
-              setText(event.currentTarget.value);
-              const cents = parseMoneyCents(event.currentTarget.value);
+              const typed = event.currentTarget.value;
+              setText(typed);
+              const unreadable = reportUnreadable && typed.trim() !== "" ? Number.NaN : null;
+              const cents = parseMoneyCents(typed) ?? unreadable;
               lastSentValue.current = cents;
               onValueChange?.(cents);
               onChange?.(event);

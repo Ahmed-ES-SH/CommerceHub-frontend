@@ -1,7 +1,6 @@
 "use client";
 
 import { ArrowLeft } from "lucide-react";
-import { useState, type FormEvent } from "react";
 import ErrorSummary from "@/app/components/global/form/ErrorSummary";
 import SaveBar from "@/app/components/global/form/SaveBar";
 import PillLink from "@/app/components/global/PillLink";
@@ -33,7 +32,6 @@ export default function ProductForm({
 }) {
   const locale = useLocale();
   const t = useTranslation("productForm");
-  const [showSummary, setShowSummary] = useState(false);
   const readOnly = data.store.status === "suspended";
   const form = useProductForm({
     mode: data.mode,
@@ -53,14 +51,9 @@ export default function ProductForm({
       : formatMessage(t.subtitleNew, { store: isolate(data.store.name) });
   const status = data.mode === "new" ? t.bar.notSaved : form.dirty ? t.bar.unsaved : t.bar.saved;
 
-  const submit = (event?: FormEvent<HTMLFormElement>) => {
-    setShowSummary(true);
-    save.submit(event);
-  };
-
   return (
     <>
-      <form onSubmit={submit} noValidate className="flex flex-col gap-6 pb-6">
+      <form onSubmit={save.submit} noValidate className="flex flex-col gap-6 pb-6">
         <header className="flex flex-col gap-4">
           <PillLink
             href={routes.vendor.products(locale)}
@@ -81,7 +74,7 @@ export default function ProductForm({
 
         <ErrorSummary
           title={errors.summaryTitle}
-          errors={showSummary ? errors.summary : []}
+          errors={save.showSummary ? errors.summary : []}
         />
         {save.failure && (
           <p
@@ -113,7 +106,7 @@ export default function ProductForm({
             discardLabel={t.bar.cancel}
             busy={save.saving}
             busyLabel={t.bar.saving}
-            onSave={submit}
+            onSave={save.submit}
             onDiscard={() => form.requestLeave(routes.vendor.products(locale))}
           />
         )}

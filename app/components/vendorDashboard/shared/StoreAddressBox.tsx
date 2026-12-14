@@ -19,12 +19,15 @@ export default function StoreAddressBox({
   ...input
 }: StoreAddressBoxProps) {
   return (
-    <div className="flex h-12 min-w-0 flex-1 items-center overflow-hidden rounded-[10px] border-[1.5px] border-dusk-ink bg-canvas-white focus-within:border-awning-cobalt focus-within:ring-2 focus-within:ring-awning-cobalt/20">
+    <div
+      dir="ltr"
+      className="flex h-12 min-w-0 flex-1 items-center overflow-hidden rounded-[10px] border-[1.5px] border-dusk-ink bg-canvas-white focus-within:border-awning-cobalt focus-within:ring-2 focus-within:ring-awning-cobalt/20 has-[[aria-invalid=true]]:border-2 has-[[aria-invalid=true]]:border-error-brick"
+    >
       <span
         aria-hidden="true"
-        className="flex h-full select-none items-center border-e border-kerb-line bg-pavement px-3.5 text-[0.95rem] text-dusk-ink"
+        className="flex h-full max-w-1/2 flex-none select-none items-center border-e border-kerb-line bg-pavement px-3.5 text-[0.95rem] text-dusk-ink"
       >
-        {prefix}
+        <span className="truncate">{prefix}</span>
       </span>
       <input
         {...input}

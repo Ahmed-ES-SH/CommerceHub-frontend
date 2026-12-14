@@ -12,7 +12,8 @@ export type SaveProductVersionInput = {
   sku: string;
   priceCents: number | null;
   compareAtPriceCents: number | null;
-  onHand: number;
+  /** Only for a new option: a saved one changes through Adjust stock. */
+  onHand?: number;
 };
 
 export type SaveProductInput = {

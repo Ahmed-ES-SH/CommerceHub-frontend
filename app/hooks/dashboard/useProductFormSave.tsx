@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import {
   saveProduct,
@@ -13,7 +13,10 @@ import { useLocale } from "@/app/hooks/global/useLocale";
 import { useToast } from "@/app/hooks/global/useToast";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import type { ProductFormState } from "@/app/hooks/dashboard/useProductForm";
-import type { ProductFormErrors } from "@/app/hooks/dashboard/useProductFormErrors";
+import type {
+  ProductFormErrors,
+  ProductFormField,
+} from "@/app/hooks/dashboard/useProductFormErrors";
 import type { ProductFormValues } from "@/app/lib/dashboard/productFormSchema";
 import { routes } from "@/app/lib/global/routes";
 
@@ -39,7 +42,17 @@ export default function useProductFormSave({
   const t = useTranslation("productForm");
   const [saving, setSaving] = useState(false);
   const [failure, setFailure] = useState<string | null>(null);
+  const [showSummary, setShowSummary] = useState(false);
   const { form, product, mode, readOnly } = productForm;
+  const { focusField } = errors;
+  const conflictField = useRef<ProductFormField | null>(null);
+
+  // A locked field cannot take the focus, so it moves once the saving lock is off.
+  useEffect(() => {
+    if (saving || !conflictField.current) return;
+    focusField(conflictField.current);
+    conflictField.current = null;
+  }, [saving, focusField]);
 
   function inputFrom(values: ProductFormValues): SaveProductInput {
     return {
@@ -50,7 +63,9 @@ export default function useProductFormSave({
       description: values.description,
       categoryId: values.categoryId,
       status: values.status,
-      versions: values.versions,
+      versions: values.versions.map(({ onHand, ...version }) =>
+        version.id ? version : { ...version, onHand },
+      ),
       scenario,
     };
   }
@@ -66,17 +81,20 @@ export default function useProductFormSave({
         type: "server",
         message: formatMessage(t.fields.addressTaken, { suggestion: result.suggestion }),
       });
-      errors.focusField("slug");
+      conflictField.current = "slug";
       return true;
     }
     if (result.code === "SKU_TAKEN") {
-      form.setError("versions.0.sku", {
-        type: "server",
-        message: formatMessage(t.fields.skuTaken, {
-          product: isolate(result.productName),
-        }),
+      const message = formatMessage(t.fields.skuTaken, {
+        product: isolate(result.productName),
       });
-      errors.focusField("sku");
+      // Several options are a read-only list, with no SKU field to mark.
+      if (form.getValues("versions").length > 1) {
+        setFailure(message);
+        return true;
+      }
+      form.setError("versions.0.sku", { type: "server", message });
+      conflictField.current = "sku";
       return true;
     }
     return false;
@@ -88,6 +106,8 @@ export default function useProductFormSave({
     try {
       const result = await saveProduct(inputFrom(values));
       if (result.ok) {
+        setShowSummary(false);
+        productForm.startAgain(values);
         announceSaved(result.data.name);
         return;
       }
@@ -102,8 +122,9 @@ export default function useProductFormSave({
   function submit(event?: FormEvent<HTMLFormElement>) {
     event?.preventDefault();
     if (saving || readOnly) return;
+    setShowSummary(true);
     void form.handleSubmit(send, (invalid) => errors.focusFirstError(invalid))();
   }
 
-  return { saving, failure, submit };
+  return { saving, failure, showSummary, submit };
 }
