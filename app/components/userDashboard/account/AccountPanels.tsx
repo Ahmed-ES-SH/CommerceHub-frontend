@@ -20,6 +20,9 @@ export default function AccountPanels({ locale, data }: { locale: Locale; data: 
 
   if (profile.kind !== "ready") return <AccountPanelsPlaceholder />;
 
+  // The page outlives a sign-out, so the next person must not see this address.
+  const isOthersEmail = profile.signedIn && changedEmail !== profile.me.email;
+
   return (
     <FreshVisit>
       <AccountForms
@@ -28,7 +31,7 @@ export default function AccountPanels({ locale, data }: { locale: Locale; data: 
         me={profile.me}
         signedIn={profile.signedIn}
         scenario={scenario}
-        changedEmail={changedEmail}
+        changedEmail={isOthersEmail ? null : changedEmail}
         onEmailChanged={setChangedEmail}
       />
     </FreshVisit>
