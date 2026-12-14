@@ -1,0 +1,98 @@
+"use client";
+
+import { useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { ChevronDown, User } from "lucide-react";
+import AccountMenuIdentity from "@/app/components/global/AccountMenuIdentity";
+import Menu, { type MenuRow } from "@/app/components/ui/Menu";
+import { accountMenuRows } from "@/app/helpers/global/accountMenuRows";
+import { headerMenuRows } from "@/app/helpers/global/headerMenuRows";
+import { signOut } from "@/app/helpers/global/signOut";
+import { useCart } from "@/app/hooks/global/useCart";
+import { useLocale } from "@/app/hooks/global/useLocale";
+import { useMockScenario } from "@/app/hooks/global/useMockScenario";
+import { useToast } from "@/app/hooks/global/useToast";
+import { useTranslation } from "@/app/hooks/global/useTranslations";
+import { accountTriggerClass } from "@/app/lib/global/accountMenu";
+import { localeDirection } from "@/app/lib/global/locales";
+import type { Me } from "@/app/lib/global/mockSession";
+import { routes } from "@/app/lib/global/routes";
+
+/*
+  The account menu of the header (build notes 16): the person, the rows that
+  person may open, and the way out. The rows come from the one list of the
+  pages that exist, so a page that has not landed stays out of the menu.
+*/
+export default function AccountMenuSignedIn({ me }: { me: Me }) {
+  const locale = useLocale();
+  const pathname = usePathname();
+  const router = useRouter();
+  const toast = useToast();
+  const cart = useCart();
+  const scenario = useMockScenario();
+  const t = useTranslation("common.account");
+  const headerTexts = useTranslation("common.header");
+  const [open, setOpen] = useState(false);
+  const [signingOut, setSigningOut] = useState(false);
+  const [signOutError, setSignOutError] = useState<string | null>(null);
+
+  async function handleSignOut() {
+    setSigningOut(true);
+    setSignOutError(null);
+    const result = await signOut(scenario);
+    if (!result.ok) {
+      setSigningOut(false);
+      setSignOutError(t.signOutFailed);
+      return;
+    }
+    cart.clear();
+    toast.showToast(t.signedOut, null);
+    handleOpenChange(false);
+    router.push(routes.home(locale));
+  }
+
+  function handleOpenChange(next: boolean) {
+    setOpen(next);
+    // A failed sign-out is reported while the menu is open; it does not wait
+    // for the next time the menu opens.
+    if (!next) setSignOutError(null);
+  }
+
+  const rows: MenuRow[] = [
+    ...headerMenuRows(locale, headerTexts),
+    ...accountMenuRows({
+      me,
+      locale,
+      pathname,
+      texts: t,
+      signingOut,
+      onSignOut: () => {
+        void handleSignOut();
+      },
+    }),
+  ];
+
+  return (
+    <Menu
+      label={t.account}
+      menuLabel={t.menuLabel}
+      dir={localeDirection(locale)}
+      open={open}
+      onOpenChange={handleOpenChange}
+      triggerClassName={accountTriggerClass + " inline-flex"}
+      trigger={
+        <>
+          <User className="size-5 flex-none" aria-hidden="true" />
+          <span className="max-sm:sr-only">{t.account}</span>
+          <ChevronDown
+            className="size-5 flex-none max-sm:hidden group-data-[state=open]/trigger:rotate-180"
+            aria-hidden="true"
+          />
+        </>
+      }
+      header={<AccountMenuIdentity me={me} />}
+      rows={rows}
+      alert={signOutError}
+    />
+  );
+}

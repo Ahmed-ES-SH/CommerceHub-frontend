@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext, type RefObject } from "react";
-import type { ProductCard, StoreCard } from "@/app/lib/website/types";
+import type { ProductCard, StoreCard } from "@/app/lib/global/catalogTypes";
 
 /*
   The home page's one search (DESIGN.md, The Street and Search): the awning

@@ -4,9 +4,9 @@ import { useCallback } from "react";
 import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { isolate } from "@/app/helpers/global/isolate";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
-import { useCart } from "@/app/hooks/website/useCart";
-import { useToast } from "@/app/hooks/website/useToast";
-import type { ProductCard } from "@/app/lib/website/types";
+import { useCart } from "@/app/hooks/global/useCart";
+import { useToast } from "@/app/hooks/global/useToast";
+import type { ProductCard } from "@/app/lib/global/catalogTypes";
 
 /**
  * Adds a product to its store's bag and says so in the toast

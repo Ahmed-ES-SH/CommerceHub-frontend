@@ -1,0 +1,25 @@
+import type { StoreCard } from "@/app/lib/global/catalogTypes";
+
+/*
+  The shapes of a shopfront (DESIGN.md, The Street). The street and the error
+  pages share them, so a closed front looks the same in both places.
+*/
+
+/** A shop behind a front: the shop without its product count. */
+export type ClosedFrontShop = Omit<StoreCard, "product_count">;
+
+/** The list item that holds the front; the whole front is one control. */
+export const frontItem =
+  "group/front relative flex min-w-0 shrink grow basis-0 flex-col transition-[flex-grow] duration-650 ease-street data-[state=open]:grow-[7.8] max-md:flex-none max-md:transition-none max-md:data-[state=closed]:h-[66px] max-md:data-[state=closed]:flex-row";
+
+/** The colored bar over the glass; it carries the store's name when open. */
+export const frontFascia =
+  "flex h-14 flex-none items-center gap-3.5 overflow-hidden rounded-t-lg bg-store px-[18px] whitespace-nowrap text-store-on max-md:group-data-[state=open]/front:h-[54px] max-md:group-data-[state=closed]/front:h-auto max-md:group-data-[state=closed]/front:w-3.5 max-md:group-data-[state=closed]/front:rounded-se-none max-md:group-data-[state=closed]/front:rounded-es-lg max-md:group-data-[state=closed]/front:p-0";
+
+/** The glass: the store's name, its goods, the window and the shutter. */
+export const frontGlass =
+  "relative flex-1 overflow-hidden border-x-8 border-store bg-store-tint group-data-[state=open]/front:border-x-12 max-md:group-data-[state=open]/front:border-x-8 group-data-[state=closed]/front:group-hover/front:bg-[color-mix(in_oklab,var(--store-tint)_80%,white)] max-md:group-data-[state=closed]/front:rounded-e-lg max-md:group-data-[state=closed]/front:border-0";
+
+/** The control over the glass: a button on the street, a link on the error pages. */
+export const frontOverlay =
+  "absolute inset-0 z-5 w-full cursor-pointer rounded-t-lg bg-transparent focus-visible:-outline-offset-4 max-md:rounded-lg";
