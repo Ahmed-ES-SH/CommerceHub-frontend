@@ -1,38 +1,58 @@
 import { adminPageNumber, adminReadScenario } from "@/app/helpers/dashboard/adminIndex";
+import { firstValue } from "@/app/helpers/global/firstValue";
 import { pageOf } from "@/app/helpers/global/pageOf";
 import { adminPayoutRecords, adminStoreBalances } from "@/app/helpers/dashboard/adminFinance";
+import { payoutBooks } from "@/app/helpers/dashboard/adminPayoutBooks";
+import { hiddenPerson, shouldHideAccount } from "@/app/helpers/dashboard/hidePeople";
 import { adminStoreRecords } from "@/app/lib/dashboard/mockData/adminStores";
 import { ADMIN_PAGE_SIZES } from "@/app/lib/dashboard/adminConstants";
-import type { AdminAddress, AdminPayout, AdminScenario, AdminStoreMoney } from "@/app/lib/dashboard/adminTypes";
+import type { AdminPayoutBalance, AdminPayoutRow, AdminPayoutStore } from "@/app/lib/dashboard/adminPayoutTypes";
+import type { AdminAddress, AdminPayout, AdminScenario, AdminStoreRecord } from "@/app/lib/dashboard/adminTypes";
 
-export type AdminPayoutFilters = AdminAddress & { store?: string; page?: string | string[] };
+const storeById = new Map(adminStoreRecords.map((store) => [store.id, store]));
 
-function payoutBalanceRows(scenario: AdminScenario, payouts: AdminPayout[]): AdminStoreMoney[] {
+function payoutStore({ id, slug, name, initials, theme }: AdminStoreRecord): AdminPayoutStore {
+  return { id, slug, name, initials, theme };
+}
+
+function payoutBalances(scenario: AdminScenario, payouts: AdminPayout[]): AdminPayoutBalance[] {
   return adminStoreBalances(scenario).map(({ store, balance }) => ({
-    store: { id: store.id, slug: store.slug, name: store.name, status: store.status },
-    balance,
-    payouts: payouts.filter((payout) => payout.store.slug === store.slug),
+    store: { ...payoutStore(store), status: store.status },
+    owner_name:
+      scenario === "demo" && shouldHideAccount(store.owner.email) ? hiddenPerson.name : store.owner.name,
+    available_cents: balance.available_cents,
+    pending_cents: balance.pending_cents,
+    paid_out_cents: balance.paid_out_cents,
+    last_payout_at: payouts.find((payout) => payout.store.id === store.id)?.created_at ?? null,
   }));
 }
 
-function payoutTotals(balances: AdminStoreMoney[]) {
+/** The demo admin sees no admin's name; an account that is gone stays "A former admin". */
+function payoutRow(payout: AdminPayout, scenario: AdminScenario): AdminPayoutRow {
+  const store = storeById.get(payout.store.id);
+  if (!store) throw new Error(`Unknown admin payout store: ${payout.store.id}`);
   return {
-    ready_to_pay_out_cents: balances.reduce((sum, row) => sum + Math.max(0, row.balance.available_cents), 0),
-    pending_cents: balances.reduce((sum, row) => sum + row.balance.pending_cents, 0),
-    paid_out_cents: balances.reduce((sum, row) => sum + row.balance.paid_out_cents, 0),
+    ...payout,
+    store: payoutStore(store),
+    recorded_by: scenario === "demo" && payout.recorded_by ? hiddenPerson.name : payout.recorded_by,
   };
 }
 
-export async function getAdminPayouts(filters: AdminPayoutFilters) {
+/** The money page: the balances and totals of every store, and one page of payouts, newest first. */
+export async function getAdminPayouts(address: AdminAddress) {
   // SWAP POINT: GET /admin/payouts?store&page and GET /admin/stores/balances; mock states are ADMIN_MOCK_SCENARIO_NAMES in adminConstants.ts.
-  const scenario = await adminReadScenario(filters);
-  const knownStore = adminStoreRecords.find((store) => store.slug === filters.store);
+  const scenario = await adminReadScenario(address);
+  const filterStore = adminStoreRecords.find((store) => store.slug === firstValue(address.store));
   const allPayouts = adminPayoutRecords(scenario);
-  const payouts = allPayouts.filter((payout) => !knownStore || payout.store.slug === knownStore.slug);
-  const balances = payoutBalanceRows(scenario, allPayouts);
+  const payouts = allPayouts
+    .filter((payout) => !filterStore || payout.store.id === filterStore.id)
+    .map((payout) => payoutRow(payout, scenario));
   return {
-    ...pageOf(payouts, adminPageNumber(filters.page), ADMIN_PAGE_SIZES.payouts),
-    balances,
-    totals: payoutTotals(balances),
+    ...pageOf(payouts, adminPageNumber(address.page), ADMIN_PAGE_SIZES.payouts),
+    ...payoutBooks(payoutBalances(scenario, allPayouts)),
+    /** The store of the address; null when it names none, or one that doesn't exist. */
+    filter_store: filterStore ? payoutStore(filterStore) : null,
   };
 }
+
+export type AdminPayoutsAnswer = Awaited<ReturnType<typeof getAdminPayouts>>;

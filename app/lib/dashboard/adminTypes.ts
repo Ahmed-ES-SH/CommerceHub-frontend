@@ -1,5 +1,5 @@
-import type { AdminOrder, OrderAlertType, StoreStatus } from "@/app/lib/global/orderTypes";
-import type { StoreCard } from "@/app/lib/global/catalogTypes";
+import type { AdminOrder, OrderAlertType, PaymentStatus, StoreStatus } from "@/app/lib/global/orderTypes";
+import type { ImageResource, StoreCard } from "@/app/lib/global/catalogTypes";
 import type { VendorBalance, VendorPayout } from "@/app/lib/dashboard/vendorTypes";
 
 export type AdminScenario =
@@ -10,7 +10,12 @@ export type AdminScenario =
   | "no-resolved"
   | "no-payouts"
   | "negative"
-  | "resolve-failed";
+  | "resolve-failed"
+  | "save-failed"
+  | "store-changed"
+  | "status-changed"
+  | "order-changed"
+  | "balance-changed";
 
 export type AdminAddress = Record<string, string | string[] | undefined>;
 
@@ -40,12 +45,30 @@ export type AdminStoreRow = Pick<
   last_change: { action: AdminStoreHistory["action"]; at: string } | null;
 };
 
+/* One store on Store details: only what that page shows, plus `updated_at`. */
+export type AdminStoreDetails = Pick<
+  AdminStore,
+  | "id" | "slug" | "name" | "initials" | "status" | "description" | "logo" | "theme"
+  | "product_count" | "owner" | "ever_approved"
+> & {
+  /** Newest first. */
+  status_history: AdminStoreHistory[];
+  balance: Pick<AdminStoreBalance, "available_cents" | "pending_cents" | "paid_out_cents">;
+  order_count: number;
+  subscriber_count: number;
+  /** Up to three product photos for the shop window; empty when there are no products. */
+  window_photos: ImageResource[];
+  /** Sent back unchanged with approve and reject, so nobody decides on a text they didn't read. */
+  updated_at: string;
+};
+
 export type AdminStoreCounts = Record<"all" | AdminStore["status"], number>;
 
 export type AdminStoreHistory = {
   id: string;
   action: "submitted" | "resubmitted" | "approved" | "rejected" | "suspended" | "reactivated";
-  actor: string;
+  /** Null when that account no longer exists. */
+  actor: string | null;
   at: string;
   reason: string | null;
 };
@@ -64,31 +87,45 @@ export type AdminAlert = {
   amount_cents: number | null;
   order_total_cents: number | null;
   late_by_minutes: number | null;
-  refund_pending: boolean | null;
+  /** The payment status of the order; null when the alert has no order. */
+  payment_status: PaymentStatus | null;
   created_at: string;
   resolved_by: string | null;
   resolved_at: string | null;
   resolution_note: string | null;
 };
 
+/** What a store's tile and name need, without its owner. */
+export type AdminOrderStoreTile = Pick<AdminOrder["store"], "slug" | "name" | "initials" | "theme">;
+
+/** The product whose photo stands for the whole order. */
+export type AdminOrderFirstItem = Pick<AdminOrder["items"][number], "product_name" | "icon" | "image">;
+
+/** What the Orders list shows of an order. It carries no email and no seller's name. */
 export type AdminOrderRow = Pick<
   AdminOrder,
-  "id" | "number" | "status" | "payment_status" | "fulfillment_status" | "placed_at" | "totals"
+  "id" | "number" | "status" | "payment_status" | "fulfillment_status" | "placed_at"
 > & {
-  store: AdminOrder["store"];
-  customer: AdminOrder["customer"];
+  store: AdminOrderStoreTile;
+  customer_name: string;
+  total_cents: number;
   item_count: number;
+  first_item: AdminOrderFirstItem;
+};
+
+/** The order of an open "Refund failed" alert, as the panel above the Orders list shows it. */
+export type AdminFailedRefund = {
+  order_number: string;
+  customer_name: string;
+  amount_cents: number | null;
+  alerted_at: string;
+  store: AdminOrderStoreTile;
+  first_item: AdminOrderFirstItem;
 };
 
 export type AdminPayout = VendorPayout & {
   store: { id: string; slug: string; name: string; status: StoreStatus };
   recorded_by: string | null;
-};
-
-export type AdminStoreMoney = {
-  store: Pick<AdminStore, "id" | "slug" | "name" | "status">;
-  balance: AdminStoreBalance;
-  payouts: AdminPayout[];
 };
 
 export type AdminUser = {

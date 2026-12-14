@@ -3,13 +3,17 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { resolveAdminAlert, type ResolveAdminAlertCode } from "@/app/helpers/dashboard/resolveAdminAlert";
+import { useAdminActionScenario } from "@/app/hooks/dashboard/useAdminActionScenario";
 import { useAdminDemoReadOnly } from "@/app/hooks/dashboard/useAdminDemoReadOnly";
-import { useMockScenario } from "@/app/hooks/global/useMockScenario";
+import { useToast } from "@/app/hooks/global/useToast";
+import { useTranslation } from "@/app/hooks/global/useTranslations";
 import type { AdminAlert } from "@/app/lib/dashboard/adminTypes";
 
 export function useResolveAdminAlert(onResolved: (alert: AdminAlert) => void) {
-  const scenario = useMockScenario();
+  const scenario = useAdminActionScenario();
   const router = useRouter();
+  const { showToast } = useToast();
+  const resolvedByOther = useTranslation("adminFrame.alertsPage.resolvedByOther");
   const demoReadOnly = useAdminDemoReadOnly();
   const [alert, setAlert] = useState<AdminAlert | null>(null);
   const [busy, setBusy] = useState(false);
@@ -26,8 +30,13 @@ export function useResolveAdminAlert(onResolved: (alert: AdminAlert) => void) {
     const answer = await resolveAdminAlert(alert, note, scenario).finally(() => setBusy(false));
     if (!answer.ok) {
       if (demoReadOnly(answer.code, () => setAlert(null))) return;
+      if (answer.code === "ALREADY_RESOLVED") {
+        setAlert(null);
+        showToast(resolvedByOther, null);
+        router.refresh();
+        return;
+      }
       setError(answer.code);
-      if (answer.code === "ALREADY_RESOLVED") router.refresh();
       return;
     }
     onResolved(answer.data);

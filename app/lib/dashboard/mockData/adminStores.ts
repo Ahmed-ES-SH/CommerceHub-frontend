@@ -50,7 +50,7 @@ function reviewStore(seed: ReviewStoreSeed): AdminStoreRecord {
 function reviewHistory(seed: ReviewStoreSeed): AdminStoreRecord["status_history"] {
   const submitted = {
     id: `${seed.id}-submitted`,
-    action: seed.rejectionReason ? "resubmitted" as const : "submitted" as const,
+    action: seed.status === "pending" && seed.rejectionReason ? "resubmitted" as const : "submitted" as const,
     actor: seed.owner.name,
     at: seed.submittedAt,
     reason: null,

@@ -11,6 +11,11 @@ export const ADMIN_MOCK_SCENARIO_NAMES = [
   "failed",
   "loading",
   "resolve-failed",
+  "save-failed",
+  "store-changed",
+  "status-changed",
+  "order-changed",
+  "balance-changed",
 ] as const;
 
 export const ADMIN_MOCK_SCENARIOS: readonly AdminScenario[] = ADMIN_MOCK_SCENARIO_NAMES.filter(
@@ -33,3 +38,5 @@ export const ADMIN_PAGE_SIZES = {
   users: 10,
 } as const;
 
+/** A sample answer needs a name for the acting admin; the API reads it from the session. */
+export const SAMPLE_ADMIN_NAME = "Sara Nabil";

@@ -1,4 +1,110 @@
 {
   "metaTitle": "Payouts — CommerceHub",
-  "metaDescription": "Store balances and recorded payouts."
+  "metaDescription": "Store balances and recorded payouts.",
+  "title": "Payouts",
+  "subtitle": "Money you paid to stores outside CommerceHub",
+  "loading": "Loading payouts…",
+  "strip": {
+    "title": "This page doesn't send money.",
+    "text": "Pay the store first, for example by bank transfer. Then record the payment here."
+  },
+  "form": {
+    "title": "Record a payout",
+    "store": "Store",
+    "chooseStore": "Choose a store",
+    "amount": "Amount",
+    "upTo": "Up to {amount}",
+    "reference": "Reference (optional)",
+    "note": "Note for the store (optional)",
+    "noteHint": "{owner} can read this.",
+    "record": "Record payout"
+  },
+  "receipt": {
+    "empty": "Choose a store to see how much you can pay it.",
+    "available": "Available now",
+    "payout": "This payout",
+    "left": "Left after it",
+    "noAmount": "No valid amount yet"
+  },
+  "blocked": {
+    "onHold": "{store} has nothing available yet. {amount} is still on hold.",
+    "nothing": "{store} has nothing available right now.",
+    "owes": "{store} was paid for orders that were refunded later. Its next sales pay back the {amount}."
+  },
+  "errors": {
+    "noStore": "Choose a store.",
+    "notAboveZero": "Enter an amount above $0.00.",
+    "unreadable": "Use at most two decimals, for example 250.50.",
+    "aboveBalance": "{store} has {amount} available. Enter that amount or less.",
+    "balanceChanged": "The balance changed while you were filling this in. {store} now has {amount} available.",
+    "referenceTooLong": "Use at most 100 characters.",
+    "noteTooLong": "Use at most 2,000 characters.",
+    "notSaved": "The payout wasn't recorded. Check the list below, then try again."
+  },
+  "dialog": {
+    "title": "Record a payout of {amount}?",
+    "text": "{store} available balance goes down to {left}. This doesn't send any money, and a recorded payout can't be changed or deleted.",
+    "suspended": "{store} is suspended. Make sure nothing about its orders is still open before you pay it.",
+    "confirm": "Record payout",
+    "busy": "Recording…",
+    "cancel": "Go back",
+    "close": "Close"
+  },
+  "recorded": "Payout recorded",
+  "totals": {
+    "ready": "Ready to pay out",
+    "stores": {
+      "one": "{count} store has money available",
+      "other": "{count} stores have money available"
+    },
+    "noStores": "No store has money available right now.",
+    "pending": "Still on hold",
+    "paidOut": "Paid out so far"
+  },
+  "balances": {
+    "title": "Store balances",
+    "store": "Store",
+    "available": "Available",
+    "pending": "Pending",
+    "paidOut": "Paid out",
+    "lastPayout": "Last payout",
+    "noPayout": "None yet",
+    "action": "Action",
+    "inForm": "In the form above",
+    "nothingToPay": "Nothing to pay out",
+    "owes": "Owes {amount}, can't be paid"
+  },
+  "list": {
+    "title": "Recorded payouts",
+    "filter": "Store",
+    "allStores": "All stores",
+    "date": "Date",
+    "store": "Store",
+    "reference": "Reference",
+    "note": "Note",
+    "recordedBy": "Recorded by",
+    "amount": "Amount",
+    "noReference": "No reference",
+    "noNote": "No note",
+    "formerAdmin": "A former admin",
+    "none": "No payouts recorded yet.",
+    "noneForStore": "No payouts recorded for {store}.",
+    "showAll": "Show all stores"
+  },
+  "pagination": {
+    "label": "Payouts pages",
+    "previous": "Previous",
+    "next": "Next",
+    "status": "Showing {from} to {to} of {total}"
+  },
+  "none": {
+    "title": "Nothing to pay out yet",
+    "text": "Stores appear here after their first sale."
+  },
+  "failed": {
+    "title": "Payouts didn't load.",
+    "body": "Try again.",
+    "tryAgain": "Try again",
+    "retrying": "Trying again…"
+  }
 }

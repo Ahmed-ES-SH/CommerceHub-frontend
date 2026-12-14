@@ -1,0 +1,209 @@
+{
+  "metaTitle": "Order {number} — CommerceHub",
+  "metaDescription": "One order, its alert and where its money is.",
+  "back": "Back to orders",
+  "title": "Order {number}",
+  "placed": "Placed by {customer} on {date}",
+  "loading": "Loading the order…",
+  "failed": {
+    "title": "This order didn’t load.",
+    "body": "Try again.",
+    "tryAgain": "Try again",
+    "retrying": "Trying again…"
+  },
+  "alert": {
+    "stillOwed": "{customer} is still owed this money",
+    "sentBack": "sent back to {customer}",
+    "beingSentBack": "being sent back to {customer}",
+    "notSentBack": "{customer} hasn’t got this money back yet",
+    "lateBy": {
+      "one": "It arrived {count} minute after the order expired.",
+      "other": "It arrived {count} minutes after the order expired."
+    },
+    "orderTotal": "The order total was {total}.",
+    "webhook": "A message from Stripe couldn’t be processed after several tries.",
+    "todo": "What to do",
+    "findPayment": "Find this payment in Stripe.",
+    "sendAgain": "Send the {amount} again, or pay {customer} another way.",
+    "answerDispute": "Answer the dispute there. Don’t send the money again.",
+    "comeBack": "Come back and mark the alert as resolved.",
+    "checkRefund": "Check that the refund arrived in Stripe, then mark the alert as resolved.",
+    "compare": "Compare this order with the payment in Stripe, then mark the alert as resolved.",
+    "resolve": "Mark as resolved",
+    "seeAll": "See all alerts",
+    "resolvedBy": "Alert resolved by {name} on {date}",
+    "resolvedByYou": "Alert resolved by you on {date}",
+    "formerAdmin": "a former admin"
+  },
+  "refundReasons": {
+    "declined": "The bank declined the refund.",
+    "expired_or_canceled_card": "The customer’s card has expired or was cancelled.",
+    "lost_or_stolen_card": "The customer’s card was reported lost or stolen.",
+    "insufficient_funds": "CommerceHub’s Stripe balance was too low for too long.",
+    "charge_for_pending_refund_disputed": "The customer disputed the payment with their bank. Answer the dispute in Stripe instead of sending the money again.",
+    "merchant_request": "The refund was stopped in Stripe.",
+    "unknown": "Stripe didn’t say why."
+  },
+  "items": {
+    "title": "Items",
+    "count": {
+      "one": "{count} item",
+      "other": "{count} items"
+    },
+    "quantity": "{count} ×",
+    "sku": "SKU {sku}",
+    "each": "{price} each",
+    "restocked": "Back in stock since {date}"
+  },
+  "customer": {
+    "title": "Customer"
+  },
+  "store": {
+    "title": "Store",
+    "open": "Open store"
+  },
+  "receipt": {
+    "title": "Customer paid",
+    "titleUnpaid": "Order total",
+    "subtotal": "Subtotal",
+    "discount": "Discount ({code})",
+    "shipping": "Shipping",
+    "tax": "Tax (14%)",
+    "total": "Total",
+    "paidOn": "Paid on {date}",
+    "otherAmount": "{customer} paid {amount}"
+  },
+  "money": {
+    "title": "Where the money is now",
+    "nothingYet": "Nothing yet. The customer hasn’t paid.",
+    "noPayment": "No money was received.",
+    "paymentFailed": "The payment failed. No money was received.",
+    "unavailable": "The state of this money can’t be shown right now.",
+    "returning": "Being returned to {customer}",
+    "returned": "Returned to {customer}",
+    "stillOwed": "Still owed to the customer",
+    "held": "CommerceHub holds it for {customer}",
+    "share": "{store} share",
+    "shareTakenBack": "{store} share, taken back on {date}",
+    "fee": "Platform fee",
+    "feeGivenBack": "Platform fee, given back on {date}",
+    "onHold": "On hold until {date}",
+    "available": "Available since {date}",
+    "returnedSoFar": "Returned to {customer} so far"
+  },
+  "timeline": {
+    "title": "What happened",
+    "label": "Changes to this order, newest first",
+    "changed": "What changed",
+    "why": "Why",
+    "change": "{part}: from {from} to {to}",
+    "firstChange": "{part}: {to}",
+    "actors": {
+      "admin": "CommerceHub team",
+      "system": "CommerceHub",
+      "stripe": "Stripe"
+    },
+    "fromStripe": "Message from Stripe: {text}",
+    "notFromStripe": "{text} No message from Stripe.",
+    "events": {
+      "orderPlaced": {
+        "title": "Order placed",
+        "why": "The customer went to the payment page."
+      },
+      "paymentReceived": {
+        "title": "Payment received",
+        "why": "{customer} paid {paid}. It matches the order total."
+      },
+      "latePayment": {
+        "title": "Late payment received",
+        "why": "{customer} paid {paid} after the order expired. It is sent back automatically."
+      },
+      "wrongAmount": {
+        "title": "Wrong amount received",
+        "why": "{customer} paid {paid}, but the order total is {total}. It is sent back automatically."
+      },
+      "paymentFailed": {
+        "title": "Payment failed",
+        "why": "The payment didn’t go through."
+      },
+      "timeRanOut": {
+        "title": "Order expired",
+        "why": "The time to pay ran out."
+      },
+      "expiredPaymentFailed": {
+        "title": "Order expired",
+        "why": "The payment didn’t go through."
+      },
+      "abandoned": {
+        "title": "Order expired",
+        "why": "The customer didn’t finish paying, or started a new order."
+      },
+      "storeSuspended": {
+        "title": "Order expired",
+        "why": "The store was suspended before the customer paid."
+      },
+      "customerCancelled": {
+        "title": "Order cancelled",
+        "why": "Cancelled by the customer before processing started."
+      },
+      "vendorCancelled": {
+        "title": "Order cancelled",
+        "why": "Cancelled by the seller before processing started."
+      },
+      "adminCancelled": {
+        "title": "Order cancelled",
+        "why": "Cancelled by the CommerceHub team before processing started."
+      },
+      "mismatchCancelled": {
+        "title": "Order cancelled",
+        "why": "The amount paid didn’t match the order total."
+      },
+      "refundStarted": {
+        "title": "Refund started",
+        "why": "The money is being sent back to {customer}."
+      },
+      "refundArrived": {
+        "title": "Refund arrived",
+        "why": "{paid} went back to {customer}."
+      },
+      "refundFailed": {
+        "title": "Refund failed",
+        "why": "The refund of {paid} didn’t go through. {reason}"
+      },
+      "processingStarted": {
+        "title": "Processing started",
+        "why": "Updated by the seller."
+      },
+      "shipped": {
+        "title": "Shipped",
+        "why": "Updated by the seller."
+      },
+      "delivered": {
+        "title": "Delivered",
+        "why": "Updated by the seller."
+      },
+      "statusChanged": {
+        "title": "Order updated",
+        "why": "The status of this order changed."
+      }
+    }
+  },
+  "cancel": {
+    "title": "Cancel this order?",
+    "body": "{customer} gets the full {total} back. The items return to {store} stock.",
+    "button": "Cancel and refund",
+    "started": "Processing has started, so this order can’t be cancelled."
+  },
+  "dialog": {
+    "title": "Cancel order {number}?",
+    "text": "{customer} gets the full {total} back. {store} loses its {share} share of this order. The items return to its stock. This can’t be undone.",
+    "coupon": "The customer can’t use the coupon {code} again.",
+    "confirm": "Cancel and refund",
+    "keep": "Keep order",
+    "busy": "Cancelling…",
+    "close": "Close",
+    "done": "Order {number} was cancelled. The refund is on its way.",
+    "changed": "This order can’t be cancelled anymore. Its status changed while you were looking at it.",
+    "failed": "The order wasn’t cancelled. Try again."
+  }
+}

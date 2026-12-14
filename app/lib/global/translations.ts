@@ -53,6 +53,7 @@ export type Messages = {
   alerts: typeof import("@/app/translations/en/alerts.json");
   adminStores: typeof import("@/app/translations/en/adminStores.json");
   adminOrders: typeof import("@/app/translations/en/adminOrders.json");
+  adminOrderDetails: typeof import("@/app/translations/en/adminOrderDetails.json");
   payouts: typeof import("@/app/translations/en/payouts.json");
   users: typeof import("@/app/translations/en/users.json");
   categories: typeof import("@/app/translations/en/categories.json");

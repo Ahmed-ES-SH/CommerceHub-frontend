@@ -1,6 +1,6 @@
 import Link from "next/link";
+import AdminStoreTile from "@/app/components/adminDashboard/shared/AdminStoreTile";
 import { withScenario } from "@/app/helpers/dashboard/adminStoresView";
-import { storeThemeStyle } from "@/app/helpers/global/storeThemeStyle";
 import type { AdminStoreRow } from "@/app/lib/dashboard/adminTypes";
 import type { Locale } from "@/app/lib/global/locales";
 import { routes } from "@/app/lib/global/routes";
@@ -21,13 +21,7 @@ export default function AdminStoreIdentity({
 }) {
   return (
     <div className="flex min-w-0 items-center gap-3.5">
-      <span
-        aria-hidden="true"
-        style={storeThemeStyle(store.theme)}
-        className="grid size-12 flex-none place-items-center rounded-[10px] bg-store text-[0.95rem] font-bold text-store-on"
-      >
-        {store.initials}
-      </span>
+      <AdminStoreTile store={store} className="size-12 text-[0.95rem] font-bold" />
       <div className="flex min-w-0 flex-col">
         <Link
           href={withScenario(routes.admin.store(locale, store.id), scenario)}

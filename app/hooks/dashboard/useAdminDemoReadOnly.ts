@@ -4,14 +4,14 @@ import { useCallback } from "react";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import { useToast } from "@/app/hooks/global/useToast";
 
-/** Handles the server's demo refusal after the action dialog's final step. */
+/** Handles the server's demo refusal after an action's final step, and closes its dialog if it has one. */
 export function useAdminDemoReadOnly() {
   const message = useTranslation("adminFrame.demoReadOnlyMessage");
   const { showToast } = useToast();
 
-  return useCallback((code: string, closeDialog: () => void): boolean => {
+  return useCallback((code: string, closeDialog?: () => void): boolean => {
     if (code !== "DEMO_READ_ONLY") return false;
-    closeDialog();
+    closeDialog?.();
     showToast(message, null);
     return true;
   }, [message, showToast]);

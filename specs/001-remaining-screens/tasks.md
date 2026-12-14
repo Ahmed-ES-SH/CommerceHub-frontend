@@ -19,6 +19,10 @@
 
 ## Progress
 
+**2026-12-14, Phase 7: T044 to T053 are written and read by L0. Nothing is committed.** They are not ticked, because the owner hasn't seen them in both languages yet. Next: that look (`quickstart.md`, `/en` and `/ar`, 1440px and 360px), then tick them and move the admin rows to Finished in `screens/SCREENS-STATUS.md`.
+
+The note below is older than the merged code of Phases 2 to 6. Their boxes were not updated then.
+
 **Stopped after T007 on 2026-12-13. Next: the check below, then T008.** Nothing is committed.
 
 - T003 to T007 are written and were read by L0. They are not ticked, because the type check, the lint and the owner's look are still open.

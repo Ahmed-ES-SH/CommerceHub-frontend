@@ -77,6 +77,8 @@ Build the frame first. Every other vendor page depends on its navigation, store 
 
 Build the frame first here too. Reuse the vendor frame and badges through `app/components/global/`.
 
+**2026-12-14:** all eight rows below are built on sample data and reviewed by L0. They stay here until the owner has looked at them in `/en` and `/ar`.
+
 | ID | Page | Route | Design | Notes | Level |
 |---|---|---|---|---|---|
 | D1, D7 | **Dashboard frame**, demo mode and Alerts | `/admin/alerts`* | `admin_dashboard_alerts` | 10 | L2 |

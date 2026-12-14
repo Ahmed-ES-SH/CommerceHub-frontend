@@ -1,29 +1,31 @@
-import { Suspense } from "react";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import AlertsList from "@/app/components/adminDashboard/admin/alerts/AlertsList";
-import { getAdminAlerts } from "@/app/helpers/dashboard/getAdminAlerts";
-import { getAdminCounts } from "@/app/helpers/dashboard/getAdminCounts";
+import { Suspense } from "react";
+import AlertsLoading from "@/app/components/adminDashboard/admin/alerts/AlertsLoading";
+import AlertsScreen, { type AlertsSearchParams } from "@/app/components/adminDashboard/admin/alerts/AlertsScreen";
+import { getTranslations } from "@/app/helpers/global/getTranslations";
 import { hasLocale } from "@/app/lib/global/locales";
-import type { AdminAddress } from "@/app/lib/dashboard/adminTypes";
 
-type Props = {
+type AlertsPageProps = {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
+  searchParams: AlertsSearchParams;
 };
 
-async function AlertsContent({ params, searchParams }: Props) {
-  const [{ locale }, address] = await Promise.all([params, searchParams]);
-  if (!hasLocale(locale)) notFound();
-  const filters: AdminAddress = address;
-  const state = address.state === "resolved" ? "resolved" : "open";
-  const [list, resolved, counts] = await Promise.all([
-    getAdminAlerts({ ...filters, state }),
-    state === "open" ? getAdminAlerts({ ...filters, state: "resolved" }) : Promise.resolve(null),
-    getAdminCounts(filters),
-  ]);
-  return <AlertsList locale={locale} state={state} alerts={list.data} resolvedRecently={resolved?.data ?? []} openCount={counts.alerts_open} resolvedCount={list.counts.resolved} mostUrgent={list.mostUrgent} typeCounts={list.typeCounts} currentPage={list.meta.current_page} lastPage={list.meta.last_page}/>;
+export async function generateMetadata({ params }: AlertsPageProps): Promise<Metadata> {
+  const { locale } = await params;
+  if (!hasLocale(locale)) return {};
+  const t = getTranslations(locale, "alerts");
+  return { title: t.metaTitle, description: t.metaDescription };
 }
 
-export default function AlertsPage(props: Props) {
-  return <Suspense fallback={<div className="p-8" aria-busy="true"/>}><AlertsContent {...props}/></Suspense>;
+// The frame's provider already carries the texts of "adminFrame" that the client parts read.
+export default async function AlertsPage({ params, searchParams }: AlertsPageProps) {
+  const { locale } = await params;
+  if (!hasLocale(locale)) notFound();
+
+  return (
+    <Suspense fallback={<AlertsLoading locale={locale} part="all" />}>
+      <AlertsScreen locale={locale} searchParams={searchParams} />
+    </Suspense>
+  );
 }

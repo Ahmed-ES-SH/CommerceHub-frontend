@@ -15,7 +15,7 @@ function linkedAlert(order: (typeof mockOrders)[number]): AdminAlert | null {
     amount_cents: order.paid_amount_cents,
     order_total_cents: alert.type === "auto_refund_amount_mismatch" ? order.totals.grand_total_cents : null,
     late_by_minutes: latePaymentMinutes(order),
-    refund_pending: refundIsPending(order),
+    payment_status: order.payment_status,
     created_at: alert.created_at,
     resolved_by: alert.resolved_by ?? null,
     resolved_at: alert.resolved_at ?? null,
@@ -42,11 +42,6 @@ function latePaymentMinutes(order: (typeof mockOrders)[number]): number | null {
   return Math.round((new Date(order.paid_at).getTime() - new Date(expiredAt).getTime()) / 60000);
 }
 
-function refundIsPending(order: (typeof mockOrders)[number]): boolean | null {
-  if (!order.history.some((entry) => entry.axis === "payment" && entry.to === "refund_pending")) return null;
-  return order.payment_status === "refund_pending";
-}
-
 function relatedAlert(orderNumber: string, seed: RelatedAlertSeed): AdminAlert {
   const order = mockOrders.find((candidate) => candidate.number === orderNumber);
   if (!order) throw new Error(`Unknown sample alert order: ${orderNumber}`);
@@ -58,7 +53,7 @@ function relatedAlert(orderNumber: string, seed: RelatedAlertSeed): AdminAlert {
     amount_cents: order.paid_amount_cents,
     order_total_cents: seed.type === "auto_refund_amount_mismatch" ? order.totals.grand_total_cents : null,
     late_by_minutes: latePaymentMinutes(order),
-    refund_pending: refundIsPending(order),
+    payment_status: order.payment_status,
     resolved_by: resolvedBy(seed),
     resolution_note: seed.resolved_at ? "Compared the order with the payment event." : null,
   };
