@@ -10,13 +10,13 @@ Checked against the code on 2026-12-14. Update this file in the same commit that
 
 | | Finished | Built, waiting for review | Not built |
 |---|---|---|---|
-| Website | 4 | 9 | 0 |
+| Website | 5 | 8 | 0 |
 | Auth | 3 | 2 | 0 |
-| Shopper | 0 | 3 | 0 |
+| Shopper | 3 | 0 | 0 |
 | Vendor dashboard | 0 | 9 | 5 |
 | Admin dashboard | 0 | 8 | 2 |
 | Emails | 0 | 0 | 4 |
-| **Total** | **7** | **31** | **11** |
+| **Total** | **11** | **27** | **11** |
 
 ## Finished
 
@@ -29,6 +29,10 @@ Checked against the code on 2026-12-14. Update this file in the same commit that
 | Sign in | `/login` | `sign_in` | `auth/login/` | |
 | Forgot password | `/forgot-password` | `forgot_password` | `auth/forgot-password/` | |
 | Verify email | `/verify-email` | `verify_email` | `auth/verify-email/` | |
+| Newsletter unsubscribe | `/unsubscribe` | `newsletter_unsubscribe_copper_kettle` | `website/unsubscribe/` | |
+| My orders | `/orders` | `my_orders_mona_hassan` | `userDashboard/orders/` | |
+| Order details | `/orders/[orderNumber]` | `order_details_copper_kettle` | `userDashboard/orders/orderNumber/` | |
+| Account settings | `/account` | `account_settings_mona_hassan` | `userDashboard/account/` | |
 
 ### Fixes in finished pages
 
@@ -53,10 +57,6 @@ From `screens/docs/DECISIONS.md`. All four are in the code and wait for the owne
 | W5 | Account menu in the header | Part of `SiteHeader` | `home_signed_in_account_menu` | 16 | `global/AccountMenu.tsx` |  |
 | W2 | Storefront: categories, banner, text and image, FAQ | `/s/[storeSlug]` | `copper_kettle_storefront` | 16 | `website/s/storeSlug/` |  |
 | A1 | Set a new password | `/reset-password` | `auth_set_a_new_password` | 17 | `auth/reset-password/` |  |
-| W6 | Newsletter unsubscribe | `/unsubscribe` | `newsletter_unsubscribe_copper_kettle` | 21 | `website/unsubscribe/` | Compared with the notes on 2026-12-14, not seen in a browser yet |
-| C4 | My orders | `/orders` | `my_orders_mona_hassan` | 18 | `userDashboard/orders/` | Compared with the notes on 2026-12-14, not seen in a browser yet |
-| C5 | Order details | `/orders/[orderNumber]` | `order_details_copper_kettle` | 18 | `userDashboard/orders/orderNumber/` | Compared with the notes on 2026-12-14, not seen in a browser yet |
-| C6 | Account settings | `/account` | `account_settings_mona_hassan` | 17 | `userDashboard/account/` | Compared with the notes on 2026-12-14, not seen in a browser yet |
 | V1, V3 | **Dashboard frame** and Overview | `/vendor` | `vendor_dashboard_overview_full` | 04 | `vendorDashboard/vendor/` | "Your store in numbers" comes later (T068) |
 | V2 | Create store, fix and resend | `/vendor/create-store` | `vendor_create_store` | 08 | `vendorDashboard/vendor/create-store/` |  |
 | V4 | Products list | `/vendor/products` | `vendor_dashboard_products` | 05 | `vendorDashboard/vendor/products/` | "Home page" column and "Nominate" come later (T067) |

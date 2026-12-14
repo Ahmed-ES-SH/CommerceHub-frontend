@@ -39,7 +39,7 @@
 - This check looked for each task's files in the code. It didn't go through every state of every page.
 - The `[~]` tasks become `[x]` after the light checks in `quickstart.md` and the owner's look in `/en` and `/ar`.
 - Every screen of the first release is built. T048 to T053 have not been compared with their build notes yet.
-- T054 to T057 were compared with notes 17, 18 and 21 on 2026-12-14, and the gaps were closed. Nobody has seen the result in a browser yet.
+- T054 to T057 were compared with notes 17, 18 and 21 on 2026-12-14, and the gaps were closed. The owner checked the pages the same day, so phase 8 is done.
 
 ---
 
@@ -167,10 +167,10 @@
 
 **Independent test**: open an order in each of its eleven states.
 
-- [~] T054 [US6] L3. `app/[locale]/(userDashboard)/layout.tsx` with the website header and footer, and C4 My orders in `C/userDashboard/orders/`. Show "My orders" in the account menu and on Store unavailable. Design `my_orders_mona_hassan` · Notes 18
-- [~] T055 [US6] L2. C5 Order details in `C/userDashboard/orders/orderNumber/`: eleven states, both cancel dialogs, timeline. No fee or seller's share in the data. Link "See order" from C3. After T054. Design `order_details_copper_kettle` · Notes 18
-- [~] T056 [US6] L2. C6 Account settings in `C/userDashboard/account/`: details, password, language, orders, store, demo account (`data-model.md` `User.name`, `User.email`, `User.password`). Show it in the account menu. After T054. Design `account_settings_mona_hassan` · Notes 17
-- [~] T057 [P] [US6] L3. W6 Unsubscribe in `C/website/unsubscribe/`: question, done, invalid link, closed store. `noindex` and no referrer. Design `newsletter_unsubscribe_copper_kettle` · Notes 21
+- [x] T054 [US6] L3. `app/[locale]/(userDashboard)/layout.tsx` with the website header and footer, and C4 My orders in `C/userDashboard/orders/`. Show "My orders" in the account menu and on Store unavailable. Design `my_orders_mona_hassan` · Notes 18
+- [x] T055 [US6] L2. C5 Order details in `C/userDashboard/orders/orderNumber/`: eleven states, both cancel dialogs, timeline. No fee or seller's share in the data. Link "See order" from C3. After T054. Design `order_details_copper_kettle` · Notes 18
+- [x] T056 [US6] L2. C6 Account settings in `C/userDashboard/account/`: details, password, language, orders, store, demo account (`data-model.md` `User.name`, `User.email`, `User.password`). Show it in the account menu. After T054. Design `account_settings_mona_hassan` · Notes 17
+- [x] T057 [P] [US6] L3. W6 Unsubscribe in `C/website/unsubscribe/`: question, done, invalid link, closed store. `noindex` and no referrer. Design `newsletter_unsubscribe_copper_kettle` · Notes 21
 
 ---
 
