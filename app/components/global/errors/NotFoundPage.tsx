@@ -61,14 +61,7 @@ export default function NotFoundPage({
       }
       street={street}
       featured={featured}
-      lookingFor={
-        <ErrorPageLookingFor
-          locale={locale}
-          title={t.lookingFor.title}
-          order={{ title: t.lookingFor.orderTitle, body: t.lookingFor.orderBody }}
-          cart={{ title: t.lookingFor.cartTitle, body: t.lookingFor.cartBody, action: t.lookingFor.cartAction }}
-        />
-      }
+      lookingFor={<ErrorPageLookingFor locale={locale} texts={t.lookingFor} />}
     />
   );
 }

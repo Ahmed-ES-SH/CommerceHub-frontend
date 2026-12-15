@@ -106,14 +106,7 @@ export default function GeneralErrorPage({ error, retry, street }: GeneralErrorP
         </div>
       }
       street={street}
-      lookingFor={
-        <ErrorPageLookingFor
-          locale={locale}
-          title={t.lookingFor.title}
-          order={{ title: t.lookingFor.orderTitle, body: t.lookingFor.orderBody }}
-          cart={{ title: t.lookingFor.cartTitle, body: t.lookingFor.cartBody, action: t.lookingFor.cartAction }}
-        />
-      }
+      lookingFor={<ErrorPageLookingFor locale={locale} texts={t.lookingFor} />}
     />
   );
 }
