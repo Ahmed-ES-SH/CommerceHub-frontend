@@ -5,9 +5,8 @@ import type { StoreSectionType } from "@/app/lib/global/storeSections/storeSecti
   Every address in the app (specs/001-remaining-screens/contracts/routes.md).
   Every URL carries its locale (DESIGN.md, Arabic and Right-to-Left).
 
-  Addresses are listed before their pages exist (an exception to YAGNI), so
-  that pages built at the same time never edit this file. Link to one only
-  when its page has landed. Revisit in task T071: remove what is still unused.
+  Add an address together with its page, and remove one that nothing links to.
+  Only an address that an email or Stripe opens may stay without a link here.
 */
 
 type Query = Record<string, string | number | undefined>;
@@ -22,6 +21,9 @@ function withQuery(path: string, query: Query): string {
   const search = params.toString();
   return search ? `${path}?${search}` : path;
 }
+
+/** Opens the demo accounts on the login page (useDemoAccountsDialog reads it). */
+export const DEMO_ACCOUNTS_HASH = "#demo-accounts";
 
 type OrderFilters = { status?: string; payment?: string; delivery?: string; page?: number };
 
@@ -65,7 +67,7 @@ const adminRoutes = {
   users: (locale: Locale, filters: { q?: string; page?: number } = {}) =>
     withQuery(`/${locale}/admin/users`, filters),
   categories: (locale: Locale) => `/${locale}/admin/categories`,
-  featured: (locale: Locale, q?: string) => withQuery(`/${locale}/admin/featured`, { q }),
+  featured: (locale: Locale) => `/${locale}/admin/featured`,
 };
 
 export const routes = {
@@ -91,7 +93,8 @@ export const routes = {
     withQuery(`/${locale}/checkout/${storeSlug}/return`, { order: orderNumber }),
   /**
    * The address Stripe sends the shopper back to when they leave the payment
-   * page without paying: it carries canceled=1.
+   * page without paying: it carries canceled=1. Nothing in the app links to
+   * it: the server gives it to Stripe.
    */
   paymentResultCanceled: (locale: Locale, storeSlug: string, orderNumber: string) =>
     withQuery(`/${locale}/checkout/${storeSlug}/return`, { order: orderNumber, canceled: "1" }),
@@ -99,8 +102,10 @@ export const routes = {
   // Auth
   /** `next` is where the shopper lands after signing in (signInDestination checks it). */
   login: (locale: Locale, next?: string) => withQuery(`/${locale}/login`, { next }),
+  demoAccounts: (locale: Locale) => `/${locale}/login${DEMO_ACCOUNTS_HASH}`,
   register: (locale: Locale) => `/${locale}/register`,
   forgotPassword: (locale: Locale) => `/${locale}/forgot-password`,
+  /** Nothing in the app links to it: the password-reset email opens it, with `email` and `token`. */
   resetPassword: (locale: Locale) => `/${locale}/reset-password`,
   verifyEmail: (locale: Locale) => `/${locale}/verify-email`,
 
@@ -111,7 +116,4 @@ export const routes = {
 
   vendor: vendorRoutes,
   admin: adminRoutes,
-
-  /** "How it's built" in the footer. It has no page yet (DECISIONS.md). */
-  about: (locale: Locale) => `/${locale}/about`,
 };
