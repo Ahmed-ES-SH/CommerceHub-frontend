@@ -16,6 +16,7 @@ import { submitStore, type SubmitStoreResult } from "@/app/helpers/dashboard/sub
 import { nextFreeSlug, suggestStoreSlug } from "@/app/helpers/dashboard/storeSlug";
 import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { formatNumber } from "@/app/helpers/global/formatNumber";
+import { isolate } from "@/app/helpers/global/isolate";
 import { useLocale } from "@/app/hooks/global/useLocale";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import useUnsavedChanges from "@/app/hooks/global/useUnsavedChanges";
@@ -153,7 +154,7 @@ export function useCreateStoreForm({
       if (result.code === "SLUG_TAKEN") {
         const suggestion = nextFreeSlug(slug.trim());
         address.markTaken(suggestion);
-        setSlugError(formatMessage(t.fields.addressTaken, { suggestion }));
+        setSlugError(formatMessage(t.fields.addressTaken, { suggestion: isolate(suggestion) }));
         slugRef.current?.focus();
         return;
       }

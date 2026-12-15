@@ -30,6 +30,7 @@ const LOW_STOCK_THRESHOLD = 4;
 
 export default function ProductBuyPanel({ product, locale }: Props) {
   const t = useTranslation("product");
+  const joiner = useTranslation("common.listJoiner");
   // The state switch in the address is read in the browser, so the panel
   // stays in the static HTML and is not rendered twice.
   const scenario = useMockScenario();
@@ -45,10 +46,11 @@ export default function ProductBuyPanel({ product, locale }: Props) {
     purchase.everythingSoldOut || selectedIsSoldOut,
     availability,
   );
-  const selectedOption = purchase.variant?.attributes.map(({ value }) => value).join(", ")
-    ?? Object.values(purchase.selected).join(", ");
+  const selectedValues = purchase.variant?.attributes.map(({ value }) => value)
+    ?? Object.values(purchase.selected);
+  const selectedOption = selectedValues.map(isolate).join(joiner);
   const stockMessage = selectedIsSoldOut && !purchase.everythingSoldOut && purchase.optionChoices.length > 0
-    ? formatMessage(t.optionSoldOut, { option: isolate(selectedOption) })
+    ? formatMessage(t.optionSoldOut, { option: selectedOption })
     : undefined;
   const cartProduct: ProductCard = {
     id: product.id,

@@ -18,7 +18,6 @@
   },
   "listLabel": "Your orders",
   "seeOrder": "See order",
-  "separator": ", ",
   "seeOrderLabel": "See order {number} from {store}",
   "payBefore": "Pay before {time}",
   "continuePayment": "Continue payment",

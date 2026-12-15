@@ -47,6 +47,7 @@
   "applyCoupon": "Apply",
   "removeCoupon": "Remove",
   "couponApplied": "{code}, {discount} off",
+  "couponRemoved": "Coupon removed.",
   "couponShippingNote": "The coupon brings your items to {amount}. Free shipping starts at {threshold}, so shipping is now charged.",
   "applyingCoupon": "Applying…",
   "couponErrors": {

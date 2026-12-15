@@ -40,6 +40,7 @@ export default function useProductFormOptions(
   baseline: ProductFormValues,
 ) {
   const t = useTranslation("productForm");
+  const joiner = useTranslation("common.listJoiner");
   const locale = useLocale();
   const mode = useWatch({ control: form.control, name: "optionMode" });
   const kinds = useWatch({ control: form.control, name: "optionKinds" });
@@ -87,7 +88,7 @@ export default function useProductFormOptions(
     if (!result.ok) return refusalText(result.refusal, t);
     write(result.rows);
     checkAgain();
-    const text = archivedText(newlyArchived(before, result.rows), t, locale);
+    const text = archivedText(newlyArchived(before, result.rows), t, locale, joiner);
     setNotice(text ? { tone: "status", text } : null);
     return null;
   }

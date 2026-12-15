@@ -40,11 +40,6 @@ export function couponErrorForScenario(scenario: string): CouponErrorCode | null
   return SCENARIO_ERRORS[scenario] ?? null;
 }
 
-/** Whether the coupon field is part of the scenario, so it can be reviewed. */
-export function showsCoupon(scenario: string): boolean {
-  return scenario === "coupon" || scenario === "coupon-applied" || couponErrorForScenario(scenario) !== null;
-}
-
 export async function mockApplyCoupon(request: {
   storeSlug: string;
   code: string;

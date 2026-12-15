@@ -63,6 +63,7 @@
     "title": "Looking for something of yours?",
     "orderTitle": "An order",
     "orderBody": "Sign in to see every order you placed, from any store.",
+    "orderAction": "See my orders",
     "cartTitle": "Your cart",
     "cartBody": "Your bags are where you left them.",
     "cartAction": "Go to cart"

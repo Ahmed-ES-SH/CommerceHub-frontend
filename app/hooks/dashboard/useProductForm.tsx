@@ -50,10 +50,11 @@ const fieldOptions = { shouldDirty: true, shouldValidate: true };
 export function useProductForm(seed: ProductFormSeed) {
   const locale = useLocale();
   const t = useTranslation("productForm");
+  const joiner = useTranslation("common.listJoiner");
   const defaults = useMemo(() => productFormDefaults(seed.product), [seed.product]);
   const schema = useMemo(
-    () => productFormSchema(productFormSchemaMessages(t, locale)),
-    [t, locale],
+    () => productFormSchema(productFormSchemaMessages(t, locale, joiner)),
+    [t, locale, joiner],
   );
   const form = useForm<ProductFormValues>({
     resolver: zodResolver(schema),

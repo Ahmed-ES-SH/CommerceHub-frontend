@@ -96,6 +96,7 @@ function errorTargets(
 
 export default function useProductFormErrors(productForm: ProductFormState) {
   const t = useTranslation("productForm");
+  const joiner = useTranslation("common.listJoiner");
   const locale = useLocale();
   const { form, options, photos, rows } = productForm;
   const { kinds, versions } = options;
@@ -141,7 +142,7 @@ export default function useProductFormErrors(productForm: ProductFormState) {
             ? fields[field]
             : formatMessage(t.options.fieldOf, {
                 field: fields[field],
-                option: optionLabel(attributes, t),
+                option: optionLabel(attributes, t, joiner),
               });
         labels.set(versionFieldId(key, field), label);
       }

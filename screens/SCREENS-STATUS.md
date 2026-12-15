@@ -6,7 +6,7 @@ Checked against the code on 2026-12-15. Update this file in the same commit that
 - **Finished** means the interface is built in English and Arabic. It runs on mock data: nothing is connected to the API yet.
 - **Built, waiting for review** means the same, but the checks and the owner's look in both languages are still open. After them, move the row to Finished. The check on 2026-12-14 looked for the files, not for every state.
 - **Level** is the suggested delegation level for the interface only (see `AGENTS.md`). Connecting auth, cart, checkout or payments is separate L1 work.
-- Routes are below `/[locale]`. Routes marked * are suggestions, because the PRD only fixes `/vendor` and `/admin`.
+- Routes are below `/[locale]`. Components are in `app/components/`.
 
 | | Finished | Built, waiting for review | Not built |
 |---|---|---|---|
@@ -25,7 +25,7 @@ Checked against the code on 2026-12-15. Update this file in the same commit that
 | Home | `/` | `design-drafts/home-draft-6-high-street.html` | `website/home/` | |
 | Search results | `/search` | None | `website/search/` | |
 | Store directory | `/stores` | None | `website/stores/` | |
-| Storefront | `/s/[storeSlug]` | `copper_kettle_storefront` shows the new sections only | `website/s/storeSlug/` | New sections are waiting for review, see W2 |
+| Storefront | `/s/[storeSlug]` | `copper_kettle_storefront` shows the new sections only | `website/s/storeSlug/`, `global/storeSections/` | New sections are waiting for review, see W2 |
 | Sign in | `/login` | `sign_in` | `auth/login/` | |
 | Forgot password | `/forgot-password` | `forgot_password` | `auth/forgot-password/` | |
 | Verify email | `/verify-email` | `verify_email` | `auth/verify-email/` | |
@@ -54,12 +54,12 @@ From `screens/docs/DECISIONS.md`. All four are in the code and wait for the owne
 | C1 | Cart | `/cart` | `cart_high_street` | 01 | `website/cart/` |  |
 | C2 | Checkout | `/checkout/[storeSlug]` | `checkout_high_street` | 03 | `website/checkout/storeSlug/` |  |
 | C3 | Payment result | `/checkout/[storeSlug]/return` | `payment_result_high_street` | 03 | `website/checkout/storeSlug/return/` |  |
-| W4 | Page not found, general error | `not-found.tsx`, `error.tsx` | `page_not_found_high_street` | 15 | `global/errors/` |  |
+| W4 | Page not found, general error | `[...rest]`, `not-found.tsx`, `error.tsx` | `page_not_found_high_street` | 15 | `global/errors/` |  |
 | W3 | Store unavailable | `/s/[storeSlug]` when suspended | `store_unavailable_rusty_spoke` | 15 | `website/shared/` |  |
 | W5 | Account menu in the header | Part of `SiteHeader` | `home_signed_in_account_menu` | 16 | `global/AccountMenu.tsx` |  |
-| W2 | Storefront: categories, banner, text and image, FAQ | `/s/[storeSlug]` | `copper_kettle_storefront` | 16 | `website/s/storeSlug/` |  |
+| W2 | Storefront: categories, banner, text and image, FAQ | `/s/[storeSlug]` | `copper_kettle_storefront` | 16 | `website/s/storeSlug/`, `global/storeSections/` |  |
 | A1 | Set a new password | `/reset-password` | `auth_set_a_new_password` | 17 | `auth/reset-password/` |  |
-| V1, V3 | **Dashboard frame** and Overview | `/vendor` | `vendor_dashboard_overview_full` | 04 | `vendorDashboard/vendor/` |  |
+| V1, V3 | **Dashboard frame** and Overview | `/vendor` | `vendor_dashboard_overview_full` | 04 | `vendorDashboard/vendor/`, frame in `global/DashboardFrame.tsx` and `vendorDashboard/shared/` |  |
 | V2 | Create store, fix and resend | `/vendor/create-store` | `vendor_create_store` | 08 | `vendorDashboard/vendor/create-store/` |  |
 | V4 | Products list | `/vendor/products` | `vendor_dashboard_products` | 05 | `vendorDashboard/vendor/products/` |  |
 | V5 | Add or edit product | `/vendor/products/new`, `/vendor/products/[productId]` | `vendor_dashboard_add_product` | 06 | `vendorDashboard/vendor/products/productId/` | The API can't take photos before the form is saved (`api-gaps.md`) |
@@ -73,34 +73,20 @@ From `screens/docs/DECISIONS.md`. All four are in the code and wait for the owne
 | V13 | Coupons list | `/vendor/coupons` | `vendor_dashboard_coupons` | 20 | `vendorDashboard/vendor/coupons/` |  |
 | V14 | Add or edit coupon | `/vendor/coupons/new`, `/vendor/coupons/[couponId]` | `vendor_dashboard_add_coupon` | 20 | `vendorDashboard/vendor/coupons/couponId/` |  |
 | V15 | Newsletter subscribers | `/vendor/subscribers` | `vendor_dashboard_subscribers` | 21 | `vendorDashboard/vendor/subscribers/` |  |
-| D1, D7 | **Dashboard frame**, demo mode and Alerts | `/admin/alerts` | `admin_dashboard_alerts` | 10 | `adminDashboard/admin/alerts/` |  |
+| D1, D7 | **Dashboard frame**, demo mode and Alerts | `/admin/alerts` | `admin_dashboard_alerts` | 10 | `adminDashboard/admin/alerts/`, frame in `global/DashboardFrame.tsx` and `adminDashboard/shared/` |  |
 | D2 | Stores and review queue | `/admin/stores` | `admin_dashboard_stores` | 11 | `adminDashboard/admin/stores/` |  |
-| D3 | Store details and review | `/admin/stores/[storeId]`* | `admin_dashboard_store_details` | 11 | `adminDashboard/admin/stores/storeId/` | Not compared with the build notes yet |
-| D5 | Orders list | `/admin/orders`* | `admin_dashboard_orders` | 12 | `adminDashboard/admin/orders/` | Not compared with the build notes yet |
-| D6 | Order details | `/admin/orders/[orderNumber]`* | `admin_dashboard_order_details` | 12 | `adminDashboard/admin/orders/orderNumber/` | Not compared with the build notes yet |
-| D8 | Payouts | `/admin/payouts`* | `admin_dashboard_payouts` | 13 | `adminDashboard/admin/payouts/` | Not compared with the build notes yet |
-| D9 | Users list | `/admin/users`* | `admin_dashboard_users` | 13 | `adminDashboard/admin/users/` | Not compared with the build notes yet |
-| D4 | Categories | `/admin/categories`* | `admin_dashboard_categories` | 14 | `adminDashboard/admin/categories/` | Not compared with the build notes yet |
+| D3 | Store details and review | `/admin/stores/[storeId]` | `admin_dashboard_store_details` | 11 | `adminDashboard/admin/stores/storeId/` | Not compared with the build notes yet. The sample stores Petal and Pumice and Bolt & Button have no storefront in the sample catalogue, so "View store" shows Page not found for them |
+| D5 | Orders list | `/admin/orders` | `admin_dashboard_orders` | 12 | `adminDashboard/admin/orders/` | Not compared with the build notes yet |
+| D6 | Order details | `/admin/orders/[orderNumber]` | `admin_dashboard_order_details` | 12 | `adminDashboard/admin/orders/orderNumber/` | Not compared with the build notes yet |
+| D8 | Payouts | `/admin/payouts` | `admin_dashboard_payouts` | 13 | `adminDashboard/admin/payouts/` | Not compared with the build notes yet |
+| D9 | Users list | `/admin/users` | `admin_dashboard_users` | 13 | `adminDashboard/admin/users/` | Not compared with the build notes yet |
+| D4 | Categories | `/admin/categories` | `admin_dashboard_categories` | 14 | `adminDashboard/admin/categories/` | Not compared with the build notes yet |
 
 ## Waitlist
 
-In build order. P0 is needed for the first release, P1 comes after it.
+Every page is built. Only the emails are left.
 
-### 1. Vendor dashboard (P0)
-
-Nothing left. Every page of the first release is built.
-
-### 2. Admin dashboard (P0)
-
-Nothing left. Every page of the first release is built.
-
-Turn a page's switch in `app/lib/dashboard/adminNav.ts` on only when the page exists.
-
-### 3. After the first release (P1)
-
-Nothing left. Every page is built.
-
-### 4. Emails (P1)
+### Emails (P1, after the first release)
 
 Sent from a queued job, so these are templates for the backend, not pages in `app/`.
 
@@ -113,7 +99,7 @@ Sent from a queued job, so these are templates for the backend, not pages in `ap
 
 ## Designs not to use
 
-Earlier versions of the same page. The version in the waitlist matches the design brief.
+Earlier versions of the same page. The version in the tables above matches the design brief.
 
 | Don't use | Use |
 |---|---|

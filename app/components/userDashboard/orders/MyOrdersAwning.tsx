@@ -19,8 +19,7 @@ const pill =
 
 /*
   The striped awning over My orders (build notes 18): the page title, the
-  counts, and the two shopper tabs. "My orders" is the current page;
-  "Account settings" goes to the page T056 builds.
+  counts, and the two shopper tabs. "My orders" is the current page.
 */
 export default function MyOrdersAwning({ locale, summary }: MyOrdersAwningProps) {
   const t = getTranslations(locale, "myOrders");

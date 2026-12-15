@@ -93,9 +93,9 @@ export function useCheckoutPage(locale: Locale, store: StoreCard) {
       resolved,
       scenario,
       locale,
-      coupon: coupon.coupon,
+      coupon: coupon.applied,
     }),
-    [coupon.coupon, locale, resolved, scenario, store],
+    [coupon.applied, locale, resolved, scenario, store],
   );
 
   const phase = phaseOf(scenario, attempt);
@@ -114,7 +114,8 @@ export function useCheckoutPage(locale: Locale, store: StoreCard) {
       session.status !== "signedIn" ||
       checkout.unavailable ||
       checkout.itemCount === 0 ||
-      checkout.hasUnavailableItem;
+      checkout.hasUnavailableItem ||
+      coupon.applying;
     if (cannotPay) return;
 
     setAttempt("opening");
@@ -122,7 +123,7 @@ export function useCheckoutPage(locale: Locale, store: StoreCard) {
       storeSlug: store.slug,
       address,
       scenario,
-      couponCode: coupon.coupon?.code ?? null,
+      couponCode: coupon.applied?.code ?? null,
     });
     if (!result.ok) {
       const answer = answerOf(result.code);
@@ -140,11 +141,13 @@ export function useCheckoutPage(locale: Locale, store: StoreCard) {
     problem: problemOf(phase, checkout.hasUnavailableItem),
     stockIssue: phase === "stock" ? checkout.stockShortfall : null,
     locked: phase === "opening",
+    // A coupon whose answer is still on its way would change the total after the order is sent.
     canSubmit:
       session.status !== "unknown" &&
       !checkout.unavailable &&
       checkout.itemCount > 0 &&
-      !checkout.hasUnavailableItem,
+      !checkout.hasUnavailableItem &&
+      !coupon.applying,
     signInRequired: session.status === "signedOut",
     signInHref,
     sessionUnknown: session.status === "unknown",
@@ -153,12 +156,7 @@ export function useCheckoutPage(locale: Locale, store: StoreCard) {
     unavailable: checkout.unavailable || outcome === "unavailable",
     emptyBag: checkout.itemCount === 0 || outcome === "empty",
     addressDefaults,
-    coupon: coupon.coupon,
-    couponError: coupon.error,
-    couponVisible: coupon.visible,
-    applyingCoupon: coupon.applying,
-    applyCoupon: coupon.apply,
-    removeCoupon: coupon.remove,
+    coupon,
     submitAddress,
     editCartHref: routes.cart(locale),
     backToCartHref: routes.cart(locale),

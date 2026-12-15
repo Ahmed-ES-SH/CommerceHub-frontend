@@ -5,6 +5,7 @@ import FieldWrapper from "@/app/components/global/form/FieldWrapper";
 import StoreAddressBox from "@/app/components/vendorDashboard/shared/StoreAddressBox";
 import StoreCopyLinkButton from "@/app/components/vendorDashboard/shared/StoreCopyLinkButton";
 import { formatMessage } from "@/app/helpers/global/formatMessage";
+import { isolate } from "@/app/helpers/global/isolate";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import type { CreateStoreFormState } from "@/app/hooks/dashboard/useCreateStoreForm";
 
@@ -24,7 +25,7 @@ export default function CreateStoreAddressField({ form }: CreateStoreAddressFiel
   const locked = mode === "rejected";
 
   const taken = slugSuggestion
-    ? formatMessage(t.fields.addressTaken, { suggestion: slugSuggestion })
+    ? formatMessage(t.fields.addressTaken, { suggestion: isolate(slugSuggestion) })
     : undefined;
   const error = errors.slug ?? (slugStatus === "taken" ? taken : undefined);
 

@@ -13,7 +13,16 @@ import type { DashboardNavItem } from "@/app/components/global/DashboardFrame";
 import type { AdminCounts } from "@/app/lib/dashboard/adminTypes";
 import { routes } from "@/app/lib/global/routes";
 import type { Locale } from "@/app/lib/global/locales";
-import { ADMIN_NAV_PAGES, type AdminNavId } from "@/app/lib/dashboard/adminNav";
+
+type AdminNavId =
+  | "overview"
+  | "stores"
+  | "orders"
+  | "alerts"
+  | "payouts"
+  | "users"
+  | "categories"
+  | "featured";
 
 export type AdminNavTexts = Record<AdminNavId, string> & {
   alertsOpen: (count: number) => string;
@@ -55,7 +64,5 @@ function dashboardNavItem(row: AdminNavDefinition, texts: AdminNavTexts): Dashbo
 }
 
 export function adminNavRows(locale: Locale, texts: AdminNavTexts, counts: AdminCounts): DashboardNavItem[] {
-  return adminNavDefinitions(locale, texts, counts)
-    .filter((row) => ADMIN_NAV_PAGES[row.id])
-    .map((row) => dashboardNavItem(row, texts));
+  return adminNavDefinitions(locale, texts, counts).map((row) => dashboardNavItem(row, texts));
 }

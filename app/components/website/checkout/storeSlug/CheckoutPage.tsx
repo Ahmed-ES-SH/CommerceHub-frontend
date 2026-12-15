@@ -19,12 +19,6 @@ import type { StoreCard } from "@/app/lib/global/catalogTypes";
 import type { Locale } from "@/app/lib/global/locales";
 import { cn } from "@/app/lib/global/utils";
 
-/*
-  Coupons land in a later release (build notes 3). The field is written and
-  waits for it; in development a ?mock=coupon name shows it.
-*/
-const COUPONS_ENABLED = false;
-
 export default function CheckoutPage({
   locale,
   store,
@@ -81,18 +75,13 @@ export default function CheckoutPage({
               editCartHref={page.editCartHref}
               className="lg:col-start-2 lg:row-start-1 lg:row-span-2"
             >
-              {(COUPONS_ENABLED || page.couponVisible) && (
-                <CheckoutCouponField
-                  coupon={page.coupon}
-                  error={page.couponError}
-                  applying={page.applyingCoupon}
-                  storeName={store.name}
-                  locale={locale}
-                  onApply={page.applyCoupon}
-                  onRemove={page.removeCoupon}
-                  className="order-4"
-                />
-              )}
+              <CheckoutCouponField
+                coupon={page.coupon}
+                locked={page.locked}
+                storeName={store.name}
+                locale={locale}
+                className="order-4"
+              />
               <CheckoutTotals totals={checkout.totals} className="order-5" />
               <CheckoutProblems
                 problem={page.problem}

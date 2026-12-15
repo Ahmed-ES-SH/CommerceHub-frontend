@@ -10,17 +10,23 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import type { DashboardNavItem } from "@/app/components/global/DashboardFrame";
-import { vendorNavPages, type VendorNavId } from "@/app/lib/dashboard/vendorNav";
 import type { Locale } from "@/app/lib/global/locales";
 import { routes } from "@/app/lib/global/routes";
+
+type VendorNavId =
+  | "overview"
+  | "products"
+  | "orders"
+  | "balance"
+  | "landingPage"
+  | "coupons"
+  | "subscribers"
+  | "settings";
 
 /** The words of the navigation rows. */
 export type VendorNavTexts = Record<VendorNavId, string>;
 
-/*
-  The rows of the seller dashboard's navigation (build notes 04). A row for a
-  page that has not landed stays out; the switch in vendorNav.ts says which.
-*/
+/* The rows of the seller dashboard's navigation, in the order of build notes 04. */
 export function vendorNavRows(locale: Locale, texts: VendorNavTexts): DashboardNavItem[] {
   const rows: {
     id: VendorNavId;
@@ -85,14 +91,12 @@ export function vendorNavRows(locale: Locale, texts: VendorNavTexts): DashboardN
     },
   ];
 
-  return rows
-    .filter((row) => vendorNavPages[row.id])
-    .map((row) => ({
-      id: row.id,
-      label: row.label,
-      href: row.href,
-      icon: <row.icon className="size-5" aria-hidden="true" focusable="false" />,
-      exact: row.exact,
-      alsoCurrentOn: row.alsoCurrentOn,
-    }));
+  return rows.map((row) => ({
+    id: row.id,
+    label: row.label,
+    href: row.href,
+    icon: <row.icon className="size-5" aria-hidden="true" focusable="false" />,
+    exact: row.exact,
+    alsoCurrentOn: row.alsoCurrentOn,
+  }));
 }

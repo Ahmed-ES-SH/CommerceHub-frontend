@@ -6,7 +6,8 @@ import type { ProductFormVersionValues } from "@/app/lib/dashboard/productFormSc
 export function optionLabel(
   attributes: ProductFormVersionValues["attributes"],
   texts: ProductFormTexts,
+  joiner: string,
 ): string {
   if (attributes.length === 0) return texts.options.unnamed;
-  return attributes.map(({ value }) => isolate(value)).join(texts.options.joiner);
+  return attributes.map(({ value }) => isolate(value)).join(joiner);
 }

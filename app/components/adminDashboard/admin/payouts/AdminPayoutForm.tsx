@@ -45,7 +45,7 @@ export default function AdminPayoutForm({ locale, payout }: { locale: Locale; pa
             <option value="">{t.form.chooseStore}</option>
             {ledger.balances.map(({ store }) => (
               <option key={store.id} value={store.id}>
-                {store.name}
+                {isolate(store.name)}
               </option>
             ))}
           </SelectField>

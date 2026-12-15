@@ -15,7 +15,7 @@ One row per screen. An agent creates exactly these and nothing else. Addresses a
 | C1 | `/cart` | `website/cart/` | `cart` | |
 | C2 | `/checkout/[storeSlug]` | `website/checkout/storeSlug/` | `checkout` | |
 | C3 | `/checkout/[storeSlug]/return` | `website/checkout/storeSlug/return/` | `paymentResult` | `order`, `canceled` |
-| W2 | `/s/[storeSlug]` | `website/s/storeSlug/` | `storefront` | `category` |
+| W2 | `/s/[storeSlug]` | `website/s/storeSlug/`, `global/storeSections/` | `storefront` | `category` |
 | W3 | `/s/[storeSlug]`, when it can't sell | `website/shared/StoreUnavailable*` | `errorPages` | |
 | W4 | `[...rest]`, `not-found.tsx`, `error.tsx` | `global/errors/` | `errorPages` | |
 | W5 | Part of the header | `global/` | `common` | |
@@ -35,7 +35,7 @@ One row per screen. An agent creates exactly these and nothing else. Addresses a
 
 | ID | Route | Components | Text | In the address |
 |---|---|---|---|---|
-| V1, V3 | `/vendor` | `vendorDashboard/vendor/`, frame in `vendorDashboard/shared/` | `vendorOverview`, `vendorFrame` | |
+| V1, V3 | `/vendor` | `vendorDashboard/vendor/`, frame in `global/DashboardFrame.tsx` and `vendorDashboard/shared/` | `vendorOverview`, `vendorFrame` | |
 | V2 | `/vendor/create-store` | `vendorDashboard/vendor/create-store/` | `createStore` | |
 | V4, V6 | `/vendor/products` | `vendorDashboard/vendor/products/` | `vendorProducts` | `status`, `q`, `page` |
 | V5 | `/vendor/products/new`, `/vendor/products/[productId]` | `vendorDashboard/vendor/products/productId/` | `productForm` | |
@@ -55,13 +55,13 @@ One row per screen. An agent creates exactly these and nothing else. Addresses a
 
 | ID | Route | Components | Text | In the address |
 |---|---|---|---|---|
-| D1 | Frame | `adminDashboard/shared/` | `adminFrame` | |
+| D1 | Frame | `global/DashboardFrame.tsx`, `adminDashboard/shared/` | `adminFrame` | |
 | D11 | `/admin` | `adminDashboard/admin/` | `adminOverview` | |
 | D7 | `/admin/alerts` | `adminDashboard/admin/alerts/` | `alerts` | `state`, `page` |
 | D2 | `/admin/stores` | `adminDashboard/admin/stores/` | `adminStores` | `status`, `q`, `page` |
 | D3 | `/admin/stores/[storeId]` | `adminDashboard/admin/stores/storeId/` | `adminStores` | |
 | D5 | `/admin/orders` | `adminDashboard/admin/orders/` | `adminOrders` | `store`, `status`, `payment`, `delivery`, `page` |
-| D6 | `/admin/orders/[orderNumber]` | `adminDashboard/admin/orders/orderNumber/` | `adminOrders` | |
+| D6 | `/admin/orders/[orderNumber]` | `adminDashboard/admin/orders/orderNumber/` | `adminOrderDetails` | |
 | D8 | `/admin/payouts` | `adminDashboard/admin/payouts/` | `payouts` | `store`, `page` |
 | D9 | `/admin/users` | `adminDashboard/admin/users/` | `users` | `q`, `page` |
 | D4 | `/admin/categories` | `adminDashboard/admin/categories/` | `categories` | |

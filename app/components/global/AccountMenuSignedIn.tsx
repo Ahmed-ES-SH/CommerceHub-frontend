@@ -21,8 +21,7 @@ import { routes } from "@/app/lib/global/routes";
 
 /*
   The account menu of the header (build notes 16): the person, the rows that
-  person may open, and the way out. The rows come from the one list of the
-  pages that exist, so a page that has not landed stays out of the menu.
+  person may open, and the way out.
 */
 export default function AccountMenuSignedIn({ me }: { me: Me }) {
   const locale = useLocale();

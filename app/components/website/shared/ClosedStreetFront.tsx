@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import ProductIcon from "@/app/components/global/ProductIcon";
 import StreetShutter from "@/app/components/website/shared/StreetShutter";
 import { formatMessage } from "@/app/helpers/global/formatMessage";
+import { isolate } from "@/app/helpers/global/isolate";
 import { storeNameSizes } from "@/app/helpers/global/storeNameSizes";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import { storeNameStyle } from "@/app/lib/global/storeFaces";
@@ -52,7 +53,7 @@ export default function ClosedStreetFront({
 }: ClosedStreetFrontProps) {
   const t = useTranslation("street");
   const common = useTranslation("common");
-  const quoted = formatMessage(common.search.quote, { term });
+  const quoted = isolate(formatMessage(common.search.quote, { term }));
   const goods = display.slice(0, 2);
 
   return (

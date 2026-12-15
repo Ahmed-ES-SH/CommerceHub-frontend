@@ -76,7 +76,7 @@
     "reference": "المرجع {reference}",
     "info": "يدفع لك فريق CommerceHub خارج هذا الموقع ويسجّل الدفعة هنا.",
     "empty": "لا توجد دفعات بعد. يسجّلها فريق CommerceHub هنا.",
-    "seeAll": "عرض كل الدفعات"
+    "seeAll": "اعرض كل الدفعات"
   },
   "history": {
     "title": "سجل الرصيد",
@@ -119,7 +119,7 @@
       "label": "صفحات سجل الرصيد",
       "previous": "السابق",
       "next": "التالي",
-      "status": "عرض {from} إلى {to} من {total}"
+      "status": "المعروض {from} إلى {to} من {total}"
     }
   },
   "failed": {

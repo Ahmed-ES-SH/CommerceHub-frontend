@@ -1,4 +1,5 @@
 import Link from "next/link";
+import FooterDemoLink from "@/app/components/global/FooterDemoLink";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
 import type { Locale } from "@/app/lib/global/locales";
 import { routes } from "@/app/lib/global/routes";
@@ -13,9 +14,9 @@ export default function SiteFooter({ locale }: { locale: Locale }) {
       <div className="site-wrap flex flex-wrap justify-between gap-x-7 gap-y-3">
         <p className="m-0">{t.disclosure}</p>
         <nav aria-label={t.nav} className="flex flex-wrap gap-[22px]">
-          <Link href={routes.login(locale)} className="text-ink-light underline underline-offset-4">
+          <FooterDemoLink locale={locale} className="text-ink-light underline underline-offset-4">
             {t.demoAccounts}
-          </Link>
+          </FooterDemoLink>
           <Link href={routes.register(locale)} className="text-ink-light underline underline-offset-4">
             {t.openStore}
           </Link>

@@ -2,6 +2,7 @@
 
 import { Banknote, Lock, Percent } from "lucide-react";
 import { formatMessage } from "@/app/helpers/global/formatMessage";
+import { isolate } from "@/app/helpers/global/isolate";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import type { Coupon } from "@/app/lib/dashboard/couponTypes";
 import { cn } from "@/app/lib/global/utils";
@@ -15,7 +16,7 @@ export default function CouponFormTicket({ coupon }: { coupon: Coupon }) {
   return (
     <div className="flex flex-col gap-3">
       <p className="sr-only">
-        {formatMessage(t.lockedLabel, { code: coupon.code, type: t[coupon.type] })}
+        {formatMessage(t.lockedLabel, { code: isolate(coupon.code), type: t[coupon.type] })}
       </p>
       <div
         aria-hidden="true"

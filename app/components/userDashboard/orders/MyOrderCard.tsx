@@ -15,6 +15,7 @@ type MyOrderCardProps = { order: MyOrder; locale: Locale };
 */
 export default function MyOrderCard({ order, locale }: MyOrderCardProps) {
   const t = getTranslations(locale, "myOrders");
+  const { listJoiner } = getTranslations(locale, "common");
 
   const products = order.items.filter(
     (orderItem, index, all) =>
@@ -37,7 +38,7 @@ export default function MyOrderCard({ order, locale }: MyOrderCardProps) {
         <p className="break-words text-[0.95rem] font-semibold">
           {shownProducts.map((product, index) => (
             <Fragment key={product.product_id}>
-              {index > 0 && t.separator}
+              {index > 0 && listJoiner}
               <bdi>{product.product_name}</bdi>
             </Fragment>
           ))}

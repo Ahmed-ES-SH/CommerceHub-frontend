@@ -6,7 +6,7 @@
   "loading": "جارٍ تحميل الطلبات…",
   "refundFailed": {
     "title": "فشل الاسترداد",
-    "seeAll": "عرض الكل ({count})",
+    "seeAll": "اعرض الكل ({count})",
     "stillOwed": "لم يصل هذا المبلغ إلى {customer} بعد",
     "open": "افتح الطلب"
   },
@@ -23,7 +23,7 @@
     "pickStore": "اختر متجرًا لعرض طلباته فقط"
   },
   "filters": {
-    "label": "فلترة الطلبات",
+    "label": "تصفية الطلبات",
     "button": "الفلاتر",
     "store": "المتجر",
     "status": "حالة الطلب",
@@ -80,7 +80,7 @@
     "label": "صفحات الطلبات",
     "previous": "السابق",
     "next": "التالي",
-    "status": "عرض {from} إلى {to} من {total}"
+    "status": "المعروض {from} إلى {to} من {total}"
   },
   "failed": {
     "title": "تعذّر تحميل الطلبات.",
