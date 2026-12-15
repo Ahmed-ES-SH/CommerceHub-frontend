@@ -3,6 +3,7 @@
 import Image from "next/image";
 import StoreLogoField from "@/app/components/vendorDashboard/shared/StoreLogoField";
 import { formatMessage } from "@/app/helpers/global/formatMessage";
+import { isolate } from "@/app/helpers/global/isolate";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import type { CreateStoreFormState } from "@/app/hooks/dashboard/useCreateStoreForm";
 
@@ -28,7 +29,7 @@ export default function CreateStoreLogoField({ form }: { form: CreateStoreFormSt
             {logoUrl && (
               <Image
                 src={logoUrl}
-                alt={formatMessage(t.fields.logoAlt, { store: storeName })}
+                alt={formatMessage(t.fields.logoAlt, { store: isolate(storeName) })}
                 width={64}
                 height={64}
                 className="size-full object-contain"

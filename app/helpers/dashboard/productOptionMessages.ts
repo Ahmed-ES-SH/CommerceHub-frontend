@@ -33,12 +33,13 @@ export function archivedText(
   archived: ProductFormVersionValues[],
   texts: ProductFormTexts,
   locale: Locale,
+  joiner: string,
 ): string | null {
   if (archived.length === 0) return null;
   if (archived.length > 1) {
     return formatPlural(texts.options.archivedSeveral, archived.length, locale);
   }
   return formatMessage(texts.options.archivedOne, {
-    option: optionLabel(archived[0].attributes, texts),
+    option: optionLabel(archived[0].attributes, texts, joiner),
   });
 }

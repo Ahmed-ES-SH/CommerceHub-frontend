@@ -29,12 +29,13 @@ export default function ProductFormVersion({
   inRow?: boolean;
 }) {
   const t = useTranslation("productForm");
+  const joiner = useTranslation("common.listJoiner");
   const stock = useTranslation("stockAdjust");
   const version = form.options.versions[index];
   if (!version) return null;
 
   const messages = errors.version(index);
-  const option = optionLabel(version.attributes, t);
+  const option = optionLabel(version.attributes, t, joiner);
   const nameOf = (field: string) =>
     inRow ? formatMessage(t.options.fieldOf, { field, option }) : undefined;
   const labelClassName = inRow ? "lg:sr-only" : undefined;

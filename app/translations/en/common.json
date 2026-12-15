@@ -1,4 +1,5 @@
 {
+  "listJoiner": ", ",
   "header": {
     "skip": "Skip to content",
     "home": "CommerceHub home",
@@ -80,6 +81,7 @@
     "checkoutLabel": "Check out {store}",
     "subtotal": "{amount} excl. tax",
     "empty": "Your cart is empty. Add something and that store packs a bag for it here.",
+    "bagSummary": "{store}, {items}",
     "bagsLabel": "Your cart, one bag per store"
   },
   "store": {

@@ -11,11 +11,12 @@ export default function ProductFormOptionName({
   attributes: ProductFormVersionValues["attributes"];
 }) {
   const t = useTranslation("productForm.options");
+  const joiner = useTranslation("common.listJoiner");
   if (attributes.length === 0) return t.unnamed;
 
   return attributes.map(({ kind, value }, index) => (
     <Fragment key={kind}>
-      {index > 0 && t.joiner}
+      {index > 0 && joiner}
       <bdi>{value}</bdi>
     </Fragment>
   ));

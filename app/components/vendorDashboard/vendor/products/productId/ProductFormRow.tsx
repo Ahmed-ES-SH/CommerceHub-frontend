@@ -33,6 +33,7 @@ export default function ProductFormRow({
   onRemove: () => void;
 }) {
   const t = useTranslation("productForm");
+  const joiner = useTranslation("common.listJoiner");
   const locale = useLocale();
   const version = form.options.versions[index];
   const { key, id, attributes, priceCents } = version;
@@ -103,7 +104,7 @@ export default function ProductFormRow({
             <RemoveIcon className="size-5 shrink-0" aria-hidden="true" focusable="false" />
             <span className="lg:sr-only">
               {formatMessage(id ? t.options.archive : t.options.delete, {
-                option: optionLabel(attributes, t),
+                option: optionLabel(attributes, t, joiner),
               })}
             </span>
           </button>

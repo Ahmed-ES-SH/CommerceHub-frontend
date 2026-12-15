@@ -4,6 +4,7 @@ import Image from "next/image";
 import StoreLogoField from "@/app/components/vendorDashboard/shared/StoreLogoField";
 import { vendorSettingsTheme } from "@/app/helpers/dashboard/vendorSettingsTheme";
 import { formatMessage } from "@/app/helpers/global/formatMessage";
+import { isolate } from "@/app/helpers/global/isolate";
 import type { VendorSettingsFormState } from "@/app/hooks/dashboard/useVendorSettingsForm";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import { storeInitials } from "@/app/lib/dashboard/createStoreOptions";
@@ -54,7 +55,7 @@ export default function VendorSettingsLogoPanel({
             {shownLogoUrl ? (
               <Image
                 src={shownLogoUrl}
-                alt={formatMessage(t.alt, { store: storeName })}
+                alt={formatMessage(t.alt, { store: isolate(storeName) })}
                 width={240}
                 height={240}
                 unoptimized

@@ -82,7 +82,7 @@ export default function useProductFormSave({
     if (result.code === "ADDRESS_TAKEN") {
       form.setError("slug", {
         type: "server",
-        message: formatMessage(t.fields.addressTaken, { suggestion: result.suggestion }),
+        message: formatMessage(t.fields.addressTaken, { suggestion: isolate(result.suggestion) }),
       });
       errors.focusField("slug");
       return true;

@@ -130,7 +130,6 @@
     "alreadyListed": "{option} is already in the list.",
     "option": "Option",
     "unnamed": "This option",
-    "joiner": ", ",
     "fieldOf": "{field}, {option}",
     "delete": "Delete {option}",
     "archive": "Archive {option}",

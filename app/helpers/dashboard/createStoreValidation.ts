@@ -1,4 +1,5 @@
 import { formatMessage } from "@/app/helpers/global/formatMessage";
+import { isolate } from "@/app/helpers/global/isolate";
 import {
   STORE_DESCRIPTION_MAX,
   STORE_NAME_MAX,
@@ -31,7 +32,7 @@ export function createStoreSchemaMessages(texts: CreateStoreTexts): CreateStoreS
       max: STORE_DESCRIPTION_MAX,
     }),
     colorInvalid: texts.fields.colorInvalid,
-    logoTooLarge: (fileName) => formatMessage(texts.fields.logoTooLarge, { file: fileName }),
-    logoNotAnImage: (fileName) => formatMessage(texts.fields.logoNotAnImage, { file: fileName }),
+    logoTooLarge: (fileName) => formatMessage(texts.fields.logoTooLarge, { file: isolate(fileName) }),
+    logoNotAnImage: (fileName) => formatMessage(texts.fields.logoNotAnImage, { file: isolate(fileName) }),
   };
 }

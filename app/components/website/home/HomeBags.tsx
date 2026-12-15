@@ -52,7 +52,10 @@ export default function HomeBags() {
               </div>
               <div className="grid content-start justify-items-center gap-2 pt-3">
                 <span className="sr-only">
-                  {store.name}, {formatPlural(t.items, itemCount, locale)}
+                  {richMessage(t.bagSummary, {
+                    store: <bdi>{store.name}</bdi>,
+                    items: formatPlural(t.items, itemCount, locale),
+                  })}
                 </span>
                 <p className="tnum text-center text-[0.9rem] text-dusk-ink">
                   {richMessage(t.subtotal, {

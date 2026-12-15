@@ -23,6 +23,7 @@ export default function ProductFormArchivedRow({
   onBringBack?: () => void;
 }) {
   const t = useTranslation("productForm");
+  const joiner = useTranslation("common.listJoiner");
   const locale = useLocale();
 
   return (
@@ -48,7 +49,7 @@ export default function ProductFormArchivedRow({
       {onBringBack && (
         <PillButton
           aria-label={formatMessage(t.options.bringBackOption, {
-            option: optionLabel(version.attributes, t),
+            option: optionLabel(version.attributes, t, joiner),
           })}
           onClick={onBringBack}
           className="ms-auto min-h-11"

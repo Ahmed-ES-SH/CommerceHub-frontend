@@ -31,6 +31,7 @@ export default function useProductFormStock({
   scenario: string;
 }) {
   const t = useTranslation("productForm");
+  const joiner = useTranslation("common.listJoiner");
   const locale = useLocale();
   const [adjusted, setAdjusted] = useState<ReadonlyMap<string, Units>>(new Map());
   const adjust = useVendorStockAdjust({
@@ -53,7 +54,7 @@ export default function useProductFormStock({
     if (!product || !version.id) return;
     const { on_hand, reserved, available } = unitsOf(version);
     const productName = name.trim() || product.name;
-    const option = version.attributes.length > 0 ? optionLabel(version.attributes, t) : null;
+    const option = version.attributes.length > 0 ? optionLabel(version.attributes, t, joiner) : null;
     const title = option ?? loadedVariant(version.id)?.title ?? productName;
     adjust.openPanel({
       id: product.id,

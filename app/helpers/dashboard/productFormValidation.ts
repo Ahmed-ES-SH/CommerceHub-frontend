@@ -21,6 +21,7 @@ export type ProductFormTexts = Messages["productForm"];
 export function productFormSchemaMessages(
   texts: ProductFormTexts,
   locale: Locale,
+  joiner: string,
 ): ProductFormSchemaMessages {
   return {
     nameRequired: texts.fields.nameRequired,
@@ -35,7 +36,7 @@ export function productFormSchemaMessages(
     skuRequired: texts.fields.skuRequired,
     skuTooLong: formatMessage(texts.fields.skuTooLong, { max: PRODUCT_SKU_MAX }),
     skuUsed: (other) =>
-      formatMessage(texts.fields.skuTaken, { product: optionLabel(other, texts) }),
+      formatMessage(texts.fields.skuTaken, { product: optionLabel(other, texts, joiner) }),
     priceRequired: texts.fields.priceRequired,
     priceTooHigh: formatMessage(texts.fields.priceTooHigh, {
       max: formatMoney(PRODUCT_PRICE_MAX_CENTS, locale),
@@ -51,7 +52,7 @@ export function productFormSchemaMessages(
       }),
     versionRequired: texts.fields.versionRequired,
     combinationUsed: (attributes) =>
-      formatMessage(texts.options.alreadyListed, { option: optionLabel(attributes, texts) }),
+      formatMessage(texts.options.alreadyListed, { option: optionLabel(attributes, texts, joiner) }),
     kindName: {
       empty: texts.options.nameRequired,
       tooLong: formatMessage(texts.options.textTooLong, { max: PRODUCT_OPTION_TEXT_MAX }),

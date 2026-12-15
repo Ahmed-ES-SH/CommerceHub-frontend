@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useOptimistic, useTransition } from "react";
 import SelectField from "@/app/components/global/form/SelectField";
 import { payoutsHref, PAYOUTS_FILTER_ID } from "@/app/helpers/dashboard/adminPayoutsView";
+import { isolate } from "@/app/helpers/global/isolate";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import type { AdminPayoutStore } from "@/app/lib/dashboard/adminPayoutTypes";
 import type { Locale } from "@/app/lib/global/locales";
@@ -51,7 +52,7 @@ export default function AdminPayoutsFilter({
         <option value="">{t.allStores}</option>
         {options.map((store) => (
           <option key={store.id} value={store.slug}>
-            {store.name}
+            {isolate(store.name)}
           </option>
         ))}
       </SelectField>
