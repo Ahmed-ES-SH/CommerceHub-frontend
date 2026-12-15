@@ -10,7 +10,7 @@ const pill =
 /*
   The striped awning over Account settings (build notes 17): the title, one
   line under it, and the two shopper tabs side by side, also on a phone.
-  "Account settings" is the current page; "My orders" is P1.
+  "Account settings" is the current page.
 */
 export default function AccountAwning({ locale }: { locale: Locale }) {
   const t = getTranslations(locale, "account");

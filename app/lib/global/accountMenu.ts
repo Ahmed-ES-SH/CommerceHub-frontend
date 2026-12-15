@@ -1,18 +1,5 @@
 import type { Me, SessionStore } from "@/app/lib/global/mockSession";
 
-/*
-  The pages the account menu can open (build notes 16). A page that has not
-  been built yet stays out of the menu; turn its line on when its page lands.
-*/
-export const accountPages = {
-  myOrders: true,
-  accountSettings: true,
-  // The seller dashboard lands with this phase, so its row is on.
-  sellerDashboard: true,
-  adminDashboard: true,
-  openStore: true,
-} as const;
-
 /** The account trigger's look: a white pill in the cobalt bar, 44px to touch. */
 export const accountTriggerClass =
   "group/trigger h-11 items-center gap-1.5 rounded-full bg-canvas-white px-4 text-[0.92rem] font-bold text-awning-cobalt-deep transition-colors duration-150 hover:bg-awning-mist max-sm:w-11 max-sm:justify-center max-sm:px-0";
@@ -31,15 +18,9 @@ export type AccountMenuItem =
   one; a seller has the seller dashboard instead; an admin has both.
 */
 export function accountMenuItems(me: Me): AccountMenuItem[] {
-  const items: AccountMenuItem[] = [];
-  if (accountPages.myOrders) items.push("myOrders");
-  if (accountPages.accountSettings) items.push("accountSettings");
-  if (me.store) {
-    if (accountPages.sellerDashboard) items.push("sellerDashboard");
-  } else if (accountPages.openStore) {
-    items.push("openStore");
-  }
-  if (me.is_platform_admin && accountPages.adminDashboard) items.push("adminDashboard");
+  const items: AccountMenuItem[] = ["myOrders", "accountSettings"];
+  items.push(me.store ? "sellerDashboard" : "openStore");
+  if (me.is_platform_admin) items.push("adminDashboard");
   items.push("signOut");
   return items;
 }

@@ -2,7 +2,6 @@ import { Check } from "lucide-react";
 import PillLink from "@/app/components/global/PillLink";
 import type { VendorOverview } from "@/app/helpers/dashboard/getVendorOverview";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
-import { vendorNavPages } from "@/app/lib/dashboard/vendorNav";
 import type { Locale } from "@/app/lib/global/locales";
 import { cn } from "@/app/lib/global/utils";
 import { routes } from "@/app/lib/global/routes";
@@ -19,8 +18,7 @@ type SetupStep = {
 
 /*
   The steps a store takes before it can sell (build notes 04): the logo, the
-  first product and the landing page. The page of the landing page comes
-  later, so its step waits with it. A store that is already open has no
+  first product and the landing page. A store that is already open has no
   steps left, and a step that is done shows a check and no button.
 */
 export default function VendorOverviewSetup({
@@ -53,18 +51,15 @@ export default function VendorOverviewSetup({
       href: routes.vendor.newProduct(locale),
       done: setup.has_products,
     },
-  ];
-
-  if (vendorNavPages.landingPage) {
-    steps.push({
+    {
       key: "landingPage",
       title: t.steps.landingPage.title,
       text: t.steps.landingPage.text,
       action: t.steps.landingPage.action,
       href: routes.vendor.landingPage(locale),
       done: setup.has_landing_page,
-    });
-  }
+    },
+  ];
 
   if (steps.every((step) => step.done)) return null;
 
