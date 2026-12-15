@@ -82,13 +82,17 @@ export const storeTypeFactors = {
 
 export type StoreTypeRole = keyof typeof storeTypeFactors;
 
+/** The smallest size of a role in rem: the pixel and typewriter faces start small. */
+const storeTypeFloors: Partial<Record<StoreTypeRole, number>> = { productTag: 0.8125 };
+
 /** Inline style for a store name set in its own face at a given role. */
 export function storeNameStyle(faceId: StoreFaceId, role: StoreTypeRole) {
   const face = storeFaces[faceId];
+  const size = Math.max(face.baseSize * storeTypeFactors[role], storeTypeFloors[role] ?? 0);
   return {
     fontFamily: face.family,
     fontWeight: face.weight,
-    fontSize: `${(face.baseSize * storeTypeFactors[role]).toFixed(3)}rem`,
+    fontSize: `${size.toFixed(3)}rem`,
     letterSpacing: `${face.tracking}em`,
     fontVariationSettings: face.variation,
     lineHeight: 1,

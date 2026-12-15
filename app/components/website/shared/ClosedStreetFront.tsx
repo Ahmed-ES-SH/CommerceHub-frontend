@@ -9,6 +9,7 @@ import { storeNameSizes } from "@/app/helpers/global/storeNameSizes";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import { storeNameStyle } from "@/app/lib/global/storeFaces";
 import type { ClosedFrontShop } from "@/app/lib/global/streetFront";
+import { storeCategoryIcon } from "@/app/lib/global/storeCategoryIcons";
 import { cn } from "@/app/lib/global/utils";
 import type { ProductCard } from "@/app/lib/global/catalogTypes";
 
@@ -19,8 +20,6 @@ type ClosedStreetFrontProps = {
   term: string;
   /** This store's matches for `term`. */
   hits: ProductCard[];
-  /** The store's goods on the glass. */
-  display: ProductCard[];
   /** True when the front stands open; a closed front shows only its look. */
   open: boolean;
   /** True when the shutter stays down: nothing here matches the search. */
@@ -35,16 +34,15 @@ type ClosedStreetFrontProps = {
 
 /*
   The closed half of a shopfront (DESIGN.md, The Street): the store's name
-  running down the glass, two of its goods and the shutter over the top. The
+  running down the glass, its category icon and the shutter over the top. The
   street shows it inside the front; the error pages show it as their street.
-  The name and the goods stay mounted while the front opens, so they fade
+  The name and the icon stay mounted while the front opens, so they fade
   back in when it closes.
 */
 export default function ClosedStreetFront({
   store,
   term,
   hits,
-  display,
   open,
   shut,
   passKey,
@@ -54,7 +52,7 @@ export default function ClosedStreetFront({
   const t = useTranslation("street");
   const common = useTranslation("common");
   const quoted = isolate(formatMessage(common.search.quote, { term }));
-  const goods = display.slice(0, 2);
+  const categoryIcon = storeCategoryIcon(store.category.slug);
 
   return (
     <>
@@ -74,29 +72,25 @@ export default function ClosedStreetFront({
         <bdi>{store.name}</bdi>
       </span>
 
-      <div
-        aria-hidden="true"
-        className={cn(
-          "absolute start-0 end-0 bottom-3.5 grid justify-items-center gap-1 transition-opacity delay-250 duration-300",
-          "group-data-[state=open]/front:invisible group-data-[state=open]/front:opacity-0 group-data-[state=open]/front:transition-none",
-          "max-md:start-auto max-md:end-3.5 max-md:top-0 max-md:bottom-0 max-md:flex max-md:items-center",
-        )}
-      >
-        {goods.map((product) => {
-          const hit = hits.some((match) => match.id === product.id);
-          return (
-            <ProductIcon
-              key={product.id}
-              name={product.icon}
-              stroke={5}
-              className={cn(
-                "size-[42px] text-store-tx transition-[opacity,scale] duration-300 ease-spring max-md:size-[34px]",
-                term && (hit ? "scale-112 opacity-100" : "opacity-25"),
-              )}
-            />
-          );
-        })}
-      </div>
+      {categoryIcon && (
+        <div
+          aria-hidden="true"
+          className={cn(
+            "absolute start-0 end-0 bottom-4 grid justify-items-center transition-opacity delay-250 duration-300",
+            "group-data-[state=open]/front:invisible group-data-[state=open]/front:opacity-0 group-data-[state=open]/front:transition-none",
+            "max-md:start-auto max-md:end-3.5 max-md:top-0 max-md:bottom-0 max-md:items-center",
+          )}
+        >
+          <ProductIcon
+            name={categoryIcon}
+            stroke={5}
+            className={cn(
+              "size-[52px] text-store-tx transition-[opacity,scale] duration-300 ease-spring max-lg:size-10 max-md:size-[38px]",
+              term && (hits.length ? "scale-112 opacity-100" : "opacity-25"),
+            )}
+          />
+        </div>
+      )}
 
       {children}
 

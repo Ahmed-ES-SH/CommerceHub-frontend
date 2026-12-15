@@ -1,5 +1,5 @@
 import { mockAllStores, mockProducts, type MockProduct } from "@/app/lib/global/mockData";
-import type { ProductCard, StoreCard, StoreRef } from "@/app/lib/global/catalogTypes";
+import type { ProductCard, ProductStoreRef, StoreCard } from "@/app/lib/global/catalogTypes";
 
 /*
   Lookups over the mock catalog, shared by the data helpers in this folder.
@@ -12,8 +12,8 @@ import type { ProductCard, StoreCard, StoreRef } from "@/app/lib/global/catalogT
  */
 export const storeBySlug = new Map(mockAllStores.map((store) => [store.slug, store]));
 
-export function storeRef(store: StoreCard): StoreRef {
-  return { slug: store.slug, name: store.name, theme: store.theme };
+export function storeRef(store: StoreCard): ProductStoreRef {
+  return { slug: store.slug, name: store.name, theme: store.theme, category: store.category };
 }
 
 export function productsOf(storeSlug: string): MockProduct[] {
@@ -44,6 +44,7 @@ export function toProductCard(product: MockProduct): ProductCard {
     icon: product.icon,
     store: storeRef(store),
     default_variant_id: purchasable.length ? cheapest.id : null,
+    has_options: product.variants.length > 1,
   };
 }
 

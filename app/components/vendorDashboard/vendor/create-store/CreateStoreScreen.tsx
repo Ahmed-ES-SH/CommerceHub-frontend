@@ -6,7 +6,6 @@ import FreshVisit from "@/app/components/global/FreshVisit";
 import CreateStoreForm from "@/app/components/vendorDashboard/vendor/create-store/CreateStoreForm";
 import CreateStoreHero from "@/app/components/vendorDashboard/vendor/create-store/CreateStoreHero";
 import CreateStoreLoading from "@/app/components/vendorDashboard/vendor/create-store/CreateStoreLoading";
-import CreateStoreTopBar from "@/app/components/vendorDashboard/vendor/create-store/CreateStoreTopBar";
 import type { CreateStorePageData } from "@/app/helpers/dashboard/createStorePageData";
 import { suggestStoreSlug } from "@/app/helpers/dashboard/storeSlug";
 import { useMockScenario } from "@/app/hooks/global/useMockScenario";
@@ -125,32 +124,29 @@ export default function CreateStoreScreen({
   const reason = locale === "ar" ? pageData.rejected.reason.ar : pageData.rejected.reason.en;
 
   return (
-    <>
-      <CreateStoreTopBar locale={locale} />
-      <main id="main" className="pb-24">
-        <CreateStoreHero
-          title={mode === "rejected" ? t.hero.resendTitle : t.hero.title}
-          lede={mode === "rejected" ? t.hero.resendLede : t.hero.lede}
-          fronts={pageData.fronts}
-        />
-        <div className="site-wrap flex flex-col gap-6 pt-8">
-          {state.kind === "loading" && <CreateStoreLoading />}
-          {state.kind === "form" && (
-            <FreshVisit>
-              <CreateStoreForm
-                key={formKey}
-                mode={state.mode}
-                seed={seed}
-                scenario={scenario}
-                limitReached={scenario === "tooMany"}
-                rejectionReason={reason}
-                retryAt={pageData.retryAt}
-              />
-            </FreshVisit>
-          )}
-        </div>
-      </main>
-    </>
+    <main id="main" className="flex-1 pb-24">
+      <CreateStoreHero
+        title={mode === "rejected" ? t.hero.resendTitle : t.hero.title}
+        lede={mode === "rejected" ? t.hero.resendLede : t.hero.lede}
+        fronts={pageData.fronts}
+      />
+      <div className="site-wrap flex flex-col gap-6 pt-8">
+        {state.kind === "loading" && <CreateStoreLoading />}
+        {state.kind === "form" && (
+          <FreshVisit>
+            <CreateStoreForm
+              key={formKey}
+              mode={state.mode}
+              seed={seed}
+              scenario={scenario}
+              limitReached={scenario === "tooMany"}
+              rejectionReason={reason}
+              retryAt={pageData.retryAt}
+            />
+          </FreshVisit>
+        )}
+      </div>
+    </main>
   );
 }
 

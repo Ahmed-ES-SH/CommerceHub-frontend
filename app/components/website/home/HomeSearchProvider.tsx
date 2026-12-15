@@ -11,6 +11,10 @@ const WALK_DELAY_MS = 320;
 /** Enough to hold every match on the street in one page. */
 const RESULTS_PER_PAGE = 96;
 
+type SearchResult = { term: string; items: ProductCard[]; failed: boolean };
+
+const NO_SEARCH: SearchResult = { term: "", items: [], failed: false };
+
 function searchTerm(query: string): string {
   const trimmed = query.trim();
   return trimmed.length >= SEARCH_MIN_LENGTH ? trimmed : "";
@@ -20,29 +24,41 @@ function searchTerm(query: string): string {
   Owns the home search and the open window. Typing searches every store;
   stores with nothing roll their shutters down, and if the open window has
   no match the street walks to the store with the most (DESIGN.md, Motion).
+  The page shows the last settled search, never the term still being looked
+  up, so nothing says "no store sells that" before the answer is in.
 */
 export default function HomeSearchProvider({ data, children }: { data: HomeData; children: ReactNode }) {
   const [query, setQuery] = useState("");
-  const [result, setResult] = useState<{ term: string; items: ProductCard[] }>({ term: "", items: [] });
+  const [result, setResult] = useState<SearchResult>(NO_SEARCH);
+  const [attempt, setAttempt] = useState(0);
   const { openSlug, passKey, openFront } = useStreetFronts(data.street_open);
   const [picked, setPicked] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const walkNow = useRef(false);
 
-  const term = searchTerm(query);
-  // While a new search is in flight, keep showing the last one.
-  const results = useMemo(() => (term ? result.items : []), [term, result.items]);
+  const typedTerm = searchTerm(query);
+  const term = result.failed ? "" : result.term;
+  const results = result.items;
 
   useEffect(() => {
-    if (!term) return;
+    if (!typedTerm) return;
     let current = true;
-    searchCatalog(term, { perPage: RESULTS_PER_PAGE }).then((page) => {
-      if (current) setResult({ term, items: page.data });
-    });
+    const settle = (items: ProductCard[], failed: boolean) => {
+      if (current) setResult({ term: typedTerm, items, failed });
+    };
+    searchCatalog(typedTerm, { perPage: RESULTS_PER_PAGE }).then(
+      (page) => settle(page.data, false),
+      () => settle([], true),
+    );
     return () => {
       current = false;
     };
-  }, [term]);
+  }, [typedTerm, attempt]);
+
+  const retry = () => {
+    setResult(NO_SEARCH);
+    setAttempt((count) => count + 1);
+  };
 
   const hitsByStore = useMemo(() => {
     const groups: Record<string, ProductCard[]> = {};
@@ -51,7 +67,7 @@ export default function HomeSearchProvider({ data, children }: { data: HomeData;
   }, [results]);
 
   const walkToBestStore = useEffectEvent(() => {
-    if (!result.term || result.term !== term || hitsByStore[openSlug]?.length) return undefined;
+    if (!term || term !== typedTerm || hitsByStore[openSlug]?.length) return undefined;
     const best = mostMatchedFront(data.stores, hitsByStore);
     if (!best) return undefined;
     return setTimeout(() => openFront(best), walkNow.current ? 0 : WALK_DELAY_MS);
@@ -69,6 +85,9 @@ export default function HomeSearchProvider({ data, children }: { data: HomeData;
     query,
     term,
     results,
+    searching: Boolean(typedTerm) && result.term !== typedTerm,
+    failed: result.failed,
+    retry,
     hitsByStore,
     openSlug,
     picked,
@@ -78,6 +97,8 @@ export default function HomeSearchProvider({ data, children }: { data: HomeData;
       walkNow.current = Boolean(options.now);
       setQuery(next);
       setPicked(false);
+      if (result.failed) retry();
+      else if (!searchTerm(next)) setResult(NO_SEARCH);
     },
     openFront: (slug, options) => {
       setPicked(true);

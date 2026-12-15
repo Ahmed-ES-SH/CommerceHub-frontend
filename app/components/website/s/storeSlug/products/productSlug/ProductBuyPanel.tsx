@@ -62,6 +62,7 @@ export default function ProductBuyPanel({ product, locale }: Props) {
     icon: product.icon,
     store: product.store,
     default_variant_id: purchase.variant?.id ?? null,
+    has_options: product.variants.length > 1,
   };
   const canAdd = Boolean(purchase.variant) && purchase.availability?.purchasable
     && purchase.quantity <= availability && !purchase.loading && !purchase.failed;

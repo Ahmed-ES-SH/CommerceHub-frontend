@@ -13,10 +13,16 @@ export type HomeSearchState = {
   featured: ProductCard[];
   /** What the shopper typed. */
   query: string;
-  /** The trimmed query once it is long enough to search; "" otherwise. */
+  /** The settled search term: the one `results` answer. "" when nothing is searched. */
   term: string;
   /** Every match across the street, in street order. */
   results: ProductCard[];
+  /** True while the typed term has no answer yet; the last search stays up. */
+  searching: boolean;
+  /** True when the last search got no answer. */
+  failed: boolean;
+  /** Runs the failed search again. */
+  retry: () => void;
   /** Matches per store slug. */
   hitsByStore: Record<string, ProductCard[]>;
   openSlug: string;

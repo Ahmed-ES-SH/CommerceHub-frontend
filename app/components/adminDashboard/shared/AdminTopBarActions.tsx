@@ -13,7 +13,7 @@ export default function AdminTopBarActions({ locale }: { locale: Locale }) {
       <div className="hidden items-center gap-6 lg:flex">
         <Link
           href={routes.home(locale)}
-          className="min-h-11 content-center text-canvas-white underline-offset-4 hover:underline"
+          className="min-h-11 content-center underline-offset-4 hover:underline"
         >
           {labels.viewSite}
         </Link>

@@ -96,7 +96,6 @@ function streetFront(store: ClosedFrontShop, locale: Locale, visitLabel: string)
           store={store}
           term=""
           hits={[]}
-          display={[]}
           open={false}
           shut={false}
           passKey={0}

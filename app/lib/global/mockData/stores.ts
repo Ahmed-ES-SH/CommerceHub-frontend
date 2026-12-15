@@ -1,8 +1,16 @@
+import { categories } from "@/app/lib/global/mockData/categories";
 import { heroPhoto } from "@/app/lib/global/mockData/images";
-import type { StoreCard } from "@/app/lib/global/catalogTypes";
+import type { CategoryRef, StoreCard } from "@/app/lib/global/catalogTypes";
 
 /** A store without the counts the catalog derives from its products. */
 export type MockStore = Omit<StoreCard, "product_count">;
+
+/** The top-level category with this slug, without its children. */
+function mainCategory(slug: string): CategoryRef {
+  const found = categories.find((category) => category.slug === slug);
+  if (!found) throw new Error(`Unknown category "${slug}"`);
+  return { id: found.id, slug: found.slug, name: found.name };
+}
 
 /*
   The six demo stores (DESIGN.md, Demo stores), in street order. Colors,
@@ -19,6 +27,7 @@ export const mockStores: MockStore[] = [
     description: "Merino knitwear, made in small runs.",
     logo: null,
     initials: "NK",
+    category: mainCategory("clothing"),
     theme: {
       primary_color: "#0f766e",
       on_color: "#ffffff",
@@ -37,6 +46,7 @@ export const mockStores: MockStore[] = [
     description: "Loose-leaf green and black teas.",
     logo: null,
     initials: "ST",
+    category: mainCategory("food-and-drink"),
     theme: {
       primary_color: "#c9e4ca",
       on_color: "#1c3b22",
@@ -55,6 +65,7 @@ export const mockStores: MockStore[] = [
     description: "Wheel-thrown mugs, bowls and plates.",
     logo: null,
     initials: "CK",
+    category: mainCategory("home-and-kitchen"),
     theme: {
       primary_color: "#c8461e",
       on_color: "#ffffff",
@@ -73,6 +84,7 @@ export const mockStores: MockStore[] = [
     description: "Notebooks, pens and desk goods.",
     logo: null,
     initials: "PP",
+    category: mainCategory("stationery"),
     theme: {
       primary_color: "#2e3a59",
       on_color: "#ffffff",
@@ -91,6 +103,7 @@ export const mockStores: MockStore[] = [
     description: "Cables, chargers and desk tech.",
     logo: null,
     initials: "BB",
+    category: mainCategory("electronics"),
     theme: {
       primary_color: "#7c3aed",
       on_color: "#ffffff",
@@ -109,6 +122,7 @@ export const mockStores: MockStore[] = [
     description: "Houseplants in handmade clay pots.",
     logo: null,
     initials: "MM",
+    category: mainCategory("garden"),
     theme: {
       primary_color: "#f4b6c2",
       on_color: "#4a1b28",
@@ -127,6 +141,8 @@ export const mockStores: MockStore[] = [
     description: "Spokes, rims and workshop tools.",
     logo: null,
     initials: "RS",
+    // The nearest of the six: no category covers a workshop.
+    category: mainCategory("garden"),
     theme: {
       primary_color: "#962f10",
       on_color: "#ffffff",

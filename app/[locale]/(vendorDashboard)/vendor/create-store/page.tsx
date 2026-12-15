@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import CartProvider from "@/app/components/global/CartProvider";
-import ToastProvider from "@/app/components/global/ToastProvider";
-import TranslationsProvider from "@/app/components/global/TranslationsProvider";
+import SiteChrome from "@/app/components/global/SiteChrome";
 import CreateStoreScreen from "@/app/components/vendorDashboard/vendor/create-store/CreateStoreScreen";
 import { createStorePageData } from "@/app/helpers/dashboard/createStorePageData";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
@@ -29,19 +27,16 @@ export async function generateMetadata({ params }: CreateStorePageProps): Promis
 // Create store (spec V2, build notes 08): the page a seller without a store
 // opens, and the page a seller whose store was rejected opens again. UI
 // only: the fields check themselves and the sample helper answers; no store
-// is created and no request is sent. "?mock=" opens another state.
+// is created and no request is sent. "?mock=" opens another state. It sits
+// outside the dashboard frame, so it carries the site's header and footer.
 export default async function CreateStorePage({ params }: CreateStorePageProps) {
   const { locale } = await params;
   if (!hasLocale(locale)) notFound();
   const pageData = createStorePageData();
 
   return (
-    <TranslationsProvider messages={pickMessages(locale, namespaces)}>
-      <CartProvider>
-        <ToastProvider>
-          <CreateStoreScreen locale={locale} pageData={pageData} />
-        </ToastProvider>
-      </CartProvider>
-    </TranslationsProvider>
+    <SiteChrome locale={locale} messages={pickMessages(locale, namespaces)}>
+      <CreateStoreScreen locale={locale} pageData={pageData} />
+    </SiteChrome>
   );
 }

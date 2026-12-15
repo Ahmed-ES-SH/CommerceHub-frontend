@@ -28,7 +28,7 @@ type StreetFrontProps = {
   picked: boolean;
   /** Bumps each time a window opens, to pass its shutter down and up. */
   passKey: number;
-  /** The store's window: its goods on closed glass, its plinths when open. */
+  /** The store's window: the plinths when it stands open. */
   display: ProductCard[];
   /** Entrance delay for this front's shutter, or null once the street is open. */
   entranceDelay: number | null;
@@ -37,7 +37,7 @@ type StreetFrontProps = {
 
 /*
   One shopfront (DESIGN.md, The Street). Closed: a plain fascia over glass
-  with the name running down it and two goods; the whole front is a button.
+  with the name running down it and the category icon; the whole front is a button.
   Open: the fascia carries the name and count, the glass is the shop window.
   Below 820px closed fronts become 66px strips.
 */
@@ -82,7 +82,6 @@ export default function StreetFront({
           store={store}
           term={term}
           hits={hits}
-          display={display}
           open={open}
           shut={shut}
           passKey={passKey}
@@ -93,7 +92,7 @@ export default function StreetFront({
             role="region"
             aria-labelledby={`fascia-${store.slug}`}
             hidden={!open}
-            className="absolute inset-0 z-1 flex min-w-[540px] flex-col px-[26px] pt-[22px] max-lg:min-w-[500px] max-md:static max-md:min-w-0 max-md:gap-[18px] max-md:px-4 max-md:pt-[18px]"
+            className="absolute inset-0 z-1 flex min-w-[540px] flex-col px-[26px] pt-[22px] max-lg:min-w-[440px] max-lg:px-5 max-md:static max-md:min-w-0 max-md:gap-[18px] max-md:px-4 max-md:pt-[18px]"
           >
             {open && <StreetWindow store={store} term={term} hits={hits} display={display} />}
           </div>

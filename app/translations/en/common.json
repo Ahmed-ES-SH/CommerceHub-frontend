@@ -44,6 +44,12 @@
   "footer": {
     "disclosure": "CommerceHub is a portfolio demo. Payments run in Stripe test mode, and demo data resets every night.",
     "nav": "Footer",
+    "about": "One street of independent stores. Each one packs its own bag and checks out on its own.",
+    "shop": "Shop",
+    "searchProducts": "Search products",
+    "allStores": "All stores",
+    "stores": "Stores on the street",
+    "sell": "Sell",
     "demoAccounts": "Demo accounts",
     "openStore": "Open a store"
   },
@@ -70,6 +76,8 @@
   "product": {
     "add": "Add",
     "addLabel": "Add {product} to your {store} bag",
+    "chooseOptions": "Choose options",
+    "chooseOptionsLabel": "Choose options for {product} from {store}",
     "soldOut": "Sold out"
   },
   "cart": {
@@ -95,6 +103,14 @@
     },
     "visit": "Visit",
     "visitLabel": "Visit {store}"
+  },
+  "storeCategories": {
+    "clothing": "Clothing",
+    "food-and-drink": "Food and drink",
+    "home-and-kitchen": "Home and kitchen",
+    "stationery": "Stationery",
+    "electronics": "Electronics",
+    "garden": "Garden"
   },
   "search": {
     "quote": "“{term}”"

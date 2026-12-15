@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import StreetFront from "@/app/components/website/shared/StreetFront";
 import StreetNote from "@/app/components/website/shared/StreetNote";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
+import { useFrontInView } from "@/app/hooks/website/useFrontInView";
 import type { OpenFront } from "@/app/hooks/website/useStreetFronts";
 import type { ProductCard, StoreCard } from "@/app/lib/global/catalogTypes";
 
@@ -49,6 +50,7 @@ export default function Street({
 }: StreetProps) {
   const t = useTranslation("street");
   const [entering, setEntering] = useState(true);
+  const openByHand = useFrontInView(openSlug, onOpenFront);
   const anyHits = Boolean(term) && stores.some((store) => hitsByStore[store.slug]?.length);
 
   useEffect(() => {
@@ -62,7 +64,7 @@ export default function Street({
       <ul
         id="street"
         aria-label={t.label}
-        className="flex h-[440px] gap-3 max-md:h-auto max-md:flex-col max-md:gap-2"
+        className="flex h-[440px] scroll-mt-24 gap-3 [overflow-anchor:none] max-lg:h-[460px] max-lg:gap-2 max-md:h-auto max-md:flex-col"
       >
         {stores.map((store, index) => (
           <StreetFront
@@ -76,7 +78,7 @@ export default function Street({
             passKey={passKey}
             display={windows[store.slug] ?? []}
             entranceDelay={entering ? ENTRANCE_START_MS + index * ENTRANCE_STAGGER_MS : null}
-            onOpen={onOpenFront}
+            onOpen={openByHand}
           />
         ))}
       </ul>

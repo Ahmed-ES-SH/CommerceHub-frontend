@@ -52,7 +52,7 @@ export default function StreetNote({ stores, openSlug, term, hitsByStore, matche
           })}
         </b>{" "}
         {richMessage(t.noteLooking, storeValues)}{" "}
-        <a href={matchesHref} className="font-semibold text-awning-cobalt underline underline-offset-4">
+        <a href={matchesHref} className="font-semibold text-awning-cobalt underline underline-offset-4 pointer-coarse:py-2.5">
           {t.seeMatches}
         </a>
       </>
@@ -61,7 +61,7 @@ export default function StreetNote({ stores, openSlug, term, hitsByStore, matche
 
   return (
     <p className="mt-3 flex flex-wrap justify-between gap-4 text-[0.95rem] text-dusk-ink">
-      <span aria-live="polite" className="[&_b]:text-night-ink">
+      <span aria-live="polite" className="min-w-0 wrap-anywhere [&_b]:text-night-ink">
         {note}
       </span>
       <span>{t.demo}</span>

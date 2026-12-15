@@ -6,7 +6,7 @@ import type { VendorStore } from "@/app/lib/dashboard/vendorStore";
 */
 export default function VendorStoreName({ store }: { store: VendorStore }) {
   return (
-    <span className="truncate text-[0.98rem] font-semibold whitespace-nowrap text-canvas-white lg:border-s lg:border-canvas-white/25 lg:ps-4">
+    <span className="truncate text-[0.98rem] font-semibold whitespace-nowrap lg:border-s lg:border-kerb-line lg:ps-4">
       <bdi>{store.name}</bdi>
     </span>
   );

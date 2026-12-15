@@ -1,7 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { LogIn, User, UserPlus } from "lucide-react";
+import PillLink from "@/app/components/global/PillLink";
 import Menu, { type MenuRow } from "@/app/components/ui/Menu";
 import { headerMenuRows } from "@/app/helpers/global/headerMenuRows";
 import { useHomeHasFeatured } from "@/app/hooks/global/useHomeHasFeatured";
@@ -10,11 +10,12 @@ import { useTranslation } from "@/app/hooks/global/useTranslations";
 import { accountTriggerClass } from "@/app/lib/global/accountMenu";
 import { localeDirection } from "@/app/lib/global/locales";
 import { routes } from "@/app/lib/global/routes";
+import { cn } from "@/app/lib/global/utils";
 
 /*
-  The header's account area for a visitor who is not signed in: "Sign in" on
-  the wide screens, and the same person icon on a phone, whose menu holds the
-  way in and the header links (build notes 16).
+  The header's account area for a visitor who is not signed in (build notes
+  16): "Sign in" from 560px up, and below 1080px the person icon, whose menu
+  holds the way in and the section links that the narrow header hides.
 */
 export default function SignInMenu() {
   const locale = useLocale();
@@ -40,14 +41,14 @@ export default function SignInMenu() {
 
   return (
     <>
-      <Link href={routes.login(locale)} className="no-underline max-sm:hidden">
+      <PillLink href={routes.login(locale)} className="h-11 max-sm:hidden">
         {headerTexts.signIn}
-      </Link>
+      </PillLink>
       <Menu
         label={t.menuLabel}
         menuLabel={t.menuLabel}
         dir={localeDirection(locale)}
-        triggerClassName={accountTriggerClass + " hidden max-sm:inline-flex"}
+        triggerClassName={cn(accountTriggerClass, "hidden w-11 justify-center px-0 max-lg:inline-flex")}
         trigger={<User className="size-5 flex-none" aria-hidden="true" />}
         rows={rows}
       />

@@ -8,28 +8,35 @@ export type SectionHeadProps = {
   level?: 1 | 2;
   lede?: ReactNode;
   link?: { href: string; label: string };
+  /** A button after the link, e.g. "Clear search". */
+  action?: ReactNode;
 };
 
 /*
   A section's heading row (DESIGN.md, Layout): the headline and a one-line
-  Dusk Ink description at the start, an optional cobalt link at the end,
+  Dusk Ink description at the start, an optional cobalt link and button at the end,
   32px above the content.
 */
-export default function SectionHead({ id, title, level = 2, lede, link }: SectionHeadProps) {
+export default function SectionHead({ id, title, level = 2, lede, link, action }: SectionHeadProps) {
   const Heading = level === 1 ? "h1" : "h2";
 
   return (
     <div className="mb-8 flex flex-wrap items-end justify-between gap-6">
-      <div>
-        <Heading id={id} className="text-headline max-w-[18ch]">
+      <div className="min-w-0">
+        <Heading id={id} className="text-headline max-w-[18ch] wrap-anywhere">
           {title}
         </Heading>
         {lede && <p className="mt-2.5 max-w-[54ch] text-dusk-ink">{lede}</p>}
       </div>
-      {link && (
-        <Link href={link.href} className="font-bold text-awning-cobalt underline underline-offset-4">
-          {link.label}
-        </Link>
+      {(link || action) && (
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          {link && (
+            <Link href={link.href} className="inline-flex items-center font-bold text-awning-cobalt underline underline-offset-4 pointer-coarse:min-h-11">
+              {link.label}
+            </Link>
+          )}
+          {action}
+        </div>
       )}
     </div>
   );

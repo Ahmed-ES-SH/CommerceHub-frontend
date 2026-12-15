@@ -19,10 +19,19 @@
     "lede": "Picked by the CommerceHub team from store nominations. The tag on each product is the store that sells it.",
     "resultsTitle": "Everything matching {term}",
     "resultsLede": "{products} from {stores}. The tag on each product is the store that sells it.",
+    "emptyHeading": "Nothing matches {term}",
     "emptyTitle": "No store sells that yet",
-    "emptyBody": "Check the spelling, or try a broader word like “mug” or “tea”.",
+    "emptyBody": "Check the spelling, or try a broader word.",
+    "emptyWords": {
+      "mug": "mug",
+      "tea": "tea"
+    },
     "clear": "Clear search",
-    "seeEvery": "See every match"
+    "seeEvery": "See every match",
+    "searching": "Searching every store…",
+    "failedTitle": "The search didn’t go through",
+    "failedBody": "We couldn’t reach the stores. Check your connection, then try again.",
+    "retry": "Try again"
   },
   "cart": {
     "title": "Your cart, packed by store",

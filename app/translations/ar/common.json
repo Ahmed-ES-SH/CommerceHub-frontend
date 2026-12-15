@@ -44,6 +44,12 @@
   "footer": {
     "disclosure": "CommerceHub مشروع تجريبي ضمن معرض أعمال. يعمل الدفع في وضع الاختبار من Stripe، وتعود البيانات التجريبية إلى حالتها الأولى كل ليلة.",
     "nav": "روابط التذييل",
+    "about": "شارع واحد يجمع متاجر مستقلة. كل متجر يجهّز كيسه، وتدفع لكل متجر على حدة.",
+    "shop": "تسوّق",
+    "searchProducts": "ابحث عن منتج",
+    "allStores": "كل المتاجر",
+    "stores": "متاجر الشارع",
+    "sell": "البيع",
     "demoAccounts": "حسابات تجريبية",
     "openStore": "افتح متجرك"
   },
@@ -70,6 +76,8 @@
   "product": {
     "add": "أضِف",
     "addLabel": "أضِف {product} إلى كيس {store}",
+    "chooseOptions": "اختر الخيارات",
+    "chooseOptionsLabel": "اختر الخيارات: {product} من {store}",
     "soldOut": "نفدت الكمية"
   },
   "cart": {
@@ -107,6 +115,14 @@
     },
     "visit": "زُر",
     "visitLabel": "زُر {store}"
+  },
+  "storeCategories": {
+    "clothing": "ملابس",
+    "food-and-drink": "مأكولات ومشروبات",
+    "home-and-kitchen": "المنزل والمطبخ",
+    "stationery": "قرطاسية",
+    "electronics": "إلكترونيات",
+    "garden": "الحديقة"
   },
   "search": {
     "quote": "«{term}»"

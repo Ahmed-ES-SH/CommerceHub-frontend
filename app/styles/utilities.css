@@ -72,6 +72,33 @@
   }
 }
 
+/*
+  The awning rolled up: the lower edge of the site header. Its stripes are
+  as wide as the awning's and start at the same edge, so on the home page the
+  two join into one. The scallops hang over the page and take no space.
+*/
+@utility awning-edge {
+  position: relative;
+  height: 4px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--awning-cobalt) 0 64px,
+    var(--awning-stripe) 64px 128px
+  );
+  &::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    height: 10px;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 32px 10px at 32px 0, var(--awning-cobalt) 97%, transparent) 0 0 / 128px 10px repeat-x,
+      radial-gradient(ellipse 32px 10px at 96px 0, var(--awning-stripe) 97%, transparent) 0 0 / 128px 10px repeat-x;
+  }
+}
+
 /* A roll-up shutter in the store's color (needs --store-c). */
 @utility shutter-slats {
   background: repeating-linear-gradient(

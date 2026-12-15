@@ -1,6 +1,6 @@
 /*
-  Product line icons (DESIGN.md, Product card): drawn on a 100×100 grid,
-  stroked in the store's `tx` with a white fill. The first eighteen come from
+  Line icons (DESIGN.md, Product card and The Street): drawn on a 100×100
+  grid, stroked in the store's `tx` with a white fill. The first eighteen come from
   design-drafts/home-draft-6-high-street.html; the rest extend the set in the
   same stroke and proportions. Each icon is a list of SVG path data.
 */

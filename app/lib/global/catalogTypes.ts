@@ -5,12 +5,12 @@ import type { ProductIconName } from "@/app/lib/global/productIcons";
   Public catalog types for the website. They follow the response schemas in
   docs/APIs/api_v1.json (StoreCardResource, ProductCardResource,
   ProductPageResource, CategoryTreeResource, /variants/availability) with
-  three differences the frontend needs and the API should grow into:
+  four differences the frontend needs and the API should grow into:
   - ids and cents are typed as string ids and number cents,
   - every store carries its `theme` (DESIGN.md, Store colors; schema v6
     `stores.theme` jsonb) so store pieces can render in its own colors,
-  - every product carries an `icon`: home and search show line icons, not
-    photos (DESIGN.md, Product card).
+  - every store carries its main `category`, shown as a line icon on its tag,
+  - every product carries an `icon`, drawn where a product has no photo.
 */
 
 export type BagHandle = "tote" | "rope" | "twist" | "box";
@@ -53,12 +53,17 @@ export type StoreCard = {
   logo: { urls: string } | null;
   initials: string;
   theme: StoreTheme;
+  /** The top-level category the store mainly sells in. */
+  category: CategoryRef;
   product_count: number;
   hero_image: ImageResource;
 };
 
 /** The slice of a store that product cards, tags and bags need. */
 export type StoreRef = Pick<StoreCard, "slug" | "name" | "theme">;
+
+/** The store on a product card: its tag also shows the store's category. */
+export type ProductStoreRef = StoreRef & Pick<StoreCard, "category">;
 
 export type CategoryRef = { id: string; slug: string; name: string };
 
@@ -80,7 +85,7 @@ export type ProductVariant = {
   position: number;
 };
 
-/** ProductCardResource plus icon, store theme and the default variant. */
+/** ProductCardResource plus icon, store theme and category, and the default variant. */
 export type ProductCard = {
   id: string;
   slug: string;
@@ -89,9 +94,11 @@ export type ProductCard = {
   compare_at_from_cents: number | null;
   image: ImageResource | null;
   icon: ProductIconName;
-  store: StoreRef;
+  store: ProductStoreRef;
   /** The first purchasable variant, so a card can "Add" in one tap. */
   default_variant_id: string | null;
+  /** True when the shopper has to choose between variants before adding. */
+  has_options: boolean;
 };
 
 /** ProductPageResource. */
@@ -104,7 +111,7 @@ export type ProductPage = {
   images: ImageResource[];
   variants: ProductVariant[];
   icon: ProductIconName;
-  store: StoreRef & Pick<StoreCard, "description">;
+  store: ProductStoreRef & Pick<StoreCard, "description">;
 };
 
 /**

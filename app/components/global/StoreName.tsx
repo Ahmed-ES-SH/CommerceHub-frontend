@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { storeNameStyle, type StoreTypeRole } from "@/app/lib/global/storeFaces";
 import type { StoreRef } from "@/app/lib/global/catalogTypes";
 
@@ -11,6 +11,8 @@ type StoreNameProps = {
   href?: string;
   id?: string;
   tabIndex?: number;
+  /** Shown before the name, e.g. the store's category icon. */
+  before?: ReactNode;
   className?: string;
   style?: CSSProperties;
 };
@@ -21,7 +23,7 @@ type StoreNameProps = {
   The name is vendor text, so it sits in <bdi>. The element itself keeps the
   page direction, so start/end placement set by the caller still mirrors.
 */
-export default function StoreName({ store, role, href, id, tabIndex, className, style }: StoreNameProps) {
+export default function StoreName({ store, role, href, id, tabIndex, before, className, style }: StoreNameProps) {
   const props = {
     id,
     tabIndex,
@@ -31,12 +33,14 @@ export default function StoreName({ store, role, href, id, tabIndex, className, 
   if (href) {
     return (
       <Link href={href} {...props}>
+        {before}
         <bdi>{store.name}</bdi>
       </Link>
     );
   }
   return (
     <span {...props}>
+      {before}
       <bdi>{store.name}</bdi>
     </span>
   );

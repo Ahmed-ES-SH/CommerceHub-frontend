@@ -1,9 +1,11 @@
+import { productPhotos } from "@/app/lib/global/mockData/productPhotos";
 import type { ImageResource } from "@/app/lib/global/catalogTypes";
 
 /*
   Free Unsplash photos (https://unsplash.com/license), grouped by subject.
-  Every URL was checked to answer HTTP 200 on 2026-12-10. The home page shows
-  line icons, not photos; these are for the product page and storefront hero.
+  Every URL was checked to answer HTTP 200 on 2026-12-10. The pools fill a
+  product's gallery after its own photo (productPhotos.ts) and the storefront
+  heroes.
 */
 const pools = {
   mug: [
@@ -24,7 +26,6 @@ const pools = {
     "1603199506016-b9a594b593c0",
     "1612196808214-b8e1d6145a8c",
     "1590422749897-47036da0b0ff",
-    "1615486511484-92e172cc4fe0",
     "1525974160448-038dacadcc71",
   ],
   tea: [
@@ -38,26 +39,19 @@ const pools = {
     "1594631252845-29fc4cc8cde9",
     "1627435601361-ec25f5b1d0e5",
     "1544787219-7f47ccb76574",
-    "1505576399279-565b52d4ac71",
   ],
   knit: [
-    "1576566588028-4147f3842f27",
     "1620799140408-edc6dcb6d633",
     "1608234807905-4466023792f5",
     "1434389677669-e08b4cac3105",
-    "1511499767150-a48a237f0083",
     "1584670747417-594a9412fba5",
     "1578587018452-892bacefd3f2",
-    "1601924994987-69e26d50dc26",
-    "1610652492500-ded49ceeb378",
     "1520903920243-00d872a2d1c9",
-    "1574180566232-aaad1b5b8450",
     "1517841905240-472988babdf9",
   ],
   paper: [
     "1531346878377-a5be20888e57",
     "1517842645767-c639042777db",
-    "1544816155-12df9643f363",
     "1506784365847-bbad939e9335",
     "1455390582262-044cdead277a",
     "1583485088034-697b5bc54ccd",
@@ -76,7 +70,6 @@ const pools = {
     "1618384887929-16ec33fab9ef",
     "1593642632559-0c6d3fc62b89",
     "1505740420928-5e560c06d30e",
-    "1546868871-7041f2a55e12",
     "1609091839311-d5365f9ff1c5",
     "1558618666-fcd25c85cd64",
   ],
@@ -95,7 +88,6 @@ const pools = {
     "1614594975525-e45190c55d0b",
     "1593691509543-c55fb32d8de5",
     "1491147334573-44cbb4602074",
-    "1462536943532-57a629f6cc60",
     "1525498128493-380d1990a112",
   ],
 } as const;
@@ -106,6 +98,19 @@ const SIZE = { width: 1200, height: 1200 };
 
 function photoUrl(id: string, width: number, height: number): string {
   return `https://images.unsplash.com/photo-${id}?w=${width}&h=${height}&q=80&auto=format&fit=crop`;
+}
+
+/** A product's own photo, the first of its gallery; null when it has none. */
+export function leadPhoto(productSlug: string, alt: string, idPrefix: string): ImageResource | null {
+  const photo = productPhotos[productSlug];
+  if (!photo) return null;
+  return {
+    id: `${idPrefix}-img-lead`,
+    url: `${photoUrl(photo.id, SIZE.width, SIZE.height)}${photo.crop ? `&${photo.crop}` : ""}`,
+    alt_text: alt,
+    ...SIZE,
+    sort_order: 0,
+  };
 }
 
 /** `count` photos from a pool, starting at `start` and wrapping round. */

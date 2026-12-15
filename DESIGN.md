@@ -120,9 +120,9 @@ components:
     rounded: "{rounded.full}"
     padding: "3px 12px"
   header:
-    backgroundColor: "{colors.awning-cobalt-deep}"
-    textColor: "{colors.canvas-white}"
-    height: "64px"
+    backgroundColor: "{colors.canvas-white}"
+    textColor: "{colors.night-ink}"
+    height: "72px"
     padding: "0 28px"
   cart-count:
     backgroundColor: "{colors.marigold}"
@@ -161,7 +161,7 @@ components:
 
 # Design System: CommerceHub
 
-Reference build: `design-drafts/home-draft-6-high-street.html`. When this document and the reference build disagree, fix whichever is wrong; do not let them drift.
+Reference build: `design-drafts/home-draft-6-high-street.html`. When this document and the reference build disagree, fix whichever is wrong; do not let them drift. One known difference: the header, the logo and the footer were redesigned in the app on 2026-12-15, and this document describes the app.
 
 ## Overview
 
@@ -190,18 +190,18 @@ A saturated cobalt-and-marigold frame over cool pavement grey, with Night Ink fo
 
 ### Primary
 - **Awning Cobalt** (#2234c9): the platform itself. The base stripe of the awning and its scallops, inline links on pavement ("See all stores", "See every match"), the focus ring on light grounds and the text caret. Never on a store surface.
-- **Awning Cobalt Deep** (#1a2aa8): the sticky header bar, and the pressed or hover shade of any cobalt control.
-- **Awning Stripe** (#2b3fd8): the lighter alternate stripe and scallop of the awning. Never used on its own outside the awning.
+- **Awning Cobalt Deep** (#1a2aa8): the pressed or hover shade of any cobalt control.
+- **Awning Stripe** (#2b3fd8): the lighter alternate stripe and scallop of the awning. Never used on its own outside the awning and its rolled-up edge under the header.
 - **Awning Mist** (#dfe3ff): the hero lede and the "Try" label on the awning.
 
 ### Secondary
-- **Marigold** (#ffc531): market light. The one next action in a region ("Search all stores", "Open a store"), the header cart count, the focus ring on cobalt and on Night Ink, the selected state in the studio, text selection, and the short rules before studio facts. Text on marigold is always Night Ink.
+- **Marigold** (#ffc531): market light. The one next action in a region ("Search all stores", "Open a store"), the header cart count, the focus ring on the awning and on Night Ink, the selected state in the studio, text selection, and the short rules before studio facts. Text on marigold is always Night Ink.
 - **Marigold Deep** (#f5b80f): hover state of marigold actions.
 
 ### Neutral
 - **Pavement** (#eef0f5): the page ground below the awning.
 - **Pavement Deep** (#e1e4ee): the strip of road under the kerb, and the box-bag handle.
-- **Canvas White** (#ffffff): the search shell, window price tags, text on cobalt and on Night Ink.
+- **Canvas White** (#ffffff): the header bar, the footer's sign, the search shell, window price tags, text on cobalt and on Night Ink.
 - **Kerb Line** (#d3d6e3): hairline row dividers in the store directory, tag borders, and the 2px dashed empty-state outline.
 - **Night Ink** (#1b1a3a): all body text, line-button strokes, the kerb, the bag shelf, the directory's top rule, match pills, shutter labels, the toast, and the background of the studio band and footer. It replaces black everywhere.
 - **Dusk Ink** (#5a5878): secondary text: ledes and descriptions on pavement, "excl. tax", compare-at prices, the street note, placeholder text and the search icon.
@@ -221,7 +221,7 @@ A store's colors are not platform tokens. Each store record carries four values,
 |---|---|---|
 | `c` | The store's fill: fascia, window frame, shutter slats, product-tag fill, bag body, directory post, the 10px band on its product wells | Any hex the vendor picks |
 | `on` | Text on `c` | White or Night Ink, whichever reaches 4.5:1 on `c` |
-| `tx` | The store color as text and line art on light grounds: the vertical name, goods icons, window objects, directory name | Must reach 4.5:1 on both `tint` and Pavement; darken `c` until it does |
+| `tx` | The store color as text and line art on light grounds: the vertical name, category icon, directory name | Must reach 4.5:1 on both `tint` and Pavement; darken `c` until it does |
 | `tint` | The glass of its window and its product wells | `c` mixed about 18% into white (`color-mix(in oklab, c 18%, white)`) |
 
 **Demo stores (reference values).** These synthetic stores populate the drafts and seed data; each one passes the Contrast Pair Rule.
@@ -243,7 +243,7 @@ Shutter slats derive from `c`: `color-mix(in oklab, c 78%, Night Ink)` slats wit
 
 **The Two Layers Rule.** The platform layer (cobalt, marigold, Night Ink, pavement, Anybody, Familjen Grotesk) and the store layer (a store's `c`/`on`/`tx`/`tint` and its typeface) never trade places. A store's color and type appear only on things that store owns: its front, window, shutter, product wells and tags, bag, and directory row. Platform chrome is never painted in a store color, and a store surface is never cobalt or marigold.
 
-**The Canopy Rule.** Cobalt belongs to the platform's frame: header, awning, links and focus. Nothing a store owns is cobalt.
+**The Canopy Rule.** Cobalt belongs to the platform's frame: the logo, the awning and its edge under the header, links and focus. Nothing a store owns is cobalt.
 
 **The Market Light Rule.** Marigold marks the one thing to do next in a region. One marigold action per region; everything else is a Night Ink line button.
 
@@ -263,10 +263,9 @@ Shutter slats derive from `c`: `color-mix(in oklab, c 78%, Night Ink)` slats wit
 - **Display** (Anybody 880, width 118%, clamp(2.4rem, 4.9vw, 4.4rem), line-height 0.9, −0.035em): the hero headline only, white on the awning, set as two deliberate lines ("Search the / whole street").
 - **Headline** (Anybody 850, width 122%, clamp(2rem, 4vw, 3.3rem), 0.95, −0.03em): section headings, max 18ch. The studio band uses a larger step (870, width 128%, clamp(2.2rem, 4.4vw, 3.7rem), 0.93).
 - **Step numeral** (Anybody 850, width 130%, 1.3rem): the digit inside each 52px step circle.
-- **Wordmark** (Anybody 850, width 120%, 1.28rem, −0.01em): "CommerceHub" in the header.
 - **Title** (Familjen Grotesk 600, 1.05rem, 1.3): product names. Step titles 1.2rem; empty-state titles 1.25rem; the window's store description 1.08rem.
 - **Body** (Familjen Grotesk 400, 17px, 1.55; 16px below 560px): running copy at 40–54ch. The hero lede is 1.06rem at 46ch.
-- **Label** (Familjen Grotesk 700, 0.98rem, 1): button text. Small buttons 0.86–0.9rem; header links 600 at 0.95rem; cart count 700 at 0.8rem; match pills 700 at 0.82rem.
+- **Label** (Familjen Grotesk 700, 0.98rem, 1): button text. Small buttons 0.86–0.9rem; header links 600 at 17px; footer links 400 at 0.95rem; cart count 700 at 0.8rem; match pills 700 at 0.82rem.
 - **Small print** (Familjen Grotesk 400, 0.78–0.92rem): "excl. tax", product counts, the street note (0.95rem), field labels (0.85rem).
 
 Prices: the amount at 1.12rem/700 (1rem on window tags), then the compare-at price struck through and "excl. tax" in Dusk Ink at about 0.85rem. Every price, count and subtotal uses tabular numerals.
@@ -290,7 +289,7 @@ Each place a store name appears multiplies `fs` by a fixed factor:
 |---|---|
 | Open fascia | 1.05 × fs |
 | Vertical name on closed glass | 1.02 × fs (0.82 × fs on phone strips) |
-| Product-well store tag | 0.55 × fs |
+| Product-well store tag | 0.55 × fs, at least 13px |
 | Bag print | 0.9 × fs |
 | Directory name | 1.6 × fs (1.15 × fs below 560px) |
 
@@ -310,19 +309,20 @@ Content sits in a centered 1240px column with 28px side gutters (18px below 560p
 
 **The awning** is a two-column grid (flexible headline column, 470px column for lede, search and chips; gap 28px 56px; bottom-aligned), padded 42px top and 38px bottom before the 30px scallops. It stacks to one column at 1080px.
 
-**The street** sits 46px below the awning. On wide screens it is a 440px-tall flex row with 12px gaps: closed fronts take `flex-grow: 1`, the open front takes `flex-grow: 7.8` (about 88px closed fronts and a 680px window at full width). The open window's content keeps a minimum width (540px, 500px below 1080px) and is clipped while the front grows. A 12px Night Ink kerb and a 22px Pavement Deep road run under the whole street, overhanging it by 10px each side. The street note sits 12px below: the live message on the left, "Demo stores and stock." on the right.
+**The street** sits 46px below the awning. On wide screens it is a 440px-tall flex row with 12px gaps: closed fronts take `flex-grow: 1`, the open front takes `flex-grow: 7.8` (about 88px closed fronts and a 680px window at full width). Below 1080px the street is 460px tall with 8px gaps, closed fronts thin to a 4px frame and the open front takes `flex-grow: 11`, so the window stays about 500px wide at 820px. The open window's content keeps a minimum width (540px, 440px below 1080px) and is clipped while the front grows. A 12px Night Ink kerb and a 22px Pavement Deep road run under the whole street, overhanging it by 10px each side. The street note sits 12px below: the live message on the left, "Demo stores and stock." on the right.
 
 **Grids:**
 - Products: 4 columns (gaps 28px rows, 22px columns), 3 at 1080px, 2 at 820px (22px / 14px below 560px).
 - "Your cart, packed by store": steps (0.9fr) beside bags (1.1fr), 64px gap, bottom-aligned; stacked at 1080px with a 44px gap.
-- Bags: a grid that adds one column per store (min 184px), scrolling sideways when the cart holds more stores than fit.
+- Bags: a grid that adds one column per store (min 184px, 156px below 560px), scrolling sideways when the cart holds more stores than fit.
 - Directory: one row per store (10px post, name, description and count, "Visit" button), 26px gaps, 22px row padding.
 - Studio: copy beside a maker panel (two equal columns, 56px gap), stacked at 820px; the maker's preview front sits above its controls below 1080px.
 
 **Breakpoints** are 1080px, 820px and 560px, and the layout must hold at 360px.
-- **Below 1080px:** header section links hide, the awning stacks, the window shows two products instead of three, and the product grid drops to three columns.
-- **Below 820px:** the street stacks vertically. Closed fronts become 66px strips (a 14px fascia edge on the left, the name horizontal in the store's face, goods and match pill on the right). The open front keeps a 54px fascia and its window flows to its content.
-- **Below 560px:** the sign-in link hides, the search stacks with a full-width button, product cards stack price above "Add", and bags scale to 78%.
+- **Below 1080px:** header section links hide, the awning stacks, the window's three plinths keep a readable width (124–185px) and slide sideways when they don't all fit, and the product grids drop to three columns. The featured grid keeps four until 820px, because its eight products would leave a gap in three.
+- **Below 820px:** the street stacks vertically. Closed fronts become 66px strips (a 14px fascia edge on the left, the name horizontal in the store's face, category icon and match pill on the right). The open front keeps a 54px fascia and its window flows to its content. Opening a front keeps it under the shopper's finger while the window above closes, then scrolls just far enough to show it.
+- **Below 560px:** the sign-in link hides, the search stacks with a full-width button, product cards stack price above "Add", the drawn bags scale to 78% (their subtotals and buttons keep their size) on a shelf that runs to the screen's edges, and the studio band sits 90px below the last section with 64px padding.
+- **On touch:** controls grow to 44px (Accessibility). Submitting the hero search puts the keyboard away, and a search or a chip brings the street into view.
 
 ## Elevation & Depth
 
@@ -368,16 +368,16 @@ Quiet pill controls under a loud street. The personality lives in the awning, th
 ### Buttons
 - **Shape:** full pill, 2px border, 700-weight Familjen Grotesk, no icons that only decorate, never a trailing arrow.
 - **Accent (marigold):** 46px tall, 22px side padding, Night Ink text. The one main action of its region: "Search all stores" on the awning, "Open a store" in the studio.
-- **Line:** transparent with a 2px Night Ink border and Night Ink text, 38px tall, 16px side padding, 0.9rem. Hover fills Night Ink with white text. Used for "Add", "Visit", "Clear search".
+- **Line:** transparent with a 2px Night Ink border and Night Ink text, 38px tall (at least 44px on coarse pointers), 16px side padding, 0.9rem. Hover fills Night Ink with white text. Used for "Add", "Visit", "Clear search".
 - **Line small:** 34px tall, 13px side padding, 0.86rem (44px tall on coarse pointers). Used inside windows and bags: "Add", "Visit Copper Kettle", "Check out".
-- **States:** background and color change over 150ms; buttons sink 1px when pressed. Focus is a 3px outline at 3px offset: Awning Cobalt on pavement and white, marigold on the awning, the header and Night Ink.
+- **States:** background and color change over 150ms; buttons sink 1px when pressed. Focus is a 3px outline at 3px offset: Awning Cobalt on pavement and white, marigold on the awning and Night Ink.
 
 ### Chips
 - **Quick-search chips** sit under the search on the awning: full pills in white at 12% with a 30% white border, white 0.92rem text, 3px 12px padding, after a "Try" label in Awning Mist. Hover raises the fill to 22%. They fill the search and run it at once; they have no selected state.
 
 ### Cards / Containers
-- **Product card:** not a boxed card. A square image well (14px radius) filled with the store's `tint`, a 10px band of `c` along its top edge, and the product's line icon in `tx` at 46% width. The store tag sits in the well's bottom-left corner: `c` fill, `on` text, the store's own face at 0.55 × fs, 6px radius, 4px 10px padding; it links to the store. Below the well: the product name (title), then a row with the price and a line "Add" button.
-- **Empty state:** a 2px dashed Kerb Line outline, 14px radius, 36px padding, holding a title that says what happened ("No store sells that yet"), a line saying what to try, and a line button ("Clear search").
+- **Product card:** not a boxed card. A square well (14px radius) with a 10px strip of `c` across its top, then the product's photo filling the rest (`object-cover`). The store's `tint` shows while the photo loads. A product with no photo, or one that fails to load, shows its store's category icon in `tx` at 46% width. The store tag sits in the well's bottom-left corner: `c` fill, `on` text, the store's category icon (18px, stroke 8, no fill) before the name in the store's own face at 0.55 × fs (at least 13px), 6px radius, 4px 8px padding, and a 1px border of `on` at 35% so a pale tag holds its edge on a pale photo; it links to the store. The photo opens the product through the name's link, so it adds no tab stop. Below the well: the product name (title), then a row with the price and a line "Add" button, stacked when the card is narrower than 240px. A product with several variants shows "Choose options", a link to its page, instead of "Add". Cards in a row share one height, so their buttons line up.
+- **Empty state:** a 2px dashed Kerb Line outline, 14px radius, 36px padding, holding a title that says what happened ("No store sells that yet"), a line saying what to try, and line buttons: words to search ("mug", "tea") and "Clear search". A search that fails uses the same box with "Try again".
 - **Shadow strategy:** none (see the One Float Rule).
 
 ### Inputs / Fields
@@ -388,17 +388,26 @@ Quiet pill controls under a loud street. The personality lives in the awning, th
 - **Error / disabled:** errors use Error Brick for the border and message. Disabled controls drop to 50% opacity and ignore the pointer.
 
 ### Navigation
-- **Header:** a sticky 64px bar in Awning Cobalt Deep. The wordmark (bag mark: marigold handle, white body, cobalt slot) is followed by 600-weight section links (Featured, Stores, Sell on CommerceHub) that underline with a 2px white border on hover. On the right: "Sign in" and the cart link with a 24px marigold count. Links hide below 1080px and "Sign in" below 560px; the cart always stays.
+- **Header:** one sticky white bar, 72px tall (64px below 560px), on every public, auth and shopper page, Create store and page not found. It holds the logo, then 600-weight section links (Featured, Stores, Sell on CommerceHub) that get a 3px cobalt line on hover and on the current page. At the other end: the language, "Sign in" (or "Account") as a 44px Night Ink line pill, and the cart link with a 24px marigold count. Section links hide below 1080px and move into the person menu, the word "Cart" hides below 820px, and the "Sign in" pill below 560px; the cart always stays.
+- **Awning edge:** the awning rolled up under the header: a 4px stripe and 10px shallow scallops, with the awning's own 64px stripes. On the home page it joins the awning into one piece; on every other page it is the only awning there is. It never animates.
+- **Dashboards:** the seller and admin frames are tools with a side navigation, so they have their own 64px white bar with the same logo, a Kerb Line hairline under it, and no awning edge or footer. A page never shows two bars.
 - **Cart count:** bumps to 1.35× and back (400ms, spring) whenever an item is added.
-- **Footer:** Night Ink band, Ink Haze text at 0.9rem, light underlined links, and the demo disclosure ("CommerceHub is a portfolio demo. Payments run in Stripe test mode, and demo data resets every night.").
+- **Footer:** one Night Ink band on the same pages as the header. The logo hangs from its top edge as a shop sign: a white board (8px radius) on two 3px Ink Line hangers. Beside it are four lists of links (Shop, Stores on the street, Sell, Account), with 700-weight white titles and Ink Light links that underline on hover. Below an Ink Rule hairline: the demo disclosure ("CommerceHub is a portfolio demo. Payments run in Stripe test mode, and demo data resets every night.") and an underlined "Demo accounts" link. Store names are plain Familjen Grotesk here, because the footer is the platform's.
+
+### Logo
+- **Files:** `public/logo.png` (the mark, "Hub" and the tagline) and `public/small-logo.png` (the mark alone). `SiteLogo` draws both.
+- **Ground:** the logo is cobalt, so it always stands on Canvas White. Never put it on cobalt or Night Ink, and never recolor it.
+- **Top bars:** 52px tall from 560px up, without the tagline, which would be 4px tall there; the mark alone, 48px tall, below 560px.
+- **Footer sign:** the whole logo with its tagline, 216px wide.
+- **Arabic:** the logo never mirrors.
 
 ### The Awning (signature)
 Vertical stripes alternating Awning Cobalt and Awning Stripe every 64px, ending in the scalloped edge, carrying the display headline (white), the lede (Awning Mist), the search and the quick chips. On load the scallops unroll once (scale from 0, 600ms spring, 100ms delay).
 
 ### The Street (signature, hero)
 Six shopfronts in a fixed order, one open at a time. The order never changes; only widths and shutters do.
-- **Closed front:** a 56px fascia in `c` (no text), then glass in `tint` showing the store's name running top to bottom (`writing-mode: vertical-rl`) in its own face and `tx`, and two of its goods as line icons at the bottom. The whole front is one transparent button ("Look in the {store} window", `aria-expanded`, `aria-controls` the window) with an inset focus ring. Hover lightens the glass 20% toward white.
-- **Open front (the shop window):** the fascia shows the store name in its face (1.05 × fs, `on`) with "{n} products" on the right. The glass (12px frame) holds lettering at the top (the store's one-line description, a meta line, and a "Visit {store}" line button on the right) and up to three plinths at the bottom. Each plinth is the product's line icon (84px, `tx`) standing on a translucent white block (55%) of stepped height, with a white price tag on its face: name, price, "excl. tax", "Add". The window is a labelled region; focus moves to the store name when it is opened by keyboard.
+- **Closed front:** a 56px fascia in `c` (no text), then glass in `tint` showing the store's name running top to bottom (`writing-mode: vertical-rl`) in its own face and `tx`, and its category's line icon (52px, `tx`) at the bottom. Line icons stand for a store's category (clothing, food and drink, home and kitchen, stationery, electronics, garden), never for a product. The whole front is one transparent button ("Look in the {store} window", `aria-expanded`, `aria-controls` the window) with an inset focus ring. Hover lightens the glass 20% toward white.
+- **Open front (the shop window):** the fascia shows the store name in its face (1.05 × fs, `on`) with "{n} products" on the right. The glass (12px frame) holds lettering at the top (the store's one-line description, a meta line, and a "Visit {store}" line button on the right) and up to three plinths at the bottom. Each plinth is the product's photo (84px square, a 3px white frame open at the bottom) standing on a translucent white block (55%) of stepped height, with a white price tag on its face: name, price, "excl. tax", "Add". The window is a labelled region; focus moves to the store name when it is opened by keyboard.
 - **Match pill:** a 28px Night Ink pill hanging just below the fascia of a closed front, showing that store's number of matches.
 - **Street note:** a live (polite) line under the kerb that always says what the street is showing: which window is open, how many stores sell the search term, or that none do and what to try.
 
@@ -431,8 +440,8 @@ One orchestrated entrance, then motion only in answer to what the person does.
 
 - **Easing:** `--ease-out: cubic-bezier(.2, .8, .2, 1)` for shutters and the street; `--spring: cubic-bezier(.2, .9, .25, 1.15)` for small objects that land (pills, count, bags, toast, scallops).
 - **Entrance (the only unprompted motion):** scallops unroll (600ms, 100ms delay), then shutters roll up front by front (800ms, 110ms stagger, from 450ms).
-- **Opening a front:** widths change over 650ms ease-out while the new window's shutter passes (800ms). The closed front's name and goods fade back in after 250ms.
-- **Search:** shutters fall or rise (800ms); match pills drop in (350ms spring); matching goods brighten and grow to 1.12× while the rest fade to 25%. If the open window has no matches, the street walks to the store with the most matches after 320ms of no typing (immediately on submit or a chip).
+- **Opening a front:** widths change over 650ms ease-out while the new window's shutter passes (800ms). The closed front's name and category icon fade back in after 250ms.
+- **Search:** shutters fall or rise (800ms); match pills drop in (350ms spring); a matching store's category icon grows to 1.12× while the rest fade to 25%. The page keeps the last settled search until the new one answers; after 250ms the grid dims to 60% and the lede says it is still looking. If the open window has no matches, the street walks to the store with the most matches after 320ms of no typing (immediately on submit or a chip).
 - **Add to cart:** count bump (400ms), bag hop (500ms), toast (300ms).
 - **Controls:** 150ms color changes, 1px press.
 - **Reduced motion:** with `prefers-reduced-motion: reduce`, every animation and transition is off and every state change is instant; shutters start up.
@@ -499,7 +508,7 @@ Arabic copy is written for Arabic readers, not translated word for word: short, 
 - Text contrast is WCAG AA 4.5:1 everywhere, including every store's `on` and `tx` pair (see the Contrast Pair Rule).
 - Visible focus on every control: 3px outline, 3px offset, cobalt on light grounds and marigold on cobalt and ink; the front buttons use an inset ring (−4px offset).
 - Each closed front is a real button with `aria-expanded` and `aria-controls`; each window is a region labelled by its store name. The street is a labelled list.
-- The street note is `aria-live="polite"`; the toast is `role="status"`. Decorative art (vertical names, goods, shutters, bags) is `aria-hidden`, and the store's name is given to assistive tech once, in text.
+- The street note is `aria-live="polite"`; the toast is `role="status"`. Decorative art (vertical names, category icons, shutters, bags) is `aria-hidden`, and the store's name is given to assistive tech once, in text.
 - Icon-only or repeated buttons carry the store in their accessible name ("Add Ramen bowl to your Copper Kettle bag", "Visit Copper Kettle").
 - Touch targets are at least 44px on coarse pointers.
 - `lang` and `dir` are set on `<html>` for the page's locale; text in the other script is wrapped in `<bdi>` or carries `dir="auto"`, and gets its own `lang` when it is a whole phrase.

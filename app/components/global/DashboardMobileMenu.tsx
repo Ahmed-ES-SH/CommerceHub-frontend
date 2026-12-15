@@ -43,7 +43,7 @@ export default function DashboardMobileMenu({
         <button
           type="button"
           aria-label={count && count > 0 ? countLabel : labels.menu}
-          className="relative inline-flex size-11 flex-none items-center justify-center rounded-full text-canvas-white transition-colors duration-150 hover:bg-awning-cobalt lg:hidden"
+          className="relative inline-flex size-11 flex-none items-center justify-center rounded-full transition-colors duration-150 hover:bg-pavement lg:hidden"
         >
           <Menu className="size-6" aria-hidden="true" focusable="false" />
           {count !== undefined && count > 0 && (

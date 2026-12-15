@@ -17,23 +17,24 @@ type SiteChromeProps = {
 };
 
 /*
-  The platform frame of the public website and the shopper's dashboard
-  (contracts/routes.md): the header with its account menu and cart, the
-  footer, the guest cart and the toast. Both areas need the same chrome, so
-  it lives here rather than in either layout.
+  The platform frame of every page outside the seller and admin dashboards:
+  the public website, the auth pages, the shopper's dashboard, Create store
+  and page not found. It is the only place that renders the site's header and
+  footer, with the guest cart and the toast they need.
 */
 export default async function SiteChrome({ locale, messages, children }: SiteChromeProps) {
-  const { featured } = await getHomeData();
+  const { featured, stores } = await getHomeData();
+  const hasFeatured = featured.length > 0;
 
   return (
     <TranslationsProvider messages={messages}>
       <CartProvider>
         <ToastProvider>
-          <HomeHasFeaturedProvider hasFeatured={featured.length > 0}>
+          <HomeHasFeaturedProvider hasFeatured={hasFeatured}>
             <SiteHeader locale={locale} />
             {children}
           </HomeHasFeaturedProvider>
-          <SiteFooter locale={locale} />
+          <SiteFooter locale={locale} stores={stores} hasFeatured={hasFeatured} />
         </ToastProvider>
       </CartProvider>
     </TranslationsProvider>

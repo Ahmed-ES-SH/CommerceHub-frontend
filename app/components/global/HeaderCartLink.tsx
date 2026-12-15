@@ -22,7 +22,7 @@ export default function HeaderCartLink() {
     <Link
       href={routes.cart(locale)}
       aria-label={formatMessage(header.cartLabel, { items: formatPlural(items, count, locale) })}
-      className="inline-flex items-center gap-2 no-underline"
+      className="inline-flex min-h-11 items-center gap-2 no-underline"
     >
       <svg
         viewBox="0 0 24 24"
@@ -36,7 +36,7 @@ export default function HeaderCartLink() {
         <path d="M5 8h14l-1.3 12H6.3z" />
         <path d="M9 8V6.5a3 3 0 0 1 6 0V8" />
       </svg>
-      <span className="max-sm:hidden">{header.cart}</span>
+      <span className="max-md:hidden">{header.cart}</span>
       <span
         key={bumpKey}
         className={cn(

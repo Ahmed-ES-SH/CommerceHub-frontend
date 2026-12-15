@@ -54,7 +54,7 @@ export default function LanguageLinks({ pathname }: { pathname: string }) {
               onClick={(event) => switchTo(event, target, href)}
               className={cn(
                 "border-b-2 py-1.5 no-underline",
-                current ? "border-canvas-white" : "border-transparent opacity-80 hover:border-canvas-white hover:opacity-100",
+                current ? "border-current" : "border-transparent opacity-80 hover:border-current hover:opacity-100",
               )}
             >
               <span lang={target}>{t.names[target]}</span>

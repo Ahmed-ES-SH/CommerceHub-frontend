@@ -52,7 +52,7 @@ export type DashboardFrameProps = {
   menuCount?: number;
   /** Spoken label for the count on the mobile menu control. */
   menuCountLabel?: string;
-  /** Beside the wordmark: the store's name. */
+  /** Beside the logo: the store's name. */
   brand?: ReactNode;
   /** At the other end of the top bar: the store link, the language, the account. */
   actions?: ReactNode;
@@ -63,8 +63,9 @@ export type DashboardFrameProps = {
 };
 
 /*
-  The frame of the dashboards (build notes 04 and 10): a cobalt top bar, a
-  Night Ink side navigation, and the page's content beside it. It knows
+  The frame of the dashboards (build notes 04 and 10): a white top bar with
+  the logo in place of the site's header and footer, a Night Ink side
+  navigation, and the page's content beside it. It knows
   nothing about vendors; the area gives it the rows, the words and the parts
   that are its own. The side navigation is hidden on small screens, where the
   menu button opens the same rows in a panel.
@@ -85,7 +86,7 @@ export default function DashboardFrame({
 
   return (
     <div className="flex min-h-full flex-1 flex-col bg-pavement text-night-ink">
-      <header className="focus-on-dark sticky top-0 z-40 flex h-16 items-center bg-awning-cobalt-deep px-4 text-canvas-white">
+      <header className="sticky top-0 z-40 flex h-16 items-center border-b border-kerb-line bg-canvas-white px-4 text-night-ink">
         <a
           href="#main"
           className="sr-only rounded-full bg-marigold px-4 py-2 font-bold text-night-ink focus:not-sr-only focus:absolute focus:start-4 focus:top-3"

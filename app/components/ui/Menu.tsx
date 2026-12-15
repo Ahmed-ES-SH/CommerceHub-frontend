@@ -143,8 +143,9 @@ export default function Menu({
       </DropdownMenu.Trigger>
       <DropdownMenu.Portal>
         {/*
-          The 10px offset puts the panel's top edge at the header's bottom
-          edge: the 44px trigger sits in the middle of the 64px header.
+          The 10px offset puts the panel's top edge at the bottom of a 64px
+          bar, where the 44px trigger sits in the middle. Phones need that: the
+          panel fills the width there. On wider screens it floats.
         */}
         <DropdownMenu.Content
           align="end"

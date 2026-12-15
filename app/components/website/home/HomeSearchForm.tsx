@@ -2,6 +2,7 @@
 
 import PillButton from "@/app/components/global/PillButton";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
+import { scrollToStreet } from "@/app/helpers/website/scrollToStreet";
 import { useHomeSearch } from "@/app/hooks/website/useHomeSearch";
 
 /*
@@ -20,10 +21,9 @@ export default function HomeSearchForm() {
       onSubmit={(event) => {
         event.preventDefault();
         search(query, { now: true });
-        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        document
-          .getElementById("street")
-          ?.scrollIntoView({ block: "nearest", behavior: reduced ? "auto" : "smooth" });
+        // On touch, put the keyboard away so it doesn't cover the street.
+        if (window.matchMedia("(pointer: coarse)").matches) inputRef.current?.blur();
+        scrollToStreet();
       }}
       className="flex items-center gap-1.5 rounded-full bg-canvas-white py-[5px] ps-[18px] pe-[5px] text-night-ink shadow-awning-lift focus-within:shadow-search-focus max-sm:flex-wrap max-sm:rounded-[22px] max-sm:p-1.5"
     >
@@ -45,6 +45,7 @@ export default function HomeSearchForm() {
         ref={inputRef}
         id="home-search"
         type="search"
+        enterKeyHint="search"
         value={query}
         onChange={(event) => search(event.target.value)}
         placeholder={t.placeholder}

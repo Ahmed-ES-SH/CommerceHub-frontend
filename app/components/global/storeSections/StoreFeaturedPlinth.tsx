@@ -1,6 +1,6 @@
 import Link from "next/link";
 import AddToCartButton from "@/app/components/global/AddToCartButton";
-import ProductIcon from "@/app/components/global/ProductIcon";
+import ProductPhoto from "@/app/components/global/ProductPhoto";
 import ProductPrice from "@/app/components/global/ProductPrice";
 import type { Locale } from "@/app/lib/global/locales";
 import { cn } from "@/app/lib/global/utils";
@@ -20,7 +20,7 @@ const TAG_TILT = [
 
 /*
   One featured product on display (DESIGN.md, The Street: plinths): its
-  line icon standing on a block of the store's tint, with a tilted white
+  framed photo standing on a block of the store's tint, with a tilted white
   price tag on the block's face (name linking to the product, price,
   "excl. tax", Add). The plinths stand on one Night Ink kerb.
 */
@@ -28,7 +28,9 @@ export default function StoreFeaturedPlinth({ product, index, locale }: StoreFea
   const step = index % BLOCK_TOP.length;
   return (
     <li className="flex w-[236px] min-w-0 shrink-0 flex-col items-center max-md:w-[200px]">
-      <ProductIcon name={product.icon} stroke={4} className="-mb-0.5 size-[112px] text-store-tx max-md:size-[88px]" />
+      <span className="relative block size-[112px] max-md:size-[88px] overflow-hidden rounded-t-md border-[3px] border-b-0 border-canvas-white bg-store-tint">
+        <ProductPhoto product={product} size={112} />
+      </span>
       <div className={cn("w-full rounded-t bg-store-tint px-3 pb-5", BLOCK_TOP[step])}>
         <div
           className={cn(
@@ -42,7 +44,7 @@ export default function StoreFeaturedPlinth({ product, index, locale }: StoreFea
           >
             <bdi>{product.name}</bdi>
           </Link>
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <ProductPrice
               size="tag"
               priceCents={product.price_from_cents}

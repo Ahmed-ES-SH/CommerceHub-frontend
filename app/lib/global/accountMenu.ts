@@ -1,8 +1,8 @@
 import type { Me, SessionStore } from "@/app/lib/global/mockSession";
 
-/** The account trigger's look: a white pill in the cobalt bar, 44px to touch. */
+/** The account trigger's look: a Night Ink line pill in the white bar, 44px to touch. */
 export const accountTriggerClass =
-  "group/trigger h-11 items-center gap-1.5 rounded-full bg-canvas-white px-4 text-[0.92rem] font-bold text-awning-cobalt-deep transition-colors duration-150 hover:bg-awning-mist max-sm:w-11 max-sm:justify-center max-sm:px-0";
+  "group/trigger h-11 items-center gap-1.5 rounded-full border-2 border-night-ink px-4 text-[0.92rem] font-bold text-night-ink transition-colors duration-150 hover:bg-night-ink hover:text-canvas-white max-sm:w-11 max-sm:justify-center max-sm:px-0";
 
 /** The rows of the menu, in the order the build notes give them. */
 export type AccountMenuItem =

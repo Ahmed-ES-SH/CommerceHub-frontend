@@ -2,23 +2,26 @@ import Link from "next/link";
 
 type SiteLogoProps = { href: string; label: string };
 
-// The wordmark: the bag mark (marigold handle, white body, cobalt slot) and
-// "CommerceHub" in Anybody 850 at 120% width (DESIGN.md, Navigation).
+/*
+  The logo of the top bars (DESIGN.md, Logo). Phones get the mark alone,
+  wider screens the full logo. The browser downloads only the one it shows.
+  The logo is cobalt, so the bar under it is always white. At this size the
+  tagline would be 4px tall, so the clip leaves out the lower end corner that
+  holds it; the footer's sign shows the whole logo.
+*/
 export default function SiteLogo({ href, label }: SiteLogoProps) {
   return (
-    <Link
-      href={href}
-      aria-label={label}
-      className="flex shrink-0 items-center gap-2.5 font-heading text-[1.28rem] font-[850] tracking-[-0.01em] no-underline [font-stretch:120%]"
-    >
-      <svg viewBox="0 0 32 32" className="size-[30px]" aria-hidden="true" focusable="false">
-        <path d="M9 12V9a7 7 0 0 1 14 0v3" className="fill-none stroke-marigold" strokeWidth={3} strokeLinecap="round" />
-        <path d="M5 12h22l-2 16H7z" className="fill-canvas-white" />
-        <path d="M12 19h8" className="stroke-awning-cobalt-deep" strokeWidth={2.4} strokeLinecap="round" />
-      </svg>
-      <span lang="en" dir="ltr">
-        CommerceHub
-      </span>
+    <Link href={href} aria-label={label} className="block shrink-0">
+      <picture>
+        <source media="(min-width: 35rem)" srcSet="/logo.png" width={638} height={264} />
+        <img
+          src="/small-logo.png"
+          alt=""
+          width={302}
+          height={285}
+          className="h-12 w-auto max-w-none sm:h-13 sm:[clip-path:polygon(0_0,100%_0,100%_73%,47%_73%,47%_100%,0_100%)]"
+        />
+      </picture>
     </Link>
   );
 }

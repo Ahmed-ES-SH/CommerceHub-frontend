@@ -33,7 +33,7 @@ export default function VendorViewStoreLink({
       href={routes.store(locale, shown.slug)}
       className="inline-flex min-h-11 items-center no-underline"
     >
-      <span className="border-b-2 border-transparent py-1 text-[0.95rem] font-semibold text-canvas-white transition-colors duration-150 hover:border-canvas-white">
+      <span className="border-b-2 border-transparent py-1 text-[0.95rem] font-semibold transition-colors duration-150 hover:border-current">
         {t.viewStore}
       </span>
     </Link>
