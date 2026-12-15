@@ -52,7 +52,8 @@ app/
   hooks/     global/  website/  dashboard/
   helpers/   global/  website/  dashboard/
   lib/       global/  website/  dashboard/
-  translations/                en.json, ar.json
+  translations/                en/ and ar/, one <namespace>.json per page or area
+  styles/                      utilities.css, motion.css (imported by globals.css)
   globals.css                  design tokens (DESIGN.md)
 proxy.ts                       redirects paths without a locale to /ar or /en
 ```
@@ -61,6 +62,8 @@ proxy.ts                       redirects paths without a locale to /ar or /en
 
 - The root layout is `app/[locale]/layout.tsx`. Nothing routable sits directly in `app/`; `proxy.ts` sends a path without a locale to the visitor's language (a saved `locale` cookie, then `Accept-Language`, then `en`). Supported locales come from `app/lib/global/locales.ts`.
 - One route group per area: `(website)` for public pages (home, search, storefronts at `/s/{store-slug}`, product, cart, checkout), `(auth)`, `(userDashboard)`, `(vendorDashboard)` and `(adminDashboard)`. A group may add its own `layout.tsx`.
+- Dashboard pages sit in a `(frame)` route group inside `vendor/` and `admin/`. Its `layout.tsx` draws the dashboard frame (`app/components/global/DashboardFrame.tsx`). `(frame)` appears in neither the address nor the components path. `vendor/create-store` is outside it, because it has no frame.
+- Link addresses come from `app/lib/global/routes.ts`.
 - Route folders hold only Next.js file conventions: `page.tsx`, `layout.tsx`, `loading.tsx`, `error.tsx`, `not-found.tsx`, `route.ts` and similar. No components, hooks or helpers inside route folders.
 - A `page.tsx` stays thin: it reads params, loads data and composes the components from its own components folder.
 
@@ -76,6 +79,12 @@ Each page's components live in `app/components/<area>/<page>/`:
 | `app/[locale]/(website)/page.tsx` | `app/components/website/home/` |
 | `app/[locale]/(website)/s/[storeSlug]/page.tsx` | `app/components/website/s/storeSlug/` |
 | `app/[locale]/(auth)/login/page.tsx` | `app/components/auth/login/` |
+| `app/[locale]/(website)/s/[storeSlug]/products/[productSlug]/page.tsx` | `app/components/website/s/storeSlug/products/productSlug/` |
+| `app/[locale]/(vendorDashboard)/vendor/(frame)/page.tsx` | `app/components/vendorDashboard/vendor/` |
+| `app/[locale]/(adminDashboard)/admin/(frame)/orders/[orderNumber]/page.tsx` | `app/components/adminDashboard/admin/orders/orderNumber/` |
+| `app/[locale]/(vendorDashboard)/vendor/(frame)/products/new/page.tsx` and `app/[locale]/(vendorDashboard)/vendor/(frame)/products/[productId]/page.tsx` | `app/components/vendorDashboard/vendor/products/productId/` (one shared form) |
+
+These rows show the patterns. `specs/001-remaining-screens/contracts/routes.md` lists every screen of that spec, and `screens/SCREENS-STATUS.md` also has the pages built before it.
 
 - A new page and its components folder are created together, even if the folder starts with one file.
 - One component per file. The file name is PascalCase and matches the default export (`HomeAwning.tsx`).
@@ -86,14 +95,14 @@ Each page's components live in `app/components/<area>/<page>/`:
 
 - `app/hooks/`, `app/helpers/` and `app/lib/` each split into `global/` (any area), `website/` (public pages) and `dashboard/` (the user, vendor and admin dashboards). Auth uses `global/`.
 - Hooks are `useName.tsx` and start with `"use client"` when they use client APIs. Helpers are camelCase functions (`getTranslations.ts`). `lib/` holds configuration, constants and clients (`fonts.ts`, `storeFaces.ts`, `locales.ts`, `utils.ts`).
-- Translations live in `app/translations/<locale>.json`. When one nears 300 lines, split it by namespace into `app/translations/<locale>/<namespace>.json`.
+- Translations live in `app/translations/<locale>/<namespace>.json`. Each namespace has one line in the `Messages` type in `app/lib/global/translations.ts`, which loads the files. When one nears 300 lines, split it into two namespaces (`adminOrders`, `adminOrderDetails`).
 - Import through the `@/` alias (`@/app/components/website/home/HomeAwning`), not long relative paths.
 
 ### Arabic and English
 
 The site ships in Arabic (right-to-left) and English. Neither is a second-class translation (DESIGN.md, Arabic and Right-to-Left).
 
-- **No hard-coded interface text.** Every string comes from `app/translations/en.json` and `ar.json`, with the same keys in both. Server components use `getTranslations(locale, "namespace")`; client components use `useTranslation("namespace.key")`. `npm run check:translations` fails on a key missing from either file or an empty value.
+- **No hard-coded interface text.** Every string comes from `app/translations/en/<namespace>.json` and `ar/<namespace>.json`, with the same keys in both. Server components use `getTranslations(locale, "namespace")`; client components use `useTranslation("namespace.key")`. `npm run check:translations` fails on a key missing from either file or an empty value.
 - **Pages get the locale from params.** A `page.tsx` reads `locale`, checks it with `hasLocale()` and passes it down; components don't guess the language.
 - **Logical properties only.** Use `ms-*`, `me-*`, `ps-*`, `pe-*`, `start-*`, `end-*`, `text-start`, `text-end`, `border-s`, `rounded-s-*`. Never `ml-*`, `mr-*`, `pl-*`, `pr-*`, `left-*`, `right-*`, `text-left` or `text-right` in components. Use the `rtl:` variant only for what logical properties can't express (flipping a directional icon, mirroring a tilt).
 - **Type:** headings use the `text-display` and `text-headline` utilities, which switch to the Arabic sizes and line-heights under `lang="ar"`. Never set `tracking-*` on text that may be Arabic.
@@ -110,7 +119,7 @@ The site ships in Arabic (right-to-left) and English. Neither is a second-class 
 ### Design system
 
 - Follow `DESIGN.md` ("The High Street"). The reference build is `design-drafts/home-draft-6-high-street.html`.
-- Tokens live in `app/globals.css`:
+- Tokens live in `app/globals.css`, and utilities in `app/styles/utilities.css`:
   - Platform colors are Tailwind colors (`bg-pavement`, `text-night-ink`, `bg-marigold`, `bg-awning-cobalt`).
   - Store colors come from `--store-c`, `--store-on`, `--store-tx` and `--store-tint`, set on the store's element (`bg-store`, `text-store-on`, `text-store-tx`, `bg-store-tint`).
   - Signature patterns are utilities: `awning`, `shutter-slats`, `glass-reflection`, `kerb`, `tnum`, `focus-on-dark`.
@@ -197,7 +206,7 @@ The user supplies finished page designs as static HTML in `screens/html_screens/
 - Drop the Tailwind CDN script, the Google Fonts links and inline `tailwind.config`. Fonts come from the root layout (`font-sans`, `font-heading`).
 - Replace Material Symbols icons with `lucide-react`. Flip directional icons with `rtl:`.
 - Never link the design's `lh3.googleusercontent.com` photos. Use the images the mock data already has.
-- Move every visible string into `app/translations/en.json` and `ar.json` under the page's namespace. Write natural Arabic, not word-for-word translation.
+- Move every visible string into the page's namespace: `app/translations/en/<namespace>.json` and `ar/<namespace>.json`. Write natural Arabic, not word-for-word translation.
 - Split the page into components in `app/components/<area>/<page>/`, one per file. Reuse `<area>/shared/` components rather than duplicating them. Keep `page.tsx` thin.
 - Use logical properties only, and keep every file at 300 lines or fewer, as in the rules above.
 

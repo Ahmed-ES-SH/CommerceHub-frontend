@@ -20,7 +20,7 @@
 
 ## Progress
 
-**Checked against the code on 2026-12-15: 70 of 77 tasks are built. Next: T071 to T077.**
+**Checked against the code on 2026-12-15: 74 of 77 tasks are built. Next: T074, T076 and T077, which need the owner.**
 
 | Phase | Built | Not built |
 |---|---|---|
@@ -34,7 +34,7 @@
 | 8. Story 6, follow an order | 4 of 4 | |
 | 9. Story 7, grow a store | 9 of 9 | |
 | 10. Story 8, see the whole marketplace | 4 of 4 | |
-| 11. Finish | 0 of 7 | T071 to T077 |
+| 11. Finish | 4 of 7 | T074, T076, T077 |
 
 - This check looked for each task's files in the code. It didn't go through every state of every page.
 - The `[~]` tasks become `[x]` after the light checks in `quickstart.md` and the owner's look in `/en` and `/ar`.
@@ -42,6 +42,7 @@
 - T054 to T057 were compared with notes 17, 18 and 21 on 2026-12-14, and the gaps were closed. The owner checked the pages the same day, so phase 8 is done.
 - T058 to T066 were compared with notes 19, 20 and 21 on 2026-12-15 by reading the code. They wait for the owner's look in `/en` and `/ar`.
 - T067 to T070 were reviewed against notes 04, 05, 14 and 22 on 2026-12-15 by reading the code, and the light checks pass. The owner approved them the same day, so phase 10 is done.
+- T071, T072, T073 and T075 were reviewed on 2026-12-15 by reading the code, and the light checks pass. T071 also turned on the coupon field at checkout, because sellers can make coupons now. T071 to T073 wait for the owner's look (T074).
 
 ---
 
@@ -209,11 +210,11 @@
 
 ## Phase 11: Finish
 
-- [ ] T071 L0. Search `app/` for links to pages that don't exist and for later pages that are still hidden (SC-006), and remove addresses in `lib/global/routes.ts` that nothing uses
-- [ ] T072 L0. Read every `translations/ar/*.json` beside its English file for natural wording and one word per idea
-- [ ] T073 [P] L4. Search `app/components/` for physical `left` and `right` classes, hex colors and text outside the translation files, and fix them
+- [~] T071 L0. Search `app/` for links to pages that don't exist and for later pages that are still hidden (SC-006), and remove addresses in `lib/global/routes.ts` that nothing uses
+- [~] T072 L0. Read every `translations/ar/*.json` beside its English file for natural wording and one word per idea
+- [~] T073 [P] L4. Search `app/components/` for physical `left` and `right` classes, hex colors and text outside the translation files, and fix them
 - [ ] T074 Owner. Walk through the eight stories in `specs/001-remaining-screens/quickstart.md` at 360px and 1440px
-- [ ] T075 L0. Update the route table, and the moved paths, in `AGENTS.md` and `screens/SCREENS-STATUS.md`
+- [x] T075 L0. Update the route table, and the moved paths, in `AGENTS.md` and `screens/SCREENS-STATUS.md`
 - [ ] T076 L0. Hand `specs/001-remaining-screens/contracts/api-gaps.md` and emails E1 to E4 to `backend/specs/001-commercehub-platform/`, after the owner agrees
 - [ ] T077 Owner. Decide about the first build, now that every screen in `screens/SCREENS-STATUS.md` is finished
 
