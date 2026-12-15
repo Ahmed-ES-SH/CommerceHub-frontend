@@ -1,6 +1,7 @@
 "use client";
 
 import { Check } from "lucide-react";
+import type { ReactNode } from "react";
 import { storeColors } from "@/app/helpers/global/storeColors";
 import { studioSwatches, type StudioSwatchId } from "@/app/lib/global/studioOptions";
 
@@ -9,7 +10,7 @@ type StoreColorSwatchesProps = {
   color: string;
   onChange: (color: string) => void;
   /** The heading of the group of swatches. */
-  legend: string;
+  legend: ReactNode;
   /** The name of each swatch, in the page's language. */
   labels: Record<StudioSwatchId, string>;
   /** Keeps the radio ids of two groups on one page apart. */

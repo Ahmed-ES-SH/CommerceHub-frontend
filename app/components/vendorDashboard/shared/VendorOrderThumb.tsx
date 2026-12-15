@@ -6,6 +6,7 @@ import type { ProductIconName } from "@/app/lib/global/productIcons";
 const SIZES = {
   md: { box: "size-12", icon: "size-6", pixels: 48 },
   lg: { box: "size-16", icon: "size-8", pixels: 64 },
+  xl: { box: "size-28 max-sm:size-20", icon: "size-12", pixels: 112 },
 } as const;
 
 /*

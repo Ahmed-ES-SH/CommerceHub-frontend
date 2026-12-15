@@ -42,6 +42,7 @@
   },
   "previews": {
     "title": "Where shoppers see it",
+    "changeLook": "Change color and typeface",
     "front": "Your shopfront",
     "directory": "The street directory",
     "bags": "Your bags",

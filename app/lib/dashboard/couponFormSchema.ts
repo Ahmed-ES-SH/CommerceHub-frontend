@@ -1,0 +1,99 @@
+import { z } from "zod";
+import { isDay } from "@/app/helpers/dashboard/couponDays";
+import {
+  isAmountAboveZero,
+  readPercentBps,
+  readUsageLimit,
+} from "@/app/helpers/dashboard/couponFormInput";
+
+/*
+  The coupon form (build notes 20, the table of messages). The percentage and
+  the limit keep the typed text, so they are never turned into a float.
+*/
+
+const COUPON_CODE_MAX = 40;
+const CODE_PATTERN = new RegExp(`^[A-Z0-9_-]{3,${COUPON_CODE_MAX}}$`);
+
+/** A date that is only partly filled in: the browser hands over no text for it. */
+export const UNREADABLE_DAY = "unreadable";
+
+const cents = z.union([z.number(), z.nan()]).nullable();
+/** Null is the saved day, which depends on the time zone; "" is no date. */
+const day = z.string().nullable();
+
+const couponFormShape = z.object({
+  code: z.string(),
+  type: z.enum(["percentage", "fixed"]),
+  percent: z.string(),
+  amountCents: cents,
+  minSubtotalCents: cents,
+  startDay: day,
+  endDay: day,
+  usageLimit: z.string(),
+  isActive: z.boolean(),
+});
+
+export type CouponFormValues = z.infer<typeof couponFormShape>;
+
+export type CouponFormMessages = {
+  code: string;
+  percent: string;
+  amount: string;
+  minimum: string;
+  day: string;
+  endBeforeStart: string;
+  limit: string;
+  limitTooLow: (usedCount: number) => string;
+};
+
+export type CouponFormSaved = {
+  isNew: boolean;
+  usedCount: number;
+  /** The saved days in the browser's time zone, or "". */
+  startDay: string;
+  endDay: string;
+};
+
+type Problem = [field: keyof CouponFormValues, message: string];
+
+function dayProblems(values: CouponFormValues, messages: CouponFormMessages, saved: CouponFormSaved): Problem[] {
+  const start = values.startDay ?? saved.startDay;
+  const end = values.endDay ?? saved.endDay;
+  const problems: Problem[] = [];
+  if (start && !isDay(start)) problems.push(["startDay", messages.day]);
+  if (end && !isDay(end)) problems.push(["endDay", messages.day]);
+  // The end counts until its last moment, so a coupon for one day is fine.
+  if (problems.length === 0 && start && end && end < start) {
+    problems.push(["endDay", messages.endBeforeStart]);
+  }
+  return problems;
+}
+
+function limitProblem(text: string, messages: CouponFormMessages, saved: CouponFormSaved): string | null {
+  const limit = readUsageLimit(text);
+  if (limit === null) return null;
+  if (Number.isNaN(limit)) return messages.limit;
+  return limit < saved.usedCount ? messages.limitTooLow(saved.usedCount) : null;
+}
+
+export function couponFormSchema(messages: CouponFormMessages, saved: CouponFormSaved) {
+  return couponFormShape.superRefine((values, context) => {
+    const problems: Problem[] = [];
+    // A saved code can't be changed, so an old one is never refused here.
+    if (saved.isNew && !CODE_PATTERN.test(values.code)) problems.push(["code", messages.code]);
+    if (values.type === "percentage" && readPercentBps(values.percent) === null) {
+      problems.push(["percent", messages.percent]);
+    }
+    if (values.type === "fixed" && !isAmountAboveZero(values.amountCents)) {
+      problems.push(["amountCents", messages.amount]);
+    }
+    if (Number.isNaN(values.minSubtotalCents)) problems.push(["minSubtotalCents", messages.minimum]);
+    problems.push(...dayProblems(values, messages, saved));
+    const limit = limitProblem(values.usageLimit, messages, saved);
+    if (limit) problems.push(["usageLimit", limit]);
+
+    for (const [field, message] of problems) {
+      context.addIssue({ code: "custom", path: [field], message });
+    }
+  });
+}

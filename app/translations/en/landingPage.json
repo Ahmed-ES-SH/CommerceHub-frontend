@@ -1,4 +1,241 @@
 {
   "metaTitle": "Landing page — CommerceHub",
-  "metaDescription": "Build the first page shoppers see."
+  "metaDescription": "Build the first page shoppers see.",
+  "heading": {
+    "title": "Landing page",
+    "subtitle": "The first page shoppers see at {path}.",
+    "theme": "Store theme"
+  },
+  "failed": {
+    "title": "Your landing page didn't load",
+    "body": "Something went wrong on our side. Your draft is safe.",
+    "tryAgain": "Try again",
+    "retrying": "Trying again…"
+  },
+  "loading": "Loading your landing page…",
+  "bar": {
+    "label": "Publishing",
+    "publish": "Publish",
+    "publishing": "Publishing…",
+    "saving": "Saving draft…",
+    "saved": "Draft saved at {time}.",
+    "lastPublished": "Last published on {date}.",
+    "lastPublishedAt": "Last published on {date} at {time}.",
+    "changed": "Shoppers can't see your latest changes yet",
+    "changedShort": "Changes not published",
+    "never": "Your page isn't published yet",
+    "published": "Shoppers see this version",
+    "publishedWaiting": "Shoppers will see this version once your store is approved",
+    "problems": {
+      "one": "Fix {count} section before you publish",
+      "other": "Fix {count} sections before you publish"
+    },
+    "problem": "{section}: {problem} Your latest changes are saved after that.",
+    "notSaved": "Your last changes aren't saved",
+    "notSavedBody": "Check your connection. We keep trying.",
+    "empty": "Add at least one section to publish.",
+    "failed": "Your page wasn't published",
+    "failedBefore": "Shoppers still see the version from {date}. Try again.",
+    "failedNever": "Shoppers can't see your page yet. Try again.",
+    "failedWaiting": "Your draft is safe. Try again.",
+    "toast": "Landing page published. Shoppers see it within a minute.",
+    "toastWaiting": "Landing page published. Shoppers will see it once your store is approved.",
+    "viewStore": "View store"
+  },
+  "leave": {
+    "title": "Leave with unsaved changes?",
+    "problem": "{section} has an error, so your latest changes aren't saved.",
+    "failed": "Your latest changes aren't saved. Check your connection.",
+    "saving": "Your latest changes are still being saved. If you leave now, you may lose them."
+  },
+  "sections": {
+    "title": "Sections",
+    "count": {
+      "one": "{count} on your page",
+      "other": "{count} on your page"
+    },
+    "moveUp": "Move {name} up",
+    "moveDown": "Move {name} down",
+    "drag": "Drag {name} to a new place",
+    "notFilled": "Not filled in yet",
+    "add": "Add a section",
+    "addFull": "Your page has 20 sections, the most it can have. Remove one to add another.",
+    "emptyTitle": "Your page has no sections yet",
+    "emptyBody": "Add a Hero first. It is the first thing shoppers see.",
+    "moved": "{name}, now {place} of {total}",
+    "hasError": "Has an error"
+  },
+  "types": {
+    "hero": {
+      "name": "Hero",
+      "edit": "Edit Hero",
+      "line": "A large photo with your headline. Best at the top."
+    },
+    "featured_products": {
+      "name": "Featured products",
+      "edit": "Edit featured products",
+      "line": "Up to 8 products you pick, on display."
+    },
+    "categories_grid": {
+      "name": "Categories grid",
+      "edit": "Edit categories grid",
+      "line": "Links to the kinds of products you sell."
+    },
+    "banner": {
+      "name": "Banner",
+      "edit": "Edit banner",
+      "line": "One short message across the page, with a button if you like."
+    },
+    "text_image": {
+      "name": "Text and image",
+      "edit": "Edit text and image",
+      "line": "Tell your story, with or without a photo."
+    },
+    "faq": {
+      "name": "FAQ",
+      "edit": "Edit FAQ",
+      "line": "Questions and answers that open and close."
+    },
+    "newsletter_cta": {
+      "name": "Newsletter",
+      "edit": "Edit newsletter",
+      "line": "Collect emails from shoppers who want your news."
+    },
+    "product_grid": {
+      "name": "All products",
+      "edit": "Edit all products",
+      "line": "Everything you sell, with a category filter."
+    }
+  },
+  "picker": {
+    "title": "Add a section",
+    "add": "Add",
+    "addName": "Add {name}",
+    "cancel": "Cancel",
+    "close": "Close"
+  },
+  "panel": {
+    "remove": "Remove section"
+  },
+  "fields": {
+    "headline": "Headline",
+    "shortText": "Short text",
+    "heading": "Heading",
+    "headingOptional": "Heading (optional)",
+    "text": "Text",
+    "buttonLabel": "Button label",
+    "buttonLabelOptional": "Button label (optional)",
+    "buttonLinkOptional": "Button link (optional)",
+    "buttonLinkHint": "A page on CommerceHub, such as {example}.",
+    "counter": {
+      "one": "{used} of {count} character",
+      "other": "{used} of {count} characters"
+    },
+    "shortTextOptional": "Short text (optional)",
+    "showFilter": "Show the category filter"
+  },
+  "problems": {
+    "headline": "Enter a headline.",
+    "shortText": "Enter a short text.",
+    "heading": "Enter a heading.",
+    "text": "Enter a text.",
+    "products": "Choose at least one product.",
+    "categories": "Choose at least one category.",
+    "questions": "Add at least one question.",
+    "question": "Enter a question.",
+    "answer": "Enter an answer.",
+    "newsletterButton": "Enter a label for the button.",
+    "linkMissing": "Enter a link for the button, or remove its label.",
+    "labelMissing": "Enter a label for the button, or remove its link.",
+    "linkOutside": "Use a link inside CommerceHub that starts with /.",
+    "tooLong": {
+      "one": "Use {count} character or fewer.",
+      "other": "Use {count} characters or fewer."
+    }
+  },
+  "photo": {
+    "label": "Photo (optional)",
+    "choose": "Choose a photo",
+    "change": "Change photo",
+    "remove": "Remove photo",
+    "deleted": "This photo was deleted. Choose another one.",
+    "title": "Choose a photo",
+    "option": "Photo {number} of {total}",
+    "use": "Use this photo",
+    "cancel": "Cancel",
+    "close": "Close",
+    "nothingChosen": "Choose a photo first.",
+    "empty": "Your products have no photos yet. Add a photo to a product, then choose it here."
+  },
+  "photoSide": {
+    "label": "Photo side",
+    "start": "Start",
+    "end": "End"
+  },
+  "items": {
+    "chosen": "{count} of {total} chosen",
+    "remove": "Remove {name}",
+    "removed": "{name} removed"
+  },
+  "products": {
+    "label": "Products",
+    "choose": "Choose products",
+    "title": "Choose up to {count} products",
+    "search": "Search your products",
+    "noMatch": "No product matches “{term}”. Try another word.",
+    "use": "Use these products",
+    "cancel": "Cancel",
+    "close": "Close",
+    "full": "You've chosen {count}. Remove one to add another.",
+    "empty": "You have no active products yet. Put a product on sale, then choose it here.",
+    "hidden": "Shoppers can't see this product",
+    "deleted": "Deleted product",
+    "hiddenChosen": {
+      "one": "This includes {count} product that shoppers can't see. Close this window to remove it from the section.",
+      "other": "This includes {count} products that shoppers can't see. Close this window to remove them from the section."
+    }
+  },
+  "categories": {
+    "label": "Categories",
+    "full": "You've chosen {count}. Remove one to add another.",
+    "empty": "You have no active products yet. A category shows here once it has one.",
+    "unused": "None of your active products are in this category, so shoppers can't see it",
+    "deleted": "Deleted category"
+  },
+  "questions": {
+    "label": "Questions",
+    "count": "{count} of {total}",
+    "numbered": "Question {number}",
+    "question": "Question",
+    "answer": "Answer",
+    "add": "Add a question",
+    "full": "You have {count} questions, the most a section can have."
+  },
+  "newsletter": {
+    "agreement": "The email field and the agreement text are always the same: {agreement}",
+    "subscribers": "See your subscribers"
+  },
+  "remove": {
+    "title": "Remove {type}?",
+    "body": "Its texts are deleted from your draft.",
+    "published": "Shoppers still see it until you publish.",
+    "products": "Your products are not deleted.",
+    "confirm": "Remove section",
+    "cancel": "Keep section"
+  },
+  "preview": {
+    "title": "Preview of your draft",
+    "label": "Preview of your store page",
+    "desktop": "Desktop",
+    "mobile": "Mobile",
+    "editing": "Editing",
+    "edit": "Edit {name}",
+    "fill": "{type}: fill in its form to see it here.",
+    "notSeen": "{type}: shoppers don't see this section now."
+  },
+  "mobile": {
+    "edit": "Edit",
+    "preview": "Preview",
+    "back": "Back to sections"
+  }
 }

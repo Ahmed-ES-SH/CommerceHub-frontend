@@ -48,6 +48,8 @@ export type Messages = {
   landingPage: typeof import("@/app/translations/en/landingPage.json");
   storeTheme: typeof import("@/app/translations/en/storeTheme.json");
   coupons: typeof import("@/app/translations/en/coupons.json");
+  // The coupon's own page; the list, the statuses and the totals are in "coupons"
+  couponForm: typeof import("@/app/translations/en/couponForm.json");
   subscribers: typeof import("@/app/translations/en/subscribers.json");
   // Admin dashboard
   adminFrame: typeof import("@/app/translations/en/adminFrame.json");

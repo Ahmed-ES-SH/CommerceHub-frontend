@@ -1,17 +1,9 @@
-import StoreProductGrid from "@/app/components/website/s/storeSlug/StoreProductGrid";
-import { categoryFromQuery, type StoreCategory } from "@/app/helpers/website/getStoreCategories";
-import type { ProductCard, StoreRef } from "@/app/lib/global/catalogTypes";
-import type { Locale } from "@/app/lib/global/locales";
+import StoreProductGrid from "@/app/components/global/storeSections/StoreProductGrid";
+import { categoryFromQuery } from "@/app/helpers/website/getStoreCategories";
+import type { StoreGridProps } from "@/app/lib/global/storeSections/storePageData";
 import type { StorefrontSearchParams } from "@/app/lib/global/storeSections/storefrontSearchParams";
 
-type StoreFilteredProductGridProps = {
-  products: ProductCard[];
-  categories: StoreCategory[];
-  locale: Locale;
-  store: StoreRef;
-  showFilter: boolean;
-  searchParams: StorefrontSearchParams;
-};
+type StoreFilteredProductGridProps = StoreGridProps & { searchParams: StorefrontSearchParams };
 
 /*
   Reads `?category=` inside its Suspense boundary, so the storefront's

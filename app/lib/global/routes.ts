@@ -1,4 +1,5 @@
 import type { Locale } from "@/app/lib/global/locales";
+import type { StoreSectionType } from "@/app/lib/global/storeSections/storeSectionSchemas";
 
 /*
   Every address in the app (specs/001-remaining-screens/contracts/routes.md).
@@ -37,7 +38,9 @@ const vendorRoutes = {
   balance: (locale: Locale, filters: { type?: string; page?: number } = {}) =>
     withQuery(`/${locale}/vendor/balance`, filters),
   settings: (locale: Locale) => `/${locale}/vendor/settings`,
-  landingPage: (locale: Locale) => `/${locale}/vendor/landing-page`,
+  /** `section` opens that section; `add` opens one of that type, added if the draft has none. */
+  landingPage: (locale: Locale, open: { section?: string; add?: StoreSectionType } = {}) =>
+    withQuery(`/${locale}/vendor/landing-page`, open),
   theme: (locale: Locale) => `/${locale}/vendor/theme`,
   coupons: (locale: Locale, page?: number) => withQuery(`/${locale}/vendor/coupons`, { page }),
   newCoupon: (locale: Locale) => `/${locale}/vendor/coupons/new`,

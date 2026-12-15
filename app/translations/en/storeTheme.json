@@ -1,4 +1,81 @@
 {
   "metaTitle": "Store theme — CommerceHub",
-  "metaDescription": "Choose your store’s color and typeface."
+  "metaDescription": "Choose your store’s color and typeface.",
+  "loading": "Loading your store theme…",
+  "failed": {
+    "title": "Your store theme didn't load",
+    "body": "Something went wrong on our side. Your store keeps its saved look.",
+    "tryAgain": "Try again",
+    "retrying": "Trying again…"
+  },
+  "heading": {
+    "back": "Back to landing page",
+    "title": "Store theme",
+    "subtitle": "The color and lettering on everything that carries your name"
+  },
+  "readOnly": "Your store is suspended, so its color and typeface can't be changed.",
+  "color": {
+    "title": "Color",
+    "own": "Your own color",
+    "picker": "Pick a color from the palette",
+    "hint": "Any color works. We choose a text color that stays readable on it.",
+    "invalid": "Enter a color code, like {code}.",
+    "darker": "We made this color slightly darker, so your name stays readable."
+  },
+  "typeface": {
+    "title": "Typeface",
+    "arabicName": "An Arabic name looks the same in every typeface."
+  },
+  "shopfront": {
+    "title": "Your shopfront",
+    "bag": "Your bag",
+    "directory": "In the street directory"
+  },
+  "colors": {
+    "title": "Colors we work out for you",
+    "sample": "Aa",
+    "fill": {
+      "title": "Your color",
+      "note": "Name band, window frame and bag"
+    },
+    "onFill": {
+      "title": "Text on your color",
+      "white": "White, because it is easy to read here",
+      "dark": "Dark, because it is easy to read here"
+    },
+    "onLight": {
+      "title": "Text on light areas",
+      "darker": "A darker shade of your color",
+      "same": "The same as your color"
+    },
+    "glass": {
+      "title": "Window glass",
+      "note": "A light tint of your color"
+    }
+  },
+  "page": {
+    "title": "On your page",
+    "product": "Product card",
+    "noProduct": "Add a product to see its card here.",
+    "headings": "Headings",
+    "headingSample": "A heading on your page",
+    "newsletter": "Newsletter box",
+    "newsletterSample": {
+      "heading": "Hear about new products",
+      "body": "One email when something new arrives.",
+      "button_label": "Sign me up"
+    }
+  },
+  "bar": {
+    "saved": "All changes saved",
+    "active": "Shoppers see your new look as soon as you save",
+    "waiting": "Shoppers see this look once your store is approved",
+    "save": "Save changes",
+    "saving": "Saving…",
+    "discard": "Discard",
+    "savedToast": "Store theme saved",
+    "failed": "Your theme wasn't saved. Try again.",
+    "suspended": "Your store was suspended, so nothing was saved."
+  },
+  "leave": "Your new color and typeface will be lost."
 }

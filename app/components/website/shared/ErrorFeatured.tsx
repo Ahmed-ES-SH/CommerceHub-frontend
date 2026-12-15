@@ -1,4 +1,4 @@
-import ProductCard from "@/app/components/website/shared/ProductCard";
+import ProductCard from "@/app/components/global/ProductCard";
 import SectionHead from "@/app/components/website/shared/SectionHead";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
 import type { Locale } from "@/app/lib/global/locales";

@@ -1,17 +1,6 @@
 import { getCategories } from "@/app/helpers/website/getCategories";
 import { getStoreProducts } from "@/app/helpers/website/getStoreProducts";
-import type { ProductCard } from "@/app/lib/global/catalogTypes";
-
-/** A category the store sells in, with the products it holds there. */
-export type StoreCategory = {
-  id: string;
-  slug: string;
-  name: string;
-  productIds: string[];
-  count: number;
-  /** The first product in the store's display order, for the tile's photo or icon. */
-  firstProduct: ProductCard;
-};
+import type { StoreCategory } from "@/app/lib/global/storeSections/storePageData";
 
 /** The category the address asks for; a missing or unknown slug gives null (show everything). */
 export function categoryFromQuery(

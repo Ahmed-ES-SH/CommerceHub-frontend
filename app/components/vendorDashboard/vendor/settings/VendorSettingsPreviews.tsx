@@ -1,7 +1,8 @@
 "use client";
 
-import VendorSettingsBag from "@/app/components/vendorDashboard/vendor/settings/VendorSettingsBag";
-import VendorSettingsDirectory from "@/app/components/vendorDashboard/vendor/settings/VendorSettingsDirectory";
+import Link from "next/link";
+import VendorStoreBag from "@/app/components/vendorDashboard/shared/VendorStoreBag";
+import VendorStoreDirectory from "@/app/components/vendorDashboard/shared/VendorStoreDirectory";
 import VendorSettingsFront from "@/app/components/vendorDashboard/vendor/settings/VendorSettingsFront";
 import { vendorSettingsTheme } from "@/app/helpers/dashboard/vendorSettingsTheme";
 import { formatPlural } from "@/app/helpers/global/formatPlural";
@@ -10,12 +11,14 @@ import { useLocale } from "@/app/hooks/global/useLocale";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import { storeInitials } from "@/app/lib/dashboard/createStoreOptions";
 import type { VendorStoreSettings } from "@/app/lib/dashboard/vendorTypes";
+import { routes } from "@/app/lib/global/routes";
 
 /*
   Where shoppers see the store (build notes 8): the shopfront, the street
   directory and the bag, changing as the seller types. The store's own
   colors and face are the only thing of the store on the page. On a phone
-  the directory and the bag are hidden, so the shopfront has the room.
+  the directory and the bag are hidden, so the shopfront has the room. The
+  color and the typeface are changed on Store theme, so the link leads there.
 */
 export default function VendorSettingsPreviews({
   settings,
@@ -51,7 +54,7 @@ export default function VendorSettingsPreviews({
         </div>
         <div className={`${card} max-md:hidden`}>
           <span className={label}>{t.directory}</span>
-          <VendorSettingsDirectory
+          <VendorStoreDirectory
             name={name}
             description={state.description.trim()}
             face={face}
@@ -62,9 +65,15 @@ export default function VendorSettingsPreviews({
         </div>
         <div className={`${card} max-md:hidden`}>
           <span className={label}>{t.bags}</span>
-          <VendorSettingsBag name={name} color={color} face={face} />
+          <VendorStoreBag name={name} color={color} face={face} handle="tote" />
         </div>
       </div>
+      <Link
+        href={routes.vendor.theme(locale)}
+        className="inline-flex min-h-11 items-center self-start text-[0.95rem] font-semibold text-awning-cobalt hover:underline"
+      >
+        {t.changeLook}
+      </Link>
     </section>
   );
 }

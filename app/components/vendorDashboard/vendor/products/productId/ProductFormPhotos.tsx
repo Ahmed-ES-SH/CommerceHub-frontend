@@ -6,9 +6,12 @@ import ProductFormPhotoRefusals from "@/app/components/vendorDashboard/vendor/pr
 import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { formatNumber } from "@/app/helpers/global/formatNumber";
 import type { ProductFormPhotosState } from "@/app/hooks/dashboard/useProductFormPhotos";
-import { useProductPhotoDrag } from "@/app/hooks/dashboard/useProductPhotoDrag";
+import { useDragReorder } from "@/app/hooks/dashboard/useDragReorder";
 import { useLocale } from "@/app/hooks/global/useLocale";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
+
+/** A type of our own, so a photo dropped on a text field types nothing into it. */
+const PHOTO_DRAG_TYPE = "application/x-product-photo";
 
 /*
   Photos (build notes 6): the product's photos in order, the main one first,
@@ -28,7 +31,7 @@ export default function ProductFormPhotos({
   const t = useTranslation("productForm.photos");
   const locale = useLocale();
   const { list, moved } = photos;
-  const drag = useProductPhotoDrag(photos.move);
+  const drag = useDragReorder(PHOTO_DRAG_TYPE, photos.move);
 
   return (
     <section className="flex flex-col gap-5 rounded-2xl border border-kerb-line bg-canvas-white p-8 max-sm:p-5">

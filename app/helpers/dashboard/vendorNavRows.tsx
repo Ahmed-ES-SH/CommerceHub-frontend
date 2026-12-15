@@ -28,6 +28,7 @@ export function vendorNavRows(locale: Locale, texts: VendorNavTexts): DashboardN
     href: string;
     icon: LucideIcon;
     exact?: boolean;
+    alsoCurrentOn?: string[];
   }[] = [
     {
       id: "overview",
@@ -61,6 +62,8 @@ export function vendorNavRows(locale: Locale, texts: VendorNavTexts): DashboardN
       label: texts.landingPage,
       href: routes.vendor.landingPage(locale),
       icon: Store,
+      // Store theme is the other half of this page and has no row of its own.
+      alsoCurrentOn: [routes.vendor.theme(locale)],
     },
     {
       id: "coupons",
@@ -90,5 +93,6 @@ export function vendorNavRows(locale: Locale, texts: VendorNavTexts): DashboardN
       href: row.href,
       icon: <row.icon className="size-5" aria-hidden="true" focusable="false" />,
       exact: row.exact,
+      alsoCurrentOn: row.alsoCurrentOn,
     }));
 }

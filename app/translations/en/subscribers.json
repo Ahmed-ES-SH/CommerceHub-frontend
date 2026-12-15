@@ -1,4 +1,81 @@
 {
   "metaTitle": "Subscribers — CommerceHub",
-  "metaDescription": "People who want your store’s news."
+  "metaDescription": "People who want your store’s news.",
+  "heading": {
+    "title": "Subscribers",
+    "subtitle": "People who asked for news from {store}"
+  },
+  "export": {
+    "button": "Export CSV",
+    "preparing": "Preparing file…",
+    "done": {
+      "one": "File with {count} subscriber downloaded",
+      "other": "File with {count} subscribers downloaded"
+    },
+    "failed": "The file wasn't created. Try again."
+  },
+  "count": {
+    "one": "{count} subscriber",
+    "other": "{count} subscribers"
+  },
+  "latest": "Latest sign-up on {date}",
+  "steps": {
+    "title": "Write to them with your own email tool",
+    "text": "CommerceHub collects the emails for you, but doesn't send newsletters.",
+    "export": {
+      "title": "Export your list",
+      "text": "You get a CSV file with every subscriber."
+    },
+    "open": {
+      "title": "Open it in your email tool",
+      "text": "Most tools can import a CSV file."
+    },
+    "link": {
+      "title": "Add the unsubscribe link",
+      "text": "Each person has their own link in the file."
+    }
+  },
+  "list": {
+    "title": "Your list",
+    "order": "Newest first",
+    "hidden": "Real people's emails are hidden in the demo, also in the file."
+  },
+  "columns": {
+    "email": "Email",
+    "signedUp": "Signed up",
+    "link": "Unsubscribe link"
+  },
+  "pagination": {
+    "label": "Pages of subscribers",
+    "previous": "Previous",
+    "next": "Next",
+    "status": "Showing {from} to {to} of {total}"
+  },
+  "signUp": {
+    "title": "Where shoppers sign up",
+    "preview": "Preview of your Newsletter section: {heading}",
+    "edit": "Edit this section",
+    "add": "Add Newsletter section",
+    "removed": "Shoppers can't sign up right now. Your landing page has no Newsletter section.",
+    "suspended": "Shoppers can't sign up while your store is suspended."
+  },
+  "file": {
+    "title": "What's in the file",
+    "text": "Only people who are subscribed now. Anyone who unsubscribed is left out.",
+    "short": "The file has the email, the sign-up date and an unsubscribe link for each person.",
+    "again": "Export a new file before each newsletter, so people who unsubscribed are left out."
+  },
+  "empty": {
+    "title": "No subscribers yet",
+    "withSection": "Shoppers can sign up in the Newsletter section of your landing page.",
+    "withoutSection": "Add the Newsletter section to your landing page, so shoppers can sign up.",
+    "waiting": "Sign-up opens when your store is approved."
+  },
+  "failed": {
+    "title": "Your subscribers didn't load.",
+    "body": "Try again.",
+    "tryAgain": "Try again",
+    "retrying": "Trying again…"
+  },
+  "loading": "Loading subscribers…"
 }

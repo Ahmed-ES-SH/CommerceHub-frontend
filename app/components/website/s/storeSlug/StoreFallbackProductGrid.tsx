@@ -1,5 +1,5 @@
-import StoreProductGrid from "@/app/components/website/s/storeSlug/StoreProductGrid";
-import StoreSectionHead from "@/app/components/website/s/storeSlug/StoreSectionHead";
+import StoreProductGrid from "@/app/components/global/storeSections/StoreProductGrid";
+import StoreSectionHead from "@/app/components/global/storeSections/StoreSectionHead";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
 import { storeThemeStyle } from "@/app/helpers/global/storeThemeStyle";
 import { categoryFromQuery, getStoreCategories } from "@/app/helpers/website/getStoreCategories";

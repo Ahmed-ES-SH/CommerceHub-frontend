@@ -11,7 +11,7 @@ import type {
   ProductFormPhotosState,
   ProductFormPhotoView,
 } from "@/app/hooks/dashboard/useProductFormPhotos";
-import type { PhotoTileDrag } from "@/app/hooks/dashboard/useProductPhotoDrag";
+import type { DragTile } from "@/app/hooks/dashboard/useDragReorder";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import { cn } from "@/app/lib/global/utils";
 
@@ -33,7 +33,7 @@ export default function ProductFormPhoto({
   /** Left out when the photos can only be seen. */
   actions?: ProductFormPhotosState;
   /** Left out when the photo can't be dragged. */
-  drag?: PhotoTileDrag;
+  drag?: DragTile;
 }) {
   const t = useTranslation("productForm.photos");
   const number = index + 1;

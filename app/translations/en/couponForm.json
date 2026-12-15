@@ -1,0 +1,141 @@
+{
+  "metaTitle": {
+    "new": "Add coupon — CommerceHub",
+    "edit": "Edit coupon — CommerceHub"
+  },
+  "metaDescription": "Set the discount, the rules and the dates of a coupon.",
+  "back": "Back to coupons",
+  "title": {
+    "new": "Add coupon",
+    "edit": "Edit {code}",
+    "view": "View {code}"
+  },
+  "used": {
+    "one": "Used {count} time",
+    "other": "Used {count} times"
+  },
+  "usedLast": "{used}, last on {date}",
+  "discount": {
+    "title": "Discount",
+    "code": "Code",
+    "codeHint": "Letters, numbers, - and _. Always in capitals.",
+    "type": "Type",
+    "percentage": "Percentage",
+    "fixed": "Fixed amount",
+    "typeHint": "You can't change the code or type later.",
+    "locked": "The code and type can't be changed.",
+    "lockedLabel": "Code {code}, type {type}.",
+    "amount": "Amount",
+    "freeUpTo": "On carts up to {amount}, the items are free. The customer still pays {shipping} for shipping.",
+    "free": "The items are free. The customer still pays {shipping} for shipping."
+  },
+  "rules": {
+    "title": "Rules",
+    "minimum": "Minimum subtotal (optional)",
+    "minimumHint": "Counted before the discount.",
+    "start": "Start date (optional)",
+    "end": "End date (optional)",
+    "limit": "Usage limit (optional)",
+    "uses": "{used}, {left}.",
+    "usesNoLimit": "{used}.",
+    "usedSoFar": {
+      "one": "{count} used so far",
+      "other": "{count} used so far"
+    },
+    "left": {
+      "one": "{count} left",
+      "other": "{count} left"
+    }
+  },
+  "switch": {
+    "label": "Coupon is on",
+    "now": "Shoppers can use it now.",
+    "scheduled": "Shoppers can use it from {date}.",
+    "waiting": "Shoppers can use it once your store is approved.",
+    "expired": "It has expired. Change its end date to use it again.",
+    "limitReached": "It has reached its limit. Raise the limit to use it again.",
+    "off": "Shoppers can't use it."
+  },
+  "errors": {
+    "code": "Use 3 to 40 letters, numbers, - or _.",
+    "codeTaken": "You already have a coupon with the code {code}. Choose another code.",
+    "percent": "Enter a percentage from 0.01 to 100.",
+    "amount": "Enter an amount above {zero}.",
+    "minimum": "Enter an amount, or leave it empty.",
+    "day": "Enter a full date, or leave it empty.",
+    "endBeforeStart": "Choose an end date after the start date.",
+    "limit": "Enter a whole number from 1, or leave it empty.",
+    "limitTooLow": {
+      "one": "This coupon was already used {count} time. Enter {count} or more.",
+      "other": "This coupon was already used {count} times. Enter {count} or more."
+    }
+  },
+  "example": {
+    "title": "What {code} does to a real cart",
+    "titleNoCode": "What this coupon does to a real cart",
+    "fromOrder": "The items from order {number}",
+    "prompt": "Enter a percentage or an amount to see an example.",
+    "item": "{count} × {name}",
+    "without": "Without the coupon",
+    "with": "With {code}",
+    "withNoCode": "With the coupon",
+    "caption": "The same cart without and with the coupon",
+    "line": "Line",
+    "withoutShort": "Without",
+    "withShort": "With",
+    "customerPays": "Customer pays",
+    "orderBelowMinimum": "This cart has {subtotal} in items. The coupon now needs {minimum} or more, so it wouldn't work here.",
+    "shipping": {
+      "lost": "The discount takes the items from {before} to {after}. Free shipping starts at {limit}, so the customer pays {fee} for shipping.",
+      "charged": "Shipping stays {fee}. Free shipping starts at {limit} after the discount.",
+      "free": "Shipping stays free, because the items are still {limit} or more after the discount."
+    },
+    "less": "Customer pays {amount} less",
+    "more": "Customer pays {amount} more",
+    "same": "Customer pays the same",
+    "share": "Your share is {amount}",
+    "shareWithout": "{amount} without the coupon"
+  },
+  "goodToKnow": {
+    "title": "Good to know",
+    "once": "Each customer can use this coupon once.",
+    "unpaid": "If an order ends without a payment, the customer can use the coupon again.",
+    "cancelled": "If a paid order is cancelled, the coupon stays used."
+  },
+  "bar": {
+    "saved": "All changes saved",
+    "changed": "Changes apply to new orders only",
+    "newNow": "Shoppers can use it as soon as you add it",
+    "newScheduled": "Shoppers can use it from {date}",
+    "newOff": "This coupon starts turned off",
+    "newWaiting": "Shoppers can use it once your store is approved",
+    "newExpired": "The end date has passed, so shoppers can't use it",
+    "save": "Save changes",
+    "add": "Add coupon",
+    "discard": "Discard",
+    "cancel": "Cancel",
+    "saving": "Saving…",
+    "failed": "Your coupon wasn't saved. Try again.",
+    "savedToast": "{code} saved",
+    "addedToast": "{code} added"
+  },
+  "unsaved": {
+    "text": "Your changes to {code} will be lost.",
+    "textNoCode": "What you entered will be lost."
+  },
+  "deleted": {
+    "title": "This coupon was deleted.",
+    "body": "Go back to your coupons."
+  },
+  "suspended": {
+    "title": "You can't add coupons now",
+    "body": "Your store is suspended, so your coupons are read-only."
+  },
+  "failed": {
+    "title": "Your coupon didn't load.",
+    "body": "Try again.",
+    "tryAgain": "Try again",
+    "retrying": "Trying again…"
+  },
+  "loading": "Loading coupon…"
+}

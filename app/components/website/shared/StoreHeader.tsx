@@ -1,12 +1,11 @@
 import ProductIcon from "@/app/components/global/ProductIcon";
 import StoreBreadcrumb from "@/app/components/website/shared/StoreBreadcrumb";
-import StoreName from "@/app/components/global/StoreName";
+import StoreNameBand from "@/app/components/global/storeSections/StoreNameBand";
 import StoreShutter from "@/app/components/global/StoreShutter";
 import { formatPlural } from "@/app/helpers/global/formatPlural";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
 import { richMessage } from "@/app/helpers/global/richMessage";
 import { getStoreProducts } from "@/app/helpers/website/getStoreProducts";
-import { storeNameSizes } from "@/app/helpers/global/storeNameSizes";
 import { storeThemeStyle } from "@/app/helpers/global/storeThemeStyle";
 import type { Locale } from "@/app/lib/global/locales";
 import { cn } from "@/app/lib/global/utils";
@@ -43,17 +42,7 @@ export default async function StoreHeader({ store, locale, productName, entrance
 
   return (
     <div className="site-wrap pt-8 max-sm:pt-5" style={storeThemeStyle(store.theme)}>
-      <div className="flex min-h-[84px] items-center gap-5 rounded-t-lg bg-store px-6 py-3 text-store-on max-sm:min-h-16 max-sm:px-4">
-        <h1 className="min-w-0">
-          <StoreName
-            store={store}
-            role="directory"
-            style={storeNameSizes(store.theme.face, "directory", "directoryCompact")}
-            className="block text-(length:--name-lg) max-sm:text-(length:--name-sm)"
-          />
-        </h1>
-        <span className="tnum ms-auto shrink-0 text-[0.9rem] opacity-85">{count}</span>
-      </div>
+      <StoreNameBand store={store} countLabel={count} />
 
       <div className="relative overflow-hidden border-x-12 border-store bg-store-tint max-sm:border-x-8">
         <div className="relative z-1 flex min-h-[208px] items-end justify-between gap-10 px-[26px] pt-7 max-md:min-h-0 max-md:flex-col max-md:items-stretch max-md:gap-6 max-md:px-4 max-md:pt-6">

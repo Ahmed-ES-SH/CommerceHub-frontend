@@ -1,4 +1,133 @@
 {
   "metaTitle": "Coupons — CommerceHub",
-  "metaDescription": "Codes that give shoppers a discount."
+  "metaDescription": "Codes that give shoppers a discount.",
+  "heading": {
+    "title": "Coupons",
+    "subtitle": "Discounts for shoppers at {store}",
+    "add": "Add coupon",
+    "waiting": "Shoppers can use your coupons once your store is approved."
+  },
+  "discount": "{value} off",
+  "status": {
+    "active": "Active",
+    "scheduled": "Scheduled",
+    "limit_reached": "Limit reached",
+    "expired": "Expired",
+    "off": "Off"
+  },
+  "lastUsed": {
+    "title": "Last used",
+    "who": "{name}, {date}",
+    "order": "Order {number}"
+  },
+  "share": {
+    "title": "Share your code",
+    "text": "Nobody has used a coupon yet. Put this code where shoppers see it, such as your landing page.",
+    "copy": "Copy code",
+    "copied": "{code} copied",
+    "copyFailed": "{code} wasn't copied. Select the code and copy it yourself."
+  },
+  "numbers": {
+    "one": "Your {count} coupon",
+    "other": "Your {count} coupons"
+  },
+  "all": "All coupons",
+  "total": {
+    "one": "{count} coupon",
+    "other": "{count} coupons"
+  },
+  "columns": {
+    "code": "Code",
+    "discount": "Discount",
+    "minimum": "Minimum subtotal",
+    "dates": "Dates",
+    "used": "Used",
+    "status": "Status",
+    "actions": "Actions"
+  },
+  "noMinimum": "No minimum",
+  "dates": {
+    "any": "Any time",
+    "from": "From {date}",
+    "until": "Until {date}",
+    "range": "{from} to {to}"
+  },
+  "uses": {
+    "limited": "{used} of {limit}",
+    "unlimited": "{used}, no limit"
+  },
+  "actions": {
+    "edit": "Edit",
+    "view": "View",
+    "turnOff": "Turn off",
+    "turnOn": "Turn on",
+    "delete": "Delete"
+  },
+  "pagination": {
+    "label": "Pages of coupons",
+    "previous": "Previous",
+    "next": "Next",
+    "status": "Showing {from} to {to} of {total}"
+  },
+  "toast": {
+    "off": "{code} is off. Shoppers can't use it.",
+    "on": "{code} is on. Shoppers can use it now.",
+    "onScheduled": "{code} is on. Shoppers can use it from {date}.",
+    "onWaiting": "{code} is on. Shoppers can use it once your store is approved.",
+    "onExpired": "{code} is on, but it has expired. Change its end date to use it again.",
+    "onLimitReached": "{code} is on, but it has reached its limit. Raise the limit to use it again.",
+    "notChanged": "{code} wasn't changed. Try again.",
+    "deleted": "{code} deleted",
+    "usedMeanwhile": "An order already used {code}, so it can't be deleted. We turned it off instead.",
+    "alreadyDeleted": "This coupon was already deleted."
+  },
+  "delete": {
+    "title": "Delete {code}?",
+    "text": "Nobody has used this coupon. It is deleted for good, and this can't be undone.",
+    "confirm": "Delete coupon",
+    "busy": "Deleting…",
+    "cancel": "Keep coupon",
+    "close": "Close",
+    "failed": "{code} wasn't deleted. Try again."
+  },
+  "rules": {
+    "title": "How coupons work",
+    "once": {
+      "title": "Once per customer",
+      "text": "Each customer can use a coupon one time."
+    },
+    "items": {
+      "title": "Off the items only",
+      "text": "The discount comes off the items, before shipping and tax."
+    },
+    "store": {
+      "title": "Only at {store}",
+      "text": "Your codes don't work in other stores."
+    }
+  },
+  "preview": {
+    "title": "What shoppers see at checkout",
+    "example": "An example cart from your store",
+    "checkout": "Checkout",
+    "applied": "{code}, {discount}",
+    "subtotal": "Subtotal",
+    "discount": "Discount",
+    "shipping": "Shipping",
+    "free": "Free",
+    "tax": "Tax (14%)",
+    "total": "Total",
+    "noProducts": "Add a product to see what this coupon does.",
+    "belowMinimum": "Your example cart doesn't reach the minimum subtotal of {amount}."
+  },
+  "empty": {
+    "title": "No coupons yet",
+    "body": "Give shoppers a code with a fixed amount or a percentage off."
+  },
+  "failed": {
+    "title": "Your coupons didn't load.",
+    "body": "Try again.",
+    "tryAgain": "Try again",
+    "retrying": "Trying again…"
+  },
+  "loading": "Loading coupons…"
 }
