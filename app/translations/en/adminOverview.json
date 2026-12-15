@@ -1,4 +1,68 @@
 {
   "metaTitle": "Overview — CommerceHub",
-  "metaDescription": "Sales, commission and open work."
+  "metaDescription": "Sales, commission and open work.",
+  "title": "Overview",
+  "subtitle": "What needs you today, and how the street is selling",
+  "loading": {
+    "waiting": "Loading waiting stores…",
+    "alerts": "Loading alerts…",
+    "sales": "Loading the sales numbers…",
+    "topStores": "Loading top stores…"
+  },
+  "failed": {
+    "waiting": "Waiting stores didn't load",
+    "alerts": "Alerts didn't load",
+    "sales": "The sales numbers didn't load",
+    "topStores": "Top stores didn't load",
+    "body": "Try again in a moment.",
+    "tryAgain": "Try again",
+    "retrying": "Trying again…"
+  },
+  "waiting": {
+    "title": "Stores waiting for review",
+    "oldestFirst": "Oldest first",
+    "openingSoon": "Opening soon",
+    "sent": "Sent {date}",
+    "sentAgain": "Sent again {date}",
+    "review": "Review stores",
+    "emptyTitle": "No stores waiting",
+    "emptyText": "New stores appear here when they are sent for review.",
+    "seeAll": "See all stores"
+  },
+  "alerts": {
+    "title": "Open alerts",
+    "mostUrgent": "Most urgent",
+    "stillOwed": "{customer} is still owed {amount} for order {order}.",
+    "open": "Open alerts",
+    "none": "Every payment problem has been handled.",
+    "seeResolved": "See resolved alerts"
+  },
+  "sales": {
+    "volume": "Sales volume",
+    "volumeText": "What customers paid, with shipping and tax, minus refunds.",
+    "since": "Since the first stores opened in November 2026",
+    "commission": "Commission earned (gross)",
+    "commissionText": "Our 5%, without refunded orders. Stripe's fees are not taken off yet.",
+    "noneTitle": "No sales yet",
+    "noneText": "The numbers appear after the first paid order."
+  },
+  "split": {
+    "title": "Where the sales went",
+    "openPayouts": "Open payouts",
+    "commission": "Commission (gross)",
+    "commissionNote": "Before Stripe's fees",
+    "paidOut": "Paid out to stores",
+    "payouts": {
+      "one": "{count} payout",
+      "other": "{count} payouts"
+    },
+    "balances": "Still in store balances",
+    "balancesNote": "Available and pending together"
+  },
+  "topStores": {
+    "title": "Top stores",
+    "subtitle": "By sales volume",
+    "seeAll": "See all stores",
+    "commission": "Commission (gross) {amount}"
+  }
 }

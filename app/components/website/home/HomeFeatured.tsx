@@ -6,6 +6,7 @@ import ProductCard from "@/app/components/global/ProductCard";
 import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { formatPlural } from "@/app/helpers/global/formatPlural";
 import { richMessage } from "@/app/helpers/global/richMessage";
+import { useHomeHasFeatured } from "@/app/hooks/global/useHomeHasFeatured";
 import { useLocale } from "@/app/hooks/global/useLocale";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import { useHomeSearch } from "@/app/hooks/website/useHomeSearch";
@@ -13,13 +14,17 @@ import { routes } from "@/app/lib/global/routes";
 
 /*
   "Featured this week". While a search runs, its results replace this grid
-  in place (DESIGN.md, Layout), or an empty state says what to try.
+  in place (DESIGN.md, Layout), or an empty state says what to try. With
+  nothing featured and no search, the section is absent (build notes 14).
 */
 export default function HomeFeatured() {
   const locale = useLocale();
   const t = useTranslation("home.featured");
   const common = useTranslation("common");
   const { term, results, featured, hitsByStore, search, inputRef } = useHomeSearch();
+  const hasFeatured = useHomeHasFeatured();
+
+  if (!term && !hasFeatured) return null;
 
   const products = term ? results : featured;
   const quoted = <bdi>{formatMessage(common.search.quote, { term })}</bdi>;

@@ -23,5 +23,8 @@ export const SAMPLE_STORE_RETRY_AT = "2026-12-13T14:15:00Z";
 /** The clock of the state where every sale has cleared its hold (build notes 9). */
 export const SAMPLE_NOW_NO_HOLD = "2026-12-20T15:30:00Z";
 
+/** The clock of the state where the last sale is more than 30 days old (build notes 4). */
+export const SAMPLE_NOW_NO_SALES = "2027-01-15T15:30:00Z";
+
 /** Rows on a page of the vendor's lists (design: "Showing 1 to 10 of 16"). */
 export const LIST_PER_PAGE = 10;

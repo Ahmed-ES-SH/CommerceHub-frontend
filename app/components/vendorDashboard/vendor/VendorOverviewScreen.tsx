@@ -1,11 +1,15 @@
+import { Suspense } from "react";
 import VendorOverviewAttention from "@/app/components/vendorDashboard/vendor/VendorOverviewAttention";
 import VendorOverviewBalance from "@/app/components/vendorDashboard/vendor/VendorOverviewBalance";
 import VendorOverviewFailure from "@/app/components/vendorDashboard/vendor/VendorOverviewFailure";
 import VendorOverviewHeading from "@/app/components/vendorDashboard/vendor/VendorOverviewHeading";
+import VendorOverviewNumbers from "@/app/components/vendorDashboard/vendor/VendorOverviewNumbers";
+import VendorOverviewNumbersLoading from "@/app/components/vendorDashboard/vendor/VendorOverviewNumbersLoading";
 import VendorOverviewOrders from "@/app/components/vendorDashboard/vendor/VendorOverviewOrders";
 import VendorOverviewSetup from "@/app/components/vendorDashboard/vendor/VendorOverviewSetup";
 import { getVendorOverview, type VendorOverviewResult } from "@/app/helpers/dashboard/getVendorOverview";
 import { getMockScenario } from "@/app/helpers/global/getMockScenario";
+import { getTranslations } from "@/app/helpers/global/getTranslations";
 import type { Locale } from "@/app/lib/global/locales";
 
 export type VendorOverviewSearchParams = Promise<
@@ -24,8 +28,8 @@ async function loadOverview(scenario: string): Promise<VendorOverviewResult> {
 
 /*
   The seller's Overview (build notes 04): the day, the order that waits to be
-  packed, the steps a store takes before it opens, the balance and the
-  recent orders. The state switch in the address decides which of those the
+  packed, the steps a store takes before it opens, the balance, the store's
+  numbers and the recent orders. The state switch in the address decides which of those the
   seller sees.
 */
 export default async function VendorOverviewScreen({
@@ -35,10 +39,12 @@ export default async function VendorOverviewScreen({
   locale: Locale;
   searchParams: VendorOverviewSearchParams;
 }) {
-  const params = await searchParams;
-  const outcome = await loadOverview(getMockScenario(params));
+  const scenario = getMockScenario(await searchParams);
+  const outcome = await loadOverview(scenario);
 
-  if (!outcome.ok) return <VendorOverviewFailure />;
+  if (!outcome.ok) {
+    return <VendorOverviewFailure title={getTranslations(locale, "vendorOverview").failed.title} />;
+  }
   const overview = outcome.overview;
 
   return (
@@ -55,6 +61,12 @@ export default async function VendorOverviewScreen({
         status={overview.store.status}
       />
       <VendorOverviewBalance locale={locale} balance={overview.balance} />
+      {/* A store that never had an order would only show zeros. */}
+      {overview.recent_orders.length > 0 && (
+        <Suspense fallback={<VendorOverviewNumbersLoading locale={locale} />}>
+          <VendorOverviewNumbers locale={locale} scenario={scenario} />
+        </Suspense>
+      )}
       <VendorOverviewOrders locale={locale} orders={overview.recent_orders} />
     </>
   );

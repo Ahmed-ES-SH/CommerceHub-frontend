@@ -1,6 +1,7 @@
 import Link from "next/link";
 import AccountMenu from "@/app/components/global/AccountMenu";
 import HeaderCartLink from "@/app/components/global/HeaderCartLink";
+import HeaderFeaturedLink from "@/app/components/global/HeaderFeaturedLink";
 import HeaderSellLink from "@/app/components/global/HeaderSellLink";
 import LanguageSwitcher from "@/app/components/global/LanguageSwitcher";
 import SiteLogo from "@/app/components/global/SiteLogo";
@@ -29,9 +30,7 @@ export default function SiteHeader({ locale }: { locale: Locale }) {
       <div className="site-wrap flex h-16 items-center gap-7 max-sm:gap-4">
         <SiteLogo href={routes.home(locale)} label={t.home} />
         <nav aria-label={t.nav} className="flex gap-[22px] text-[0.95rem] font-semibold max-lg:hidden">
-          <Link href={routes.home(locale) + "#featured"} className={navLink}>
-            {t.featured}
-          </Link>
+          <HeaderFeaturedLink locale={locale} className={navLink} />
           <Link href={routes.stores(locale)} className={navLink}>
             {t.stores}
           </Link>

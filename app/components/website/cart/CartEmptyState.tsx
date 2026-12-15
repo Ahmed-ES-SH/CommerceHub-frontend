@@ -1,5 +1,6 @@
 import { ShoppingBag } from "lucide-react";
 import PillLink from "@/app/components/global/PillLink";
+import { useHomeHasFeatured } from "@/app/hooks/global/useHomeHasFeatured";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import { cn } from "@/app/lib/global/utils";
 import { routes } from "@/app/lib/global/routes";
@@ -7,6 +8,7 @@ import type { Locale } from "@/app/lib/global/locales";
 
 export default function CartEmptyState({ locale }: { locale: Locale }) {
   const t = useTranslation("cart");
+  const hasFeatured = useHomeHasFeatured();
   return (
     <section
       className={cn(
@@ -25,12 +27,14 @@ export default function CartEmptyState({ locale }: { locale: Locale }) {
       >
         {t.browseStores}
       </PillLink>
-      <PillLink
-        href={`${routes.home(locale)}#featured`}
-        variant="lineSmall"
-      >
-        {t.seeFeatured}
-      </PillLink>
+      {hasFeatured && (
+        <PillLink
+          href={`${routes.home(locale)}#featured`}
+          variant="lineSmall"
+        >
+          {t.seeFeatured}
+        </PillLink>
+      )}
     </section>
   );
 }

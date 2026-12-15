@@ -3,14 +3,18 @@ import type { VendorLedgerEntry, VendorPayout } from "@/app/lib/dashboard/vendor
 import type { MockOrderRecord } from "@/app/lib/global/mockData/orders";
 
 type PaidOrder = MockOrderRecord & { paid_at: string };
-type RefundedOrder = PaidOrder & { refunded_at: string };
 
 function paid(order: MockOrderRecord): order is PaidOrder {
   return order.paid_at !== null;
 }
 
-function refunded(order: PaidOrder): order is RefundedOrder {
-  return order.refunded_at !== null;
+/**
+  When the store's share of a sale was taken back, or null. A cancelled order
+  gives it back at once, also if the customer's refund fails later
+  (DECISIONS.md); its goods return to the shelf at that moment.
+*/
+function takenBackAt(order: PaidOrder): string | null {
+  return order.refunded_at ?? order.restocked_at;
 }
 
 function holdEndsAt(paidAt: string): string {
@@ -43,9 +47,9 @@ function saleEntry(order: PaidOrder, now: string): VendorLedgerEntry {
   };
 }
 
-function refundEntry(order: RefundedOrder, now: string): VendorLedgerEntry {
+function refundEntry(order: PaidOrder, refundedAt: string, now: string): VendorLedgerEntry {
   const holdEnd = holdEndsAt(order.paid_at);
-  const availableAt = new Date(order.refunded_at) <= new Date(holdEnd) ? holdEnd : order.refunded_at;
+  const availableAt = new Date(refundedAt) <= new Date(holdEnd) ? holdEnd : refundedAt;
   return {
     id: `led-refund-${order.number}`,
     type: "refund",
@@ -55,7 +59,7 @@ function refundEntry(order: RefundedOrder, now: string): VendorLedgerEntry {
     platform_fee_cents: null,
     available_at: availableAt,
     hold_state: holdState(availableAt, now),
-    created_at: order.refunded_at,
+    created_at: refundedAt,
     reference: null,
     note: null,
   };
@@ -82,9 +86,13 @@ export function buildStoreLedger(
   payouts: VendorPayout[],
   now: string,
 ): VendorLedgerEntry[] {
+  const paidOrders = orders.filter(paid);
   return [
-    ...orders.filter(paid).map((order) => saleEntry(order, now)),
-    ...orders.filter((order): order is RefundedOrder => paid(order) && refunded(order)).map((order) => refundEntry(order, now)),
+    ...paidOrders.map((order) => saleEntry(order, now)),
+    ...paidOrders.flatMap((order) => {
+      const refundedAt = takenBackAt(order);
+      return refundedAt ? [refundEntry(order, refundedAt, now)] : [];
+    }),
     ...payouts.map(payoutEntry),
   ].sort((first, second) => second.created_at.localeCompare(first.created_at));
 }

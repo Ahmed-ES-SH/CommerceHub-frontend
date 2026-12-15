@@ -27,9 +27,9 @@ import type { Locale } from "@/app/lib/global/locales";
 
 /*
   The products of the store with their filters, search, page and dialogs.
-  The server sends the page the address asks for; what the seller archives
-  or deletes here changes a row only after the helper answered. The page
-  mounts this with a key made of the address, so a new address starts clean.
+  The server sends the page the address asks for; what the seller archives,
+  deletes or nominates here changes a row only after the helper answered.
+  The page mounts this with a key made of the address, so a new address starts clean.
 */
 export default function VendorProductsPanel({
   locale,
@@ -71,6 +71,7 @@ export default function VendorProductsPanel({
     readOnly,
     onArchive: (product: VendorProductSummary) => actions.openDialog("archive", product),
     onDelete: (product: VendorProductSummary) => actions.openDialog("delete", product),
+    onNominate: (product: VendorProductSummary) => actions.openDialog("nominate", product),
     onAdjust: stock.openPanel,
   };
 

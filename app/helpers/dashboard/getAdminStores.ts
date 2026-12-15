@@ -5,13 +5,16 @@ import { adminStoreRecords } from "@/app/lib/dashboard/mockData/adminStores";
 import { filterValue } from "@/app/helpers/dashboard/vendorIndex";
 import { ADMIN_PAGE_SIZES } from "@/app/lib/dashboard/adminConstants";
 import { storeStatuses } from "@/app/lib/global/orderTypes";
-import type { AdminAddress, AdminStoreCounts, AdminStoreRecord } from "@/app/lib/dashboard/adminTypes";
+import type { AdminAddress, AdminFailedPart, AdminScenario, AdminStoreCounts, AdminStoreRecord } from "@/app/lib/dashboard/adminTypes";
 import { hiddenPerson, shouldHideAccount } from "@/app/helpers/dashboard/hidePeople";
 
 export type AdminStoreFilters = AdminAddress & { status?: string; q?: string; page?: string | string[] };
 
 /** The review queue shows this many cards; the rest is behind "See all". */
 const QUEUE_CARDS = 3;
+
+/** With these, five stores wait in the sample state "many-waiting". */
+const MANY_WAITING_SLUGS = ["corner-kiln", "petal-and-pumice", "bolt-and-button"];
 
 function demoSafeStore(record: AdminStoreRecord): AdminStoreRecord {
   if (!shouldHideAccount(record.owner.email)) return record;
@@ -22,9 +25,20 @@ function oldestSentFirst(first: AdminStoreRecord, second: AdminStoreRecord) {
   return first.last_submitted_at.localeCompare(second.last_submitted_at);
 }
 
-async function readRecords(address: AdminAddress): Promise<AdminStoreRecord[]> {
-  const scenario = await adminReadScenario(address);
-  const records = scenario === "empty" ? [] : adminStoreRecords;
+function recordsForScenario(scenario: AdminScenario): AdminStoreRecord[] {
+  if (scenario === "empty") return [];
+  if (scenario === "no-waiting") return adminStoreRecords.filter((store) => store.status !== "pending");
+  if (scenario === "many-waiting") {
+    return adminStoreRecords.map((store) =>
+      MANY_WAITING_SLUGS.includes(store.slug) ? { ...store, status: "pending" } : store,
+    );
+  }
+  return adminStoreRecords;
+}
+
+async function readRecords(address: AdminAddress, failedPart?: AdminFailedPart): Promise<AdminStoreRecord[]> {
+  const scenario = await adminReadScenario(address, failedPart);
+  const records = recordsForScenario(scenario);
   return scenario === "demo" ? records.map(demoSafeStore) : records;
 }
 
@@ -52,7 +66,7 @@ export async function getAdminStores(filters: AdminStoreFilters) {
 /** The stores waiting for review, the longest wait first. It ignores the filters and the page. */
 export async function getAdminStoreQueue(address: AdminAddress) {
   // SWAP POINT: GET /admin/stores?status=pending&sort=submitted; up to three product photos per store are not offered yet.
-  const records = await readRecords(address);
+  const records = await readRecords(address, "waiting-failed");
   const waiting = records.filter((store) => store.status === "pending").sort(oldestSentFirst);
   return { total: waiting.length, data: waiting.slice(0, QUEUE_CARDS).map(storeRow) };
 }

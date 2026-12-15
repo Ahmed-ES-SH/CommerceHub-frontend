@@ -1,4 +1,78 @@
 {
   "metaTitle": "Featured products — CommerceHub",
-  "metaDescription": "Choose what the home page shows."
+  "metaDescription": "Choose what the home page shows.",
+  "title": "Featured products",
+  "subtitle": "What shoppers see first on the home page. Prices are before tax.",
+  "loading": "Loading featured products…",
+  "priceFrom": "from {price}",
+  "nominations": {
+    "title": "Nominated by sellers",
+    "next": "Next to decide",
+    "waiting": {
+      "one": "{count} more waiting",
+      "other": "{count} more waiting"
+    },
+    "nominated": "Nominated {date}",
+    "seeAll": "See all {count}",
+    "seeLess": "Show fewer",
+    "emptyTitle": "No nominations waiting",
+    "emptyText": "Sellers nominate products from their Products page. You can still feature any product below."
+  },
+  "now": {
+    "title": "Featured now",
+    "count": {
+      "one": "{count} product, newest first",
+      "other": "{count} products, newest first"
+    },
+    "limit": "The home page shows the newest {count}.",
+    "since": "Since {date}",
+    "overLimit": "Not shown right now",
+    "storeSuspended": "Hidden, the store is suspended",
+    "productArchived": "Hidden, the product is archived",
+    "empty": "Nothing is featured yet. Approve a nomination, or feature a product below."
+  },
+  "search": {
+    "title": "Feature any product",
+    "label": "Search by product name",
+    "submit": "Search",
+    "tooShort": "Type at least 2 letters.",
+    "matches": {
+      "one": "{count} product matches",
+      "other": "{count} products match"
+    },
+    "none": "No product on sale matches “{term}”. Check the spelling, or try a shorter word.",
+    "featured": "Featured",
+    "more": "Show more"
+  },
+  "actions": {
+    "approve": { "label": "Approve", "busy": "Approving…", "failed": "The product wasn't approved. Try again." },
+    "feature": { "label": "Feature", "busy": "Featuring…", "failed": "The product wasn't featured. Try again." },
+    "reject": { "label": "Reject", "busy": "Rejecting…", "failed": "The nomination wasn't rejected. Try again." },
+    "unfeature": { "label": "Remove", "busy": "Removing…", "failed": "The product wasn't removed. Try again." }
+  },
+  "dialogs": {
+    "cancel": "Go back",
+    "close": "Close",
+    "reject": {
+      "title": "Reject the {name} nomination?",
+      "text": "It won't appear on the home page. {store} sees “Not chosen” beside it and can nominate it again."
+    },
+    "unfeature": {
+      "title": "Remove {name} from the home page?",
+      "text": "It stays on sale in {store}. You can feature it again at any time."
+    }
+  },
+  "messages": {
+    "approve": "{name} is now featured",
+    "feature": "{name} is now featured",
+    "reject": "Nomination rejected",
+    "unfeature": "{name} is no longer featured",
+    "alreadyDecided": "Another admin already decided on this product."
+  },
+  "failed": {
+    "title": "Featured products didn't load.",
+    "body": "Try again.",
+    "tryAgain": "Try again",
+    "retrying": "Trying again…"
+  }
 }

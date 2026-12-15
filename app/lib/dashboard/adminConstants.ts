@@ -16,6 +16,23 @@ export const ADMIN_MOCK_SCENARIO_NAMES = [
   "status-changed",
   "order-changed",
   "balance-changed",
+  "no-waiting",
+  "many-waiting",
+  "no-failed-refund",
+  "no-sales",
+  "few-sales",
+  "negative-total",
+  "no-nominations",
+  "one-nomination",
+  "many-nominations",
+  "nothing-featured",
+  "many-featured",
+  "hidden-featured",
+  "already-decided",
+  "waiting-failed",
+  "alerts-failed",
+  "sales-failed",
+  "top-stores-failed",
 ] as const;
 
 export const ADMIN_MOCK_SCENARIOS: readonly AdminScenario[] = ADMIN_MOCK_SCENARIO_NAMES.filter(

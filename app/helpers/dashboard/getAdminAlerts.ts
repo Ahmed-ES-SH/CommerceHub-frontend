@@ -24,6 +24,9 @@ function alertsForScenario(scenario: AdminScenario): AdminAlert[] {
   if (scenario === "empty") return [];
   if (scenario === "no-alerts") return adminAlerts.filter((alert) => alert.state !== "open");
   if (scenario === "no-resolved") return adminAlerts.filter((alert) => alert.state !== "resolved");
+  if (scenario === "no-failed-refund") {
+    return adminAlerts.filter((alert) => alert.state !== "open" || alert.type !== "refund_failed");
+  }
   return adminAlerts;
 }
 
@@ -43,7 +46,7 @@ function alertCounts(alerts: AdminAlert[]) {
 
 export async function getAdminAlerts(filters: AdminAlertFilters) {
   // SWAP POINT: GET /admin/alerts?state&page; mock states are ADMIN_MOCK_SCENARIO_NAMES in adminConstants.ts.
-  const scenario = await adminReadScenario(filters);
+  const scenario = await adminReadScenario(filters, "alerts-failed");
   const requestedState = filters.state === "open" || filters.state === "resolved" ? filters.state : null;
   const alerts = alertsForScenario(scenario);
   const safeAlerts = (scenario === "demo" ? alerts.map(demoSafeAlert) : alerts).map(withoutEmail);

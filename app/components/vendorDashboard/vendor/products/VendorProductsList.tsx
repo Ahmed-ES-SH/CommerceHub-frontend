@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import VendorProductAdjustButton from "@/app/components/vendorDashboard/vendor/products/VendorProductAdjustButton";
+import VendorProductHomeStatus from "@/app/components/vendorDashboard/vendor/products/VendorProductHomeStatus";
 import VendorProductPrice from "@/app/components/vendorDashboard/vendor/products/VendorProductPrice";
 import VendorProductRowMenu from "@/app/components/vendorDashboard/vendor/products/VendorProductRowMenu";
 import VendorProductStatus from "@/app/components/vendorDashboard/vendor/products/VendorProductStatus";
@@ -12,9 +13,9 @@ import { useTranslation } from "@/app/hooks/global/useTranslations";
 import { routes } from "@/app/lib/global/routes";
 
 /*
-  The products as a list, for phones and tablets (build notes 5): a 64px
-  photo, then the name, the price, what is left and the status, with the
-  "More" menu beside them. Thin lines divide the products.
+  The products as a list, for the screens too narrow for the table (build
+  notes 5): a 64px photo, then the name, the price, what is left, the status
+  and the place on the home page, with the "More" menu beside them. Thin lines divide the products.
 */
 export default function VendorProductsList({
   locale,
@@ -23,12 +24,13 @@ export default function VendorProductsList({
   readOnly,
   onArchive,
   onDelete,
+  onNominate,
   onAdjust,
 }: Omit<VendorProductRowsProps, "categoryNames">) {
-  const t = useTranslation("vendorProducts.table");
+  const t = useTranslation("vendorProducts");
 
   return (
-    <ul aria-label={t.caption} className="divide-y divide-kerb-line border-t-2 border-night-ink lg:hidden">
+    <ul aria-label={t.table.caption} className="divide-y divide-kerb-line border-t-2 border-night-ink xl:hidden">
       {items.map((product) => (
         <li key={product.id} className="flex items-start gap-3.5 py-4">
           <VendorProductThumb product={product} size="list" />
@@ -46,6 +48,10 @@ export default function VendorProductsList({
             <div>
               <VendorProductStatus status={product.status} />
             </div>
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+              <span className="text-[0.88rem] font-semibold text-dusk-ink">{t.columns.homePage}</span>
+              <VendorProductHomeStatus product={product} />
+            </div>
             <div className="pt-1.5">
               <VendorProductAdjustButton product={product} readOnly={readOnly} onAdjust={onAdjust} />
             </div>
@@ -57,6 +63,7 @@ export default function VendorProductsList({
             readOnly={readOnly}
             onArchive={onArchive}
             onDelete={onDelete}
+            onNominate={onNominate}
           />
         </li>
       ))}

@@ -1,5 +1,6 @@
 import { locale as rootLocale } from "next/root-params";
 import CartProvider from "@/app/components/global/CartProvider";
+import HomeHasFeaturedProvider from "@/app/components/global/HomeHasFeaturedProvider";
 import SiteFooter from "@/app/components/global/SiteFooter";
 import SiteHeader from "@/app/components/global/SiteHeader";
 import ToastProvider from "@/app/components/global/ToastProvider";
@@ -25,7 +26,9 @@ export default async function RootNotFound() {
     <TranslationsProvider messages={pickMessages(locale, ["common", "errorPages"])}>
       <CartProvider>
         <ToastProvider>
-          <SiteHeader locale={locale} />
+          <HomeHasFeaturedProvider hasFeatured={data.featured.length > 0}>
+            <SiteHeader locale={locale} />
+          </HomeHasFeaturedProvider>
           <NotFoundAddressPage
             locale={locale}
             street={<ErrorStreet stores={data.stores} empty="empty" emptyLabel={t.notFound.emptyLabel} />}

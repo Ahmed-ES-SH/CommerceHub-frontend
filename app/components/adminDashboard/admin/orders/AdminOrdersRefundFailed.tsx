@@ -1,7 +1,7 @@
 import { CircleAlert } from "lucide-react";
 import Link from "next/link";
 import AdminOrderPhoto from "@/app/components/adminDashboard/shared/AdminOrderPhoto";
-import AdminOrderStoreLabel from "@/app/components/adminDashboard/admin/orders/AdminOrderStoreLabel";
+import AdminOrderStoreLabel from "@/app/components/adminDashboard/shared/AdminOrderStoreLabel";
 import LocalTime from "@/app/components/global/LocalTime";
 import Money from "@/app/components/global/Money";
 import PillLink from "@/app/components/global/PillLink";

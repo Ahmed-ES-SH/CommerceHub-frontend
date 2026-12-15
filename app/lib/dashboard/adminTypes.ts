@@ -15,7 +15,24 @@ export type AdminScenario =
   | "store-changed"
   | "status-changed"
   | "order-changed"
-  | "balance-changed";
+  | "balance-changed"
+  | "no-waiting"
+  | "many-waiting"
+  | "no-failed-refund"
+  | "no-sales"
+  | "few-sales"
+  | "negative-total"
+  | "no-nominations"
+  | "one-nomination"
+  | "many-nominations"
+  | "nothing-featured"
+  | "many-featured"
+  | "hidden-featured"
+  | "already-decided"
+  | AdminFailedPart;
+
+/** One part of a page fails, and the others still load. */
+export type AdminFailedPart = "waiting-failed" | "alerts-failed" | "sales-failed" | "top-stores-failed";
 
 export type AdminAddress = Record<string, string | string[] | undefined>;
 

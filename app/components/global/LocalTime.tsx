@@ -3,7 +3,7 @@
 import { useSyncExternalStore } from "react";
 import type { Locale } from "@/app/lib/global/locales";
 
-type Kind = "time" | "date" | "dateTime";
+type Kind = "time" | "day" | "date" | "dateTime";
 type Props = { iso: string; locale: Locale; kind: Kind; className?: string };
 
 function subscribe(): () => void {
@@ -30,6 +30,9 @@ function format(iso: string, locale: Locale, kind: Kind, timeZone?: string): str
   } else if (kind === "time") {
     options.hour = "numeric";
     options.minute = "2-digit";
+  } else if (kind === "day") {
+    options.month = "short";
+    options.day = "numeric";
   } else {
     options.dateStyle = "medium";
   }

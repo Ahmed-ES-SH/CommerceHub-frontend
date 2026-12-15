@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import VendorProductAdjustButton from "@/app/components/vendorDashboard/vendor/products/VendorProductAdjustButton";
+import VendorProductHomeStatus from "@/app/components/vendorDashboard/vendor/products/VendorProductHomeStatus";
 import VendorProductPrice from "@/app/components/vendorDashboard/vendor/products/VendorProductPrice";
 import VendorProductRowMenu from "@/app/components/vendorDashboard/vendor/products/VendorProductRowMenu";
 import VendorProductStatus from "@/app/components/vendorDashboard/vendor/products/VendorProductStatus";
@@ -24,6 +25,7 @@ export type VendorProductRowsProps = {
   categoryNames: Record<string, string>;
   onArchive: (product: VendorProductSummary) => void;
   onDelete: (product: VendorProductSummary) => void;
+  onNominate: (product: VendorProductSummary) => void;
   onAdjust: (product: VendorProductSummary) => void;
 };
 
@@ -31,9 +33,9 @@ const head = "py-2 px-3 text-[0.88rem] font-semibold whitespace-nowrap text-dusk
 const cell = "px-3 py-2 align-middle";
 
 /*
-  The products as a table, for the wide screens (build notes 5). The phones
-  read the same rows as a list. The category column steps aside on the
-  narrower of the two widths so the table keeps its room.
+  The products as a table, for the wide screens (build notes 5). Narrower ones
+  read the same rows as a list. The category column waits for 90rem, the
+  design's width, because the columns do not all fit beside it before that.
 */
 export default function VendorProductsTable({
   locale,
@@ -43,13 +45,14 @@ export default function VendorProductsTable({
   categoryNames,
   onArchive,
   onDelete,
+  onNominate,
   onAdjust,
 }: VendorProductRowsProps) {
   const t = useTranslation("vendorProducts");
   const optionsCount = useTranslation("stockAdjust.optionsCount");
 
   return (
-    <div className="hidden lg:block">
+    <div className="hidden xl:block">
       <table className="w-full border-collapse border-t-2 border-night-ink text-start">
         <caption className="sr-only">{t.table.caption}</caption>
         <thead>
@@ -57,7 +60,7 @@ export default function VendorProductsTable({
             <th scope="col" className={head}>
               {t.columns.product}
             </th>
-            <th scope="col" className={cn(head, "hidden xl:table-cell")}>
+            <th scope="col" className={cn(head, "hidden min-[90rem]:table-cell")}>
               {t.columns.category}
             </th>
             <th scope="col" className={head}>
@@ -68,6 +71,9 @@ export default function VendorProductsTable({
             </th>
             <th scope="col" className={head}>
               {t.columns.status}
+            </th>
+            <th scope="col" className={head}>
+              {t.columns.homePage}
             </th>
             <th scope="col" className={head}>
               <span className="sr-only">{t.columns.actions}</span>
@@ -97,12 +103,12 @@ export default function VendorProductsTable({
                   </div>
                 </div>
               </td>
-              <td className={cn(cell, "hidden text-[0.92rem] text-dusk-ink xl:table-cell")}>
+              <td className={cn(cell, "hidden text-[0.92rem] text-dusk-ink min-[90rem]:table-cell")}>
                 {product.category
                   ? (categoryNames[product.category.slug] ?? product.category.name)
                   : "—"}
               </td>
-              <td className={cn(cell, "text-[0.95rem] font-semibold whitespace-nowrap text-night-ink")}>
+              <td className={cn(cell, "text-[0.95rem] font-semibold text-night-ink")}>
                 <span className="tnum">
                   <VendorProductPrice product={product} locale={locale} />
                 </span>
@@ -112,6 +118,9 @@ export default function VendorProductsTable({
               </td>
               <td className={cn(cell, "whitespace-nowrap")}>
                 <VendorProductStatus status={product.status} />
+              </td>
+              <td className={cn(cell, "whitespace-nowrap")}>
+                <VendorProductHomeStatus product={product} />
               </td>
               <td className={cn(cell, "text-end")}>
                 <div className="inline-flex items-center gap-2">
@@ -127,6 +136,7 @@ export default function VendorProductsTable({
                     readOnly={readOnly}
                     onArchive={onArchive}
                     onDelete={onDelete}
+                    onNominate={onNominate}
                   />
                 </div>
               </td>

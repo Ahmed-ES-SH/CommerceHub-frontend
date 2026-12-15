@@ -4,6 +4,7 @@ import Link from "next/link";
 import { LogIn, User, UserPlus } from "lucide-react";
 import Menu, { type MenuRow } from "@/app/components/ui/Menu";
 import { headerMenuRows } from "@/app/helpers/global/headerMenuRows";
+import { useHomeHasFeatured } from "@/app/hooks/global/useHomeHasFeatured";
 import { useLocale } from "@/app/hooks/global/useLocale";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import { accountTriggerClass } from "@/app/lib/global/accountMenu";
@@ -19,6 +20,7 @@ export default function SignInMenu() {
   const locale = useLocale();
   const t = useTranslation("common.account");
   const headerTexts = useTranslation("common.header");
+  const hasFeatured = useHomeHasFeatured();
 
   const rows: MenuRow[] = [
     {
@@ -33,7 +35,7 @@ export default function SignInMenu() {
       icon: <UserPlus className="size-6" />,
       href: routes.register(locale),
     },
-    ...headerMenuRows(locale, headerTexts),
+    ...headerMenuRows(locale, headerTexts, hasFeatured),
   ];
 
   return (
