@@ -1,14 +1,15 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useState } from "react";
 import {
   couponErrorForScenario,
   mockApplyCoupon,
   sampleCoupon,
-  showsCoupon,
   type AppliedCoupon,
   type CouponErrorCode,
 } from "@/app/helpers/website/mockApplyCoupon";
+
+export type CheckoutCoupon = ReturnType<typeof useCheckoutCoupon>;
 
 /** The coupon the bag carries: the applied one, or the one of the review state. */
 function couponFor(
@@ -34,7 +35,8 @@ export function useCheckoutCoupon(request: {
   // The shopper has had their say: the error of the review state is over.
   const [touched, setTouched] = useState(false);
 
-  const apply = useCallback(async (code: string) => {
+  /** Resolves to whether the code was accepted. */
+  async function apply(code: string): Promise<boolean> {
     setTouched(true);
     setApplying(true);
     const result = await mockApplyCoupon({
@@ -47,25 +49,27 @@ export function useCheckoutCoupon(request: {
     if (!result.ok) {
       setApplied(null);
       setRefusal(result.code);
-      return;
+      return false;
     }
     setRefusal(null);
     setRemoved(false);
     setApplied(result.data);
-  }, [request.scenario, request.storeSlug, request.subtotalCents]);
+    return true;
+  }
 
-  const remove = useCallback(() => {
+  function remove() {
     setTouched(true);
     setApplied(null);
     setRefusal(null);
     setRemoved(true);
-  }, []);
+  }
 
   return {
-    coupon: couponFor(request.scenario, applied, removed),
+    applied: couponFor(request.scenario, applied, removed),
     error: refusal ?? (touched ? null : couponErrorForScenario(request.scenario)),
-    visible: showsCoupon(request.scenario),
     applying,
+    /** The shopper applied or removed a code here and the answer is in; never for a page that opens with a coupon. */
+    answered: touched && !applying,
     apply,
     remove,
   };
