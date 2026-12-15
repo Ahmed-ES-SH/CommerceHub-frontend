@@ -43,7 +43,6 @@ function namedStoreOf(
 type UnsubscribePanelInput = {
   view: ReturnType<typeof useUnsubscribePage>["view"];
   problem: ReturnType<typeof useUnsubscribePage>["problem"];
-  storeState: ReturnType<typeof useUnsubscribePage>["storeState"];
   locked: boolean;
   unsubscribe: () => void;
   email: string;
@@ -70,7 +69,7 @@ function unsubscribePanel(input: UnsubscribePanelInput): ReactNode {
       storeName={input.named.name}
       problem={input.problem}
       locked={input.locked}
-      keepHref={input.storeState === "active" ? input.storeHref : null}
+      keepHref={input.storeHref}
       onUnsubscribe={input.unsubscribe}
     />
   );
@@ -119,14 +118,14 @@ export default function UnsubscribePage({
   const named = namedStoreOf(link, page.storeState);
   const email = link.valid ? link.email : "";
   const homeHref = routes.home(locale);
-  const storeHref = named?.store ? routes.store(locale, named.store.slug) : null;
+  const storeHref =
+    page.storeState === "active" && named?.store ? routes.store(locale, named.store.slug) : null;
   const isInvalid = page.view === "invalid";
   const openStore = !isInvalid && page.storeState === "active" ? (named?.store ?? null) : null;
   const showClosedShop = !isInvalid && page.storeState === "suspended" && Boolean(closedShop);
   const panel = unsubscribePanel({
     view: page.view,
     problem: page.problem,
-    storeState: page.storeState,
     locked: page.locked,
     unsubscribe: page.unsubscribe,
     email,

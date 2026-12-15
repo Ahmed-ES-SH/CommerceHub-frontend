@@ -3,12 +3,15 @@ import MyOrdersAwning from "@/app/components/userDashboard/orders/MyOrdersAwning
 import MyOrdersEmpty from "@/app/components/userDashboard/orders/MyOrdersEmpty";
 import MyOrdersFailure from "@/app/components/userDashboard/orders/MyOrdersFailure";
 import MyOrdersList from "@/app/components/userDashboard/orders/MyOrdersList";
+import MyOrdersLoading from "@/app/components/userDashboard/orders/MyOrdersLoading";
 import MyOrdersPagination from "@/app/components/userDashboard/orders/MyOrdersPagination";
 import StillInCart from "@/app/components/userDashboard/orders/StillInCart";
+import SignedInOnly from "@/app/components/userDashboard/shared/SignedInOnly";
 import { getMyOrders, type MyOrdersList as MyOrdersListData } from "@/app/helpers/dashboard/getMyOrders";
 import { firstValue } from "@/app/helpers/global/firstValue";
 import { getMockScenario } from "@/app/helpers/global/getMockScenario";
 import type { Locale } from "@/app/lib/global/locales";
+import { routes } from "@/app/lib/global/routes";
 
 export type MyOrdersSearchParams = Promise<Record<string, string | string[] | undefined>>;
 
@@ -48,14 +51,20 @@ export default async function MyOrdersScreen({ locale, searchParams }: MyOrdersS
       : null;
 
   return (
-    <main id="main" className="flex-1">
-      <MyOrdersAwning locale={locale} summary={summary} />
-      <div className="site-wrap py-12">
-        <div className="flex flex-col gap-10">
-          {ordersSection(locale, orderPage, scenario)}
-          {orderPage && <StillInCart />}
+    <SignedInOnly
+      locale={locale}
+      returnTo={routes.myOrders(locale, requestedPage)}
+      fallback={<MyOrdersLoading locale={locale} />}
+    >
+      <main id="main" className="flex-1">
+        <MyOrdersAwning locale={locale} summary={summary} />
+        <div className="site-wrap py-12">
+          <div className="flex flex-col gap-10">
+            {ordersSection(locale, orderPage, scenario)}
+            {orderPage && <StillInCart />}
+          </div>
         </div>
-      </div>
-    </main>
+      </main>
+    </SignedInOnly>
   );
 }

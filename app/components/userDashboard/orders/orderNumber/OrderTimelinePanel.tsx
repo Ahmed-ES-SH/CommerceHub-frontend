@@ -9,17 +9,24 @@ type Props = { order: ShopperOrder; locale: Locale };
 export default function OrderTimelinePanel({ order, locale }: Props) {
   const t = useTranslation("myOrders.details");
   const entries = getMyOrderTimeline(order, t);
+
   return (
-    <section aria-labelledby="timeline-heading" className="rounded-xl border border-kerb-line bg-canvas-white p-5 sm:p-6">
-      <h2 id="timeline-heading" className="mb-4 text-xl font-bold text-night-ink">{t.timeline}</h2>
-      <OrderTimeline
-        label={t.timeline}
-        locale={locale}
-        entries={entries.map((entry) => ({
-          ...entry,
-          by: <bdi>{entry.by}</bdi>,
-        }))}
-      />
+    <section aria-labelledby="timeline-heading" className="flex flex-col">
+      <div className="flex flex-1 flex-col gap-6 rounded-t-2xl bg-night-ink p-6 text-canvas-white sm:p-8">
+        <h2 id="timeline-heading" className="font-heading text-[1.9rem] leading-tight font-extrabold text-canvas-white max-sm:text-[1.6rem]">
+          {t.timeline}
+        </h2>
+        <OrderTimeline
+          label={t.timeline}
+          locale={locale}
+          tone="night"
+          entries={entries.map((entry) => ({
+            ...entry,
+            by: <bdi>{entry.by}</bdi>,
+          }))}
+        />
+      </div>
+      <div aria-hidden="true" className="kerb -ms-1.5 -me-1.5" />
     </section>
   );
 }

@@ -1,6 +1,6 @@
 import LocalTime from "@/app/components/global/LocalTime";
 import Money from "@/app/components/global/Money";
-import { countryName } from "@/app/helpers/global/countryName";
+import { richMessage } from "@/app/helpers/global/richMessage";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import type { Locale } from "@/app/lib/global/locales";
 import type { ShopperOrder } from "@/app/lib/global/orderTypes";
@@ -9,64 +9,71 @@ type Props = { order: ShopperOrder; locale: Locale };
 
 export default function OrderReceipt({ order, locale }: Props) {
   const t = useTranslation("myOrders.details");
-  const address = order.shipping_address;
-  const addressParts = [
-    address.recipient_name,
-    address.line1,
-    address.line2,
-    address.city,
-    address.state,
-    address.postal_code,
-    countryName(address.country, locale),
-    address.phone,
-  ].filter((part): part is string => Boolean(part));
 
   return (
-    <section aria-labelledby="receipt-heading" className="rounded-xl border border-kerb-line bg-canvas-white p-5 sm:p-6">
-      <h2 id="receipt-heading" className="text-xl font-bold text-night-ink">{t.receipt}</h2>
-      <dl className="mt-4 space-y-3">
-        <ReceiptLine label={t.subtotal} cents={order.totals.subtotal_cents} locale={locale} />
+    <section
+      aria-labelledby="receipt-heading"
+      className="flex flex-col rounded-2xl bg-canvas-white p-6 sm:p-8"
+    >
+      <h3 id="receipt-heading" className="font-heading text-[1.5rem] leading-none font-extrabold text-night-ink">
+        {t.receipt}
+      </h3>
+
+      <dl className="mt-6 flex flex-col gap-4">
+        <div className="flex items-baseline justify-between gap-4">
+          <dt className="text-dusk-ink">{t.subtotal}</dt>
+          <dd className="font-semibold text-night-ink">
+            <Money cents={order.totals.subtotal_cents} locale={locale} />
+          </dd>
+        </div>
         {order.coupon_code && (
-          <div className="flex justify-between gap-4">
-            <dt>{t.discount} (<bdi dir="ltr">{order.coupon_code}</bdi>)</dt>
-            <dd><Money cents={-order.totals.discount_cents} locale={locale} /></dd>
+          <div className="flex items-baseline justify-between gap-4">
+            <dt className="text-dusk-ink">
+              {t.discount} (<bdi dir="ltr">{order.coupon_code}</bdi>)
+            </dt>
+            <dd className="font-semibold text-night-ink">
+              <Money cents={-order.totals.discount_cents} locale={locale} />
+            </dd>
           </div>
         )}
-        <div className="flex justify-between gap-4">
-          <dt>{t.shipping}</dt>
-          <dd>{order.totals.shipping_cents === 0 ? t.free : <Money cents={order.totals.shipping_cents} locale={locale} />}</dd>
+        <div className="flex items-baseline justify-between gap-4">
+          <dt className="text-dusk-ink">{t.shipping}</dt>
+          <dd className="font-semibold text-night-ink">
+            {order.totals.shipping_cents === 0 ? (
+              t.free
+            ) : (
+              <Money cents={order.totals.shipping_cents} locale={locale} />
+            )}
+          </dd>
         </div>
-        <ReceiptLine label={t.taxRate} cents={order.totals.tax_cents} locale={locale} />
-        <div className="flex justify-between gap-4 border-t border-kerb-line pt-3 text-lg font-bold">
-          <dt>{t.total}</dt>
-          <dd><Money cents={order.totals.grand_total_cents} locale={locale} /></dd>
+        <div className="flex items-baseline justify-between gap-4">
+          <dt className="text-dusk-ink">{t.taxRate}</dt>
+          <dd className="font-semibold text-night-ink">
+            <Money cents={order.totals.tax_cents} locale={locale} />
+          </dd>
         </div>
-        <div className="flex justify-between gap-4">
-          <dt>{order.paid_at ? t.paidOn : t.paid}</dt>
-          <dd>{order.paid_at ? <LocalTime iso={order.paid_at} locale={locale} kind="date" /> : t.notPaid}</dd>
+        <div className="mt-2 flex items-baseline justify-between gap-4 border-t-2 border-night-ink pt-4">
+          <dt className="text-lg font-bold text-night-ink">{t.total}</dt>
+          <dd className="font-heading text-[2rem] leading-none font-extrabold text-night-ink">
+            <Money cents={order.totals.grand_total_cents} locale={locale} />
+          </dd>
         </div>
-        {order.refunded_at && (
-          <div className="flex justify-between gap-4">
-            <dt>{t.refunded}</dt>
-            <dd><LocalTime iso={order.refunded_at} locale={locale} kind="date" /></dd>
-          </div>
-        )}
       </dl>
-      <h2 className="mt-6 text-lg font-bold text-night-ink">{t.shipTo}</h2>
-      <address className="mt-2 not-italic text-dusk-ink" dir="auto">
-        {addressParts.map((part, index) => (
-          <span key={`${index}-${part}`} className="block">{part}</span>
-        ))}
-      </address>
-    </section>
-  );
-}
 
-function ReceiptLine({ label, cents, locale }: { label: string; cents: number; locale: Locale }) {
-  return (
-    <div className="flex justify-between gap-4">
-      <dt>{label}</dt>
-      <dd><Money cents={cents} locale={locale} /></dd>
-    </div>
+      <div className="mt-6 flex flex-col gap-1 border-t border-kerb-line pt-4 text-dusk-ink">
+        <p>
+          {order.paid_at ? (
+            richMessage(t.paidOn, { date: <LocalTime iso={order.paid_at} locale={locale} kind="date" /> })
+          ) : (
+            t.notPaid
+          )}
+        </p>
+        {order.refunded_at && (
+          <p>
+            {richMessage(t.refunded, { date: <LocalTime iso={order.refunded_at} locale={locale} kind="date" /> })}
+          </p>
+        )}
+      </div>
+    </section>
   );
 }

@@ -20,7 +20,7 @@
 
 ## Progress
 
-**Checked against the code on 2026-12-14: 51 of 77 tasks are built. Next: T048 and T049.**
+**Checked against the code on 2026-12-14: 57 of 77 tasks are built. Next: T058 to T066.**
 
 | Phase | Built | Not built |
 |---|---|---|
@@ -30,7 +30,7 @@
 | 4. Story 2, account and no dead ends | 6 of 6 | |
 | 5. Story 3, a complete storefront | 3 of 3 | |
 | 6. Story 4, open and run a store | 13 of 13 | |
-| 7. Story 5, keep the marketplace running | 4 of 10 | T048 to T053 |
+| 7. Story 5, keep the marketplace running | 10 of 10 | |
 | 8. Story 6, follow an order | 4 of 4 | |
 | 9. Story 7, grow a store | 0 of 9 | T058 to T066 |
 | 10. Story 8, see the whole marketplace | 0 of 4 | T067 to T070 |
@@ -38,8 +38,8 @@
 
 - This check looked for each task's files in the code. It didn't go through every state of every page.
 - The `[~]` tasks become `[x]` after the light checks in `quickstart.md` and the owner's look in `/en` and `/ar`.
-- The first release still needs T048 to T053.
-- **Broken links until T048 to T053 land:** the admin menu shows Orders, Payouts, Users and Categories (`app/lib/dashboard/adminNav.ts`), and Stores and Alerts link to store and order details. None of these pages exist yet.
+- Every screen of the first release is built. T048 to T053 have not been compared with their build notes yet.
+- T054 to T057 were compared with notes 17, 18 and 21 on 2026-12-14, and the gaps were closed. The owner checked the pages the same day, so phase 8 is done.
 
 ---
 
@@ -150,12 +150,12 @@
 - [~] T045 [US5] L2. Admin sample data and types in `lib/dashboard/`: stores in each status, alerts, balances, payouts, users, categories with both names, hidden people for the demo. In agreement with T008 and T032. Read helpers in `helpers/dashboard/`. Notes 10 to 14
 - [~] T046 [P] [US5] L2. D7 Alerts in `C/adminDashboard/admin/alerts/`: open and resolved, the shared resolve dialog in `C/adminDashboard/shared/` (`data-model.md` `Alert.type`, `Alert.resolution_note`). Design `admin_dashboard_alerts` · Notes 10
 - [~] T047 [P] [US5] L3. D2 Stores in `C/adminDashboard/admin/stores/`: review queue, list, search. Design `admin_dashboard_stores` · Notes 11
-- [ ] T048 [US5] L2. D3 Store details in `C/adminDashboard/admin/stores/storeId/`: four statuses, four dialogs, history (`data-model.md` `Store.rejection_reason`, `Store.updated_at`). After T047. Design `admin_dashboard_store_details` · Notes 11
-- [ ] T049 [P] [US5] L3. D5 Orders in `C/adminDashboard/admin/orders/`: four filters, the two top panels. Design `admin_dashboard_orders` · Notes 12
-- [ ] T050 [US5] L2. D6 Order details in `C/adminDashboard/admin/orders/orderNumber/`: states, alert panel with the dialog from T046, where the money is, timeline. Cancel has one switch to hide it. After T046 and T049. Design `admin_dashboard_order_details` · Notes 12
-- [ ] T051 [P] [US5] L2. D8 Payouts in `C/adminDashboard/admin/payouts/`: form, question, balances, history (`data-model.md` `Payout.amount_cents`, `Payout.reference`, `Payout.note`). Design `admin_dashboard_payouts` · Notes 13
-- [ ] T052 [P] [US5] L3. D9 Users in `C/adminDashboard/admin/users/`: read-only list, search, hidden people. Design `admin_dashboard_users` · Notes 13
-- [ ] T053 [P] [US5] L2. D4 Categories in `C/adminDashboard/admin/categories/`: tree, form with preview, hide, show, delete (`data-model.md` `Category.name`, `Category.name_ar`, `Category.parent_id`, `Category.is_active`). Design `admin_dashboard_categories` · Notes 14
+- [~] T048 [US5] L2. D3 Store details in `C/adminDashboard/admin/stores/storeId/`: four statuses, four dialogs, history (`data-model.md` `Store.rejection_reason`, `Store.updated_at`). After T047. Design `admin_dashboard_store_details` · Notes 11
+- [~] T049 [P] [US5] L3. D5 Orders in `C/adminDashboard/admin/orders/`: four filters, the two top panels. Design `admin_dashboard_orders` · Notes 12
+- [~] T050 [US5] L2. D6 Order details in `C/adminDashboard/admin/orders/orderNumber/`: states, alert panel with the dialog from T046, where the money is, timeline. Cancel has one switch to hide it. After T046 and T049. Design `admin_dashboard_order_details` · Notes 12
+- [~] T051 [P] [US5] L2. D8 Payouts in `C/adminDashboard/admin/payouts/`: form, question, balances, history (`data-model.md` `Payout.amount_cents`, `Payout.reference`, `Payout.note`). Design `admin_dashboard_payouts` · Notes 13
+- [~] T052 [P] [US5] L3. D9 Users in `C/adminDashboard/admin/users/`: read-only list, search, hidden people. Design `admin_dashboard_users` · Notes 13
+- [~] T053 [P] [US5] L2. D4 Categories in `C/adminDashboard/admin/categories/`: tree, form with preview, hide, show, delete (`data-model.md` `Category.name`, `Category.name_ar`, `Category.parent_id`, `Category.is_active`). Design `admin_dashboard_categories` · Notes 14
 
 **Checkpoint**: every first-release screen is done.
 
@@ -167,10 +167,10 @@
 
 **Independent test**: open an order in each of its eleven states.
 
-- [~] T054 [US6] L3. `app/[locale]/(userDashboard)/layout.tsx` with the website header and footer, and C4 My orders in `C/userDashboard/orders/`. Show "My orders" in the account menu and on Store unavailable. Design `my_orders_mona_hassan` · Notes 18
-- [~] T055 [US6] L2. C5 Order details in `C/userDashboard/orders/orderNumber/`: eleven states, both cancel dialogs, timeline. No fee or seller's share in the data. Link "See order" from C3. After T054. Design `order_details_copper_kettle` · Notes 18
-- [~] T056 [US6] L2. C6 Account settings in `C/userDashboard/account/`: details, password, language, orders, store, demo account (`data-model.md` `User.name`, `User.email`, `User.password`). Show it in the account menu. After T054. Design `account_settings_mona_hassan` · Notes 17
-- [~] T057 [P] [US6] L3. W6 Unsubscribe in `C/website/unsubscribe/`: question, done, invalid link, closed store. `noindex` and no referrer. Design `newsletter_unsubscribe_copper_kettle` · Notes 21
+- [x] T054 [US6] L3. `app/[locale]/(userDashboard)/layout.tsx` with the website header and footer, and C4 My orders in `C/userDashboard/orders/`. Show "My orders" in the account menu and on Store unavailable. Design `my_orders_mona_hassan` · Notes 18
+- [x] T055 [US6] L2. C5 Order details in `C/userDashboard/orders/orderNumber/`: eleven states, both cancel dialogs, timeline. No fee or seller's share in the data. Link "See order" from C3. After T054. Design `order_details_copper_kettle` · Notes 18
+- [x] T056 [US6] L2. C6 Account settings in `C/userDashboard/account/`: details, password, language, orders, store, demo account (`data-model.md` `User.name`, `User.email`, `User.password`). Show it in the account menu. After T054. Design `account_settings_mona_hassan` · Notes 17
+- [x] T057 [P] [US6] L3. W6 Unsubscribe in `C/website/unsubscribe/`: question, done, invalid link, closed store. `noindex` and no referrer. Design `newsletter_unsubscribe_copper_kettle` · Notes 21
 
 ---
 

@@ -35,7 +35,7 @@ export default function OrderCancelDialog({ order, locale, cancelState }: Props)
       cancelLabel={t.buttons.keepOrder}
       closeLabel={t.buttons.keepOrder}
       busy={cancelState.busy}
-      error={errorMessage(cancelState.error, order, t)}
+      error={errorMessage(cancelState.error, t)}
       variant="destructive"
       onConfirm={cancelState.confirmCancel}
     />
@@ -58,9 +58,7 @@ function description(dialog: "unpaid" | "refund" | null, order: ShopperOrder, te
   );
 }
 
-function errorMessage(code: ReturnType<typeof useCancelMyOrder>["error"], order: ShopperOrder, text: Text): ReactNode {
-  if (code === "ORDER_NOT_CANCELLABLE") return richMessage(text.dialog.tooLate, { store: <bdi>{order.store.name}</bdi> });
-  if (code === "ORDER_ALREADY_PAID") return text.dialog.alreadyPaid;
-  if (code === "FAILED") return text.dialog.failed;
-  return null;
+/* Only a broken connection keeps the dialog open; a refusal is explained in the page. */
+function errorMessage(code: ReturnType<typeof useCancelMyOrder>["error"], text: Text): ReactNode {
+  return code === "FAILED" ? text.dialog.failed : null;
 }
