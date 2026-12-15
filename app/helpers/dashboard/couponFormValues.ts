@@ -1,0 +1,91 @@
+import { dayOfMoment, firstMomentOf, isDay, lastMomentOf } from "@/app/helpers/dashboard/couponDays";
+import {
+  isAmountAboveZero,
+  MAX_PERCENT_BPS,
+  readPercentBps,
+  readUsageLimit,
+} from "@/app/helpers/dashboard/couponFormInput";
+import type { CouponFormSaved, CouponFormValues } from "@/app/lib/dashboard/couponFormSchema";
+import type { Coupon, CouponDiscount, CouponRules } from "@/app/lib/dashboard/couponTypes";
+
+/*
+  Between the saved coupon and the form's fields. A date starts as null, "the
+  saved day", because the server prepares the page in another time zone than
+  the browser's; a date nobody touched then is no change, and is sent back
+  exactly as it was.
+*/
+
+/** What the form starts from; without a coupon, a new one that is switched on. */
+export function couponFormDefaults(coupon: Coupon | null): CouponFormValues {
+  return {
+    code: coupon?.code ?? "",
+    type: coupon?.type ?? "percentage",
+    percent: coupon?.type === "percentage" ? String(coupon.percent_bps / 100) : "",
+    amountCents: coupon?.amount_cents ?? null,
+    minSubtotalCents: coupon?.min_subtotal_cents ?? null,
+    startDay: null,
+    endDay: null,
+    usageLimit: coupon?.usage_limit ? String(coupon.usage_limit) : "",
+    isActive: coupon?.is_active ?? true,
+  };
+}
+
+/** What the schema compares the fields with. */
+export function couponFormSaved(coupon: Coupon | null, timeZone: string): CouponFormSaved {
+  return {
+    isNew: coupon === null,
+    usedCount: coupon?.used_count ?? 0,
+    startDay: coupon?.starts_at ? dayOfMoment(coupon.starts_at, timeZone) : "",
+    endDay: coupon?.expires_at ? dayOfMoment(coupon.expires_at, timeZone) : "",
+  };
+}
+
+type RuleValues = Pick<CouponFormValues, "type" | "percent" | "amountCents" | "minSubtotalCents">;
+
+function discountOf({ type, percent, amountCents }: RuleValues): CouponDiscount | null {
+  if (type === "fixed") {
+    return isAmountAboveZero(amountCents)
+      ? { type, amount_cents: amountCents, percent_bps: null }
+      : null;
+  }
+  const bps = readPercentBps(percent);
+  return bps === null ? null : { type, percent_bps: bps, amount_cents: null };
+}
+
+/** What the example cart needs, or null while the value or the minimum isn't valid. */
+export function couponRulesOf(values: RuleValues): CouponRules | null {
+  const discount = discountOf(values);
+  if (!discount || Number.isNaN(values.minSubtotalCents)) return null;
+  return { ...discount, min_subtotal_cents: values.minSubtotalCents };
+}
+
+/** The moments the coupon starts and ends; a day that isn't filled in yet counts as no date. */
+function couponMomentsOf(
+  { startDay, endDay }: Pick<CouponFormValues, "startDay" | "endDay">,
+  coupon: Coupon | null,
+): Pick<Coupon, "starts_at" | "expires_at"> {
+  const moment = (day: string | null, saved: string | null, momentOf: (day: string) => string) => {
+    if (day === null) return saved;
+    return isDay(day) ? momentOf(day) : null;
+  };
+  return {
+    starts_at: moment(startDay, coupon?.starts_at ?? null, firstMomentOf),
+    expires_at: moment(endDay, coupon?.expires_at ?? null, lastMomentOf),
+  };
+}
+
+/** Everything but the discount, as the form stands. A limit that isn't valid yet counts as none. */
+export function couponTimingOf(values: CouponFormValues, coupon: Coupon | null) {
+  const limit = readUsageLimit(values.usageLimit);
+  return {
+    ...couponMomentsOf(values, coupon),
+    usage_limit: Number.isNaN(limit) ? null : limit,
+    is_active: values.isActive,
+  };
+}
+
+/** True when some cart that the coupon accepts costs nothing but the shipping. */
+export function coversWholeCart(rules: CouponRules): boolean {
+  if (rules.type === "percentage") return rules.percent_bps === MAX_PERCENT_BPS;
+  return (rules.min_subtotal_cents ?? 0) <= rules.amount_cents;
+}

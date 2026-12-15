@@ -1,6 +1,6 @@
 # Screens: finished and waitlist
 
-Checked against the code on 2026-12-14. Update this file in the same commit that lands a page.
+Checked against the code on 2026-12-15. Update this file in the same commit that lands a page.
 
 - **Design** is a folder in `screens/html_screens/`. **Notes** is the number of the file in `screens/docs/build-notes/`.
 - **Finished** means the interface is built in English and Arabic. It runs on mock data: nothing is connected to the API yet.
@@ -13,10 +13,10 @@ Checked against the code on 2026-12-14. Update this file in the same commit that
 | Website | 5 | 8 | 0 |
 | Auth | 3 | 2 | 0 |
 | Shopper | 3 | 0 | 0 |
-| Vendor dashboard | 0 | 9 | 5 |
+| Vendor dashboard | 0 | 14 | 0 |
 | Admin dashboard | 0 | 8 | 2 |
 | Emails | 0 | 0 | 4 |
-| **Total** | **11** | **27** | **11** |
+| **Total** | **11** | **32** | **6** |
 
 ## Finished
 
@@ -66,6 +66,11 @@ From `screens/docs/DECISIONS.md`. All four are in the code and wait for the owne
 | V8 | Order details | `/vendor/orders/[orderNumber]` | `vendor_dashboard_order_details` | 07 | `vendorDashboard/vendor/orders/orderNumber/` |  |
 | V9 | Balance | `/vendor/balance` | `vendor_dashboard_balance` | 09 | `vendorDashboard/vendor/balance/` |  |
 | V10 | Store settings | `/vendor/settings` | `vendor_dashboard_store_settings` | 08 | `vendorDashboard/vendor/settings/` |  |
+| V11 | Landing page builder | `/vendor/landing-page` | `vendor_dashboard_landing_page` | 19 | `vendorDashboard/vendor/landing-page/` | The API must send when the draft was saved (`api-gaps.md`) |
+| V12 | Store theme | `/vendor/theme` | `vendor_dashboard_store_theme` | 19 | `vendorDashboard/vendor/theme/` |  |
+| V13 | Coupons list | `/vendor/coupons` | `vendor_dashboard_coupons` | 20 | `vendorDashboard/vendor/coupons/` |  |
+| V14 | Add or edit coupon | `/vendor/coupons/new`, `/vendor/coupons/[couponId]` | `vendor_dashboard_add_coupon` | 20 | `vendorDashboard/vendor/coupons/couponId/` |  |
+| V15 | Newsletter subscribers | `/vendor/subscribers` | `vendor_dashboard_subscribers` | 21 | `vendorDashboard/vendor/subscribers/` |  |
 | D1, D7 | **Dashboard frame**, demo mode and Alerts | `/admin/alerts` | `admin_dashboard_alerts` | 10 | `adminDashboard/admin/alerts/` |  |
 | D2 | Stores and review queue | `/admin/stores` | `admin_dashboard_stores` | 11 | `adminDashboard/admin/stores/` |  |
 | D3 | Store details and review | `/admin/stores/[storeId]`* | `admin_dashboard_store_details` | 11 | `adminDashboard/admin/stores/storeId/` | Not compared with the build notes yet |
@@ -93,11 +98,6 @@ Turn a page's switch in `app/lib/dashboard/adminNav.ts` on only when the page ex
 
 | ID | Page | Route | Design | Notes | Level |
 |---|---|---|---|---|---|
-| V11 | Landing page builder | `/vendor/landing-page`* | `vendor_dashboard_landing_page` | 19 | L2 |
-| V12 | Store theme | `/vendor/theme`* | `vendor_dashboard_store_theme` | 19 | L2 |
-| V13 | Coupons list | `/vendor/coupons`* | `vendor_dashboard_coupons` | 20 | L3 |
-| V14 | Add or edit coupon | `/vendor/coupons/[couponId]`* | `vendor_dashboard_add_coupon` | 20 | L2 |
-| V15 | Newsletter subscribers | `/vendor/subscribers`* | `vendor_dashboard_subscribers` | 21 | L3 |
 | D10 | Featured products | `/admin/featured`* | `admin_dashboard_featured_products` | 14 | L2 |
 | D11 | Overview | `/admin` | `admin_dashboard_overview` | 22 | L3 |
 

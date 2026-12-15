@@ -1,5 +1,5 @@
 import Link from "next/link";
-import ProductCard from "@/app/components/website/shared/ProductCard";
+import ProductCard from "@/app/components/global/ProductCard";
 import { formatPlural } from "@/app/helpers/global/formatPlural";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
 import { richMessage } from "@/app/helpers/global/richMessage";

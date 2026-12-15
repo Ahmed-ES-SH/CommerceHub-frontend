@@ -20,7 +20,7 @@
 
 ## Progress
 
-**Checked against the code on 2026-12-14: 57 of 77 tasks are built. Next: T058 to T066.**
+**Checked against the code on 2026-12-15: 66 of 77 tasks are built. Next: T067 to T070.**
 
 | Phase | Built | Not built |
 |---|---|---|
@@ -32,7 +32,7 @@
 | 6. Story 4, open and run a store | 13 of 13 | |
 | 7. Story 5, keep the marketplace running | 10 of 10 | |
 | 8. Story 6, follow an order | 4 of 4 | |
-| 9. Story 7, grow a store | 0 of 9 | T058 to T066 |
+| 9. Story 7, grow a store | 9 of 9 | |
 | 10. Story 8, see the whole marketplace | 0 of 4 | T067 to T070 |
 | 11. Finish | 0 of 7 | T071 to T077 |
 
@@ -40,6 +40,7 @@
 - The `[~]` tasks become `[x]` after the light checks in `quickstart.md` and the owner's look in `/en` and `/ar`.
 - Every screen of the first release is built. T048 to T053 have not been compared with their build notes yet.
 - T054 to T057 were compared with notes 17, 18 and 21 on 2026-12-14, and the gaps were closed. The owner checked the pages the same day, so phase 8 is done.
+- T058 to T066 were compared with notes 19, 20 and 21 on 2026-12-15 by reading the code. They wait for the owner's look in `/en` and `/ar`.
 
 ---
 
@@ -180,15 +181,15 @@
 
 **Independent test**: build and publish a page with every section, then compare it with the storefront.
 
-- [ ] T058 [US7] L2. V11 Builder, part 1 in `C/vendorDashboard/vendor/landing-page/`: section list, choose, add, remove, move by button and by dragging, preview with the storefront's own sections. They move from `C/website/s/storeSlug/` to `C/global/storeSections/` first. After T030. Design `vendor_dashboard_landing_page` · Notes 19
-- [ ] T059 [US7] L2. V11 Builder, part 2: forms for hero, banner, text and image, and newsletter, with the photo dialog (`data-model.md` `Section.cta_label`, `Section.cta_href`, `Section.image_side`). Same folder · Notes 19
-- [ ] T060 [US7] L2. V11 Builder, part 3: forms for featured products, all products, categories and FAQ, with the product dialog. Same folder · Notes 19
-- [ ] T061 [US7] L2. V11 Builder, part 4: draft saving, the six bar states, publish, leaving, suspended and waiting stores. Show "Landing page" in the navigation. Same folder · Notes 19
-- [ ] T062 [P] [US7] L2. V12 Store theme in `C/vendorDashboard/vendor/theme/` (`data-model.md` `Store.theme.primary_color`, `Store.theme.font`), linked from Store settings. Design `vendor_dashboard_store_theme` · Notes 19
-- [ ] T063 [P] [US7] L3. V13 Coupons in `C/vendorDashboard/vendor/coupons/`: five statuses, turn on and off, delete, "Last used". Show "Coupons" in the navigation. Design `vendor_dashboard_coupons` · Notes 20
-- [ ] T064 [US7] L2. V14 Coupon form in `C/vendorDashboard/vendor/coupons/couponId/` (`data-model.md` `Coupon.code`, `Coupon.type`, `Coupon.percent_bps`, `Coupon.amount_cents`, `Coupon.min_subtotal_cents`, `Coupon.starts_at`, `Coupon.expires_at`, `Coupon.usage_limit`). After T063. Design `vendor_dashboard_add_coupon` · Notes 20
-- [ ] T065 [US7] L2. V14 The example cart with two receipts in the same folder. The amounts come from a helper, marked `SWAP POINT`, and never from the component. After T064. Notes 20
-- [ ] T066 [P] [US7] L3. V15 Subscribers in `C/vendorDashboard/vendor/subscribers/` with the CSV file (`data-model.md` `Subscriber.email`, `Subscriber.subscribed_at`). Show it in the navigation. Design `vendor_dashboard_subscribers` · Notes 21
+- [~] T058 [US7] L2. V11 Builder, part 1 in `C/vendorDashboard/vendor/landing-page/`: section list, choose, add, remove, move by button and by dragging, preview with the storefront's own sections. They move from `C/website/s/storeSlug/` to `C/global/storeSections/` first. After T030. Design `vendor_dashboard_landing_page` · Notes 19
+- [~] T059 [US7] L2. V11 Builder, part 2: forms for hero, banner, text and image, and newsletter, with the photo dialog (`data-model.md` `Section.cta_label`, `Section.cta_href`, `Section.image_side`). Same folder · Notes 19
+- [~] T060 [US7] L2. V11 Builder, part 3: forms for featured products, all products, categories and FAQ, with the product dialog. Same folder · Notes 19
+- [~] T061 [US7] L2. V11 Builder, part 4: draft saving, the six bar states, publish, leaving, suspended and waiting stores. Show "Landing page" in the navigation. Same folder · Notes 19
+- [~] T062 [P] [US7] L2. V12 Store theme in `C/vendorDashboard/vendor/theme/` (`data-model.md` `Store.theme.primary_color`, `Store.theme.font`), linked from Store settings. Design `vendor_dashboard_store_theme` · Notes 19
+- [~] T063 [P] [US7] L3. V13 Coupons in `C/vendorDashboard/vendor/coupons/`: five statuses, turn on and off, delete, "Last used". Show "Coupons" in the navigation. Design `vendor_dashboard_coupons` · Notes 20
+- [~] T064 [US7] L2. V14 Coupon form in `C/vendorDashboard/vendor/coupons/couponId/` (`data-model.md` `Coupon.code`, `Coupon.type`, `Coupon.percent_bps`, `Coupon.amount_cents`, `Coupon.min_subtotal_cents`, `Coupon.starts_at`, `Coupon.expires_at`, `Coupon.usage_limit`). After T063. Design `vendor_dashboard_add_coupon` · Notes 20
+- [~] T065 [US7] L2. V14 The example cart with two receipts in the same folder. The amounts come from a helper, marked `SWAP POINT`, and never from the component. After T064. Notes 20
+- [~] T066 [P] [US7] L3. V15 Subscribers in `C/vendorDashboard/vendor/subscribers/` with the CSV file (`data-model.md` `Subscriber.email`, `Subscriber.subscribed_at`). Show it in the navigation. Design `vendor_dashboard_subscribers` · Notes 21
 
 ---
 

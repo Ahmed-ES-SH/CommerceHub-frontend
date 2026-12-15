@@ -1,5 +1,5 @@
 import SearchPagination from "@/app/components/website/search/SearchPagination";
-import ProductCard from "@/app/components/website/shared/ProductCard";
+import ProductCard from "@/app/components/global/ProductCard";
 import SectionHead from "@/app/components/website/shared/SectionHead";
 import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { formatNumber } from "@/app/helpers/global/formatNumber";

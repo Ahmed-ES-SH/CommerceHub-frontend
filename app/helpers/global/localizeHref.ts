@@ -2,7 +2,7 @@ import { locales, type Locale } from "@/app/lib/global/locales";
 
 // A path already carries a locale when it starts with one of the supported
 // prefixes and a path separator follows. "/english" is not a locale.
-const localePrefix = new RegExp(`^/(?:${locales.join("|")})(?=[/?#]|$)`);
+export const localePrefix = new RegExp(`^/(?:${locales.join("|")})(?=[/?#]|$)`);
 
 /**
  * Puts the current locale before an internal path, because every address in

@@ -1,7 +1,7 @@
 "use client";
 
+import VendorTypefaceCards from "@/app/components/vendorDashboard/shared/VendorTypefaceCards";
 import CreateStoreColorField from "@/app/components/vendorDashboard/vendor/create-store/CreateStoreColorField";
-import CreateStoreTypefaceCards from "@/app/components/vendorDashboard/vendor/create-store/CreateStoreTypefaceCards";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import type { CreateStoreFormState } from "@/app/hooks/dashboard/useCreateStoreForm";
 
@@ -18,7 +18,15 @@ export default function CreateStoreLookPanel({ form }: { form: CreateStoreFormSt
         {t.panels.look}
       </h2>
       <CreateStoreColorField form={form} />
-      <CreateStoreTypefaceCards form={form} />
+      <VendorTypefaceCards
+        name={form.name.trim() || t.preview.defaultName}
+        face={form.face}
+        onChange={form.changeFace}
+        legend={t.fields.typeface}
+        labels={t.faces}
+        note={form.arabicName ? t.fields.typefaceNote : null}
+        idPrefix="create"
+      />
     </section>
   );
 }

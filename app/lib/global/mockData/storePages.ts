@@ -92,7 +92,7 @@ export const storePages: Record<string, MockStorePage> = {
       featured("nk-featured", {
         heading: "On the needles this month",
         lede: "Three pieces we knit more of every week, because they keep selling out.",
-        product_slugs: ["merino-hoodie", "lambswool-scarf", "ribbed-wool-beanie"],
+        product_ids: ["101", "103", "102"],
       }),
       grid("nk-grid", { heading: "Everything we knit", lede: null, show_filter: true }),
       textImage("nk-about", "Small runs, on purpose", [
@@ -120,7 +120,7 @@ export const storePages: Record<string, MockStorePage> = {
       featured("st-featured", {
         heading: "On the counter",
         lede: "What we are drinking in the shop this week.",
-        product_slugs: ["sencha-100-g-tin", "jasmine-pearls", "cast-iron-teapot"],
+        product_ids: ["201", "206", "208"],
       }),
       grid("st-grid", { heading: "The whole tea shelf", lede: "Teas, teapots and a few cups to drink from.", show_filter: true }),
       newsletterCta("st-news", {
@@ -185,7 +185,7 @@ export const storePages: Record<string, MockStorePage> = {
       featured("ck-featured", {
         heading: "Fresh from the kiln",
         lede: "This week's firing, glazed in speckled oat and iron red.",
-        product_slugs: ["speckled-stoneware-mug", "ramen-bowl", "dinner-plates-set-of-4", "bud-vase"],
+        product_ids: ["301", "302", "303", "308"],
       }),
       grid("ck-grid", { heading: "The whole shelf", lede: "Everything we have in stock, from espresso cups to serving bowls.", show_filter: true }),
       textImage("ck-about", "Two potters, one kiln", [
@@ -210,7 +210,7 @@ export const storePages: Record<string, MockStorePage> = {
       featured("pp-featured", {
         heading: "Staff picks",
         lede: "The three things on every desk in our back office.",
-        product_slugs: ["field-notebook-dot-grid", "demonstrator-fountain-pen", "cedar-pencils-set-of-6"],
+        product_ids: ["401", "408", "405"],
       }),
       textImage("pp-about", "Why paper still matters", [
         "We test every notebook with a broad fountain-pen nib before it goes on the shelf. If the ink feathers or shows through, we don't stock it.",
@@ -232,7 +232,7 @@ export const storePages: Record<string, MockStorePage> = {
       featured("bb-featured", {
         heading: "Most plugged in",
         lede: null,
-        product_slugs: ["braided-usb-c-cable", "gan-charger-65-w", "compact-mechanical-keyboard"],
+        product_ids: ["501", "502", "505"],
       }),
       grid("bb-grid", { heading: "All the gear", lede: "Filter by what you need to plug in.", show_filter: true }),
       newsletterCta("bb-news", {
@@ -252,7 +252,7 @@ export const storePages: Record<string, MockStorePage> = {
       featured("mm-featured", {
         heading: "Easy to keep alive",
         lede: "Three plants that forgive a missed watering.",
-        product_slugs: ["pothos-in-a-clay-pot", "snake-plant-30-cm", "golden-barrel-cactus"],
+        product_ids: ["601", "602", "604"],
       }),
       textImage("mm-about", "From greenhouse to windowsill", [
         "Every plant is grown on in our greenhouse for at least a season before it is potted. Each pot is thrown, fired and left unglazed outside so the clay can breathe.",

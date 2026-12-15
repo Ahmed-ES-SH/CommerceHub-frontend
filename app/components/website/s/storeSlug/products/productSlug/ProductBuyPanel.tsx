@@ -1,7 +1,7 @@
 "use client";
 
 import PillButton from "@/app/components/global/PillButton";
-import ProductPrice from "@/app/components/website/shared/ProductPrice";
+import ProductPrice from "@/app/components/global/ProductPrice";
 import QuantityStepper from "@/app/components/website/shared/QuantityStepper";
 import ProductOptionPicker from "@/app/components/website/s/storeSlug/products/productSlug/ProductOptionPicker";
 import ProductStockLine, {
@@ -12,7 +12,7 @@ import { isolate } from "@/app/helpers/global/isolate";
 import { useMockScenario } from "@/app/hooks/global/useMockScenario";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import { useProductPurchase } from "@/app/hooks/website/useProductPurchase";
-import { useAddToCart } from "@/app/hooks/website/useAddToCart";
+import { useAddToCart } from "@/app/hooks/global/useAddToCart";
 import type { ProductCard, ProductPage } from "@/app/lib/global/catalogTypes";
 import type { Locale } from "@/app/lib/global/locales";
 import { storeFaces } from "@/app/lib/global/storeFaces";

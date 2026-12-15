@@ -43,10 +43,10 @@ One row per screen. An agent creates exactly these and nothing else. Addresses a
 | V8 | `/vendor/orders/[orderNumber]` | `vendorDashboard/vendor/orders/orderNumber/` | `vendorOrders` | |
 | V9 | `/vendor/balance` | `vendorDashboard/vendor/balance/` | `vendorBalance` | `type`, `page` |
 | V10 | `/vendor/settings` | `vendorDashboard/vendor/settings/` | `storeSettings` | |
-| V11 | `/vendor/landing-page` | `vendorDashboard/vendor/landing-page/` | `landingPage` | |
+| V11 | `/vendor/landing-page` | `vendorDashboard/vendor/landing-page/` | `landingPage` | `section`, `add` |
 | V12 | `/vendor/theme` | `vendorDashboard/vendor/theme/` | `storeTheme` | |
 | V13 | `/vendor/coupons` | `vendorDashboard/vendor/coupons/` | `coupons` | `page` |
-| V14 | `/vendor/coupons/new`, `/vendor/coupons/[couponId]` | `vendorDashboard/vendor/coupons/couponId/` | `coupons` | |
+| V14 | `/vendor/coupons/new`, `/vendor/coupons/[couponId]` | `vendorDashboard/vendor/coupons/couponId/` | `couponForm`, `coupons` | |
 | V15 | `/vendor/subscribers` | `vendorDashboard/vendor/subscribers/` | `subscribers` | `page` |
 
 `new` and `[id]` share one form. It lives in the `[id]` folder, and `new` passes it an empty record.

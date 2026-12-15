@@ -7,32 +7,43 @@ import { cn } from "@/app/lib/global/utils";
 
 export type DialogVariant = "default" | "destructive";
 
+/** "wide" holds a grid of choices, about 48rem (the landing page section picker). */
+export type DialogSize = "default" | "wide";
+
 type BaseDialogShellProps = {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   title: ReactNode;
   description?: ReactNode;
-  primaryLabel: string;
-  busyLabel?: string;
   cancelLabel: string;
   closeLabel: string;
   busy?: boolean;
   error?: ReactNode | null;
   variant?: DialogVariant;
+  size?: DialogSize;
   children?: ReactNode;
 };
 
 type ConfirmModeProps = BaseDialogShellProps & {
   mode: "confirm";
+  primaryLabel: string;
+  busyLabel?: string;
   onConfirm: () => void | Promise<void>;
 };
 
 type FormModeProps = BaseDialogShellProps & {
   mode: "form";
+  primaryLabel: string;
+  busyLabel?: string;
   onSubmit: (event: FormEvent<HTMLFormElement>) => void | Promise<void>;
 };
 
-export type DialogShellProps = ConfirmModeProps | FormModeProps;
+/** Only the cancel button: the choices in the body act instead. */
+type ChoicesModeProps = BaseDialogShellProps & {
+  mode: "choices";
+};
+
+export type DialogShellProps = ConfirmModeProps | FormModeProps | ChoicesModeProps;
 
 /*
   Shared native <dialog> shell for ConfirmDialog and FormDialog (following
@@ -45,15 +56,18 @@ export default function DialogShell(props: DialogShellProps) {
     onOpenChange,
     title,
     description,
-    primaryLabel,
-    busyLabel,
     cancelLabel,
     closeLabel,
     busy = false,
     error,
     variant = "default",
+    size = "default",
     children,
   } = props;
+
+  // A dialog of choices asks nothing of the footer but a way out.
+  const primaryLabel = props.mode === "choices" ? null : props.primaryLabel;
+  const busyLabel = props.mode === "choices" ? undefined : props.busyLabel;
 
   const titleId = useId();
   const descriptionId = useId();
@@ -121,18 +135,20 @@ export default function DialogShell(props: DialogShellProps) {
         >
           {cancelLabel}
         </PillButton>
-        <PillButton
-          type={props.mode === "form" ? "submit" : "button"}
-          variant="accent"
-          disabled={busy}
-          onClick={props.mode === "confirm" ? handleConfirmClick : undefined}
-          className={cn(
-            variant === "destructive" &&
-              "border-error-brick bg-error-brick text-canvas-white hover:bg-error-brick/90",
-          )}
-        >
-          {busy ? (busyLabel ?? primaryLabel) : primaryLabel}
-        </PillButton>
+        {primaryLabel !== null && (
+          <PillButton
+            type={props.mode === "form" ? "submit" : "button"}
+            variant="accent"
+            disabled={busy}
+            onClick={props.mode === "confirm" ? handleConfirmClick : undefined}
+            className={cn(
+              variant === "destructive" &&
+                "border-error-brick bg-error-brick text-canvas-white hover:bg-error-brick/90",
+            )}
+          >
+            {busy ? (busyLabel ?? primaryLabel) : primaryLabel}
+          </PillButton>
+        )}
       </div>
     </>
   );
@@ -158,7 +174,10 @@ export default function DialogShell(props: DialogShellProps) {
       onClick={(event) => {
         if (!busy && event.target === dialogRef.current) onOpenChange(false);
       }}
-      className="m-auto max-h-[calc(100dvh-2rem)] w-[min(32rem,calc(100vw-2rem))] overflow-y-auto rounded-2xl border border-kerb-line bg-canvas-white p-0 text-night-ink backdrop:bg-night-ink/60"
+      className={cn(
+        "m-auto max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-2xl border border-kerb-line bg-canvas-white p-0 text-night-ink backdrop:bg-night-ink/60",
+        size === "wide" ? "w-[min(48rem,calc(100vw-2rem))]" : "w-[min(32rem,calc(100vw-2rem))]",
+      )}
     >
       <div className="grid gap-5 p-6 sm:p-8">
         <div className="flex items-start justify-between gap-4">

@@ -26,3 +26,14 @@ export function formatVendorDay(iso: string, locale: Locale): string {
     timeZone: "UTC",
   }).format(new Date(iso));
 }
+
+/** The day of a date with its year, where a date stands on its own: "Dec 16, 2026". */
+export function formatVendorFullDate(iso: string, locale: Locale): string {
+  return new Intl.DateTimeFormat(locale, {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    numberingSystem: "latn",
+    timeZone: "UTC",
+  }).format(new Date(iso));
+}

@@ -2,7 +2,7 @@
 
 import SectionHead from "@/app/components/website/shared/SectionHead";
 import PillButton from "@/app/components/global/PillButton";
-import ProductCard from "@/app/components/website/shared/ProductCard";
+import ProductCard from "@/app/components/global/ProductCard";
 import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { formatPlural } from "@/app/helpers/global/formatPlural";
 import { richMessage } from "@/app/helpers/global/richMessage";

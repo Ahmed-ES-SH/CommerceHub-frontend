@@ -25,6 +25,8 @@ export type DashboardNavItem = {
     it. The dashboard's own page uses it.
   */
   exact?: boolean;
+  /** Pages at other addresses that also keep the row current. */
+  alsoCurrentOn?: string[];
 };
 
 /** The words the frame says for itself. */

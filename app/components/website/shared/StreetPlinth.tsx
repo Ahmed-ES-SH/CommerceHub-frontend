@@ -1,6 +1,6 @@
-import AddToCartButton from "@/app/components/website/shared/AddToCartButton";
+import AddToCartButton from "@/app/components/global/AddToCartButton";
 import ProductIcon from "@/app/components/global/ProductIcon";
-import ProductPrice from "@/app/components/website/shared/ProductPrice";
+import ProductPrice from "@/app/components/global/ProductPrice";
 import type { Locale } from "@/app/lib/global/locales";
 import { cn } from "@/app/lib/global/utils";
 import type { ProductCard } from "@/app/lib/global/catalogTypes";
