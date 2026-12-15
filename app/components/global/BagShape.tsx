@@ -57,7 +57,7 @@ export default function BagShape({ handle, width: w, height: h }: BagShapeProps)
       />
       <path
         d={`M${inset} ${top}H${w - inset}L${w - inset - 1} ${top + 20}H${inset + 1}Z`}
-        className="fill-white opacity-14"
+        className="fill-canvas-white opacity-14"
       />
       <path d={`M2 ${h - 8}H${w - 2}V${h}H2Z`} className="fill-black opacity-10" />
       {handle === "box" && (
