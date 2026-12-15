@@ -14,9 +14,9 @@ Checked against the code on 2026-12-15. Update this file in the same commit that
 | Auth | 3 | 2 | 0 |
 | Shopper | 3 | 0 | 0 |
 | Vendor dashboard | 0 | 14 | 0 |
-| Admin dashboard | 0 | 8 | 2 |
+| Admin dashboard | 2 | 8 | 0 |
 | Emails | 0 | 0 | 4 |
-| **Total** | **11** | **32** | **6** |
+| **Total** | **13** | **32** | **4** |
 
 ## Finished
 
@@ -33,6 +33,8 @@ Checked against the code on 2026-12-15. Update this file in the same commit that
 | My orders | `/orders` | `my_orders_mona_hassan` | `userDashboard/orders/` | |
 | Order details | `/orders/[orderNumber]` | `order_details_copper_kettle` | `userDashboard/orders/orderNumber/` | |
 | Account settings | `/account` | `account_settings_mona_hassan` | `userDashboard/account/` | |
+| Featured products | `/admin/featured` | `admin_dashboard_featured_products` | `adminDashboard/admin/featured/` | The API can't find a product by name with its featured state (`api-gaps.md`) |
+| Admin overview | `/admin` | `admin_dashboard_overview` | `adminDashboard/admin/` | The API must send the paid out total and the store balances (notes 22) |
 
 ### Fixes in finished pages
 
@@ -57,9 +59,9 @@ From `screens/docs/DECISIONS.md`. All four are in the code and wait for the owne
 | W5 | Account menu in the header | Part of `SiteHeader` | `home_signed_in_account_menu` | 16 | `global/AccountMenu.tsx` |  |
 | W2 | Storefront: categories, banner, text and image, FAQ | `/s/[storeSlug]` | `copper_kettle_storefront` | 16 | `website/s/storeSlug/` |  |
 | A1 | Set a new password | `/reset-password` | `auth_set_a_new_password` | 17 | `auth/reset-password/` |  |
-| V1, V3 | **Dashboard frame** and Overview | `/vendor` | `vendor_dashboard_overview_full` | 04 | `vendorDashboard/vendor/` | "Your store in numbers" comes later (T068) |
+| V1, V3 | **Dashboard frame** and Overview | `/vendor` | `vendor_dashboard_overview_full` | 04 | `vendorDashboard/vendor/` |  |
 | V2 | Create store, fix and resend | `/vendor/create-store` | `vendor_create_store` | 08 | `vendorDashboard/vendor/create-store/` |  |
-| V4 | Products list | `/vendor/products` | `vendor_dashboard_products` | 05 | `vendorDashboard/vendor/products/` | "Home page" column and "Nominate" come later (T067) |
+| V4 | Products list | `/vendor/products` | `vendor_dashboard_products` | 05 | `vendorDashboard/vendor/products/` |  |
 | V5 | Add or edit product | `/vendor/products/new`, `/vendor/products/[productId]` | `vendor_dashboard_add_product` | 06 | `vendorDashboard/vendor/products/productId/` | The API can't take photos before the form is saved (`api-gaps.md`) |
 | V6 | Adjust stock | Panel in `/vendor/products` and in the product form | `vendor_dashboard_adjust_stock` | 05 | `vendorDashboard/shared/` |  |
 | V7 | Orders list | `/vendor/orders` | `vendor_dashboard_orders` | 07 | `vendorDashboard/vendor/orders/` |  |
@@ -96,10 +98,7 @@ Turn a page's switch in `app/lib/dashboard/adminNav.ts` on only when the page ex
 
 ### 3. After the first release (P1)
 
-| ID | Page | Route | Design | Notes | Level |
-|---|---|---|---|---|---|
-| D10 | Featured products | `/admin/featured`* | `admin_dashboard_featured_products` | 14 | L2 |
-| D11 | Overview | `/admin` | `admin_dashboard_overview` | 22 | L3 |
+Nothing left. Every page is built.
 
 ### 4. Emails (P1)
 
