@@ -1,5 +1,5 @@
 import AdminOrderIdentity from "@/app/components/adminDashboard/admin/orders/AdminOrderIdentity";
-import AdminOrderStoreLabel from "@/app/components/adminDashboard/admin/orders/AdminOrderStoreLabel";
+import AdminOrderStoreLabel from "@/app/components/adminDashboard/shared/AdminOrderStoreLabel";
 import Money from "@/app/components/global/Money";
 import StatusBadge from "@/app/components/global/StatusBadge";
 import { formatPlural } from "@/app/helpers/global/formatPlural";

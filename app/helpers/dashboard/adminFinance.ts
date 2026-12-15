@@ -10,6 +10,16 @@ import type { VendorLedgerEntry, VendorPayout } from "@/app/lib/dashboard/vendor
 
 const COPPER_KETTLE_SLUG = "copper-kettle";
 const BYTE_BAZAAR_REFUNDED_SALE_CENTS = 6410;
+/** The only stores with sales in the sample state "few-sales". */
+const FEW_SALES_SLUGS = ["copper-kettle", "northwind-knits", "moss-and-mortar"];
+/** More than all store balances together, for the sample state "negative-total". */
+const OVERPAID_CENTS = 95000;
+
+/** A store without sales in this sample state has no balance and no payouts either. */
+function sellsInScenario(slug: string, scenario: AdminScenario): boolean {
+  if (scenario === "empty" || scenario === "no-sales") return false;
+  return scenario !== "few-sales" || FEW_SALES_SLUGS.includes(slug);
+}
 
 function payoutStore(slug: string): AdminPayout["store"] {
   const store = adminStoreRecords.find((candidate) => candidate.slug === slug);
@@ -32,11 +42,14 @@ function byteBazaarDebtPayout(): AdminPayout {
 }
 
 function adminCopperPayouts(scenario: AdminScenario): VendorPayout[] {
-  return copperKettlePayouts(scenario === "no-payouts" || scenario === "negative" ? scenario : "normal");
+  const payouts = copperKettlePayouts(scenario === "no-payouts" || scenario === "negative" ? scenario : "normal");
+  if (scenario !== "negative-total") return payouts;
+  const overpaid = { id: "pay-overpaid", amount_cents: OVERPAID_CENTS, reference: "TR-2042", note: null, created_at: "2026-12-12T09:00:00Z" };
+  return [...payouts, overpaid];
 }
 
 export function adminPayoutRecords(scenario: AdminScenario): AdminPayout[] {
-  if (scenario === "empty" || scenario === "no-payouts") return [];
+  if (scenario === "no-payouts") return [];
   const copper = adminCopperPayouts(scenario).map((payout) => ({
     ...payout,
     store: payoutStore(COPPER_KETTLE_SLUG),
@@ -47,7 +60,9 @@ export function adminPayoutRecords(scenario: AdminScenario): AdminPayout[] {
     byteBazaarDebtPayout(),
     ...copper,
   ];
-  return records.sort((first, second) => second.created_at.localeCompare(first.created_at));
+  return records
+    .filter((payout) => sellsInScenario(payout.store.slug, scenario))
+    .sort((first, second) => second.created_at.localeCompare(first.created_at));
 }
 
 function payoutEntries(payouts: AdminPayout[]): VendorPayout[] {
@@ -71,9 +86,23 @@ function storeBalance(slug: string, scenario: AdminScenario, payouts: AdminPayou
 }
 
 export function adminStoreBalances(scenario: AdminScenario) {
-  if (scenario === "empty") return [];
   const payouts = adminPayoutRecords(scenario);
   return adminStoreRecords
+    .filter((store) => sellsInScenario(store.slug, scenario))
     .map((store) => ({ store, balance: storeBalance(store.slug, scenario, payouts) }))
     .filter(({ store }) => mockOrders.some((order) => order.store.slug === store.slug && order.paid_at !== null));
+}
+
+/*
+  A store's sales without the refunded ones. They come from the ledger that
+  makes the balances, so commission, payouts and balances add up to the sales.
+*/
+export function adminStoreSales(slug: string) {
+  const entries = buildStoreLedger(mockOrders.filter((order) => order.store.slug === slug), [], SAMPLE_NOW);
+  const refunded = new Set(entries.filter((entry) => entry.type === "refund").map((entry) => entry.order_number));
+  const sales = entries.filter((entry) => entry.type === "sale" && !refunded.has(entry.order_number));
+  return {
+    sales_volume_cents: sales.reduce((sum, sale) => sum + (sale.order_total_cents ?? 0), 0),
+    commission_cents: sales.reduce((sum, sale) => sum + (sale.platform_fee_cents ?? 0), 0),
+  };
 }

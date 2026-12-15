@@ -20,7 +20,7 @@
 
 ## Progress
 
-**Checked against the code on 2026-12-15: 66 of 77 tasks are built. Next: T067 to T070.**
+**Checked against the code on 2026-12-15: 70 of 77 tasks are built. Next: T071 to T077.**
 
 | Phase | Built | Not built |
 |---|---|---|
@@ -33,7 +33,7 @@
 | 7. Story 5, keep the marketplace running | 10 of 10 | |
 | 8. Story 6, follow an order | 4 of 4 | |
 | 9. Story 7, grow a store | 9 of 9 | |
-| 10. Story 8, see the whole marketplace | 0 of 4 | T067 to T070 |
+| 10. Story 8, see the whole marketplace | 4 of 4 | |
 | 11. Finish | 0 of 7 | T071 to T077 |
 
 - This check looked for each task's files in the code. It didn't go through every state of every page.
@@ -41,6 +41,7 @@
 - Every screen of the first release is built. T048 to T053 have not been compared with their build notes yet.
 - T054 to T057 were compared with notes 17, 18 and 21 on 2026-12-14, and the gaps were closed. The owner checked the pages the same day, so phase 8 is done.
 - T058 to T066 were compared with notes 19, 20 and 21 on 2026-12-15 by reading the code. They wait for the owner's look in `/en` and `/ar`.
+- T067 to T070 were reviewed against notes 04, 05, 14 and 22 on 2026-12-15 by reading the code, and the light checks pass. The owner approved them the same day, so phase 10 is done.
 
 ---
 
@@ -199,10 +200,10 @@
 
 **Independent test**: nominate as a seller, approve as an admin, compare the totals.
 
-- [ ] T067 [P] [US8] L3. V4, later part: the "Home page" column and "Nominate" in `C/vendorDashboard/vendor/products/` (`data-model.md` `Product.featured_status`). Notes 05
-- [ ] T068 [P] [US8] L3. V3, later part: "Your store in numbers" in `C/vendorDashboard/vendor/`. Notes 04
-- [ ] T069 [P] [US8] L2. D10 Featured products in `C/adminDashboard/admin/featured/` (`data-model.md` `Product.featured_status`), and no empty "Featured this week" on the home page. Design `admin_dashboard_featured_products` · Notes 14
-- [ ] T070 [P] [US8] L3. D11 Overview in `C/adminDashboard/admin/`. `/admin` opens it instead of Stores. Design `admin_dashboard_overview` · Notes 22
+- [x] T067 [P] [US8] L3. V4, later part: the "Home page" column and "Nominate" in `C/vendorDashboard/vendor/products/` (`data-model.md` `Product.featured_status`). Notes 05
+- [x] T068 [P] [US8] L3. V3, later part: "Your store in numbers" in `C/vendorDashboard/vendor/`. Notes 04
+- [x] T069 [P] [US8] L2. D10 Featured products in `C/adminDashboard/admin/featured/` (`data-model.md` `Product.featured_status`), and no empty "Featured this week" on the home page. Design `admin_dashboard_featured_products` · Notes 14
+- [x] T070 [P] [US8] L3. D11 Overview in `C/adminDashboard/admin/`. `/admin` opens it instead of Stores. Design `admin_dashboard_overview` · Notes 22
 
 ---
 

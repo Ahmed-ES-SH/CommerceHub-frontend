@@ -52,6 +52,11 @@ export function byFeatured(a: MockProduct, b: MockProduct): number {
   return (a.featured ?? Infinity) - (b.featured ?? Infinity);
 }
 
+/** Every featured product, the newest first. The home page and the admin's page read this one list. */
+export function featuredProducts(): MockProduct[] {
+  return mockProducts.filter((product) => product.featured !== undefined).sort(byFeatured);
+}
+
 /** Case-insensitive match on name, tags and store name, like the API's search. */
 export function matchesSearch(product: MockProduct, term: string): boolean {
   const needle = term.trim().toLocaleLowerCase();

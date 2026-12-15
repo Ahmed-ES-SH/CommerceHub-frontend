@@ -8,15 +8,16 @@ import { useTranslation } from "@/app/hooks/global/useTranslations";
 type Actions = ReturnType<typeof useVendorProductActions>;
 
 /*
-  The three dialogs of a product, as one (build notes 5): archive, delete,
-  and "can't be deleted, archive instead" once the server said that past
-  orders hold the product. It stays mounted, so closing returns the focus.
+  The dialogs of a product, as one (build notes 5): archive, delete, nominate
+  for the home page, and "can't be deleted, archive instead" once the server
+  said that past orders hold the product. It stays mounted, so closing returns the focus.
 */
 export default function VendorProductDialogs({ actions }: { actions: Actions }) {
   const t = useTranslation("vendorProducts.dialogs");
-  const { dialog, busy, failed, closeDialog, confirm } = actions;
+  const { dialog, busy, problem, closeDialog, confirm } = actions;
   const kind = dialog?.kind ?? "archive";
   const copy = t[kind];
+  const problemText = problem === "changed" ? t.changed : copy.failed;
 
   return (
     <DialogShell
@@ -33,7 +34,7 @@ export default function VendorProductDialogs({ actions }: { actions: Actions }) 
       closeLabel={t.close}
       onConfirm={confirm}
       busy={busy}
-      error={failed ? copy.failed : null}
+      error={problem ? problemText : null}
       variant={kind === "delete" ? "destructive" : "default"}
     />
   );

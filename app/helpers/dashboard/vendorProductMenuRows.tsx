@@ -1,4 +1,4 @@
-import { Archive, ExternalLink, Eye, Pencil, Trash2 } from "lucide-react";
+import { Archive, ExternalLink, Eye, Pencil, Star, Trash2 } from "lucide-react";
 import type { MenuRow } from "@/app/components/ui/Menu";
 import type { VendorProductSummary } from "@/app/lib/dashboard/vendorTypes";
 import type { Locale } from "@/app/lib/global/locales";
@@ -10,6 +10,7 @@ type MenuTexts = {
   edit: string;
   viewDetails: string;
   viewInStore: string;
+  nominate: string;
   archive: string;
   delete: string;
 };
@@ -26,6 +27,7 @@ export function vendorProductMenuRows({
   texts,
   onArchive,
   onDelete,
+  onNominate,
 }: {
   locale: Locale;
   product: VendorProductSummary;
@@ -34,6 +36,7 @@ export function vendorProductMenuRows({
   texts: MenuTexts;
   onArchive: (product: VendorProductSummary) => void;
   onDelete: (product: VendorProductSummary) => void;
+  onNominate: (product: VendorProductSummary) => void;
 }): MenuRow[] {
   const editHref = routes.vendor.product(locale, product.id);
 
@@ -51,6 +54,15 @@ export function vendorProductMenuRows({
       icon: <ExternalLink {...ICON} />,
       href: routes.product(locale, storeSlug, product.slug),
     });
+    // A product that was not chosen may be nominated again.
+    if (product.featured_status === "none" || product.featured_status === "rejected") {
+      rows.push({
+        id: "nominate",
+        label: texts.nominate,
+        icon: <Star {...ICON} />,
+        onSelect: () => onNominate(product),
+      });
+    }
   }
   if (product.status !== "archived") {
     rows.push({

@@ -47,6 +47,30 @@
     "oweAvailable": "Available: {amount}",
     "seeBalance": "See balance"
   },
+  "numbers": {
+    "title": "Your store in numbers",
+    "noSales": "No sales in the last 30 days.",
+    "revenue": {
+      "title": "Revenue, last 30 days",
+      "note": "Order totals, minus refunds."
+    },
+    "ordersByStatus": "Orders by status",
+    "bestSellers": {
+      "title": "Best sellers",
+      "sold": {
+        "one": "{count} sold",
+        "other": "{count} sold"
+      }
+    },
+    "lowStock": {
+      "title": "Low stock",
+      "option": "{name}, {option}",
+      "left": "{count} left",
+      "none": "Nothing is running low.",
+      "seeAll": "See all"
+    },
+    "failedTitle": "Your store's numbers didn't load."
+  },
   "orders": {
     "title": "Recent orders",
     "seeAll": "See all orders",

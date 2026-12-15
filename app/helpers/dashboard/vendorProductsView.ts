@@ -7,6 +7,7 @@ import {
 } from "@/app/helpers/dashboard/vendorStock";
 import {
   vendorProductStatuses,
+  type VendorFeaturedStatus,
   type VendorProductStatus,
   type VendorProductSummary,
   type VendorStockOption,
@@ -16,15 +17,19 @@ import { routes } from "@/app/lib/global/routes";
 
 /*
   What the products page does with its list: the address of a filter, the
-  value of the address and the rows after the seller archived or deleted.
+  value of the address and the rows after the seller changed a product.
   Types only come from the data helper, so no sample data reaches the browser.
 */
 
 /**
   What the seller did to a product on this page: took it off the shelf
-  (archived or deleted) and/or changed its units. Changes to one product add up.
+  (archived or deleted), changed its units and/or nominated it. Changes to one product add up.
 */
-export type ProductChange = { removal?: "archived" | "deleted"; options?: VendorStockOption[] };
+export type ProductChange = {
+  removal?: "archived" | "deleted";
+  options?: VendorStockOption[];
+  featured_status?: VendorFeaturedStatus;
+};
 export type ProductChanges = Record<string, ProductChange>;
 
 /** The filter row (build notes 5): "All" first, then Active, Draft and Archived. */
@@ -67,8 +72,8 @@ function withStock(
 }
 
 /**
-  The list as the seller has changed it: archived, deleted and restocked
-  rows, the filter counts and the four numbers above them. Each change
+  The list as the seller has changed it: archived, deleted, restocked and
+  nominated rows, the filter counts and the four numbers above them. Each change
   takes the product's old flags away and adds the new ones, so the page
   never adds the whole store up.
 */
@@ -101,7 +106,7 @@ export function applyProductChanges(
       continue;
     }
     const now = withStock(
-      product,
+      { ...product, featured_status: change.featured_status ?? product.featured_status },
       change.removal === "archived" ? "archived" : product.status,
       change.options ?? product.options,
     );

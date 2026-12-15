@@ -8,9 +8,10 @@ const SIZES = {
   item: { box: "size-[120px] rounded-xl max-sm:size-20", icon: "size-12", pixels: 120 },
   panel: { box: "size-40 rounded-xl max-sm:size-28", icon: "size-16", pixels: 160 },
   single: { box: "size-60 rounded-xl max-sm:size-40", icon: "size-24", pixels: 240 },
+  card: { box: "aspect-square w-full rounded-xl", icon: "size-1/3", pixels: 320 },
 } as const;
 
-/* A product of an order. One without a photo shows the icon of its kind, so no row has a hole. */
+/* A product of an order, or of the featured products. One without a photo shows the icon of its kind, so no row has a hole. */
 export default function AdminOrderPhoto({
   product,
   size,

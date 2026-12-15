@@ -1,5 +1,9 @@
 import { buildStoreLedger, platformFeeCents } from "@/app/helpers/dashboard/storeLedger";
-import { SAMPLE_NOW, SAMPLE_NOW_NO_HOLD } from "@/app/lib/dashboard/vendorConstants";
+import {
+  SAMPLE_NOW,
+  SAMPLE_NOW_NO_HOLD,
+  SAMPLE_NOW_NO_SALES,
+} from "@/app/lib/dashboard/vendorConstants";
 import { copperKettleOrders } from "@/app/lib/dashboard/mockData/copperKettleOrders";
 import { vendorState } from "@/app/lib/dashboard/mockData/vendorStates";
 import type { VendorPayout } from "@/app/lib/dashboard/vendorTypes";
@@ -37,7 +41,9 @@ export function copperKettlePayouts(scenario: string): VendorPayout[] {
 }
 
 export function copperKettleClock(scenario: string): string {
-  return scenario === "no-hold" ? SAMPLE_NOW_NO_HOLD : SAMPLE_NOW;
+  if (scenario === "no-hold") return SAMPLE_NOW_NO_HOLD;
+  if (scenario === "no-sales") return SAMPLE_NOW_NO_SALES;
+  return SAMPLE_NOW;
 }
 
 export function copperKettleLedger(scenario: string) {

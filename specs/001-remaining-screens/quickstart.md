@@ -30,7 +30,7 @@ in page to be a shopper, a seller or an admin.
 | 5 Admin | Sign in as the demo admin and approve a store | "This isn't allowed in the demo. Nothing was changed." |
 | 6 Orders | Open `/en/orders/CH-000123` and cancel it | "Order cancelled. Your refund is on its way." |
 | 7 Grow | In the builder, clear the newsletter's button label | Publish is off and the bar names the problem |
-| 8 Overview | Open `/en/admin` | $280.70 + $2,517.50 + $4,665.15 = $7,463.35 |
+| 8 Overview | Open `/en/admin` | $53.29 + $566.36 + $790.36 = $1,410.01. The design shows larger example amounts |
 
 ## Light checks (the delegated agent runs these)
 

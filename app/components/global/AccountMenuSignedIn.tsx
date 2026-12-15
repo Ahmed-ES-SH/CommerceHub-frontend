@@ -9,6 +9,7 @@ import { accountMenuRows } from "@/app/helpers/global/accountMenuRows";
 import { headerMenuRows } from "@/app/helpers/global/headerMenuRows";
 import { signOut } from "@/app/helpers/global/signOut";
 import { useCart } from "@/app/hooks/global/useCart";
+import { useHomeHasFeatured } from "@/app/hooks/global/useHomeHasFeatured";
 import { useLocale } from "@/app/hooks/global/useLocale";
 import { useMockScenario } from "@/app/hooks/global/useMockScenario";
 import { useToast } from "@/app/hooks/global/useToast";
@@ -32,6 +33,7 @@ export default function AccountMenuSignedIn({ me }: { me: Me }) {
   const scenario = useMockScenario();
   const t = useTranslation("common.account");
   const headerTexts = useTranslation("common.header");
+  const hasFeatured = useHomeHasFeatured();
   const [open, setOpen] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
   const [signOutError, setSignOutError] = useState<string | null>(null);
@@ -59,7 +61,7 @@ export default function AccountMenuSignedIn({ me }: { me: Me }) {
   }
 
   const rows: MenuRow[] = [
-    ...headerMenuRows(locale, headerTexts),
+    ...headerMenuRows(locale, headerTexts, hasFeatured),
     ...accountMenuRows({
       me,
       locale,

@@ -56,7 +56,7 @@ One row per screen. An agent creates exactly these and nothing else. Addresses a
 | ID | Route | Components | Text | In the address |
 |---|---|---|---|---|
 | D1 | Frame | `adminDashboard/shared/` | `adminFrame` | |
-| D11 | `/admin` (opens Stores until it is built) | `adminDashboard/admin/` | `adminOverview` | |
+| D11 | `/admin` | `adminDashboard/admin/` | `adminOverview` | |
 | D7 | `/admin/alerts` | `adminDashboard/admin/alerts/` | `alerts` | `state`, `page` |
 | D2 | `/admin/stores` | `adminDashboard/admin/stores/` | `adminStores` | `status`, `q`, `page` |
 | D3 | `/admin/stores/[storeId]` | `adminDashboard/admin/stores/storeId/` | `adminStores` | |

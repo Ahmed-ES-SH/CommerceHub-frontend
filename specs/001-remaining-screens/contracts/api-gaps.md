@@ -15,6 +15,7 @@ this feature, because the screens use sample data. Each must be settled before i
 | C6 | Counts and photos for "Your orders", the saved language | 17 |
 | A1 | The reset link setting is 60 minutes, the page says 30. A link can't be checked before sending | 17 |
 | V2 | A check whether a web address is free | 08 |
+| V3 | `GET /vendor/stats` has one `from` and `to` for everything. The revenue and best sellers need 30 days, the orders by status need all orders | 04 |
 | V5 | Uploading photos before the form is saved. `POST /vendor/products/{id}/images` needs a product that exists, and adds the photo at once: cancelling the form would leave it there, and replacing one of 8 photos is refused as a 9th | 06 |
 | D2 | Up to three product photos for each waiting store | 11 |
 | D3 | The total paid out | 11 |

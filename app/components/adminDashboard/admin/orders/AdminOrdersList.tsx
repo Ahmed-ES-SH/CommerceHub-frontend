@@ -1,5 +1,5 @@
 import AdminOrderIdentity from "@/app/components/adminDashboard/admin/orders/AdminOrderIdentity";
-import AdminOrderStoreLabel from "@/app/components/adminDashboard/admin/orders/AdminOrderStoreLabel";
+import AdminOrderStoreLabel from "@/app/components/adminDashboard/shared/AdminOrderStoreLabel";
 import type { AdminOrderRowsProps } from "@/app/components/adminDashboard/admin/orders/AdminOrdersTable";
 import AdminOrderBadges from "@/app/components/adminDashboard/shared/AdminOrderBadges";
 import Money from "@/app/components/global/Money";

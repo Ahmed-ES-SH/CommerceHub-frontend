@@ -1,7 +1,7 @@
 import AdminStoreTile from "@/app/components/adminDashboard/shared/AdminStoreTile";
 import type { AdminOrderStoreTile } from "@/app/lib/dashboard/adminTypes";
 
-/* The small tile and the name of the store an order belongs to. The text takes the color around it. */
+/* The small tile and the name of the store an order or a product belongs to. The text takes the color around it. */
 export default function AdminOrderStoreLabel({ store }: { store: AdminOrderStoreTile }) {
   return (
     <span className="flex min-w-0 items-center gap-2">

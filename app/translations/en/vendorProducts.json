@@ -28,12 +28,20 @@
     "price": "Price",
     "available": "Available",
     "status": "Status",
+    "homePage": "Home page",
     "actions": "Actions"
   },
   "status": {
     "active": "Active",
     "draft": "Draft",
     "archived": "Archived"
+  },
+  "homeStatus": {
+    "approved": "Featured",
+    "nominated": "Waiting for approval",
+    "rejected": "Not chosen",
+    "none": "Not nominated",
+    "notOnSale": "Not on sale, so not on the home page"
   },
   "shelf": {
     "label": "Shelf summary",
@@ -61,6 +69,7 @@
     "edit": "Edit",
     "viewDetails": "View details",
     "viewInStore": "View in store",
+    "nominate": "Nominate for home page",
     "archive": "Archive",
     "delete": "Delete"
   },
@@ -90,6 +99,7 @@
   "dialogs": {
     "cancel": "Cancel",
     "close": "Close",
+    "changed": "This product changed while you were looking at it. Refresh the page and check it.",
     "archive": {
       "title": "Archive {name}?",
       "text": "Shoppers will no longer see it, and it is removed from carts. Past orders keep it.",
@@ -110,11 +120,19 @@
       "confirm": "Archive instead",
       "busy": "Archiving…",
       "failed": "We couldn't archive this product. Try again."
+    },
+    "nominate": {
+      "title": "Nominate {name}?",
+      "text": "The CommerceHub team reviews it. If they approve it, it appears on the home page with your store's name.",
+      "confirm": "Nominate",
+      "busy": "Nominating…",
+      "failed": "We couldn't nominate this product. Try again."
     }
   },
   "toast": {
     "archived": "Archived {name}",
-    "deleted": "Deleted {name}"
+    "deleted": "Deleted {name}",
+    "nominated": "Nominated {name}. It’s waiting for approval."
   },
   "failed": {
     "title": "Your products didn't load.",

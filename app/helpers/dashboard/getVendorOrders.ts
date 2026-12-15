@@ -52,7 +52,7 @@ function matchedOrders(
 }
 
 /** How many orders each status holds, for the numbers above the list. */
-function orderCounts(orders: MockOrderRecord[]): Record<OrderStatus, number> {
+export function orderCounts(orders: MockOrderRecord[]): Record<OrderStatus, number> {
   return {
     pending_payment: orders.filter((order) => order.status === "pending_payment").length,
     confirmed: orders.filter((order) => order.status === "confirmed").length,
