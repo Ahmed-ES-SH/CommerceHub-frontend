@@ -26,17 +26,22 @@ export async function generateMetadata({ params }: EditProductPageProps): Promis
 /*
   V5 Edit product (build notes 6): the same form loaded with one of the
   store's products. A wrong id, or another store's product, is "Page not
-  found".
+  found". The id is only known when the page is asked for, so Next.js needs
+  params read inside Suspense; the frame stands while the page loads.
 */
-export default async function EditProductPage({ params, searchParams }: EditProductPageProps) {
-  const { locale, productId } = await params;
-  if (!hasLocale(locale)) notFound();
-
+export default function EditProductPage({ params, searchParams }: EditProductPageProps) {
   return (
-    <TranslationsProvider messages={pickMessages(locale, namespaces)}>
-      <Suspense fallback={<ProductFormLoading locale={locale} />}>
-        <ProductFormScreen locale={locale} productId={productId} searchParams={searchParams} />
-      </Suspense>
-    </TranslationsProvider>
+    <Suspense fallback={<ProductFormLoading />}>
+      {params.then(({ locale, productId }) => {
+        if (!hasLocale(locale)) notFound();
+        return (
+          <TranslationsProvider messages={pickMessages(locale, namespaces)}>
+            <Suspense fallback={<ProductFormLoading locale={locale} />}>
+              <ProductFormScreen locale={locale} productId={productId} searchParams={searchParams} />
+            </Suspense>
+          </TranslationsProvider>
+        );
+      })}
+    </Suspense>
   );
 }

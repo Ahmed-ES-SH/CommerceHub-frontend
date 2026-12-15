@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import "../globals.css";
+import LocaleProvider from "@/app/components/global/LocaleProvider";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
 import { fontVariables } from "@/app/lib/global/fonts";
 import { defaultLocale, hasLocale, localeDirection, locales } from "@/app/lib/global/locales";
@@ -31,7 +32,9 @@ export default async function RootLayout({
       dir={localeDirection(locale)}
       className={`${fontVariables} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col">{children}</body>
+      <body className="flex min-h-full flex-col">
+        <LocaleProvider locale={locale}>{children}</LocaleProvider>
+      </body>
     </html>
   );
 }

@@ -32,18 +32,22 @@ export async function generateMetadata({ params }: VendorOrderPageProps): Promis
 /*
   V8 Order details (build notes 7): the delivery steps, the items, what the
   customer paid, what the seller earns, the timeline and the cancel row. The
-  address is read inside the Suspense boundary, so the frame stands while the
-  page loads.
+  number is only known when the page is asked for, so Next.js needs params
+  read inside Suspense; the frame stands while the page loads.
 */
-export default async function VendorOrderPage({ params, searchParams }: VendorOrderPageProps) {
-  const { locale, orderNumber } = await params;
-  if (!hasLocale(locale)) notFound();
-
+export default function VendorOrderPage({ params, searchParams }: VendorOrderPageProps) {
   return (
-    <TranslationsProvider messages={pickMessages(locale, namespaces)}>
-      <Suspense fallback={<VendorOrderLoading locale={locale} />}>
-        <VendorOrderScreen locale={locale} orderNumber={orderNumber} searchParams={searchParams} />
-      </Suspense>
-    </TranslationsProvider>
+    <Suspense fallback={<VendorOrderLoading />}>
+      {params.then(({ locale, orderNumber }) => {
+        if (!hasLocale(locale)) notFound();
+        return (
+          <TranslationsProvider messages={pickMessages(locale, namespaces)}>
+            <Suspense fallback={<VendorOrderLoading locale={locale} />}>
+              <VendorOrderScreen locale={locale} orderNumber={orderNumber} searchParams={searchParams} />
+            </Suspense>
+          </TranslationsProvider>
+        );
+      })}
+    </Suspense>
   );
 }
