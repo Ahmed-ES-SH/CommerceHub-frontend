@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
 import AuthError from "@/app/components/auth/shared/AuthError";
 import AuthField from "@/app/components/auth/shared/AuthField";
 import PasswordField from "@/app/components/global/form/PasswordField";
@@ -10,13 +9,13 @@ import LoginDemoDialog from "@/app/components/auth/login/LoginDemoDialog";
 import PillButton from "@/app/components/global/PillButton";
 import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { isolate } from "@/app/helpers/global/isolate";
+import { useDemoAccountsDialog } from "@/app/hooks/global/useDemoAccountsDialog";
 import { useLocale } from "@/app/hooks/global/useLocale";
 import type { SignInForm } from "@/app/hooks/global/useSignInForm";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import { routes } from "@/app/lib/global/routes";
 
 const TITLE_ID = "login-form-title";
-const DEMO_HASH = "#demo-accounts";
 
 type LoginFormProps = { form: SignInForm };
 
@@ -33,11 +32,7 @@ export default function LoginForm({ form }: LoginFormProps) {
   const t = useTranslation("auth.login");
   const fields = useTranslation("auth.fields");
   const roles = useTranslation("auth.demo.roles");
-  // A link to #demo-accounts opens the accounts on load. The hash is only
-  // read on the client, and it never changes the markup, so hydration matches.
-  const [demoOpen, setDemoOpen] = useState(
-    () => typeof window !== "undefined" && window.location.hash === DEMO_HASH,
-  );
+  const [demoOpen, setDemoOpen] = useDemoAccountsDialog();
   const { errors, pending, emailRef, passwordRef, submitRef } = form;
 
   const emailError =
