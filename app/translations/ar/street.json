@@ -1,7 +1,7 @@
 {
   "label": "متاجر الشارع",
   "look": "انظر في واجهة عرض {store}",
-  "windowIntro": "{products}. هذه ثلاثة منها في الواجهة.",
+  "windowIntro": "{products}. هذه ثلاثة منها في واجهة العرض.",
   "windowMatches": {
     "zero": "لا منتج هنا يطابق {term}.",
     "one": "منتج واحد هنا يطابق {term}.",
