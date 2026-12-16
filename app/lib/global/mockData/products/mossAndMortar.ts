@@ -2,7 +2,7 @@ import { defineProducts } from "@/app/lib/global/mockData/define";
 
 const PLANT = "plant houseplant pot نبتة نباتات أصيص";
 
-export const mossAndMortarProducts = defineProducts("moss-and-mortar", "MSM", 601, "plant", [
+export const mossAndMortarProducts = defineProducts("moss-and-mortar", "MSM", 601, [
   {
     slug: "pothos-in-a-clay-pot",
     name: "Pothos in a clay pot",

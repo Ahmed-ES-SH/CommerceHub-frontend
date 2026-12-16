@@ -5,7 +5,7 @@
   "header": {
     "breadcrumb": "Where you are",
     "street": "The street",
-    "meta": "{products}. What you add here packs into its own {store} bag and checks out on its own.",
+    "meta": "What you add here packs into its own {store} bag and checks out on its own.",
     "demo": "Demo store and stock."
   },
   "grid": {

@@ -88,7 +88,7 @@ export default function ClosedStreetFront({
       <div aria-hidden="true" className="glass-reflection pointer-events-none absolute inset-0 z-2" />
 
       <StreetShutter
-        label={formatMessage(open ? t.shutterNone : t.shutterNoMatch, { term: quoted })}
+        label={term ? formatMessage(open ? t.shutterNone : t.shutterNoMatch, { term: quoted }) : ""}
         down={shut}
         wide={open}
         passKey={passKey}

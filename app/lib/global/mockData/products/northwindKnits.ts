@@ -2,7 +2,7 @@ import { defineProducts, sized } from "@/app/lib/global/mockData/define";
 
 const SIZES = ["S", "M", "L", "XL"];
 
-export const northwindKnitsProducts = defineProducts("northwind-knits", "NWK", 101, "knit", [
+export const northwindKnitsProducts = defineProducts("northwind-knits", "NWK", 101, [
   {
     slug: "merino-hoodie",
     name: "Merino hoodie",

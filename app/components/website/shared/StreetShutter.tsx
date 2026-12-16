@@ -31,17 +31,19 @@ export default function StreetShutter({ label, down, wide, passKey, entranceDela
         rising && "animate-shutter-rise",
       )}
     >
-      <span
-        className={cn(
-          "max-h-[86%] overflow-hidden rounded-md bg-night-ink text-[0.86rem] leading-[1.25] font-bold text-ellipsis text-canvas-white transition-opacity delay-350 duration-250",
-          wide
-            ? "max-w-[86%] px-3.5 py-2 text-center"
-            : "writing-vertical px-1.5 py-2.5 whitespace-nowrap max-md:max-w-[86%] max-md:px-2.5 max-md:py-[5px] max-md:[writing-mode:horizontal-tb]",
-          down ? "opacity-100" : "opacity-0",
-        )}
-      >
-        {label}
-      </span>
+      {label && (
+        <span
+          className={cn(
+            "max-h-[86%] overflow-hidden rounded-md bg-night-ink text-[0.86rem] leading-[1.25] font-bold text-ellipsis text-canvas-white transition-opacity delay-350 duration-250",
+            wide
+              ? "max-w-[86%] px-3.5 py-2 text-center"
+              : "writing-vertical px-1.5 py-2.5 whitespace-nowrap max-md:max-w-[86%] max-md:px-2.5 max-md:py-[5px] max-md:[writing-mode:horizontal-tb] md:rtl:max-w-[72px] md:rtl:whitespace-normal md:rtl:[writing-mode:horizontal-tb] md:rtl:text-center",
+            down ? "opacity-100" : "opacity-0",
+          )}
+        >
+          {label}
+        </span>
+      )}
       <span className="absolute inset-x-0 bottom-0 h-[7px] bg-[color-mix(in_oklab,var(--store-c)_40%,var(--night-ink))]" />
     </div>
   );

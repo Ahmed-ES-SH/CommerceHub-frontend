@@ -1,10 +1,12 @@
 import SearchAwning from "@/app/components/website/search/SearchAwning";
+import SearchFronts from "@/app/components/website/search/SearchFronts";
 import SearchGrid from "@/app/components/website/search/SearchGrid";
 import SearchState from "@/app/components/website/search/SearchState";
-import SearchStreet from "@/app/components/website/search/SearchStreet";
 import { firstValue } from "@/app/helpers/global/firstValue";
+import { getCategories } from "@/app/helpers/website/getCategories";
 import { getHomeData } from "@/app/helpers/website/getHomeData";
 import { searchCatalog, SEARCH_MIN_LENGTH } from "@/app/helpers/website/searchCatalog";
+import { parseSearchSort } from "@/app/lib/website/searchSort";
 import type { Locale } from "@/app/lib/global/locales";
 import type { ProductCard } from "@/app/lib/global/catalogTypes";
 
@@ -25,9 +27,9 @@ function groupByStore(products: ProductCard[]): Record<string, ProductCard[]> {
 }
 
 /*
-  Reads `?q=` and `?page=`, then lays out the search: the awning with the
-  refine field, the street with every store's front (stores with nothing
-  shuttered), then one page of matching products or a state that says what
+  Reads `?q=`, `?page=`, `?store=` and `?sort=`, then lays out the search:
+  the awning with the refine field, one row of store fronts that filters
+  the grid, then one page of matching products or a state that says what
   to try next.
 */
 export default async function SearchResults({ locale, searchParams }: SearchResultsProps) {
@@ -35,13 +37,33 @@ export default async function SearchResults({ locale, searchParams }: SearchResu
   const query = firstValue(params.q).trim();
   const requestedPage = Number.parseInt(firstValue(params.page), 10) || 1;
   const term = query.length >= SEARCH_MIN_LENGTH ? query : "";
+  const requestedStore = firstValue(params.store);
+  const sort = parseSearchSort(firstValue(params.sort));
 
-  const [home, street, grid] = await Promise.all([
+  const [home, street, grid, categories] = await Promise.all([
     getHomeData(),
     term ? searchCatalog(term, { perPage: STREET_MATCHES }) : null,
-    term ? searchCatalog(term, { page: requestedPage, perPage: PER_PAGE }) : null,
+    term
+      ? searchCatalog(term, {
+          page: requestedPage,
+          perPage: PER_PAGE,
+          store: requestedStore || undefined,
+          sort,
+        })
+      : null,
+    getCategories(),
   ]);
   const hitsByStore = groupByStore(street?.data ?? []);
+  const streetTotal = street?.meta.total ?? 0;
+  const selectedStore =
+    requestedStore &&
+    Object.hasOwn(hitsByStore, requestedStore) &&
+    hitsByStore[requestedStore].length
+      ? requestedStore
+      : null;
+  const selectedStoreName = selectedStore
+    ? (home.stores.find((store) => store.slug === selectedStore)?.name ?? null)
+    : null;
   const total = grid?.meta.total ?? 0;
 
   return (
@@ -50,21 +72,39 @@ export default async function SearchResults({ locale, searchParams }: SearchResu
         locale={locale}
         query={query}
         term={term}
-        total={total}
+        total={streetTotal}
         storesWithHits={Object.keys(hitsByStore).length}
         storeCount={home.stores.length}
       />
-      <SearchStreet
-        stores={home.stores}
-        windows={home.windows}
-        term={term}
-        hitsByStore={hitsByStore}
-        defaultOpen={home.street_open}
-      />
+      {term && (
+        <SearchFronts
+          locale={locale}
+          term={term}
+          stores={home.stores}
+          hitsByStore={hitsByStore}
+          total={streetTotal}
+          selectedStore={selectedStore}
+          sort={sort}
+        />
+      )}
       {grid && total > 0 ? (
-        <SearchGrid locale={locale} term={term} products={grid.data} meta={grid.meta} />
+        <SearchGrid
+          locale={locale}
+          term={term}
+          products={grid.data}
+          meta={grid.meta}
+          store={selectedStore}
+          storeName={selectedStoreName}
+          sort={sort}
+        />
       ) : (
-        <SearchState locale={locale} query={query} term={term} />
+        <SearchState
+          locale={locale}
+          query={query}
+          term={term}
+          featured={home.featured}
+          categories={categories}
+        />
       )}
     </>
   );

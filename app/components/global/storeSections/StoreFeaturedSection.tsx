@@ -37,9 +37,9 @@ export default function StoreFeaturedSection({
     <section aria-labelledby={headingId} className="pt-section">
       <div className="site-wrap" style={storeThemeStyle(store.theme)}>
         <StoreSectionHead store={store} id={headingId} heading={data.heading} lede={data.lede} />
-        <div className="overflow-x-auto overscroll-x-contain max-md:-mx-7 max-md:px-7 max-sm:-mx-[18px] max-sm:px-[18px]">
+        <div className="overflow-x-auto overscroll-x-contain max-md:-mx-7 max-md:px-7 max-sm:-mx-[18px] max-sm:px-[18px] max-md:[mask-image:linear-gradient(to_right,black_calc(100%-48px),transparent)] max-md:rtl:[mask-image:linear-gradient(to_left,black_calc(100%-48px),transparent)]">
           <div className="min-w-max md:min-w-0">
-            <ul className="flex items-end justify-center gap-7 px-8 max-md:justify-start max-md:gap-4 max-md:px-2.5">
+            <ul className="flex items-end justify-center gap-7 px-8 max-md:justify-start max-md:gap-4 max-md:ps-2.5 max-md:pe-14">
               {picked.map((product, index) => (
                 <StoreFeaturedPlinth key={product.id} product={product} index={index} locale={locale} />
               ))}

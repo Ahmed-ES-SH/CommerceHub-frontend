@@ -10,6 +10,7 @@ import { isolate } from "@/app/helpers/global/isolate";
 import { storeThemeStyle } from "@/app/helpers/global/storeThemeStyle";
 import { useLocale } from "@/app/hooks/global/useLocale";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
+import type { ProductCard } from "@/app/lib/global/catalogTypes";
 import type { Locale } from "@/app/lib/global/locales";
 import { routes } from "@/app/lib/global/routes";
 import {
@@ -27,6 +28,8 @@ type ErrorStreetProps = {
   empty: "empty" | "closed";
   /** The words in the empty space, or on the half-down shutter. */
   emptyLabel: string;
+  /** The shops' window products, by store slug, when the page has them. */
+  windows?: Record<string, ProductCard[]>;
 };
 
 // The empty space stands where the fourth shop would be.
@@ -38,7 +41,7 @@ const EMPTY_SLOT = 3;
   missing. Each front is a link to its store, so a press opens the shop.
   Without the shops, the empty space takes the whole width.
 */
-export default function ErrorStreet({ stores, empty, emptyLabel }: ErrorStreetProps) {
+export default function ErrorStreet({ stores, empty, emptyLabel, windows }: ErrorStreetProps) {
   const locale = useLocale();
   const t = useTranslation("errorPages.street");
   const common = useTranslation("common");
@@ -74,7 +77,7 @@ export default function ErrorStreet({ stores, empty, emptyLabel }: ErrorStreetPr
         {stores.map((store, index) => (
           <Fragment key={store.slug}>
             {index === gapIndex && gap}
-            {streetFront(store, locale, common.store.visitLabel)}
+            {streetFront(store, locale, common.store.visitLabel, windows)}
           </Fragment>
         ))}
         {gapIndex === stores.length && gap}
@@ -87,13 +90,19 @@ export default function ErrorStreet({ stores, empty, emptyLabel }: ErrorStreetPr
 }
 
 /** One shopfront of the error street: the closed look, and a link to the store. */
-function streetFront(store: ClosedFrontShop, locale: Locale, visitLabel: string): ReactNode {
+function streetFront(
+  store: ClosedFrontShop,
+  locale: Locale,
+  visitLabel: string,
+  windows?: Record<string, ProductCard[]>,
+): ReactNode {
   return (
     <li data-state="closed" style={storeThemeStyle(store.theme)} className={frontItem}>
       <div className={frontFascia} />
       <div className={frontGlass}>
         <ClosedStreetFront
           store={store}
+          product={windows?.[store.slug]?.[0]}
           term=""
           hits={[]}
           open={false}

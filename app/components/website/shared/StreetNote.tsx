@@ -1,12 +1,12 @@
 "use client";
 
-import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { formatNumber } from "@/app/helpers/global/formatNumber";
 import { formatPlural } from "@/app/helpers/global/formatPlural";
 import { possessive } from "@/app/helpers/global/possessive";
 import { richMessage } from "@/app/helpers/global/richMessage";
 import { useLocale } from "@/app/hooks/global/useLocale";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
+import { quotedTerm } from "@/app/helpers/website/quotedTerm";
 import type { ProductCard, StoreCard } from "@/app/lib/global/catalogTypes";
 
 type StreetNoteProps = {
@@ -35,7 +35,7 @@ export default function StreetNote({ stores, openSlug, term, hitsByStore, matche
     store: <bdi>{name}</bdi>,
     storePossessive: <bdi>{possessive(name, locale)}</bdi>,
   };
-  const quoted = <bdi>{formatMessage(quote, { term })}</bdi>;
+  const quoted = quotedTerm(quote, term);
   const selling = stores.filter((store) => hitsByStore[store.slug]?.length).length;
 
   let note;

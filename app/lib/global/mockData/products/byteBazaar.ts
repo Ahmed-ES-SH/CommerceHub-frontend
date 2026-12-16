@@ -1,6 +1,6 @@
 import { defineProducts } from "@/app/lib/global/mockData/define";
 
-export const byteBazaarProducts = defineProducts("byte-bazaar", "BYT", 501, "tech", [
+export const byteBazaarProducts = defineProducts("byte-bazaar", "BYT", 501, [
   {
     slug: "braided-usb-c-cable",
     name: "Braided USB-C cable, 2 m",

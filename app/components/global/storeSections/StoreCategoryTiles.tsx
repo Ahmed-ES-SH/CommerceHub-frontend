@@ -62,7 +62,7 @@ export default function StoreCategoryTiles({ tiles, locale, storeSlug, face }: S
           >
             <span className="flex flex-col overflow-hidden rounded-t-2xl bg-store-tint">
               <span aria-hidden="true" className="h-2.5 shrink-0 bg-store" />
-              <span className="relative block h-[460px] w-full overflow-hidden max-md:h-[380px] max-sm:h-[240px]">
+              <span className="relative block h-[260px] w-full overflow-hidden max-md:h-[220px] max-sm:h-[180px]">
                 {tile.image ? (
                   <Image
                     src={tile.image.url}

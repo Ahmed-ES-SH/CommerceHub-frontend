@@ -17,7 +17,7 @@ export default async function WebsiteNotFound() {
   return (
     <NotFoundAddressPage
       locale={locale}
-      street={<ErrorStreet stores={data.stores} empty="empty" emptyLabel={t.notFound.emptyLabel} />}
+      street={<ErrorStreet stores={data.stores} windows={data.windows} empty="empty" emptyLabel={t.notFound.emptyLabel} />}
       featured={data.featured.length ? <ErrorFeatured products={data.featured} locale={locale} /> : undefined}
     />
   );

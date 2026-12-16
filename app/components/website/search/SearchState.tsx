@@ -1,13 +1,16 @@
 import Link from "next/link";
 import EmptyPanel from "@/app/components/global/EmptyPanel";
 import PillLink from "@/app/components/global/PillLink";
-import { formatMessage } from "@/app/helpers/global/formatMessage";
+import SearchFeatured from "@/app/components/website/search/SearchFeatured";
+import CategoryChips from "@/app/components/website/shared/CategoryChips";
 import { formatPlural } from "@/app/helpers/global/formatPlural";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
 import { richMessage } from "@/app/helpers/global/richMessage";
+import { quotedTerm } from "@/app/helpers/website/quotedTerm";
 import { SEARCH_MIN_LENGTH } from "@/app/helpers/website/searchCatalog";
-import type { Locale } from "@/app/lib/global/locales";
 import { routes } from "@/app/lib/global/routes";
+import type { CategoryRef, ProductCard } from "@/app/lib/global/catalogTypes";
+import type { Locale } from "@/app/lib/global/locales";
 
 type SearchStateProps = {
   locale: Locale;
@@ -15,20 +18,25 @@ type SearchStateProps = {
   query: string;
   /** `query` once it is long enough to search; "" otherwise. */
   term: string;
+  featured: ProductCard[];
+  categories: CategoryRef[];
 };
 
 /*
-  What the grid says when it has nothing to show (DESIGN.md, Empty state):
-  a dashed outline naming what happened, broader words to try as links, and
-  "Clear search" once there is something to clear.
+  What the results area says when the grid has nothing to show: a dashed
+  outline and featured goods for a search with no match, or a plain prompt
+  with category chips and featured goods when there is no search yet.
 */
-export default function SearchState({ locale, query, term }: SearchStateProps) {
+export default function SearchState({ locale, query, term, featured, categories }: SearchStateProps) {
   const t = getTranslations(locale, "search");
   const quote = getTranslations(locale, "common").search.quote;
 
-  const quoted = (word: string) => <bdi>{formatMessage(quote, { term: word })}</bdi>;
+  const quoted = (word: string) => quotedTerm(quote, word);
   const suggest = (word: string) => (
-    <Link href={routes.search(locale, word)} className="font-semibold text-awning-cobalt underline underline-offset-4">
+    <Link
+      href={routes.search(locale, word)}
+      className="font-semibold text-awning-cobalt underline underline-offset-4"
+    >
       {quoted(word)}
     </Link>
   );
@@ -43,19 +51,52 @@ export default function SearchState({ locale, query, term }: SearchStateProps) {
   else if (query) copy = t.short;
   else copy = t.idle;
 
+  const title = richMessage(copy.title, { term: quoted(query) });
+  const bodyText = richMessage(copy.body, values);
+
+  if (term) {
+    return (
+      <section id="results" aria-labelledby="results-heading" className="scroll-mt-24 pt-8 pb-section">
+        <div className="site-wrap">
+          <EmptyPanel
+            titleId="results-heading"
+            title={title}
+            body={<span className="block max-w-[54ch]">{bodyText}</span>}
+            action={
+              <PillLink href={routes.search(locale)} scroll={false} className="mt-4">
+                {t.clear}
+              </PillLink>
+            }
+          />
+          <SearchFeatured locale={locale} products={featured} />
+        </div>
+      </section>
+    );
+  }
+
   return (
-    <section id="results" aria-labelledby="results-heading" className="scroll-mt-20 pt-16 pb-section max-sm:pt-12">
+    <section id="results" aria-labelledby="results-heading" className="scroll-mt-24 pt-12 pb-section">
       <div className="site-wrap">
-        <EmptyPanel
-          titleId="results-heading"
-          title={richMessage(copy.title, { term: quoted(query) })}
-          body={<span className="block max-w-[54ch]">{richMessage(copy.body, values)}</span>}
-          action={query ? (
-            <PillLink href={routes.search(locale)} scroll={false} className="mt-4">
-              {t.clear}
-            </PillLink>
-          ) : undefined}
-        />
+        <h2 id="results-heading" className="text-[1.25rem] font-bold">
+          {title}
+        </h2>
+        <p className="mt-1 max-w-[80ch] text-dusk-ink">{bodyText}</p>
+        {query && (
+          <PillLink href={routes.search(locale)} scroll={false} className="mt-4">
+            {t.clear}
+          </PillLink>
+        )}
+        {categories.length > 0 && (
+          <div className="mt-5">
+            <CategoryChips
+              locale={locale}
+              label={t.categoriesLabel}
+              categories={categories}
+              className="flex-wrap max-sm:overflow-x-auto max-sm:[scrollbar-width:none]"
+            />
+          </div>
+        )}
+        <SearchFeatured locale={locale} products={featured} />
       </div>
     </section>
   );

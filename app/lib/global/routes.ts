@@ -80,8 +80,11 @@ export const routes = {
   product: (locale: Locale, storeSlug: string, productSlug: string) =>
     `/${locale}/s/${storeSlug}/products/${productSlug}`,
   /** GET search: `?q=` is the source of truth; page 1 stays out of the URL. */
-  search: (locale: Locale, query = "", page = 1) =>
-    withQuery(`/${locale}/search`, { q: query, page }),
+  search: (
+    locale: Locale,
+    query = "",
+    filters: { page?: number; store?: string; sort?: string } = {},
+  ) => withQuery(`/${locale}/search`, { q: query, ...filters }),
   cart: (locale: Locale) => `/${locale}/cart`,
   /** PRD 5.1: checkout handles one store's bag. */
   checkout: (locale: Locale, storeSlug: string) => `/${locale}/checkout/${storeSlug}`,

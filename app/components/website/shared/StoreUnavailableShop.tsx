@@ -29,7 +29,7 @@ export default function StoreUnavailableShop({ locale, name }: StoreUnavailableS
       </div>
       <div
         style={{ "--store-c": "var(--dusk-ink)" } as CSSProperties}
-        className="relative h-[320px] overflow-hidden border-x-[14px] border-night-ink max-sm:h-[200px] max-sm:border-x-8"
+        className="relative h-40 overflow-hidden border-x-[14px] border-night-ink max-sm:border-x-8"
       >
         <div aria-hidden="true" className="shutter-slats absolute inset-0" />
         <div

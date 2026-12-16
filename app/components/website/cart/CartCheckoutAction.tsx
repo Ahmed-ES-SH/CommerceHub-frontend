@@ -9,15 +9,17 @@ export default function CartCheckoutAction({
   group,
   locale,
   signedOut,
+  primary,
 }: {
   group: ResolvedCartStore;
   locale: Locale;
   signedOut: boolean;
+  primary: boolean;
 }) {
   const t = useTranslation("cart");
   const checkoutDisabled = !group.canSell || group.hasUnavailableItem;
   return (
-    <div className="flex flex-col items-center gap-2">
+    <div className="flex flex-col items-center gap-2 lg:order-3">
       {checkoutDisabled ? (
         <PillButton variant="line" disabled className="w-full">
           {t.checkout}
@@ -25,6 +27,7 @@ export default function CartCheckoutAction({
       ) : (
         <PillLink
           href={routes.checkout(locale, group.storeSlug)}
+          variant={primary ? "accent" : "line"}
           className="w-full"
         >
           {t.checkout}

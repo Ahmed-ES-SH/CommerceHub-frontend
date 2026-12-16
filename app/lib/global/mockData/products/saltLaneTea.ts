@@ -1,6 +1,6 @@
 import { defineProducts } from "@/app/lib/global/mockData/define";
 
-export const saltLaneTeaProducts = defineProducts("salt-lane-tea", "SLT", 201, "tea", [
+export const saltLaneTeaProducts = defineProducts("salt-lane-tea", "SLT", 201, [
   {
     slug: "sencha-100-g-tin",
     name: "Sencha, 100 g tin",

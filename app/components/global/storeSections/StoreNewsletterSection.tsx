@@ -105,7 +105,8 @@ export default function StoreNewsletterSection({
                 aria-describedby={errors.email ? `${formId}-email-error` : undefined}
                 onChange={() => errors.email && setErrors((current) => ({ ...current, email: false }))}
                 className={cn(
-                  "h-[46px] min-w-0 flex-1 rounded-full border-2 border-night-ink bg-canvas-white px-[18px] text-[1rem] text-night-ink placeholder:text-dusk-ink",
+                  "h-[46px] min-w-0 flex-1 rounded-full border-2 border-night-ink bg-canvas-white px-[18px] text-[1rem] text-night-ink placeholder:text-dusk-ink max-sm:flex-none",
+                  narrow && "flex-none",
                   errors.email && "border-error-brick",
                 )}
               />

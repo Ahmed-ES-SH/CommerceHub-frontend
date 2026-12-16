@@ -7,6 +7,7 @@ import ErrorStreet from "@/app/components/website/shared/ErrorStreet";
 import { richMessage } from "@/app/helpers/global/richMessage";
 import { storeSlugFromPath } from "@/app/helpers/global/storeSlugFromPath";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
+import type { ProductCard } from "@/app/lib/global/catalogTypes";
 import type { Locale } from "@/app/lib/global/locales";
 import { routes } from "@/app/lib/global/routes";
 import type { ClosedFrontShop } from "@/app/lib/global/streetFront";
@@ -15,6 +16,8 @@ type ProductNotFoundPageProps = {
   locale: Locale;
   /** The shops on the street; the one in the address gives its name. */
   stores: ClosedFrontShop[];
+  /** The shops' window products, by store slug. */
+  windows?: Record<string, ProductCard[]>;
   /** "Featured this week", or nothing when the products didn't load. */
   featured?: ReactNode;
 };
@@ -28,6 +31,7 @@ type ProductNotFoundPageProps = {
 export default function ProductNotFoundPage({
   locale,
   stores,
+  windows,
   featured,
 }: ProductNotFoundPageProps) {
   const t = useTranslation("errorPages");
@@ -54,6 +58,7 @@ export default function ProductNotFoundPage({
       street={
         <ErrorStreet
           stores={stores}
+          windows={windows}
           empty="empty"
           emptyLabel={store ? t.productNotFound.emptyLabel : t.notFound.emptyLabel}
         />

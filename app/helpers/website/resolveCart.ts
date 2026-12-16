@@ -5,10 +5,8 @@ import { isStoreOpen } from "@/app/helpers/website/isStoreOpen";
 import type { CartAdjustment, CartLine, CartState } from "@/app/lib/global/cartStore";
 import { FREE_SHIPPING_MIN_CENTS } from "@/app/lib/global/shipping";
 import { calculateOrderTotals, type OrderTotalsCents } from "@/app/helpers/website/orderTotals";
-import { mockCatalogStores } from "@/app/lib/global/mockData";
 import type {
   ImageResource,
-  StoreCard,
   StoreRef as StoreRefData,
 } from "@/app/lib/global/catalogTypes";
 import type { Locale } from "@/app/lib/global/locales";
@@ -47,12 +45,7 @@ export type ResolvedCart = {
   stores: ResolvedCartStore[];
   adjustments: (CartAdjustment & { productName: string })[];
   seedState: CartState | null;
-  recommendations: ResolvedCartRecommendation[];
-};
-
-export type ResolvedCartRecommendation = Pick<StoreCard, "slug" | "name" | "theme" | "logo"> & {
-  description: string;
-  product_count: number;
+  bagsSubtotal: string;
 };
 
 export type CartLineDetails = {
@@ -181,25 +174,11 @@ export function resolveCart(state: CartState, scenario: string, locale: Locale):
     const resolved = resolveStore(storeSlug, lines, scenario, locale);
     return resolved ? [resolved] : [];
   });
+  const bagsSubtotalCents = stores.reduce((sum, store) => sum + store.totals.subtotal_cents, 0);
   return {
     stores,
     adjustments: scenario === "merged" ? mergedAdjustments() : [],
     seedState: initial.seedState,
-    recommendations: scenario === "empty" ? [] : recommendedStores(initial.state),
+    bagsSubtotal: formatMoney(bagsSubtotalCents, locale),
   };
-}
-
-function recommendedStores(state: CartState): ResolvedCartRecommendation[] {
-  const bagStoreSlugs = new Set(Object.keys(state));
-  return mockCatalogStores
-    .filter((store) => !bagStoreSlugs.has(store.slug))
-    .slice(0, 3)
-    .map(({ slug, name, theme, description, product_count, logo }) => ({
-      slug,
-      name,
-      theme,
-      description,
-      product_count,
-      logo,
-    }));
 }

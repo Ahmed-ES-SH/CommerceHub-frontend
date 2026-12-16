@@ -1,5 +1,5 @@
 import { categories } from "@/app/lib/global/mockData/categories";
-import { leadPhoto, poolPhotos, type PhotoPool } from "@/app/lib/global/mockData/images";
+import { productGallery } from "@/app/lib/global/mockData/images";
 import type { ProductIconName } from "@/app/lib/global/productIcons";
 import type { CategoryRef, ImageResource, ProductVariant } from "@/app/lib/global/catalogTypes";
 
@@ -31,7 +31,7 @@ export type ProductSeed = {
   icon: ProductIconName;
   tags: string;
   featured?: number;
-  /** Photo count (2–4): the product's own photo, then the store's photo pool. */
+  /** Photo count (2–4): the product's own photo, then close-up crops of it. */
   photos: 2 | 3 | 4;
   /** Variant option name, e.g. "Size"; omit for a single default variant. */
   option?: string;
@@ -44,35 +44,16 @@ const categoryBySlug = new Map(
   categories.flatMap((parent) => parent.children).map((child) => [child.slug, child]),
 );
 
-/** The product's own photo first, then pool photos up to the seed's count. */
-function galleryPhotos(
-  seed: ProductSeed,
-  idPrefix: string,
-  pool: PhotoPool,
-  poolStart: number,
-): ImageResource[] {
-  const lead = leadPhoto(seed.slug, seed.name, idPrefix);
-  const fromPool = poolPhotos(pool, poolStart, seed.photos, seed.name, idPrefix).filter(
-    (photo) => photo.url !== lead?.url,
-  );
-  return [...(lead ? [lead] : []), ...fromPool]
-    .slice(0, seed.photos)
-    .map((photo, order) => ({ ...photo, sort_order: order }));
-}
-
 /** Expands compact seeds into products with ids, SKUs and photos. */
 export function defineProducts(
   storeSlug: string,
   skuPrefix: string,
   firstId: number,
-  pool: PhotoPool,
   seeds: ProductSeed[],
 ): MockProduct[] {
-  let photoCursor = 0;
   return seeds.map((seed, index) => {
     const id = firstId + index;
-    const images = galleryPhotos(seed, `p${id}`, pool, photoCursor);
-    photoCursor += 2;
+    const images = productGallery(seed.slug, seed.name, `p${id}`, seed.photos);
     return {
       id: String(id),
       slug: seed.slug,

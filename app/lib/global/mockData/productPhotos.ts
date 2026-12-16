@@ -1,15 +1,15 @@
 type ProductPhoto = {
   /** Unsplash photo id. */
   id: string;
-  /** Extra image parameters, for a photo whose subject is off centre. */
-  crop?: string;
+  /** Focal point and zoom, for a photo whose subject is off centre. */
+  focus?: { x: number; y: number; zoom: number };
 };
 
 /*
-  Each product's own photo, by product slug: the one its card shows. Picked by
-  eye from Unsplash (https://unsplash.com/license) on 2026-12-15. "Stand-in"
-  marks a photo from the right aisle that doesn't show the product itself;
-  replace those first.
+  Each product's own photo, by product slug: the one its card shows, and the
+  source for its close-up gallery photos. Picked by eye from Unsplash
+  (https://unsplash.com/license) on 2026-12-15. "Stand-in" marks a photo from
+  the right aisle that doesn't show the product itself; replace those first.
 */
 export const productPhotos: Record<string, ProductPhoto> = {
   // ---- Northwind Knits ----
@@ -53,6 +53,8 @@ export const productPhotos: Record<string, ProductPhoto> = {
   "handleless-tea-cup": { id: "1525974160448-038dacadcc71" },
   "lidded-salt-pig": { id: "1493106641515-6b5631de4bb9" }, // stand-in
   "seconds-mug": { id: "1517256064527-09c73fc73e38" },
+  "stacking-planter": { id: "1519336056116-bc0f1771dec8" }, // stand-in
+  "footed-fruit-bowl": { id: "1610701596061-2ecf227e85b2" }, // stand-in
   // ---- Paper & Pine ----
   "field-notebook-dot-grid": { id: "1531346878377-a5be20888e57" },
   "brass-bolt-action-pen": { id: "1585336261022-680e295ce3fe" },
@@ -84,7 +86,7 @@ export const productPhotos: Record<string, ProductPhoto> = {
   "snake-plant-30-cm": { id: "1593482892290-f54927ae1bb6" },
   "copper-watering-can": {
     id: "1516253593875-bd7ba052fbc5",
-    crop: "crop=focalpoint&fp-x=0.58&fp-y=0.9&fp-z=3",
+    focus: { x: 0.58, y: 0.9, zoom: 3 },
   },
   "golden-barrel-cactus": { id: "1463936575829-25148e1db1b8" },
   "monstera-40-cm": { id: "1614594975525-e45190c55d0b" },

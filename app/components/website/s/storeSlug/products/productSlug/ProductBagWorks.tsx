@@ -26,10 +26,10 @@ export default function ProductBagWorks({ store, locale }: Props) {
   return (
     <section
       aria-labelledby="bag-works-heading"
-      className="flex flex-col justify-center gap-5 rounded-2xl bg-night-ink p-6 text-canvas-white sm:p-8"
+      className="flex flex-col gap-5 rounded-2xl bg-night-ink p-6 text-canvas-white"
     >
-      <h2 id="bag-works-heading" className="text-headline font-bold">{t.title}</h2>
-      <ul className="flex flex-col gap-4">
+      <h2 id="bag-works-heading" className="text-lg font-bold">{t.title}</h2>
+      <ul className="grid gap-4 sm:grid-cols-3">
         {facts.map(({ key, icon, text }) => (
           <li key={key} className="flex items-center gap-4">
             <span className="grid size-11 shrink-0 place-items-center rounded-full bg-ink-raised text-marigold">

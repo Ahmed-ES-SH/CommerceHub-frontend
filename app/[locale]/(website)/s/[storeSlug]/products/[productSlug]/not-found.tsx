@@ -18,6 +18,7 @@ export default async function ProductNotFound() {
     <ProductNotFoundPage
       locale={locale}
       stores={data.stores}
+      windows={data.windows}
       featured={
         data.featured.length ? <ErrorFeatured products={data.featured} locale={locale} /> : undefined
       }

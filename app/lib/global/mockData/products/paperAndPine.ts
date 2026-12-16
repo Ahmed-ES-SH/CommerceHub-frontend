@@ -1,6 +1,6 @@
 import { defineProducts } from "@/app/lib/global/mockData/define";
 
-export const paperAndPineProducts = defineProducts("paper-and-pine", "PNP", 401, "paper", [
+export const paperAndPineProducts = defineProducts("paper-and-pine", "PNP", 401, [
   {
     slug: "field-notebook-dot-grid",
     name: "Field notebook, dot grid",

@@ -26,7 +26,7 @@ export default function StoreHeroSection({ store, locale, sectionId, data, pageD
   return (
     <section aria-labelledby={headingId} className="pt-section">
       <div className="site-wrap" style={storeThemeStyle(store.theme)}>
-        <div className="relative aspect-[12/5] overflow-hidden rounded-xl border-t-[10px] border-store bg-store-tint max-md:aspect-[4/3]">
+        <div className="relative aspect-[21/8] max-h-[420px] w-full overflow-hidden rounded-xl border-t-[10px] border-store bg-store-tint max-md:aspect-[4/3]">
           <Image
             src={photo.url}
             alt={photo.alt_text}
@@ -36,7 +36,7 @@ export default function StoreHeroSection({ store, locale, sectionId, data, pageD
             className="object-cover"
           />
         </div>
-        <div className="mt-9 grid grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] items-end gap-x-14 gap-y-4 max-md:mt-7 max-md:grid-cols-1">
+        <div className="mt-6 grid grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] items-start gap-x-8 gap-y-4 max-md:mt-7 max-md:grid-cols-1">
           <StoreHeading store={store} size="hero" id={headingId}>
             {data.heading}
           </StoreHeading>

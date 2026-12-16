@@ -7,7 +7,7 @@ export default function CartShippingProgress({ group }: { group: ResolvedCartSto
   return (
     <div className="flex flex-col gap-2">
       <div
-        className="h-2.5 overflow-hidden rounded-full bg-pavement"
+        className="h-1.5 overflow-hidden rounded-full bg-pavement"
         role="progressbar"
         aria-label={t.freeShippingProgress}
         aria-valuemin={0}
