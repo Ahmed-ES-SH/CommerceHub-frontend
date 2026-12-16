@@ -1,0 +1,320 @@
+# Plan: fix the UI/UX audit in waves
+
+- **Source:** `audits/UI-UX/` (42 page files and `README.md`), written 2026-12-15 and 2026-12-16
+- **Status:** waiting for the owner's permission to start. No code has changed.
+- **Written:** 2026-12-16
+
+## How it runs
+
+| Role | Who | Does |
+|---|---|---|
+| Manager | Claude Code (this session) | Writes briefs, reviews diffs, runs the guard skills, reports. **Writes no code**: every fix goes back to the agent that made the change |
+| Main agent | Opus 5.5 subagent, effort high | Every complex page and all shared code |
+| Light agent | OpenCode, `opencode/deepseek-v4.1-flash-free` | The two jobs marked OpenCode below |
+
+- **At most 2 agents per wave.** An OpenCode job counts as one of the two.
+- **The next wave starts only after the current one passes review**, because later waves use what earlier ones build.
+- **Two agents never edit the same file.** Each job below lists what it owns.
+- **If OpenCode hits its free limit** (it did on 2026-12-14), I check its log in the first minute, stop it, tell you, and give the job to an Opus subagent.
+
+## Decisions for you
+
+Saying "start" accepts the defaults.
+
+| # | Question | Default |
+|---|---|---|
+| 1 | Commits | Work on a new branch, `fix/ui-ux-audit`, with one commit per wave after my review. No push and no PR until you ask |
+| 2 | Is the new store photo required? | No. The forms ask for it clearly but don't block. This matches your decision on product photos. The backend must accept the new field later |
+| 3 | Screenshots | You keep `npm run dev` running, and the agents take screenshots in `/en` and `/ar`. If you say no, they work from code only and you check the pages yourself |
+| 4 | New features the audit asks for | Left out. See "Left out" below |
+
+## What I found when checking the audit against the code
+
+The audit looked at the live site, not the code. These points change the briefs.
+
+**The code already has these.** Agents check that they work and don't rebuild them.
+
+| Audit says | In the code |
+|---|---|
+| Confirm steps missing or unverified: cancel and refund, suspend, payout, resolve alert, delete category, reject featured | Each has a dialog, such as `AdminOrderCancelDialog`, `AdminStoreReasonDialog` and `AdminPayoutDialog` |
+| Edit coupon, Store theme and Store settings save by themselves | They don't. A save bar appears once something changes. "All changes saved" shown before that is what misleads, so the fix is the bar's wording and visibility |
+| Previews in the builder, theme and subscribers pages are live | Their content is wrapped in `inert` |
+| Payment result has no failed or pending state | It has ten states. Opening it without an order number must stay "Page not found" |
+| Language switch drops the query | A normal click keeps it. The link address itself lacks it, so a new tab or an early click loses it |
+| Side nav and store chips lack `aria-current` | Both set it |
+
+**Causes found**
+
+| Problem | Cause | Fixed in |
+|---|---|---|
+| Arabic dates show as `12/12/2026` | `LocalTime` uses `dateStyle: "medium"`. **The audit recommends that same setting, so its fix would change nothing.** Day, short month and year gives `12 ديسمبر 2026` | 1B |
+| Arabic money shows as `$US 20.00` on the vendor Overview | Four components there call `formatMoney()` directly instead of using `<Money>` | 6A |
+| Stores have no photo | `hero_image` already exists on every store, but the store rows and tiles don't use it. Only the upload field is missing | 1A, 2A, 2B |
+| Payment result shows the buyer's name and address to anyone | `canSeeOrder` only decides where a button leads. It hides nothing | 4A |
+| Opening a payment result can empty a bag | The bag is cleared the first time a browser sees an order number, without checking who owns the order | 4A |
+
+`README.md` links to a `METHOD.md` that isn't in the folder. Nothing here depends on it.
+
+## Waves
+
+| Wave | Agent A | Agent B | Pages |
+|---|---|---|---|
+| 1 | Shared design and website parts | Shared dashboard parts | 0 |
+| 2 | Home, All stores | Open your store, Store settings, Store theme | 5 |
+| 3 | Search, Storefront | Product details, Cart | 4 |
+| 4 | Checkout, Payment result | **OpenCode:** Forgot password, Set a new password, Verify email | 5 |
+| 5 | My orders, Order details, Account settings | Sign in, Create account | 5 |
+| 6 | Vendor Overview, Orders, Order details | **OpenCode:** Unsubscribe | 4 |
+| 7 | Products, Add product, Edit product | Coupons, Add coupon, Edit coupon | 6 |
+| 8 | Landing page builder | Balance, Subscribers | 3 |
+| 9 | Admin Overview, Stores, Store details | Admin Orders, Order details, Payouts | 6 |
+| 10 | Alerts, Categories | Featured products, Users | 4 |
+| 11 | Final check: website, auth, shopper | Final check: vendor, admin | all 42 |
+
+Each agent fixes **every finding** in its page files, including the Arabic and Mobile sections, except those listed under "Change or skip".
+
+### Wave 1: shared parts
+
+Everything later depends on this wave, so it gets the strictest review.
+
+**1A. Shared design and website parts** · `/impeccable layout`, `/impeccable typeset`
+
+- **Owns:** `DESIGN.md`, `app/globals.css`, `app/styles/`, `ProductCard`, `SectionHead`, `EmptyPanel`, `LanguageLinks`, `LanguageSwitcher`, the new `StorePhoto`
+- **Section spacing:** 64px on desktop and 48px on phones, instead of 112px and 84px.
+- **New utility `text-tool-title`** for dashboard titles: `clamp(1.6rem, 2.4vw, 2.2rem)`, with an Arabic size that looks equal.
+- **Compact awning** for inner pages: less padding, 20px scallops, a one-line headline.
+- **New `StorePhoto`:** the store's photo, then its logo, then the category icon on the store's tint. Never initials.
+- **`ProductCard`:** an option to hide the store tag on single-store pages.
+- **Language links:** the query is part of the link address.
+- **`DESIGN.md`:** record the new spacing, the store photos and the tool title, because your rules R1 and R2 replace the old text.
+
+**1B. Shared dashboard parts** · `/impeccable distill`, `/impeccable harden`
+
+- **Owns:** `DashboardFrame`, `DashboardMobileMenu`, `DashboardNavList`, `DashboardNavRows`, `AccountMenu*`, `StatusBadge`, `ListPagination`, `LocalTime`, `PillButton`, `PillLink`, `form/SaveBar`, the two top bar action files, `common.json`, `status.json`, `adminFrame.json`, `vendorFrame.json`
+- **Top bar:** a "Demo store" or "Demo admin" tag, with "Sign in" moved into the account menu. The small logo shows on phones.
+- **Side nav:** stays in place on long pages. Store theme gets its own row. "Landing page" becomes "Store page" in English. The doubled label in the phone menu goes.
+- **New shared parts:** `DashboardPageHeading` (uses `text-tool-title`), one list frame, a sortable column header, and one live search field with its icon on the correct side in Arabic.
+- **`StatusBadge`:** a tone for "needs action", always with its icon and text.
+- **`SaveBar`:** one row on phones, with clear saved and unsaved wording.
+- **`LocalTime`:** the Arabic date fix.
+- **Broken pills:** "Back to products" and "Copy link" show the icon on top of the text. Look in `PillLink` and `PillButton` first, since both share that style.
+
+### Wave 2: store photos
+
+**2A. Home, All stores** · `/impeccable layout`, `/frontend-design:frontend-design`
+
+- **Owns:** `website/home`, `website/stores`, `website/shared`, and `home`, `directory` and `street.json`
+- **Change or skip:**
+  - Home F8: category chips lead to `/stores?category=`, which already works.
+  - Stores F4: reuse the Arabic category names the search page already shows.
+  - Stores F6: done in 1A. Stores F7: check only. Stores F8: skip, it's for more than 12 stores.
+
+**2B. Open your store, Store settings, Store theme** · `/impeccable onboard`, `/impeccable clarify`
+
+- **Owns:** `vendor/create-store`, `vendor/settings`, `vendor/theme`, their hooks and schemas, `StoreFrontPreview`, `StoreLogoField`, `VendorStore*`, `VendorTypefaceCards`, and their three translation files
+- **Builds:** one store photo field, used by Open your store and Store settings.
+- **Change or skip:**
+  - Open your store F3: skip, see "Left out". F8: skip, you decided on 20 characters.
+  - Settings F4 and Theme F1: keep the save bar and make its state clear.
+  - Settings F8: skip. Theme F6: done in 1B. Theme F8: check only.
+
+### Wave 3: finding and choosing products
+
+**3A. Search, Storefront** · `/impeccable layout`, `/impeccable distill`
+
+- **Owns:** `website/search`, `website/s/storeSlug` (its own files only), `global/storeSections`, the `Street*`, `StoreHeader` and `StoreUnavailable*` files, `storePages.ts`, and `search`, `storefront` and `street.json`
+- **Change or skip:**
+  - Storefront F1: change the default order and the sample pages. Sellers still order their own sections.
+  - Storefront F10: translate only CommerceHub's own words.
+  - Search F7: done in 1A. Search F9 and F10: check after 2A.
+
+**3B. Product details, Cart** · `/impeccable layout`, `/impeccable adapt`
+
+- **Owns:** `website/s/storeSlug/products`, `website/cart`, `MoreStores`, `QuantityStepper`, `CartBag`, `StoreBreadcrumb`, the sample product photos, and `product` and `cart.json`
+- **Change or skip:**
+  - Product F9: skip. Product F1 uses facts the product already has.
+  - Cart F4: no guest checkout. Offer one "Sign in once for all bags" link.
+  - Also fixes the wrong sample photos behind Edit product F7.
+
+### Wave 4: paying, and account recovery
+
+**4A. Checkout, Payment result** · `/impeccable harden`, `/impeccable layout`
+
+Money and personal data are involved, so I review this diff line by line.
+
+- **Owns:** `website/checkout`, `usePaymentResult`, `getPaymentResult`, `handledOrders`, and `checkout` and `paymentResult.json`
+- **Change or skip:**
+  - Checkout F1: a signed-out shopper sees the sign-in card before the form. No guest checkout.
+  - Payment F4: no "Contact the store". Payment F5: check the states only. Payment F9: done in 1A.
+  - Payment F7: clear a bag only for an order this shopper owns, and only the items bought.
+  - Payment F8: anyone else sees the status and order number only.
+
+**4B. Forgot password, Set a new password, Verify email** · OpenCode
+
+- **Owns:** the three page folders, `auth/shared`, `useCodeInput`, `useResetPasswordForm`, and `auth` and `resetPassword.json`
+- **Change or skip:**
+  - Set a new password F1: done in 1A.
+  - Verify email: the text must not say an email has to be confirmed before buying (`DECISIONS.md`).
+
+### Wave 5: shopper pages and sign-in
+
+**5A. My orders, Order details, Account settings** · `/impeccable distill`, `/impeccable layout`
+
+- **Owns:** `userDashboard/`, `OrderTimeline`, the account and order hooks, and `myOrders` and `account.json`
+- **Change or skip:**
+  - Order details F2: the dialog exists, check it. F6: "Buy again" and a printable receipt, no messages.
+  - Account F4: skip.
+  - "Redirect before the page renders": skip. The sample session lives in the browser, so the server can't see it yet.
+
+**5B. Sign in, Create account** · `/impeccable onboard`, `/frontend-design:frontend-design`
+
+- **Owns:** `auth/login`, `auth/register`, their hooks, and `auth` and `register.json`
+- **Change or skip:**
+  - Sign in F1: replace the painted English signs with real store photos.
+  - Sign in F9: say why the shopper was sent here, for orders, account and Open your store. F10: done in 1A.
+
+### Wave 6: vendor daily work
+
+**6A. Overview, Orders, Order details** · `/impeccable distill`, `/impeccable layout`
+
+- **Owns:** the files directly in `vendorDashboard/vendor/`, `vendor/orders`, `VendorOrder*`, and `vendorOverview` and `vendorOrders.json`
+- **Change or skip:**
+  - Overview F1, F8, F9 and F12: shared parts done in 1B, use them. F7: no chart or range, only close the empty space.
+  - Orders F2: search, sorting and numbered pages. Order details F5: packing slip and previous/next links, no tracking number.
+
+**6B. Unsubscribe** · OpenCode
+
+- **Owns:** `website/unsubscribe`, `unsubscribe.json`
+- **Change or skip:** F3 done in 1A. F6 uses the option from 1A. F8 uses the photo rows from 2A.
+
+### Wave 7: products and coupons
+
+**7A. Products, Add product, Edit product** · `/impeccable layout`, `/impeccable harden`
+
+- **Owns:** `vendor/products`, `VendorStock*`, `VendorProductThumb`, the product form hooks, and `vendorProducts`, `productForm` and `stockAdjust.json`
+- **Change or skip:**
+  - Products F5: numbered pages, no bulk actions.
+  - Add product F1 and F8: shared parts done in 1B. F3: photos move up, but a photo stays optional.
+  - Edit product F5: no new package. Reordering by drag already has a hook. F7: done in 3B.
+
+**7B. Coupons, Add coupon, Edit coupon** · `/impeccable distill`, `/impeccable clarify`
+
+- **Owns:** `vendor/coupons`, `VendorCoupon*`, the coupon hooks and helpers, and `coupons` and `couponForm.json`
+- **Change or skip:**
+  - Add coupon F7: the help text names the seller's browser time zone, as you decided.
+  - Edit coupon F1: keep the save bar and make its state clear. F4: only "Turn off" in the header.
+
+### Wave 8: page builder, balance and subscribers
+
+**8A. Landing page builder** · `/impeccable layout`, `/impeccable adapt`
+
+This is the largest single page: 45 components and about 850px of empty space to remove.
+
+- **Owns:** `vendor/landing-page`, its hooks, `landingPage.json`
+- **Change or skip:** F6: check only. F7 (hide a section): skip.
+
+**8B. Balance, Subscribers** · `/impeccable distill`
+
+- **Owns:** `vendor/balance`, `vendor/subscribers`, `useSubscribersExport`, and `vendorBalance` and `subscribers.json`
+- **Change or skip:**
+  - Balance F4: sorting, counts and numbered pages only.
+  - Subscribers F4: skip. F5: search and numbered pages only. F7: check only.
+
+### Wave 9: admin stores and orders
+
+**9A. Overview, Stores, Store details** · `/impeccable layout`, `/impeccable distill`
+
+- **Owns:** the files directly in `adminDashboard/admin/`, `admin/stores`, `AdminStoreTile`, and `adminOverview` and `adminStores.json`
+- **Change or skip:**
+  - `AdminStoreTile` switches to `StorePhoto` with the same props, so 9B gets it without edits.
+  - Overview F5: skip, you decided sales volume covers all time.
+  - Stores F4: sorting and links only. Store details F3: the dialog exists, move the button away from "View store". F5: links only.
+
+**9B. Orders, Order details, Payouts** · `/impeccable harden`, `/impeccable layout`
+
+Money actions are involved, so I review this diff line by line.
+
+- **Owns:** `admin/orders`, `admin/payouts`, `AdminOrder*`, and `adminOrders`, `adminOrderDetails` and `payouts.json`
+- **Change or skip:**
+  - Orders F2: search, sorting and numbered pages.
+  - Order details F5: no partial refunds and no tracking. Add "Copy order number". F8: check only.
+  - Payouts F2 and F4: the dialog exists, check the amount limits and wording. F5 and F6: skip.
+
+### Wave 10: rest of admin
+
+**10A. Alerts, Categories** · `/impeccable distill`, `/impeccable clarify`
+
+- **Owns:** `admin/alerts`, `admin/categories`, `AdminAlert*`, and `alerts` and `categories.json`
+- **Change or skip:**
+  - Alerts F4: the dialog exists. Check its wording, no undo or reopen.
+  - Categories F5: search and count links only. F7: check only.
+
+**10B. Featured products, Users** · `/impeccable layout`, `/impeccable distill`
+
+- **Owns:** `admin/featured`, `admin/users`, and `featured` and `users.json`
+- **Change or skip:**
+  - Featured F2: stock, category and "already featured", no ratings or sales. F3: skip. F4: check only.
+  - Users F3: skip, you decided the list is read-only. F5: no "Last active".
+
+### Wave 11: final check
+
+- **11A** covers website, auth and shopper pages. **11B** covers vendor and admin pages.
+- Each runs `/impeccable critique` on its pages, compares the scores with the audit, then runs `/impeccable polish` on what is left.
+- I give you a table of old and new scores and anything still open.
+
+## Left out
+
+**Against your written rules or decisions:** guest checkout, messages to a store, partial refunds, ratings, 32-character store names, product photos as a requirement, changes to users, date ranges for sales volume.
+
+**New features that need the backend or your decision:**
+
+- Bulk actions, CSV export of orders and balances, date ranges, page size choice
+- Revenue charts, sales per store, "Last active"
+- Tracking numbers, correcting or voiding a payout, reopening an alert
+- Saved addresses, email preferences, deleting an account
+- Removing a subscriber, hiding a page section, reordering featured products and categories
+- Product specifications, Arabic versions of seller text, a category field in Open your store
+
+Tell me if you want any of these. I'd plan them separately.
+
+## What every brief contains
+
+1. The page audit files to read in full, the files the agent owns, and the files it must not touch.
+2. The "Change or skip" list above.
+3. **Check each finding in the code first.** If it's already handled, report that and move on.
+4. **Skills, for Opus agents:** call `/impeccable` with the named command and the page, for example `/impeccable layout vendor orders page`. Use `/frontend-design:frontend-design` where a part is redrawn, not only tightened. Act on the findings of the impeccable hook, which is already on.
+5. OpenCode can't use these skills, so its brief carries the exact classes and values.
+6. The project rules:
+   - Read the Next.js guide in `node_modules/next/dist/docs/` before writing code.
+   - Follow `DESIGN.md` and keep every file at 300 lines or fewer.
+   - Put every string in both languages, and use logical properties only.
+   - Use no hard-coded colors. Report a missing token and don't add one.
+7. Text for a page goes in that page's own translation file. After wave 1, `common.json` and `status.json` are closed. If an agent needs a change there, it reports it to me.
+8. No build, no new packages, no commits.
+9. The agent runs `npm run lint`, `npm run check:lines`, `npm run check:translations` and `npx tsc --noEmit`, and reports only a pass or the first errors.
+10. The report: one line per finding ID, with fixed, already fine, or skipped and why.
+
+## Review after every wave
+
+1. I check that only owned files changed.
+2. I read the diff and compare it with each finding ID.
+3. I run `clean-code-guard` on the code and `test-guard` on any tests.
+4. Problems go back to the same agent. After two failed reviews, an OpenCode job moves to an Opus subagent. If an Opus job fails twice, I stop and ask you.
+5. You get a short report with the pages to open in `/en` and `/ar`.
+6. I update the progress table.
+
+## Progress
+
+| Wave | A | B | Reviewed |
+|---|---|---|---|
+| 1 | Not started | Not started | |
+| 2 | Not started | Not started | |
+| 3 | Not started | Not started | |
+| 4 | Not started | Not started | |
+| 5 | Not started | Not started | |
+| 6 | Not started | Not started | |
+| 7 | Not started | Not started | |
+| 8 | Not started | Not started | |
+| 9 | Not started | Not started | |
+| 10 | Not started | Not started | |
+| 11 | Not started | Not started | |
