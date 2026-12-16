@@ -126,6 +126,14 @@ Everything later depends on this wave, so it gets the strictest review.
 - The "added" message can cover the phone's "Add to bag" bar for about 3 seconds.
 - Product galleries now show close-ups of the product's own photo. Photos marked "stand-in" in `productPhotos.ts` still need a person to replace them.
 
+**Found in wave 4, for later waves**
+
+- New shared parts: `AuthAccountChip`, `useCooldown`, `CartBagMark` (now in `website/shared`). `AuthCardTitle` is the page's h1. `AuthSteps` has a smaller heading, so the shopper side of Create account changed too (5B).
+- The payment result sends order details only for the sample shopper's own orders, and shows them only when signed in. The sample session is in the browser, so the server can't check it until real sign-in exists.
+- The sample paid orders of Paper & Pine, Byte Bazaar and Moss & Mortar belong to other customers. After a checkout there, the demo shopper sees only the status and order number.
+- `startedOrders` remembers what a checkout bought. Only those items leave the bag.
+- The site header and footer are hidden in print, so 5A's printable receipt can use that.
+
 ### Wave 2: store photos
 
 **2A. Home, All stores** · `/impeccable layout`, `/frontend-design:frontend-design`
@@ -337,7 +345,7 @@ Tell me if you want any of these. I'd plan them separately.
 | 1 | Done | Done | 2026-12-16, passed. Admin shell S7 left out |
 | 2 | Done | Done | Committed as `029b621` |
 | 3 | Done | Done | 2026-12-16, passed. Built by OpenCode |
-| 4 | Not started | Not started | |
+| 4 | Done | Done | 2026-12-16, passed. Started by OpenCode (free limit reached), finished by Claude Code on the owner's order |
 | 5 | Not started | Not started | |
 | 6 | Not started | Not started | |
 | 7 | Not started | Not started | |
