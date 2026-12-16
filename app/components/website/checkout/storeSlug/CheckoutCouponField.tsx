@@ -65,8 +65,10 @@ export default function CheckoutCouponField({
 }) {
   const t = useTranslation("checkout");
   const [code, setCode] = useState("");
+  const [open, setOpen] = useState(false);
   const requestFocus = useFocusRequest();
   const errorText = couponErrorText(coupon.error, t, storeName, locale);
+  const showField = open || errorText !== null;
   const appliedText =
     coupon.applied &&
     richMessage(t.couponApplied, {
@@ -85,7 +87,14 @@ export default function CheckoutCouponField({
     requestFocus([accepted ? REMOVE_ID : CODE_ID]);
   }
 
+  function openField() {
+    setOpen(true);
+    requestFocus([CODE_ID]);
+  }
+
   function remove() {
+    // The field comes back in place of the applied coupon, so the focus goes there.
+    setOpen(true);
     coupon.remove();
     requestFocus([CODE_ID]);
   }
@@ -97,7 +106,7 @@ export default function CheckoutCouponField({
       </div>
       {coupon.applied ? (
         <CheckoutCouponApplied text={appliedText} removeId={REMOVE_ID} locked={locked} onRemove={remove} />
-      ) : (
+      ) : showField ? (
         <form onSubmit={submit} noValidate className="flex flex-col gap-2">
           <FieldWrapper id={CODE_ID} label={t.couponCode} error={errorText}>
             {(controlProps) => (
@@ -118,6 +127,15 @@ export default function CheckoutCouponField({
             )}
           </FieldWrapper>
         </form>
+      ) : (
+        <button
+          type="button"
+          aria-expanded={false}
+          onClick={openField}
+          className="-my-3 flex min-h-11 items-center font-semibold text-awning-cobalt underline underline-offset-4"
+        >
+          {t.haveCoupon}
+        </button>
       )}
     </div>
   );

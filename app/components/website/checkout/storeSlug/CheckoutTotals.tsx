@@ -14,7 +14,7 @@ export default function CheckoutTotals({
 }) {
   const t = useTranslation("checkout");
   return (
-    <dl className={cn("flex flex-col gap-3", className)}>
+    <dl className={cn("flex flex-col gap-2", className)}>
       <div className="flex items-baseline justify-between gap-4">
         <dt className="text-dusk-ink">{t.subtotal}</dt>
         <dd className="font-semibold text-night-ink"><bdi dir="ltr">{totals.subtotal}</bdi></dd>

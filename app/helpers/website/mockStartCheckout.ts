@@ -1,6 +1,6 @@
 import type { ActionResult } from "@/app/lib/global/actionResult";
 import type { ShippingAddress } from "@/app/lib/website/shippingAddressSchema";
-import { forgetOrder } from "@/app/helpers/website/handledOrders";
+import { rememberStartedOrder, type StartedOrderLine } from "@/app/helpers/website/startedOrders";
 import { samplePaidOrderNumber } from "@/app/helpers/website/samplePaidOrder";
 
 export type StartCheckoutResponse = {
@@ -30,6 +30,8 @@ export async function mockStartCheckout(
     scenario: string;
     /** The coupon the shopper applied, when there is one. */
     couponCode: string | null;
+    /** What the bag holds now, so the payment result takes only that from it. */
+    lines: StartedOrderLine[];
   },
 ): Promise<StartCheckoutResult> {
   await new Promise((resolve) => setTimeout(resolve, MOCK_LATENCY_MS));
@@ -45,9 +47,13 @@ export async function mockStartCheckout(
   if (!orderNumber) return { ok: false, code: "PAYMENT_PAGE_FAILED" };
 
   // A new checkout is a new order, even though the sample answers with the
-  // same number every time: the browser has to empty the bag of this purchase
-  // and not only the first one.
-  forgetOrder(orderNumber);
+  // same number every time: the browser has to know what this purchase took
+  // from the bag.
+  rememberStartedOrder({
+    orderNumber,
+    storeSlug: request.storeSlug,
+    lines: request.lines,
+  });
 
   return {
     ok: true,

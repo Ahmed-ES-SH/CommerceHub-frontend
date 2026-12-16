@@ -14,14 +14,14 @@ export default function CheckoutUnavailable({
   const t = getTranslations(locale, "checkout");
   return (
     <main id="main" className="flex-1">
-      <header className="awning focus-on-dark py-8">
-        <div className="site-wrap">
-          <h1 className="text-headline text-canvas-white sm:text-display">
+      <header className="awning-compact focus-on-dark z-2">
+        <div className="site-wrap text-canvas-white">
+          <h1 className="text-tool-title">
             {richMessage(t.unavailableTitle, { store: <bdi>{storeName}</bdi> })}
           </h1>
         </div>
       </header>
-      <section className="site-wrap py-8 sm:py-12">
+      <section className="site-wrap pt-12 pb-12">
         <CheckoutUnavailableState backHref={routes.cart(locale)} />
       </section>
     </main>

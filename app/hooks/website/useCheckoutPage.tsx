@@ -124,6 +124,7 @@ export function useCheckoutPage(locale: Locale, store: StoreCard) {
       address,
       scenario,
       couponCode: coupon.applied?.code ?? null,
+      lines: checkout.lines.map(({ variantId, qty }) => ({ variantId, qty })),
     });
     if (!result.ok) {
       const answer = answerOf(result.code);
@@ -143,15 +144,15 @@ export function useCheckoutPage(locale: Locale, store: StoreCard) {
     locked: phase === "opening",
     // A coupon whose answer is still on its way would change the total after the order is sent.
     canSubmit:
-      session.status !== "unknown" &&
       !checkout.unavailable &&
       checkout.itemCount > 0 &&
       !checkout.hasUnavailableItem &&
       !coupon.applying,
-    signInRequired: session.status === "signedOut",
+    // A shopper who is not signed in signs in first; the review states keep the form.
+    signInRequired: session.status === "signedOut" && scenario === "normal",
     signInHref,
-    sessionUnknown: session.status === "unknown",
-    hydrated: cart.hydrated,
+    // The form waits for the saved cart and the sample session, as it does for the cart alone.
+    ready: cart.hydrated && session.status !== "unknown",
     missingFields: scenario === "missing",
     unavailable: checkout.unavailable || outcome === "unavailable",
     emptyBag: checkout.itemCount === 0 || outcome === "empty",

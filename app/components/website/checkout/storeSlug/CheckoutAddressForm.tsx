@@ -52,7 +52,7 @@ export default function CheckoutAddressForm({
 
   return (
     <section aria-labelledby="checkout-shipping-heading" className={cn("min-w-0", className)}>
-      <h2 id="checkout-shipping-heading" className="text-title font-bold text-night-ink sm:text-headline">
+      <h2 id="checkout-shipping-heading" className="text-xl font-semibold text-night-ink">
         {t.shippingAddress}
       </h2>
       <form
@@ -114,6 +114,7 @@ export default function CheckoutAddressForm({
               error={errors.country?.message}
               {...form.register("country")}
             >
+              <option value="" disabled>{t.chooseCountry}</option>
               <option value="EG">{t.countries.egypt}</option>
               <option value="AE">{t.countries.uae}</option>
               <option value="SA">{t.countries.saudiArabia}</option>
