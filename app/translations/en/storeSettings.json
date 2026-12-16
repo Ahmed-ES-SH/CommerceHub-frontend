@@ -17,6 +17,7 @@
     "title": "Store details",
     "name": "Store name",
     "nameCount": "{count} of {max} characters",
+    "nameHint": "Shoppers see a new name as soon as you save.",
     "address": "Web address",
     "addressLocked": "The address can't be changed, so saved links keep working.",
     "addressLockedLabel": "Locked",
@@ -27,18 +28,18 @@
     "readOnly": "Your store is suspended, so these details can't be changed.",
     "readOnlyRejected": "Your store wasn't approved. Fix it and send it again from Create store."
   },
-  "logo": {
-    "title": "Logo",
-    "note": "Up to 2 MB. We never crop your logo.",
-    "alt": "{store} logo",
-    "choose": "Add logo",
-    "replace": "Replace logo",
-    "remove": "Remove",
-    "uploading": "Uploading your logo…",
-    "initialsNote": "Without a logo, shoppers see your initials.",
-    "noLogoNote": "Shoppers see your initials until you add a logo.",
-    "pendingNote": "The new logo replaces the old one when you save.",
-    "removedNote": "The logo goes when you save. Shoppers will see your initials."
+  "images": {
+    "title": "Photo and logo",
+    "photo": {
+      "uploading": "Uploading your photo…",
+      "pendingNote": "The new photo is used once you save.",
+      "removedNote": "The photo goes when you save."
+    },
+    "logo": {
+      "uploading": "Uploading your logo…",
+      "pendingNote": "The new logo is used once you save.",
+      "removedNote": "The logo goes when you save."
+    }
   },
   "previews": {
     "title": "Where shoppers see it",
@@ -53,12 +54,10 @@
     "title": "Store status",
     "reasonLabel": "Reason",
     "active": {
-      "label": "Active",
       "body": "Shoppers can visit and buy.",
       "approved": "Approved on {date}"
     },
     "pending": {
-      "label": "Waiting for review",
       "body": "Shoppers will see your store once it is approved."
     },
     "rejected": {
@@ -72,8 +71,6 @@
     }
   },
   "bar": {
-    "saved": "All changes saved",
-    "unsaved": "You have unsaved changes",
     "save": "Save changes",
     "saving": "Saving…",
     "discard": "Discard",

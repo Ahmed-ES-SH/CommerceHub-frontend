@@ -3,20 +3,15 @@ import AddToCartButton from "@/app/components/global/AddToCartButton";
 import ProductPhoto from "@/app/components/global/ProductPhoto";
 import ProductPrice from "@/app/components/global/ProductPrice";
 import type { Locale } from "@/app/lib/global/locales";
+import { plinthTagTilt } from "@/app/lib/global/plinthStyles";
 import { cn } from "@/app/lib/global/utils";
 import { routes } from "@/app/lib/global/routes";
 import type { ProductCard } from "@/app/lib/global/catalogTypes";
 
 type StoreFeaturedPlinthProps = { product: ProductCard; index: number; locale: Locale };
 
-// Stepped block heights and tag tilts, in plinth order; tilts mirror in Arabic.
+// Stepped block heights, in plinth order.
 const BLOCK_TOP = ["pt-14", "pt-24 max-md:pt-16", "pt-[72px]", "pt-[38px]"];
-const TAG_TILT = [
-  "-rotate-2 rtl:rotate-2",
-  "rotate-[1.5deg] rtl:-rotate-[1.5deg]",
-  "-rotate-1 rtl:rotate-1",
-  "rotate-1 rtl:-rotate-1",
-];
 
 /*
   One featured product on display (DESIGN.md, The Street: plinths): its
@@ -35,7 +30,7 @@ export default function StoreFeaturedPlinth({ product, index, locale }: StoreFea
         <div
           className={cn(
             "rounded-md border border-kerb-line bg-canvas-white px-3 pt-2.5 pb-3 text-[0.88rem] leading-[1.3]",
-            TAG_TILT[step],
+            plinthTagTilt[step],
           )}
         >
           <Link

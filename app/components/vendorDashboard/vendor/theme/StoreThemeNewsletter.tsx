@@ -22,8 +22,11 @@ export default function StoreThemeNewsletter({
   const t = useTranslation("storefront.newsletter");
 
   return (
-    <div inert className="flex flex-1 flex-col justify-between gap-5 rounded-xl border-t-[10px] border-store bg-store-tint p-5">
-      <div>
+    <div
+      inert
+      className="flex flex-1 flex-col justify-between gap-5 rounded-xl border-t-[10px] border-store bg-store-tint p-5 max-md:p-3.5 md:flex-row md:items-center md:gap-8"
+    >
+      <div className="min-w-0">
         <StoreHeading store={store} size="bannerMedium" className="break-words">
           {texts.heading}
         </StoreHeading>
@@ -31,10 +34,10 @@ export default function StoreThemeNewsletter({
           <bdi>{texts.body}</bdi>
         </p>
       </div>
-      <div className="flex flex-col items-start gap-3">
+      <div className="flex flex-col items-start gap-3 md:w-72 md:flex-none">
         <span
           dir="ltr"
-          className="flex h-[46px] w-full items-center rounded-full border-2 border-night-ink bg-canvas-white px-[18px] text-dusk-ink"
+          className="flex h-[46px] w-full items-center overflow-hidden rounded-full border-2 border-night-ink bg-canvas-white px-[18px] text-dusk-ink"
         >
           {t.emailPlaceholder}
         </span>

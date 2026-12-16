@@ -14,14 +14,12 @@ export default function VendorSettingsLoading({ locale }: { locale: Locale }) {
       <span className="sr-only">{t.loading}</span>
       <div className={`${block} h-12 w-56 rounded-xl`} />
       <div className="grid gap-6 lg:grid-cols-3">
-        <div className={`${block} h-96 lg:col-span-2`} />
-        <div className={`${block} h-96`} />
+        <div className={`${block} h-[520px] lg:col-span-2`} />
+        <div className={`${block} h-[520px]`} />
       </div>
-      <div className={`${block} h-60`} />
-      <div className="grid gap-6 lg:grid-cols-2">
-        <div className={`${block} h-40`} />
-        <div className={`${block} h-40`} />
-      </div>
+      <div className={`${block} h-64`} />
+      <div className={`${block} h-14`} />
+      <div className={`${block} h-32`} />
     </div>
   );
 }

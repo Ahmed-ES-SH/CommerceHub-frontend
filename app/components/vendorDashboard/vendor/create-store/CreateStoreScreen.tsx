@@ -7,7 +7,7 @@ import CreateStoreForm from "@/app/components/vendorDashboard/vendor/create-stor
 import CreateStoreHero from "@/app/components/vendorDashboard/vendor/create-store/CreateStoreHero";
 import CreateStoreLoading from "@/app/components/vendorDashboard/vendor/create-store/CreateStoreLoading";
 import type { CreateStorePageData } from "@/app/helpers/dashboard/createStorePageData";
-import { suggestStoreSlug } from "@/app/helpers/dashboard/storeSlug";
+import { followedStoreSlug } from "@/app/helpers/dashboard/storeSlug";
 import { useMockScenario } from "@/app/hooks/global/useMockScenario";
 import { useSession } from "@/app/hooks/global/useSession";
 import { useStoreDraft } from "@/app/hooks/global/useStoreDraft";
@@ -89,7 +89,7 @@ function seedFor(
   if (!draft) return EMPTY_SEED;
   return {
     name: draft.name,
-    slug: suggestStoreSlug(draft.name),
+    slug: followedStoreSlug(draft.name),
     description: "",
     color: draft.color,
     face: draft.face,
@@ -124,13 +124,10 @@ export default function CreateStoreScreen({
   const reason = locale === "ar" ? pageData.rejected.reason.ar : pageData.rejected.reason.en;
 
   return (
-    <main id="main" className="flex-1 pb-24">
-      <CreateStoreHero
-        title={mode === "rejected" ? t.hero.resendTitle : t.hero.title}
-        lede={mode === "rejected" ? t.hero.resendLede : t.hero.lede}
-        fronts={pageData.fronts}
-      />
-      <div className="site-wrap flex flex-col gap-6 pt-8">
+    <main id="main" className="flex-1">
+      <CreateStoreHero title={mode === "rejected" ? t.hero.resendTitle : t.hero.title} />
+      <div className="site-wrap flex flex-col gap-6 pt-section pb-section">
+        <p className="m-0 text-[1.1rem]">{mode === "rejected" ? t.hero.resendLede : t.hero.lede}</p>
         {state.kind === "loading" && <CreateStoreLoading />}
         {state.kind === "form" && (
           <FreshVisit>

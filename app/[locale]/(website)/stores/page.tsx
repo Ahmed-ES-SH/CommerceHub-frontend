@@ -3,14 +3,31 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import StoresFallback from "@/app/components/website/stores/StoresFallback";
 import StoresListing from "@/app/components/website/stores/StoresListing";
+import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
+import { categoryName } from "@/app/helpers/website/categoryName";
+import { findCategory, getCategories } from "@/app/helpers/website/getCategories";
 import { hasLocale } from "@/app/lib/global/locales";
 
-export async function generateMetadata({ params }: PageProps<"/[locale]/stores">): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+  searchParams,
+}: PageProps<"/[locale]/stores">): Promise<Metadata> {
   const { locale } = await params;
   if (!hasLocale(locale)) return {};
   const t = getTranslations(locale, "directory").page;
-  return { title: t.metaTitle, description: t.lede };
+  const { category: requestedCategory } = await searchParams;
+  const category = findCategory(
+    await getCategories(),
+    typeof requestedCategory === "string" ? requestedCategory : null,
+  );
+
+  return {
+    title: category
+      ? formatMessage(t.metaTitleCategory, { category: categoryName(locale, category) })
+      : t.metaTitle,
+    description: formatMessage(t.lede, { search: t.ledeSearch }),
+  };
 }
 
 // The store directory (DESIGN.md, Store Directory). ?category= and ?page=

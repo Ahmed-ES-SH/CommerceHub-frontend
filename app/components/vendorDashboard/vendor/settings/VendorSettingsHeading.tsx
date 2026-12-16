@@ -1,3 +1,4 @@
+import DashboardPageHeading from "@/app/components/global/DashboardPageHeading";
 import PillLink from "@/app/components/global/PillLink";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
 import { richMessage } from "@/app/helpers/global/richMessage";
@@ -23,16 +24,10 @@ export default function VendorSettingsHeading({
   const t = getTranslations(locale, "storeSettings").heading;
 
   return (
-    <div className="flex flex-wrap items-end justify-between gap-4">
-      <div className="flex flex-col gap-1.5">
-        <h1 className="text-headline text-night-ink">{t.title}</h1>
-        <p className="text-[0.98rem] text-dusk-ink">{richMessage(t.subtitle, { store: <bdi>{storeName}</bdi> })}</p>
-      </div>
-      {active && (
-        <PillLink href={routes.store(locale, slug)} variant="line" className="min-h-11">
-          {t.viewStore}
-        </PillLink>
-      )}
-    </div>
+    <DashboardPageHeading
+      title={t.title}
+      description={richMessage(t.subtitle, { store: <bdi>{storeName}</bdi> })}
+      action={active && <PillLink href={routes.store(locale, slug)}>{t.viewStore}</PillLink>}
+    />
   );
 }

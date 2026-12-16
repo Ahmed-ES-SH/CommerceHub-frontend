@@ -21,7 +21,7 @@ export default function StoreAddressBox({
   return (
     <div
       dir="ltr"
-      className="flex h-12 min-w-0 items-center overflow-hidden rounded-[10px] border-[1.5px] border-dusk-ink bg-canvas-white focus-within:border-awning-cobalt focus-within:ring-2 focus-within:ring-awning-cobalt/20 has-[[aria-invalid=true]]:border-2 has-[[aria-invalid=true]]:border-error-brick sm:flex-1"
+      className="flex h-12 min-w-0 flex-1 items-center overflow-hidden rounded-[10px] border-[1.5px] border-dusk-ink bg-canvas-white focus-within:border-awning-cobalt focus-within:ring-2 focus-within:ring-awning-cobalt/20 has-[[aria-invalid=true]]:border-2 has-[[aria-invalid=true]]:border-error-brick"
     >
       <span
         aria-hidden="true"

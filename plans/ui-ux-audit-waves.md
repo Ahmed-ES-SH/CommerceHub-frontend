@@ -109,6 +109,14 @@ Everything later depends on this wave, so it gets the strictest review.
 - "Landing page" must become "Store page" in `storeTheme.json` (2B) and `landingPage.json` (8A), to match the side nav.
 - Left out: a search across the whole admin dashboard (admin shell S7). It's a new feature.
 
+**Found in wave 2, for later waves**
+
+- New shared parts: `CategoryChips`, `ClosedFrontGoods`, `StreetPlinths` and the `categoryName` helper (website); `StoreImageField`, `StorePhotoField` and `useImagePreview` (vendor). `StoreFrontPreview` takes an optional `photoUrl`, and without `openingSoon` its shutter is up.
+- `SaveBar` uses `aria-disabled`, so the focus stays on the button while a form saves. Pass `state`, and `saveDisabled` while nothing changed (7A, 7B).
+- 3A: `ErrorStreet` still shows category icons. `ClosedStreetFront` takes an optional `product` for a photo. `SearchFallback` is 20px too short on touch screens from 1080px.
+- The store photo field works in the browser only. The backend must accept the photo (4 MB at most).
+- Build notes 08 still say to suggest a Latin address for an Arabic name. The form now asks the seller for one instead.
+
 ### Wave 2: store photos
 
 **2A. Home, All stores** · `/impeccable layout`, `/frontend-design:frontend-design`

@@ -64,7 +64,7 @@ export default function Street({
       <ul
         id="street"
         aria-label={t.label}
-        className="flex h-[440px] scroll-mt-24 gap-3 [overflow-anchor:none] max-lg:h-[460px] max-lg:gap-2 max-md:h-auto max-md:flex-col"
+        className="flex h-[440px] scroll-mt-24 gap-3 [overflow-anchor:none] max-lg:gap-2 max-md:h-auto max-md:flex-col lg:pointer-coarse:h-[460px]"
       >
         {stores.map((store, index) => (
           <StreetFront

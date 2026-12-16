@@ -1,3 +1,4 @@
+import { isArabicStoreName } from "@/app/lib/dashboard/createStoreOptions";
 import { STORE_SLUG_MAX } from "@/app/lib/dashboard/createStoreSchema";
 
 /*
@@ -75,6 +76,15 @@ export function suggestStoreSlug(name: string): string {
     .replace(/^-+|-+$/g, "")
     .slice(0, STORE_SLUG_MAX)
     .replace(/-+$/, "");
+}
+
+/**
+ * The address a new store starts with: it follows the name, except an Arabic
+ * one. Arabic written in Latin loses its vowels and is hard to read, and an
+ * address can never be changed, so the seller chooses it.
+ */
+export function followedStoreSlug(name: string): string {
+  return isArabicStoreName(name) ? "" : suggestStoreSlug(name);
 }
 
 export function isTakenSlug(slug: string): boolean {

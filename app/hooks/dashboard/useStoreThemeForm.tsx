@@ -2,6 +2,7 @@
 
 import { useRef, useState, type FormEvent } from "react";
 import type { StoreThemePage } from "@/app/helpers/dashboard/getStoreTheme";
+import { saveBarState } from "@/app/helpers/dashboard/saveBarState";
 import { saveStoreTheme, type SaveStoreThemeCode } from "@/app/helpers/dashboard/saveStoreTheme";
 import {
   parseStoreColor,
@@ -15,8 +16,8 @@ import { useTranslation } from "@/app/hooks/global/useTranslations";
 import useUnsavedChanges from "@/app/hooks/global/useUnsavedChanges";
 import type { StoreFaceId } from "@/app/lib/global/storeFaces";
 
-/** The last bar; it takes the focus when its buttons go away. */
-export const storeThemeBarId = "store-theme-bar";
+/** The reason a save found the store suspended; it takes the focus when the buttons go away. */
+export const storeThemeSuspendedId = "store-theme-suspended";
 
 /*
   The choices of Store theme (build notes 19). The field keeps what the seller
@@ -29,6 +30,7 @@ export default function useStoreThemeForm(page: StoreThemePage, scenario: string
   const requestFocus = useFocusRequest();
   const colorRef = useRef<HTMLInputElement>(null);
   const [saved, setSaved] = useState(page.look);
+  const [savedOnce, setSavedOnce] = useState(false);
   const [look, setLook] = useState(page.look);
   const [colorText, setColorText] = useState(storeColorCode(page.look.color));
   const [colorChecked, setColorChecked] = useState(false);
@@ -63,24 +65,29 @@ export default function useStoreThemeForm(page: StoreThemePage, scenario: string
   function discard() {
     showSavedLook(saved);
     setFailure(null);
-    requestFocus([storeThemeBarId]);
   }
 
   async function save() {
     setBusy(true);
     setFailure(null);
-    const answer = await saveStoreTheme(look, scenario);
-    setBusy(false);
-    requestFocus([storeThemeBarId]);
-    if (!answer.ok) {
-      setFailure(answer.code);
-      // A read-only page shows what shoppers see, not a choice that can't be saved.
-      if (answer.code === "STORE_SUSPENDED") showSavedLook(saved);
-      return;
+    try {
+      const answer = await saveStoreTheme(look, scenario);
+      if (!answer.ok) {
+        setFailure(answer.code);
+        if (answer.code === "STORE_SUSPENDED") {
+          // A read-only page shows what shoppers see, not a choice that can't be saved.
+          showSavedLook(saved);
+          requestFocus([storeThemeSuspendedId]);
+        }
+        return;
+      }
+      setSaved(answer.data);
+      setSavedOnce(true);
+      showSavedLook(answer.data);
+      showToast(t.bar.savedToast, null);
+    } finally {
+      setBusy(false);
     }
-    setSaved(answer.data);
-    showSavedLook(answer.data);
-    showToast(t.bar.savedToast, null);
   }
 
   function submit(event: FormEvent<HTMLFormElement>) {
@@ -102,7 +109,7 @@ export default function useStoreThemeForm(page: StoreThemePage, scenario: string
     colorRef,
     colorValid,
     colorWrong: colorChecked && !colorValid,
-    dirty,
+    barState: saveBarState(dirty, savedOnce),
     busy,
     failure,
     suspended,

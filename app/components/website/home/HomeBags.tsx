@@ -10,10 +10,9 @@ import { richMessage } from "@/app/helpers/global/richMessage";
 import { useLocale } from "@/app/hooks/global/useLocale";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import { useCart } from "@/app/hooks/global/useCart";
-import { useCartBags } from "@/app/hooks/global/useCartBags";
+import type { CartBagSummary } from "@/app/hooks/global/useCartBags";
 import { useToast } from "@/app/hooks/global/useToast";
 import { routes } from "@/app/lib/global/routes";
-import { cn } from "@/app/lib/global/utils";
 
 /*
   The live cart as bags on a Night Ink shelf, one per store, each with its
@@ -22,28 +21,19 @@ import { cn } from "@/app/lib/global/utils";
   shrink; subtotals and buttons keep their size, and the shelf runs to the
   screen's edges so the next bag shows.
 */
-export default function HomeBags() {
+export default function HomeBags({ bags }: { bags: CartBagSummary[] }) {
   const locale = useLocale();
   const t = useTranslation("common.cart");
   const checkoutOne = useTranslation("common.toast.checkoutOne");
-  const { hydrated, lastAdd } = useCart();
-  const bags = useCartBags();
+  const { lastAdd } = useCart();
   const { showToast } = useToast();
 
   return (
     <div className="overflow-x-auto max-sm:-mx-[18px] max-sm:px-[18px]">
       <ul
         aria-label={t.bagsLabel}
-        className={cn(
-          "grid auto-cols-[minmax(184px,1fr)] grid-flow-col grid-rows-[auto_auto] pt-17.5 pb-1 max-sm:auto-cols-[minmax(156px,1fr)]",
-          bags.length > 0 && "max-sm:w-max max-sm:min-w-full",
-        )}
+        className="grid auto-cols-[minmax(184px,1fr)] grid-flow-col grid-rows-[auto_auto] pt-17.5 pb-1 max-sm:w-max max-sm:min-w-full max-sm:auto-cols-[minmax(156px,1fr)]"
       >
-        {hydrated && bags.length === 0 && (
-          <li className="row-span-2 mx-auto max-w-[36ch] self-center text-center text-dusk-ink">
-            {t.empty}
-          </li>
-        )}
         {bags.map(({ store, lines, itemCount, subtotalCents }) => {
           const peek = [...new Set(lines.map((line) => line.icon))];
           return (

@@ -6,8 +6,10 @@
   },
   "page": {
     "metaTitle": "Every store on CommerceHub",
+    "metaTitleCategory": "{category} stores on CommerceHub",
     "title": "Every store on the street",
-    "lede": "Each store sets its own color, type and logo. The CommerceHub team reviews every store before it can sell."
+    "lede": "Pick a store and walk in, or {search}.",
+    "ledeSearch": "search every store at once"
   },
   "filter": {
     "label": "Filter stores by category",
@@ -22,6 +24,9 @@
     "unknown": "No stores in that category",
     "body": "Pick another category, or see every store on the street.",
     "clear": "Show all stores"
+  },
+  "nearby": {
+    "title": "Other stores on the street"
   },
   "pagination": {
     "label": "Store pages",

@@ -32,16 +32,22 @@ export default function StoreThemeForm({
 }) {
   const t = useTranslation("storeTheme");
   const faces = useTranslation("createStore.faces");
+  const { arabicSample } = useTranslation("createStore.fields");
   const form = useStoreThemeForm(page, scenario);
   const { store, look, suspended } = form;
+  const arabicName = isArabicStoreName(store.name);
 
   return (
     <>
       <form noValidate onSubmit={form.submit} className="flex min-w-0 flex-col gap-6">
-        {suspended && (
+        {suspended ? (
           <p className="flex items-start gap-2.5 text-[0.95rem] font-semibold text-night-ink">
             <Lock className="mt-0.5 size-5 flex-none" aria-hidden="true" focusable="false" />
             <span>{t.readOnly}</span>
+          </p>
+        ) : (
+          <p className="text-[0.95rem] text-dusk-ink">
+            {store.status === "active" ? t.whoSees.active : t.whoSees.waiting}
           </p>
         )}
         <div
@@ -62,7 +68,8 @@ export default function StoreThemeForm({
                 onChange={form.changeFace}
                 legend={<h2 className={storeThemeTitleClass}>{t.typeface.title}</h2>}
                 labels={faces}
-                note={isArabicStoreName(store.name) ? t.typeface.arabicName : null}
+                arabicSample={locale === "ar" && !arabicName ? arabicSample : null}
+                note={arabicName ? t.typeface.arabicName : null}
                 idPrefix="theme"
               />
             </div>
@@ -70,7 +77,7 @@ export default function StoreThemeForm({
           <StoreThemeColors theme={store.theme} />
           <StoreThemeOnPage locale={locale} page={page} store={store} />
         </div>
-        <StoreThemeBar form={form} waiting={store.status !== "active"} />
+        <StoreThemeBar form={form} />
       </form>
       {form.unsavedDialog}
     </>

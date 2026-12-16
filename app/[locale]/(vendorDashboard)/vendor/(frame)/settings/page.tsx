@@ -10,9 +10,9 @@ import { getTranslations } from "@/app/helpers/global/getTranslations";
 import { pickMessages } from "@/app/helpers/global/pickMessages";
 import { hasLocale } from "@/app/lib/global/locales";
 
-// The texts that the client parts of the page read. The name, description and
-// logo rules say their errors in the words of Create store.
-const namespaces = ["storeSettings", "createStore"] as const;
+// The texts that the client parts of the page read. The images and the rules of
+// every field use the words of Create store; "status" names the store's status.
+const namespaces = ["storeSettings", "createStore", "status"] as const;
 
 type VendorSettingsPageProps = {
   params: Promise<{ locale: string }>;
@@ -28,9 +28,9 @@ export async function generateMetadata({ params }: VendorSettingsPageProps): Pro
 
 /*
   V10 Store settings (build notes 08): the details a seller may change, the
-  logo, where shoppers see the store, its status and Delete store. The state
-  switch in the address is read inside the Suspense boundary, so the frame
-  stands while the page loads.
+  photo and the logo, where shoppers see the store, its status and Delete
+  store. The state switch in the address is read inside the Suspense boundary,
+  so the frame stands while the page loads.
 */
 export default async function VendorSettingsPage({ params, searchParams }: VendorSettingsPageProps) {
   const { locale } = await params;

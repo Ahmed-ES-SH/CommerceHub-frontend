@@ -14,6 +14,9 @@
       "plant": "plant"
     }
   },
+  "categories": {
+    "label": "Shop by category"
+  },
   "featured": {
     "title": "Featured this week",
     "lede": "Picked by the CommerceHub team from store nominations. The tag on each product is the store that sells it.",
@@ -53,7 +56,7 @@
   },
   "studio": {
     "title": "Letter your own front",
-    "lede": "Any CommerceHub account can open one store. Choose your color and type, build a landing page from ready sections, and roll up your shutter once the team approves it.",
+    "lede": "Open your own store on CommerceHub, one per account. Choose your color and type, build a landing page from ready sections, and roll up your shutter once the team approves it.",
     "facts": {
       "type": "Your color and type on everything that carries your name",
       "stock": "Stock is held the moment a customer checks out, so you never oversell",

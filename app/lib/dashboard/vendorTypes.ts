@@ -200,8 +200,10 @@ export type VendorStoreSettings = {
   name: string;
   slug: string;
   description: string;
+  /** The photo on the store's card and in the street directory. */
+  hero_image: { url: string } | null;
   logo: { urls: string } | null;
-  initials: string;
+  category: { slug: string };
   theme: { primary_color: string; typeface: StoreFaceId };
   status: StoreStatus;
   /** Why the store was rejected or suspended, as the frame's banner says it. */

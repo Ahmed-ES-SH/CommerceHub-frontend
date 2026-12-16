@@ -17,11 +17,15 @@ export default function HeaderCartLink() {
   const items = useTranslation("common.cart.items");
   const { count, lastAdd } = useCart();
   const bumpKey = lastAdd?.seq ?? 0;
+  const label =
+    count > 0
+      ? formatMessage(header.cartLabel, { items: formatPlural(items, count, locale) })
+      : header.cartLabelEmpty;
 
   return (
     <Link
       href={routes.cart(locale)}
-      aria-label={formatMessage(header.cartLabel, { items: formatPlural(items, count, locale) })}
+      aria-label={label}
       className="inline-flex min-h-11 items-center gap-2 no-underline"
     >
       <svg

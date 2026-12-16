@@ -2,6 +2,7 @@ import EmptyPanel from "@/app/components/global/EmptyPanel";
 import PillLink from "@/app/components/global/PillLink";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
 import { richMessage } from "@/app/helpers/global/richMessage";
+import { categoryName } from "@/app/helpers/website/categoryName";
 import type { Locale } from "@/app/lib/global/locales";
 import { routes } from "@/app/lib/global/routes";
 import type { CategoryRef } from "@/app/lib/global/catalogTypes";
@@ -22,7 +23,7 @@ export default function StoresEmpty({ locale, category }: StoresEmptyProps) {
 
   return (
     <EmptyPanel
-      title={category ? richMessage(t.title, { category: <bdi>{category.name}</bdi> }) : t.unknown}
+      title={category ? richMessage(t.title, { category: <bdi>{categoryName(locale, category)}</bdi> }) : t.unknown}
       body={t.body}
       action={
         <PillLink href={routes.stores(locale)} scroll={false} className="mt-4">

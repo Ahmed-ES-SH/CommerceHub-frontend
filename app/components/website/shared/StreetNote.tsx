@@ -2,6 +2,7 @@
 
 import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { formatNumber } from "@/app/helpers/global/formatNumber";
+import { formatPlural } from "@/app/helpers/global/formatPlural";
 import { possessive } from "@/app/helpers/global/possessive";
 import { richMessage } from "@/app/helpers/global/richMessage";
 import { useLocale } from "@/app/hooks/global/useLocale";
@@ -26,6 +27,7 @@ export default function StreetNote({ stores, openSlug, term, hitsByStore, matche
   const locale = useLocale();
   const t = useTranslation("street");
   const quote = useTranslation("common.search.quote");
+  const storeCount = useTranslation("common.store.stores");
 
   const open = stores.find((store) => store.slug === openSlug);
   const name = open?.name ?? "";
@@ -38,7 +40,11 @@ export default function StreetNote({ stores, openSlug, term, hitsByStore, matche
 
   let note;
   if (!term) {
-    note = richMessage(t.noteIdle, { store: <b>{storeValues.store}</b>, storePossessive: <b>{storeValues.storePossessive}</b> });
+    note = richMessage(t.noteIdle, {
+      stores: formatPlural(storeCount, stores.length, locale),
+      store: <b>{storeValues.store}</b>,
+      storePossessive: <b>{storeValues.storePossessive}</b>,
+    });
   } else if (!selling) {
     note = richMessage(t.noteNone, { term: quoted });
   } else {

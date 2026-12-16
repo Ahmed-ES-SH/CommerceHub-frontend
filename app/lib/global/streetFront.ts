@@ -10,7 +10,7 @@ export type ClosedFrontShop = Omit<StoreCard, "product_count">;
 
 /** The list item that holds the front; the whole front is one control. */
 export const frontItem =
-  "group/front relative flex min-w-0 shrink grow basis-0 flex-col transition-[flex-grow] duration-650 ease-street data-[state=open]:grow-[7.8] max-lg:data-[state=open]:grow-[11] max-md:scroll-mt-24 max-md:scroll-mb-4 max-md:flex-none max-md:transition-none max-md:data-[state=closed]:h-[66px] max-md:data-[state=closed]:flex-row";
+  "group/front relative flex min-w-0 shrink grow basis-0 flex-col transition-[flex-grow] duration-650 ease-street data-[state=open]:grow-[7.8] max-lg:data-[state=open]:grow-[11] max-md:scroll-mt-24 max-md:scroll-mb-4 max-md:flex-none max-md:transition-none max-md:data-[state=closed]:h-[52px] max-md:data-[state=closed]:flex-row";
 
 /** The colored bar over the glass; it carries the store's name when open. */
 export const frontFascia =
