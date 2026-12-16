@@ -10,6 +10,8 @@ type RegisterStorefrontPreviewProps = {
   face: StoreFaceId;
   /** The words on the closed shutter. */
   openingSoon: string;
+  /** The size and shape of the front: the side column's card or the phone strip. */
+  className?: string;
 };
 
 /*
@@ -22,6 +24,7 @@ export default function RegisterStorefrontPreview({
   color,
   face,
   openingSoon,
+  className,
 }: RegisterStorefrontPreviewProps) {
   return (
     <StoreFrontPreview
@@ -29,7 +32,7 @@ export default function RegisterStorefrontPreview({
       color={color}
       face={face}
       openingSoon={openingSoon}
-      className="h-[260px] w-full max-w-[300px]"
+      className={className ?? "h-[260px] w-full max-w-[300px]"}
     />
   );
 }

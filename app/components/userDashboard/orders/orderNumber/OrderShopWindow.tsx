@@ -1,5 +1,6 @@
 import PillLink from "@/app/components/global/PillLink";
 import StoreName from "@/app/components/global/StoreName";
+import LocalTime from "@/app/components/global/LocalTime";
 import OrderItems from "@/app/components/userDashboard/orders/orderNumber/OrderItems";
 import OrderReceipt from "@/app/components/userDashboard/orders/orderNumber/OrderReceipt";
 import { richMessage } from "@/app/helpers/global/richMessage";
@@ -26,34 +27,42 @@ export default function OrderShopWindow({ order, locale }: Props) {
       className="flex flex-col"
       style={storeThemeStyle(order.store.theme)}
     >
-      <div className="flex min-h-[72px] flex-wrap items-center justify-between gap-3 rounded-t-2xl bg-store px-6 py-3 text-store-on sm:px-8">
+      <div className="flex min-h-[72px] flex-wrap items-center justify-between gap-3 rounded-t-2xl bg-store px-6 py-3 text-store-on sm:px-8 print:min-h-0 print:rounded-none print:border-b-2 print:border-night-ink print:bg-transparent print:px-0 print:py-0 print:text-night-ink">
         <h2 id="store-window-heading" className="min-w-0">
-          <StoreName store={order.store} role="fascia" className="block truncate" />
+          <StoreName store={order.store} role="fascia" className="block truncate print:whitespace-normal" />
         </h2>
         {active && (
           <PillLink
             href={routes.store(locale, order.store.slug)}
             variant="line"
-            className="min-h-11 border-store-on text-store-on hover:bg-store-on hover:text-store"
+            className="min-h-11 border-store-on text-store-on hover:bg-store-on hover:text-store print:hidden"
           >
             {t.visitStore}
           </PillLink>
         )}
       </div>
 
-      <div className="border-x-[12px] border-store bg-store-tint p-5 sm:p-6">
+      <div className="border-x-[12px] border-store bg-store-tint p-5 sm:p-6 print:border-0 print:bg-transparent print:p-4">
+        <div className="mb-4 hidden print:block">
+          <p className="font-heading text-[1.4rem] leading-tight font-extrabold text-night-ink">
+            <bdi dir="ltr" className="tnum">{order.number}</bdi>
+          </p>
+          <p className="text-sm text-dusk-ink">
+            <LocalTime iso={order.placed_at} locale={locale} kind="date" />
+          </p>
+        </div>
         {!active && (
-          <p className="mb-5 rounded-xl border-2 border-store bg-canvas-white p-4 font-semibold text-store-tx">
+          <p className="mb-5 rounded-xl border-2 border-store bg-canvas-white p-4 font-semibold text-store-tx print:hidden">
             {richMessage(t.storeUnavailable, { store: <bdi>{order.store.name}</bdi> })}
           </p>
         )}
-        <div className="grid items-stretch gap-5 lg:grid-cols-[2fr_1fr]">
+        <div className="grid items-stretch gap-5 lg:grid-cols-[2fr_1fr] print:grid-cols-1">
           <OrderItems order={order} locale={locale} />
           <OrderReceipt order={order} locale={locale} />
         </div>
       </div>
 
-      <div aria-hidden="true" className="kerb -ms-1.5 w-[calc(100%+12px)]" />
+      <div aria-hidden="true" className="kerb -ms-1.5 w-[calc(100%+12px)] print:hidden" />
     </section>
   );
 }

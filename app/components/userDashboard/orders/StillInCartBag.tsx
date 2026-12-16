@@ -1,49 +1,75 @@
 "use client";
 
-import BagShape from "@/app/components/global/BagShape";
-import Money from "@/app/components/global/Money";
+import Image from "next/image";
+import PillLink from "@/app/components/global/PillLink";
+import ProductIcon from "@/app/components/global/ProductIcon";
 import StoreName from "@/app/components/global/StoreName";
+import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { formatPlural } from "@/app/helpers/global/formatPlural";
+import { isolate } from "@/app/helpers/global/isolate";
 import { richMessage } from "@/app/helpers/global/richMessage";
 import { storeThemeStyle } from "@/app/helpers/global/storeThemeStyle";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
-import type { CartBagSummary } from "@/app/hooks/global/useCartBags";
+import type { WaitingBag } from "@/app/hooks/dashboard/useStillInCartBags";
+import { accountPillOnNight } from "@/app/lib/dashboard/accountStyles";
 import type { Locale } from "@/app/lib/global/locales";
+import { routes } from "@/app/lib/global/routes";
+import { cn } from "@/app/lib/global/utils";
+import Money from "@/app/components/global/Money";
 
-/** The bag is drawn at most this wide, so three fit the dark panel. */
-const MAX_BAG_WIDTH = 130;
+type StillInCartBagProps = { bag: WaitingBag; locale: Locale };
 
-type StillInCartBagProps = { bag: CartBagSummary; locale: Locale };
-
-/* One bag in "Still in your cart": the store's bag, item count and subtotal. */
+/* One waiting bag as a compact row: store name, up to three photos, count, subtotal and checkout. */
 export default function StillInCartBag({ bag, locale }: StillInCartBagProps) {
-  const common = useTranslation("common.cart");
-  const { store, itemCount, subtotalCents } = bag;
-  const { width, height, handle } = store.theme.bag;
-  const scale = Math.min(1, MAX_BAG_WIDTH / width);
-  const bagWidth = Math.round(width * scale);
-  const bagHeight = Math.round(height * scale);
+  const t = useTranslation("common.cart");
+  const { store, photos, itemCount, subtotalCents } = bag;
 
   return (
-    <div className="flex flex-col items-center gap-3">
-      <div
-        className="relative shrink-0"
-        style={{ ...storeThemeStyle(store.theme), width: bagWidth, height: bagHeight }}
-      >
-        <BagShape handle={handle} width={bagWidth} height={bagHeight} />
-        <div className="absolute start-2 end-2 top-[56%] text-center text-store-on">
-          <StoreName store={store} role="productTag" className="block" />
+    <li className="flex flex-wrap items-center gap-x-4 gap-y-3 py-3" style={storeThemeStyle(store.theme)}>
+      <div className="flex min-w-0 flex-1 items-center gap-3">
+        <div className="flex shrink-0 items-center gap-1.5">
+          {photos.map((photo) => (
+            <span
+              key={photo.key}
+              className="relative size-12 overflow-hidden rounded-lg bg-store-tint"
+            >
+              {photo.image ? (
+                <Image
+                  src={photo.image.url}
+                  alt={photo.image.alt_text || photo.productName}
+                  fill
+                  sizes="48px"
+                  className="object-cover"
+                />
+              ) : (
+                <span className="grid size-full place-items-center">
+                  <ProductIcon name={photo.icon} className="size-7 text-store-tx" />
+                </span>
+              )}
+            </span>
+          ))}
+        </div>
+        <div className="flex min-w-0 flex-col gap-1">
+          <StoreName store={store} role="bag" className="block truncate text-canvas-white" />
+          <p className="tnum text-[0.85rem] text-ink-haze">
+            {formatPlural(t.items, itemCount, locale)}
+            <span aria-hidden="true"> · </span>
+            {richMessage(t.subtotal, {
+              amount: (
+                <Money cents={subtotalCents} locale={locale} className="font-semibold text-canvas-white" />
+              ),
+            })}
+          </p>
         </div>
       </div>
-      <p className="tnum text-center text-[0.9rem] text-ink-haze">
-        {formatPlural(common.items, itemCount, locale)}
-        <span aria-hidden="true"> · </span>
-        {richMessage(common.subtotal, {
-          amount: (
-            <Money cents={subtotalCents} locale={locale} className="font-semibold text-canvas-white" />
-          ),
-        })}
-      </p>
-    </div>
+      <PillLink
+        href={routes.checkout(locale, store.slug)}
+        variant="line"
+        aria-label={formatMessage(t.checkoutLabel, { store: isolate(store.name) })}
+        className={cn(accountPillOnNight, "min-h-11")}
+      >
+        {t.checkout}
+      </PillLink>
+    </li>
   );
 }

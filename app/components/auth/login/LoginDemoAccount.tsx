@@ -1,6 +1,7 @@
 "use client";
 
 import PillButton from "@/app/components/global/PillButton";
+import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import type { DemoAccount } from "@/app/lib/global/demoAccounts";
 
@@ -21,9 +22,9 @@ export default function LoginDemoAccount({ account, onUse }: LoginDemoAccountPro
         <h3 className="m-0 text-[1.2rem] leading-tight font-bold">{role.name}</h3>
         <p className="m-0 mt-1.5 max-w-[46ch] text-[0.95rem] text-dusk-ink">{role.about}</p>
       </div>
-      <dl className="m-0 grid gap-x-5 text-[0.95rem] sm:col-start-1 sm:grid-cols-[auto_minmax(0,1fr)] sm:gap-y-1">
+      <dl className="m-0 grid grid-cols-[auto_minmax(0,1fr)] gap-x-5 gap-y-1 text-[0.95rem] sm:col-start-1">
         <dt className="text-dusk-ink">{t.email}</dt>
-        <dd className="m-0 font-semibold [overflow-wrap:anywhere] max-sm:mb-1.5">
+        <dd className="m-0 font-semibold [overflow-wrap:anywhere]">
           <bdi dir="ltr">{account.email}</bdi>
         </dd>
         <dt className="text-dusk-ink">{t.password}</dt>
@@ -33,8 +34,8 @@ export default function LoginDemoAccount({ account, onUse }: LoginDemoAccountPro
       </dl>
       {/* Last in reading order (after the credentials it uses); beside the role from 560px. */}
       <PillButton variant="lineSmall" onClick={() => onUse(account)} className="sm:col-start-2 sm:row-start-1">
-        {t.use}
-        <span className="sr-only">: {role.name}</span>
+        {t.use}{" "}
+        <span className="sr-only">{formatMessage(t.useAs, { role: role.name })}</span>
       </PillButton>
     </li>
   );

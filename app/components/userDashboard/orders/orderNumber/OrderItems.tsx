@@ -1,8 +1,8 @@
 import Image from "next/image";
 import Money from "@/app/components/global/Money";
 import ProductIcon from "@/app/components/global/ProductIcon";
+import OrderCount from "@/app/components/userDashboard/shared/OrderCount";
 import { formatNumber } from "@/app/helpers/global/formatNumber";
-import { formatPlural } from "@/app/helpers/global/formatPlural";
 import { richMessage } from "@/app/helpers/global/richMessage";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import type { Locale } from "@/app/lib/global/locales";
@@ -12,21 +12,17 @@ type Props = { order: ShopperOrder; locale: Locale };
 
 export default function OrderItems({ order, locale }: Props) {
   const t = useTranslation("myOrders.details");
-  const common = useTranslation("common.cart.items");
-  const itemCount = order.items.reduce((count, orderItem) => count + orderItem.qty, 0);
 
   return (
     <section
       aria-labelledby="items-heading"
-      className="flex flex-col rounded-2xl bg-canvas-white p-6 sm:p-8"
+      className="flex flex-col rounded-2xl bg-canvas-white p-6 sm:p-8 print:rounded-none print:p-0"
     >
       <div className="flex items-baseline justify-between gap-4">
         <h3 id="items-heading" className="font-heading text-[1.5rem] leading-none font-extrabold text-night-ink">
           {t.items}
         </h3>
-        <span className="tnum shrink-0 font-semibold text-dusk-ink">
-          {formatPlural(common, itemCount, locale)}
-        </span>
+        <OrderCount items={order.items} className="shrink-0 font-semibold text-dusk-ink" />
       </div>
 
       <ul className="mt-4 flex flex-col divide-y divide-kerb-line">

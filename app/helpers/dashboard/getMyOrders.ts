@@ -1,3 +1,10 @@
+import {
+  countMyOrdersFilters,
+  matchesMyOrdersSearch,
+  matchesMyOrdersStatus,
+  type MyOrdersFilter,
+  type MyOrdersFilterCounts,
+} from "@/app/helpers/dashboard/myOrdersView";
 import { toShopperOrder } from "@/app/helpers/global/orderViews";
 import { mockOrders } from "@/app/lib/global/mockData/orders";
 import { orderCustomers } from "@/app/lib/global/mockData/orders/customers";
@@ -20,9 +27,11 @@ const SAMPLE_SHOPPER_ID = orderCustomers.mona.customer.id;
 export type MyOrder = ShopperOrder;
 
 export type MyOrdersList = Paginated<MyOrder> & {
-  /** Every order the shopper has, not only the ones on this page. */
+  /** Every order the shopper has, not one of the filtered ones. */
   orderCount: number;
   storeCount: number;
+  /** The counts on the status pills: the search narrows every one of them. */
+  filterCounts: MyOrdersFilterCounts;
 };
 
 export type MyOrdersResult = { ok: true; list: MyOrdersList } | { ok: false };
@@ -36,6 +45,8 @@ export type MyOrdersResult = { ok: true; list: MyOrdersList } | { ok: false };
 export async function getMyOrders(options: {
   page?: number;
   scenario: string;
+  status?: MyOrdersFilter;
+  q?: string;
 }): Promise<MyOrdersResult> {
   if (options.scenario === "failed") return { ok: false };
   // The loading state keeps the page on its skeleton long enough to review it.
@@ -45,13 +56,18 @@ export async function getMyOrders(options: {
 
   const orders = options.scenario === "empty" ? [] : shopperOrders();
   const perPage = options.scenario === "many-pages" ? REVIEW_PAGE_SIZE : ORDERS_PER_PAGE;
+  const query = options.q?.trim() ?? "";
+  const status = options.status ?? "all";
+  const searched = orders.filter((order) => matchesMyOrdersSearch(order, query));
+  const shown = searched.filter((order) => matchesMyOrdersStatus(order, status));
 
   return {
     ok: true,
     list: {
-      ...pageOf(orders, options.page ?? 1, perPage),
+      ...pageOf(shown, options.page ?? 1, perPage),
       orderCount: orders.length,
       storeCount: new Set(orders.map((order) => order.store.slug)).size,
+      filterCounts: countMyOrdersFilters(searched),
     },
   };
 }

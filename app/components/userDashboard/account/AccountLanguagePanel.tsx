@@ -41,7 +41,7 @@ export default function AccountLanguagePanel({ language }: AccountLanguagePanelP
             <label
               key={code}
               className={cn(
-                "relative flex min-h-40 cursor-pointer flex-col items-start justify-end gap-1 rounded-xl border-2 border-night-ink p-5 text-start transition-colors duration-150 has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-awning-cobalt has-disabled:cursor-wait",
+                "relative flex min-h-20 cursor-pointer flex-col items-start justify-end gap-1 rounded-xl border-2 border-night-ink p-5 text-start transition-colors duration-150 has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-awning-cobalt has-disabled:cursor-wait",
                 selected
                   ? "bg-night-ink text-canvas-white"
                   : "bg-canvas-white text-night-ink hover:bg-pavement",

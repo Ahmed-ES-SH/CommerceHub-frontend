@@ -106,7 +106,8 @@ export const routes = {
   /** `next` is where the shopper lands after signing in (signInDestination checks it). */
   login: (locale: Locale, next?: string) => withQuery(`/${locale}/login`, { next }),
   demoAccounts: (locale: Locale) => `/${locale}/login${DEMO_ACCOUNTS_HASH}`,
-  register: (locale: Locale) => `/${locale}/register`,
+  /** `next` is where the visitor lands after creating an account (registerDestination checks it). */
+  register: (locale: Locale, next?: string) => withQuery(`/${locale}/register`, { next }),
   forgotPassword: (locale: Locale) => `/${locale}/forgot-password`,
   /** Nothing in the app links to it: the password-reset email opens it, with `email` and `token`. */
   resetPassword: (locale: Locale) => `/${locale}/reset-password`,

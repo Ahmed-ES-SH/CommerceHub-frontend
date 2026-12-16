@@ -55,7 +55,7 @@ export default function AccountForms({
   const { dialog } = useUnsavedChanges(dirty);
 
   return (
-    <div className="grid grid-cols-1 gap-x-6 gap-y-14 max-sm:gap-y-10 lg:grid-cols-6">
+    <div className="grid grid-cols-1 items-start gap-x-6 gap-y-8 lg:grid-cols-6">
       <div className="lg:col-span-4 lg:col-start-1 lg:row-start-1">
         <AccountDetailsPanel details={details} demo={me.is_demo} />
       </div>
@@ -69,11 +69,7 @@ export default function AccountForms({
         <AccountOrdersPanel orders={data.orders} />
       </div>
       <div className="lg:col-span-6 lg:row-start-3">
-        <AccountStorePanel
-          store={me.store}
-          fronts={data.fronts}
-          openingSoonFronts={data.openingSoonFronts}
-        />
+        <AccountStorePanel store={me.store} />
       </div>
       {dialog}
     </div>

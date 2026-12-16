@@ -28,21 +28,21 @@ export default function OrderDetails({ locale, order: initialOrder }: Props) {
       {/* Before DeliveryTrack: effects run in this order, and the notice there can
           only take the focus once the modal dialog has closed. */}
       <OrderCancelDialog order={order} locale={locale} cancelState={cancelState} />
-      <OrderAwning order={order} locale={locale} />
+      <OrderAwning order={order} locale={locale} showDelivery={view.track === "none"} />
 
-      <div className="site-wrap mt-10 flex flex-col gap-8">
+      <div className="site-wrap flex flex-col gap-6 pt-12">
         <DeliveryTrack order={order} view={view} locale={locale} cancelState={cancelState} />
         <OrderShopWindow order={order} locale={locale} />
-        <div className="grid items-stretch gap-5 lg:grid-cols-2">
+        <div className="grid items-start gap-5 lg:grid-cols-2 lg:grid-rows-[auto_1fr] print:grid-cols-1">
           <OrderAddressPanel order={order} locale={locale} />
           <OrderTimelinePanel order={order} locale={locale} />
+          <OrderCancelPanel order={order} view={view} locale={locale} cancelState={cancelState} />
         </div>
-        <OrderCancelPanel order={order} view={view} locale={locale} cancelState={cancelState} />
       </div>
 
       {view.buttons.includes("continuePayment") && (
         /* The one bar that stays at the bottom of a phone screen. */
-        <div className="sticky bottom-0 z-10 mt-8 border-t border-kerb-line bg-canvas-white px-3 py-3 sm:hidden">
+        <div className="sticky bottom-0 z-10 mt-8 border-t border-kerb-line bg-canvas-white px-3 py-3 sm:hidden print:hidden">
           <PillLink href={routes.checkout(locale, order.store.slug)} variant="accent" className="min-h-11 w-full">
             {t.buttons.continuePayment}
           </PillLink>

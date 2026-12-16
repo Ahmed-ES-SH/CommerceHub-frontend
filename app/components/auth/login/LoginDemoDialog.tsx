@@ -56,7 +56,7 @@ export default function LoginDemoDialog({ open, onOpenChange, onUse }: LoginDemo
       <div className="grid gap-5 p-6 sm:p-8">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <h2 id={titleId} className="text-headline">
+            <h2 id={titleId} className="text-tool-title">
               {t.title}
             </h2>
             <p id={ledeId} className="mt-2 max-w-[46ch] text-dusk-ink">

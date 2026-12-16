@@ -2,6 +2,7 @@
   "metaTitle": "طلباتي — CommerceHub",
   "metaDescription": "طلباتك من كل المتاجر.",
   "title": "طلباتي",
+  "sections": "صفحات حسابك",
   "summary": {
     "withStores": "{orders} من {stores}، الأحدث أولًا.",
     "ordersOnly": "{orders}، الأحدث أولًا."
@@ -22,14 +23,46 @@
       "few": "{count} متاجر",
       "many": "{count} متجرًا",
       "other": "{count} متجر"
+    },
+    "products": {
+      "zero": "لا منتجات",
+      "one": "منتج واحد",
+      "two": "منتجان",
+      "few": "{count} منتجات",
+      "many": "{count} منتجًا",
+      "other": "{count} منتج"
     }
+  },
+  "filters": {
+    "label": "تصفية الطلبات",
+    "searchLabel": "ابحث في الطلبات",
+    "searchPlaceholder": "رقم الطلب أو المنتج أو المتجر",
+    "all": "الكل",
+    "onTheWay": "في الطريق",
+    "delivered": "تم التوصيل",
+    "closed": "ملغاة أو منتهية",
+    "waiting": "بانتظار الدفع"
+  },
+  "noMatch": {
+    "title": "لا طلبات تطابق البحث",
+    "body": "جرّب بحثًا آخر أو اعرض كل الطلبات.",
+    "showAll": "اعرض كل الطلبات"
   },
   "listLabel": "طلباتك",
   "seeOrder": "اعرض الطلب",
+  "qtyBadge": "×{count}",
   "seeOrderLabel": "اعرض الطلب {number} من {store}",
   "payBefore": "ادفع قبل {time}",
   "continuePayment": "تابع الدفع",
   "goToCart": "اذهب إلى السلة",
+  "buyAgain": "اشترِ مرة أخرى",
+  "buyAgainLabel": "اشترِ مرة أخرى: الطلب {number}",
+  "buyAgainToast": {
+    "allAdded": "أضفنا المنتجات إلى كيس {store}.",
+    "someAdded": "أضفنا ما هو متاح إلى كيس {store}. بعض المنتجات لم تعد تُباع أو نفدت من المخزون.",
+    "alreadyInBag": "هذه المنتجات في كيس {store} بالفعل.",
+    "noneAvailable": "هذه المنتجات غير متاحة حاليًا."
+  },
   "andMore": {
     "zero": "و{count} أخرى",
     "one": "وواحد آخر",
@@ -81,6 +114,10 @@
     "free": "مجاني",
     "taxRate": "الضريبة (14%)",
     "total": "الإجمالي",
+    "printReceipt": "اطبع الإيصال",
+    "steps": {
+      "received": "وصل إلى المتجر"
+    },
     "paidOn": "دُفع في {date}",
     "notPaid": "غير مدفوع",
     "refunded": "أُعيد المبلغ في {date}",

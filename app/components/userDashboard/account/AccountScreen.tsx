@@ -24,7 +24,7 @@ export default async function AccountScreen({ locale, searchParams }: AccountScr
   return (
     <main id="main" className="flex-1">
       <AccountAwning locale={locale} />
-      <div className="site-wrap py-12">
+      <div className="site-wrap pt-12 pb-12">
         {answer.ok ? <AccountPanels locale={locale} data={answer.data} /> : <AccountFailure />}
       </div>
     </main>

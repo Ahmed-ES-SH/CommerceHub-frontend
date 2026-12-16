@@ -1,4 +1,5 @@
 import type { MockOrderRecord } from "@/app/lib/global/mockData/orders";
+import { mockStores } from "@/app/lib/global/mockData/stores";
 import type {
   AdminOrder,
   AdminOrderItem,
@@ -79,6 +80,7 @@ function copyOrderBase(record: MockOrderRecord, hideVendorName: boolean) {
   vendor shares, customer emails, Stripe ids or seller/admin personal names.
 */
 export function toShopperOrder(record: MockOrderRecord): ShopperOrder {
+  const store = mockStores.find((candidate) => candidate.slug === record.store.slug);
   return {
     ...copyOrderBase(record, true),
     store: {
@@ -86,6 +88,9 @@ export function toShopperOrder(record: MockOrderRecord): ShopperOrder {
       name: record.store.name,
       theme: record.store.theme,
       status: record.store.status,
+      hero_image: store?.hero_image ?? null,
+      logo: store?.logo ?? null,
+      category: store?.category ?? null,
     },
     items: record.items.map(toShopperItem),
   };

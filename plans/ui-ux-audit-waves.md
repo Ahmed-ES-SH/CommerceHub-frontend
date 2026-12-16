@@ -134,6 +134,14 @@ Everything later depends on this wave, so it gets the strictest review.
 - `startedOrders` remembers what a checkout bought. Only those items leave the bag.
 - The site header and footer are hidden in print, so 5A's printable receipt can use that.
 
+**Found in wave 5, for later waves**
+
+- New shared parts: `ShopperTabs`, `OrderCount` and `BuyAgainButton` (`userDashboard/shared`), `useBuyAgain`, `myOrdersView` (filters and search kept in the address), and `signInReason` and `authLink` (helpers). `routes.register` takes an optional return path.
+- The language choice in Account settings and the switch in the header stay one setting, as build notes 17 say. The audit's F1 asked for two, so it was not built.
+- A demo account sees only a note in the Password panel. Build notes 17 still describe two disabled fields.
+- Order cards are about 195px tall on desktop, not the audit's 160px, because all three statuses stay visible.
+- `public/auth/auth-bg.png` (1.5 MB) is no longer used. Deleting it is the owner's choice.
+
 ### Wave 2: store photos
 
 **2A. Home, All stores** · `/impeccable layout`, `/frontend-design:frontend-design`
@@ -346,7 +354,7 @@ Tell me if you want any of these. I'd plan them separately.
 | 2 | Done | Done | Committed as `029b621` |
 | 3 | Done | Done | 2026-12-16, passed. Built by OpenCode |
 | 4 | Done | Done | 2026-12-16, passed. Started by OpenCode (free limit reached), finished by Claude Code on the owner's order |
-| 5 | Not started | Not started | |
+| 5 | Done | Done | 2026-12-16, passed. Built by OpenCode, 5A after two rounds of notes and 5B after one |
 | 6 | Not started | Not started | |
 | 7 | Not started | Not started | |
 | 8 | Not started | Not started | |

@@ -2,7 +2,6 @@
   "metaTitle": "إنشاء حساب — CommerceHub",
   "metaDescription": "أنشئ حسابًا للتسوّق أو لفتح متجرك.",
   "title": "إنشاء حساب",
-  "lede": "اختر هل تسجّل للتسوّق أم لفتح متجر.",
   "accountTypeLabel": "نوع الحساب",
   "accountTypes": {
     "shopper": {
@@ -53,7 +52,7 @@
       }
     },
     "noteTitle": "تفتح متجرًا؟",
-    "noteBody": "اختر «بائع» لتحدّد لون متجرك وخطّه وتعاين واجهتك."
+    "switchToVendor": "بدّل إلى بائع"
   },
   "vendorAside": {
     "title": "صمّم واجهتك بنفسك",

@@ -23,8 +23,11 @@ export default function OrderCancelPanel({ order, view, locale, cancelState }: P
   if (view.panel === "cancel" && !ENABLE_CANCEL_AND_REFUND) return null;
 
   return (
-    <section aria-labelledby="cancel-heading" className="flex flex-col">
-      <div className="flex flex-1 flex-col justify-between gap-6 rounded-t-2xl bg-canvas-white p-6 sm:flex-row sm:items-center sm:p-8">
+    <section
+      aria-labelledby="cancel-heading"
+      className="flex flex-col print:hidden lg:col-start-1 lg:row-start-2"
+    >
+      <div className="flex flex-1 flex-col justify-between gap-6 rounded-t-2xl bg-canvas-white p-6 sm:p-8">
         {view.panel === "cancel" ? (
           <>
             <div className="flex items-start gap-5">
@@ -43,7 +46,7 @@ export default function OrderCancelPanel({ order, view, locale, cancelState }: P
             </div>
             <PillButton
               variant="line"
-              className="min-h-11 border-error-brick text-error-brick hover:bg-error-brick hover:text-canvas-white"
+              className="min-h-11 self-start border-error-brick text-error-brick hover:bg-error-brick hover:text-canvas-white"
               onClick={() => cancelState.setDialog("refund")}
             >
               {t.buttons.cancelRefund}

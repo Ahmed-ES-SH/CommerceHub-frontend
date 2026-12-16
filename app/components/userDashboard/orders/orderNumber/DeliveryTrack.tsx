@@ -63,43 +63,49 @@ export default function DeliveryTrack({ order, view, locale, cancelState }: Prop
   }, [cancelState.notice]);
 
   return (
-    <section aria-labelledby="delivery-heading" className="flex flex-col">
-      <div className="rounded-t-2xl bg-awning-mist p-6 sm:p-8">
+    <section aria-labelledby="delivery-heading" className="flex flex-col print:hidden">
+      <div className="rounded-t-2xl bg-awning-mist p-4 sm:p-5">
         {cancelState.notice && (
           <OrderNotice notice={cancelState.notice} storeName={order.store.name} noticeRef={noticeRef} />
         )}
 
-        <h2 id="delivery-heading" className="font-heading text-[1.9rem] leading-tight font-extrabold text-night-ink max-sm:text-[1.6rem]">
+        <h2 id="delivery-heading" className="sr-only">
           {t.delivery}
         </h2>
 
         {view.track === "fourSteps" ? (
-          <div className="relative mt-8">
+          <div className="relative">
             <div
               aria-hidden="true"
-              className="absolute top-9 start-[12.5%] end-[12.5%] hidden h-1 bg-night-ink sm:block"
+              className="absolute top-4 start-[12.5%] end-[12.5%] h-0.5 bg-night-ink"
             />
-            <ol className="relative grid gap-6 sm:grid-cols-4 sm:gap-4">
+            <ol className="relative grid grid-cols-4 gap-2">
               {STEPS.map((step, index) => {
                 const current = index === currentStep;
                 const Icon = index < currentStep ? Check : STEP_ICONS[index];
+                const label = index === 0 ? t.steps.received : status.delivery[step];
                 return (
                   <li
                     key={step}
                     aria-current={current ? "step" : undefined}
-                    className="flex flex-col items-center gap-3 text-center"
+                    className="flex flex-col items-center gap-1.5 text-center"
                   >
                     <span
                       aria-hidden="true"
                       className={cn(
-                        "grid size-[72px] shrink-0 place-items-center rounded-full border-2 border-night-ink",
+                        "grid size-8 shrink-0 place-items-center rounded-full border-2 border-night-ink",
                         current ? "bg-night-ink text-canvas-white" : "bg-canvas-white text-night-ink",
                       )}
                     >
-                      <Icon className="size-8" />
+                      <Icon className="size-4" />
                     </span>
-                    <span className={cn("text-[1.05rem]", current ? "font-bold" : "font-semibold")}>
-                      {status.delivery[step]}
+                    <span
+                      className={cn(
+                        "text-[0.78rem] leading-tight sm:text-[0.9rem]",
+                        current ? "font-bold" : "font-semibold",
+                      )}
+                    >
+                      {label}
                     </span>
                   </li>
                 );
@@ -107,13 +113,15 @@ export default function DeliveryTrack({ order, view, locale, cancelState }: Prop
             </ol>
           </div>
         ) : (
-          <div className="mt-8 flex items-start gap-4">
-            <NoTrackIcon aria-hidden="true" focusable="false" className="size-12 shrink-0 text-night-ink" />
-            <p className="text-night-ink">{stateText}</p>
+          <div className="flex items-start gap-3">
+            <NoTrackIcon aria-hidden="true" focusable="false" className="size-8 shrink-0 text-night-ink" />
+            <p className="text-[0.95rem] text-night-ink">{stateText}</p>
           </div>
         )}
 
-        {view.track === "fourSteps" && <p className="mt-6 font-semibold text-night-ink">{stateText}</p>}
+        {view.track === "fourSteps" && (
+          <p className="mt-2 text-[0.95rem] font-semibold text-night-ink">{stateText}</p>
+        )}
 
         <OrderActionButtons order={order} view={view} locale={locale} cancelState={cancelState} />
       </div>

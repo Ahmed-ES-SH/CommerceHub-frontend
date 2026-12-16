@@ -5,7 +5,7 @@ import type { Locale } from "@/app/lib/global/locales";
 
 type MyOrderStatusRowsProps = { order: MyOrder; locale: Locale };
 
-/* Build notes 18: the order, payment and delivery badges, each with a label. */
+/* The order, payment and delivery badges in one flex row; each label is visible from sm up. */
 export default function MyOrderStatusRows({ order, locale }: MyOrderStatusRowsProps) {
   const status = getTranslations(locale, "status");
 
@@ -22,10 +22,10 @@ export default function MyOrderStatusRows({ order, locale }: MyOrderStatusRowsPr
   ];
 
   return (
-    <div className="flex flex-col gap-2 border-t border-kerb-line pt-3">
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-kerb-line pt-2.5">
       {rows.map((row) => (
-        <div key={row.label} className="flex flex-wrap items-center justify-between gap-2">
-          <span className="text-[0.88rem] text-dusk-ink">{row.label}</span>
+        <div key={row.label} className="flex items-center gap-1.5">
+          <span className="text-[0.8rem] text-dusk-ink max-sm:sr-only">{row.label}</span>
           {row.badge}
         </div>
       ))}

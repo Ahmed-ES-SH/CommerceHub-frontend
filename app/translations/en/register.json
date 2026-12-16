@@ -2,7 +2,6 @@
   "metaTitle": "Create account — CommerceHub",
   "metaDescription": "Open an account to shop, or to open your own store.",
   "title": "Create account",
-  "lede": "Choose whether you are signing up to shop or to open a store.",
   "accountTypeLabel": "Account type",
   "accountTypes": {
     "shopper": {
@@ -53,7 +52,7 @@
       }
     },
     "noteTitle": "Opening a store?",
-    "noteBody": "Switch to Vendor to pick your store color, choose a typeface, and preview your shopfront."
+    "switchToVendor": "Switch to vendor"
   },
   "vendorAside": {
     "title": "Letter your own front",
