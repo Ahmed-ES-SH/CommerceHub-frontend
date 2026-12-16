@@ -1,24 +1,24 @@
 "use client";
 
 import Link from "next/link";
+import StoreFrontPreview from "@/app/components/global/StoreFrontPreview";
 import VendorStoreBag from "@/app/components/vendorDashboard/shared/VendorStoreBag";
 import VendorStoreDirectory from "@/app/components/vendorDashboard/shared/VendorStoreDirectory";
-import VendorSettingsFront from "@/app/components/vendorDashboard/vendor/settings/VendorSettingsFront";
-import { vendorSettingsTheme } from "@/app/helpers/dashboard/vendorSettingsTheme";
+import { storeLayerStyle } from "@/app/helpers/dashboard/storeLayerStyle";
 import { formatPlural } from "@/app/helpers/global/formatPlural";
 import type { VendorSettingsFormState } from "@/app/hooks/dashboard/useVendorSettingsForm";
 import { useLocale } from "@/app/hooks/global/useLocale";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
-import { storeInitials } from "@/app/lib/dashboard/createStoreOptions";
 import type { VendorStoreSettings } from "@/app/lib/dashboard/vendorTypes";
 import { routes } from "@/app/lib/global/routes";
 
 /*
   Where shoppers see the store (build notes 8): the shopfront, the street
-  directory and the bag, changing as the seller types. The store's own
-  colors and face are the only thing of the store on the page. On a phone
-  the directory and the bag are hidden, so the shopfront has the room. The
-  color and the typeface are changed on Store theme, so the link leads there.
+  directory and the bag in one low row, changing as the seller types. The
+  store's own colors and face are the only thing of the store on the page. A
+  store that isn't open yet keeps its shutter down. A phone leaves out the
+  bag. The color and the typeface are changed on Store theme, so the link
+  leads there.
 */
 export default function VendorSettingsPreviews({
   settings,
@@ -29,51 +29,62 @@ export default function VendorSettingsPreviews({
 }) {
   const t = useTranslation("storeSettings.previews");
   const locale = useLocale();
-  const { saved, shownLogoUrl } = state;
-  const name = state.name.trim() || saved.name;
-  const face = settings.theme.typeface;
-  const color = settings.theme.primary_color;
+  const name = state.name.trim() || state.saved.name;
+  const { typeface: face, primary_color: color } = settings.theme;
   const label = "text-[0.9rem] font-semibold text-dusk-ink";
-  const card = "flex flex-col gap-4 rounded-xl bg-pavement p-5";
+  const column = "flex min-w-0 flex-col gap-2.5";
 
   return (
-    <section aria-labelledby="settings-previews-heading" className="flex flex-col gap-4">
-      <h2 id="settings-previews-heading" className="font-heading text-[1.4rem] leading-tight font-extrabold [font-stretch:120%]">
-        {t.title}
-      </h2>
-      <div style={vendorSettingsTheme(color)} className="grid gap-5 sm:grid-cols-2 lg:grid-cols-[1.4fr_1.2fr_1fr]">
-        <div className={card}>
+    <section
+      aria-labelledby="settings-previews-heading"
+      className="flex flex-col gap-3 rounded-2xl border border-kerb-line bg-canvas-white p-6 max-sm:p-5"
+    >
+      <div className="flex flex-wrap items-center justify-between gap-x-4">
+        <h2 id="settings-previews-heading" className="font-heading text-[1.4rem] leading-tight font-extrabold [font-stretch:120%]">
+          {t.title}
+        </h2>
+        <Link
+          href={routes.vendor.theme(locale)}
+          className="inline-flex min-h-11 items-center text-[0.95rem] font-semibold text-awning-cobalt hover:underline"
+        >
+          {t.changeLook}
+        </Link>
+      </div>
+      <div
+        style={storeLayerStyle(color)}
+        className="grid gap-x-8 gap-y-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)_auto]"
+      >
+        <div className={column}>
           <span className={label}>{t.front}</span>
-          <VendorSettingsFront
+          <StoreFrontPreview
             name={name}
             color={color}
             face={face}
-            open={settings.status === "active"}
-            closedLabel={t.openingSoon}
+            openingSoon={settings.status === "active" ? undefined : t.openingSoon}
+            photoUrl={state.photo.url}
+            className="h-40 w-full px-2"
           />
         </div>
-        <div className={`${card} max-md:hidden`}>
+        <div className={column}>
           <span className={label}>{t.directory}</span>
-          <VendorStoreDirectory
-            name={name}
-            description={state.description.trim()}
-            face={face}
-            initials={storeInitials(name)}
-            logoUrl={shownLogoUrl}
-            products={formatPlural(t.products, settings.product_count, locale)}
-          />
+          <div className="my-auto">
+            <VendorStoreDirectory
+              name={name}
+              description={state.description.trim()}
+              color={color}
+              face={face}
+              photoUrl={state.photo.url}
+              logoUrl={state.logo.url}
+              category={settings.category}
+              products={formatPlural(t.products, settings.product_count, locale)}
+            />
+          </div>
         </div>
-        <div className={`${card} max-md:hidden`}>
+        <div className={`${column} max-md:hidden`}>
           <span className={label}>{t.bags}</span>
           <VendorStoreBag name={name} color={color} face={face} handle="tote" />
         </div>
       </div>
-      <Link
-        href={routes.vendor.theme(locale)}
-        className="inline-flex min-h-11 items-center self-start text-[0.95rem] font-semibold text-awning-cobalt hover:underline"
-      >
-        {t.changeLook}
-      </Link>
     </section>
   );
 }

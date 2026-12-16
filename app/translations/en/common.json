@@ -9,7 +9,8 @@
     "sell": "Sell on CommerceHub",
     "signIn": "Sign in",
     "cart": "Cart",
-    "cartLabel": "Cart, {items}"
+    "cartLabel": "Cart, {items}",
+    "cartLabelEmpty": "Your cart is empty"
   },
   "account": {
     "menuLabel": "Account menu",

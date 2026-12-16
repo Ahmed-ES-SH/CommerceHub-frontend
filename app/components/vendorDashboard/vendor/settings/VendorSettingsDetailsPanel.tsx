@@ -22,10 +22,13 @@ export default function VendorSettingsDetailsPanel({
   state,
   slug,
   readOnly,
+  nameIsPublic,
 }: {
   state: VendorSettingsFormState;
   slug: string;
   readOnly: boolean;
+  /** Shoppers see the store, so a new name is public at once. */
+  nameIsPublic: boolean;
 }) {
   const t = useTranslation("storeSettings.details");
   const locale = useLocale();
@@ -35,7 +38,7 @@ export default function VendorSettingsDetailsPanel({
   return (
     <section
       aria-labelledby="settings-details-heading"
-      className="flex flex-col gap-5 rounded-2xl border border-kerb-line bg-canvas-white p-8 max-sm:p-5 lg:col-span-2"
+      className="flex min-w-0 flex-col gap-5 rounded-2xl border border-kerb-line bg-canvas-white p-6 max-sm:p-5 lg:col-span-2"
     >
       <h2 id="settings-details-heading" className="font-heading text-[1.4rem] leading-tight font-extrabold [font-stretch:120%]">
         {t.title}
@@ -48,6 +51,7 @@ export default function VendorSettingsDetailsPanel({
         maxLength={STORE_NAME_MAX}
         readOnly={readOnly}
         error={errors.name?.message}
+        hint={nameIsPublic ? t.nameHint : undefined}
         labelAction={
           <span className="tnum text-[0.85rem] text-dusk-ink">
             {formatMessage(t.nameCount, { count: formatNumber(name.length, locale), max: STORE_NAME_MAX })}
@@ -57,7 +61,7 @@ export default function VendorSettingsDetailsPanel({
       />
       <FieldWrapper id="settings-address" label={t.address} hint={t.addressLocked}>
         {(controlProps) => (
-          <div className="col-span-2 flex flex-col gap-2 sm:flex-row sm:items-center">
+          <div className="col-span-2 flex items-center gap-2">
             <StoreAddressBox
               {...controlProps}
               value={slug}
@@ -81,7 +85,7 @@ export default function VendorSettingsDetailsPanel({
       <TextareaField
         id="settings-description"
         label={t.description}
-        rows={4}
+        rows={6}
         dir="auto"
         readOnly={readOnly}
         error={errors.description?.message}

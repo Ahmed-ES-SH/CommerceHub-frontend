@@ -25,12 +25,3 @@ export const DEFAULT_STORE_COLOR = "#c8461e";
 export function isArabicStoreName(name: string): boolean {
   return /[\u0600-\u06ff]/.test(name);
 }
-
-/** The letters the directory row and the bag show for a store. */
-export function storeInitials(name: string): string {
-  const parts = name.trim().split(/\s+/).filter(Boolean);
-  if (parts.length >= 2) {
-    return (parts[0].charAt(0) + parts[parts.length - 1].charAt(0)).toUpperCase();
-  }
-  return name.trim().slice(0, 2).toUpperCase();
-}

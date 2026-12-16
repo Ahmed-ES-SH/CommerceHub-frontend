@@ -2,10 +2,11 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMemo, useState } from "react";
-import { useForm, useWatch } from "react-hook-form";
+import { useForm, useWatch, type FieldErrors } from "react-hook-form";
 import { createStoreSchemaMessages } from "@/app/helpers/dashboard/createStoreValidation";
+import { saveBarState } from "@/app/helpers/dashboard/saveBarState";
 import { updateVendorStore, type SavedVendorStore } from "@/app/helpers/dashboard/updateVendorStore";
-import { useCreateStoreLogoPreview } from "@/app/hooks/dashboard/useCreateStoreLogoPreview";
+import useVendorSettingsImage from "@/app/hooks/dashboard/useVendorSettingsImage";
 import { useToast } from "@/app/hooks/global/useToast";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import useUnsavedChanges from "@/app/hooks/global/useUnsavedChanges";
@@ -15,9 +16,10 @@ import { getSessionSnapshot, setSessionStore } from "@/app/lib/global/mockSessio
 
 /*
   The details form of Store settings (build notes 8). The form starts from
-  the saved store and compares against it, so "All changes saved" is true
-  exactly when nothing differs. A failed save keeps every typed value and
-  says so; a store the server found suspended turns the page read-only.
+  the saved store and compares against it. "All changes saved" needs a save
+  first; until then the bar says that nothing changed. A failed save keeps
+  every typed value and says so; a store the server found suspended turns the
+  page read-only.
 */
 export default function useVendorSettingsForm(settings: VendorStoreSettings, scenario: string) {
   const t = useTranslation("storeSettings");
@@ -26,44 +28,41 @@ export default function useVendorSettingsForm(settings: VendorStoreSettings, sce
   const [saved, setSaved] = useState<SavedVendorStore>({
     name: settings.name,
     description: settings.description,
+    hero_image: settings.hero_image,
     logo: settings.logo,
   });
+  const [savedOnce, setSavedOnce] = useState(false);
   const [busy, setBusy] = useState(false);
   const [failure, setFailure] = useState<string | null>(null);
   const [suspendedByServer, setSuspendedByServer] = useState(false);
-  const logoPreview = useCreateStoreLogoPreview();
   const schema = useMemo(() => vendorSettingsSchema(createStoreSchemaMessages(createTexts)), [createTexts]);
   const form = useForm<VendorSettingsValues>({
     resolver: zodResolver(schema),
-    defaultValues: { name: saved.name, description: saved.description, logo: null, removeLogo: false },
+    defaultValues: formValues(saved),
     mode: "onChange",
   });
-  const [name, description, logo, removeLogo] = useWatch({
-    control: form.control,
-    name: ["name", "description", "logo", "removeLogo"],
-  });
+  const [name, description] = useWatch({ control: form.control, name: ["name", "description"] });
+  const photo = useVendorSettingsImage(form, "photo", saved.hero_image?.url ?? null);
+  const logo = useVendorSettingsImage(form, "logo", saved.logo?.urls ?? null);
   const dirty = form.formState.isDirty;
   const { dialog: unsavedDialog } = useUnsavedChanges(dirty);
 
-  const shownLogoUrl = removeLogo ? null : (logoPreview.logoUrl ?? saved.logo?.urls ?? null);
-
-  function pickLogo(file: File | null) {
-    logoPreview.updateLogoPreview(file);
-    form.setValue("logo", file, { shouldDirty: true, shouldValidate: true });
-    form.setValue("removeLogo", false, { shouldDirty: true });
-  }
-
-  function removeLogoNow() {
-    logoPreview.updateLogoPreview(null);
-    form.setValue("logo", null, { shouldDirty: true, shouldValidate: true });
-    // Only a saved logo can be removed; a picked one is just dropped.
-    form.setValue("removeLogo", saved.logo !== null, { shouldDirty: true });
+  function showSaved(store: SavedVendorStore) {
+    photo.dropFile();
+    logo.dropFile();
+    form.reset(formValues(store));
   }
 
   function discard() {
-    logoPreview.updateLogoPreview(null);
-    form.reset({ name: saved.name, description: saved.description, logo: null, removeLogo: false });
+    showSaved(saved);
     setFailure(null);
+  }
+
+  // The form focuses the text fields itself; the image pickers are not its own inputs.
+  function focusWrongImage(wrong: FieldErrors<VendorSettingsValues>) {
+    if (wrong.name || wrong.description) return;
+    const image = wrong.photo ? photo : logo;
+    image.inputRef.current?.focus();
   }
 
   // The header and the account menu read the store's name from the session.
@@ -82,10 +81,10 @@ export default function useVendorSettingsForm(settings: VendorStoreSettings, sce
         {
           name: values.name,
           description: values.description,
-          logoFile: values.logo,
-          removeLogo: values.removeLogo,
+          photo: { file: values.photo, remove: values.removePhoto },
+          logo: { file: values.logo, remove: values.removeLogo },
         },
-        saved.logo,
+        saved,
         scenario,
       );
       if (!answer.ok) {
@@ -94,8 +93,8 @@ export default function useVendorSettingsForm(settings: VendorStoreSettings, sce
         return;
       }
       setSaved(answer.data);
-      logoPreview.updateLogoPreview(null);
-      form.reset({ name: answer.data.name, description: answer.data.description, logo: null, removeLogo: false });
+      setSavedOnce(true);
+      showSaved(answer.data);
       keepSessionName(answer.data.name);
       toast.showToast(t.bar.savedToast, null);
     } finally {
@@ -108,18 +107,27 @@ export default function useVendorSettingsForm(settings: VendorStoreSettings, sce
     saved,
     name,
     description,
+    photo,
     logo,
-    removeLogo,
-    shownLogoUrl,
-    dirty,
+    barState: saveBarState(dirty, savedOnce),
     busy,
     failure,
     suspendedByServer,
     unsavedDialog,
-    pickLogo,
-    removeLogoNow,
     discard,
-    submit: form.handleSubmit(save),
+    submit: form.handleSubmit(save, focusWrongImage),
+  };
+}
+
+/** The values of a form without changes: the saved texts, and no image picked or removed. */
+function formValues(store: SavedVendorStore): VendorSettingsValues {
+  return {
+    name: store.name,
+    description: store.description,
+    photo: null,
+    removePhoto: false,
+    logo: null,
+    removeLogo: false,
   };
 }
 

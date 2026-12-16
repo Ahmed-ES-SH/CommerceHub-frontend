@@ -2,9 +2,9 @@
 
 import { Copy } from "lucide-react";
 import PillButton from "@/app/components/global/PillButton";
+import { storeLink } from "@/app/helpers/dashboard/storeLink";
 import { useLocale } from "@/app/hooks/global/useLocale";
 import { useToast } from "@/app/hooks/global/useToast";
-import { routes } from "@/app/lib/global/routes";
 
 type StoreCopyLinkButtonProps = {
   slug: string;
@@ -24,9 +24,8 @@ export default function StoreCopyLinkButton({
   const toast = useToast();
 
   async function copyLink() {
-    const link = `${window.location.origin}${routes.store(locale, slug)}`;
     try {
-      await navigator.clipboard.writeText(link);
+      await navigator.clipboard.writeText(storeLink(locale, slug));
       toast.showToast(copiedMessage, null);
     } catch {
       toast.showToast(failedMessage, null);

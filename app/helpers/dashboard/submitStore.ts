@@ -14,6 +14,7 @@ export type SubmitStoreInput = {
   description: string;
   color: string;
   face: StoreFaceId;
+  photo: File | null;
   logo: File | null;
   /** True when the seller fixes a store that was rejected. */
   resending: boolean;
@@ -31,7 +32,7 @@ const SEND_LATENCY_MS = 700;
 /*
   SWAP POINT for the BFF (research R3): replace the body with a POST to the
   Next.js store Route Handler, which sends the name, the address, the
-  description, the logo, the color and the typeface to Laravel's
+  description, the photo, the logo, the color and the typeface to Laravel's
   POST /api/stores, and answers with the new store. A store that was
   rejected is sent again with PATCH /api/vendor/store. The states are opened
   with "?mock=sendFailed" and "?mock=tooMany".

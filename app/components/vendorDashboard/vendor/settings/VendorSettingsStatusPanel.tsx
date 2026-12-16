@@ -1,30 +1,29 @@
 "use client";
 
-import { CircleCheck, CircleX, Clock, Pause, type LucideIcon } from "lucide-react";
-import LocalTime from "@/app/components/global/LocalTime";
+import { CircleX, Pause, type LucideIcon } from "lucide-react";
 import PillLink from "@/app/components/global/PillLink";
-import { richMessage } from "@/app/helpers/global/richMessage";
 import { useLocale } from "@/app/hooks/global/useLocale";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
-import type { VendorStoreSettings } from "@/app/lib/dashboard/vendorTypes";
 import { routes } from "@/app/lib/global/routes";
 
-const STATUS_ICON: Record<VendorStoreSettings["status"], LucideIcon> = {
-  active: CircleCheck,
-  pending: Clock,
-  rejected: CircleX,
-  suspended: Pause,
+type ClosedStatus = "rejected" | "suspended";
+
+type VendorSettingsStatusPanelProps = {
+  status: ClosedStatus;
+  /** The admin's own words. */
+  reason: string | null;
 };
 
+const STATUS_ICON: Record<ClosedStatus, LucideIcon> = { rejected: CircleX, suspended: Pause };
+
 /*
-  Where the store stands and what that means for shoppers (build notes 8).
-  A closed store shows the reason in the admin's own words, which can be in
-  either script; a rejected one gets the way to send it again.
+  A closed store and what the seller can do about it (build notes 8). It
+  shows the reason in the admin's own words, which can be in either script; a
+  rejected store gets the way to send it again.
 */
-export default function VendorSettingsStatusPanel({ settings }: { settings: VendorStoreSettings }) {
+export default function VendorSettingsStatusPanel({ status, reason }: VendorSettingsStatusPanelProps) {
   const t = useTranslation("storeSettings.status");
   const locale = useLocale();
-  const { status, reason, approved_at: approvedAt } = settings;
   const Icon = STATUS_ICON[status];
 
   return (
@@ -39,15 +38,8 @@ export default function VendorSettingsStatusPanel({ settings }: { settings: Vend
         <h2 id="settings-status-heading" className="text-[0.9rem] font-semibold text-ink-haze">
           {t.title}
         </h2>
-        <p className="text-headline">{t[status].label}</p>
+        <p className="text-tool-title">{t[status].label}</p>
         <p className="text-[0.95rem] text-ink-light">{t[status].body}</p>
-        {status === "active" && approvedAt && (
-          <p className="text-[0.86rem] text-ink-haze">
-            {richMessage(t.active.approved, {
-              date: <LocalTime iso={approvedAt} locale={locale} kind="date" />,
-            })}
-          </p>
-        )}
         {reason && (
           <div className="pt-1 text-[0.95rem]">
             <p className="font-semibold text-ink-haze">{t.reasonLabel}</p>

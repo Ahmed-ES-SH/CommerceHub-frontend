@@ -1,10 +1,9 @@
-import { mockStores } from "@/app/lib/global/mockData/stores";
 import type { StoreFaceId } from "@/app/lib/global/storeFaces";
 import { SAMPLE_STORE_RETRY_AT } from "@/app/lib/dashboard/vendorConstants";
 
 /*
   The sample data the Create store page starts from (build notes 08): the
-  store that was rejected, and the painted fronts on the page's awning.
+  store that was rejected, and when a seller who sent too often may try again.
 
   SWAP POINT: the rejected store comes from the seller's own store once the
   BFF answers (GET /api/vendor/store). The page reads it on the server and
@@ -21,14 +20,6 @@ export type RejectedStoreSample = {
   reason: { en: string; ar: string };
 };
 
-export type PaintedFront = {
-  name: string;
-  color: string;
-  onColor: string;
-  tintColor: string;
-  face: StoreFaceId;
-};
-
 const REJECTED_STORE: RejectedStoreSample = {
   name: "Petal and Pumice",
   slug: "petal-and-pumice",
@@ -41,30 +32,11 @@ const REJECTED_STORE: RejectedStoreSample = {
   },
 };
 
-const FRONT_SLUGS = ["northwind-knits", "copper-kettle", "salt-lane-tea", "paper-and-pine"];
-
 export type CreateStorePageData = {
   rejected: RejectedStoreSample;
-  fronts: PaintedFront[];
   retryAt: string;
 };
 
 export function createStorePageData(): CreateStorePageData {
-  return { rejected: REJECTED_STORE, fronts: paintedFronts(), retryAt: SAMPLE_STORE_RETRY_AT };
-}
-
-function paintedFronts(): PaintedFront[] {
-  return FRONT_SLUGS.flatMap((slug) => {
-    const store = mockStores.find((candidate) => candidate.slug === slug);
-    if (!store) return [];
-    return [
-      {
-        name: store.name,
-        color: store.theme.primary_color,
-        onColor: store.theme.on_color,
-        tintColor: store.theme.tint_color,
-        face: store.theme.face,
-      },
-    ];
-  });
+  return { rejected: REJECTED_STORE, retryAt: SAMPLE_STORE_RETRY_AT };
 }

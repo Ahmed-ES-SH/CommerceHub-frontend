@@ -1,7 +1,7 @@
 "use client";
 
 import PillLink from "@/app/components/global/PillLink";
-import StreetPlinth from "@/app/components/website/shared/StreetPlinth";
+import StreetPlinths from "@/app/components/website/shared/StreetPlinths";
 import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { formatPlural } from "@/app/helpers/global/formatPlural";
 import { richMessage } from "@/app/helpers/global/richMessage";
@@ -25,7 +25,6 @@ const PLINTHS = 3;
 /*
   The open front's shop window (DESIGN.md, The Street): lettering at the
   top (description, a meta line, "Visit {store}") and up to three plinths.
-  Below 1080px the plinths slide sideways when they don't all fit.
   While searching it shows this store's matches, or what it does sell.
 */
 export default function StreetWindow({ store, term, hits, display }: StreetWindowProps) {
@@ -50,22 +49,20 @@ export default function StreetWindow({ store, term, hits, display }: StreetWindo
 
   return (
     <>
-      <div className="flex items-start justify-between gap-5 max-md:flex-col max-md:gap-2.5">
-        <div className="min-w-0">
-          <p className="max-w-[40ch] text-[1.08rem] font-semibold">
-            <bdi>{store.description}</bdi>
-          </p>
-          <p className="tnum mt-0.5 max-w-[40ch] text-[0.92rem] wrap-anywhere opacity-78">{meta}</p>
-        </div>
-        <PillLink variant="lineSmall" href={routes.store(locale, store.slug)}>
+      <div className="grid justify-items-start gap-x-5 md:grid-cols-[minmax(0,1fr)_auto]">
+        <p className="max-w-[40ch] text-[1.08rem] font-semibold">
+          <bdi>{store.description}</bdi>
+        </p>
+        <p className="tnum text-[0.92rem] wrap-anywhere opacity-78 md:col-span-full">{meta}</p>
+        <PillLink
+          variant="lineSmall"
+          href={routes.store(locale, store.slug)}
+          className="max-md:mt-2.5 md:col-start-2 md:row-start-1"
+        >
           {richMessage(common.store.visitLabel, { store: storeName })}
         </PillLink>
       </div>
-      <div className="mt-auto flex shrink-0 items-end gap-[18px] max-lg:-mx-5 max-lg:snap-x max-lg:snap-proximity max-lg:scroll-px-5 max-lg:gap-3 max-lg:overflow-x-auto max-lg:overflow-y-hidden max-lg:px-5 max-lg:[scrollbar-width:thin] max-lg:pointer-coarse:[scrollbar-width:none] max-md:-mx-4 max-md:scroll-px-4 max-md:px-4">
-        {products.map((product, index) => (
-          <StreetPlinth key={product.id} product={product} index={index} locale={locale} />
-        ))}
-      </div>
+      <StreetPlinths products={products} locale={locale} />
     </>
   );
 }

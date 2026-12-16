@@ -5,16 +5,17 @@ import VendorSettingsBar from "@/app/components/vendorDashboard/vendor/settings/
 import VendorSettingsDeleteDialog from "@/app/components/vendorDashboard/vendor/settings/VendorSettingsDeleteDialog";
 import VendorSettingsDeletePanel from "@/app/components/vendorDashboard/vendor/settings/VendorSettingsDeletePanel";
 import VendorSettingsDetailsPanel from "@/app/components/vendorDashboard/vendor/settings/VendorSettingsDetailsPanel";
-import VendorSettingsLogoPanel from "@/app/components/vendorDashboard/vendor/settings/VendorSettingsLogoPanel";
+import VendorSettingsImagesPanel from "@/app/components/vendorDashboard/vendor/settings/VendorSettingsImagesPanel";
 import VendorSettingsPreviews from "@/app/components/vendorDashboard/vendor/settings/VendorSettingsPreviews";
 import VendorSettingsStatusPanel from "@/app/components/vendorDashboard/vendor/settings/VendorSettingsStatusPanel";
+import VendorSettingsStatusRow from "@/app/components/vendorDashboard/vendor/settings/VendorSettingsStatusRow";
 import useVendorSettingsForm from "@/app/hooks/dashboard/useVendorSettingsForm";
 import useVendorStoreDelete from "@/app/hooks/dashboard/useVendorStoreDelete";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import type { VendorStoreSettings } from "@/app/lib/dashboard/vendorTypes";
 
 /*
-  Store settings (build notes 8): the details and the logo, where shoppers
+  Store settings (build notes 8): the details and the images, where shoppers
   see them, the store's status, Delete store and the bar that saves. A
   suspended store is read-only and can't be deleted; a rejected one is fixed
   on Create store. The dialogs stay outside the form, because the delete
@@ -31,8 +32,9 @@ export default function VendorSettingsForm({
   const state = useVendorSettingsForm(settings, scenario);
   const deletion = useVendorStoreDelete(settings, scenario);
   const shown: VendorStoreSettings = state.suspendedByServer ? { ...settings, status: "suspended" } : settings;
-  const suspended = shown.status === "suspended";
-  const readOnly = suspended || shown.status === "rejected";
+  const { status } = shown;
+  const suspended = status === "suspended";
+  const readOnly = suspended || status === "rejected";
 
   return (
     <>
@@ -45,14 +47,21 @@ export default function VendorSettingsForm({
         )}
         <div className="grid items-stretch gap-6 lg:grid-cols-3">
           {/* Locked during a save too: the saved values replace the fields when the answer comes. */}
-          <VendorSettingsDetailsPanel state={state} slug={settings.slug} readOnly={readOnly || state.busy} />
-          <VendorSettingsLogoPanel state={state} color={settings.theme.primary_color} readOnly={readOnly} />
+          <VendorSettingsDetailsPanel
+            state={state}
+            slug={settings.slug}
+            readOnly={readOnly || state.busy}
+            nameIsPublic={status === "active"}
+          />
+          <VendorSettingsImagesPanel state={state} color={settings.theme.primary_color} readOnly={readOnly} />
         </div>
         <VendorSettingsPreviews settings={shown} state={state} />
-        <div className="grid items-stretch gap-6 lg:grid-cols-2">
-          <VendorSettingsStatusPanel settings={shown} />
-          {!suspended && <VendorSettingsDeletePanel deletion={deletion} storeName={state.saved.name} />}
-        </div>
+        {status === "active" || status === "pending" ? (
+          <VendorSettingsStatusRow status={status} approvedAt={shown.approved_at} />
+        ) : (
+          <VendorSettingsStatusPanel status={status} reason={shown.reason} />
+        )}
+        {!suspended && <VendorSettingsDeletePanel deletion={deletion} storeName={state.saved.name} />}
         <VendorSettingsBar state={state} readOnly={readOnly} />
       </form>
       <VendorSettingsDeleteDialog deletion={deletion} storeName={state.saved.name} slug={settings.slug} />

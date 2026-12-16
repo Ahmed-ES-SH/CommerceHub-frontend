@@ -25,7 +25,7 @@ export default function CreateStoreColorField({ form }: { form: CreateStoreFormS
         labels={t.swatches}
         idPrefix="create-color"
       />
-      <div className="flex flex-col items-start gap-1.5">
+      <div className="flex items-center gap-3">
         <input
           id="create-store-color"
           ref={colorRef}

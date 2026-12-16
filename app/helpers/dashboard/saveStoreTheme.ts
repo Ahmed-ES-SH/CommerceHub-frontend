@@ -1,3 +1,4 @@
+import { isFailedRequest } from "@/app/helpers/dashboard/isFailedRequest";
 import type { StoreLook } from "@/app/helpers/dashboard/storeLook";
 import { mockLatency } from "@/app/helpers/global/mockLatency";
 import type { ActionResult } from "@/app/lib/global/actionResult";
@@ -21,8 +22,8 @@ export async function saveStoreTheme(
     if (scenario === "save-failed") return { ok: false, code: "FAILED" };
     if (scenario === "save-suspended") return { ok: false, code: "STORE_SUSPENDED" };
     return { ok: true, data: look };
-  } catch {
-    // A request that throws (no network, a broken answer) is a failed save too.
+  } catch (error) {
+    if (!isFailedRequest(error)) throw error;
     return { ok: false, code: "FAILED" };
   }
 }

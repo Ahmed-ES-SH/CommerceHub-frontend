@@ -9,11 +9,15 @@
     "retrying": "Trying again…"
   },
   "heading": {
-    "back": "Back to landing page",
+    "back": "Back to store page",
     "title": "Store theme",
     "subtitle": "The color and lettering on everything that carries your name"
   },
   "readOnly": "Your store is suspended, so its color and typeface can't be changed.",
+  "whoSees": {
+    "active": "Shoppers see your new look as soon as you save.",
+    "waiting": "Shoppers see this look once your store is approved."
+  },
   "color": {
     "title": "Color",
     "own": "Your own color",
@@ -45,13 +49,14 @@
     },
     "onLight": {
       "title": "Text on light areas",
-      "darker": "A darker shade of your color",
+      "darker": "We darkened your color for text, so it stays readable",
       "same": "The same as your color"
     },
     "glass": {
       "title": "Window glass",
       "note": "A light tint of your color"
-    }
+    },
+    "contrast": "Contrast {ratio} to 1"
   },
   "page": {
     "title": "On your page",
@@ -67,9 +72,6 @@
     }
   },
   "bar": {
-    "saved": "All changes saved",
-    "active": "Shoppers see your new look as soon as you save",
-    "waiting": "Shoppers see this look once your store is approved",
     "save": "Save changes",
     "saving": "Saving…",
     "discard": "Discard",

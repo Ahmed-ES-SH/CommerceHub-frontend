@@ -21,14 +21,14 @@ export default function HomeMaker() {
   const [face, setFace] = useState<(typeof studioFaces)[number]>(studioFaces[0]);
 
   return (
-    <div className="grid grid-cols-[230px_1fr] items-end gap-[30px] rounded-[20px] bg-ink-raised p-[30px] max-lg:grid-cols-1 max-lg:justify-items-center max-sm:p-3.5">
+    <div className="grid grid-cols-[190px_1fr] items-end gap-6 rounded-[20px] bg-ink-raised p-6 max-lg:grid-cols-1 max-lg:justify-items-center max-sm:p-3.5">
       <HomeMakerPreview
         name={name.trim() || t.defaultName}
         color={swatch.color}
         face={face.face}
         openingSoon={t.openingSoon}
       />
-      <form className="grid w-full gap-[18px]" onSubmit={(event) => event.preventDefault()}>
+      <form className="grid w-full gap-4" onSubmit={(event) => event.preventDefault()}>
         <div>
           <label htmlFor={`${id}-name`} className="mb-1.5 block text-[0.85rem] text-ink-mist">
             {t.nameLabel}

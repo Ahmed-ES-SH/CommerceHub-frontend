@@ -17,13 +17,12 @@ type StoreColorSwatchesProps = {
   idPrefix: string;
 };
 
-const radio = "peer absolute size-px opacity-0";
-
 /*
   The store color as one radio group of swatches (DESIGN.md, Studio Band).
-  The name of the color is the screen reader's word for the swatch; the
-  marigold ring marks the one that is chosen, and a check in the store's own
-  "on" color says so without relying on the ring alone.
+  The radio lies unseen over its swatch, so the swatch is pressed, focused and
+  read as one control, by the name of its color. The marigold ring marks the
+  one that is chosen, and a check in the store's own "on" color says so
+  without relying on the ring alone.
 */
 export default function StoreColorSwatches({
   color,
@@ -42,29 +41,27 @@ export default function StoreColorSwatches({
               type="radio"
               name={"store-color-" + idPrefix}
               id={idPrefix + "-" + swatch.id}
+              aria-label={labels[swatch.id]}
               checked={color === swatch.color}
               onChange={() => onChange(swatch.color)}
-              className={radio}
+              className="peer absolute inset-0 z-1 size-full cursor-pointer opacity-0"
             />
-            <label
-              htmlFor={idPrefix + "-" + swatch.id}
-              className="relative flex size-11 cursor-pointer items-center justify-center rounded-full peer-checked:shadow-[0_0_0_3px_var(--canvas-white),0_0_0_5px_var(--marigold)] peer-focus-visible:outline-3 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-awning-cobalt"
+            <span
+              aria-hidden="true"
+              className="relative flex size-11 items-center justify-center rounded-full peer-checked:shadow-[0_0_0_3px_var(--canvas-white),0_0_0_5px_var(--marigold)] peer-focus-visible:outline-3 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-awning-cobalt"
             >
               <span
-                aria-hidden="true"
                 style={{ backgroundColor: swatch.color }}
                 className="size-9 rounded-full shadow-[inset_0_0_0_2px_rgb(255_255_255/0.15)]"
               />
               {color === swatch.color && (
                 <Check
-                  aria-hidden="true"
                   strokeWidth={3.5}
                   className="pointer-events-none absolute inset-0 m-auto size-4"
                   style={{ color: storeColors(swatch.color).on_color }}
                 />
               )}
-              <span className="sr-only">{labels[swatch.id]}</span>
-            </label>
+            </span>
           </span>
         ))}
       </div>
