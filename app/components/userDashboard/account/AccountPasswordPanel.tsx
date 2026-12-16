@@ -42,10 +42,13 @@ export default function AccountPasswordPanel({ password, demo }: AccountPassword
 
   return (
     <AccountPanel headingId="account-password-heading" tone="white">
-      <AccountPanelHeading id="account-password-heading" icon={KeyRound}>
-        {t.password.title}
-      </AccountPanelHeading>
-      <form noValidate onSubmit={password.submit} className="flex flex-col gap-5">
+      <div className="flex flex-col gap-2">
+        <AccountPanelHeading id="account-password-heading" icon={KeyRound}>
+          {t.password.title}
+        </AccountPanelHeading>
+        <p className="m-0 text-[0.95rem] text-dusk-ink">{t.password.devicesHint}</p>
+      </div>
+      <form noValidate onSubmit={password.submit} className="flex flex-1 flex-col gap-5">
         <PasswordField
           id="account-current-password"
           label={t.password.current}
@@ -69,7 +72,7 @@ export default function AccountPasswordPanel({ password, demo }: AccountPassword
             </p>
           )}
         </div>
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+        <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-2">
           <PillButton
             type="submit"
             variant="line"

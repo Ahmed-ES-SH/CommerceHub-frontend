@@ -38,7 +38,7 @@ export default function AccountDetailsPanel({ details, demo }: AccountDetailsPan
       <AccountPanelHeading id="account-details-heading" icon={User}>
         {t.details.title}
       </AccountPanelHeading>
-      <form noValidate onSubmit={details.submit} className="flex flex-col gap-5">
+      <form noValidate onSubmit={details.submit} className="flex flex-1 flex-col gap-5">
         <TextField
           id="account-name"
           label={t.details.name}
@@ -70,7 +70,7 @@ export default function AccountDetailsPanel({ details, demo }: AccountDetailsPan
             </p>
           )}
         </div>
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2">
           <PillButton
             type="submit"
             variant="accent"
