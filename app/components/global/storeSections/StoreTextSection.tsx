@@ -24,7 +24,7 @@ export default function StoreTextSection({ store, sectionId, data, pageData }: S
   return (
     <section
       aria-labelledby={hasHeading ? headingId : undefined}
-      className="pt-28 first:pt-16 max-sm:pt-21 max-sm:first:pt-12"
+      className="pt-section"
     >
       <div className="site-wrap" style={storeThemeStyle(store.theme)}>
         {photo ? (

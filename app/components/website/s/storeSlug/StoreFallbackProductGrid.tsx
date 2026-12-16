@@ -36,7 +36,7 @@ export default async function StoreFallbackProductGrid({
 
   const headingId = "store-products-fallback-heading";
   return (
-    <section aria-labelledby={headingId} data-store-products-grid className="pt-28 max-sm:pt-21">
+    <section aria-labelledby={headingId} data-store-products-grid className="pt-section">
       <div className="site-wrap" style={storeThemeStyle(store.theme)}>
         <StoreSectionHead
           store={store}

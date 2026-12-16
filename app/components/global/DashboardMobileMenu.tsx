@@ -60,6 +60,8 @@ export default function DashboardMobileMenu({
         <Dialog.Overlay className="fixed inset-0 z-50 bg-night-ink/40" />
         <Dialog.Content
           onClick={closeOnLink}
+          // The title and the named <nav> say it all; a description would repeat them.
+          aria-describedby={undefined}
           className="focus-on-dark fixed inset-y-0 start-0 z-50 flex w-[min(20rem,88vw)] flex-col gap-5 overflow-y-auto bg-night-ink p-4 text-ink-light"
         >
           <div className="flex items-center justify-between gap-3">
@@ -76,7 +78,6 @@ export default function DashboardMobileMenu({
               </button>
             </Dialog.Close>
           </div>
-          <Dialog.Description className="sr-only">{labels.nav}</Dialog.Description>
           <DashboardNavList items={items} label={labels.nav} />
           {extra}
         </Dialog.Content>

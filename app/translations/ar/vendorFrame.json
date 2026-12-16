@@ -12,12 +12,14 @@
     "orders": "الطلبات",
     "balance": "الرصيد",
     "landingPage": "صفحة المتجر",
+    "theme": "مظهر المتجر",
     "coupons": "قسائم الخصم",
     "subscribers": "المشتركون",
     "settings": "إعدادات المتجر"
   },
   "topBar": {
-    "viewStore": "اعرض المتجر"
+    "viewStore": "اعرض المتجر",
+    "demoStore": "متجر تجريبي"
   },
   "banners": {
     "reasonLabel": "السبب:",

@@ -1,9 +1,26 @@
+"use client";
+
 import type { ReactNode } from "react";
 import PillButton from "@/app/components/global/PillButton";
+import { useTranslation } from "@/app/hooks/global/useTranslations";
+import { cn } from "@/app/lib/global/utils";
+
+/*
+  Where the form stands against what is saved. "unchanged" is a form nobody
+  touched yet; "saved" only follows a save, so it never claims one too early.
+*/
+export type SaveBarState = "unchanged" | "unsaved" | "saved";
+
+/*
+  `state` shows the shared words. `status` is for what those can't say, such
+  as a failed save, and it wins while there is one.
+*/
+type SaveBarStatus =
+  | { state: SaveBarState; status?: ReactNode }
+  | { state?: undefined; status: ReactNode };
 
 /** Sits inside its form: the save button submits it, so Enter saves too. */
-type SaveBarProps = {
-  status: ReactNode;
+type SaveBarProps = SaveBarStatus & {
   saveLabel: string;
   discardLabel: string;
   onDiscard: () => void;
@@ -12,7 +29,15 @@ type SaveBarProps = {
   saveDisabled?: boolean;
 };
 
+/*
+  One row at every width. Phones have little room, so there the bar runs to
+  the screen's edges over the frame's 24px gutter, and a long "Discard" breaks
+  into two lines. A sentence keeps to two lines beside the buttons and is cut
+  after that, on screen only; anything else, such as an error with its icon,
+  gets its own row so it can be read whole.
+*/
 export default function SaveBar({
+  state,
   status,
   saveLabel,
   discardLabel,
@@ -21,31 +46,38 @@ export default function SaveBar({
   busyLabel,
   saveDisabled = false,
 }: SaveBarProps) {
+  const t = useTranslation("common.saveBar");
+  const message = status || (state && t[state]);
+
   return (
-    <div className="sticky bottom-0 z-10 flex flex-wrap items-center justify-between gap-3 border-t border-dusk-ink bg-canvas-white p-3 sm:px-5">
-      <p className="m-0 min-h-11 flex-1 content-center text-sm" role="status" aria-live="polite">
-        {status}
-      </p>
-      <div className="flex w-full gap-3 sm:w-auto">
-        <PillButton
-          type="button"
-          onClick={onDiscard}
-          disabled={busy}
-          variant="line"
-          className="min-h-11 flex-1 sm:flex-none"
-        >
-          {discardLabel}
-        </PillButton>
-        <PillButton
-          type="submit"
-          disabled={busy || saveDisabled}
-          aria-busy={busy || undefined}
-          variant="accent"
-          className="min-h-11 flex-1 sm:flex-none"
-        >
-          {busy ? busyLabel ?? saveLabel : saveLabel}
-        </PillButton>
+    <div className="sticky bottom-0 z-10 flex min-h-16 flex-wrap items-center justify-end gap-x-2 border-t border-dusk-ink bg-canvas-white px-3 py-2 max-sm:-mx-6 sm:gap-x-3 sm:px-5">
+      <div
+        role="status"
+        className={cn(
+          "min-w-0 flex-1 text-sm leading-tight",
+          typeof message !== "string" && "max-sm:basis-full max-sm:py-1",
+        )}
+      >
+        {typeof message === "string" ? <p className="line-clamp-2">{message}</p> : message}
       </div>
+      <PillButton
+        type="button"
+        onClick={onDiscard}
+        disabled={busy}
+        variant="quiet"
+        className="h-11 max-sm:max-w-24 max-sm:leading-tight max-sm:whitespace-normal"
+      >
+        {discardLabel}
+      </PillButton>
+      <PillButton
+        type="submit"
+        disabled={busy || saveDisabled}
+        aria-busy={busy || undefined}
+        variant="accent"
+        className="max-sm:h-11 max-sm:px-4"
+      >
+        {busy ? busyLabel ?? saveLabel : saveLabel}
+      </PillButton>
     </div>
   );
 }

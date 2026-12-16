@@ -15,18 +15,18 @@ export type SectionHeadProps = {
 /*
   A section's heading row (DESIGN.md, Layout): the headline and a one-line
   Dusk Ink description at the start, an optional cobalt link and button at the end,
-  32px above the content.
+  24px above the content (20px below 560px).
 */
 export default function SectionHead({ id, title, level = 2, lede, link, action }: SectionHeadProps) {
   const Heading = level === 1 ? "h1" : "h2";
 
   return (
-    <div className="mb-8 flex flex-wrap items-end justify-between gap-6">
+    <div className="mb-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-3 max-sm:mb-5">
       <div className="min-w-0">
         <Heading id={id} className="text-headline max-w-[18ch] wrap-anywhere">
           {title}
         </Heading>
-        {lede && <p className="mt-2.5 max-w-[54ch] text-dusk-ink">{lede}</p>}
+        {lede && <p className="mt-2 max-w-[54ch] text-dusk-ink">{lede}</p>}
       </div>
       {(link || action) && (
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2">

@@ -34,15 +34,14 @@ export default function LandingPagePreviewSections({
   const countLabel = formatPlural(products, store.product_count, locale);
 
   return (
-    <div className="min-h-full pb-28 max-sm:pb-21" style={storeThemeStyle(store.theme)}>
+    <div className="min-h-full pb-section" style={storeThemeStyle(store.theme)}>
       <div className="site-wrap pt-16 max-sm:pt-12">
         <StoreNameBand store={store} countLabel={countLabel} />
       </div>
-      {sections.map((section, index) => (
+      {sections.map((section) => (
         <LandingPagePreviewSection
           key={section.id}
           section={section}
-          index={index}
           store={store}
           locale={locale}
           pageData={pageData}

@@ -19,22 +19,24 @@ export default function LocalTime({ iso, locale, kind, className }: Props) {
   return <time dateTime={iso} dir="auto" className={`tnum ${className ?? ""}`}>{label}</time>;
 }
 
+/*
+  The parts are named one by one: with dateStyle "medium", Arabic prints the
+  month as a number (12/12/2026).
+*/
+const dateParts: Intl.DateTimeFormatOptions = { day: "numeric", month: "short", year: "numeric" };
+const timeParts: Intl.DateTimeFormatOptions = { hour: "numeric", minute: "2-digit" };
+
+const kindParts: Record<Kind, Intl.DateTimeFormatOptions> = {
+  time: timeParts,
+  day: { day: "numeric", month: "short" },
+  date: dateParts,
+  dateTime: { ...dateParts, ...timeParts },
+};
+
 function format(iso: string, locale: Locale, kind: Kind, timeZone?: string): string {
-  const options: Intl.DateTimeFormatOptions = {
+  return new Intl.DateTimeFormat(locale, {
+    ...kindParts[kind],
     numberingSystem: "latn",
-    ...(timeZone ? { timeZone } : {}),
-  };
-  if (kind === "dateTime") {
-    options.dateStyle = "medium";
-    options.timeStyle = "short";
-  } else if (kind === "time") {
-    options.hour = "numeric";
-    options.minute = "2-digit";
-  } else if (kind === "day") {
-    options.month = "short";
-    options.day = "numeric";
-  } else {
-    options.dateStyle = "medium";
-  }
-  return new Intl.DateTimeFormat(locale, options).format(new Date(iso));
+    timeZone,
+  }).format(new Date(iso));
 }

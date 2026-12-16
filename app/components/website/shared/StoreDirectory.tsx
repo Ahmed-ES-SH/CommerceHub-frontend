@@ -3,7 +3,6 @@ import SectionHead, { type SectionHeadProps } from "@/app/components/website/sha
 import StoreDirectoryRow from "@/app/components/website/shared/StoreDirectoryRow";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
 import type { Locale } from "@/app/lib/global/locales";
-import { cn } from "@/app/lib/global/utils";
 import { routes } from "@/app/lib/global/routes";
 import type { StoreCard } from "@/app/lib/global/catalogTypes";
 
@@ -18,6 +17,7 @@ type StoreDirectoryProps = {
   empty?: ReactNode;
   /** After the rows: pagination. */
   children?: ReactNode;
+  /** The space around the section. */
   className?: string;
 };
 
@@ -34,7 +34,7 @@ export default function StoreDirectory({
   filter,
   empty,
   children,
-  className,
+  className = "pt-section",
 }: StoreDirectoryProps) {
   const t = getTranslations(locale, "directory").home;
   const head = heading ?? {
@@ -44,7 +44,7 @@ export default function StoreDirectory({
   };
 
   return (
-    <section id="stores" aria-labelledby="stores-heading" className={cn("pt-28 max-sm:pt-21", className)}>
+    <section id="stores" aria-labelledby="stores-heading" className={className}>
       <div className="site-wrap">
         <SectionHead id="stores-heading" {...head} />
         {filter}

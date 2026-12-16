@@ -19,7 +19,7 @@ export default function AdminTopBarActions({ locale }: { locale: Locale }) {
         </Link>
         <LanguageSwitcher />
       </div>
-      <AccountMenu />
+      <AccountMenu compact />
     </>
   );
 }

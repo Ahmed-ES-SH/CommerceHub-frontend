@@ -15,6 +15,8 @@ type ProductCardProps = {
   /** Links the product name, e.g. to the product page. */
   href?: string;
   headingLevel?: "h2" | "h3";
+  /** False on a page of one store, where every card would repeat its name. */
+  showStoreTag?: boolean;
   className?: string;
 };
 
@@ -34,6 +36,7 @@ export default function ProductCard({
   locale,
   href = routes.product(locale, product.store.slug, product.slug),
   headingLevel: Heading = "h3",
+  showStoreTag = true,
   className,
 }: ProductCardProps) {
   return (
@@ -43,7 +46,7 @@ export default function ProductCard({
         <div className="relative min-h-0 flex-1">
           <ProductPhoto product={product} size={CARD_PHOTO_SIZE} />
         </div>
-        <ProductStoreTag store={product.store} locale={locale} />
+        {showStoreTag && <ProductStoreTag store={product.store} locale={locale} />}
       </div>
       <Heading className="mt-3.5 mb-0.5 text-[1.05rem] leading-[1.3] font-semibold">
         {href ? (

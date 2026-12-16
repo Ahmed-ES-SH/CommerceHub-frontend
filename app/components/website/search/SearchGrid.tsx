@@ -30,7 +30,7 @@ export default function SearchGrid({ locale, term, products, meta }: SearchGridP
       : "";
 
   return (
-    <section id="results" aria-labelledby="results-heading" className="scroll-mt-20 pt-28 pb-28 max-sm:pt-21 max-sm:pb-21">
+    <section id="results" aria-labelledby="results-heading" className="scroll-mt-20 pt-section pb-section">
       <div className="site-wrap">
         <SectionHead id="results-heading" title={t.title} lede={`${t.lede}${pages}`} />
         <div className="grid grid-cols-4 gap-x-[22px] gap-y-7 max-lg:grid-cols-3 max-md:grid-cols-2 max-sm:gap-x-3.5 max-sm:gap-y-[22px]">

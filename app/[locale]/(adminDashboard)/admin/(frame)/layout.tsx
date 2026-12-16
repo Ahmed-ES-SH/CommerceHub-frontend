@@ -1,5 +1,7 @@
 import { notFound } from "next/navigation";
+import CartProvider from "@/app/components/global/CartProvider";
 import DashboardFrame, { type DashboardFrameProps } from "@/app/components/global/DashboardFrame";
+import DashboardRoleTag from "@/app/components/global/DashboardRoleTag";
 import ToastProvider from "@/app/components/global/ToastProvider";
 import TranslationsProvider from "@/app/components/global/TranslationsProvider";
 import AdminDemoStrip from "@/app/components/adminDashboard/shared/AdminDemoStrip";
@@ -35,7 +37,7 @@ function adminFrameProps(locale: Locale, model: AdminFrameModel): Omit<Dashboard
     strip: <AdminDemoStrip />,
     menuCount: counts.alerts_open > 0 ? counts.alerts_open : undefined,
     menuCountLabel: formatMessage(t.menuAlertsOpen, { count: counts.alerts_open }),
-    brand: <span className="font-heading text-xl font-bold">{t.admin}</span>,
+    brand: <DashboardRoleTag demoLabel={t.demoAdmin} roleLabel={t.admin} />,
     actions: <AdminTopBarActions locale={locale} />,
     panelExtra: <AdminPanelActions locale={locale} />,
   };
@@ -49,11 +51,14 @@ export default async function AdminFrameLayout({ children, params }: LayoutProps
 
   return (
     <TranslationsProvider messages={pickMessages(locale, namespaces)}>
-      <ToastProvider>
-        <DashboardFrame {...adminFrameProps(locale, model)}>
-          {children}
-        </DashboardFrame>
-      </ToastProvider>
+      {/* The account menu of a signed-in person empties the cart on sign-out. */}
+      <CartProvider>
+        <ToastProvider>
+          <DashboardFrame {...adminFrameProps(locale, model)}>
+            {children}
+          </DashboardFrame>
+        </ToastProvider>
+      </CartProvider>
     </TranslationsProvider>
   );
 }

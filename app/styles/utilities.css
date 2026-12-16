@@ -43,26 +43,37 @@
 
 /* The awning: stripes plus the 30px scalloped edge that unrolls once. */
 @utility awning {
+  --scallop: 30px;
   position: relative;
   color: var(--canvas-white);
-  background: repeating-linear-gradient(
-    90deg,
-    var(--awning-cobalt) 0 64px,
-    var(--awning-stripe) 64px 128px
-  );
+  background: var(--awning-stripes);
   &::after {
     content: "";
     position: absolute;
     left: 0;
     right: 0;
-    bottom: -30px;
-    height: 30px;
+    top: 100%;
+    height: var(--scallop);
     pointer-events: none;
     background:
-      radial-gradient(circle at 32px 0, var(--awning-cobalt) 31px, transparent 32px) 0 0 / 128px 30px repeat-x,
-      radial-gradient(circle at 96px 0, var(--awning-stripe) 31px, transparent 32px) 0 0 / 128px 30px repeat-x;
+      radial-gradient(ellipse 32px calc(var(--scallop) * 32 / 30) at 32px 0, var(--awning-cobalt) 31px, transparent 32px) 0 0 / 128px 100% repeat-x,
+      radial-gradient(ellipse 32px calc(var(--scallop) * 32 / 30) at 96px 0, var(--awning-stripe) 31px, transparent 32px) 0 0 / 128px 100% repeat-x;
     transform-origin: top;
     animation: awning-unroll 600ms var(--ease-spring) both 100ms;
+  }
+}
+
+/*
+  The awning of inner pages (cart, checkout, account, orders): the same
+  stripes with 20px scallops and its own block padding, for a one-line
+  text-tool-title. Use it instead of awning, with focus-on-dark.
+*/
+@utility awning-compact {
+  @apply awning;
+  --scallop: 20px;
+  padding-block: 24px 18px;
+  @media (max-width: 559.98px) {
+    padding-block: 20px 14px;
   }
 }
 
@@ -80,11 +91,7 @@
 @utility awning-edge {
   position: relative;
   height: 4px;
-  background: repeating-linear-gradient(
-    90deg,
-    var(--awning-cobalt) 0 64px,
-    var(--awning-stripe) 64px 128px
-  );
+  background: var(--awning-stripes);
   &::after {
     content: "";
     position: absolute;
@@ -158,6 +165,21 @@
   &:lang(ar) {
     font-size: clamp(2.1rem, 4.1vw, 3.4rem);
     line-height: 1.25;
+    letter-spacing: 0;
+  }
+}
+
+/* Page titles on work screens: dashboards, account, cart and checkout (DESIGN.md, Hierarchy). */
+@utility text-tool-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.6rem, 2.4vw, 2.2rem);
+  font-weight: 850;
+  font-stretch: 118%;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  &:lang(ar) {
+    font-size: clamp(1.5rem, 2.25vw, 2.05rem);
+    line-height: 1.3;
     letter-spacing: 0;
   }
 }

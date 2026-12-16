@@ -37,7 +37,7 @@ export default function StoreFaqSection({ store, sectionId, data, pageData }: St
     <section
       aria-labelledby={hasHeading ? headingId : undefined}
       aria-label={hasHeading ? undefined : t.label}
-      className="pt-28 first:pt-16 max-sm:pt-21 max-sm:first:pt-12"
+      className="pt-section"
     >
       <div className="site-wrap" style={storeThemeStyle(store.theme)}>
         <div className={cn("grid gap-6", showPanel && !stacked && "lg:grid-cols-[1fr_2fr]")}>

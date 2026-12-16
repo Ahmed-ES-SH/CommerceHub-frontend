@@ -22,7 +22,7 @@ export default function VendorTopBarActions({
         <VendorViewStoreLink locale={locale} store={store} />
         <LanguageSwitcher />
       </div>
-      <AccountMenu />
+      <AccountMenu compact />
     </>
   );
 }

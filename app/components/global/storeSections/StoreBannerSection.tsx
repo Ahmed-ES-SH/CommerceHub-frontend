@@ -37,7 +37,7 @@ export default function StoreBannerSection({ store, locale, sectionId, data }: S
   const bag = store.theme.bag;
 
   return (
-    <section aria-labelledby={headingId} className="pt-28 first:pt-16 max-sm:pt-21 max-sm:first:pt-12">
+    <section aria-labelledby={headingId} className="pt-section">
       <div className="site-wrap" style={storeThemeStyle(store.theme)}>
         <div className="grid overflow-hidden rounded-xl bg-store text-store-on lg:grid-cols-[3fr_1fr]">
           <div className="flex min-w-0 flex-col items-start justify-between gap-6 p-9 max-sm:p-6">

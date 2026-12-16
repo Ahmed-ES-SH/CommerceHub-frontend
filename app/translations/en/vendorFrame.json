@@ -11,13 +11,15 @@
     "products": "Products",
     "orders": "Orders",
     "balance": "Balance",
-    "landingPage": "Landing page",
+    "landingPage": "Store page",
+    "theme": "Store theme",
     "coupons": "Coupons",
     "subscribers": "Subscribers",
     "settings": "Store settings"
   },
   "topBar": {
-    "viewStore": "View store"
+    "viewStore": "View store",
+    "demoStore": "Demo store"
   },
   "banners": {
     "reasonLabel": "Reason:",

@@ -47,7 +47,7 @@ export default function StoreCategoriesGridSection({
   return (
     <section
       aria-labelledby={data.heading === null ? undefined : headingId}
-      className="pt-28 first:pt-16 max-sm:pt-21 max-sm:first:pt-12"
+      className="pt-section"
     >
       <div className="site-wrap" style={storeThemeStyle(store.theme)}>
         {data.heading !== null && (

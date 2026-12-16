@@ -57,6 +57,15 @@
     "errorSummary": "Fix the following before continuing:",
     "currency": "USD"
   },
+  "sort": {
+    "asc": "Sort ascending",
+    "desc": "Sort descending"
+  },
+  "saveBar": {
+    "unchanged": "No changes yet",
+    "unsaved": "Unsaved changes",
+    "saved": "All changes saved"
+  },
   "unsaved": {
     "title": "Leave without saving?",
     "description": "You have unsaved changes. If you leave now, they will be lost.",

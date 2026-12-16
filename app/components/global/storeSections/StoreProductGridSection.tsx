@@ -37,7 +37,7 @@ export default function StoreProductGridSection({
     <section
       aria-labelledby={headingId}
       data-store-products-grid
-      className="pt-28 first:pt-16 max-sm:pt-21 max-sm:first:pt-12"
+      className="pt-section"
     >
       <div className="site-wrap" style={storeThemeStyle(store.theme)}>
         <StoreSectionHead store={store} id={headingId} heading={data.heading} lede={data.lede} focusable />
