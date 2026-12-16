@@ -44,7 +44,7 @@ export default function SearchState({ locale, query, term }: SearchStateProps) {
   else copy = t.idle;
 
   return (
-    <section id="results" aria-labelledby="results-heading" className="scroll-mt-20 pt-16 pb-28 max-sm:pt-12 max-sm:pb-21">
+    <section id="results" aria-labelledby="results-heading" className="scroll-mt-20 pt-16 pb-section max-sm:pt-12">
       <div className="site-wrap">
         <EmptyPanel
           titleId="results-heading"

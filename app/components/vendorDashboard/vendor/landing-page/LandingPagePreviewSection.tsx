@@ -24,7 +24,6 @@ import { cn } from "@/app/lib/global/utils";
 */
 export default function LandingPagePreviewSection({
   section,
-  index,
   store,
   locale,
   pageData,
@@ -32,7 +31,6 @@ export default function LandingPagePreviewSection({
   onSelect,
 }: {
   section: DraftSection;
-  index: number;
   store: StoreCard;
   locale: Locale;
   pageData: StorePageData;
@@ -68,9 +66,6 @@ export default function LandingPagePreviewSection({
       id={`preview-${section.id}`}
       className={cn(
         "relative",
-        // Every section is a first child inside its wrapper, so the wrappers
-        // after the first restore the normal space between sections.
-        index > 0 && "[&>div>section]:pt-28! max-sm:[&>div>section]:pt-21!",
         selected && "outline-3 outline-awning-cobalt",
       )}
     >

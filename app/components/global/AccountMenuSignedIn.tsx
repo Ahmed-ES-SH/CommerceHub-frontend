@@ -14,16 +14,17 @@ import { useLocale } from "@/app/hooks/global/useLocale";
 import { useMockScenario } from "@/app/hooks/global/useMockScenario";
 import { useToast } from "@/app/hooks/global/useToast";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
-import { accountTriggerClass } from "@/app/lib/global/accountMenu";
+import { accountIconTriggerClass, accountTriggerClass } from "@/app/lib/global/accountMenu";
 import { localeDirection } from "@/app/lib/global/locales";
 import type { Me } from "@/app/lib/global/mockSession";
 import { routes } from "@/app/lib/global/routes";
+import { cn } from "@/app/lib/global/utils";
 
 /*
   The account menu of the header (build notes 16): the person, the rows that
   person may open, and the way out.
 */
-export default function AccountMenuSignedIn({ me }: { me: Me }) {
+export default function AccountMenuSignedIn({ me, compact }: { me: Me; compact: boolean }) {
   const locale = useLocale();
   const pathname = usePathname();
   const router = useRouter();
@@ -80,15 +81,19 @@ export default function AccountMenuSignedIn({ me }: { me: Me }) {
       dir={localeDirection(locale)}
       open={open}
       onOpenChange={handleOpenChange}
-      triggerClassName={accountTriggerClass + " inline-flex"}
+      triggerClassName={cn(accountTriggerClass, "inline-flex", compact && accountIconTriggerClass)}
       trigger={
         <>
           <User className="size-5 flex-none" aria-hidden="true" />
-          <span className="max-sm:sr-only">{t.account}</span>
-          <ChevronDown
-            className="size-5 flex-none max-sm:hidden group-data-[state=open]/trigger:rotate-180"
-            aria-hidden="true"
-          />
+          {!compact && (
+            <>
+              <span className="max-sm:sr-only">{t.account}</span>
+              <ChevronDown
+                className="size-5 flex-none max-sm:hidden group-data-[state=open]/trigger:rotate-180"
+                aria-hidden="true"
+              />
+            </>
+          )}
         </>
       }
       header={<AccountMenuIdentity me={me} />}

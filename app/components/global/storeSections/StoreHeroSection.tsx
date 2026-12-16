@@ -24,7 +24,7 @@ export default function StoreHeroSection({ store, locale, sectionId, data, pageD
   const photo = picked ?? store.hero_image;
 
   return (
-    <section aria-labelledby={headingId} className="pt-28 first:pt-16 max-sm:pt-21 max-sm:first:pt-12">
+    <section aria-labelledby={headingId} className="pt-section">
       <div className="site-wrap" style={storeThemeStyle(store.theme)}>
         <div className="relative aspect-[12/5] overflow-hidden rounded-xl border-t-[10px] border-store bg-store-tint max-md:aspect-[4/3]">
           <Image

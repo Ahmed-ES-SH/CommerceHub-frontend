@@ -91,7 +91,7 @@ export default async function StoresListing({ locale, searchParams }: StoresList
       heading={{ level: 1, title: t.page.title, lede: t.page.lede }}
       filter={<StoresFilter locale={locale} categories={categories} selected={slug} status={status} />}
       empty={<StoresEmpty locale={locale} category={category} />}
-      className="pt-14 pb-28 max-sm:pt-10 max-sm:pb-21"
+      className="pt-14 pb-section max-sm:pt-10"
     >
       <StoresPagination locale={locale} category={slug} page={listing.page} lastPage={listing.lastPage} />
     </StoreDirectory>

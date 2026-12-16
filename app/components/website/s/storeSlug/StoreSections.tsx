@@ -55,7 +55,7 @@ export default async function StoreSections({ store, locale, sections, searchPar
   }
 
   return (
-    <div className="pb-28 max-sm:pb-21">
+    <div className="pb-section">
       {published.map((section) =>
         storeSectionRegistry[section.type].render(
           section.props,

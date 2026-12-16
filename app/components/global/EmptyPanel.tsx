@@ -9,8 +9,8 @@ type EmptyPanelProps = {
 
 export default function EmptyPanel({ title, body, action, titleId }: EmptyPanelProps) {
   return (
-    <div className="rounded-xl border-2 border-dashed border-kerb-line p-9 max-sm:p-6">
-      <h2 id={titleId} className="mb-1.5 text-[1.25rem] font-bold">
+    <div className="rounded-xl border-2 border-dashed border-kerb-line p-7 max-sm:p-5">
+      <h2 id={titleId} className="mb-1 text-[1.25rem] font-bold">
         {title}
       </h2>
       <p className="text-dusk-ink">{body}</p>

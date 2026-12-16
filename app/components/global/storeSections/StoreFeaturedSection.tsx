@@ -34,7 +34,7 @@ export default function StoreFeaturedSection({
 
   const headingId = `${sectionId}-heading`;
   return (
-    <section aria-labelledby={headingId} className="pt-28 first:pt-16 max-sm:pt-21 max-sm:first:pt-12">
+    <section aria-labelledby={headingId} className="pt-section">
       <div className="site-wrap" style={storeThemeStyle(store.theme)}>
         <StoreSectionHead store={store} id={headingId} heading={data.heading} lede={data.lede} />
         <div className="overflow-x-auto overscroll-x-contain max-md:-mx-7 max-md:px-7 max-sm:-mx-[18px] max-sm:px-[18px]">

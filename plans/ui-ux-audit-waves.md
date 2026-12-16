@@ -1,7 +1,7 @@
 # Plan: fix the UI/UX audit in waves
 
 - **Source:** `audits/UI-UX/` (42 page files and `README.md`), written 2026-12-15 and 2026-12-16
-- **Status:** waiting for the owner's permission to start. No code has changed.
+- **Status:** started 2026-12-16 on the branch `fix/ui-ux-audit`. The owner's decisions are written into the table below.
 - **Written:** 2026-12-16
 
 ## How it runs
@@ -19,13 +19,13 @@
 
 ## Decisions for you
 
-Saying "start" accepts the defaults.
+Decided by the owner on 2026-12-16.
 
-| # | Question | Default |
+| # | Question | Decision |
 |---|---|---|
 | 1 | Commits | Work on a new branch, `fix/ui-ux-audit`, with one commit per wave after my review. No push and no PR until you ask |
 | 2 | Is the new store photo required? | No. The forms ask for it clearly but don't block. This matches your decision on product photos. The backend must accept the new field later |
-| 3 | Screenshots | You keep `npm run dev` running, and the agents take screenshots in `/en` and `/ar`. If you say no, they work from code only and you check the pages yourself |
+| 3 | Screenshots | You keep `npm run dev` running. Agents open and take screenshots of the **English pages (`/en`) only**, never `/ar`. This replaces the "`/en` and `/ar`" checks here and in `AGENTS.md`. Arabic must still be complete in the code: every text in both translation files, in natural Arabic, and the audit's Arabic fixes are still made. They are checked by `npm run check:translations` and by reading the code |
 | 4 | New features the audit asks for | Left out. See "Left out" below |
 
 ## What I found when checking the audit against the code
@@ -98,6 +98,16 @@ Everything later depends on this wave, so it gets the strictest review.
 - **`SaveBar`:** one row on phones, with clear saved and unsaved wording.
 - **`LocalTime`:** the Arabic date fix.
 - **Broken pills:** "Back to products" and "Copy link" show the icon on top of the text. Look in `PillLink` and `PillButton` first, since both share that style.
+
+**Found in wave 1, for later waves**
+
+- `cn()` drops `text-tool-title`, `text-headline` and `text-display` when a text color is in the same call. Use them in a plain `className`. A general fix costs 5.8 KB gzipped in the browser, so it was not made.
+- `cn()` doesn't merge `pt-section` or `pb-section` with other padding classes. Never pass both.
+- `ListSearchField` must sit outside anything keyed by the address, or it loses the focus on every search. `VendorProductsPanel` has such a key (7A).
+- `SaveBar` must sit directly in the page column. Forms pass `state` ("unchanged", "unsaved", "saved") for the shared words.
+- One-off spacing that should follow the new rhythm: `CreateStoreScreen` (2B); Forgot password, Set a new password and Verify email (4B); Create account (5B).
+- "Landing page" must become "Store page" in `storeTheme.json` (2B) and `landingPage.json` (8A), to match the side nav.
+- Left out: a search across the whole admin dashboard (admin shell S7). It's a new feature.
 
 ### Wave 2: store photos
 
@@ -300,14 +310,14 @@ Tell me if you want any of these. I'd plan them separately.
 2. I read the diff and compare it with each finding ID.
 3. I run `clean-code-guard` on the code and `test-guard` on any tests.
 4. Problems go back to the same agent. After two failed reviews, an OpenCode job moves to an Opus subagent. If an Opus job fails twice, I stop and ask you.
-5. You get a short report with the pages to open in `/en` and `/ar`.
+5. You get a short report with the `/en` pages to open.
 6. I update the progress table.
 
 ## Progress
 
 | Wave | A | B | Reviewed |
 |---|---|---|---|
-| 1 | Not started | Not started | |
+| 1 | Done | Done | 2026-12-16, passed. Admin shell S7 left out |
 | 2 | Not started | Not started | |
 | 3 | Not started | Not started | |
 | 4 | Not started | Not started | |

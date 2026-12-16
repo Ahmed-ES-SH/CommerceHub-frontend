@@ -13,7 +13,7 @@ export default function HomeStudio({ locale }: { locale: Locale }) {
   const t = getTranslations(locale, "home").studio;
 
   return (
-    <section id="studio" aria-labelledby="studio-heading" className="focus-on-dark mt-[120px] bg-night-ink text-canvas-white max-sm:mt-[90px]">
+    <section id="studio" aria-labelledby="studio-heading" className="focus-on-dark mt-section bg-night-ink text-canvas-white">
       <div className="site-wrap grid grid-cols-2 items-center gap-14 py-[84px] max-md:grid-cols-1 max-sm:gap-10 max-sm:py-16">
         <div>
           <h2 id="studio-heading" className="text-headline-lg mb-4">

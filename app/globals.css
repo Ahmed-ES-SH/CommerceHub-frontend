@@ -101,6 +101,7 @@
 
   /* layout: 1240px column; breakpoints 560 / 820 / 1080 (mobile first) */
   --container-street: 1240px;
+  --spacing-section: var(--section);
   --breakpoint-sm: 35rem;
   --breakpoint-md: 51.25rem;
   --breakpoint-lg: 67.5rem;
@@ -130,6 +131,19 @@
   /* DESIGN.md, Shapes: the twist bag handle; Depth devices: the studio kerb */
   --kraft: #c99b67;
   --kerb-deep: #0f0e26;
+
+  /* the awning's stripes, shared by its three forms (utilities.css) */
+  --awning-stripes: repeating-linear-gradient(
+    90deg,
+    var(--awning-cobalt) 0 64px,
+    var(--awning-stripe) 64px 128px
+  );
+
+  /* space above each page section: pt-section, pb-section (DESIGN.md, Layout) */
+  --section: 64px;
+  @media (max-width: 559.98px) {
+    --section: 48px;
+  }
 
   /* shadcn semantic mapping */
   --background: var(--pavement);

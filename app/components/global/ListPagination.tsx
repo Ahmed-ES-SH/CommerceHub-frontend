@@ -23,9 +23,30 @@ type ListPaginationProps = {
   last: number;
   hrefFor: (page: number) => string;
   labels: NumberedLabels | CompactLabels;
+  /** Replaces the space above, which fits a page of cards: "mt-0" in a dashboard list. */
+  className?: string;
 };
 
-function renderNumberedPagination({ current, last, hrefFor, labels }: ListPaginationProps & { labels: NumberedLabels }) {
+/** Up to this many pages, every number shows. */
+const MAX_PAGES_WITHOUT_GAPS = 7;
+
+/*
+  The numbers that show: the first, the last, the current one and its
+  neighbours. "gap" stands for the pages left out, and never for one alone,
+  because its number takes no more room than the gap.
+*/
+function pagesToShow(current: number, last: number): (number | "gap")[] {
+  const all = Array.from({ length: last }, (_, index) => index + 1);
+  if (last <= MAX_PAGES_WITHOUT_GAPS) return all;
+
+  const isKept = (page: number) => page === 1 || page === last || Math.abs(page - current) <= 1;
+  return all.flatMap((page): (number | "gap")[] => {
+    if (isKept(page) || (isKept(page - 1) && isKept(page + 1))) return [page];
+    return isKept(page - 1) ? ["gap"] : [];
+  });
+}
+
+function renderNumberedPagination({ current, last, hrefFor, labels, className }: ListPaginationProps & { labels: NumberedLabels }) {
   const step = (page: number, label: string) =>
     page < 1 || page > last ? (
       <span aria-disabled="true" className={pillButton({ variant: "line" })}>
@@ -38,10 +59,18 @@ function renderNumberedPagination({ current, last, hrefFor, labels }: ListPagina
     );
 
   return (
-    <nav aria-label={labels.label} className="mt-14 flex flex-wrap items-center gap-2.5">
+    <nav aria-label={labels.label} className={cn("mt-14 flex flex-wrap items-center gap-2.5", className)}>
       {step(current - 1, labels.previous)}
       <ol className="tnum flex flex-wrap gap-2">
-        {Array.from({ length: last }, (_, index) => index + 1).map((page) => {
+        {pagesToShow(current, last).map((page, index) => {
+          if (page === "gap") {
+            // Only for the eye: the numbers around it say which pages are left out.
+            return (
+              <li key={`gap-${index}`} aria-hidden="true" className="self-center px-1 text-dusk-ink">
+                …
+              </li>
+            );
+          }
           const pageCopy = labels.pageLabel(page);
           return (
             <li key={page}>
@@ -51,7 +80,7 @@ function renderNumberedPagination({ current, last, hrefFor, labels }: ListPagina
                 aria-label={pageCopy.ariaLabel}
                 className={cn(
                   pillButton({ variant: "line" }),
-                  "min-w-[38px] px-3",
+                  "min-w-[38px] px-3 pointer-coarse:min-w-11",
                   page === current && "bg-night-ink text-canvas-white",
                 )}
               >
@@ -66,9 +95,9 @@ function renderNumberedPagination({ current, last, hrefFor, labels }: ListPagina
   );
 }
 
-function renderCompactPagination({ current, last, hrefFor, labels }: ListPaginationProps & { labels: CompactLabels }) {
+function renderCompactPagination({ current, last, hrefFor, labels, className }: ListPaginationProps & { labels: CompactLabels }) {
   return (
-    <nav aria-label={labels.label} className="mt-8 grid grid-cols-[1fr_auto_1fr] items-center gap-4">
+    <nav aria-label={labels.label} className={cn("mt-8 grid grid-cols-[1fr_auto_1fr] items-center gap-4", className)}>
       <div>
         {current > 1 && (
           <Link href={hrefFor(current - 1)} rel="prev" className={pillButton({ variant: "lineSmall" })}>

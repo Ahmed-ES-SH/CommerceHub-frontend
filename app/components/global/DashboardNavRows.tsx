@@ -6,11 +6,11 @@ import { cn } from "@/app/lib/global/utils";
 
 /*
   Whether a row is the page that is open. A row stays current on the pages
-  under it, so "Products" is current on a product, and on the other pages it
-  names; the dashboard's own page is current only on itself.
+  under it, so "Products" is current on a product; the dashboard's own page
+  is current only on itself.
 */
 function isCurrent(pathname: string, item: DashboardNavItem): boolean {
-  if (pathname === item.href || item.alsoCurrentOn?.includes(pathname)) return true;
+  if (pathname === item.href) return true;
   if (item.exact) return false;
   return pathname.startsWith(`${item.href}/`);
 }

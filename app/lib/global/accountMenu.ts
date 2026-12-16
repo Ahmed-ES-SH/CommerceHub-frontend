@@ -4,6 +4,9 @@ import type { Me, SessionStore } from "@/app/lib/global/mockSession";
 export const accountTriggerClass =
   "group/trigger h-11 items-center gap-1.5 rounded-full border-2 border-night-ink px-4 text-[0.92rem] font-bold text-night-ink transition-colors duration-150 hover:bg-night-ink hover:text-canvas-white max-sm:w-11 max-sm:justify-center max-sm:px-0";
 
+/** Added to accountTriggerClass where the trigger is the person icon alone: a 44px circle. */
+export const accountIconTriggerClass = "w-11 justify-center px-0";
+
 /** The rows of the menu, in the order the build notes give them. */
 export type AccountMenuItem =
   | "myOrders"

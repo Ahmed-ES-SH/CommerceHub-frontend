@@ -25,8 +25,6 @@ export type DashboardNavItem = {
     it. The dashboard's own page uses it.
   */
   exact?: boolean;
-  /** Pages at other addresses that also keep the row current. */
-  alsoCurrentOn?: string[];
 };
 
 /** The words the frame says for itself. */
@@ -67,8 +65,9 @@ export type DashboardFrameProps = {
   the logo in place of the site's header and footer, a Night Ink side
   navigation, and the page's content beside it. It knows
   nothing about vendors; the area gives it the rows, the words and the parts
-  that are its own. The side navigation is hidden on small screens, where the
-  menu button opens the same rows in a panel.
+  that are its own. The side navigation stays in place while a long page
+  scrolls, and scrolls by itself in a short window. It is hidden on small
+  screens, where the menu button opens the same rows in a panel.
 */
 export default function DashboardFrame({
   locale,
@@ -85,16 +84,18 @@ export default function DashboardFrame({
   const common = getTranslations(locale, "common");
 
   return (
-    <div className="flex min-h-full flex-1 flex-col bg-pavement text-night-ink">
-      <header className="sticky top-0 z-40 flex h-16 items-center border-b border-kerb-line bg-canvas-white px-4 text-night-ink">
+    // --frame-top is where the sticky side navigation starts: under the 64px
+    // bar, and under the 44px strip while there is one.
+    <div className="flex min-h-full flex-1 flex-col bg-pavement text-night-ink [--frame-top:4rem] has-[[data-frame-strip]>*]:[--frame-top:calc(4rem+44px)]">
+      <header className="sticky top-0 z-40 flex h-16 items-center border-b border-kerb-line bg-canvas-white px-4 max-sm:px-3 text-night-ink">
         <a
           href="#main"
           className="sr-only rounded-full bg-marigold px-4 py-2 font-bold text-night-ink focus:not-sr-only focus:absolute focus:start-4 focus:top-3"
         >
           {common.header.skip}
         </a>
-        <div className="flex w-full items-center justify-between gap-4">
-          <div className="flex min-w-0 items-center gap-3 sm:gap-4">
+        <div className="flex w-full items-center justify-between gap-2 sm:gap-4">
+          <div className="flex min-w-0 items-center gap-2 sm:gap-4">
             <DashboardMobileMenu
               items={nav}
               labels={labels}
@@ -102,18 +103,20 @@ export default function DashboardFrame({
               count={menuCount}
               countLabel={menuCountLabel}
             />
-            <span className="hidden lg:block">
-              <SiteLogo href={routes.home(locale)} label={common.header.home} />
-            </span>
+            <SiteLogo href={routes.home(locale)} label={common.header.home} />
             {brand}
           </div>
           <div className="flex shrink-0 items-center gap-6">{actions}</div>
         </div>
       </header>
-      {strip}
+      <div data-frame-strip="" className="contents">
+        {strip}
+      </div>
       <div className="flex flex-1 flex-col lg:flex-row">
-        <aside className="focus-on-dark hidden w-60 shrink-0 bg-night-ink px-4 py-6 text-ink-light lg:block">
-          <DashboardNavList items={nav} label={labels.nav} />
+        <aside className="focus-on-dark hidden w-60 shrink-0 bg-night-ink text-ink-light lg:block">
+          <div className="sticky top-(--frame-top) max-h-[calc(100dvh-var(--frame-top))] overflow-y-auto px-4 py-6">
+            <DashboardNavList items={nav} label={labels.nav} />
+          </div>
         </aside>
         <main id="main" className="flex min-w-0 flex-1 flex-col gap-6 p-6">
           {children}

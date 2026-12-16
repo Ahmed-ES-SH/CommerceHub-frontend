@@ -63,7 +63,7 @@ export default function StoreNewsletterSection({
   return (
     <section
       aria-labelledby={headingId}
-      className={cn(!narrow && "pt-28 first:pt-16 max-sm:pt-21 max-sm:first:pt-12")}
+      className={cn(!narrow && "pt-section")}
     >
       <div className={cn(!narrow && "site-wrap")} style={storeThemeStyle(store.theme)}>
         <div

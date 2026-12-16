@@ -51,7 +51,7 @@ export default function HomeFeatured() {
   }
 
   return (
-    <section id="featured" aria-labelledby="featured-heading" className="scroll-mt-20 pt-28 max-sm:pt-21">
+    <section id="featured" aria-labelledby="featured-heading" className="scroll-mt-20 pt-section">
       <div className="site-wrap">
         <SectionHead
           id="featured-heading"

@@ -7,7 +7,7 @@ import { headerMenuRows } from "@/app/helpers/global/headerMenuRows";
 import { useHomeHasFeatured } from "@/app/hooks/global/useHomeHasFeatured";
 import { useLocale } from "@/app/hooks/global/useLocale";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
-import { accountTriggerClass } from "@/app/lib/global/accountMenu";
+import { accountIconTriggerClass, accountTriggerClass } from "@/app/lib/global/accountMenu";
 import { localeDirection } from "@/app/lib/global/locales";
 import { routes } from "@/app/lib/global/routes";
 import { cn } from "@/app/lib/global/utils";
@@ -15,9 +15,10 @@ import { cn } from "@/app/lib/global/utils";
 /*
   The header's account area for a visitor who is not signed in (build notes
   16): "Sign in" from 560px up, and below 1080px the person icon, whose menu
-  holds the way in and the section links that the narrow header hides.
+  holds the way in and the section links that the narrow header hides. When
+  compact, the icon and its menu stand alone at every width.
 */
-export default function SignInMenu() {
+export default function SignInMenu({ compact }: { compact: boolean }) {
   const locale = useLocale();
   const t = useTranslation("common.account");
   const headerTexts = useTranslation("common.header");
@@ -41,14 +42,20 @@ export default function SignInMenu() {
 
   return (
     <>
-      <PillLink href={routes.login(locale)} className="h-11 max-sm:hidden">
-        {headerTexts.signIn}
-      </PillLink>
+      {!compact && (
+        <PillLink href={routes.login(locale)} className="h-11 max-sm:hidden">
+          {headerTexts.signIn}
+        </PillLink>
+      )}
       <Menu
         label={t.menuLabel}
         menuLabel={t.menuLabel}
         dir={localeDirection(locale)}
-        triggerClassName={cn(accountTriggerClass, "hidden w-11 justify-center px-0 max-lg:inline-flex")}
+        triggerClassName={cn(
+          accountTriggerClass,
+          accountIconTriggerClass,
+          compact ? "inline-flex" : "hidden max-lg:inline-flex",
+        )}
         trigger={<User className="size-5 flex-none" aria-hidden="true" />}
         rows={rows}
       />

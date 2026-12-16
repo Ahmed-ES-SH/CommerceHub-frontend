@@ -41,7 +41,7 @@ export default async function VendorFrameLayout({
             locale={locale}
             labels={{ nav: t.frame.nav, menu: t.frame.menu, close: t.frame.close }}
             nav={nav}
-            brand={<VendorStoreName store={store} />}
+            brand={<VendorStoreName store={store} demoLabel={t.topBar.demoStore} />}
             actions={<VendorTopBarActions locale={locale} store={store} />}
             panelExtra={<VendorPanelActions locale={locale} store={store} />}
           >

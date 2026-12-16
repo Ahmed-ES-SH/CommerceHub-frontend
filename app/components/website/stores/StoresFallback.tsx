@@ -26,7 +26,7 @@ export default function StoresFallback({ locale }: { locale: Locale }) {
           ))}
         </ul>
       }
-      className="pt-14 pb-28 max-sm:pt-10 max-sm:pb-21"
+      className="pt-14 pb-section max-sm:pt-10"
     />
   );
 }
