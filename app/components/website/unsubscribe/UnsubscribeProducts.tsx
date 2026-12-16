@@ -19,9 +19,9 @@ export default function UnsubscribeProducts({ products, store, locale }: Unsubsc
   if (products.length < UNSUBSCRIBE_SHELF_SIZE) return null;
 
   return (
-    <section aria-labelledby="unsubscribe-shelf" className="flex flex-col gap-6">
-      <div className="flex flex-wrap items-baseline justify-between gap-4">
-        <h2 id="unsubscribe-shelf" className="text-headline font-bold text-night-ink">
+    <section aria-labelledby="unsubscribe-shelf" className="flex flex-col gap-4">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0">
+        <h2 id="unsubscribe-shelf" className="text-xl font-bold text-night-ink">
           {richMessage(t.title, { store: <bdi>{store.name}</bdi> })}
         </h2>
         <Link
@@ -33,7 +33,7 @@ export default function UnsubscribeProducts({ products, store, locale }: Unsubsc
       </div>
       <div className="grid grid-cols-4 gap-x-[22px] gap-y-7 max-md:grid-cols-2 max-sm:gap-x-3.5 max-sm:gap-y-[22px]">
         {products.map((product) => (
-          <ProductCard key={product.id} product={product} locale={locale} />
+          <ProductCard key={product.id} product={product} locale={locale} showStoreTag={false} />
         ))}
       </div>
     </section>

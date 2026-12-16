@@ -4,6 +4,7 @@
   "loading": "Loading…",
   "heading": {
     "title": "Overview",
+    "sampleDate": "Sample data from {date}",
     "addProduct": "Add product",
     "suspendedNote": "Not available while your store is suspended."
   },
@@ -29,7 +30,7 @@
         "action": "Add product"
       },
       "landingPage": {
-        "title": "Build your landing page",
+        "title": "Build your store page",
         "text": "Choose the sections shoppers see first.",
         "action": "Start"
       }
@@ -64,7 +65,6 @@
     },
     "lowStock": {
       "title": "Low stock",
-      "option": "{name}, {option}",
       "left": "{count} left",
       "none": "Nothing is running low.",
       "seeAll": "See all"
@@ -75,16 +75,7 @@
     "title": "Recent orders",
     "seeAll": "See all orders",
     "emptyTitle": "No orders yet",
-    "emptyText": "Orders appear here as soon as someone buys from you.",
-    "columns": {
-      "order": "Order",
-      "date": "Date",
-      "customer": "Customer",
-      "total": "Total",
-      "orderStatus": "Order status",
-      "payment": "Payment",
-      "delivery": "Delivery"
-    }
+    "emptyText": "Orders appear here as soon as someone buys from you."
   },
   "failed": {
     "title": "Your store didn't load.",

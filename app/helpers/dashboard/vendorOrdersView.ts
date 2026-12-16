@@ -22,6 +22,8 @@ export type OrderFilters = {
   delivery: FulfillmentStatus | null;
 };
 
+export const NO_FILTERS: OrderFilters = { status: null, payment: null, delivery: null };
+
 export const filterOptions = {
   status: orderStatuses,
   payment: paymentStatuses,
@@ -30,6 +32,25 @@ export const filterOptions = {
 
 export type FilterName = keyof OrderFilters;
 
+export const orderSorts = ["oldest", "highest", "lowest"] as const;
+export type OrderSort = (typeof orderSorts)[number];
+
+export type OrdersAddress = {
+  filters: OrderFilters;
+  q: string;
+  /** The chosen sort; null is the default, newest first. */
+  sort: OrderSort | null;
+  page: number;
+};
+
+export type OrdersHrefOptions = {
+  filters: OrderFilters;
+  q?: string;
+  sort?: OrderSort | null;
+  page?: number;
+  scenario?: string;
+};
+
 type Params = Record<string, string | string[] | undefined>;
 
 /** The value of the address, when it names one the API knows; otherwise no filter. */
@@ -37,8 +58,8 @@ function known<T extends string>(value: string, allowed: readonly T[]): T | null
   return allowed.find((item) => item === value) ?? null;
 }
 
-/** The filters and the page the address names. */
-export function ordersAddress(params: Params): { filters: OrderFilters; page: number } {
+/** The filters, the search word, the sort and the page the address names. */
+export function ordersAddress(params: Params): OrdersAddress {
   const page = Number.parseInt(firstValue(params.page), 10);
   return {
     filters: {
@@ -46,25 +67,72 @@ export function ordersAddress(params: Params): { filters: OrderFilters; page: nu
       payment: known(firstValue(params.payment), paymentStatuses),
       delivery: known(firstValue(params.delivery), fulfillmentStatuses),
     },
+    q: firstValue(params.q).trim(),
+    sort: known(firstValue(params.sort), orderSorts),
     page: Number.isFinite(page) && page > 0 ? page : 1,
   };
 }
 
-/** The address of a filter set and page. The development state switch survives the click. */
-export function ordersHref(
-  locale: Locale,
-  filters: OrderFilters,
-  page: number,
-  scenario: string,
-): string {
+/*
+  The address of a list state. Filters that are off and the default sort stay
+  out; the development state switch survives the click.
+*/
+export function ordersHref(locale: Locale, options: OrdersHrefOptions): string {
   const path = routes.vendor.orders(locale, {
-    status: filters.status ?? undefined,
-    payment: filters.payment ?? undefined,
-    delivery: filters.delivery ?? undefined,
-    page,
+    status: options.filters.status ?? undefined,
+    payment: options.filters.payment ?? undefined,
+    delivery: options.filters.delivery ?? undefined,
+    q: options.q?.trim() || undefined,
+    sort: options.sort ?? undefined,
+    page: options.page,
   });
-  if (scenario === "normal") return path;
-  return `${path}${path.includes("?") ? "&" : "?"}mock=${encodeURIComponent(scenario)}`;
+  if (!options.scenario || options.scenario === "normal") return path;
+  return `${path}${path.includes("?") ? "&" : "?"}mock=${encodeURIComponent(options.scenario)}`;
+}
+
+type OrderSortLink = {
+  href: string;
+  direction: "asc" | "desc" | "none";
+  next: "asc" | "desc";
+};
+
+export type OrderSortLinks = { order: OrderSortLink; total: OrderSortLink };
+
+/** The Order and Total header links for the chosen sort; the list starts at page 1. */
+export function orderSortLinks(
+  locale: Locale,
+  options: OrdersHrefOptions,
+): OrderSortLinks {
+  const hrefFor = (sort: OrderSort | null) =>
+    ordersHref(locale, {
+      filters: options.filters,
+      q: options.q,
+      sort,
+      scenario: options.scenario,
+    });
+
+  if (options.sort === "oldest") {
+    return {
+      order: { href: hrefFor(null), direction: "asc", next: "desc" },
+      total: { href: hrefFor("highest"), direction: "none", next: "desc" },
+    };
+  }
+  if (options.sort === "highest") {
+    return {
+      order: { href: hrefFor(null), direction: "none", next: "desc" },
+      total: { href: hrefFor("lowest"), direction: "desc", next: "asc" },
+    };
+  }
+  if (options.sort === "lowest") {
+    return {
+      order: { href: hrefFor(null), direction: "none", next: "desc" },
+      total: { href: hrefFor("highest"), direction: "asc", next: "desc" },
+    };
+  }
+  return {
+    order: { href: hrefFor("oldest"), direction: "desc", next: "asc" },
+    total: { href: hrefFor("highest"), direction: "none", next: "desc" },
+  };
 }
 
 /** How many filters are on, for the phones' "Filters" button. */

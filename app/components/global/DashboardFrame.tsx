@@ -86,8 +86,8 @@ export default function DashboardFrame({
   return (
     // --frame-top is where the sticky side navigation starts: under the 64px
     // bar, and under the 44px strip while there is one.
-    <div className="flex min-h-full flex-1 flex-col bg-pavement text-night-ink [--frame-top:4rem] has-[[data-frame-strip]>*]:[--frame-top:calc(4rem+44px)]">
-      <header className="sticky top-0 z-40 flex h-16 items-center border-b border-kerb-line bg-canvas-white px-4 max-sm:px-3 text-night-ink">
+    <div className="flex min-h-full flex-1 flex-col bg-pavement text-night-ink print:bg-white [--frame-top:4rem] has-[[data-frame-strip]>*]:[--frame-top:calc(4rem+44px)]">
+      <header className="sticky top-0 z-40 flex h-16 items-center border-b border-kerb-line bg-canvas-white px-4 max-sm:px-3 text-night-ink print:hidden">
         <a
           href="#main"
           className="sr-only rounded-full bg-marigold px-4 py-2 font-bold text-night-ink focus:not-sr-only focus:absolute focus:start-4 focus:top-3"
@@ -109,16 +109,16 @@ export default function DashboardFrame({
           <div className="flex shrink-0 items-center gap-6">{actions}</div>
         </div>
       </header>
-      <div data-frame-strip="" className="contents">
+      <div data-frame-strip="" className="contents print:hidden">
         {strip}
       </div>
       <div className="flex flex-1 flex-col lg:flex-row">
-        <aside className="focus-on-dark hidden w-60 shrink-0 bg-night-ink text-ink-light lg:block">
+        <aside className="focus-on-dark hidden w-60 shrink-0 bg-night-ink text-ink-light lg:block print:hidden">
           <div className="sticky top-(--frame-top) max-h-[calc(100dvh-var(--frame-top))] overflow-y-auto px-4 py-6">
             <DashboardNavList items={nav} label={labels.nav} />
           </div>
         </aside>
-        <main id="main" className="flex min-w-0 flex-1 flex-col gap-6 p-6">
+        <main id="main" className="flex min-w-0 flex-1 flex-col gap-6 p-6 print:p-0">
           {children}
         </main>
       </div>

@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import TranslationsProvider from "@/app/components/global/TranslationsProvider";
 import StoreUnavailableShop from "@/app/components/website/shared/StoreUnavailableShop";
+import UnsubscribeMoreStores from "@/app/components/website/unsubscribe/UnsubscribeMoreStores";
 import UnsubscribePage from "@/app/components/website/unsubscribe/UnsubscribePage";
 import { firstValue } from "@/app/helpers/global/firstValue";
+import { getMockScenario } from "@/app/helpers/global/getMockScenario";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
 import { pickMessages } from "@/app/helpers/global/pickMessages";
 import { shelfProducts } from "@/app/helpers/website/getStoreProducts";
@@ -61,6 +63,7 @@ export default async function UnsubscribeRoute({ params, searchParams }: Unsubsc
     getStores(),
   ]);
   const closedName = storeNameOf(link);
+  const showMoreStores = !link.valid || getMockScenario(query) === "invalid";
 
   return (
     <TranslationsProvider messages={pickMessages(locale, ["unsubscribe"])}>
@@ -68,7 +71,11 @@ export default async function UnsubscribeRoute({ params, searchParams }: Unsubsc
         locale={locale}
         link={link}
         products={products}
-        otherStores={stores.data.slice(0, OTHER_STORES)}
+        moreStores={
+          showMoreStores ? (
+            <UnsubscribeMoreStores locale={locale} stores={stores.data.slice(0, OTHER_STORES)} />
+          ) : null
+        }
         closedShop={
           closedName ? <StoreUnavailableShop locale={locale} name={closedName} /> : null
         }

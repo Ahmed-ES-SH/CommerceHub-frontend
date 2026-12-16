@@ -1,5 +1,6 @@
 import LocalTime from "@/app/components/global/LocalTime";
 import Money from "@/app/components/global/Money";
+import { formatMoney } from "@/app/helpers/global/formatMoney";
 import { shareAvailability, type VendorOrderView } from "@/app/helpers/dashboard/vendorOrderView";
 import { richMessage } from "@/app/helpers/global/richMessage";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
@@ -36,9 +37,9 @@ export default function VendorOrderEarn({
   return (
     <section
       aria-labelledby="order-earn-heading"
-      className="flex flex-col justify-between gap-5 rounded-2xl bg-night-ink p-6 text-canvas-white"
+      className="flex flex-col gap-5 bg-night-ink p-6 text-canvas-white"
     >
-      <h2 id="order-earn-heading" className="font-heading text-[1.35rem] font-extrabold">
+      <h2 id="order-earn-heading" className="text-[1.25rem] font-bold">
         {t.title}
       </h2>
       {showsShare ? (
@@ -47,25 +48,26 @@ export default function VendorOrderEarn({
             <span className="text-ink-haze">{t.orderTotal}</span>
             <Money cents={order.totals.grand_total_cents} locale={locale} className="tnum font-semibold" />
           </div>
-          <div className="flex items-start justify-between gap-3 text-[1rem]">
-            <div>
-              <p className="text-ink-haze">{t.fee}</p>
-              <p className="text-[0.84rem] text-ink-haze">
-                {richMessage(t.feeNote, { base: <Money cents={order.fee_base_cents} locale={locale} /> })}
-              </p>
+          {!takenBack && (
+            <div className="flex items-start justify-between gap-3 text-[1rem]">
+              <div>
+                <p className="text-ink-haze">{t.fee}</p>
+                <p className="text-[0.84rem] text-ink-haze">
+                  {richMessage(t.feeNote, { base: <Money cents={order.fee_base_cents} locale={locale} /> })}
+                </p>
+              </div>
+              <span className="tnum font-semibold">
+                <bdi dir="ltr">−{formatMoney(order.platform_fee_cents, locale)}</bdi>
+              </span>
             </div>
-            <span className="tnum font-semibold">
-              <bdi dir="ltr">−</bdi>
-              <Money cents={order.platform_fee_cents} locale={locale} />
-            </span>
-          </div>
-          <div className="flex items-center justify-between gap-3 border-t-2 border-ink-rule pt-3">
-            <span className="text-[1.05rem] font-bold whitespace-nowrap">{t.share}</span>
+          )}
+          <div className="border-s-[3px] border-marigold ps-3">
+            <p className="text-[0.95rem] text-ink-haze">{t.share}</p>
             <Money
               cents={takenBack ? (order.reversed_share_cents ?? order.vendor_share_cents) : order.vendor_share_cents}
               locale={locale}
               className={cn(
-                "tnum font-heading text-[2.1rem] leading-none font-extrabold whitespace-nowrap text-marigold",
+                "tnum block font-heading text-[1.9rem] leading-tight font-bold whitespace-nowrap text-canvas-white",
                 takenBack && "line-through",
               )}
             />

@@ -26,6 +26,8 @@ export type VendorOrderFilters = {
   status?: string;
   payment?: string;
   delivery?: string;
+  q?: string;
+  sort?: string;
   page?: number;
 };
 
@@ -37,6 +39,35 @@ export type VendorOrderList = Paginated<VendorOrderSummary> & {
   /** The oldest order that is confirmed, paid and waiting to be packed. */
   next_to_prepare: VendorOrderSummary | null;
 };
+
+/** The orders whose number or customer name contains the search word. */
+function searchOrders(orders: MockOrderRecord[], query: string | undefined): MockOrderRecord[] {
+  const needle = query?.trim().toLocaleLowerCase();
+  if (!needle) return orders;
+  return orders.filter(
+    (order) =>
+      order.number.toLocaleLowerCase().includes(needle) ||
+      order.customer.name.toLocaleLowerCase().includes(needle),
+  );
+}
+
+/** The list in the chosen order; the API sends it newest first. */
+function sortOrders(orders: MockOrderRecord[], sort: string | undefined): MockOrderRecord[] {
+  if (sort === "oldest") return [...orders].reverse();
+  if (sort === "highest") {
+    return [...orders].sort(
+      (first, second) =>
+        second.totals.grand_total_cents - first.totals.grand_total_cents,
+    );
+  }
+  if (sort === "lowest") {
+    return [...orders].sort(
+      (first, second) =>
+        first.totals.grand_total_cents - second.totals.grand_total_cents,
+    );
+  }
+  return orders;
+}
 
 /** The orders that answer the filters of the address. */
 function matchedOrders(
@@ -85,11 +116,17 @@ export async function getVendorOrders(
   const matched =
     scenario === "no-results"
       ? []
-      : matchedOrders(orders, {
-          status: filterValue(filters.status, orderStatuses),
-          payment: filterValue(filters.payment, paymentStatuses),
-          delivery: filterValue(filters.delivery, fulfillmentStatuses),
-        });
+      : sortOrders(
+          searchOrders(
+            matchedOrders(orders, {
+              status: filterValue(filters.status, orderStatuses),
+              payment: filterValue(filters.payment, paymentStatuses),
+              delivery: filterValue(filters.delivery, fulfillmentStatuses),
+            }),
+            filters.q,
+          ),
+          filters.sort,
+        );
 
   return {
     ...vendorPage(matched.map(toOrderSummary), filters.page),

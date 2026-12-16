@@ -53,13 +53,13 @@ export default function UnsubscribeShopWindow({ store, locale, children }: Unsub
       </div>
 
       <div className="border-x-[12px] border-store bg-store-tint p-6 max-sm:border-x-8 max-sm:p-3">
-        <div className="grid gap-6 lg:grid-cols-[580px_minmax(0,1fr)]">
-          <div className="relative order-2 h-[300px] overflow-hidden rounded-xl lg:order-1 lg:h-[480px]">
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:items-start">
+          <div className="relative order-2 aspect-[4/3] max-h-72 w-full overflow-hidden rounded-xl lg:order-1">
             <Image
               src={store.hero_image.url}
               alt={store.hero_image.alt_text}
               fill
-              sizes="(max-width: 1080px) 100vw, 580px"
+              sizes="(min-width: 1024px) 440px, 100vw"
               className="object-cover"
             />
           </div>

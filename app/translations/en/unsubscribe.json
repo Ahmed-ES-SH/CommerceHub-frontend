@@ -17,7 +17,7 @@
     "text": "You won’t get {store}’s newsletter anymore.",
     "unsubscribe": "Unsubscribe",
     "unsubscribing": "Unsubscribing…",
-    "keep": "Keep getting emails",
+    "keep": "Keep my subscription and visit {store}",
     "failed": "Nothing was changed. Something went wrong on our side. Try again.",
     "tooMany": "Wait a minute, then press Unsubscribe again."
   },
@@ -50,7 +50,6 @@
     }
   },
   "moreStores": {
-    "title": "More fronts on the street",
-    "visit": "Visit"
+    "title": "More fronts on the street"
   }
 }

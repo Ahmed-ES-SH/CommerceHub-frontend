@@ -1,3 +1,4 @@
+import DashboardPageHeading from "@/app/components/global/DashboardPageHeading";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
 import type { Locale } from "@/app/lib/global/locales";
 
@@ -5,10 +6,5 @@ import type { Locale } from "@/app/lib/global/locales";
 export default function VendorOrdersHeading({ locale }: { locale: Locale }) {
   const t = getTranslations(locale, "vendorOrders").heading;
 
-  return (
-    <div className="flex flex-col gap-1.5">
-      <h1 className="text-headline text-night-ink">{t.title}</h1>
-      <p className="text-[0.98rem] text-dusk-ink">{t.subtitle}</p>
-    </div>
-  );
+  return <DashboardPageHeading title={t.title} description={t.subtitle} />;
 }

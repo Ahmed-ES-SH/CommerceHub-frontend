@@ -1,4 +1,5 @@
-import Link from "next/link";
+import { Package } from "lucide-react";
+import PillLink from "@/app/components/global/PillLink";
 import { formatPlural } from "@/app/helpers/global/formatPlural";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
 import type { VendorOrderSummary } from "@/app/lib/dashboard/vendorTypes";
@@ -25,16 +26,18 @@ export default function VendorOverviewAttention({
   if (!order) return null;
 
   return (
-    <section className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-awning-mist p-6">
+    <section className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-2xl border border-kerb-line bg-canvas-white px-5 py-2.5">
+      <Package className="size-5 shrink-0 text-night-ink" aria-hidden="true" focusable="false" />
       <p className="text-[0.98rem] font-semibold text-night-ink">
         {formatPlural(t.ordersToPrepare, count, locale)}
       </p>
-      <Link
+      <PillLink
         href={routes.vendor.order(locale, order.number)}
-        className="inline-flex min-h-11 items-center text-[0.9rem] font-semibold text-awning-cobalt hover:underline"
+        variant="lineSmall"
+        className="max-md:ms-auto"
       >
         {t.seeOrder}
-      </Link>
+      </PillLink>
     </section>
   );
 }

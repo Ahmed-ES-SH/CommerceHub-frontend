@@ -1,5 +1,5 @@
 import VendorOverviewNumbersPart from "@/app/components/vendorDashboard/vendor/VendorOverviewNumbersPart";
-import { formatMoney } from "@/app/helpers/global/formatMoney";
+import Money from "@/app/components/global/Money";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
 import type { Locale } from "@/app/lib/global/locales";
 
@@ -16,7 +16,7 @@ export default function VendorOverviewRevenue({
   return (
     <VendorOverviewNumbersPart title={t.revenue.title}>
       <p className="tnum font-heading text-[2rem] leading-none font-extrabold text-night-ink">
-        {formatMoney(revenueCents, locale)}
+        <Money cents={revenueCents} locale={locale} />
       </p>
       <p className="text-[0.88rem] text-dusk-ink">
         {revenueCents === 0 ? t.noSales : t.revenue.note}

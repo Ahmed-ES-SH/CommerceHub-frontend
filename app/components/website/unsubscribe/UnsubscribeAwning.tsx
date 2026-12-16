@@ -39,9 +39,9 @@ export default function UnsubscribeAwning({ view, storeName, headingRef }: Unsub
   const lede = awningLede(view, storeName, t);
 
   return (
-    <header className="awning focus-on-dark z-2 py-10 max-sm:py-7">
+    <header className="awning-compact focus-on-dark z-2">
       <div className="site-wrap flex flex-col gap-2">
-        <h1 ref={headingRef} tabIndex={-1} className="text-display">
+        <h1 ref={headingRef} tabIndex={-1} className="text-tool-title">
           {heading}
         </h1>
         {lede && <p className="max-w-[52ch] text-lg text-awning-mist max-sm:text-base">{lede}</p>}

@@ -15,10 +15,15 @@ export default function VendorOverviewLoading({ locale }: { locale: Locale }) {
     <div className="flex flex-col gap-6" role="status" aria-busy="true">
       <span className="sr-only">{t.loading}</span>
       <div className={`${block} h-12 w-56 rounded-xl`} />
-      <div className={`${block} h-24`} />
-      <div className="grid gap-6 sm:grid-cols-2">
-        <div className={`${block} h-44`} />
-        <div className={`${block} h-44`} />
+      <div className={`${block} h-14`} />
+      <div className={`${block} h-36`} />
+      <div className="grid gap-6 md:grid-cols-3">
+        <div className="flex flex-col gap-6">
+          <div className={`${block} h-28`} />
+          <div className={`${block} h-28`} />
+        </div>
+        <div className={`${block} h-40`} />
+        <div className={`${block} h-40`} />
       </div>
       <div className={`${block} h-64`} />
     </div>

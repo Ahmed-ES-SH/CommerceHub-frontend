@@ -6,14 +6,22 @@ import { copperKettleProducts } from "@/app/lib/dashboard/mockData/copperKettleP
 import { vendorState } from "@/app/lib/dashboard/mockData/vendorStates";
 import { LOW_STOCK_MAX } from "@/app/lib/dashboard/vendorConstants";
 import type { VendorLowStock, VendorProduct } from "@/app/lib/dashboard/vendorTypes";
+import type { ImageResource } from "@/app/lib/global/catalogTypes";
 import type { MockOrderRecord } from "@/app/lib/global/mockData/orders";
 import type { OrderStatus } from "@/app/lib/global/orderTypes";
+import type { ProductIconName } from "@/app/lib/global/productIcons";
 
 const STATS_DAYS = 30;
 const BEST_SELLERS_MAX = 10;
 const LOADING_REVIEW_MS = 1500;
 
-export type VendorBestSeller = { product_id: string; name: string; sold: number };
+export type VendorBestSeller = {
+  product_id: string;
+  name: string;
+  image: ImageResource | null;
+  icon: ProductIconName;
+  sold: number;
+};
 
 export type VendorStats = {
   /** The confirmed orders of the last 30 days; a refunded order is cancelled, so it is out. */
@@ -43,6 +51,8 @@ function bestSellers(sales: MockOrderRecord[], products: VendorProduct[]): Vendo
     .map((product) => ({
       product_id: product.id,
       name: product.name,
+      image: product.images[0] ?? null,
+      icon: product.icon,
       sold: sold.get(product.id) ?? 0,
     }))
     .filter((entry) => entry.sold > 0)
@@ -63,6 +73,8 @@ function lowStock(products: VendorProduct[]): VendorLowStock[] {
         {
           product_id: product.id,
           name: product.name,
+          image: product.images[0] ?? null,
+          icon: product.icon,
           variant_title: variants.length > 1 ? variant.title : null,
           available: variant.available,
           sold_out: variant.available === 0,
