@@ -15,21 +15,20 @@ import { cn } from "@/app/lib/global/utils";
 type Props = {
   checkout: CheckoutData;
   locale: Locale;
-  editCartHref: string;
-  /** The phone's one-line summary, which opens to show the items. */
-  compact?: boolean;
+  /** Draws the phone's one-line summary, which opens to show the items and this way back to the cart. */
+  compactEditHref?: string;
   className?: string;
 };
 
 /**
- * The items of the bag, with the way back to the cart. The phone shows them
- * inside the summary that opens; the desktop shows them in the receipt panel.
+ * The items of the bag. The phone shows them inside the summary that opens;
+ * the desktop shows them in the receipt panel, under the fascia's own link
+ * back to the cart.
  */
 export default function CheckoutOrderItems({
   checkout,
   locale,
-  editCartHref,
-  compact = false,
+  compactEditHref,
   className,
 }: Props) {
   const t = useTranslation("checkout");
@@ -37,48 +36,40 @@ export default function CheckoutOrderItems({
   const label = formatMessage(t.itemsForStore, { store: isolate(checkout.store.name) });
 
   const lines = (
-    <>
-      <ul className="divide-y divide-kerb-line border-b border-kerb-line">
-        {checkout.lines.map((line) => (
-          <li key={line.variantId} className="flex items-center gap-3 py-4 first:pt-0">
-            {line.image ? (
-              <Image
-                src={line.image.url}
-                alt={line.image.alt_text}
-                width={64}
-                height={64}
-                sizes="64px"
-                className="size-16 shrink-0 rounded-lg object-cover"
-              />
-            ) : (
-              <div className="grid size-16 shrink-0 place-items-center rounded-lg bg-store-tint text-store-tx">
-                <ProductIcon name={line.icon} className="size-10" />
-              </div>
-            )}
-            <div className="min-w-0 flex-1">
-              <p className="font-semibold text-night-ink" dir="auto">
-                <bdi>{line.productName}</bdi>
-              </p>
-              <p className="text-sm text-dusk-ink">
-                <bdi dir="ltr">{line.qty} × {line.unitPrice}</bdi>
-              </p>
+    <ul className="divide-y divide-kerb-line border-b border-kerb-line">
+      {checkout.lines.map((line) => (
+        <li key={line.variantId} className="flex items-center gap-3 py-3 first:pt-0">
+          {line.image ? (
+            <Image
+              src={line.image.url}
+              alt={line.image.alt_text}
+              width={56}
+              height={56}
+              sizes="56px"
+              className="size-14 shrink-0 rounded-lg object-cover"
+            />
+          ) : (
+            <div className="grid size-14 shrink-0 place-items-center rounded-lg bg-store-tint text-store-tx">
+              <ProductIcon name={line.icon} className="size-9" />
             </div>
-            <p className="shrink-0 font-semibold text-night-ink">
-              {line.lineTotal && <bdi dir="ltr">{line.lineTotal}</bdi>}
+          )}
+          <div className="min-w-0 flex-1">
+            <p className="font-semibold text-night-ink" dir="auto">
+              <bdi>{line.productName}</bdi>
             </p>
-          </li>
-        ))}
-      </ul>
-      <Link
-        href={editCartHref}
-        className="inline-flex min-h-12 items-center self-start font-semibold text-awning-cobalt underline underline-offset-4 hover:underline sm:min-h-11"
-      >
-        {t.editCart}
-      </Link>
-    </>
+            <p className="text-sm text-dusk-ink">
+              <bdi dir="ltr">{line.qty} × {line.unitPrice}</bdi>
+            </p>
+          </div>
+          <p className="shrink-0 font-semibold text-night-ink">
+            {line.lineTotal && <bdi dir="ltr">{line.lineTotal}</bdi>}
+          </p>
+        </li>
+      ))}
+    </ul>
   );
 
-  if (compact) {
+  if (compactEditHref) {
     return (
       <details
         className={cn("group rounded-xl bg-canvas-white", className)}
@@ -98,13 +89,19 @@ export default function CheckoutOrderItems({
         </summary>
         <div role="group" aria-label={label} className="flex flex-col gap-4 px-4 pb-4">
           {lines}
+          <Link
+            href={compactEditHref}
+            className="inline-flex min-h-12 items-center self-start font-semibold text-awning-cobalt underline underline-offset-4"
+          >
+            {t.editCart}
+          </Link>
         </div>
       </details>
     );
   }
 
   return (
-    <div role="group" aria-label={label} className={cn("flex flex-col gap-4", className)}>
+    <div role="group" aria-label={label} className={className}>
       {lines}
     </div>
   );

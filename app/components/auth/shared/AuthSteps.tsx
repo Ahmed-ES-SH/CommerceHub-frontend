@@ -42,12 +42,12 @@ export default function AuthSteps({ locale, id, title, steps, doneLabel, childre
   const number = new Intl.NumberFormat(locale, { numberingSystem: "latn" });
 
   return (
-    <aside className="flex flex-col gap-10 lg:pt-2" aria-labelledby={id}>
-      <div className="flex flex-col gap-6">
-        <h2 id={id} className="m-0 text-headline">
+    <aside className="flex flex-col gap-6 lg:pt-2" aria-labelledby={id}>
+      <div className="flex flex-col gap-5">
+        <h2 id={id} className="m-0 text-xl font-semibold">
           {title}
         </h2>
-        <ol className="m-0 flex list-none flex-col gap-6 p-0">
+        <ol className="m-0 flex list-none flex-col gap-5 p-0">
           {steps.map((step, index) => {
             const state: StepState = step.state ?? "none";
 
@@ -59,13 +59,13 @@ export default function AuthSteps({ locale, id, title, steps, doneLabel, childre
               >
                 <span
                   className={cn(
-                    "tnum inline-flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-full font-heading text-[1.3rem] font-extrabold [font-stretch:130%]",
+                    "tnum inline-flex size-10 shrink-0 items-center justify-center rounded-full font-heading text-base font-extrabold [font-stretch:130%]",
                     STEP_CIRCLE_CLASS[state],
                   )}
                 >
                   {state === "done" ? (
                     <>
-                      <Check className="size-6" aria-hidden="true" focusable="false" />
+                      <Check className="size-5" aria-hidden="true" focusable="false" />
                       <span className="sr-only">{number.format(index + 1)}</span>
                       {doneLabel && <span className="sr-only">{doneLabel}</span>}
                     </>

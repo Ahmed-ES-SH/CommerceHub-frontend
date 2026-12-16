@@ -2,11 +2,9 @@
 
 import Image from "next/image";
 import StoreName from "@/app/components/global/StoreName";
-import CartBag from "@/app/components/website/shared/CartBag";
 import { formatPlural } from "@/app/helpers/global/formatPlural";
 import { storeThemeStyle } from "@/app/helpers/global/storeThemeStyle";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
-import { cn } from "@/app/lib/global/utils";
 import type { ResolvedCartStore } from "@/app/helpers/website/resolveCart";
 import type { Locale } from "@/app/lib/global/locales";
 
@@ -15,56 +13,51 @@ type Props = {
   locale: Locale;
 };
 
+/** The bags that are still to be paid for, one slim row for each store. */
 export default function PaymentResultOtherBags({ bags, locale }: Props) {
   const t = useTranslation("paymentResult");
-  if (bags.length === 0) return null;
 
   return (
-    <section aria-labelledby="payment-result-still-in-cart" className="flex flex-col gap-6">
-      <h2 id="payment-result-still-in-cart" className="text-headline text-night-ink">
+    <section aria-labelledby="payment-result-still-in-cart" className="flex min-w-0 flex-col gap-4">
+      <h2 id="payment-result-still-in-cart" className="text-2xl font-bold text-night-ink">
         {t.stillInCart}
       </h2>
-      <div className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-2">
+      <ul className="flex flex-col gap-4">
         {bags.map((bag) => {
-          const count = formatPlural(t.items, bag.itemCount, locale);
           const photos = bag.lines.flatMap((line) => (line.image ? [line.image] : []));
           return (
-            <article key={bag.storeSlug} className="flex flex-col" style={storeThemeStyle(bag.store.theme)}>
-              <div className="flex min-h-14 items-center justify-between gap-4 rounded-t-2xl bg-store px-5">
-                <StoreName store={bag.store} role="fascia" className="text-store-on" />
-                <span className="shrink-0 text-sm text-store-on">{count}</span>
+            <li
+              key={bag.storeSlug}
+              className="overflow-hidden rounded-xl bg-canvas-white"
+              style={storeThemeStyle(bag.store.theme)}
+            >
+              <div className="flex min-h-12 items-center justify-between gap-4 bg-store px-4 text-store-on">
+                <StoreName store={bag.store} role="fascia" />
+                <span className="shrink-0 text-sm">{formatPlural(t.items, bag.itemCount, locale)}</span>
               </div>
-              <div
-                className={cn(
-                  "flex flex-1 flex-col items-center gap-4 border-x-8 border-store bg-store-tint p-5",
-                  "sm:flex-row sm:items-center",
-                )}
-              >
-                <CartBag store={bag.store} countLabel={count} />
-                <div className="flex items-center gap-3">
-                  {photos.slice(0, 2).map((photo) => (
-                    <Image
-                      key={photo.id}
-                      src={photo.url}
-                      alt={photo.alt_text}
-                      width={80}
-                      height={80}
-                      className="size-20 rounded-xl object-cover"
-                    />
-                  ))}
-                </div>
-                <div className="ms-auto text-end">
-                  <p className="tnum font-heading text-[1.75rem] font-bold leading-none text-night-ink">
+              <div className="flex items-center gap-3 p-3 sm:px-4">
+                {photos.slice(0, 3).map((photo) => (
+                  <Image
+                    key={photo.id}
+                    src={photo.url}
+                    alt={photo.alt_text}
+                    width={56}
+                    height={56}
+                    sizes="56px"
+                    className="size-14 rounded-lg object-cover"
+                  />
+                ))}
+                <p className="ms-auto text-end">
+                  <bdi dir="ltr" className="tnum text-lg font-bold text-night-ink">
                     {bag.subtotal}
-                  </p>
-                  <p className="pt-1 text-xs text-dusk-ink">{t.exclTax}</p>
-                </div>
+                  </bdi>{" "}
+                  <span className="block text-xs text-dusk-ink">{t.exclTax}</span>
+                </p>
               </div>
-              <div aria-hidden="true" className="kerb -ms-2.5 -me-2.5" />
-            </article>
+            </li>
           );
         })}
-      </div>
+      </ul>
     </section>
   );
 }

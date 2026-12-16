@@ -58,14 +58,14 @@ export default function VerifyCodeInputs({ codeInput, error, onDigitChange }: Ve
             aria-invalid={error ? true : undefined}
             aria-describedby={error ? ERROR_ID : undefined}
             className={cn(
-              "tnum h-14 w-full rounded-xl border-[1.5px] border-kerb-line bg-canvas-white text-center font-heading text-[1.5rem] font-[850] text-night-ink transition-colors duration-150 [font-stretch:120%]",
+              "tnum h-14 w-full rounded-xl border-[1.5px] border-dusk-ink bg-canvas-white text-center font-heading text-[1.5rem] font-[850] text-night-ink transition-colors duration-150 [font-stretch:120%]",
               "focus-visible:border-awning-cobalt",
               "aria-invalid:border-error-brick aria-invalid:border-2",
             )}
           />
         ))}
       </div>
-      {error && <AuthError id={ERROR_ID}>{error}</AuthError>}
+      <div role="alert">{error && <AuthError id={ERROR_ID}>{error}</AuthError>}</div>
     </div>
   );
 }

@@ -51,7 +51,7 @@ export default function CheckoutProblems({
 }) {
   const t = useTranslation("checkout");
   return (
-    <div role="alert" className={cn("flex flex-wrap items-center justify-between gap-3", className)}>
+    <div role="alert" className={cn("flex flex-wrap items-center justify-between gap-3 empty:-mt-6 lg:empty:-mt-4", className)}>
       {problem && (
         <>
           <p className="flex min-w-0 items-start gap-2 text-error-brick">

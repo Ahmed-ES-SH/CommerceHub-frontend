@@ -14,14 +14,14 @@ import { useLocale } from "@/app/hooks/global/useLocale";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import { routes } from "@/app/lib/global/routes";
 
-type ForgotPasswordFormProps = { labelledBy: string };
+const TITLE_ID = "forgot-password-title";
 
 /*
   The reset card. A valid email swaps the request form for the sent view;
   nothing is sent and no session changes. The sent view takes focus, and
   "Try another email" brings the form back with the email field focused.
 */
-export default function ForgotPasswordForm({ labelledBy }: ForgotPasswordFormProps) {
+export default function ForgotPasswordForm() {
   const locale = useLocale();
   const t = useTranslation("auth.forgotPassword");
   const fields = useTranslation("auth.fields");
@@ -68,11 +68,11 @@ export default function ForgotPasswordForm({ labelledBy }: ForgotPasswordFormPro
       ) : (
         <div className="grid gap-7">
           <div className="grid gap-2">
-            <AuthCardTitle>{t.formTitle}</AuthCardTitle>
-            <p className="m-0 max-w-[46ch] text-dusk-ink">{t.formHint}</p>
+            <AuthCardTitle id={TITLE_ID}>{t.title}</AuthCardTitle>
+            <p className="m-0 max-w-[46ch] text-dusk-ink">{t.lede}</p>
           </div>
 
-          <form noValidate aria-labelledby={labelledBy} onSubmit={submit} className="grid gap-5">
+          <form noValidate aria-labelledby={TITLE_ID} onSubmit={submit} className="grid gap-5">
             <AuthField
               ref={emailRef}
               id="forgot-password-email"
@@ -89,6 +89,11 @@ export default function ForgotPasswordForm({ labelledBy }: ForgotPasswordFormPro
               onChange={(event) => changeEmail(event.target.value)}
               error={emailError}
             />
+            {/* Always in the form: Enter submits without moving the focus, so the
+                field's own error would go unannounced. */}
+            <div role="alert" className="sr-only">
+              {emailError}
+            </div>
             <PillButton type="submit" variant="accent" className="w-full">
               {t.submit}
             </PillButton>

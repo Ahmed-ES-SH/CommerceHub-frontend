@@ -12,12 +12,12 @@ export default function CheckoutHeader({
 }) {
   const t = useTranslation("checkout");
   return (
-    <header className="awning focus-on-dark py-8">
-      <div className="site-wrap flex flex-col gap-3 text-canvas-white">
+    <header className="awning-compact focus-on-dark z-2">
+      <div className="site-wrap flex flex-col gap-1.5 text-canvas-white">
         <Link href={backHref} className="min-h-11 self-start underline underline-offset-4">
           {t.backToCart}
         </Link>
-        <h1 className="text-headline text-canvas-white sm:text-display">
+        <h1 className="text-tool-title">
           {richMessage(t.title, { store: <bdi>{storeName}</bdi> })}
         </h1>
         <p>{t.lede}</p>

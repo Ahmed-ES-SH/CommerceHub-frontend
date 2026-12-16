@@ -34,19 +34,15 @@ export default async function PaymentResultRoute({
   // Stripe sends the shopper back with canceled=1 when they left the payment
   // page without paying.
   const canceled = query.canceled === "1";
+  const owned = orderNumber !== "" && (await getMyOrder(orderNumber)) !== null;
   const paymentResult = orderNumber
-    ? getPaymentResult({ orderNumber, storeSlug, locale, canceled })
+    ? getPaymentResult({ orderNumber, storeSlug, locale, canceled, owned })
     : null;
   if (!paymentResult) notFound();
-  const shopperOrder = await getMyOrder(paymentResult.order.number);
 
   return (
     <TranslationsProvider messages={pickMessages(locale, ["paymentResult", "status"])}>
-      <PaymentResultPage
-        locale={locale}
-        paymentResult={paymentResult}
-        canSeeOrder={shopperOrder !== null}
-      />
+      <PaymentResultPage locale={locale} paymentResult={paymentResult} />
     </TranslationsProvider>
   );
 }

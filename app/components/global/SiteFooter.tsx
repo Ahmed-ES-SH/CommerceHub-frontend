@@ -13,7 +13,7 @@ export default function SiteFooter({ locale, stores, hasFeatured }: FooterNavPro
   const { footer: t, header } = getTranslations(locale, "common");
 
   return (
-    <footer className="focus-on-dark border-t border-ink-rule bg-night-ink pb-10 text-[0.95rem] text-ink-haze">
+    <footer className="focus-on-dark border-t border-ink-rule bg-night-ink pb-10 text-[0.95rem] text-ink-haze print:hidden">
       <div className="site-wrap">
         <div className="grid gap-x-16 gap-y-11 lg:grid-cols-[17rem_minmax(0,1fr)]">
           <div>

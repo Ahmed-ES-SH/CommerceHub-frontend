@@ -5,9 +5,12 @@ import { cn } from "@/app/lib/global/utils";
 /** What happens after the payment: the three steps of the order. */
 export default function CheckoutNextSteps({
   storeName,
+  stacked,
   className,
 }: {
   storeName: string;
+  /** One step per row, to fill the column beside the summary when there is no form. */
+  stacked: boolean;
   className?: string;
 }) {
   const t = useTranslation("checkout");
@@ -20,19 +23,19 @@ export default function CheckoutNextSteps({
   return (
     <section
       aria-labelledby="checkout-next-heading"
-      className={cn("hidden rounded-t-xl bg-canvas-white p-6 sm:p-8 lg:block", className)}
+      className={cn("hidden rounded-xl bg-canvas-white p-6 lg:block", className)}
     >
-      <h2 id="checkout-next-heading" className="text-title font-bold text-night-ink">
+      <h2 id="checkout-next-heading" className="text-xl font-semibold text-night-ink">
         {t.nextHeading}
       </h2>
-      <ol className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-3">
+      <ol className={cn("mt-5 grid gap-5", !stacked && "grid-cols-3")}>
         {steps.map((step, index) => (
-          <li key={index} className="flex items-start gap-3 sm:flex-col">
+          <li key={index} className={cn("flex gap-3", stacked ? "items-center" : "flex-col")}>
             <span
               aria-hidden="true"
               className={cn(
-                "grid size-11 shrink-0 place-items-center rounded-full bg-night-ink",
-                "font-heading text-lg font-bold text-marigold",
+                "grid size-9 shrink-0 place-items-center rounded-full bg-night-ink",
+                "font-heading text-sm font-bold text-marigold",
               )}
             >
               {index + 1}
