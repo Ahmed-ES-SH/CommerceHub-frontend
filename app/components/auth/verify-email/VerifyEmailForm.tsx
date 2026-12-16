@@ -1,46 +1,45 @@
 "use client";
 
+import { Mail } from "lucide-react";
 import Link from "next/link";
-import { useState, type FormEvent } from "react";
+import AuthAccountChip from "@/app/components/auth/shared/AuthAccountChip";
 import AuthCard from "@/app/components/auth/shared/AuthCard";
 import AuthCardTitle from "@/app/components/auth/shared/AuthCardTitle";
 import VerifyCodeInputs from "@/app/components/auth/verify-email/VerifyCodeInputs";
 import VerifyEmailDone from "@/app/components/auth/verify-email/VerifyEmailDone";
 import PillButton from "@/app/components/global/PillButton";
-import { CODE_LENGTH, useCodeInput } from "@/app/hooks/global/useCodeInput";
+import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { useLocale } from "@/app/hooks/global/useLocale";
+import { useSession } from "@/app/hooks/global/useSession";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
+import { useVerifyEmailForm } from "@/app/hooks/global/useVerifyEmailForm";
+import { routes } from "@/app/lib/global/routes";
+import { cn } from "@/app/lib/global/utils";
 
-type VerifyEmailFormProps = { labelledBy: string };
+const TITLE_ID = "verify-email-title";
 
 /*
   The verify card. Six digits swap the form for the verified view; nothing is
-  sent and no session changes. Once the error is shown it clears as soon as
-  the code is complete again. Resend clears the boxes and reports politely.
+  sent and no session changes. The address comes from the session, never from
+  the page's address, and the resend button counts its wait down.
 */
-export default function VerifyEmailForm({ labelledBy }: VerifyEmailFormProps) {
+export default function VerifyEmailForm() {
   const locale = useLocale();
   const t = useTranslation("auth.verifyEmail");
-  const codeInput = useCodeInput();
-  const [submitted, setSubmitted] = useState(false);
-  const [verified, setVerified] = useState(false);
-  const [resent, setResent] = useState(false);
+  const session = useSession();
+  const form = useVerifyEmailForm();
+  const { codeInput, error, resent, resendRef, secondsLeft, verified, verifying } = form;
 
-  const complete = codeInput.code.length === CODE_LENGTH;
-  const error = submitted && !complete ? t.codeError : undefined;
+  let errorText: string | undefined;
+  if (error === "MISSING") errorText = t.codeError;
+  else if (error === "WRONG_CODE") errorText = t.wrongCode;
+  else if (error === "CODE_EXPIRED") errorText = t.expiredCode;
 
-  function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setSubmitted(true);
-    if (!complete) return codeInput.focusFirstEmpty();
-    setVerified(true);
-  }
-
-  function resend() {
-    codeInput.reset();
-    setSubmitted(false);
-    setResent(true);
-  }
+  const email = session.status === "signedIn" ? session.me.email : null;
+  const changeHref = email
+    ? routes.account(locale)
+    : routes.login(locale, routes.account(locale));
+  const countdown = `${Math.floor(secondsLeft / 60)}:${String(secondsLeft % 60).padStart(2, "0")}`;
 
   if (verified) {
     return (
@@ -54,25 +53,31 @@ export default function VerifyEmailForm({ labelledBy }: VerifyEmailFormProps) {
     <AuthCard>
       <div className="grid gap-7">
         <div className="grid gap-2">
-          <AuthCardTitle>{t.formTitle}</AuthCardTitle>
+          <AuthCardTitle id={TITLE_ID}>{t.title}</AuthCardTitle>
           <p className="m-0 max-w-[46ch] text-dusk-ink">{t.formHint}</p>
         </div>
 
-        <form noValidate aria-labelledby={labelledBy} onSubmit={submit} className="grid gap-6">
-          <VerifyCodeInputs codeInput={codeInput} error={error} onDigitChange={() => setResent(false)} />
-          <PillButton type="submit" variant="accent" className="w-full">
-            {t.submit}
+        {email && (
+          <AuthAccountChip icon={<Mail className="size-[22px]" />} label={t.sentTo} email={email} />
+        )}
+
+        <form noValidate aria-labelledby={TITLE_ID} onSubmit={form.submit} className="grid gap-6">
+          <VerifyCodeInputs codeInput={codeInput} error={errorText} onDigitChange={form.digitChanged} />
+          <PillButton type="submit" variant="accent" className="w-full" disabled={verifying}>
+            {verifying ? t.verifying : t.submit}
           </PillButton>
-          <div className="grid gap-2">
-            <PillButton variant="line" onClick={resend} className="h-12 w-full">
-              {t.resend}
-            </PillButton>
-            <p
-              role="status"
-              aria-live="polite"
-              className="m-0 min-h-[1.55em] text-[0.92rem] font-semibold text-awning-cobalt"
+          <div className="grid">
+            <PillButton
+              ref={resendRef}
+              variant="line"
+              onClick={form.resend}
+              className={cn("h-12 w-full", secondsLeft > 0 && "tnum")}
+              disabled={secondsLeft > 0}
             >
-              {resent ? t.resent : ""}
+              {secondsLeft > 0 ? formatMessage(t.resendIn, { time: countdown }) : t.resend}
+            </PillButton>
+            <p role="status" aria-live="polite" className="m-0 text-[0.92rem] font-semibold text-awning-cobalt">
+              {resent && <span className="mt-2 block">{t.resent}</span>}
             </p>
           </div>
         </form>
@@ -80,7 +85,7 @@ export default function VerifyEmailForm({ labelledBy }: VerifyEmailFormProps) {
 
       <p className="m-0 mt-6 border-t border-kerb-line pt-5 text-[0.95rem]">
         {t.changePrompt}{" "}
-        <Link href={`/${locale}/register`} className="font-bold text-awning-cobalt underline underline-offset-4">
+        <Link href={changeHref} className="font-bold text-awning-cobalt underline underline-offset-4">
           {t.changeLink}
         </Link>
       </p>

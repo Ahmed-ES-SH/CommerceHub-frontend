@@ -2,8 +2,9 @@
 
 import { User } from "lucide-react";
 import PasswordRuleHint from "@/app/components/auth/reset-password/PasswordRuleHint";
-import AuthError from "@/app/components/auth/shared/AuthError";
+import AuthAccountChip from "@/app/components/auth/shared/AuthAccountChip";
 import AuthCardTitle from "@/app/components/auth/shared/AuthCardTitle";
+import AuthError from "@/app/components/auth/shared/AuthError";
 import PasswordField from "@/app/components/global/form/PasswordField";
 import PillButton from "@/app/components/global/PillButton";
 import { formatMessage } from "@/app/helpers/global/formatMessage";
@@ -12,11 +13,7 @@ import { useLocale } from "@/app/hooks/global/useLocale";
 import type { ResetPasswordFormState } from "@/app/hooks/global/useResetPasswordForm";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 
-type ResetPasswordFormProps = {
-  form: ResetPasswordFormState;
-  /** The id of the page heading, which labels the form. */
-  labelledBy: string;
-};
+const TITLE_ID = "reset-password-title";
 
 /*
   The card with the new password in it: the account the link belongs to, the
@@ -24,7 +21,7 @@ type ResetPasswordFormProps = {
   password twice, so the hidden field carries the address a password manager
   needs to save it against.
 */
-export default function ResetPasswordForm({ form, labelledBy }: ResetPasswordFormProps) {
+export default function ResetPasswordForm({ form }: { form: ResetPasswordFormState }) {
   const locale = useLocale();
   const t = useTranslation("resetPassword");
   const { changePassword, email, password, passwordRef, problem, ruleMet, saveError, saving, submit } = form;
@@ -41,19 +38,14 @@ export default function ResetPasswordForm({ form, labelledBy }: ResetPasswordFor
 
   return (
     <div className="grid gap-7">
-      <AuthCardTitle>{t.cardTitle}</AuthCardTitle>
-
-      <div className="flex items-center gap-3 rounded-[10px] bg-pavement px-4 py-3.5">
-        <User className="size-[22px] shrink-0 text-dusk-ink" aria-hidden="true" focusable="false" />
-        <p className="m-0 text-[0.98rem] text-night-ink">
-          {t.accountPrefix}{" "}
-          <bdi dir="ltr" className="font-semibold [overflow-wrap:anywhere]">
-            {email}
-          </bdi>
-        </p>
+      <div className="grid gap-2">
+        <AuthCardTitle id={TITLE_ID}>{t.title}</AuthCardTitle>
+        <p className="m-0 max-w-[46ch] text-dusk-ink">{t.lede}</p>
       </div>
 
-      <form noValidate aria-labelledby={labelledBy} onSubmit={submit} className="grid gap-5">
+      <AuthAccountChip icon={<User className="size-[22px]" />} label={t.accountPrefix} email={email} />
+
+      <form noValidate aria-labelledby={TITLE_ID} onSubmit={submit} className="grid gap-5">
         <input
           type="text"
           name="username"

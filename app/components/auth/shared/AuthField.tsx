@@ -11,7 +11,7 @@ export default function AuthField(props: AuthFieldProps) {
   return (
     <TextField
       {...props}
-      className={cn("disabled:cursor-auto disabled:opacity-100", props.className)}
+      className={cn("placeholder:text-dusk-ink disabled:cursor-auto disabled:opacity-100", props.className)}
     />
   );
 }
