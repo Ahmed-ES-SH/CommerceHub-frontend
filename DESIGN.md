@@ -549,8 +549,8 @@ Arabic copy is written for Arabic readers, not translated word for word: short, 
 
 Future surfaces keep both layers and the same vocabulary:
 
-- **Storefront pages:** the store's open front (fascia plus window) is the page header, under the platform header. The store's face and colors lead; platform chrome stays cobalt and marigold.
-- **Search results page:** a street of the matching stores' fronts above the results grid, using the same shutters, pills and note.
+- **Storefront pages:** the store's open front (fascia plus window, with framed photos of its goods standing on the kerb) is the page header, under the platform header. Products come early: the sample pages show the categories or featured goods, then the whole shelf, then the story. The store's face and colors lead; platform chrome stays cobalt and marigold.
+- **Search results page:** one row of 64px store fronts on a kerb above the results grid. Each front carries the store's name and its match count and filters the grid; a store with nothing is shuttered. The tall street stays on the home page, so results start on the first screen.
 - **Cart sheet and checkout:** bags, one per store, each with its own subtotal ("excl. tax and shipping") and its own checkout. Checkout handles one bag.
 - **Vendor dashboard and admin (Operate mode):** platform layer only, on pavement, with pill controls and line buttons. A store's own color and face appear only in previews of what customers will see.
 

@@ -1,6 +1,6 @@
 import { categories } from "@/app/lib/global/mockData/categories";
 import type { MockProduct } from "@/app/lib/global/mockData/define";
-import { poolPhotos } from "@/app/lib/global/mockData/images";
+import { productGallery } from "@/app/lib/global/mockData/images";
 import { copperKettleProducts as catalogProducts } from "@/app/lib/global/mockData/products/copperKettle";
 import { copperKettleOrders } from "@/app/lib/dashboard/mockData/copperKettleOrders";
 import type {
@@ -119,7 +119,7 @@ function inventedProducts(): VendorProduct[] {
     category: categoryBySlug("home-decor"),
     status: "draft",
     featured_status: "none",
-    images: poolPhotos("ceramic", 3, 3, "Stacking planter", "p315"),
+    images: productGallery("stacking-planter", "Stacking planter", "p315", 3),
     icon: "plant",
     variants: planterVariants,
     price_from_cents: 2800,
@@ -134,7 +134,7 @@ function inventedProducts(): VendorProduct[] {
     category: categoryBySlug("bowls-and-plates"),
     status: "archived",
     featured_status: "none",
-    images: poolPhotos("ceramic", 6, 2, "Footed fruit bowl", "p316"),
+    images: productGallery("footed-fruit-bowl", "Footed fruit bowl", "p316", 2),
     icon: "bowl",
     variants: [
       {

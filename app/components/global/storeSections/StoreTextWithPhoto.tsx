@@ -32,7 +32,7 @@ export default function StoreTextWithPhoto({
 }: StoreTextWithPhotoProps) {
   return (
     <div className="grid overflow-hidden rounded-xl bg-store-tint md:grid-cols-2">
-      <div className={cn("relative min-h-[320px] md:min-h-[480px]", imageAtEnd && "md:order-2")}>
+      <div className={cn("relative min-h-[240px] md:min-h-[360px]", imageAtEnd && "md:order-2")}>
         <Image
           src={photo.url}
           alt={photo.alt_text}

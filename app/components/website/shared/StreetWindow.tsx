@@ -7,6 +7,7 @@ import { formatPlural } from "@/app/helpers/global/formatPlural";
 import { richMessage } from "@/app/helpers/global/richMessage";
 import { useLocale } from "@/app/hooks/global/useLocale";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
+import { quotedTerm } from "@/app/helpers/website/quotedTerm";
 import { routes } from "@/app/lib/global/routes";
 import type { ProductCard, StoreCard } from "@/app/lib/global/catalogTypes";
 
@@ -33,7 +34,7 @@ export default function StreetWindow({ store, term, hits, display }: StreetWindo
   const common = useTranslation("common");
 
   const products = (hits.length ? hits : display).slice(0, PLINTHS);
-  const quoted = <bdi>{formatMessage(common.search.quote, { term })}</bdi>;
+  const quoted = quotedTerm(common.search.quote, term);
   const storeName = <bdi>{store.name}</bdi>;
 
   let meta;

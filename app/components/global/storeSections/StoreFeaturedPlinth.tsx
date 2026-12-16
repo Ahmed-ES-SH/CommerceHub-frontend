@@ -11,7 +11,7 @@ import type { ProductCard } from "@/app/lib/global/catalogTypes";
 type StoreFeaturedPlinthProps = { product: ProductCard; index: number; locale: Locale };
 
 // Stepped block heights, in plinth order.
-const BLOCK_TOP = ["pt-14", "pt-24 max-md:pt-16", "pt-[72px]", "pt-[38px]"];
+const BLOCK_TOP = ["pt-7", "pt-12 max-md:pt-8", "pt-9", "pt-5"];
 
 /*
   One featured product on display (DESIGN.md, The Street: plinths): its
@@ -23,8 +23,8 @@ export default function StoreFeaturedPlinth({ product, index, locale }: StoreFea
   const step = index % BLOCK_TOP.length;
   return (
     <li className="flex w-[236px] min-w-0 shrink-0 flex-col items-center max-md:w-[200px]">
-      <span className="relative block size-[112px] max-md:size-[88px] overflow-hidden rounded-t-md border-[3px] border-b-0 border-canvas-white bg-store-tint">
-        <ProductPhoto product={product} size={112} />
+      <span className="relative block size-36 max-md:size-28 overflow-hidden rounded-t-md border-[3px] border-b-0 border-canvas-white bg-store-tint">
+        <ProductPhoto product={product} size={144} />
       </span>
       <div className={cn("w-full rounded-t bg-store-tint px-3 pb-5", BLOCK_TOP[step])}>
         <div

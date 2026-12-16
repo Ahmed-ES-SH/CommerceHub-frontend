@@ -13,13 +13,13 @@
     "other": "{count} قطعة"
   },
   "visitStore": "زُر المتجر",
-  "visit": "زُر",
   "subtotal": "المجموع الفرعي",
   "exclTax": "غير شامل الضريبة",
   "exclTaxShipping": "غير شامل الضريبة والشحن",
   "checkout": "ادفع",
   "signInFirst": "ستسجّل الدخول أولًا.",
   "remove": "أزِل",
+  "removeItem": "أزِل {product} من كيس {store}",
   "decreaseQuantity": "تقليل كمية {product}",
   "increaseQuantity": "زيادة كمية {product}",
   "removedAnnouncement": "أُزيل {product} من سلتك.",
@@ -39,6 +39,16 @@
   "emptyTitle": "سلتك فارغة",
   "emptyText": "أضِف منتجًا، وسيجهّز المتجر كيسه هنا.",
   "browseStores": "تصفّح المتاجر",
-  "seeFeatured": "شاهد المنتجات المختارة",
-  "moreStoresTitle": "واجهات أخرى في الشارع"
+  "bags": {
+    "zero": "لا أكياس",
+    "one": "كيس واحد",
+    "two": "كيسان",
+    "few": "{count} أكياس",
+    "many": "{count} كيسًا",
+    "other": "{count} كيس"
+  },
+  "overview": "{bags} · {amount} غير شامل الضريبة والشحن",
+  "signInOnce": "سجّل الدخول مرة واحدة لكل الأكياس",
+  "moreTitle": "أضِف من متجر آخر",
+  "featuredTitle": "مختارات من الشارع"
 }

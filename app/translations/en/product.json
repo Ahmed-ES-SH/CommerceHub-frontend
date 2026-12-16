@@ -19,6 +19,11 @@
   "quantityLimit": "You can buy up to 10 of one item.",
   "addToBag": "Add to bag",
   "bagNote": "This goes in your {store} bag and is paid on its own.",
+  "facts": {
+    "category": "Category",
+    "size": "Size or pack",
+    "code": "Product code"
+  },
   "bagWorks": {
     "title": "How this bag works",
     "packed": "Packed by {store}",

@@ -9,13 +9,13 @@
     "other": "{count} items"
   },
   "visitStore": "Visit store",
-  "visit": "Visit",
   "subtotal": "Subtotal",
   "exclTax": "excl. tax",
   "exclTaxShipping": "excl. tax and shipping",
   "checkout": "Check out",
   "signInFirst": "You'll sign in first.",
   "remove": "Remove",
+  "removeItem": "Remove {product} from your {store} bag",
   "decreaseQuantity": "Decrease quantity of {product}",
   "increaseQuantity": "Increase quantity of {product}",
   "removedAnnouncement": "Removed {product} from your cart.",
@@ -35,6 +35,12 @@
   "emptyTitle": "Your cart is empty",
   "emptyText": "Add something and that store packs a bag for it here.",
   "browseStores": "Browse stores",
-  "seeFeatured": "See featured products",
-  "moreStoresTitle": "More fronts on the street"
+  "bags": {
+    "one": "{count} bag",
+    "other": "{count} bags"
+  },
+  "overview": "{bags} · {amount} excl. tax and shipping",
+  "signInOnce": "Sign in once for all bags",
+  "moreTitle": "Add from another store",
+  "featuredTitle": "Featured on the street"
 }

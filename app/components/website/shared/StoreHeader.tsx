@@ -1,4 +1,4 @@
-import ProductIcon from "@/app/components/global/ProductIcon";
+import ProductPhoto from "@/app/components/global/ProductPhoto";
 import StoreBreadcrumb from "@/app/components/website/shared/StoreBreadcrumb";
 import StoreNameBand from "@/app/components/global/storeSections/StoreNameBand";
 import StoreShutter from "@/app/components/global/StoreShutter";
@@ -20,24 +20,29 @@ type StoreHeaderProps = {
   entrance?: boolean;
 };
 
-/** Up to four of the store's goods stand in the window, at stepped sizes. */
-const GOODS = 4;
-const GOOD_SIZES = ["size-[86px]", "size-[64px]", "size-[76px]", "size-[58px] max-md:hidden"];
+/** Up to four of the store's pictured goods stand in the window, at stepped sizes. */
+const GOOD_SIZES = [
+  { className: "size-[124px]", pixels: 124 },
+  { className: "size-[92px]", pixels: 92 },
+  { className: "size-[108px]", pixels: 108 },
+  { className: "size-[84px] max-md:hidden", pixels: 84 },
+] as const;
 
 /*
   A storefront's page header (DESIGN.md, Extending the System: Storefront
   pages): the store's open front under the platform header. A fascia in
   `c` carries the store's name in its own face (the page's h1) and its
   product count; the glass in `tint` holds the store's own description, a
-  line on how its bag checks out, and a few of its goods. The shutter rolls
-  up once on load. Then the kerb and road, and a note row with the
-  breadcrumb and the demo label. Store color stays on the front only.
+  line on how its bag checks out, and framed photos of its goods standing
+  on the kerb. The shutter rolls up once on load. Then the kerb and road,
+  and a note row with the breadcrumb and the demo label. Store color stays
+  on the front only.
 */
 export default async function StoreHeader({ store, locale, productName, entrance = true }: StoreHeaderProps) {
   const t = getTranslations(locale, "storefront").header;
   const common = getTranslations(locale, "common").store;
   const products = (await getStoreProducts(store.slug))?.data ?? [];
-  const goods = [...new Set(products.map((product) => product.icon))].slice(0, GOODS);
+  const goods = products.filter((product) => product.image).slice(0, GOOD_SIZES.length);
   const count = formatPlural(common.products, store.product_count, locale);
 
   return (
@@ -45,24 +50,30 @@ export default async function StoreHeader({ store, locale, productName, entrance
       <StoreNameBand store={store} countLabel={count} />
 
       <div className="relative overflow-hidden border-x-12 border-store bg-store-tint max-sm:border-x-8">
-        <div className="relative z-1 flex min-h-[208px] items-end justify-between gap-10 px-[26px] pt-7 max-md:min-h-0 max-md:flex-col max-md:items-stretch max-md:gap-6 max-md:px-4 max-md:pt-6">
+        <div className="relative z-1 flex min-h-[168px] items-end justify-between gap-10 px-[26px] pt-7 max-md:min-h-0 max-md:flex-col max-md:items-stretch max-md:gap-6 max-md:px-4 max-md:pt-6">
           <div className="self-start pb-8 max-md:pb-0">
             <p className="max-w-[30ch] text-[1.4rem] leading-[1.3] font-semibold max-sm:text-[1.15rem]">
               <bdi>{store.description}</bdi>
             </p>
             <p className="tnum mt-2 max-w-[54ch] text-[0.95rem] opacity-78">
-              {richMessage(t.meta, { products: count, store: <bdi>{store.name}</bdi> })}
+              {richMessage(t.meta, { store: <bdi>{store.name}</bdi> })}
             </p>
           </div>
           <div aria-hidden="true" className="flex shrink-0 items-end gap-5 max-md:justify-end max-md:gap-3.5">
-            {goods.map((icon, index) => (
-              <ProductIcon
-                key={icon}
-                name={icon}
-                stroke={4}
-                className={cn("-mb-0.5 text-store-tx max-md:size-[52px]", GOOD_SIZES[index])}
-              />
-            ))}
+            {goods.map((product, index) => {
+              const size = GOOD_SIZES[index];
+              return (
+                <span
+                  key={product.id}
+                  className={cn(
+                    "relative block overflow-hidden rounded-t-md border-[3px] border-b-0 border-canvas-white bg-store-tint max-md:size-[68px]",
+                    size.className,
+                  )}
+                >
+                  <ProductPhoto product={product} size={size.pixels} />
+                </span>
+              );
+            })}
           </div>
         </div>
         <div aria-hidden="true" className="glass-reflection pointer-events-none absolute inset-0 z-2" />

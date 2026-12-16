@@ -117,6 +117,15 @@ Everything later depends on this wave, so it gets the strictest review.
 - The store photo field works in the browser only. The backend must accept the photo (4 MB at most).
 - Build notes 08 still say to suggest a Latin address for an Arabic name. The form now asks the seller for one instead.
 
+**Found in wave 3, for later waves**
+
+- New shared parts: `quotedTerm` (helper), `useIsBelowViewport` (hook), `ProductPrice` size `"page"`, and `showStoreTag={false}` on `ProductCard` for lists from one store.
+- `getTranslations` is for server components only. In a `"use client"` file it sends every translation to the browser, so use `useTranslation`.
+- `awning-compact` hangs 20px below its box. The first block under it needs `pt-12`.
+- `MoreStores` is now used only by the Unsubscribe page, so it can move into that page's folder.
+- The "added" message can cover the phone's "Add to bag" bar for about 3 seconds.
+- Product galleries now show close-ups of the product's own photo. Photos marked "stand-in" in `productPhotos.ts` still need a person to replace them.
+
 ### Wave 2: store photos
 
 **2A. Home, All stores** · `/impeccable layout`, `/frontend-design:frontend-design`
@@ -326,8 +335,8 @@ Tell me if you want any of these. I'd plan them separately.
 | Wave | A | B | Reviewed |
 |---|---|---|---|
 | 1 | Done | Done | 2026-12-16, passed. Admin shell S7 left out |
-| 2 | Not started | Not started | |
-| 3 | Not started | Not started | |
+| 2 | Done | Done | Committed as `029b621` |
+| 3 | Done | Done | 2026-12-16, passed. Built by OpenCode |
 | 4 | Not started | Not started | |
 | 5 | Not started | Not started | |
 | 6 | Not started | Not started | |

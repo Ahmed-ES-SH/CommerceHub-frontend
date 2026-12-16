@@ -21,7 +21,8 @@
   "results": {
     "title": "Every match on the street",
     "lede": "The tag on each product is the store that sells it.",
-    "page": "Page {page} of {pages}."
+    "page": "Page {page} of {pages}.",
+    "atStore": "Matches at {store}"
   },
   "pagination": {
     "label": "Result pages",
@@ -45,5 +46,22 @@
     "title": "No store sells {term} yet",
     "body": "Check the spelling, or try a broader word like {mug} or {tea}."
   },
-  "clear": "Clear search"
+  "clear": "Clear search",
+  "fronts": {
+    "label": "Filter the results by store",
+    "all": "All stores",
+    "matches": {
+      "one": "{count} match",
+      "other": "{count} matches"
+    },
+    "noMatch": "No match"
+  },
+  "sort": {
+    "label": "Sort by",
+    "street": "Street order",
+    "price_asc": "Price: low to high",
+    "price_desc": "Price: high to low"
+  },
+  "categoriesLabel": "Browse stores by category",
+  "featuredTitle": "Featured on the street"
 }

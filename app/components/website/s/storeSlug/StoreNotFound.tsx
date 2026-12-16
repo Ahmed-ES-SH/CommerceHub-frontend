@@ -22,7 +22,14 @@ export default async function StoreNotFound({ locale }: { locale: Locale }) {
       heading={t.title}
       body={t.body}
       action={{ label: t.home, href: routes.home(locale) }}
-      street={<ErrorStreet stores={data.stores} empty="empty" emptyLabel={errorPages.storeNotFound.emptyLabel} />}
+      street={
+        <ErrorStreet
+          stores={data.stores}
+          windows={data.windows}
+          empty="empty"
+          emptyLabel={errorPages.storeNotFound.emptyLabel}
+        />
+      }
       featured={data.featured.length ? <ErrorFeatured products={data.featured} locale={locale} /> : undefined}
     />
   );

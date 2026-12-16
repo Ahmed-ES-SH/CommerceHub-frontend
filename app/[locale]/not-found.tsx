@@ -20,7 +20,7 @@ export default async function RootNotFound() {
     <SiteChrome locale={locale} messages={pickMessages(locale, ["common", "errorPages", "street"])}>
       <NotFoundAddressPage
         locale={locale}
-        street={<ErrorStreet stores={data.stores} empty="empty" emptyLabel={t.notFound.emptyLabel} />}
+        street={<ErrorStreet stores={data.stores} windows={data.windows} empty="empty" emptyLabel={t.notFound.emptyLabel} />}
         featured={data.featured.length ? <ErrorFeatured products={data.featured} locale={locale} /> : undefined}
       />
     </SiteChrome>

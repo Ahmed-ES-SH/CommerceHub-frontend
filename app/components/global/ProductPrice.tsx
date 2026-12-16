@@ -10,8 +10,8 @@ type ProductPriceProps = {
   priceCents: number;
   compareAtCents?: number | null;
   locale: Locale;
-  /** "card": 1.12rem amount inline; "tag": 1rem amount above "excl. tax". */
-  size?: "card" | "tag";
+  /** "card": 1.12rem amount inline; "tag": 1rem amount above "excl. tax"; "page": 1.5rem amount inline. */
+  size?: "card" | "tag" | "page";
   className?: string;
 };
 
@@ -45,7 +45,7 @@ export default function ProductPrice({
   }
   return (
     <span className={cn("tnum flex min-w-0 flex-wrap items-baseline gap-x-[5px] *:whitespace-nowrap", className)}>
-      <b className="text-[1.12rem] font-bold">
+      <b className={cn("font-bold", size === "page" ? "text-2xl" : "text-[1.12rem]")}>
         <Money cents={priceCents} locale={locale} />
       </b>
       {was && (

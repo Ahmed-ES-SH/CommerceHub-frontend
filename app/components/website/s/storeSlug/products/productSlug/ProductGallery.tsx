@@ -19,7 +19,7 @@ export default function ProductGallery({ product, locale }: Props) {
     return (
       <div
         role="img"
-        className="grid aspect-square place-items-center rounded-xl bg-canvas-white"
+        className="grid aspect-[4/3] place-items-center rounded-xl bg-canvas-white lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:aspect-square"
         aria-label={t.noPhotos}
       >
         <ProductIcon name={product.icon} className="w-2/5 text-store-tx" />
@@ -28,8 +28,8 @@ export default function ProductGallery({ product, locale }: Props) {
   }
 
   return (
-    <div className="flex min-w-0 flex-col gap-3">
-      <div className="relative aspect-square overflow-hidden rounded-xl bg-canvas-white">
+    <div className="flex min-w-0 flex-col gap-3 lg:col-start-1 lg:row-span-2 lg:row-start-1">
+      <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-canvas-white lg:aspect-square">
         {selected && (
           <Image
             src={selected.url}

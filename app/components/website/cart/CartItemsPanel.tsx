@@ -19,23 +19,26 @@ export default function CartItemsPanel({
 }: Props) {
   const t = useTranslation("cart");
   return (
-    <div className="flex min-w-0 flex-col divide-y divide-kerb-line rounded-xl bg-canvas-white p-4 sm:p-6">
+    <div className="flex min-w-0 flex-col self-start rounded-xl bg-canvas-white px-4">
       {!group.canSell && (
-        <p className="mb-4 rounded-lg bg-canvas-white p-3 text-night-ink" role="status">
+        <p className="my-4 rounded-lg bg-store-tint p-3 text-night-ink" role="status">
           {richMessage(t.storeUnavailable, { store: <bdi>{group.store.name}</bdi> })}
         </p>
       )}
-      {group.lines.map((line) => (
-        <CartLineItem
-          key={line.variantId}
-          line={line}
-          storeSlug={group.storeSlug}
-          locale={locale}
-          disabled={!group.canSell}
-          onChange={(quantity) => onChange(line.variantId, quantity)}
-          onRemove={() => onRemove(group.storeSlug, line.variantId, line.productName)}
-        />
-      ))}
+      <div className="divide-y divide-kerb-line">
+        {group.lines.map((line) => (
+          <CartLineItem
+            key={line.variantId}
+            line={line}
+            storeSlug={group.storeSlug}
+            storeName={group.store.name}
+            locale={locale}
+            disabled={!group.canSell}
+            onChange={(quantity) => onChange(line.variantId, quantity)}
+            onRemove={() => onRemove(group.storeSlug, line.variantId, line.productName)}
+          />
+        ))}
+      </div>
     </div>
   );
 }

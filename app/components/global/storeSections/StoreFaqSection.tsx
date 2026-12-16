@@ -1,6 +1,6 @@
 "use client";
 
-import ProductIcon from "@/app/components/global/ProductIcon";
+import Image from "next/image";
 import StoreHeading from "@/app/components/global/StoreHeading";
 import StoreFaqList from "@/app/components/global/storeSections/StoreFaqList";
 import type { SectionContext } from "@/app/components/global/storeSections/storeSectionRegistry";
@@ -14,24 +14,26 @@ type StoreFaqSectionProps = SectionContext & { data: FaqSectionProps; pageData: 
 
 /*
   Questions in the store's own colors (build notes 16): the heading on its
-  fill beside the white questions panel, with two of the store's product
-  drawings under it. With one or two questions the heading becomes a band
-  above the panel, which takes the full width. On a phone the drawings go
-  and the heading is a short band. The panel keeps its own open state.
+  fill beside the white questions panel, with a photo of the store's last
+  pictured product under it filling the rest of the panel. With one or two
+  questions the heading becomes a band above the panel, which takes the full
+  width, and the photo stays out. On a phone the photo stays out and the
+  heading is a short band. The panel keeps its own open state.
 */
 export default function StoreFaqSection({ store, sectionId, data, pageData }: StoreFaqSectionProps) {
   const headingId = `${sectionId}-heading`;
   const t = useTranslation("storefront.faq");
-  const drawings = [...new Set(pageData.products.map((product) => product.icon))].slice(0, 2);
+  const photo = [...pageData.products].reverse().find((product) => product.image)?.image ?? null;
   const hasHeading = data.heading !== null;
-  const hasDrawings = drawings.length > 0;
+  const hasPhoto = photo !== null;
   const stacked = data.items.length <= 2;
+  const showPhoto = !stacked && hasPhoto;
   /*
-    The coloured panel holds the heading and the drawings. Without a heading
-    the drawings are all it carries, and they are gone on a phone, so there
-    it would be an empty band; with neither it is not drawn at all.
+    The coloured panel holds the heading and the photo. Without a heading the
+    photo is all it carries, and both stay out on a phone, so there it would
+    be an empty band; with neither it is not drawn at all.
   */
-  const showPanel = hasHeading || hasDrawings;
+  const showPanel = hasHeading || showPhoto;
 
   return (
     <section
@@ -53,14 +55,20 @@ export default function StoreFaqSection({ store, sectionId, data, pageData }: St
                   {data.heading}
                 </StoreHeading>
               )}
-              {hasDrawings && (
+              {showPhoto && (
                 <div
-                  aria-hidden="true"
-                  className={cn("mt-auto hidden items-end gap-5 sm:flex", !hasHeading && "mt-0")}
+                  className={cn(
+                    "relative mt-6 hidden min-h-[200px] flex-1 overflow-hidden rounded-[10px] sm:block",
+                    !hasHeading && "mt-0",
+                  )}
                 >
-                  {drawings.map((icon) => (
-                    <ProductIcon key={icon} name={icon} stroke={2.5} className="w-[92px] shrink-0" />
-                  ))}
+                  <Image
+                    src={photo.url}
+                    alt=""
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 33vw"
+                    className="object-cover"
+                  />
                 </div>
               )}
             </div>

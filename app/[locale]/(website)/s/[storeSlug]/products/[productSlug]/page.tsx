@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ProductBagWorks from "@/app/components/website/s/storeSlug/products/productSlug/ProductBagWorks";
 import ProductDescription from "@/app/components/website/s/storeSlug/products/productSlug/ProductDescription";
+import { DESCRIPTION_INLINE_LIMIT } from "@/app/lib/website/descriptionLimit";
 import MoreFromStore from "@/app/components/website/s/storeSlug/products/productSlug/MoreFromStore";
 import ProductStoreBand from "@/app/components/website/s/storeSlug/products/productSlug/ProductStoreBand";
 import ProductWindow from "@/app/components/website/s/storeSlug/products/productSlug/ProductWindow";
@@ -54,26 +55,20 @@ export default async function ProductPage({
   const storeProducts = await getStoreProducts(storeSlug);
   const moreProducts = (storeProducts?.data ?? []).filter(({ id }) => id !== product.id).slice(0, 4);
   const productCount = storeProducts?.meta.total ?? 0;
+  const longDescription = product.description.length > DESCRIPTION_INLINE_LIMIT;
 
   return (
     <TranslationsProvider messages={pickMessages(locale, ["product"])}>
       <main id="main" className="site-wrap flex-1 py-8 max-sm:py-5" style={storeThemeStyle(product.store.theme)}>
         <div className="flex flex-col gap-7">
           <StoreBreadcrumb store={product.store} locale={locale} productName={product.name} mobileStoreOnly />
-          <ProductStoreBand product={product} locale={locale} />
-          <ProductWindow product={product} locale={locale} />
-          <div aria-hidden="true" className="kerb -ms-2.5 -me-2.5" />
-          <div className="grid grid-cols-1 items-stretch gap-6 min-[1080px]:grid-cols-[1.2fr_1fr]">
-            <div className="flex flex-col">
-              <ProductDescription
-                description={product.description}
-                image={product.images[1] ?? product.images[0] ?? null}
-                locale={locale}
-              />
-              <div aria-hidden="true" className="h-3 rounded-b-sm bg-night-ink" />
-            </div>
-            <ProductBagWorks store={product.store} locale={locale} />
+          <div>
+            <ProductStoreBand product={product} locale={locale} />
+            <ProductWindow product={product} locale={locale} />
+            <div aria-hidden="true" className="kerb -ms-2.5 -me-2.5" />
           </div>
+          {longDescription && <ProductDescription description={product.description} locale={locale} />}
+          <ProductBagWorks store={product.store} locale={locale} />
           <MoreFromStore products={moreProducts} productCount={productCount} store={product.store} locale={locale} />
         </div>
       </main>

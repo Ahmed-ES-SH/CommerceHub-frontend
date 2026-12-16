@@ -1,0 +1,116 @@
+<task>
+CommerceHub frontend (Next.js 16, React 19, Tailwind 4, Arabic + English). Fix the UI/UX audit findings of TWO pages: Product details (/{locale}/s/{store}/products/{product}) and Cart (/{locale}/cart), plus the wrong sample product photos.
+Read in full first: audits/UI-UX/website/product-details.md and audits/UI-UX/website/cart.md. The decisions below settle how each finding is fixed; where they differ from the audit, THIS BRIEF wins.
+The owner's two rules: R1 little empty white space, R2 real photos on product and store cards.
+</task>
+
+<files_you_own>
+- app/components/website/s/storeSlug/products/** and app/[locale]/(website)/s/[storeSlug]/products/[productSlug]/page.tsx
+- app/components/website/cart/** and app/[locale]/(website)/cart/page.tsx
+- app/components/website/shared/: QuantityStepper.tsx, CartBag.tsx, StoreBreadcrumb.tsx
+- app/components/global/ProductPrice.tsx: ONLY to add one size
+- app/hooks/website/: useCartPage.tsx, useProductPurchase.tsx, and new hooks for these two pages
+- app/helpers/website/resolveCart.ts, app/helpers/website/cartFocus.ts
+- app/lib/global/mockData/: images.ts, productPhotos.ts, define.ts, products/*.ts (NOT storePages.ts, NOT stores.ts)
+- app/lib/dashboard/mockData/copperKettleProducts.ts: ONLY the `images` of two products and the import
+- app/translations/{en,ar}/product.json and cart.json
+The other agent is editing: search/, the storefront files directly in s/storeSlug/, global/storeSections, Street*, StoreHeader, ErrorStreet, ProductStoreTag, routes.ts, storePages.ts, search/storefront/street.json, DESIGN.md. Do not touch those, nor ProductCard, SectionHead, EmptyPanel, MoreStores (the Unsubscribe page still uses it).
+</files_you_own>
+
+<product_page>
+D1 (F1, F4, F6) New layout of the product window. Today ProductWindow is a two-column grid whose white buy box stretches to the gallery's height.
+- Split the buy box into two white blocks so that name and price come first on phones:
+  * ProductHeading.tsx: the h1 and the price.
+  * ProductBuyPanel.tsx: description, option pickers, stock line, stepper + Add to bag, limit note, bag note, facts.
+- Both need the purchase state, so move it up: a new hook app/hooks/website/useProductBuyBox.tsx holds what ProductBuyPanel computes today (useMockScenario, useProductPurchase, useAddToCart, status, stockMessage, cartProduct, canAdd, limitReached) and returns only what the three components need, including one add() function. ProductWindow becomes a client component that calls it once and passes it down. Behaviour must stay exactly the same: the same stock states, limits, sold-out rules and the same arguments to addToCart.
+- Grid on ProductWindow, DOM order heading, gallery, buy panel: "grid grid-cols-1 gap-y-3 lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:gap-x-6 lg:gap-y-0", keeping its border and tint classes. From lg: gallery col-start-1 row-start-1 row-span-2; heading col-start-2 row-start-1, rounded-t-2xl with no bottom padding; buy panel col-start-2 row-start-2 self-start, rounded-b-2xl, so the two white blocks join into one box as tall as its content. Below lg each block has its own full rounding (rounded-2xl). Padding p-5 sm:p-6.
+- No empty white area: the buy panel is never stretched. No sticky column.
+- The description goes at the top of the buy panel as <p className="whitespace-pre-line"><bdi>…</bdi></p> when it is 240 characters or shorter (a named constant). A longer one keeps a full-width ProductDescription section under the window: no image, heading text-lg font-semibold in the normal text face (not text-headline), p-6, rounded-xl. Delete its image prop.
+- Facts: a <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-sm border-t border-kerb-line pt-4">, dt text-dusk-ink, dd font-semibold, from data the product already has: Category (translated, when it has one; remove the small category line above the name), Size or pack (the variant's title, only when the product has no option pickers), Product code (the selected variant's sku, in <bdi dir="ltr">). Put it in its own file ProductFacts.tsx. Do NOT invent material, care or dimensions.
+D2 (F2) ProductPrice gets a third size "page": the same inline layout as "card" but the amount text-2xl. Used by ProductHeading. Share the markup of "card", don't copy it.
+D3 (F3) Wrong second photos: see <sample_photos>. In ProductGallery the large photo keeps alt={image.alt_text}. The description image is gone (D1).
+D4 (F5) ProductBagWorks: full width under the window, p-6, heading text-lg font-bold (no text-headline), and the three facts in one row: "grid gap-4 sm:grid-cols-3". Remove the two-column wrapper and the extra ink bar around ProductDescription from page.tsx. Keep the kerb under the window.
+D5 (F6) Phones and tablets (below lg):
+- the gallery's large photo is aspect-[4/3] below lg and aspect-square from lg.
+- New ProductStickyBar.tsx: "fixed inset-x-0 bottom-0 z-30 flex items-center gap-3 border-t border-kerb-line bg-canvas-white p-3 lg:hidden" with bottom safe-area padding (pb-[max(0.75rem,env(safe-area-inset-bottom))]): the price, the selected variant's title when the product has options, and an accent "Add to bag" button with the same add() and the same disabled rule. It shows ONLY while the main Add to bag button is still below the screen, so it never covers the footer: observe that button with an IntersectionObserver in a small hook (entry not intersecting and entry.boundingClientRect.top > 0). Render nothing before the observer answers, and nothing when everything is sold out.
+D6 (F7, F8) MoreFromStore: grid "grid grid-cols-4 gap-x-[22px] gap-y-7 max-lg:grid-cols-3 max-md:grid-cols-2 max-sm:gap-x-3.5 max-sm:gap-y-[22px]" and showStoreTag={false}.
+D7 (F9) skip. D8 Arabic: the h1 must not carry dir="auto"; keep <bdi> inside it, so it lines up with the page direction. Do the same for the description, and for h3 product names in the cart.
+
+New product.json keys (en / ar): facts.category "Category" / "الفئة"; facts.size "Size or pack" / "المقاس أو العدد"; facts.code "Product code" / "رمز المنتج".
+</product_page>
+
+<sample_photos>
+Gallery photos after the first come from a shared pool, so a ramen bowl shows grey vases. Every gallery photo must show the product itself. You can't look at photos, so do NOT look for new ones: the extra photos become close-up crops of the product's own photo (Unsplash's crop parameters do this).
+- productPhotos.ts: replace the free-text `crop` string with focus?: { x: number; y: number; zoom: number } and convert the one entry that uses it (copper-watering-can: 0.58, 0.9, 3). Its lead photo URL must come out the same as today.
+- images.ts: export productGallery(slug, name, idPrefix, count): ImageResource[]: the own photo first (id `${idPrefix}-img-lead`, alt = name), then count-1 close-ups (ids `${idPrefix}-img-1`, `-img-2`, …; alt `${name}, close-up`; sort_order in order). Close-up n uses &crop=focalpoint&fp-x=&fp-y=&fp-z= with the photo's focus (default 0.5, 0.5, zoom 1) shifted and zoomed by a small constant table: (0, 0, ×1.7), (-0.15, -0.15, ×2.2), (0.15, 0.15, ×2.2); keep x and y between 0 and 1. No photo for the slug: an empty list.
+- The id "p301-img-1" must still exist: a sample store page uses it.
+- define.ts: galleryPhotos and the photo cursor go; use productGallery. Drop the `pool` parameter from defineProducts and from its six callers in products/*.ts.
+- poolPhotos, leadPhoto and the big pools go. heroPhoto(pool, alt, idPrefix) keeps its signature and exactly today's photos (the LAST id of each pool), from a small map of one id per subject; stores.ts must need no change. Remove the unused subject "mug" if stores.ts doesn't use it.
+- copperKettleProducts.ts: use productGallery for "stacking-planter" (3 photos, p315) and "footed-fruit-bowl" (2 photos, p316). Add both to productPhotos.ts under Copper Kettle, marked "// stand-in": stacking-planter "1519336056116-bc0f1771dec8", footed-fruit-bowl "1610701596061-2ecf227e85b2".
+- Update the header comments of these files.
+</sample_photos>
+
+<cart_page>
+C1 (F9, F6) Awning: use "awning-compact focus-on-dark z-2" instead of "awning … py-10", h1 className="text-tool-title" (id cart-heading and tabIndex stay). When the cart is loaded and empty, the h1 is t.emptyTitle, the line under it t.emptyText, and an accent PillLink "Browse stores" stands at the inline end of the awning row (under the text on phones). So the dashed box goes: delete CartEmptyState.tsx. Put the awning in CartAwning.tsx. Page body padding: py-8.
+C2 (F6, F5) New CartProducts.tsx ({ title, products, locale }): an h2 className="text-tool-title" and up to 4 ProductCards in "grid grid-cols-4 gap-x-[22px] gap-y-7 max-md:grid-cols-2 max-sm:gap-x-3.5 max-sm:gap-y-[22px]"; renders nothing without products. The data is the home page's featured products: cart/page.tsx calls getHomeData() on the server and passes `featured` to CartPage.
+- Empty cart: CartProducts titled t.featuredTitle with the first 4.
+- Cart with bags: titled t.moreTitle, the featured products of stores that have no bag here. Choose them ONCE when the block first mounts (useState initializer in a small wrapper component that mounts only when the cart is loaded and not empty), because adding one of them gives its store a bag, and the card must not vanish under the shopper's finger.
+- Remove MoreStores from the cart, and `recommendations`, its type and recommendedStores() from resolveCart.ts. Remove the keys visit, moreStoresTitle and seeFeatured from cart.json if nothing else uses them.
+C3 (F3, F4) New CartOverview.tsx, shown from two bags up, above the bags: one slim row (rounded-xl bg-canvas-white px-5 py-3, flex wrap, items-center, justify-between): "2 bags · $53.00 excl. tax and shipping", and when signed out a link t.signInOnce to routes.login(locale, routes.cart(locale)), font-semibold text-awning-cobalt underline, min-h-11. The combined subtotal is computed in resolveCart.ts (a new field bagsSubtotal, formatted, the sum of the bags' subtotal_cents), never in a component. No guest checkout anywhere.
+- The first bag that CAN be checked out gets an accent (marigold) "Check out"; the others stay line buttons.
+C4 (F1, F2) One bag (CartStoreSection). Delete CartBagColumn's 200px drawing; target about 200px for a one-item bag on desktop.
+- Fascia row: the name, then formatPlural(t.items, itemCount) in text-sm opacity-90, then Visit store at the end. min-h-14.
+- Body: "grid grid-cols-1 items-start gap-4 border-x-8 border-store bg-store-tint p-3 sm:border-x-12 sm:p-4 md:grid-cols-[112px_minmax(0,1fr)] lg:grid-cols-[112px_minmax(0,1fr)_280px]".
+- First column, "hidden md:block", aria-hidden: CartBagMark.tsx, the store's bag drawn 96px wide with BagShape, its height in proportion to theme.bag, with the first two item icons peeking out of the top as CartBag does, standing on a short kerb. No text on it (the fascia has the name and the count). Handles are drawn above the shape's box, so leave room at the top. If BagShape cannot be drawn small by its width and height, scale its box with CSS from the real size.
+- Items card: self-start, p-4.
+- Summary card: p-4 gap-3; md:col-span-2 lg:col-span-1 lg:sticky lg:top-24. Below lg, subtotal (start) and Check out (end) share one row "flex items-center justify-between gap-3" with the progress line under them; from lg it is one column with a full-width button. The subtotal amount is text-2xl, not text-4xl. Progress bar h-1.5. "You'll sign in first." sits directly under its button.
+- Gap between bags: gap-8.
+C5 (F8) CartLineItem: a grid: photo 72px (sm: 88px) | name column minmax(0,1fr) | stepper with Remove under it | line total. On phones (below sm) the photo and the name column share the first row, and stepper, Remove and total sit in one row under them. Unit price and "excl. tax" stay together: the tax label is whitespace-nowrap. Put a real space between the price and the label, so a screen reader doesn't run them together. The row's vertical padding: py-4.
+C6 (F7) The Remove button's aria-label: t.removeItem with product and store (formatMessage + isolate). Its visible text stays "Remove".
+C7 Focus: focusAfterCartRemoval must still find cart-remove-*, cart-store-* and cart-heading.
+
+cart.json keys (en / ar):
+- removeItem: "Remove {product} from your {store} bag" / "أزِل {product} من كيس {store}"
+- bags: one "{count} bag", other "{count} bags" / zero "لا أكياس", one "كيس واحد", two "كيسان", few "{count} أكياس", many "{count} كيسًا", other "{count} كيس"
+- overview: "{bags} · {amount} excl. tax and shipping" / "{bags} · {amount} غير شامل الضريبة والشحن"
+- signInOnce: "Sign in once for all bags" / "سجّل الدخول مرة واحدة لكل الأكياس"
+- moreTitle: "Add from another store" / "أضِف من متجر آخر"
+- featuredTitle: "Featured on the street" / "مختارات من الشارع"
+</cart_page>
+<ground_rules>
+- You are one of TWO agents editing this working tree at the same time. Edit ONLY the files in <files_you_own>. If you think another file must change, do not touch it: write it in your report.
+- NEVER run: git add, git commit, git stash, git checkout, git restore, git reset, git clean, npm install, npm run build, next build, next dev. Do not start a server or a browser. Do not spawn sub-agents.
+- Leave your work uncommitted in the working tree.
+- This Next.js version (16.5) has breaking changes. Before writing code that touches routing, search params, next/link, next/image or caching, read the matching guide in node_modules/next/dist/docs/.
+- Read AGENTS.md ("App structure", "Arabic and English", "File size", "Design system") and follow it. Its lines about delegation, guard skills and reviews are for the orchestrator, not for you.
+- Every file stays at 300 lines or fewer. Split by responsibility, never by squeezing lines.
+- One component per file, PascalCase, default export. Components only one page uses live in that page's folder. Never import from another page's folder.
+- No hard-coded interface text: every string is in BOTH app/translations/en/<ns>.json and app/translations/ar/<ns>.json with the same keys. Use the Arabic wording given here. Arabic plurals need all six forms (zero, one, two, few, many, other), as the existing files do. Remove keys nothing uses any more, from both files.
+- common.json and status.json are closed. Do not edit them.
+- Logical properties only (ms/me/ps/pe/start/end/text-start). Never ml/mr/pl/pr/left/right. Use rtl: only to flip a directional icon or a gradient/mask.
+- No hex colors, no new tokens, no new fonts. The audit files suggest hex values: ignore those and use the tokens: night-ink, canvas-white, dusk-ink, kerb-line, marigold, awning-cobalt, pavement, pavement-deep, error-brick, store, store-on, store-tx, store-tint.
+- cn() DROPS text-tool-title, text-headline and text-display when a text color class is in the same call. Put those three only in a plain className string, never inside cn(). cn() also does not merge pt-section/pb-section with other padding: never pass both.
+- Store names and product names are seller text: wrap them in <bdi>. Use richMessage() for strings with markup, formatMessage()+isolate() for aria-labels, formatPlural() for counts, formatNumber()/<Money> for numbers.
+- Touch targets are at least 44px on coarse pointers (pointer-coarse:min-h-11). Nothing is told by color alone.
+- Delete components, helpers, hooks, types and translation keys your change leaves unused (grep first). No dead code, no commented-out code, no TODOs.
+- Comments: short, and only for a reason the code can't show. Never mention the audit, finding ids (F1, F2...), waves or this brief in code. Update an existing header comment when your change makes it wrong.
+- Keep it simple: no abstraction with a single caller unless the brief names it, no defensive code for cases that can't happen.
+- Check each finding in the code first. If it is already handled, change nothing and report "already fine".
+</ground_rules>
+
+<verification_loop>
+Run these before finishing and fix what they report in YOUR files (the other agent's files may be mid-edit; ignore errors there, but list them):
+  npm run lint 2>&1 | tail -40
+  npm run check:lines 2>&1 | tail -20
+  npm run check:translations 2>&1 | tail -20
+  npx tsc --noEmit 2>&1 | head -40
+Then run `git status --short` and confirm that you changed only files you own.
+</verification_loop>
+
+<structured_output_contract>
+End with a written report:
+1. One line per finding id: fixed / already fine / skipped, and how.
+2. Files added, changed and deleted.
+3. The result of each of the four checks (pass, or the first errors).
+4. Anything you did differently from the brief, left open, or think the orchestrator must decide.
+</structured_output_contract>

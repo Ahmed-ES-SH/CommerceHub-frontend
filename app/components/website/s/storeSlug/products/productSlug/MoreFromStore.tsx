@@ -13,7 +13,7 @@ export default function MoreFromStore({ products, productCount, store, locale }:
   if (!products.length) return null;
   const t = getTranslations(locale, "product");
   return (
-    <section aria-labelledby="more-from-store-heading" className="flex flex-col gap-6">
+    <section aria-labelledby="more-from-store-heading" className="flex flex-col gap-6 pt-5">
       <div className="flex flex-wrap items-baseline justify-between gap-4">
         <h2 id="more-from-store-heading" className="text-headline font-bold">
           {richMessage(t.moreFrom, { store: <bdi>{store.name}</bdi> })}
@@ -25,8 +25,10 @@ export default function MoreFromStore({ products, productCount, store, locale }:
           {formatPlural(t.seeAllProducts, productCount, locale)}
         </Link>
       </div>
-      <div className="grid grid-cols-1 items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        {products.map((product) => <ProductCard key={product.id} product={product} locale={locale} />)}
+      <div className="grid grid-cols-4 gap-x-[22px] gap-y-7 max-lg:grid-cols-3 max-md:grid-cols-2 max-sm:gap-x-3.5 max-sm:gap-y-[22px]">
+        {products.map((product) => (
+          <ProductCard key={product.id} product={product} locale={locale} showStoreTag={false} />
+        ))}
       </div>
     </section>
   );

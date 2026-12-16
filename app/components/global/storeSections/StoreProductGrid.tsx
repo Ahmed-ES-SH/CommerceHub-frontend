@@ -38,6 +38,7 @@ export default function StoreProductGrid({
   showFilter,
 }: StoreProductGridProps) {
   const t = useTranslation("storefront");
+  const joiner = useTranslation("common.listJoiner");
   const select = useStoreCategory(locale, store.slug);
 
   useEffect(() => {
@@ -78,7 +79,13 @@ export default function StoreProductGrid({
               className="aria-pressed:bg-night-ink aria-pressed:text-canvas-white"
             >
               {filter.label}
-              <span className="tnum ms-2 font-semibold opacity-70">{formatNumber(filter.count, locale)}</span>
+              <span className="sr-only">
+                {joiner}
+                {formatPlural(t.categoriesGrid.products, filter.count, locale)}
+              </span>
+              <span aria-hidden="true" className="tnum ms-2 font-semibold opacity-70">
+                {formatNumber(filter.count, locale)}
+              </span>
             </PillButton>
           ))}
         </div>
@@ -93,6 +100,7 @@ export default function StoreProductGrid({
             product={product}
             locale={locale}
             href={routes.product(locale, product.store.slug, product.slug)}
+            showStoreTag={false}
           />
         ))}
       </div>

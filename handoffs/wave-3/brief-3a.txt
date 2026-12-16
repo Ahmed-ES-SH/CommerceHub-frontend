@@ -1,0 +1,131 @@
+<task>
+CommerceHub frontend (Next.js 16, React 19, Tailwind 4, Arabic + English). Fix the UI/UX audit findings of TWO pages: Search (/{locale}/search) and Storefront (/{locale}/s/{store}).
+Read in full first: audits/UI-UX/website/search.md and audits/UI-UX/website/storefront.md. The decisions below settle how each finding is fixed; where they differ from the audit, THIS BRIEF wins.
+The owner's two rules: R1 little empty white space, R2 real photos on product and store cards.
+</task>
+
+<files_you_own>
+- app/components/website/search/** (add, change, delete)
+- app/[locale]/(website)/search/page.tsx
+- app/components/website/s/storeSlug/*.tsx (the files directly in this folder ONLY; products/ belongs to the other agent)
+- app/components/global/storeSections/**
+- app/components/website/shared/: Street*.tsx, ClosedStreetFront.tsx, ClosedFrontGoods.tsx, ErrorStreet.tsx, StoreHeader.tsx, StoreUnavailable*.tsx
+- app/components/global/ProductStoreTag.tsx
+- app/components/global/errors/ProductNotFoundPage.tsx, app/[locale]/not-found.tsx, app/[locale]/(website)/not-found.tsx: ONLY to pass the new ErrorStreet prop
+- app/helpers/website/searchCatalog.ts; a new app/lib/website/searchSort.ts; a new app/helpers/website/quotedTerm.tsx
+- app/lib/global/routes.ts: ONLY the `search` entry
+- app/lib/global/mockData/storePages.ts
+- app/translations/{en,ar}/search.json, storefront.json, street.json
+- DESIGN.md: ONLY the two bullets "Storefront pages" and "Search results page" under "Extending the System"
+The other agent is editing: products/, cart, MoreStores, QuantityStepper, CartBag, StoreBreadcrumb, ProductPrice, sample product photos, product.json, cart.json. Do not touch those, nor ProductCard, SectionHead, EmptyPanel, CategoryChips, or anything in website/home.
+</files_you_own>
+
+<search_page>
+Target: results visible on the first screen at 1440x900.
+
+S1 (F1, F2, F6, F9, F10). On the search page the tall street is replaced by ONE ROW of small store fronts that also filters the results. The home page keeps the tall street and its live search untouched.
+- Delete SearchStreet.tsx. New server component SearchFronts.tsx, shown only when there is a `term`. Props: locale, term, stores (StoreCard[] in street order), hitsByStore, total, selectedStore (slug or null), sort.
+- Markup: <nav aria-label={t.fronts.label} className="site-wrap mt-12"> with a <ul className="flex gap-2 overflow-x-auto py-1 [scrollbar-width:none]">, then <div aria-hidden="true" className="kerb -mx-2.5" />. Each <li className="min-w-[136px] flex-1" style={storeThemeStyle(store.theme)}>. Every front is h-16, rounded-t-lg, px-3, two lines: the store's name (StoreName role="productTag", truncate, no href) and under it a 0.8rem tnum count.
+- First item "All stores" with the total: bg-canvas-white, border-2 border-night-ink, links to the search without `store`.
+- A store with matches: a Link, bg-store text-store-on, name + formatPlural(t.fronts.matches, n), to routes.search(locale, term, { store, sort }) with scroll={false}.
+- A store with no match: NOT a link. A shutter-slats ground with the name and t.fronts.noMatch on a rounded bg-night-ink text-canvas-white plate.
+- Selected item ("All stores" when no store is selected): aria-current="true", an inset marigold ring (ring-3 ring-inset ring-marigold) and a lucide Check icon (aria-hidden), so it is not color alone.
+- When nothing on the street matches (total 0) every front is shuttered; then give the whole nav wrapper aria-hidden="true" and render no links in it (the "All stores" item is left out), because the panel below says it in words.
+- routes.search becomes search: (locale, query = "", filters: { page?: number; store?: string; sort?: string } = {}) => withQuery(`/${locale}/search`, { q: query, ...filters }). Update every caller that passes a page (only SearchPagination).
+- searchCatalog gets optional `store` (slug) and `sort` in its options. Put `export const SEARCH_SORTS = ["price_asc", "price_desc"] as const`, its type SearchSort, and a parser from a query value in app/lib/website/searchSort.ts (client components import it, so it must not import mock data). Filter and sort before paginate(). Sort by price_from_cents on a copy. An unknown `sort` is ignored. A `store` that has no match for the term is ignored, as if it were absent.
+- SearchResults reads ?store= and ?sort=. The awning counts and hitsByStore always come from the unfiltered street query (its meta.total); the grid query uses store and sort. Pagination keeps store and sort in its links.
+- SearchGrid: replace SectionHead with a slim toolbar: a flex wrap row, items-end justify-between gap-x-6 gap-y-3 mb-5. Start: <h2 id="results-heading" className="text-[1.25rem] font-bold"> with t.results.title, or richMessage(t.results.atStore, { store: <bdi>name</bdi> }) when a store is selected; under it the lede line in text-dusk-ink with aria-live="polite" (selected store: formatPlural(t.fronts.matches, total) + the page text). End: the sort control. Section classes: "scroll-mt-24 pt-7 pb-section".
+- New client component SearchSort.tsx: a visible label t.sort.label and a native <select> (h-11 rounded-full border-2 border-night-ink bg-canvas-white ps-4 pe-8) with: t.sort.street (value ""), t.sort.price_asc, t.sort.price_desc. On change: router.replace(routes.search(locale, term, { store, sort }), { scroll: false }) and back to page 1.
+- SearchAwning: pt-8 pb-6 instead of pt-[42px] pb-[38px]; h1 max-w-[24ch].
+- SearchFallback: match the new heights: awning h-[200px] max-lg:h-[320px], then one site-wrap mt-12 h-[84px] block.
+- HomeSearchProvider still uses useStreetFronts and mostMatchedFront: leave that hook alone.
+
+S2 (F3) No results: fronts row (all shuttered), then SearchState with the EmptyPanel (title, body, Clear search), then a featured grid. Section spacing pt-8.
+
+S3 (F4) Empty query and a too-short query: no fronts row. Instead of the dashed panel: an h2 text-[1.25rem] font-bold with the title, the body line, "Clear search" for a too-short query, then CategoryChips (import from website/shared; build `categories` the same way the home page does, see how HomeCategories gets them) with label t.categoriesLabel, then the featured grid. Section spacing pt-12.
+- The featured grid for S2 and S3 is one component, SearchFeatured.tsx: an h2 className="text-tool-title" (t.featuredTitle) and the first 4 of home.featured in "grid grid-cols-4 gap-x-[22px] gap-y-7 max-md:grid-cols-2 max-sm:gap-x-3.5 max-sm:gap-y-[22px]", mt-8 above it. Render nothing when there are none.
+
+S4 (F5) The shutter label must not exist in the page when there is no term: in StreetShutter render the label span only when the label is not empty, and in ClosedStreetFront pass "" when `term` is empty. The shutter is already aria-hidden; keep that.
+
+S5 (F8) ProductStoreTag: remove the sr-only category word, so the link's name is the store's name. The icon stays and is decorative. Drop the hook, and "use client" if nothing else needs it.
+
+S6 (F7, F11) already fixed / already fine: "?q=" is kept by the language links, and كوب, شاي, صوف, نبتة are product tags. Only confirm.
+
+S7 Arabic quotes: the quote marks must sit OUTSIDE the isolated term: «<bdi>mug</bdi>». Write quotedTerm(quote: string, term: string): ReactNode in app/helpers/website/quotedTerm.tsx = richMessage(quote, { term: <bdi>{term}</bdi> }) and use it where SearchAwning, SearchState, StreetNote and StreetWindow now build <bdi>{formatMessage(quote, { term })}</bdi>.
+
+S8 Arabic closed-front shutter labels (home page, from 820px up): in StreetShutter's narrow (not `wide`) branch add rtl classes so the label runs horizontally and wraps inside the front instead of vertically: rtl:[writing-mode:horizontal-tb] rtl:whitespace-normal rtl:text-center, with a max width that fits an 88px front. English stays as it is.
+
+S9 ErrorStreet still shows category icons: add an optional prop windows?: Record<string, ProductCard[]> and pass product={windows?.[store.slug]?.[0]} to ClosedStreetFront. StoreNotFound, the two not-found.tsx pages and ProductNotFoundPage pass `data.windows` where they already have getHomeData() data on the server. AreaErrorPage passes nothing (its street must not pull sample products into the browser).
+
+New search.json keys (en / ar):
+- fronts.label: "Filter the results by store" / "صفِّ النتائج حسب المتجر"
+- fronts.all: "All stores" / "كل المتاجر"
+- fronts.matches: one "{count} match", other "{count} matches" / zero "لا نتائج", one "نتيجة واحدة", two "نتيجتان", few "{count} نتائج", many "{count} نتيجة", other "{count} نتيجة"
+- fronts.noMatch: "No match" / "لا نتائج"
+- results.atStore: "Matches at {store}" / "النتائج في {store}"
+- sort.label: "Sort by" / "رتّب حسب"; sort.street: "Street order" / "ترتيب الشارع"; sort.price_asc: "Price: low to high" / "السعر: من الأقل إلى الأعلى"; sort.price_desc: "Price: high to low" / "السعر: من الأعلى إلى الأقل"
+- categoriesLabel: "Browse stores by category" / "تصفّح المتاجر حسب الفئة"
+- featuredTitle: "Featured on the street" / "مختارات من الشارع"
+</search_page>
+
+<storefront_page>
+The storeSections components are also drawn, narrow, inside the vendor's landing page builder preview. Do not change their props in a way that breaks app/components/vendorDashboard/** (you may not edit those files).
+
+P1 (F1) Order of the sample pages in storePages.ts, so products come early. Sellers still order their own sections: the renderer keeps the order it is given.
+- copper-kettle: categoriesGrid, grid, banner, hero, ck-story, faq, newsletter. Delete the ck-featured section (the shelf does that job) and the ck-about section; move its first sentence "Copper Kettle is Maren and Jo, a wheel each and one gas kiln we fire every Thursday." to the start of the ck-story paragraphs and make sure the story doesn't repeat itself.
+- every other store: featured first, then grid, then hero, then text, then newsletter.
+- Keep all remaining section ids and the image key "p301-img-1".
+P2 (F2) StoreHeroSection: photo "aspect-[21/8] max-h-[420px] max-md:aspect-[4/3]", and the text row under it mt-6 gap-x-8 items-start instead of mt-9 / gap-x-14 / items-end.
+P3 (F3) Category tiles already set ?category= and reveal the shelf: confirm only. But tiles now come first, so reduce their photo height from h-[460px] max-md:h-[380px] max-sm:h-[240px] to h-[260px] max-md:h-[220px] max-sm:h-[180px].
+P4 (F4) StoreFaqSection: replace the two product line drawings with one real photo: the LAST product in pageData.products that has an image. It fills the rest of the coloured panel: a relative, overflow-hidden, rounded-[10px], min-h-[200px] flex-1 box under the heading with next/image fill, object-cover, alt="" and a right `sizes`. Same visibility rules as the drawings had (hidden on phones; the panel is not drawn with neither heading nor photo). When `stacked` (one or two questions) show the heading band only, with no photo. Rename the variables and rewrite the header comment.
+P5 (F5) The banner's "See the seconds" link goes to the seconds product: "/s/copper-kettle/products/seconds-mug" (check that internalLink accepts it).
+P6 (F6) StoreProductGrid passes showStoreTag={false} to ProductCard.
+P7 (F7) StoreFeaturedPlinth: photo size-36 (144px; max-md:size-28), ProductPhoto size={144}, and BLOCK_TOP about half: ["pt-7", "pt-12 max-md:pt-8", "pt-9", "pt-5"].
+P8 (F8, F11) StoreHeader: the window shows real photos instead of line icons. Take the first 4 products with an image; each is a framed photo standing on the kerb, like ClosedFrontGoods: relative, overflow-hidden, rounded-t-md, border-[3px] border-b-0 border-canvas-white, bg-store-tint, with ProductPhoto inside. Stepped sizes: size-[124px], size-[92px], size-[108px], size-[84px]; on phones (max-md) size-[68px] and the 4th hidden. They stay aria-hidden. Reduce min-h-[208px] to min-h-[168px]. A store without product photos shows no goods. Remove "{products}. " from storefront.json header.meta in both languages (the fascia already shows the count) and the value passed for it.
+P9 (F9) Shelf filter chips read "Mugs and cups5": keep the visible number but make it aria-hidden, and add an sr-only ", 5 products" after the label, using a storefront.json plural that already exists if one fits.
+P10 (F10) Sellers' own text stays in their language. Check that every word CommerceHub itself writes on this page comes from storefront.json in Arabic, and that each piece of seller text on the page is inside <bdi> in a block that follows the page direction. Fix what isn't.
+P11 (F12) StoreUnavailableShop: the shutter block h-[320px] max-sm:h-[200px] becomes h-40 at every size.
+P12 Phones, StoreFeaturedSection: the sideways row gets a fade at its inline end below 820px: max-md:[mask-image:linear-gradient(to_right,black_calc(100%-48px),transparent)] max-md:rtl:[mask-image:linear-gradient(to_left,black_calc(100%-48px),transparent)], and enough inline-end padding that the last plinth clears the fade when scrolled to the end.
+P13 (R1) StoreTextWithPhoto: md:min-h-[480px] becomes md:min-h-[360px], min-h-[320px] becomes min-h-[240px].
+
+DESIGN.md, replace the two bullets with:
+- **Storefront pages:** the store's open front (fascia plus window, with framed photos of its goods standing on the kerb) is the page header, under the platform header. Products come early: the sample pages show the categories or featured goods, then the whole shelf, then the story. The store's face and colors lead; platform chrome stays cobalt and marigold.
+- **Search results page:** one row of 64px store fronts on a kerb above the results grid. Each front carries the store's name and its match count and filters the grid; a store with nothing is shuttered. The tall street stays on the home page, so results start on the first screen.
+</storefront_page>
+<ground_rules>
+- You are one of TWO agents editing this working tree at the same time. Edit ONLY the files in <files_you_own>. If you think another file must change, do not touch it: write it in your report.
+- NEVER run: git add, git commit, git stash, git checkout, git restore, git reset, git clean, npm install, npm run build, next build, next dev. Do not start a server or a browser. Do not spawn sub-agents.
+- Leave your work uncommitted in the working tree.
+- This Next.js version (16.5) has breaking changes. Before writing code that touches routing, search params, next/link, next/image or caching, read the matching guide in node_modules/next/dist/docs/.
+- Read AGENTS.md ("App structure", "Arabic and English", "File size", "Design system") and follow it. Its lines about delegation, guard skills and reviews are for the orchestrator, not for you.
+- Every file stays at 300 lines or fewer. Split by responsibility, never by squeezing lines.
+- One component per file, PascalCase, default export. Components only one page uses live in that page's folder. Never import from another page's folder.
+- No hard-coded interface text: every string is in BOTH app/translations/en/<ns>.json and app/translations/ar/<ns>.json with the same keys. Use the Arabic wording given here. Arabic plurals need all six forms (zero, one, two, few, many, other), as the existing files do. Remove keys nothing uses any more, from both files.
+- common.json and status.json are closed. Do not edit them.
+- Logical properties only (ms/me/ps/pe/start/end/text-start). Never ml/mr/pl/pr/left/right. Use rtl: only to flip a directional icon or a gradient/mask.
+- No hex colors, no new tokens, no new fonts. The audit files suggest hex values: ignore those and use the tokens: night-ink, canvas-white, dusk-ink, kerb-line, marigold, awning-cobalt, pavement, pavement-deep, error-brick, store, store-on, store-tx, store-tint.
+- cn() DROPS text-tool-title, text-headline and text-display when a text color class is in the same call. Put those three only in a plain className string, never inside cn(). cn() also does not merge pt-section/pb-section with other padding: never pass both.
+- Store names and product names are seller text: wrap them in <bdi>. Use richMessage() for strings with markup, formatMessage()+isolate() for aria-labels, formatPlural() for counts, formatNumber()/<Money> for numbers.
+- Touch targets are at least 44px on coarse pointers (pointer-coarse:min-h-11). Nothing is told by color alone.
+- Delete components, helpers, hooks, types and translation keys your change leaves unused (grep first). No dead code, no commented-out code, no TODOs.
+- Comments: short, and only for a reason the code can't show. Never mention the audit, finding ids (F1, F2...), waves or this brief in code. Update an existing header comment when your change makes it wrong.
+- Keep it simple: no abstraction with a single caller unless the brief names it, no defensive code for cases that can't happen.
+- Check each finding in the code first. If it is already handled, change nothing and report "already fine".
+</ground_rules>
+
+<verification_loop>
+Run these before finishing and fix what they report in YOUR files (the other agent's files may be mid-edit; ignore errors there, but list them):
+  npm run lint 2>&1 | tail -40
+  npm run check:lines 2>&1 | tail -20
+  npm run check:translations 2>&1 | tail -20
+  npx tsc --noEmit 2>&1 | head -40
+Then run `git status --short` and confirm that you changed only files you own.
+</verification_loop>
+
+<structured_output_contract>
+End with a written report:
+1. One line per finding id: fixed / already fine / skipped, and how.
+2. Files added, changed and deleted.
+3. The result of each of the four checks (pass, or the first errors).
+4. Anything you did differently from the brief, left open, or think the orchestrator must decide.
+</structured_output_contract>

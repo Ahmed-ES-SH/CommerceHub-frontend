@@ -4,7 +4,7 @@ const MUG = "mug cup kitchen ceramic كوب فخار مطبخ";
 const BOWL = "bowl kitchen ceramic وعاء فخار مطبخ";
 const PLATE = "plate kitchen ceramic صحن أطباق فخار مطبخ";
 
-export const copperKettleProducts = defineProducts("copper-kettle", "CPK", 301, "ceramic", [
+export const copperKettleProducts = defineProducts("copper-kettle", "CPK", 301, [
   {
     slug: "speckled-stoneware-mug",
     name: "Speckled stoneware mug",
