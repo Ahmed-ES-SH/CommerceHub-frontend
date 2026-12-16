@@ -62,6 +62,9 @@
   "stillInCart": "Still in your cart",
   "goToCart": "Go to cart",
   "keepShopping": "Keep shopping",
+  "limitedSignIn": "Sign in to see this order.",
+  "limitedOther": "Only the person who placed this order can see its details.",
+  "signIn": "Sign in",
   "continuePayment": "Continue payment",
   "cancelOrder": "Cancel this order",
   "cancelling": "Cancelling…",
@@ -72,5 +75,14 @@
   "seeOrder": "See order",
   "checkingPayment": "Checking your payment…",
   "itemsHeading": "What you bought",
-  "receiptHeading": "Receipt"
+  "receiptHeading": "Receipt",
+  "nextHeading": "What happens next",
+  "nextSteps": {
+    "paid": "You paid on Stripe's secure page",
+    "confirmed": "We confirmed your order",
+    "ship": "{store} packs and ships it"
+  },
+  "stepDone": "Done",
+  "viewOrder": "View this order",
+  "printReceipt": "Print receipt"
 }

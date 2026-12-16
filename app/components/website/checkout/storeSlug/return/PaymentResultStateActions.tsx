@@ -4,7 +4,6 @@ import PillButton from "@/app/components/global/PillButton";
 import PillLink from "@/app/components/global/PillLink";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import { refundViews, type PaymentStateView } from "@/app/helpers/website/paymentOutcome";
-import type { PaymentResult } from "@/app/helpers/website/getPaymentResult";
 import type { CancelError } from "@/app/hooks/website/usePaymentResult";
 import type { Locale } from "@/app/lib/global/locales";
 import { cn } from "@/app/lib/global/utils";
@@ -12,7 +11,7 @@ import { routes } from "@/app/lib/global/routes";
 
 type Props = {
   locale: Locale;
-  paymentResult: PaymentResult;
+  storeSlug: string;
   view: PaymentStateView;
   cancelling: boolean;
   cancelError: CancelError | null;
@@ -23,7 +22,7 @@ type Props = {
 
 export default function PaymentResultStateActions({
   locale,
-  paymentResult,
+  storeSlug,
   view,
   cancelling,
   cancelError,
@@ -50,7 +49,7 @@ export default function PaymentResultStateActions({
       {view === "notPaid" && (
         <>
           <PillLink
-            href={routes.checkout(locale, paymentResult.order.store.slug)}
+            href={routes.checkout(locale, storeSlug)}
             variant="accent"
             className="min-h-12"
           >

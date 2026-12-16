@@ -6,7 +6,6 @@ import {
   getCartSnapshot,
   getServerCartSnapshot,
   subscribeCart,
-  withoutStore,
   withQty,
   writeCart,
 } from "@/app/lib/global/cartStore";
@@ -34,10 +33,6 @@ export default function CartProvider({ children }: { children: ReactNode }) {
     [setQty],
   );
 
-  const clearStore = useCallback<CartApi["clearStore"]>((storeSlug) => {
-    writeCart((current) => withoutStore(current, storeSlug));
-  }, []);
-
   const clear = useCallback(() => writeCart(() => ({})), []);
 
   const api = useMemo<CartApi>(() => {
@@ -51,11 +46,10 @@ export default function CartProvider({ children }: { children: ReactNode }) {
       add,
       setQty,
       remove,
-      clearStore,
       clear,
       storeCount: (storeSlug) => unitsIn(cart[storeSlug] ?? []),
     };
-  }, [cart, hydrated, lastAdd, add, setQty, remove, clearStore, clear]);
+  }, [cart, hydrated, lastAdd, add, setQty, remove, clear]);
 
   return <CartContext value={api}>{children}</CartContext>;
 }

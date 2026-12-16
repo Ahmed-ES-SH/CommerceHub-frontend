@@ -66,6 +66,9 @@
   "stillInCart": "ما زال في سلتك",
   "goToCart": "اذهب إلى السلة",
   "keepShopping": "تابع التسوّق",
+  "limitedSignIn": "سجّل الدخول لرؤية هذا الطلب.",
+  "limitedOther": "لا يرى تفاصيل هذا الطلب إلا من أجراه.",
+  "signIn": "سجّل الدخول",
   "continuePayment": "تابع الدفع",
   "cancelOrder": "ألغِ هذا الطلب",
   "cancelling": "جارٍ الإلغاء…",
@@ -76,5 +79,14 @@
   "seeOrder": "اعرض الطلب",
   "checkingPayment": "جارٍ التحقق من دفعتك…",
   "itemsHeading": "ما اشتريته",
-  "receiptHeading": "الإيصال"
+  "receiptHeading": "الإيصال",
+  "nextHeading": "ما الذي يحدث بعد ذلك",
+  "nextSteps": {
+    "paid": "دفعت في صفحة Stripe الآمنة",
+    "confirmed": "أكّدنا طلبك",
+    "ship": "يجهّزه {store} ويشحنه"
+  },
+  "stepDone": "تم",
+  "viewOrder": "اعرض هذا الطلب",
+  "printReceipt": "اطبع الإيصال"
 }

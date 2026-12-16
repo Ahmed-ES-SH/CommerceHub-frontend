@@ -4,13 +4,12 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { mockCancelPaymentOrder } from "@/app/helpers/website/mockCancelPaymentOrder";
 import { resolveCart } from "@/app/helpers/website/resolveCart";
-import { claimOrderOnce } from "@/app/helpers/website/handledOrders";
 import { sampleBagsWithout } from "@/app/helpers/website/cartScenarios";
 import { useCart } from "@/app/hooks/global/useCart";
 import { useMockScenario } from "@/app/hooks/global/useMockScenario";
 import { replaceCart } from "@/app/lib/global/cartStore";
 import type { PaymentOutcome } from "@/app/helpers/website/paymentOutcome";
-import type { PaymentResult } from "@/app/helpers/website/getPaymentResult";
+import type { PaymentOrderDetails } from "@/app/helpers/website/getPaymentResult";
 import type { CartState } from "@/app/lib/global/cartStore";
 import type { Locale } from "@/app/lib/global/locales";
 import { routes } from "@/app/lib/global/routes";
@@ -53,7 +52,7 @@ function viewOf(
   return MOCK_VIEWS[scenario] ?? serverOutcome;
 }
 
-export function usePaymentResult(locale: Locale, paymentResult: PaymentResult, canSeeOrder: boolean) {
+export function usePaymentResult(locale: Locale, outcome: PaymentOutcome, details: PaymentOrderDetails) {
   const router = useRouter();
   const cart = useCart();
   const scenario = useMockScenario();
@@ -63,7 +62,6 @@ export function usePaymentResult(locale: Locale, paymentResult: PaymentResult, c
   const [cancelling, setCancelling] = useState(false);
   const [cancelError, setCancelError] = useState<CancelError | null>(null);
   const basketSeeded = useRef(false);
-  const paidBagCleared = useRef(false);
   const previousView = useRef<PaymentOutcome | null>(null);
   const headingRef = useRef<HTMLHeadingElement | null>(null);
 
@@ -77,16 +75,15 @@ export function usePaymentResult(locale: Locale, paymentResult: PaymentResult, c
   const otherBags = useMemo(
     () =>
       resolveCart(cartState, "normal", locale).stores.filter(
-        (group) => group.storeSlug !== paymentResult.order.store.slug,
+        (group) => group.storeSlug !== details.order.store.slug,
       ),
-    [cartState, locale, paymentResult.order.store.slug],
+    [cartState, details.order.store.slug, locale],
   );
 
   // The server's answer leads. The page's own limit turns it into "taking
   // longer" when the payment does not come.
-  const waitsForPayment = paymentResult.outcome === "confirming";
-  const serverOutcome =
-    waitsForPayment && attempts >= POLL_LIMIT ? "takingLonger" : paymentResult.outcome;
+  const waitsForPayment = outcome === "confirming";
+  const serverOutcome = waitsForPayment && attempts >= POLL_LIMIT ? "takingLonger" : outcome;
   const view = viewOf(shopperDecision, scenario, serverOutcome);
 
   // A pending order keeps asking until the limit, then it stops asking.
@@ -108,34 +105,23 @@ export function usePaymentResult(locale: Locale, paymentResult: PaymentResult, c
     previousView.current = view;
   }, [view]);
 
-  // The paid shop's bag leaves the cart once the order is confirmed. The
-  // order's own answer decides, and each order empties a bag only once, so an
-  // old paid order does not empty a bag the shopper filled since.
-  useEffect(() => {
-    if (paymentResult.outcome !== "confirmed" || !cart.hydrated) return;
-    if (paidBagCleared.current) return;
-    paidBagCleared.current = true;
-    if (!claimOrderOnce(paymentResult.order.number)) return;
-    cart.clearStore(paymentResult.order.store.slug);
-  }, [cart, paymentResult]);
-
   // The review state brings the bags of the other shops, so the confirmed
   // page has something to show. Only the mock does this.
   useEffect(() => {
     if (scenario !== "confirmed") return;
     if (!cart.hydrated || cart.count > 0 || basketSeeded.current) return;
     basketSeeded.current = true;
-    replaceCart(sampleBagsWithout(paymentResult.order.store.slug));
-  }, [cart.count, cart.hydrated, paymentResult.order.store.slug, scenario]);
+    replaceCart(sampleBagsWithout(details.order.store.slug));
+  }, [cart.count, cart.hydrated, details.order.store.slug, scenario]);
 
   const cancelOrder = useCallback(async () => {
     setCancelling(true);
     setCancelError(null);
     try {
       const answer = await mockCancelPaymentOrder({
-        orderNumber: paymentResult.order.number,
-        orderStatus: paymentResult.order.status,
-        paymentStatus: paymentResult.order.payment_status,
+        orderNumber: details.order.number,
+        orderStatus: details.order.status,
+        paymentStatus: details.order.payment_status,
       });
       if (!answer.ok) {
         if (answer.code === "ALREADY_PAID") {
@@ -152,7 +138,7 @@ export function usePaymentResult(locale: Locale, paymentResult: PaymentResult, c
     } finally {
       setCancelling(false);
     }
-  }, [locale, paymentResult.order, router]);
+  }, [details.order, locale, router]);
 
   /* The server is asked again, and the attempts start from zero. */
   const checkAgain = useCallback(() => {
@@ -161,14 +147,10 @@ export function usePaymentResult(locale: Locale, paymentResult: PaymentResult, c
     router.refresh();
   }, [router]);
 
-  /* Ownership is decided on the server before this button is shown. */
+  /* Only the order's owner gets this far, so the button always opens this order. */
   const seeOrder = useCallback(() => {
-    router.push(
-      canSeeOrder
-        ? routes.myOrder(locale, paymentResult.order.number)
-        : routes.myOrders(locale),
-    );
-  }, [canSeeOrder, locale, paymentResult.order.number, router]);
+    router.push(routes.myOrder(locale, details.order.number));
+  }, [details.order.number, locale, router]);
 
   return {
     view,

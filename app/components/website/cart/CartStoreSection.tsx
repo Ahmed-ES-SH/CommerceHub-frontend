@@ -1,6 +1,6 @@
 import PillLink from "@/app/components/global/PillLink";
 import StoreName from "@/app/components/global/StoreName";
-import CartBagMark from "@/app/components/website/cart/CartBagMark";
+import CartBagMark from "@/app/components/website/shared/CartBagMark";
 import CartItemsPanel from "@/app/components/website/cart/CartItemsPanel";
 import CartSummary from "@/app/components/website/cart/CartSummary";
 import { formatPlural } from "@/app/helpers/global/formatPlural";

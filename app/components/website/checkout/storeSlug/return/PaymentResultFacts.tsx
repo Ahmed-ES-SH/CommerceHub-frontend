@@ -2,33 +2,35 @@
 
 import StatusBadge from "@/app/components/global/StatusBadge";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
-import type { PaymentResult } from "@/app/helpers/website/getPaymentResult";
+import type { ShopperOrder } from "@/app/lib/global/orderTypes";
 
 type Props = {
-  paymentResult: PaymentResult;
+  order: ShopperOrder;
+  /** The day the order was placed. */
+  placedOn: string;
 };
 
-export default function PaymentResultFacts({ paymentResult }: Props) {
+export default function PaymentResultFacts({ order, placedOn }: Props) {
   const t = useTranslation("paymentResult");
   const status = useTranslation("status");
 
   return (
-    <div className="rounded-2xl bg-night-ink p-6 text-canvas-white sm:p-8">
-      <dl className="grid grid-cols-1 gap-6 sm:grid-cols-3">
+    <div className="rounded-2xl bg-night-ink p-5 text-canvas-white print:bg-transparent print:text-night-ink">
+      <dl className="grid grid-cols-2 gap-5 sm:grid-cols-3">
         <div className="flex flex-col gap-1">
-          <dt className="text-ink-haze">{t.orderNumber}</dt>
-          <dd dir="ltr" className="tnum font-heading text-[1.75rem] leading-none font-extrabold">
-            {paymentResult.order.number}
+          <dt className="text-ink-haze print:text-dusk-ink">{t.orderNumber}</dt>
+          <dd className="tnum font-heading text-xl leading-none font-extrabold sm:text-2xl">
+            <bdi dir="ltr">{order.number}</bdi>
           </dd>
         </div>
         <div className="flex flex-col gap-1">
-          <dt className="text-ink-haze">{t.date}</dt>
-          <dd className="font-heading text-[1.75rem] leading-none font-extrabold">{paymentResult.placedOn}</dd>
+          <dt className="text-ink-haze print:text-dusk-ink">{t.date}</dt>
+          <dd className="font-heading text-xl leading-none font-extrabold sm:text-2xl">{placedOn}</dd>
         </div>
         <div className="flex flex-col gap-1">
-          <dt className="text-ink-haze">{status.paymentLabel}</dt>
+          <dt className="text-ink-haze print:text-dusk-ink">{status.paymentLabel}</dt>
           <dd>
-            <StatusBadge kind="payment" status={paymentResult.order.payment_status} />
+            <StatusBadge kind="payment" status={order.payment_status} />
           </dd>
         </div>
       </dl>

@@ -115,7 +115,3 @@ export function withQty(
       : lines.map((item, i) => (i === index ? { ...item, qty: nextQty } : item));
   return { ...cart, [storeSlug]: nextLines.filter((item) => item.qty > 0) };
 }
-
-export function withoutStore(cart: CartState, storeSlug: string): CartState {
-  return Object.fromEntries(Object.entries(cart).filter(([slug]) => slug !== storeSlug));
-}

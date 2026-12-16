@@ -19,7 +19,6 @@ export type CartApi = {
   add: (storeSlug: string, productSlug: string, variantId: string, qty?: number) => void;
   setQty: (storeSlug: string, variantId: string, qty: number) => void;
   remove: (storeSlug: string, variantId: string) => void;
-  clearStore: (storeSlug: string) => void;
   clear: () => void;
   /** Units in one store's bag. */
   storeCount: (storeSlug: string) => number;
