@@ -51,7 +51,7 @@ export default function VendorCouponRowMenu({
       label={formatMessage(t.label, { code: isolate(coupon.code) })}
       menuLabel={t.menuLabel}
       trigger={<MoreHorizontal className="size-5" aria-hidden="true" focusable="false" />}
-      triggerClassName="inline-flex size-11 cursor-pointer items-center justify-center rounded-full text-dusk-ink transition-colors duration-150 hover:bg-pavement hover:text-night-ink"
+      triggerClassName="inline-flex size-11 cursor-pointer items-center justify-center rounded-full text-dusk-ink transition-colors duration-150 hover:bg-pavement-deep hover:text-night-ink"
       rows={rows}
       dir={localeDirection(locale)}
     />

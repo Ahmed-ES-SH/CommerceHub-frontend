@@ -5,12 +5,17 @@ import VendorCouponsHeading from "@/app/components/vendorDashboard/vendor/coupon
 import { getVendorCoupons } from "@/app/helpers/dashboard/getVendorCoupons";
 import { getVendorStore } from "@/app/helpers/dashboard/getVendorStore";
 import { pageOfAddress } from "@/app/helpers/dashboard/vendorProductsView";
-import { knownCouponSort, knownCouponStatus } from "@/app/helpers/dashboard/vendorCouponsView";
+import {
+  knownCouponSort,
+  knownCouponStatus,
+} from "@/app/helpers/dashboard/vendorCouponsView";
 import { firstValue } from "@/app/helpers/global/firstValue";
 import { getMockScenario } from "@/app/helpers/global/getMockScenario";
 import type { Locale } from "@/app/lib/global/locales";
 
-export type VendorCouponsSearchParams = Promise<Record<string, string | string[] | undefined>>;
+export type VendorCouponsSearchParams = Promise<
+  Record<string, string | string[] | undefined>
+>;
 
 /*
   The seller's coupons (build notes 20). The filter, search word, sort and

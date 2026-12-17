@@ -6,7 +6,11 @@ import { useCopyCouponCode } from "@/app/hooks/dashboard/useCopyCouponCode";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import { cn } from "@/app/lib/global/utils";
 
-/* The code as a small ticket that copies itself; it always reads left to right, also in Arabic. */
+/*
+  The code as a small ticket that copies itself; it always reads left to right,
+  also in Arabic. Anybody sits higher in its line than the text face, so the
+  code drops 0.1em to share a line with the words beside it.
+*/
 export default function VendorCouponCode({ code, className }: { code: string; className?: string }) {
   const t = useTranslation("coupons.copy");
   const copy = useCopyCouponCode();
@@ -21,7 +25,7 @@ export default function VendorCouponCode({ code, className }: { code: string; cl
         className,
       )}
     >
-      <bdi dir="ltr" className="whitespace-nowrap">
+      <bdi dir="ltr" className="relative top-[0.1em] whitespace-nowrap">
         {code}
       </bdi>
       <Copy className="size-3.5 shrink-0 text-dusk-ink" aria-hidden="true" focusable="false" />

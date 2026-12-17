@@ -128,8 +128,12 @@ export default function ProductForm({
             <div className="min-w-0 lg:col-start-1 lg:row-start-2">
               <ProductFormBasics form={form} errors={errors} />
             </div>
-            <div className="min-w-0 lg:sticky lg:top-20 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start">
-              <ProductFormPreview form={form} />
+            {/* The column is as tall as the two panels beside it, so the sticky
+                card inside stops there and never slides over the options. */}
+            <div className="min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-stretch">
+              <div className="lg:sticky lg:top-20">
+                <ProductFormPreview form={form} />
+              </div>
             </div>
             <div className="min-w-0 lg:col-span-2 lg:col-start-1 lg:row-start-3">
               <ProductFormOptions form={form} errors={errors} />
