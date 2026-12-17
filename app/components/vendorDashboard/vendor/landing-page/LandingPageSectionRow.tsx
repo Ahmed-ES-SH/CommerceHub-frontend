@@ -1,12 +1,14 @@
 "use client";
 
 import { ChevronDown, ChevronUp, CircleAlert, GripVertical } from "lucide-react";
+import Image from "next/image";
 import LandingPageRoundButton from "@/app/components/vendorDashboard/vendor/landing-page/LandingPageRoundButton";
 import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { sectionMoveId, sectionRowId } from "@/app/helpers/dashboard/landingPageFocus";
 import { sectionHeading } from "@/app/helpers/dashboard/landingPageSections";
 import type { DraftSection } from "@/app/lib/dashboard/landingPage";
 import { landingPageIcons } from "@/app/lib/dashboard/landingPageIcons";
+import type { ImageResource } from "@/app/lib/global/catalogTypes";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import { cn } from "@/app/lib/global/utils";
 import type { DragDropZone, DragHandle } from "@/app/hooks/dashboard/useDragReorder";
@@ -33,6 +35,7 @@ export default function LandingPageSectionRow({
   selected,
   wrong,
   disabled,
+  photo,
   drag,
   onSelect,
   onMove,
@@ -45,6 +48,8 @@ export default function LandingPageSectionRow({
   wrong: boolean;
   /** A suspended store is read-only. */
   disabled: boolean;
+  /** The photo shoppers see in this section, if any. */
+  photo: ImageResource | null;
   drag?: SectionRowDrag;
   onSelect: () => void;
   onMove: (direction: "up" | "down") => void;
@@ -60,7 +65,7 @@ export default function LandingPageSectionRow({
       {...drag?.dropZone}
       className={cn(
         "flex min-h-16 items-stretch rounded-xl border border-kerb-line bg-canvas-white",
-        selected && "bg-awning-mist outline-2 outline-night-ink",
+        selected && "bg-pavement-deep outline-2 outline-night-ink",
         wrong && "border-error-brick ring-1 ring-error-brick",
         drag?.dragged && "opacity-50",
         drag?.target && "border-2 border-dashed border-awning-cobalt",
@@ -71,7 +76,7 @@ export default function LandingPageSectionRow({
           {...drag.handle}
           aria-hidden="true"
           title={formatMessage(t.drag, { name })}
-          className="hidden cursor-grab items-center px-2 text-dusk-ink xl:flex"
+          className="hidden cursor-grab items-center px-1 text-dusk-ink xl:flex"
         >
           <GripVertical className="size-4" aria-hidden="true" focusable="false" />
         </span>
@@ -83,9 +88,20 @@ export default function LandingPageSectionRow({
         onClick={onSelect}
         className="flex min-w-0 flex-1 cursor-pointer items-center gap-2.5 rounded-xl px-2 text-start"
       >
-        <Icon className="size-5 shrink-0 text-night-ink" aria-hidden="true" focusable="false" />
+        {photo ? (
+          <Image
+            src={photo.url}
+            alt=""
+            width={40}
+            height={40}
+            sizes="40px"
+            className="size-10 shrink-0 rounded-[8px] object-cover"
+          />
+        ) : (
+          <Icon className="size-5 shrink-0 text-night-ink" aria-hidden="true" focusable="false" />
+        )}
         <span className="flex min-w-0 flex-col py-2">
-          <span className="truncate text-[0.95rem] leading-tight font-bold">{name}</span>
+          <span className="line-clamp-2 text-[0.95rem] leading-tight font-bold">{name}</span>
           <span className="truncate text-[0.82rem] text-dusk-ink">
             {heading ? <bdi>{heading}</bdi> : t.notFilled}
           </span>
@@ -97,13 +113,14 @@ export default function LandingPageSectionRow({
           </span>
         )}
       </button>
-      <span className="flex shrink-0 items-center gap-0.5 pe-1.5">
+      <span className="flex shrink-0 items-center gap-0.5 pe-1.5 min-[90rem]:flex-col min-[90rem]:gap-1 min-[90rem]:py-0.5 min-[90rem]:pe-1">
         <LandingPageRoundButton
           id={sectionMoveId(section.id, "up")}
           label={formatMessage(t.moveUp, { name })}
           icon={ChevronUp}
           disabled={disabled || first}
           onClick={() => onMove("up")}
+          className="min-[90rem]:pointer-fine:size-7 min-[90rem]:pointer-fine:[&>span]:size-7"
         />
         <LandingPageRoundButton
           id={sectionMoveId(section.id, "down")}
@@ -111,6 +128,7 @@ export default function LandingPageSectionRow({
           icon={ChevronDown}
           disabled={disabled || last}
           onClick={() => onMove("down")}
+          className="min-[90rem]:pointer-fine:size-7 min-[90rem]:pointer-fine:[&>span]:size-7"
         />
       </span>
     </li>

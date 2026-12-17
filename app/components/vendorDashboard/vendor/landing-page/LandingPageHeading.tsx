@@ -1,35 +1,44 @@
+import DashboardPageHeading from "@/app/components/global/DashboardPageHeading";
 import PillLink from "@/app/components/global/PillLink";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
-import { richMessage } from "@/app/helpers/global/richMessage";
 import type { Locale } from "@/app/lib/global/locales";
 import { routes } from "@/app/lib/global/routes";
 
 /*
-  The title of the landing page builder (build notes 19) and the way to the
-  store theme. The address is a path, so it keeps its own direction inside
-  the Arabic sentence.
+  The title of the store page builder (build notes 19) and its two links: the
+  store theme, and the live page when shoppers can see it.
 */
 export default function LandingPageHeading({
   locale,
   slug,
+  published,
+  storeOpen,
 }: {
   locale: Locale;
   slug: string;
+  /** Whether the page was published at least once. */
+  published: boolean;
+  /** Whether shoppers can visit the store; one that waits for approval cannot. */
+  storeOpen: boolean;
 }) {
   const t = getTranslations(locale, "landingPage").heading;
-  const path = `/s/${slug}`;
 
   return (
-    <div className="flex flex-wrap items-end justify-between gap-4">
-      <div className="flex flex-col gap-1.5">
-        <h1 className="text-headline text-night-ink">{t.title}</h1>
-        <p className="text-[0.98rem] text-dusk-ink">
-          {richMessage(t.subtitle, { path: <bdi dir="ltr">{path}</bdi> })}
-        </p>
-      </div>
-      <PillLink href={routes.vendor.theme(locale)} variant="line" className="min-h-11">
-        {t.theme}
-      </PillLink>
-    </div>
+    <DashboardPageHeading
+      title={t.title}
+      description={t.subtitle}
+      action={
+        <>
+          <PillLink href={routes.vendor.theme(locale)} variant="line" className="min-h-11">
+            {t.theme}
+          </PillLink>
+          {published && storeOpen && (
+            <PillLink href={routes.store(locale, slug)} variant="line" className="min-h-11">
+              {t.live}
+            </PillLink>
+          )}
+        </>
+      }
+    />
   );
 }

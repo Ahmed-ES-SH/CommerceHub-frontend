@@ -8,7 +8,7 @@ import type { StoreSectionType } from "@/app/lib/global/storeSections/storeSecti
 */
 
 const line = "rounded-[3px] bg-night-ink/20";
-const block = "rounded-[3px] bg-awning-mist";
+const block = "rounded-[3px] bg-pavement-deep";
 const accent = "rounded-full bg-marigold";
 
 const sketches: Record<StoreSectionType, ReactNode> = {
@@ -79,7 +79,7 @@ const sketches: Record<StoreSectionType, ReactNode> = {
     </div>
   ),
   newsletter_cta: (
-    <div className="flex flex-1 flex-col items-center justify-center gap-1.5 rounded-lg bg-awning-mist">
+    <div className="flex flex-1 flex-col items-center justify-center gap-1.5 rounded-lg bg-pavement-deep">
       <div className={`${line} h-2 w-1/2`} />
       <div className="flex w-2/3 gap-1">
         <div className="h-2.5 flex-1 rounded-[3px] bg-canvas-white" />

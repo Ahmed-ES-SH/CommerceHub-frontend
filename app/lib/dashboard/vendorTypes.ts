@@ -168,15 +168,13 @@ export type VendorBalanceSummary = {
   pending_days: VendorPendingDay[];
   /** The money on hold beyond the next three days. */
   later_cents: number;
-  /** "How one sale becomes your share" (build notes 9). */
+  /** The worked example of one sale, for a store with no sales yet (build notes 9). */
   example_sale: {
-    order_number: string;
     order_total_cents: number;
     /** What the fee was taken from: the items after discounts, without tax and shipping. */
     fee_base_cents: number;
     platform_fee_cents: number;
     share_cents: number;
-    items: { name: string; qty: number }[];
   } | null;
   payouts: VendorPayout[];
   has_hold: boolean;

@@ -1,15 +1,16 @@
-import VendorBalanceAvailable from "@/app/components/vendorDashboard/vendor/balance/VendorBalanceAvailable";
 import VendorBalanceExample from "@/app/components/vendorDashboard/vendor/balance/VendorBalanceExample";
 import VendorBalanceFailure from "@/app/components/vendorDashboard/vendor/balance/VendorBalanceFailure";
 import VendorBalanceHeading from "@/app/components/vendorDashboard/vendor/balance/VendorBalanceHeading";
 import VendorBalanceHistory from "@/app/components/vendorDashboard/vendor/balance/VendorBalanceHistory";
+import VendorBalanceMoneyStrip from "@/app/components/vendorDashboard/vendor/balance/VendorBalanceMoneyStrip";
 import VendorBalanceNewStore from "@/app/components/vendorDashboard/vendor/balance/VendorBalanceNewStore";
-import VendorBalancePayouts from "@/app/components/vendorDashboard/vendor/balance/VendorBalancePayouts";
+import VendorBalanceOwed from "@/app/components/vendorDashboard/vendor/balance/VendorBalanceOwed";
+import VendorBalancePayoutsPanel from "@/app/components/vendorDashboard/vendor/balance/VendorBalancePayoutsPanel";
 import VendorBalancePending from "@/app/components/vendorDashboard/vendor/balance/VendorBalancePending";
-import VendorBalanceSum from "@/app/components/vendorDashboard/vendor/balance/VendorBalanceSum";
+import VendorBalanceSumPanel from "@/app/components/vendorDashboard/vendor/balance/VendorBalanceSumPanel";
 import { getVendorStore } from "@/app/helpers/dashboard/getVendorStore";
 import { loadVendorBalancePage } from "@/app/helpers/dashboard/loadVendorBalancePage";
-import { holdParts } from "@/app/helpers/dashboard/vendorBalanceView";
+import { balanceSorts, releaseDays } from "@/app/helpers/dashboard/vendorBalanceView";
 import { filterValue } from "@/app/helpers/dashboard/vendorIndex";
 import { pageOfAddress } from "@/app/helpers/dashboard/vendorProductsView";
 import { firstValue } from "@/app/helpers/global/firstValue";
@@ -20,11 +21,12 @@ import type { Locale } from "@/app/lib/global/locales";
 export type VendorBalanceSearchParams = Promise<Record<string, string | string[] | undefined>>;
 
 /*
-  The seller's Balance (build notes 9). The type of the history and the page
-  come from the address; a type the API does not know is no filter and a page
-  that is not a number is page 1. The state switch (?mock=) picks the sample
-  state. A store with no sales yet, or still waiting for review, sees the
-  two figures, one panel and the example, because everything else would be empty.
+  The seller's Balance (build notes 9). The type, sort and page of the history
+  come from the address; a type or sort the API does not know is the default,
+  and a page that is not a number is page 1. The state switch (?mock=) picks
+  the sample state. A store with no sales yet, or still waiting for review,
+  sees the two figures, one panel and the example, because everything else
+  would be empty.
 */
 export default async function VendorBalanceScreen({
   locale,
@@ -36,10 +38,14 @@ export default async function VendorBalanceScreen({
   const params = await searchParams;
   const scenario = getMockScenario(params);
   const type = filterValue(firstValue(params.type), vendorLedgerTypes);
+  const sort = filterValue(firstValue(params.sort), balanceSorts);
   const page = pageOfAddress(firstValue(params.page));
   const store = getVendorStore(params);
 
-  const outcome = await loadVendorBalancePage({ type: type ?? undefined, page }, scenario);
+  const outcome = await loadVendorBalancePage(
+    { type: type ?? undefined, sort: sort ?? undefined, page },
+    scenario,
+  );
 
   if (!outcome.ok) {
     return (
@@ -52,48 +58,66 @@ export default async function VendorBalanceScreen({
 
   const { summary, history, owed } = outcome;
   const isNewStore = summary.totals.orders_count === 0 && summary.payouts.length === 0;
+  const days = releaseDays(summary);
+  const owing = summary.balance.available_cents < 0;
 
   return (
     <>
       <VendorBalanceHeading locale={locale} storeName={store.name} />
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <VendorBalanceAvailable
-          locale={locale}
-          availableCents={summary.balance.available_cents}
-          owed={owed}
-        />
-        <VendorBalancePending
-          locale={locale}
-          pendingCents={summary.balance.pending_cents}
-          hasHold={summary.has_hold}
-          parts={holdParts(summary)}
-        />
-      </div>
-
-      {isNewStore ? (
-        <>
-          <VendorBalanceNewStore locale={locale} />
-          {summary.example_sale && (
-            <VendorBalanceExample locale={locale} sale={summary.example_sale} isExample />
-          )}
-        </>
-      ) : (
-        <>
-          <VendorBalanceSum locale={locale} totals={summary.totals} />
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-            {summary.example_sale && (
-              <VendorBalanceExample locale={locale} sale={summary.example_sale} isExample={false} />
-            )}
-            <VendorBalancePayouts
+      <div className="flex flex-col gap-4">
+        {owing ? (
+          <div className="flex flex-col gap-4">
+            <VendorBalanceOwed
               locale={locale}
-              payouts={summary.payouts}
-              paidOutCents={summary.totals.paid_out_cents}
-              scenario={scenario}
+              availableCents={summary.balance.available_cents}
+              owed={owed}
+            />
+            <VendorBalancePending
+              locale={locale}
+              pendingCents={summary.balance.pending_cents}
+              hasHold={summary.has_hold}
+              days={days}
             />
           </div>
-          <VendorBalanceHistory locale={locale} history={history} type={type} scenario={scenario} />
-        </>
-      )}
+        ) : (
+          <VendorBalanceMoneyStrip
+            locale={locale}
+            availableCents={summary.balance.available_cents}
+            pendingCents={summary.balance.pending_cents}
+            hasHold={summary.has_hold}
+            days={days}
+          />
+        )}
+
+        {isNewStore ? (
+          <>
+            <VendorBalanceNewStore locale={locale} />
+            {summary.example_sale && (
+              <VendorBalanceExample locale={locale} sale={summary.example_sale} />
+            )}
+          </>
+        ) : (
+          <>
+            <div className="overflow-hidden rounded-2xl border border-kerb-line bg-canvas-white">
+              <VendorBalanceSumPanel locale={locale} totals={summary.totals} />
+              <VendorBalancePayoutsPanel
+                locale={locale}
+                totals={summary.totals}
+                payouts={summary.payouts}
+                scenario={scenario}
+                className="border-t border-kerb-line"
+              />
+            </div>
+            <VendorBalanceHistory
+              locale={locale}
+              history={history}
+              type={type}
+              sort={sort}
+              scenario={scenario}
+            />
+          </>
+        )}
+      </div>
     </>
   );
 }

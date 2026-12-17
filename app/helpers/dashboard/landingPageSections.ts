@@ -40,6 +40,33 @@ export function removeSection(sections: DraftSection[], id: string): ListChange 
   return { sections: rest, selectedId: next?.id ?? null };
 }
 
+/** Puts a removed section back where it stood, selected at once. */
+export function insertSection(
+  sections: DraftSection[],
+  section: DraftSection,
+  place: number,
+): ListChange {
+  const at = Math.min(Math.max(place, 0), sections.length);
+  return {
+    sections: [...sections.slice(0, at), section, ...sections.slice(at)],
+    selectedId: section.id,
+  };
+}
+
+/** Whether two lists hold the same sections in the same order with the same texts. */
+export function sectionsEqual(a: DraftSection[], b: DraftSection[]): boolean {
+  if (a.length !== b.length) return false;
+  return a.every((section, index) => {
+    const other = b[index];
+    return (
+      other !== undefined &&
+      section.id === other.id &&
+      section.type === other.type &&
+      JSON.stringify(section.props) === JSON.stringify(other.props)
+    );
+  });
+}
+
 /** A section takes the place it was moved to; the rest keep their order. */
 export function moveSection(sections: DraftSection[], id: string, place: number): DraftSection[] {
   const at = indexOf(sections, id);

@@ -11,24 +11,22 @@ import type { VendorBalance, VendorBalanceSummary, VendorPayout } from "@/app/li
 import type { MockOrderRecord } from "@/app/lib/global/mockData/orders";
 
 /*
-  The seller's balance (build notes 9): the two figures, the bar of the money
-  on hold, the four numbers that add up and the history of the payouts.
+  The seller's balance (build notes 9): the two figures, the days the money on
+  hold comes off the hold, the four numbers that add up and the payouts.
 */
 
-const DAYS_IN_THE_BAR = 3;
+const DAYS_ON_HOLD = 3;
 
-/** The example of how one sale becomes a share (build notes 9). */
+/** The worked example of one sale, for a store with no sales yet (build notes 9). */
 function exampleSale(): VendorBalanceSummary["example_sale"] {
   const order = copperKettleOrders.find((candidate) => candidate.status === "confirmed");
   if (!order) return null;
   const fee = platformFeeCents(order);
   return {
-    order_number: order.number,
     order_total_cents: order.totals.grand_total_cents,
     fee_base_cents: order.totals.subtotal_cents - order.totals.discount_cents,
     platform_fee_cents: fee,
     share_cents: order.totals.grand_total_cents - fee,
-    items: order.items.map((item) => ({ name: item.product_name, qty: item.qty })),
   };
 }
 
@@ -77,8 +75,8 @@ function buildSummary(scenario: string): VendorBalanceSummary {
   return {
     balance,
     totals: balanceTotals(orders, payouts, balance),
-    pending_days: days.slice(0, DAYS_IN_THE_BAR),
-    later_cents: days.slice(DAYS_IN_THE_BAR).reduce((sum, day) => sum + day.amount_cents, 0),
+    pending_days: days.slice(0, DAYS_ON_HOLD),
+    later_cents: days.slice(DAYS_ON_HOLD).reduce((sum, day) => sum + day.amount_cents, 0),
     example_sale: exampleSale(),
     payouts,
     has_hold: balance.pending_cents > 0,

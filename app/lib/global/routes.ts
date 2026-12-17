@@ -46,7 +46,7 @@ const vendorRoutes = {
   orders: (locale: Locale, filters: OrderFilters = {}) =>
     withQuery(`/${locale}/vendor/orders`, filters),
   order: (locale: Locale, orderNumber: string) => `/${locale}/vendor/orders/${orderNumber}`,
-  balance: (locale: Locale, filters: { type?: string; page?: number } = {}) =>
+  balance: (locale: Locale, filters: { type?: string; sort?: string; page?: number } = {}) =>
     withQuery(`/${locale}/vendor/balance`, filters),
   settings: (locale: Locale) => `/${locale}/vendor/settings`,
   /** `section` opens that section; `add` opens one of that type, added if the draft has none. */
@@ -59,8 +59,8 @@ const vendorRoutes = {
   ) => withQuery(`/${locale}/vendor/coupons`, filters),
   newCoupon: (locale: Locale) => `/${locale}/vendor/coupons/new`,
   coupon: (locale: Locale, couponId: string) => `/${locale}/vendor/coupons/${couponId}`,
-  subscribers: (locale: Locale, page?: number) =>
-    withQuery(`/${locale}/vendor/subscribers`, { page }),
+  subscribers: (locale: Locale, filters: { q?: string; page?: number } = {}) =>
+    withQuery(`/${locale}/vendor/subscribers`, filters),
 };
 
 const adminRoutes = {

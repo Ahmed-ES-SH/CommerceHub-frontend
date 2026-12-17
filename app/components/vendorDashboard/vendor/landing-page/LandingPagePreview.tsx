@@ -19,7 +19,8 @@ const MOBILE_WIDTH = 360;
 
 /*
   The preview panel: the draft as shoppers will see it, on a desktop or a
-  phone. Selecting a section in the list scrolls the frame to it.
+  phone. It fills the rest of the builder's height from xl, and selecting a
+  section in the list scrolls the frame to it.
 */
 export default function LandingPagePreview({
   store,
@@ -57,10 +58,13 @@ export default function LandingPagePreview({
   return (
     <section
       aria-labelledby="landing-preview-title"
-      className="flex min-w-0 flex-col gap-4 rounded-2xl border border-kerb-line bg-canvas-white p-6 max-sm:p-4 xl:sticky xl:top-22 xl:h-[calc(100dvh-7rem)]"
+      className="flex h-full min-h-0 flex-col gap-3 rounded-2xl border border-kerb-line bg-canvas-white p-4"
     >
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 id="landing-preview-title" className="text-headline text-night-ink">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2
+          id="landing-preview-title"
+          className="font-heading text-xl font-extrabold text-night-ink"
+        >
           {t.title}
         </h2>
         <div className="flex gap-2">
@@ -69,7 +73,7 @@ export default function LandingPagePreview({
             aria-pressed={!phone}
             onClick={() => setMode("desktop")}
             className={cn(
-              "min-h-11 max-sm:hidden",
+              "h-9 pointer-coarse:h-11 max-sm:hidden",
               !phone && "bg-night-ink text-canvas-white",
             )}
           >
@@ -79,15 +83,19 @@ export default function LandingPagePreview({
             variant="line"
             aria-pressed={phone}
             onClick={() => setMode("mobile")}
-            className={cn("min-h-11", phone && "bg-night-ink text-canvas-white")}
+            className={cn("h-9 pointer-coarse:h-11", phone && "bg-night-ink text-canvas-white")}
           >
             {t.mobile}
           </PillButton>
         </div>
       </div>
 
-      <div className="min-h-0 flex-1 max-xl:h-[65dvh] max-xl:flex-none">
-        <LandingPagePreviewFrame width={phone ? MOBILE_WIDTH : DESKTOP_WIDTH} title={t.label} scrollTo={scrollTo}>
+      <div className="min-h-0 max-xl:h-[65dvh] max-xl:flex-none xl:flex-1">
+        <LandingPagePreviewFrame
+          width={phone ? MOBILE_WIDTH : DESKTOP_WIDTH}
+          title={t.label}
+          scrollTo={scrollTo}
+        >
           <LandingPagePreviewSections
             store={store}
             locale={locale}

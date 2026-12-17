@@ -21,7 +21,7 @@ export type VendorBalancePage =
   GET /vendor/ledger. Review states: "?mock=failed" and "?mock=loading".
 */
 export async function loadVendorBalancePage(
-  filters: { type?: string; page?: number },
+  filters: { type?: string; sort?: string; page?: number },
   scenario: string,
 ): Promise<VendorBalancePage> {
   try {

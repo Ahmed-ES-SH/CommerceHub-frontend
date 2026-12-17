@@ -8,12 +8,11 @@ import { storeSectionPropsSchemas } from "@/app/lib/global/storeSections/storeSe
 
 /*
   The people who are subscribed now (build notes 21): one page of the list,
-  the newest sign-ups and the Newsletter section of the published page.
+  the total and the newest sign-up, and the Newsletter section of the
+  published page.
 
-  SWAP POINT: GET /vendor/newsletter-subscribers?page= for the list, and the
-  published sections of GET /vendor/page for the Newsletter section. The
-  newest sign-ups are the first rows of page 1, so a later page needs them
-  from the API as well.
+  SWAP POINT: GET /vendor/newsletter-subscribers?page=&q= for the list, and the
+  published sections of GET /vendor/page for the Newsletter section.
 
   Review states: "?mock=failed", "?mock=loading", "?mock=empty" (no
   subscribers), "?mock=empty-no-section" (and no Newsletter section),
@@ -25,7 +24,6 @@ import { storeSectionPropsSchemas } from "@/app/lib/global/storeSections/storeSe
 
 export type VendorSubscribersResult = { ok: true; list: VendorSubscriberList } | { ok: false };
 
-const NEWEST_COUNT = 2;
 const NO_SECTION_SCENARIOS = ["no-section", "empty-no-section"];
 
 function publishedNewsletter(slug: string, scenario: string): VendorSubscriberList["newsletter"] {
@@ -39,19 +37,25 @@ function publishedNewsletter(slug: string, scenario: string): VendorSubscriberLi
 }
 
 export async function getVendorSubscribers(
-  page: number,
+  filters: { q?: string; page?: number },
   scenario: string,
 ): Promise<VendorSubscribersResult> {
   if (await scenarioFails(scenario)) return { ok: false };
   try {
+    // The list shows masked emails, so the search can only match what it shows.
     const subscribers = subscribersOfScenario(scenario);
+    const needle = filters.q?.trim().toLocaleLowerCase() ?? "";
+    const matched = needle
+      ? subscribers.filter((person) => person.email.toLocaleLowerCase().includes(needle))
+      : subscribers;
     const store = vendorStoreCard();
     return {
       ok: true,
       list: {
-        ...vendorPage(subscribers, page),
+        ...vendorPage(matched, filters.page),
         store,
-        newest: subscribers.slice(0, NEWEST_COUNT),
+        total: subscribers.length,
+        latest_at: subscribers[0]?.subscribed_at ?? null,
         hides_people: hidesPeople(scenario),
         newsletter: publishedNewsletter(store.slug, scenario),
       },

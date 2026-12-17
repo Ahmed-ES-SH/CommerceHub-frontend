@@ -43,7 +43,9 @@ export default function LandingPageTextImageForm({
       />
       <LandingPagePhotoField
         form={form}
+        sectionType="text_image"
         photos={photos}
+        heroPhoto={null}
         photoKey={data.image_key}
         onChange={(image_key) => onChange({ image_key, image_side: side })}
       />
