@@ -1,3 +1,4 @@
+import DashboardPageHeading from "@/app/components/global/DashboardPageHeading";
 import PillButton from "@/app/components/global/PillButton";
 import PillLink from "@/app/components/global/PillLink";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
@@ -22,27 +23,26 @@ export default function VendorProductsHeading({
   const t = getTranslations(locale, "vendorProducts").heading;
 
   return (
-    <div className="flex flex-wrap items-start justify-between gap-4">
-      <div className="flex flex-col gap-1.5">
-        <h1 className="text-headline text-night-ink">{t.title}</h1>
-        <p className="text-[0.98rem] text-dusk-ink">{t.subtitle}</p>
-      </div>
-      {suspended ? (
-        <div className="flex flex-col items-start gap-2 sm:items-end">
-          <PillButton variant="line" disabled>
+    <DashboardPageHeading
+      title={t.title}
+      description={t.subtitle}
+      action={
+        suspended ? (
+          <div className="flex flex-col items-start gap-2 sm:items-end">
+            <PillButton variant="line" disabled>
+              {t.addProduct}
+            </PillButton>
+            <p className="text-[0.9rem] text-dusk-ink">{t.suspendedNote}</p>
+          </div>
+        ) : (
+          <PillLink
+            href={routes.vendor.newProduct(locale)}
+            variant={noProducts ? "line" : "accent"}
+          >
             {t.addProduct}
-          </PillButton>
-          <p className="text-[0.9rem] text-dusk-ink">{t.suspendedNote}</p>
-        </div>
-      ) : (
-        <PillLink
-          href={routes.vendor.newProduct(locale)}
-          variant={noProducts ? "line" : "accent"}
-          className="w-full sm:w-auto"
-        >
-          {t.addProduct}
-        </PillLink>
-      )}
-    </div>
+          </PillLink>
+        )
+      }
+    />
   );
 }

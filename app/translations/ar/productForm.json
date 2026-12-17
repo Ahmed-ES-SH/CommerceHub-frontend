@@ -26,6 +26,7 @@
     "addressTooLong": "استخدم عنوانًا لا يزيد على {max} حرفًا.",
     "addressTaken": "منتج آخر يستخدم هذا العنوان. جرّب {suggestion}.",
     "description": "الوصف",
+    "descriptionOptional": "الوصف (اختياري)",
     "descriptionTooLong": "استخدم وصفًا لا يزيد على {max} حرف.",
     "category": "الفئة",
     "categoryPlaceholder": "اختر فئة",
@@ -63,22 +64,23 @@
     }
   },
   "statusNote": {
-    "storeWaiting": "سيراه المتسوّقون بعد الموافقة على متجرك.",
-    "addPhoto": "أضِف صورة، ليرى المتسوّقون ما يشترونه."
+    "storeWaiting": "سيراه المتسوّقون بعد الموافقة على متجرك."
   },
   "photos": {
     "title": "الصور",
     "note": "الصورة الأولى هي الرئيسية، وكل الخيارات تستخدم الصور نفسها.",
+    "addNote": "أضِف صورة، ليرى المتسوّقون ما يشترونه.",
     "none": "لا توجد صور بعد.",
     "main": "الصورة الرئيسية",
+    "makeMain": "اجعل الصورة {number} هي الرئيسية",
     "add": "أضِف صورًا",
     "sizeLimit": "حتى 5 ميغابايت لكل صورة",
     "full": "8 صور، وهو أقصى عدد للمنتج الواحد.",
     "photo": "الصورة {number}",
+    "photoAlt": "{name}، الصورة {number}",
     "place": "الصورة {number} من {total}",
     "moveEarlier": "قدّم الصورة {number}",
     "moveLater": "أخّر الصورة {number}",
-    "remove": "أزِل",
     "removePhoto": "أزِل الصورة {number}",
     "uploading": "جارٍ الرفع، {percent}%",
     "uploadingPhoto": "جارٍ رفع الصورة {number}",
@@ -173,8 +175,6 @@
   },
   "bar": {
     "notSaved": "لم يُحفظ بعد",
-    "saved": "حُفظت كل التغييرات",
-    "unsaved": "لديك تغييرات غير محفوظة",
     "cancel": "إلغاء",
     "save": "احفظ المنتج",
     "saving": "جارٍ الحفظ…",

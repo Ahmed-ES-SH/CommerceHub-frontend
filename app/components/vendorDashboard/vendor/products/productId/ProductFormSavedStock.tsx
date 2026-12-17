@@ -9,7 +9,7 @@ import { cn } from "@/app/lib/global/utils";
 /*
   The stock of a saved option (build notes 6, Edit product): a number, never a
   field, and the button that opens the Adjust stock panel. In a row of the
-  options list the button stands under the number from lg.
+  options list the button stands beside the number.
 */
 export default function ProductFormSavedStock({
   units,
@@ -33,12 +33,7 @@ export default function ProductFormSavedStock({
       <span className={cn("min-h-6 text-[0.9rem] font-semibold", inRow && "lg:sr-only")}>
         {t.inStock}
       </span>
-      <div
-        className={cn(
-          "flex flex-wrap items-center gap-x-4 gap-y-1",
-          inRow && "lg:flex-col lg:items-start",
-        )}
-      >
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
         <bdi dir="ltr" className="tnum min-h-12 content-center text-base text-night-ink">
           {formatNumber(units, locale)}
         </bdi>

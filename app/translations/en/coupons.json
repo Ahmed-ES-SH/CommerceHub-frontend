@@ -18,7 +18,8 @@
   "lastUsed": {
     "title": "Last used",
     "who": "{name}, {date}",
-    "order": "Order {number}"
+    "order": "Order {number}",
+    "items": "Items in the order"
   },
   "share": {
     "title": "Share your code",
@@ -27,19 +28,11 @@
     "copied": "{code} copied",
     "copyFailed": "{code} wasn't copied. Select the code and copy it yourself."
   },
-  "numbers": {
-    "one": "Your {count} coupon",
-    "other": "Your {count} coupons"
-  },
   "all": "All coupons",
-  "total": {
-    "one": "{count} coupon",
-    "other": "{count} coupons"
-  },
   "columns": {
     "code": "Code",
     "discount": "Discount",
-    "minimum": "Minimum subtotal",
+    "minimum": "Minimum order",
     "dates": "Dates",
     "used": "Used",
     "status": "Status",
@@ -54,20 +47,26 @@
   },
   "uses": {
     "limited": "{used} of {limit}",
-    "unlimited": "{used}, no limit"
+    "used": {
+      "one": "{count} used",
+      "other": "{count} used"
+    },
+    "noLimit": "No limit"
   },
   "actions": {
     "edit": "Edit",
     "view": "View",
     "turnOff": "Turn off",
     "turnOn": "Turn on",
-    "delete": "Delete"
+    "delete": "Delete",
+    "extend": "Extend dates",
+    "raise": "Raise limit"
   },
   "pagination": {
     "label": "Pages of coupons",
     "previous": "Previous",
     "next": "Next",
-    "status": "Showing {from} to {to} of {total}"
+    "page": "Page {page}"
   },
   "toast": {
     "off": "{code} is off. Shoppers can't use it.",
@@ -117,7 +116,7 @@
     "tax": "Tax (14%)",
     "total": "Total",
     "noProducts": "Add a product to see what this coupon does.",
-    "belowMinimum": "Your example cart doesn't reach the minimum subtotal of {amount}."
+    "belowMinimum": "Your example cart doesn't reach the minimum order of {amount}."
   },
   "empty": {
     "title": "No coupons yet",
@@ -129,5 +128,26 @@
     "tryAgain": "Try again",
     "retrying": "Trying again…"
   },
-  "loading": "Loading coupons…"
+  "loading": "Loading coupons…",
+  "filters": {
+    "label": "Filter coupons by status",
+    "all": "All"
+  },
+  "search": {
+    "label": "Search coupon codes",
+    "placeholder": "Search coupon codes"
+  },
+  "noResults": {
+    "title": "No coupons match these filters.",
+    "withTerm": "No coupons match “{term}”.",
+    "clear": "Show all coupons",
+    "hint": "Try another status or clear the filters."
+  },
+  "copy": {
+    "label": "Copy {code}"
+  },
+  "rowMenu": {
+    "label": "More actions for {code}",
+    "menuLabel": "Coupon actions"
+  }
 }

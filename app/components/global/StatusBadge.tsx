@@ -25,7 +25,7 @@ import type {
 } from "@/app/lib/global/orderTypes";
 import { cn } from "@/app/lib/global/utils";
 
-type BadgeTone = "ink" | "muted" | "error" | "attention";
+export type BadgeTone = "ink" | "muted" | "error" | "attention";
 
 type BadgeMeta = {
   icon: LucideIcon;
@@ -33,7 +33,7 @@ type BadgeMeta = {
   flipRtl?: boolean;
 };
 
-const TONE_CLASS: Record<BadgeTone, string> = {
+export const TONE_CLASS: Record<BadgeTone, string> = {
   ink: "border-night-ink bg-canvas-white text-night-ink",
   // What has ended has no outline, so it steps back behind what is still open.
   muted: "border-transparent bg-pavement-deep text-dusk-ink",

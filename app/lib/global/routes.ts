@@ -37,8 +37,10 @@ type OrderFilters = {
 const vendorRoutes = {
   overview: (locale: Locale) => `/${locale}/vendor`,
   createStore: (locale: Locale) => `/${locale}/vendor/create-store`,
-  products: (locale: Locale, filters: { status?: string; q?: string; page?: number } = {}) =>
-    withQuery(`/${locale}/vendor/products`, filters),
+  products: (
+    locale: Locale,
+    filters: { status?: string; q?: string; sort?: string; page?: number } = {},
+  ) => withQuery(`/${locale}/vendor/products`, filters),
   newProduct: (locale: Locale) => `/${locale}/vendor/products/new`,
   product: (locale: Locale, productId: string) => `/${locale}/vendor/products/${productId}`,
   orders: (locale: Locale, filters: OrderFilters = {}) =>
@@ -51,7 +53,10 @@ const vendorRoutes = {
   landingPage: (locale: Locale, open: { section?: string; add?: StoreSectionType } = {}) =>
     withQuery(`/${locale}/vendor/landing-page`, open),
   theme: (locale: Locale) => `/${locale}/vendor/theme`,
-  coupons: (locale: Locale, page?: number) => withQuery(`/${locale}/vendor/coupons`, { page }),
+  coupons: (
+    locale: Locale,
+    filters: { status?: string; q?: string; sort?: string; page?: number } = {},
+  ) => withQuery(`/${locale}/vendor/coupons`, filters),
   newCoupon: (locale: Locale) => `/${locale}/vendor/coupons/new`,
   coupon: (locale: Locale, couponId: string) => `/${locale}/vendor/coupons/${couponId}`,
   subscribers: (locale: Locale, page?: number) =>

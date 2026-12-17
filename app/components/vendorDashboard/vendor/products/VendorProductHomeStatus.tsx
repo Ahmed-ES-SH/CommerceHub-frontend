@@ -1,6 +1,6 @@
 "use client";
 
-import { Clock, Minus, Star } from "lucide-react";
+import { Clock, Star } from "lucide-react";
 import VendorProductBadge from "@/app/components/vendorDashboard/vendor/products/VendorProductBadge";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import type { VendorProductSummary } from "@/app/lib/dashboard/vendorTypes";
@@ -8,7 +8,6 @@ import type { VendorProductSummary } from "@/app/lib/dashboard/vendorTypes";
 const HOME_META = {
   approved: { icon: Star, tone: "ink" },
   nominated: { icon: Clock, tone: "ink" },
-  rejected: { icon: Minus, tone: "muted" },
 } as const;
 
 /*
@@ -31,7 +30,7 @@ export default function VendorProductHomeStatus({
       </span>
     );
   }
-  if (featured === "none") {
+  if (featured === "none" || featured === "rejected") {
     return <span className="text-[0.92rem] text-dusk-ink">{t.none}</span>;
   }
   return <VendorProductBadge {...HOME_META[featured]} label={t[featured]} />;

@@ -14,6 +14,11 @@ import {
 const COUPON_CODE_MAX = 40;
 const CODE_PATTERN = new RegExp(`^[A-Z0-9_-]{3,${COUPON_CODE_MAX}}$`);
 
+/** True for a saved code: 3 to 40 capitals, numbers, - or _. */
+export function isCouponCode(code: string): boolean {
+  return CODE_PATTERN.test(code);
+}
+
 /** A date that is only partly filled in: the browser hands over no text for it. */
 export const UNREADABLE_DAY = "unreadable";
 
@@ -80,7 +85,7 @@ export function couponFormSchema(messages: CouponFormMessages, saved: CouponForm
   return couponFormShape.superRefine((values, context) => {
     const problems: Problem[] = [];
     // A saved code can't be changed, so an old one is never refused here.
-    if (saved.isNew && !CODE_PATTERN.test(values.code)) problems.push(["code", messages.code]);
+    if (saved.isNew && !isCouponCode(values.code)) problems.push(["code", messages.code]);
     if (values.type === "percentage" && readPercentBps(values.percent) === null) {
       problems.push(["percent", messages.percent]);
     }

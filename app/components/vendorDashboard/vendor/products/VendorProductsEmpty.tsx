@@ -2,10 +2,10 @@
 
 import EmptyPanel from "@/app/components/global/EmptyPanel";
 import PillLink from "@/app/components/global/PillLink";
-import { productsHref } from "@/app/helpers/dashboard/vendorProductsView";
+import type { ProductSort } from "@/app/helpers/dashboard/vendorProductSort";
+import { productsHref, type ProductListStatus } from "@/app/helpers/dashboard/vendorProductsView";
 import { richMessage } from "@/app/helpers/global/richMessage";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
-import type { VendorProductStatus } from "@/app/lib/dashboard/vendorTypes";
 import type { Locale } from "@/app/lib/global/locales";
 import { routes } from "@/app/lib/global/routes";
 
@@ -18,13 +18,15 @@ export default function VendorProductsEmpty({
   locale,
   status,
   q,
+  sort,
   noProducts,
   readOnly,
   scenario,
 }: {
   locale: Locale;
-  status: VendorProductStatus | null;
+  status: ProductListStatus | null;
   q: string;
+  sort: ProductSort | null;
   /** The store holds no products at all. */
   noProducts: boolean;
   readOnly: boolean;
@@ -54,7 +56,11 @@ export default function VendorProductsEmpty({
         title={richMessage(t.noResults.title, { term: <bdi>{q}</bdi> })}
         body={t.noResults.body}
         action={
-          <PillLink variant="line" href={productsHref(locale, { status }, scenario)} className="mt-5">
+          <PillLink
+            variant="line"
+            href={productsHref(locale, { status, sort }, scenario)}
+            className="mt-5"
+          >
             {t.noResults.clear}
           </PillLink>
         }

@@ -5,7 +5,7 @@ import TextField from "@/app/components/global/form/TextField";
 import CouponFormDateField from "@/app/components/vendorDashboard/vendor/coupons/couponId/CouponFormDateField";
 import CouponFormSwitch from "@/app/components/vendorDashboard/vendor/coupons/couponId/CouponFormSwitch";
 import { couponFieldIds } from "@/app/helpers/dashboard/couponFormFocus";
-import { couponUsesText } from "@/app/helpers/dashboard/couponFormText";
+import { couponDateHint, couponUsesText } from "@/app/helpers/dashboard/couponFormText";
 import type { CouponFormState } from "@/app/hooks/dashboard/useCouponForm";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 
@@ -17,7 +17,7 @@ export default function CouponFormRules({ form }: { form: CouponFormState }) {
   return (
     <section
       aria-labelledby="coupon-form-rules"
-      className="flex min-w-0 flex-1 flex-col gap-5 rounded-2xl border border-kerb-line bg-canvas-white p-6 max-sm:p-4"
+      className="flex min-w-0 flex-col gap-5 rounded-2xl border border-kerb-line bg-canvas-white p-6 max-sm:p-4"
     >
       <h2 id="coupon-form-rules" className="font-heading text-[1.4rem] font-extrabold text-night-ink">
         {t.title}
@@ -38,6 +38,9 @@ export default function CouponFormRules({ form }: { form: CouponFormState }) {
         <CouponFormDateField form={form} name="startDay" label={t.start} />
         <CouponFormDateField form={form} name="endDay" label={t.end} />
       </div>
+      <p id="coupon-date-hint" className="-mt-2 text-[0.85rem] text-dusk-ink">
+        {couponDateHint(clock, t)}
+      </p>
       <TextField
         id={couponFieldIds.usageLimit}
         label={t.limit}

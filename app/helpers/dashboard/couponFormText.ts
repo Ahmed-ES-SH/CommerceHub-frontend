@@ -47,6 +47,20 @@ export function couponSwitchHint(
   return t.now;
 }
 
+
+/** The date fields' hint in the seller's time zone. */
+export function couponDateHint(clock: CouponClock, t: FormTexts["rules"]): string {
+  const zone =
+    new Intl.DateTimeFormat(clock.locale, {
+      timeZone: clock.timeZone,
+      timeZoneName: "shortGeneric",
+      numberingSystem: "latn",
+    })
+      .formatToParts(new Date(clock.now))
+      .find((part) => part.type === "timeZoneName")?.value ?? clock.timeZone;
+  return formatMessage(t.dateHint, { zone });
+}
+
 /** In the bar of a new coupon: when shoppers can use it. */
 export function newCouponBarText(
   timing: CouponTiming,

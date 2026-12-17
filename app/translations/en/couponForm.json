@@ -18,7 +18,7 @@
   "discount": {
     "title": "Discount",
     "code": "Code",
-    "codeHint": "Letters, numbers, - and _. Always in capitals.",
+    "codeHint": "3 to 40 letters, numbers, - or _. Saved in capitals.",
     "type": "Type",
     "percentage": "Percentage",
     "fixed": "Fixed amount",
@@ -27,11 +27,14 @@
     "lockedLabel": "Code {code}, type {type}.",
     "amount": "Amount",
     "freeUpTo": "On carts up to {amount}, the items are free. The customer still pays {shipping} for shipping.",
-    "free": "The items are free. The customer still pays {shipping} for shipping."
+    "free": "The items are free. The customer still pays {shipping} for shipping.",
+    "suggest": "Suggest a code",
+    "quickLabel": "Quick percentages",
+    "lockedShort": "Can't be changed"
   },
   "rules": {
     "title": "Rules",
-    "minimum": "Minimum subtotal (optional)",
+    "minimum": "Minimum order (optional)",
     "minimumHint": "Counted before the discount.",
     "start": "Start date (optional)",
     "end": "End date (optional)",
@@ -45,7 +48,8 @@
     "left": {
       "one": "{count} left",
       "other": "{count} left"
-    }
+    },
+    "dateHint": "Starts at 00:00 and ends at 23:59, {zone}."
   },
   "switch": {
     "label": "Coupon is on",
@@ -75,7 +79,6 @@
     "titleNoCode": "What this coupon does to a real cart",
     "fromOrder": "The items from order {number}",
     "prompt": "Enter a percentage or an amount to see an example.",
-    "item": "{count} × {name}",
     "without": "Without the coupon",
     "with": "With {code}",
     "withNoCode": "With the coupon",
@@ -90,11 +93,18 @@
       "charged": "Shipping stays {fee}. Free shipping starts at {limit} after the discount.",
       "free": "Shipping stays free, because the items are still {limit} or more after the discount."
     },
-    "less": "Customer pays {amount} less",
-    "more": "Customer pays {amount} more",
-    "same": "Customer pays the same",
+    "less": "Customer pays {amount} less in total, with shipping and tax",
+    "more": "Customer pays {amount} more in total, with shipping and tax",
+    "same": "Customer pays the same in total, with shipping and tax",
     "share": "Your share is {amount}",
-    "shareWithout": "{amount} without the coupon"
+    "shareWithout": "{amount} without the coupon",
+    "appliedDiscount": "Discount {amount}",
+    "phoneSummary": {
+      "less": "Customer pays {total}, {amount} less",
+      "more": "Customer pays {total}, {amount} more",
+      "same": "Customer pays {total}, the same"
+    },
+    "defaultExample": "Example with {percent}% off"
   },
   "goodToKnow": {
     "title": "Good to know",
@@ -103,7 +113,6 @@
     "cancelled": "If a paid order is cancelled, the coupon stays used."
   },
   "bar": {
-    "saved": "All changes saved",
     "changed": "Changes apply to new orders only",
     "newNow": "Shoppers can use it as soon as you add it",
     "newScheduled": "Shoppers can use it from {date}",

@@ -1,9 +1,10 @@
 "use client";
 
 import type { ChangeEvent } from "react";
+import PillButton from "@/app/components/global/PillButton";
 import TextField from "@/app/components/global/form/TextField";
-import { couponFieldIds } from "@/app/helpers/dashboard/couponFormFocus";
-import { cleanCouponCode } from "@/app/helpers/dashboard/couponFormInput";
+import { couponFieldIds, focusCouponField } from "@/app/helpers/dashboard/couponFormFocus";
+import { cleanCouponCode, suggestCouponCode } from "@/app/helpers/dashboard/couponFormInput";
 import type { CouponFormState } from "@/app/hooks/dashboard/useCouponForm";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 
@@ -21,7 +22,7 @@ function cleanInPlace(input: HTMLInputElement): string {
   return code;
 }
 
-/* The code of a new coupon: capitals while typing, and no spaces (build notes 20). */
+/* The code of a new coupon: capitals while typing, no spaces, and a suggestion (build notes 20). */
 export default function CouponFormCodeField({ form }: { form: CouponFormState }) {
   const t = useTranslation("couponForm.discount");
 
@@ -31,6 +32,20 @@ export default function CouponFormCodeField({ form }: { form: CouponFormState })
       label={t.code}
       hint={t.codeHint}
       error={form.errorOf("code")}
+      labelAction={
+        form.readOnly ? undefined : (
+          <PillButton
+            variant="lineSmall"
+            className="min-h-9 px-3 pointer-coarse:min-h-11"
+            onClick={() => {
+              form.change("code", suggestCouponCode(form.storeSlug, form.rules));
+              focusCouponField(couponFieldIds.code);
+            }}
+          >
+            {t.suggest}
+          </PillButton>
+        )
+      }
       type="text"
       dir="ltr"
       autoComplete="off"

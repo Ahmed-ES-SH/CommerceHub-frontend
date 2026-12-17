@@ -8,6 +8,8 @@ type DashboardPageHeadingProps = {
   title: ReactNode;
   /** The h1's id, for a region that the heading names. */
   id?: string;
+  /** A small image beside the title, such as the product's main photo. */
+  leading?: ReactNode;
   /** One line or a date: beside the title when it fits, under it when not. */
   description?: ReactNode;
   /** The way back to the list this page belongs to. */
@@ -25,6 +27,7 @@ type DashboardPageHeadingProps = {
 export default function DashboardPageHeading({
   title,
   id,
+  leading,
   description,
   back,
   action,
@@ -40,6 +43,7 @@ export default function DashboardPageHeading({
           </PillLink>
         </div>
       )}
+      {leading && <div className="flex-none">{leading}</div>}
       <div className="flex min-w-0 flex-1 basis-52 flex-wrap items-baseline gap-x-3 gap-y-1">
         {/* No cn() here: it takes text-tool-title for a colour and drops it. */}
         <h1 id={id} className="text-tool-title max-w-full wrap-anywhere">

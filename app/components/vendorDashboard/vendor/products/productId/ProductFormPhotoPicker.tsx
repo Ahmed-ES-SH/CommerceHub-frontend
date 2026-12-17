@@ -15,10 +15,13 @@ const holdsFiles = (event: DragEvent) => event.dataTransfer.types.includes("File
 export default function ProductFormPhotoPicker({
   id,
   locked,
+  dashed = false,
   onPick,
 }: {
   id: string;
   locked: boolean;
+  /** The tile is dashed only when there are no photos yet. */
+  dashed?: boolean;
   onPick: (files: File[]) => void;
 }) {
   const t = useTranslation("productForm.photos");
@@ -42,9 +45,10 @@ export default function ProductFormPhotoPicker({
         if (!locked) onPick([...event.dataTransfer.files]);
       }}
       className={cn(
-        "relative flex aspect-square cursor-pointer flex-col items-center justify-center gap-1.5 rounded-[14px] border-2 border-dashed border-awning-cobalt bg-awning-mist p-3 text-center transition-colors duration-150 hover:bg-canvas-white",
+        "relative flex aspect-square w-full cursor-pointer flex-col items-center justify-center gap-1.5 rounded-[14px] border-2 border-kerb-line bg-canvas-white p-3 text-center transition-colors duration-150 hover:border-night-ink sm:size-36",
+        dashed && "border-dashed",
         "has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-awning-cobalt",
-        over && "border-solid bg-canvas-white",
+        over && "border-solid border-night-ink bg-pavement",
         locked && "cursor-not-allowed opacity-50",
       )}
     >
@@ -61,7 +65,7 @@ export default function ProductFormPhotoPicker({
           if (files.length > 0) onPick(files);
         }}
       />
-      <ImagePlus className="size-9 text-awning-cobalt" aria-hidden="true" focusable="false" />
+      <ImagePlus className="size-7 flex-none text-night-ink" aria-hidden="true" focusable="false" />
       <span className="text-[0.95rem] font-bold text-night-ink">{t.add}</span>
       <span className="text-[0.82rem] text-dusk-ink">{t.sizeLimit}</span>
     </label>

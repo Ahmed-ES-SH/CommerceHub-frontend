@@ -37,7 +37,7 @@ export type CouponSettings = CouponRules &
 export const couponStatuses = ["active", "scheduled", "limit_reached", "expired", "off"] as const;
 export type CouponStatus = (typeof couponStatuses)[number];
 
-/** The newest order with any coupon that did not end as expired. */
+/** The newest order with any coupon, whatever its status now. */
 export type CouponLastUse = {
   coupon: Coupon;
   order_number: string;
@@ -105,8 +105,10 @@ export type CouponFormData = {
   /** The moment the status is worked out for. */
   now: string;
   store_status: StoreStatus;
-  /** Null until a new coupon has a value. */
+  /** The example cart; for a new coupon, the default 10% one. */
   example: CouponExample | null;
+  /** The store's address, for suggesting a coupon code. */
+  store_slug: string;
 };
 
 export type VendorCouponList = Paginated<Coupon> & {
@@ -115,6 +117,8 @@ export type VendorCouponList = Paginated<Coupon> & {
   store: StoreRef;
   /** Over all coupons of the store, whatever the page. */
   counts: Record<CouponStatus, number>;
+  /** Every coupon of the store, whatever the filter and the page. */
+  total_all: number;
   last_use: CouponLastUse | null;
   newest_active: Coupon | null;
   /** Null only when the store has no coupons. */

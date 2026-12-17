@@ -106,6 +106,11 @@ export default function useProductFormPhotos({
     focus([photoFieldId(key, direction)]);
   }
 
+  function makeMain(key: string) {
+    if (!move(key, 0)) return;
+    focus([photoFieldId(key, "tile")]);
+  }
+
   function remove(key: string) {
     const next = removePhoto(form.getValues("photos"), key);
     uploads.remove(key);
@@ -141,6 +146,7 @@ export default function useProductFormPhotos({
     add,
     move,
     moveBy,
+    makeMain,
     remove,
     retry,
     startAgain,

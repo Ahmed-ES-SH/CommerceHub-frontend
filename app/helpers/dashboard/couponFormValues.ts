@@ -42,7 +42,16 @@ export function couponFormSaved(coupon: Coupon | null, timeZone: string): Coupon
 
 type RuleValues = Pick<CouponFormValues, "type" | "percent" | "amountCents" | "minSubtotalCents">;
 
-function discountOf({ type, percent, amountCents }: RuleValues): CouponDiscount | null {
+/** The example a new coupon shows before the seller types a value: 10% off. */
+export const NEW_COUPON_RULES = {
+  type: "percentage",
+  percent_bps: 1000,
+  amount_cents: null,
+  min_subtotal_cents: null,
+} satisfies CouponRules;
+
+/** The discount as the fields stand, or null while the value isn't valid. */
+export function couponDiscountOf({ type, percent, amountCents }: RuleValues): CouponDiscount | null {
   if (type === "fixed") {
     return isAmountAboveZero(amountCents)
       ? { type, amount_cents: amountCents, percent_bps: null }
@@ -54,9 +63,14 @@ function discountOf({ type, percent, amountCents }: RuleValues): CouponDiscount 
 
 /** What the example cart needs, or null while the value or the minimum isn't valid. */
 export function couponRulesOf(values: RuleValues): CouponRules | null {
-  const discount = discountOf(values);
+  const discount = couponDiscountOf(values);
   if (!discount || Number.isNaN(values.minSubtotalCents)) return null;
   return { ...discount, min_subtotal_cents: values.minSubtotalCents };
+}
+
+/** True while the value field is empty (not merely invalid). */
+export function couponValueEmpty(values: Pick<RuleValues, "type" | "percent" | "amountCents">): boolean {
+  return values.type === "fixed" ? values.amountCents === null : values.percent.trim() === "";
 }
 
 /** The moments the coupon starts and ends; a day that isn't filled in yet counts as no date. */

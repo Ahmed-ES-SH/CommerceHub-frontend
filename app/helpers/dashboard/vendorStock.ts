@@ -34,27 +34,3 @@ export function stockSummary(
     low_options: lowOptions,
   };
 }
-
-/** The four numbers above the filters (build notes 5): what each counts, for one product. */
-export type ShelfFlags = { on_sale: number; low: number; sold_out: number; drafts: number };
-
-export function shelfFlags(
-  product: Pick<VendorProductSummary, "status" | "low_stock" | "sold_out">,
-): ShelfFlags {
-  return {
-    on_sale: product.status === "active" ? 1 : 0,
-    low: product.low_stock ? 1 : 0,
-    sold_out: product.sold_out ? 1 : 0,
-    drafts: product.status === "draft" ? 1 : 0,
-  };
-}
-
-/** The four numbers with one product's flags added (sign 1) or taken away (sign -1). */
-export function shiftShelf(total: ShelfFlags, flags: ShelfFlags, sign: 1 | -1): ShelfFlags {
-  return {
-    on_sale: total.on_sale + sign * flags.on_sale,
-    low: total.low + sign * flags.low,
-    sold_out: total.sold_out + sign * flags.sold_out,
-    drafts: total.drafts + sign * flags.drafts,
-  };
-}

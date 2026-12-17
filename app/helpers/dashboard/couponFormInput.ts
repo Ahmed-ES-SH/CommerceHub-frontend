@@ -1,4 +1,5 @@
 import { parseMoneyCents } from "@/app/helpers/global/moneyInput";
+import type { CouponRules } from "@/app/lib/dashboard/couponTypes";
 
 /*
   Reads the typed text of the coupon form. The schema, the hints and the
@@ -33,4 +34,17 @@ export function readUsageLimit(text: string): number | null {
   if (typed === "") return null;
   const limit = /^\d+$/.test(typed) ? Number(typed) : Number.NaN;
   return Number.isSafeInteger(limit) && limit >= 1 ? limit : Number.NaN;
+}
+
+const COUPON_CODE_MAX = 40;
+
+/** A code to offer for a new coupon: the store's last slug word and the percentage, both valid characters. */
+export function suggestCouponCode(storeSlug: string, rules: CouponRules | null): string {
+  const word = storeSlug.split("-").filter(Boolean).at(-1)?.replace(/[^a-z0-9]/gi, "").toUpperCase();
+  const stem = word || "SAVE";
+  const suffix =
+    rules?.type === "percentage"
+      ? String(Math.max(1, Math.round(rules.percent_bps / 100)))
+      : "10";
+  return `${stem.slice(0, COUPON_CODE_MAX - suffix.length)}${suffix}`;
 }

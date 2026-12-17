@@ -12,6 +12,8 @@
     "label": "Filter by status",
     "all": "All",
     "active": "Active",
+    "low_stock": "Low stock",
+    "sold_out": "Sold out",
     "draft": "Draft",
     "archived": "Archived"
   },
@@ -28,7 +30,7 @@
     "price": "Price",
     "available": "Available",
     "status": "Status",
-    "homePage": "Home page",
+    "homePage": "Featured on CommerceHub",
     "actions": "Actions"
   },
   "status": {
@@ -38,17 +40,10 @@
   },
   "homeStatus": {
     "approved": "Featured",
-    "nominated": "Waiting for approval",
-    "rejected": "Not chosen",
-    "none": "Not nominated",
-    "notOnSale": "Not on sale, so not on the home page"
-  },
-  "shelf": {
-    "label": "Shelf summary",
-    "on_sale": "On sale",
-    "low": "Low in stock",
-    "sold_out": "Sold out",
-    "drafts": "Drafts"
+    "nominated": "Requested",
+    "none": "Not featured",
+    "notOnSale": "Not on sale, so not featured on CommerceHub",
+    "featuredHelp": "Featured products appear on the CommerceHub home page."
   },
   "stock": {
     "available": "{count} available",
@@ -56,8 +51,8 @@
     "soldOut": "Sold out",
     "optionLeft": "{name}: {count} left",
     "moreLow": {
-      "one": "and {count} more",
-      "other": "and {count} more"
+      "one": "+{count} option low",
+      "other": "+{count} options low"
     }
   },
   "price": {
@@ -69,7 +64,7 @@
     "edit": "Edit",
     "viewDetails": "View details",
     "viewInStore": "View in store",
-    "nominate": "Nominate for home page",
+    "nominate": "Request featuring",
     "archive": "Archive",
     "delete": "Delete"
   },
@@ -77,6 +72,7 @@
     "label": "Products pages",
     "previous": "Previous",
     "next": "Next",
+    "page": "Page {page}",
     "status": "Showing {from} to {to} of {total}"
   },
   "empty": {
@@ -122,17 +118,17 @@
       "failed": "We couldn't archive this product. Try again."
     },
     "nominate": {
-      "title": "Nominate {name}?",
+      "title": "Request featuring for {name}?",
       "text": "The CommerceHub team reviews it. If they approve it, it appears on the home page with your store's name.",
-      "confirm": "Nominate",
-      "busy": "Nominating…",
-      "failed": "We couldn't nominate this product. Try again."
+      "confirm": "Request featuring",
+      "busy": "Requesting featuring…",
+      "failed": "We couldn't request featuring for this product. Try again."
     }
   },
   "toast": {
     "archived": "Archived {name}",
     "deleted": "Deleted {name}",
-    "nominated": "Nominated {name}. It’s waiting for approval."
+    "nominated": "Requested featuring for {name}. The CommerceHub team will review it."
   },
   "failed": {
     "title": "Your products didn't load.",

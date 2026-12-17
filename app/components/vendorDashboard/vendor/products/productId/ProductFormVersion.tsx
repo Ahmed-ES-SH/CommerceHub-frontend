@@ -50,6 +50,7 @@ export default function ProductFormVersion({
         labelClassName={labelClassName}
         aria-label={nameOf(t.fields.sku)}
         error={messages.sku}
+        aria-required="true"
         dir="ltr"
         autoComplete="off"
         spellCheck={false}
@@ -64,6 +65,7 @@ export default function ProductFormVersion({
         label={t.fields.price}
         labelClassName={labelClassName}
         aria-label={nameOf(t.fields.price)}
+        aria-required="true"
         error={messages.price}
         hint={hint}
         className={moneyClassName}
@@ -102,6 +104,7 @@ export default function ProductFormVersion({
           label={t.fields.inStock}
           labelClassName={labelClassName}
           aria-label={nameOf(t.fields.inStock)}
+          aria-required="true"
           error={messages.stock}
           type="number"
           inputMode="numeric"

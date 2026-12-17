@@ -33,6 +33,8 @@ export default function CouponFormDateField({
       label={label}
       error={form.errorOf(name)}
       type="date"
+      lang={form.clock.locale}
+      aria-describedby="coupon-date-hint"
       max="9999-12-31"
       value={day === UNREADABLE_DAY ? "" : day}
       onChange={(event) => read(event.currentTarget)}

@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { turnedOnMessage, type CouponClock } from "@/app/helpers/dashboard/couponText";
 import { focusCouponTarget } from "@/app/helpers/dashboard/couponsFocus";
 import { deleteVendorCoupon } from "@/app/helpers/dashboard/deleteVendorCoupon";
@@ -10,6 +10,7 @@ import {
   applyCouponChanges,
   couponsHref,
   type CouponChanges,
+  type CouponFilters,
 } from "@/app/helpers/dashboard/vendorCouponsView";
 import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { isolate } from "@/app/helpers/global/isolate";
@@ -21,19 +22,35 @@ import type { Coupon, VendorCouponList } from "@/app/lib/dashboard/couponTypes";
 /** `open` is apart from the rest, so the dialog keeps its words while it closes. */
 type DialogState = { coupon: Coupon; open: boolean };
 
+type PageState = {
+  key: string;
+  changes: CouponChanges;
+  switching: string[];
+  dialog: DialogState | null;
+  deleting: boolean;
+  deleteFailed: boolean;
+};
+
+function emptyState(key: string): PageState {
+  return { key, changes: {}, switching: [], dialog: null, deleting: false, deleteFailed: false };
+}
+
 /*
   Turning a coupon on or off, and deleting it (build notes 20). The switch
   works at once and goes back when the server refuses; a delete asks first
-  and changes the row only after the answer.
+  and changes the row only after the answer. A new filter, search, sort or
+  page clears the row changes.
 */
 export function useVendorCouponActions({
   list,
   clock,
+  filters,
   storeWaiting,
   scenario,
 }: {
   list: VendorCouponList;
   clock: CouponClock;
+  filters: CouponFilters;
   storeWaiting: boolean;
   scenario: string;
 }) {
@@ -41,24 +58,29 @@ export function useVendorCouponActions({
   const router = useRouter();
   const { showToast } = useToast();
   const requestFocus = useFocusRequest(focusCouponTarget);
-  const [changes, setChanges] = useState<CouponChanges>({});
-  const [switching, setSwitching] = useState<string[]>([]);
-  const [dialog, setDialog] = useState<DialogState | null>(null);
-  const [deleting, setDeleting] = useState(false);
-  const [deleteFailed, setDeleteFailed] = useState(false);
+  const dialogOpen = useRef(false);
+  const addressKey = `${filters.status ?? "all"}|${filters.q ?? ""}|${filters.sort ?? ""}|${list.meta.current_page}|${scenario}`;
+  const [stored, setStored] = useState<PageState>(() => emptyState(addressKey));
+  const page = stored.key === addressKey ? stored : emptyState(addressKey);
+  if (page !== stored) setStored(page);
+
+  const { changes, switching, dialog, deleting, deleteFailed } = page;
   const view = applyCouponChanges(list, changes);
 
   const change = (id: string, coupon: Coupon | null) =>
-    setChanges((current) => ({ ...current, [id]: coupon }));
+    setStored((current) => ({ ...current, changes: { ...current.changes, [id]: coupon } }));
 
   async function toggle(coupon: Coupon) {
-    if (switching.includes(coupon.id)) return;
+    if (switching.includes(coupon.id) || deleting) return;
     const isActive = !coupon.is_active;
-    setSwitching((current) => [...current, coupon.id]);
+    setStored((current) => ({ ...current, switching: [...current.switching, coupon.id] }));
     change(coupon.id, { ...coupon, is_active: isActive });
 
     const result = await setVendorCouponActive(coupon, isActive, scenario);
-    setSwitching((current) => current.filter((id) => id !== coupon.id));
+    setStored((current) => ({
+      ...current,
+      switching: current.switching.filter((id) => id !== coupon.id),
+    }));
     change(coupon.id, result.ok ? result.data : coupon);
 
     const code = isolate(coupon.code);
@@ -67,16 +89,27 @@ export function useVendorCouponActions({
     else showToast(formatMessage(t.off, { code }), null);
   }
 
+  async function toggleFromMenu(coupon: Coupon) {
+    await toggle(coupon);
+    requestFocus({ kind: "coupon", id: coupon.id });
+  }
+
   function askDelete(coupon: Coupon) {
     // A late answer to the switch would bring a deleted row back.
-    if (switching.includes(coupon.id)) return;
-    setDeleteFailed(false);
-    setDialog({ coupon, open: true });
+    if (switching.includes(coupon.id) || deleting) return;
+    dialogOpen.current = true;
+    setStored((current) => ({ ...current, dialog: { coupon, open: true }, deleteFailed: false }));
   }
 
   function closeDialog() {
-    if (deleting) return;
-    setDialog((current) => current && { ...current, open: false });
+    if (deleting || !dialogOpen.current || !dialog?.open) return;
+    const id = dialog.coupon.id;
+    dialogOpen.current = false;
+    setStored((current) => ({
+      ...current,
+      dialog: current.dialog ? { ...current.dialog, open: false } : null,
+    }));
+    requestFocus({ kind: "coupon", id });
   }
 
   /** The focus goes to the next row, or the one before; an emptied page gives way to the one before it. */
@@ -85,23 +118,28 @@ export function useVendorCouponActions({
     const neighbour = view.items[index + 1] ?? view.items[index - 1];
     change(coupon.id, null);
     requestFocus(neighbour ? { kind: "coupon", id: neighbour.id } : { kind: "heading" });
-    const page = list.meta.current_page;
-    if (!neighbour && page > 1) router.replace(couponsHref(clock.locale, page - 1, scenario));
+    const pageNumber = list.meta.current_page;
+    if (!neighbour && pageNumber > 1) {
+      router.replace(couponsHref(clock.locale, { ...filters, page: pageNumber - 1 }, scenario));
+    }
   }
 
   async function confirmDelete() {
-    if (!dialog) return;
+    if (!dialog || deleting) return;
     const { coupon } = dialog;
-    setDeleting(true);
-    setDeleteFailed(false);
+    setStored((current) => ({ ...current, deleting: true, deleteFailed: false }));
     const result = await deleteVendorCoupon(coupon, scenario);
-    setDeleting(false);
+    setStored((current) => ({ ...current, deleting: false }));
 
     if (!result.ok && result.code === "FAILED") {
-      setDeleteFailed(true);
+      setStored((current) => ({ ...current, deleteFailed: true }));
       return;
     }
-    setDialog({ coupon, open: false });
+    dialogOpen.current = false;
+    setStored((current) => ({
+      ...current,
+      dialog: current.dialog ? { ...current.dialog, open: false } : null,
+    }));
     const code = isolate(coupon.code);
     if (!result.ok) {
       removeRow(coupon);
@@ -121,6 +159,7 @@ export function useVendorCouponActions({
     isDeleted: (id: string) => changes[id] === null,
     switching,
     toggle,
+    toggleFromMenu,
     askDelete,
     deletion: { dialog, busy: deleting, failed: deleteFailed, close: closeDialog, confirm: confirmDelete },
   };

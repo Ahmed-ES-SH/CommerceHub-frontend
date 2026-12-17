@@ -5,16 +5,22 @@ import VendorCouponsHeading from "@/app/components/vendorDashboard/vendor/coupon
 import { getVendorCoupons } from "@/app/helpers/dashboard/getVendorCoupons";
 import { getVendorStore } from "@/app/helpers/dashboard/getVendorStore";
 import { pageOfAddress } from "@/app/helpers/dashboard/vendorProductsView";
+import {
+  knownCouponSort,
+  knownCouponStatus,
+} from "@/app/helpers/dashboard/vendorCouponsView";
 import { firstValue } from "@/app/helpers/global/firstValue";
 import { getMockScenario } from "@/app/helpers/global/getMockScenario";
 import type { Locale } from "@/app/lib/global/locales";
 
-export type VendorCouponsSearchParams = Promise<Record<string, string | string[] | undefined>>;
+export type VendorCouponsSearchParams = Promise<
+  Record<string, string | string[] | undefined>
+>;
 
 /*
-  The seller's coupons (build notes 20). The page number comes from the
-  address, and the state switch (?mock=) picks the sample state. The board
-  has a key made of both, so another page starts without old changes.
+  The seller's coupons (build notes 20). The filter, search word, sort and
+  page come from the address; unknown values fall back to all, newest first
+  and page 1. The state switch (?mock=) picks the sample state.
 */
 export default async function VendorCouponsScreen({
   locale,
@@ -25,23 +31,31 @@ export default async function VendorCouponsScreen({
 }) {
   const params = await searchParams;
   const scenario = getMockScenario(params);
+  const status = knownCouponStatus(firstValue(params.status));
+  const q = firstValue(params.q).trim();
+  const sort = knownCouponSort(firstValue(params.sort));
   const page = pageOfAddress(firstValue(params.page));
   const store = getVendorStore(params);
-  const outcome = await getVendorCoupons(page, scenario);
+  const outcome = await getVendorCoupons(
+    { status: status ?? undefined, q, sort: sort ?? undefined, page },
+    scenario,
+  );
 
   return (
     <>
       <VendorCouponsHeading
         locale={locale}
         store={store}
-        noCoupons={outcome.ok && outcome.list.meta.total === 0}
+        noCoupons={outcome.ok && outcome.list.total_all === 0}
       />
       {outcome.ok ? (
         <FreshVisit>
           <VendorCouponsBoard
-            key={`${page}|${scenario}`}
             locale={locale}
             list={outcome.list}
+            status={status}
+            q={q}
+            sort={sort}
             storeStatus={store.status}
             scenario={scenario}
           />
