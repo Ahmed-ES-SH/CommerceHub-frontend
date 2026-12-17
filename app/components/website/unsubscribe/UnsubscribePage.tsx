@@ -14,7 +14,10 @@ import { useUnsubscribePage } from "@/app/hooks/website/useUnsubscribePage";
 import { routes } from "@/app/lib/global/routes";
 import type { ProductCard, StoreCard } from "@/app/lib/global/catalogTypes";
 import type { Locale } from "@/app/lib/global/locales";
-import type { UnsubscribeLink, UnsubscribeStore } from "@/app/helpers/website/verifyUnsubscribeLink";
+import type {
+  UnsubscribeLink,
+  UnsubscribeStore,
+} from "@/app/helpers/website/verifyUnsubscribeLink";
 
 /** A store the page may name: an active one has its page, a suspended one only its name. */
 type NamedStore = { name: string; store: StoreCard | null };
@@ -34,7 +37,13 @@ function namedStoreOf(
   link: UnsubscribeLink,
   state: UnsubscribeStore["state"] | null,
 ): NamedStore | null {
-  if (!link.valid || state === null || state === "deleted" || link.store.state === "deleted") return null;
+  if (
+    !link.valid ||
+    state === null ||
+    state === "deleted" ||
+    link.store.state === "deleted"
+  )
+    return null;
   return link.store.state === "active"
     ? { name: link.store.store.name, store: link.store.store }
     : { name: link.store.name, store: null };
@@ -52,7 +61,8 @@ type UnsubscribePanelInput = {
 };
 
 function unsubscribePanel(input: UnsubscribePanelInput): ReactNode {
-  if (input.view === "invalid") return <UnsubscribeInvalidPanel homeHref={input.homeHref} />;
+  if (input.view === "invalid")
+    return <UnsubscribeInvalidPanel homeHref={input.homeHref} />;
   if (input.view === "done" || !input.named) {
     return (
       <UnsubscribeDonePanel
@@ -97,7 +107,11 @@ function unsubscribeMain(options: {
       </div>
     );
   }
-  return <div className="mx-auto w-full max-w-2xl">{options.panel}</div>;
+  return (
+    <div className="mx-auto w-full min-h-[50vh] flex items-center justify-center max-w-2xl">
+      {options.panel}
+    </div>
+  );
 }
 
 /*
@@ -119,10 +133,14 @@ export default function UnsubscribePage({
   const email = link.valid ? link.email : "";
   const homeHref = routes.home(locale);
   const storeHref =
-    page.storeState === "active" && named?.store ? routes.store(locale, named.store.slug) : null;
+    page.storeState === "active" && named?.store
+      ? routes.store(locale, named.store.slug)
+      : null;
   const isInvalid = page.view === "invalid";
-  const openStore = !isInvalid && page.storeState === "active" ? (named?.store ?? null) : null;
-  const showClosedShop = !isInvalid && page.storeState === "suspended" && Boolean(closedShop);
+  const openStore =
+    !isInvalid && page.storeState === "active" ? (named?.store ?? null) : null;
+  const showClosedShop =
+    !isInvalid && page.storeState === "suspended" && Boolean(closedShop);
   const panel = unsubscribePanel({
     view: page.view,
     problem: page.problem,
@@ -136,13 +154,23 @@ export default function UnsubscribePage({
 
   return (
     <main id="main" className="flex-1">
-      <UnsubscribeAwning view={page.view} storeName={named?.name ?? null} headingRef={page.headingRef} />
+      <UnsubscribeAwning
+        view={page.view}
+        storeName={named?.name ?? null}
+        headingRef={page.headingRef}
+      />
 
       <div className="site-wrap flex flex-col gap-14 pt-6 pb-14 sm:pt-8">
         {unsubscribeMain({ openStore, closedShop, showClosedShop, locale, panel })}
 
         {openStore && named && <UnsubscribeChanges storeName={named.name} />}
-        {openStore && <UnsubscribeProducts products={products} store={openStore} locale={locale} />}
+        {openStore && (
+          <UnsubscribeProducts
+            products={products}
+            store={openStore}
+            locale={locale}
+          />
+        )}
 
         {isInvalid && (
           <MoreStores
