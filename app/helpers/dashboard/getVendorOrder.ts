@@ -29,6 +29,24 @@ export function vendorOrderNow(scenario: string): string {
   return copperKettleClock(scenario);
 }
 
+export type VendorOrderNeighbours = {
+  newer: string | null;
+  older: string | null;
+};
+
+/*
+  SWAP POINT: the API sends the previous and next order numbers in the list's
+  newest-first order; here they come from the same sample orders as getVendorOrder.
+*/
+export function getVendorOrderNeighbours(orderNumber: string): VendorOrderNeighbours {
+  const index = copperKettleOrders.findIndex((order) => order.number === orderNumber);
+  if (index === -1) return { newer: null, older: null };
+  return {
+    newer: index > 0 ? copperKettleOrders[index - 1].number : null,
+    older: index < copperKettleOrders.length - 1 ? copperKettleOrders[index + 1].number : null,
+  };
+}
+
 /*
   GET /vendor/orders/{number}: the order, or null when the store has no such
   one. SWAP POINT: the API answers 404 for a wrong number and for another

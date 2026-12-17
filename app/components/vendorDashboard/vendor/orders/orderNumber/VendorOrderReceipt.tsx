@@ -1,4 +1,5 @@
 import Money from "@/app/components/global/Money";
+import { formatMoney } from "@/app/helpers/global/formatMoney";
 import { richMessage } from "@/app/helpers/global/richMessage";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import type { Locale } from "@/app/lib/global/locales";
@@ -16,9 +17,9 @@ export default function VendorOrderReceipt({ locale, order }: { locale: Locale; 
   return (
     <section
       aria-labelledby="order-receipt-heading"
-      className="flex flex-col justify-between gap-5 rounded-2xl border border-kerb-line bg-canvas-white p-6"
+      className="flex flex-col gap-5 bg-canvas-white p-6"
     >
-      <h2 id="order-receipt-heading" className="font-heading text-[1.35rem] font-extrabold text-night-ink">
+      <h2 id="order-receipt-heading" className="text-[1.25rem] font-bold text-night-ink">
         {t.title}
       </h2>
       <dl className="m-0 flex flex-col gap-3">
@@ -34,8 +35,7 @@ export default function VendorOrderReceipt({ locale, order }: { locale: Locale; 
               {richMessage(t.discount, { code: <bdi dir="ltr">{order.coupon_code}</bdi> })}
             </dt>
             <dd className="tnum m-0 font-semibold text-night-ink">
-              <bdi dir="ltr">−</bdi>
-              <Money cents={totals.discount_cents} locale={locale} />
+              <bdi dir="ltr">−{formatMoney(totals.discount_cents, locale)}</bdi>
             </dd>
           </div>
         )}

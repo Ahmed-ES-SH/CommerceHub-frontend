@@ -1,3 +1,4 @@
+import Link from "next/link";
 import StatusBadge from "@/app/components/global/StatusBadge";
 import VendorOverviewNumbersPart from "@/app/components/vendorDashboard/vendor/VendorOverviewNumbersPart";
 import type { VendorStats } from "@/app/helpers/dashboard/getVendorStats";
@@ -5,8 +6,12 @@ import { formatNumber } from "@/app/helpers/global/formatNumber";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
 import type { Locale } from "@/app/lib/global/locales";
 import { orderStatuses } from "@/app/lib/global/orderTypes";
+import { routes } from "@/app/lib/global/routes";
 
-/* "Orders by status" (build notes 04): the badge of each status with its number of orders. */
+/*
+  "Orders by status" (build notes 04): the badge of each status with its
+  number of orders. Each row opens the orders list filtered by that status.
+*/
 export default function VendorOverviewStatusCounts({
   locale,
   counts,
@@ -18,18 +23,21 @@ export default function VendorOverviewStatusCounts({
 
   return (
     <VendorOverviewNumbersPart title={t.ordersByStatus}>
-      <dl className="m-0 flex flex-col gap-2">
+      <ul className="m-0 flex list-none flex-col gap-1 p-0">
         {orderStatuses.map((status) => (
-          <div key={status} className="flex items-center justify-between gap-3">
-            <dt>
+          <li key={status}>
+            <Link
+              href={routes.vendor.orders(locale, { status })}
+              className="-mx-2 flex min-h-9 items-center justify-between gap-3 rounded-full px-2 transition-colors duration-150 hover:bg-canvas-white focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-awning-cobalt pointer-coarse:min-h-11"
+            >
               <StatusBadge kind="order" status={status} />
-            </dt>
-            <dd className="tnum m-0 text-[0.95rem] font-bold text-night-ink">
-              {formatNumber(counts[status], locale)}
-            </dd>
-          </div>
+              <span className="tnum text-[0.95rem] font-bold text-night-ink">
+                {formatNumber(counts[status], locale)}
+              </span>
+            </Link>
+          </li>
         ))}
-      </dl>
+      </ul>
     </VendorOverviewNumbersPart>
   );
 }

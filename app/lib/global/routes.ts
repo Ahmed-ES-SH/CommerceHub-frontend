@@ -25,7 +25,14 @@ function withQuery(path: string, query: Query): string {
 /** Opens the demo accounts on the login page (useDemoAccountsDialog reads it). */
 export const DEMO_ACCOUNTS_HASH = "#demo-accounts";
 
-type OrderFilters = { status?: string; payment?: string; delivery?: string; page?: number };
+type OrderFilters = {
+  status?: string;
+  payment?: string;
+  delivery?: string;
+  q?: string;
+  sort?: string;
+  page?: number;
+};
 
 const vendorRoutes = {
   overview: (locale: Locale) => `/${locale}/vendor`,

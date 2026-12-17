@@ -52,7 +52,7 @@ export default function VendorStoreBanner({ store }: { store: VendorStore }) {
   return (
     <section
       className={cn(
-        "flex flex-col gap-4 rounded-xl border-2 bg-canvas-white p-5",
+        "flex flex-col gap-4 rounded-xl border-2 bg-canvas-white p-5 print:hidden",
         look.outline,
       )}
     >

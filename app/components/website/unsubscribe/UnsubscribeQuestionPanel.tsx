@@ -1,6 +1,6 @@
+import Link from "next/link";
 import { CircleAlert, Clock, LoaderCircle, Mail } from "lucide-react";
 import PillButton from "@/app/components/global/PillButton";
-import PillLink from "@/app/components/global/PillLink";
 import { richMessage } from "@/app/helpers/global/richMessage";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import type { UnsubscribeProblem } from "@/app/hooks/website/useUnsubscribePage";
@@ -31,18 +31,19 @@ export default function UnsubscribeQuestionPanel({
   onUnsubscribe,
 }: UnsubscribeQuestionPanelProps) {
   const t = useTranslation("unsubscribe");
+  const keepSentence = richMessage(t.question.keep, { store: <bdi>{storeName}</bdi> });
 
   return (
-    <div className="flex h-full flex-col justify-between gap-6 rounded-2xl bg-canvas-white p-8 max-sm:gap-4 max-sm:p-4">
-      <div className="flex flex-col gap-4">
-        <span aria-hidden="true" className="grid size-[72px] place-items-center rounded-full bg-pavement max-sm:hidden">
-          <Mail className="size-9 text-night-ink" />
+    <div className="flex flex-col gap-6 rounded-2xl bg-canvas-white p-6 max-sm:p-4">
+      <div className="flex items-start gap-4">
+        <span aria-hidden="true" className="grid size-12 shrink-0 place-items-center rounded-full bg-pavement max-sm:hidden">
+          <Mail className="size-6 text-night-ink" />
         </span>
         <div className="flex flex-col gap-1.5">
           <span className="text-[1rem] text-dusk-ink">{t.question.addressLabel}</span>
-          <bdi dir="ltr" className="font-heading block text-[1.75rem] leading-tight font-extrabold break-words text-night-ink max-sm:text-[1.4rem]">
-            {email}
-          </bdi>
+          <p className="text-xl font-semibold text-night-ink wrap-anywhere">
+            <bdi dir="ltr">{email}</bdi>
+          </p>
           <p className="pt-1 text-[1.02rem] text-night-ink">
             {richMessage(t.question.text, { store: <bdi>{storeName}</bdi> })}
           </p>
@@ -85,13 +86,16 @@ export default function UnsubscribeQuestionPanel({
 
         {keepHref &&
           (locked ? (
-            <PillButton className="min-h-12 w-full" disabled>
-              {t.question.keep}
-            </PillButton>
+            <p className="flex min-h-11 items-center justify-center text-center font-semibold text-dusk-ink">
+              <span>{keepSentence}</span>
+            </p>
           ) : (
-            <PillLink href={keepHref} className="min-h-12 w-full">
-              {t.question.keep}
-            </PillLink>
+            <Link
+              href={keepHref}
+              className="inline-flex min-h-11 items-center justify-center text-center font-semibold text-awning-cobalt underline underline-offset-4"
+            >
+              <span>{keepSentence}</span>
+            </Link>
           ))}
       </div>
     </div>

@@ -13,7 +13,7 @@ export default function VendorOrderTimeline({ locale, order }: { locale: Locale;
       aria-labelledby="order-timeline-heading"
       className="flex flex-col gap-5 rounded-2xl border border-kerb-line bg-canvas-white p-6"
     >
-      <h2 id="order-timeline-heading" className="font-heading text-[1.35rem] font-extrabold text-night-ink">
+      <h2 id="order-timeline-heading" className="text-[1.25rem] font-bold text-night-ink">
         {t.title}
       </h2>
       <OrderTimeline label={t.label} locale={locale} entries={getVendorOrderTimeline(order, t)} />

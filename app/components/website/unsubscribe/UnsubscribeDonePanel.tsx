@@ -21,13 +21,13 @@ export default function UnsubscribeDonePanel({ email, storeName, storeHref, home
   const t = useTranslation("unsubscribe.done");
 
   return (
-    <div className="flex h-full flex-col justify-between gap-6 rounded-2xl bg-canvas-white p-8 max-sm:p-5">
-      <div className="flex flex-col gap-4">
-        <span aria-hidden="true" className="grid size-[72px] place-items-center rounded-full bg-marigold max-sm:size-14">
-          <Check className="size-9 text-night-ink max-sm:size-7" strokeWidth={3} />
+    <div className="flex flex-col gap-6 rounded-2xl bg-canvas-white p-6 max-sm:p-4">
+      <div className="flex items-start gap-4">
+        <span aria-hidden="true" className="grid size-12 shrink-0 place-items-center rounded-full bg-marigold">
+          <Check className="size-6 text-night-ink" strokeWidth={3} />
         </span>
         <div className="flex flex-col gap-1.5">
-          <p className="font-heading text-[1.75rem] leading-tight font-extrabold break-words text-night-ink max-sm:text-[1.4rem]">
+          <p className="text-xl font-semibold text-night-ink wrap-anywhere">
             {richMessage(t.emailOffList, { email: <bdi dir="ltr">{email}</bdi> })}
           </p>
           <p className="pt-1 text-[1.02rem] text-night-ink">

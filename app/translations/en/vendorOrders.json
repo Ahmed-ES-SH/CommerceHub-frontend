@@ -10,9 +10,8 @@
   "next": {
     "title": "Next to prepare",
     "open": "Open order",
-    "who": "{name}, {city}",
     "none": "Nothing to prepare. New paid orders appear here.",
-    "summary": "{items}, {total}, placed {date}",
+    "placed": "placed {date}",
     "items": { "one": "{count} item", "other": "{count} items" }
   },
   "numbers": {
@@ -21,6 +20,9 @@
   "filters": {
     "label": "Order filters",
     "button": "Filters",
+    "searchLabel": "Search orders",
+    "searchPlaceholder": "Order number or customer",
+    "clear": "Clear filters",
     "status": "Order status",
     "payment": "Payment",
     "delivery": "Delivery",
@@ -40,7 +42,7 @@
     "label": "Pages of orders",
     "previous": "Previous",
     "next": "Next",
-    "status": "Showing {from} to {to} of {total}"
+    "page": "Page {page}"
   },
   "empty": {
     "title": "No orders yet",
@@ -48,7 +50,8 @@
   },
   "noResults": {
     "title": "No orders match these filters.",
-    "clear": "Clear filters"
+    "withTerm": "No orders match \"{term}\".",
+    "clear": "Show all orders"
   },
   "failed": {
     "title": "Orders didn't load.",
@@ -59,6 +62,8 @@
   "loading": "Loading orders…",
   "details": {
     "back": "Back to orders",
+    "newer": "Newer order",
+    "older": "Older order",
     "title": "Order {number}",
     "placed": "Placed by {name} on {date}",
     "failed": {
@@ -90,8 +95,18 @@
       "title": "Items to pack",
       "count": { "one": "{count} item", "other": "{count} items" },
       "quantity": "{count} ×",
-      "variant": "{variant} · SKU {sku}",
+      "sku": "SKU {sku}",
       "each": "{price} each"
+    },
+    "slip": {
+      "print": "Print packing slip",
+      "title": "Packing slip",
+      "order": "Order {number}",
+      "placed": "Placed {date}",
+      "shipTo": "Ship to",
+      "quantity": "Qty",
+      "item": "Item",
+      "sku": "SKU"
     },
     "address": {
       "title": "Ship to",

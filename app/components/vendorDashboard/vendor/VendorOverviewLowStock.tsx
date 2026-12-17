@@ -1,10 +1,10 @@
 import { CircleAlert } from "lucide-react";
 import Link from "next/link";
+import VendorOrderThumb from "@/app/components/vendorDashboard/shared/VendorOrderThumb";
 import VendorOverviewNumbersPart from "@/app/components/vendorDashboard/vendor/VendorOverviewNumbersPart";
 import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { formatNumber } from "@/app/helpers/global/formatNumber";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
-import { richMessage } from "@/app/helpers/global/richMessage";
 import type { VendorLowStock } from "@/app/lib/dashboard/vendorTypes";
 import type { Locale } from "@/app/lib/global/locales";
 import { routes } from "@/app/lib/global/routes";
@@ -34,29 +34,35 @@ export default function VendorOverviewLowStock({
 
   return (
     <VendorOverviewNumbersPart title={t.title}>
-      <ul className="m-0 flex list-none flex-col gap-3 p-0 text-[0.95rem]">
+      <ul className="m-0 flex list-none flex-col gap-2 p-0 text-[0.95rem]">
         {products.map((product) => (
-          <li key={product.product_id} className="flex items-baseline justify-between gap-3">
-            <span className="min-w-0 font-semibold break-words text-night-ink">
-              {product.variant_title === null ? (
-                <bdi>{product.name}</bdi>
+          <li key={product.product_id}>
+            <Link
+              href={routes.vendor.product(locale, product.product_id)}
+              className="group flex min-h-11 items-center gap-3"
+            >
+              <VendorOrderThumb image={product.image} icon={product.icon} size="sm" />
+              <span className="flex min-w-0 flex-1 flex-col">
+                <span className="font-semibold break-words text-night-ink group-hover:underline">
+                  <bdi>{product.name}</bdi>
+                </span>
+                {product.variant_title !== null && (
+                  <span className="text-sm text-dusk-ink">
+                    <bdi>{product.variant_title}</bdi>
+                  </span>
+                )}
+              </span>
+              {product.sold_out ? (
+                <span className="inline-flex shrink-0 items-center gap-1 font-semibold text-error-brick">
+                  <CircleAlert className="size-4" aria-hidden="true" focusable="false" />
+                  {soldOut}
+                </span>
               ) : (
-                richMessage(t.option, {
-                  name: <bdi>{product.name}</bdi>,
-                  option: <bdi>{product.variant_title}</bdi>,
-                })
+                <span className="tnum shrink-0 text-dusk-ink">
+                  {formatMessage(t.left, { count: formatNumber(product.available, locale) })}
+                </span>
               )}
-            </span>
-            {product.sold_out ? (
-              <span className="inline-flex shrink-0 items-center gap-1 font-semibold text-error-brick">
-                <CircleAlert className="size-4" aria-hidden="true" focusable="false" />
-                {soldOut}
-              </span>
-            ) : (
-              <span className="tnum shrink-0 text-dusk-ink">
-                {formatMessage(t.left, { count: formatNumber(product.available, locale) })}
-              </span>
-            )}
+            </Link>
           </li>
         ))}
       </ul>

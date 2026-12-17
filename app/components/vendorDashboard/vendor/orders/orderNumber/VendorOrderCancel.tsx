@@ -31,7 +31,7 @@ export default function VendorOrderCancel({
       className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-kerb-line bg-canvas-white p-6"
     >
       <div className="flex min-w-0 flex-col gap-1">
-        <h2 id="order-cancel-heading" className="font-heading text-[1.2rem] font-extrabold text-night-ink">
+        <h2 id="order-cancel-heading" className="text-[1.25rem] font-bold text-night-ink">
           {t.title}
         </h2>
         <p className="text-[0.95rem] text-dusk-ink">

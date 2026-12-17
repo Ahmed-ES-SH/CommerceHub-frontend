@@ -142,6 +142,17 @@ Everything later depends on this wave, so it gets the strictest review.
 - Order cards are about 195px tall on desktop, not the audit's 160px, because all three statuses stay visible.
 - `public/auth/auth-bg.png` (1.5 MB) is no longer used. Deleting it is the owner's choice.
 
+**Found in wave 6, for later waves**
+
+- New shared parts: `ListFilterSelect` and `useIsInViewport` (global), `VendorOrderTable` and `VendorOrderCards` (`vendorDashboard/shared`), and `needsDeliveryAction` and `vendorOrderAddress` (helpers). 9B can use `ListFilterSelect` for the admin order filters.
+- `DashboardFrame` and `VendorStoreBanner` hide in print, so a page can add its own print view, as the packing slip does.
+- Low-stock rows open the product page, not its stock field, because the form has no `#stock` target. 7A can add one.
+- `VendorOrderTable` hides the Items column below 1280px. With it, the Delivery column is cut off on tablets and small laptops. Check the admin tables at 830px and 1090px in wave 9.
+- On phones, Order details shows the address and the history before the money card.
+- A cancelled order no longer shows a platform fee: the sample data sets it to $0.00, so the sum did not add up.
+- With `?mock=cancelled-refund-failed` the history still says "Payment refunded". The sample history does not change with the state.
+- `website/shared/MoreStores` is deleted. Unsubscribe was its only user and has its own photo rows now.
+
 ### Wave 2: store photos
 
 **2A. Home, All stores** · `/impeccable layout`, `/frontend-design:frontend-design`
@@ -355,7 +366,7 @@ Tell me if you want any of these. I'd plan them separately.
 | 3 | Done | Done | 2026-12-16, passed. Built by OpenCode |
 | 4 | Done | Done | 2026-12-16, passed. Started by OpenCode (free limit reached), finished by Claude Code on the owner's order |
 | 5 | Done | Done | 2026-12-16, passed. Built by OpenCode, 5A after two rounds of notes and 5B after one |
-| 6 | Not started | Not started | |
+| 6 | Done | Done | 2026-12-16, passed. Built by OpenCode, 6A after four rounds of notes and 6B after one |
 | 7 | Not started | Not started | |
 | 8 | Not started | Not started | |
 | 9 | Not started | Not started | |

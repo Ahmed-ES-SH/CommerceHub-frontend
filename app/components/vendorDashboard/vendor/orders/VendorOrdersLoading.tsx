@@ -5,14 +5,17 @@ import type { Locale } from "@/app/lib/global/locales";
 export default function VendorOrdersLoading({ locale }: { locale: Locale }) {
   const t = getTranslations(locale, "vendorOrders");
   const block = "rounded-2xl bg-pavement-deep motion-safe:animate-pulse";
+  const pill = "h-9 w-32 rounded-full bg-pavement-deep motion-safe:animate-pulse";
 
   return (
     <div className="flex flex-col gap-6" role="status" aria-busy="true">
       <span className="sr-only">{t.loading}</span>
       <div className={`${block} h-12 w-56`} />
-      <div className="grid gap-6 xl:grid-cols-2">
-        <div className={`${block} h-48`} />
-        <div className={`${block} h-48`} />
+      <div className={`${block} h-24`} />
+      <div className="flex flex-wrap gap-2">
+        {[1, 2, 3, 4].map((step) => (
+          <div key={step} className={pill} />
+        ))}
       </div>
       <div className={`${block} h-96`} />
     </div>

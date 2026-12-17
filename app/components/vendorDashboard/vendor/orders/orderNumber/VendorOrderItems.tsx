@@ -1,4 +1,5 @@
 import Money from "@/app/components/global/Money";
+import VendorOrderPrintButton from "@/app/components/vendorDashboard/vendor/orders/orderNumber/VendorOrderPrintButton";
 import VendorOrderThumb from "@/app/components/vendorDashboard/shared/VendorOrderThumb";
 import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { formatNumber } from "@/app/helpers/global/formatNumber";
@@ -12,38 +13,54 @@ import type { VendorOrder } from "@/app/lib/global/orderTypes";
   The items to pack (build notes 7): the quantity first and large, the name,
   the version with its SKU, and what each costs; the line total at the end.
 */
-export default function VendorOrderItems({ locale, order }: { locale: Locale; order: VendorOrder }) {
+export default function VendorOrderItems({
+  locale,
+  order,
+  showPrint,
+}: {
+  locale: Locale;
+  order: VendorOrder;
+  showPrint: boolean;
+}) {
   const t = useTranslation("vendorOrders.details.items");
   const count = order.items.reduce((sum, item) => sum + item.qty, 0);
+  const itemRow =
+    "grid grid-cols-1 gap-y-2 py-4 first:pt-0 last:pb-0 sm:flex sm:flex-nowrap sm:items-center sm:justify-between sm:gap-5";
+  const lineTotal =
+    "tnum shrink-0 justify-self-end whitespace-nowrap font-heading text-[1.15rem] leading-none font-bold text-night-ink";
 
   return (
     <section
       aria-labelledby="order-items-heading"
-      className="flex flex-col gap-5 rounded-2xl border border-kerb-line bg-canvas-white p-6 lg:col-span-2"
+      className="flex flex-col gap-5 self-start rounded-2xl border border-kerb-line bg-canvas-white p-6 lg:col-span-2 lg:row-start-1"
     >
-      <div className="flex items-center justify-between gap-4">
-        <h2 id="order-items-heading" className="font-heading text-[1.4rem] font-extrabold text-night-ink">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 id="order-items-heading" className="text-[1.25rem] font-bold text-night-ink">
           {t.title}
         </h2>
-        <span className="tnum text-[1rem] font-bold text-dusk-ink">{formatPlural(t.count, count, locale)}</span>
+        <div className="flex flex-wrap items-center gap-3">
+          {showPrint && <VendorOrderPrintButton />}
+          <span className="tnum text-[1rem] font-bold text-dusk-ink">{formatPlural(t.count, count, locale)}</span>
+        </div>
       </div>
       <ul className="m-0 flex list-none flex-col divide-y divide-kerb-line p-0">
         {order.items.map((item) => (
-          <li key={item.id} className="flex flex-wrap items-center justify-between gap-5 py-4 first:pt-0 last:pb-0 sm:flex-nowrap">
-            <div className="flex min-w-0 items-center gap-4">
+          <li key={item.id} className={itemRow}>
+            <div className="flex min-w-0 items-start gap-4 sm:items-center">
               <VendorOrderThumb image={item.image} icon={item.icon} name={item.product_name} size="lg" />
               <span className="tnum shrink-0 font-heading text-[1.8rem] leading-none font-extrabold text-night-ink">
                 {formatMessage(t.quantity, { count: formatNumber(item.qty, locale) })}
               </span>
               <div className="flex min-w-0 flex-col gap-1">
-                <h3 className="font-heading text-[1.1rem] leading-tight font-extrabold text-night-ink">
+                <h3 className="font-sans text-[1.05rem] leading-tight font-semibold text-night-ink">
                   <bdi>{item.product_name}</bdi>
                 </h3>
-                <p className="text-[0.95rem] text-dusk-ink">
-                  {richMessage(t.variant, {
-                    variant: <bdi>{item.variant_title}</bdi>,
-                    sku: <bdi dir="ltr">{item.sku}</bdi>,
-                  })}
+                <p className="flex flex-col gap-y-1 text-[0.95rem] text-dusk-ink sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-2 sm:gap-y-0">
+                  <span><bdi>{item.variant_title}</bdi></span>
+                  <span className="inline-flex items-center gap-x-2 whitespace-nowrap">
+                    <span aria-hidden="true" className="hidden sm:inline">·</span>
+                    <span>{richMessage(t.sku, { sku: <bdi dir="ltr">{item.sku}</bdi> })}</span>
+                  </span>
                 </p>
                 <p className="tnum text-[0.92rem] text-dusk-ink">
                   {richMessage(t.each, { price: <Money cents={item.unit_price_cents} locale={locale} /> })}
@@ -53,7 +70,7 @@ export default function VendorOrderItems({ locale, order }: { locale: Locale; or
             <Money
               cents={item.line_total_cents}
               locale={locale}
-              className="tnum shrink-0 font-heading text-[1.4rem] leading-none font-extrabold text-night-ink"
+              className={lineTotal}
             />
           </li>
         ))}

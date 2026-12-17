@@ -104,6 +104,9 @@ export type StockPanelProduct = Pick<VendorProductSummary, "id" | "name" | "icon
 export type VendorLowStock = {
   product_id: string;
   name: string;
+  /** The product's first photo, or null; otherwise the row shows its icon. */
+  image: ImageResource | null;
+  icon: ProductIconName;
   /** The option that runs out, when the product has more than one. */
   variant_title: string | null;
   available: number;

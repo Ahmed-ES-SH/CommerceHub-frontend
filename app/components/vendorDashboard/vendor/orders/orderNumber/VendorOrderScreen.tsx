@@ -1,7 +1,11 @@
 import { notFound } from "next/navigation";
 import VendorOrderDetails from "@/app/components/vendorDashboard/vendor/orders/orderNumber/VendorOrderDetails";
 import VendorOrderFailure from "@/app/components/vendorDashboard/vendor/orders/orderNumber/VendorOrderFailure";
-import { getVendorOrder, vendorOrderNow } from "@/app/helpers/dashboard/getVendorOrder";
+import {
+  getVendorOrder,
+  getVendorOrderNeighbours,
+  vendorOrderNow,
+} from "@/app/helpers/dashboard/getVendorOrder";
 import { getVendorStore } from "@/app/helpers/dashboard/getVendorStore";
 import { getMockScenario } from "@/app/helpers/global/getMockScenario";
 import type { Locale } from "@/app/lib/global/locales";
@@ -42,13 +46,18 @@ export default async function VendorOrderScreen({
   if (!outcome.ok) return <VendorOrderFailure />;
   if (!outcome.order) notFound();
 
+  const store = getVendorStore(params);
+
   return (
     <VendorOrderDetails
       // A new order number starts from the server's order, not from the last answer.
       key={outcome.order.id}
       locale={locale}
       order={outcome.order}
-      storeStatus={getVendorStore(params).status}
+      storeStatus={store.status}
+      storeName={store.name}
+      scenario={scenario}
+      neighbours={getVendorOrderNeighbours(outcome.order.number)}
       now={vendorOrderNow(scenario)}
     />
   );

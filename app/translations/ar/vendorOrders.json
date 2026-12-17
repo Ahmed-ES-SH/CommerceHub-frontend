@@ -10,9 +10,8 @@
   "next": {
     "title": "الطلب التالي للتجهيز",
     "open": "افتح الطلب",
-    "who": "{name}، {city}",
     "none": "لا شيء للتجهيز. تظهر هنا الطلبات المدفوعة الجديدة.",
-    "summary": "{items}، {total}، طُلب في {date}",
+    "placed": "طُلب في {date}",
     "items": {
       "zero": "لا قطع",
       "one": "قطعة واحدة",
@@ -28,6 +27,9 @@
   "filters": {
     "label": "تصفية الطلبات",
     "button": "الفلاتر",
+    "searchLabel": "ابحث في الطلبات",
+    "searchPlaceholder": "رقم الطلب أو اسم العميل",
+    "clear": "امسح الفلاتر",
     "status": "حالة الطلب",
     "payment": "الدفع",
     "delivery": "التوصيل",
@@ -54,7 +56,7 @@
     "label": "صفحات الطلبات",
     "previous": "السابق",
     "next": "التالي",
-    "status": "المعروض {from} إلى {to} من {total}"
+    "page": "الصفحة {page}"
   },
   "empty": {
     "title": "لا طلبات بعد",
@@ -62,7 +64,8 @@
   },
   "noResults": {
     "title": "لا طلبات تطابق هذه الفلاتر.",
-    "clear": "امسح الفلاتر"
+    "withTerm": "لا توجد طلبات تطابق «{term}».",
+    "clear": "اعرض كل الطلبات"
   },
   "failed": {
     "title": "تعذّر تحميل الطلبات.",
@@ -73,6 +76,8 @@
   "loading": "جارٍ تحميل الطلبات…",
   "details": {
     "back": "العودة إلى الطلبات",
+    "newer": "الطلب الأحدث",
+    "older": "الطلب الأقدم",
     "title": "الطلب {number}",
     "placed": "طلبه {name} في {date}",
     "failed": {
@@ -111,8 +116,18 @@
         "other": "{count} قطعة"
       },
       "quantity": "{count} ×",
-      "variant": "{variant} · SKU {sku}",
+      "sku": "SKU {sku}",
       "each": "{price} للقطعة"
+    },
+    "slip": {
+      "print": "اطبع قائمة التجهيز",
+      "title": "قائمة التجهيز",
+      "order": "الطلب {number}",
+      "placed": "طُلب في {date}",
+      "shipTo": "الشحن إلى",
+      "quantity": "الكمية",
+      "item": "القطعة",
+      "sku": "SKU"
     },
     "address": {
       "title": "الشحن إلى",

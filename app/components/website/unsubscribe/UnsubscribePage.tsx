@@ -1,7 +1,6 @@
 "use client";
 
 import type { ReactNode } from "react";
-import MoreStores from "@/app/components/website/shared/MoreStores";
 import UnsubscribeAwning from "@/app/components/website/unsubscribe/UnsubscribeAwning";
 import UnsubscribeChanges from "@/app/components/website/unsubscribe/UnsubscribeChanges";
 import UnsubscribeDonePanel from "@/app/components/website/unsubscribe/UnsubscribeDonePanel";
@@ -9,7 +8,6 @@ import UnsubscribeInvalidPanel from "@/app/components/website/unsubscribe/Unsubs
 import UnsubscribeProducts from "@/app/components/website/unsubscribe/UnsubscribeProducts";
 import UnsubscribeQuestionPanel from "@/app/components/website/unsubscribe/UnsubscribeQuestionPanel";
 import UnsubscribeShopWindow from "@/app/components/website/unsubscribe/UnsubscribeShopWindow";
-import { useTranslation } from "@/app/hooks/global/useTranslations";
 import { useUnsubscribePage } from "@/app/hooks/website/useUnsubscribePage";
 import { routes } from "@/app/lib/global/routes";
 import type { ProductCard, StoreCard } from "@/app/lib/global/catalogTypes";
@@ -27,8 +25,8 @@ type UnsubscribePageProps = {
   link: UnsubscribeLink;
   /** The first four products that can be bought, when the store still sells. */
   products: ProductCard[];
-  /** The stores the invalid page fills its street rows with. */
-  otherStores: StoreCard[];
+  /** The street rows the invalid page fills itself with, drawn on the server. */
+  moreStores: ReactNode;
   /** The closed shop for a suspended store, drawn on the server (build notes 15). */
   closedShop: ReactNode;
 };
@@ -124,10 +122,9 @@ export default function UnsubscribePage({
   locale,
   link,
   products,
-  otherStores,
+  moreStores,
   closedShop,
 }: UnsubscribePageProps) {
-  const t = useTranslation("unsubscribe");
   const page = useUnsubscribePage(link);
   const named = namedStoreOf(link, page.storeState);
   const email = link.valid ? link.email : "";
@@ -160,7 +157,7 @@ export default function UnsubscribePage({
         headingRef={page.headingRef}
       />
 
-      <div className="site-wrap flex flex-col gap-14 pt-6 pb-14 sm:pt-8">
+      <div className="site-wrap flex flex-col gap-12 pt-12 pb-section">
         {unsubscribeMain({ openStore, closedShop, showClosedShop, locale, panel })}
 
         {openStore && named && <UnsubscribeChanges storeName={named.name} />}
@@ -172,15 +169,7 @@ export default function UnsubscribePage({
           />
         )}
 
-        {isInvalid && (
-          <MoreStores
-            id="unsubscribe-more-stores"
-            title={t.moreStores.title}
-            visitLabel={t.moreStores.visit}
-            stores={otherStores}
-            locale={locale}
-          />
-        )}
+        {isInvalid && moreStores}
       </div>
     </main>
   );

@@ -1,7 +1,8 @@
 import Link from "next/link";
+import DashboardListFrame from "@/app/components/global/DashboardListFrame";
 import EmptyPanel from "@/app/components/global/EmptyPanel";
-import VendorOverviewOrdersList from "@/app/components/vendorDashboard/vendor/VendorOverviewOrdersList";
-import VendorOverviewOrdersTable from "@/app/components/vendorDashboard/vendor/VendorOverviewOrdersTable";
+import VendorOrderCards from "@/app/components/vendorDashboard/shared/VendorOrderCards";
+import VendorOrderTable from "@/app/components/vendorDashboard/shared/VendorOrderTable";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
 import type { VendorOrderSummary } from "@/app/lib/dashboard/vendorTypes";
 import type { Locale } from "@/app/lib/global/locales";
@@ -9,7 +10,7 @@ import { routes } from "@/app/lib/global/routes";
 
 /*
   The recent orders of the store (build notes 04): a table for the wide
-  screens and a list for the phones, both from the same orders. A store with
+  screens and cards for the phones, both from the same orders. A store with
   no orders yet says so instead of showing an empty table.
 */
 export default function VendorOverviewOrders({
@@ -37,10 +38,10 @@ export default function VendorOverviewOrders({
       {orders.length === 0 ? (
         <EmptyPanel title={t.emptyTitle} body={t.emptyText} />
       ) : (
-        <>
-          <VendorOverviewOrdersTable locale={locale} orders={orders} />
-          <VendorOverviewOrdersList locale={locale} orders={orders} />
-        </>
+        <DashboardListFrame>
+          <VendorOrderTable locale={locale} orders={orders} />
+          <VendorOrderCards locale={locale} orders={orders} />
+        </DashboardListFrame>
       )}
     </section>
   );

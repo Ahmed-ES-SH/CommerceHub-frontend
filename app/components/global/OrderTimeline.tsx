@@ -49,17 +49,18 @@ export default function OrderTimeline({ label, locale, entries, tone = "light" }
   }
 
   return (
-    <ol aria-label={label} className="space-y-3">
+    <ol aria-label={label} className="flex flex-col gap-4 border-s-2 border-kerb-line ps-4">
       {entries.map((entry) => (
-        <li key={entry.id} className="rounded-xl border border-kerb-line p-4">
-          <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-            <div className="flex items-center gap-2">
-              {entry.icon && <span aria-hidden="true">{entry.icon}</span>}
-              <p className="font-semibold">{entry.title}</p>
-            </div>
-            <LocalTime iso={entry.at} locale={locale} kind="dateTime" />
+        <li key={entry.id}>
+          <div className="flex items-center gap-2">
+            {entry.icon && <span aria-hidden="true" className="shrink-0 text-dusk-ink">{entry.icon}</span>}
+            <p className="font-semibold text-night-ink">{entry.title}</p>
           </div>
-          <p className="mt-1 text-sm text-dusk-ink">{entry.by}</p>
+          <p className="mt-1 flex flex-wrap items-center gap-x-1.5 text-sm text-dusk-ink">
+            <LocalTime iso={entry.at} locale={locale} kind="dateTime" />
+            <span aria-hidden="true">·</span>
+            <span>{entry.by}</span>
+          </p>
           {entry.reason && <p className="mt-2 text-dusk-ink">{entry.reason}</p>}
         </li>
       ))}
