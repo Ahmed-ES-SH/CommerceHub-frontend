@@ -50,6 +50,7 @@
   },
   "password": {
     "title": "Password",
+    "devicesHint": "Changing your password signs out every other device.",
     "current": "Current password",
     "next": "New password",
     "nextHint": "At least 8 characters",
@@ -97,16 +98,60 @@
       "other": "{count} stores"
     },
     "see": "See all orders",
+    "viewOrder": "View order {number}",
     "empty": {
       "title": "No orders yet",
       "body": "Your orders from every store appear here.",
       "findStore": "Find a store"
     }
   },
+  "addresses": {
+    "title": "Saved addresses",
+    "text": "Use one when you check out a store's bag.",
+    "defaultLabel": "Default",
+    "note": "Each store ships its own bag to the address you choose.",
+    "items": {
+      "home": {
+        "label": "Home",
+        "line": "12 Harbour Street, Apt 4",
+        "city": "Alexandria 21500, Egypt"
+      },
+      "work": {
+        "label": "Work",
+        "line": "8 Library Street, Floor 2",
+        "city": "Alexandria 21500, Egypt"
+      }
+    }
+  },
+  "help": {
+    "title": "Need a hand?",
+    "text": "The pages shoppers open most.",
+    "items": {
+      "orders": {
+        "title": "Track an order",
+        "text": "Check payment and delivery for every store."
+      },
+      "stores": {
+        "title": "Browse the street",
+        "text": "Look in every shop window for your next bag."
+      },
+      "password": {
+        "title": "Forgot your password?",
+        "text": "Get a reset link by email."
+      }
+    }
+  },
+  "stores": {
+    "title": "Stores on your street",
+    "text": "Look in a window. Every store packs its own bag.",
+    "all": "See all stores"
+  },
   "store": {
     "openTitle": "Open your own store",
-    "openText": "Any account can open one store.",
+    "openText": "Any account can open one store. Choose your color and lettering, then our team reviews it before it opens.",
     "open": "Open a store",
-    "goToDashboard": "Go to seller dashboard"
+    "goToDashboard": "Go to seller dashboard",
+    "manageText": "Change its name, logo and description in the seller dashboard.",
+    "openingSoon": "Opening soon"
   }
 }
