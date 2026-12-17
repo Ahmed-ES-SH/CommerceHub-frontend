@@ -1,15 +1,18 @@
 "use client";
 
-import { ArrowLeft } from "lucide-react";
+import Image from "next/image";
+import { useRef } from "react";
+import DashboardPageHeading from "@/app/components/global/DashboardPageHeading";
 import ErrorSummary from "@/app/components/global/form/ErrorSummary";
 import SaveBar from "@/app/components/global/form/SaveBar";
-import PillLink from "@/app/components/global/PillLink";
 import ProductFormBasics from "@/app/components/vendorDashboard/vendor/products/productId/ProductFormBasics";
 import ProductFormOptions from "@/app/components/vendorDashboard/vendor/products/productId/ProductFormOptions";
 import ProductFormPhotos from "@/app/components/vendorDashboard/vendor/products/productId/ProductFormPhotos";
 import ProductFormPreview from "@/app/components/vendorDashboard/vendor/products/productId/ProductFormPreview";
 import ProductFormSuspendedNote from "@/app/components/vendorDashboard/vendor/products/productId/ProductFormSuspendedNote";
 import VendorStockDialog from "@/app/components/vendorDashboard/shared/VendorStockDialog";
+import { isPickedPhoto } from "@/app/helpers/dashboard/isPickedPhoto";
+import { saveBarState } from "@/app/helpers/dashboard/saveBarState";
 import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { formatPlural } from "@/app/helpers/global/formatPlural";
 import { isolate } from "@/app/helpers/global/isolate";
@@ -17,6 +20,7 @@ import useProductFormErrors from "@/app/hooks/dashboard/useProductFormErrors";
 import useProductFormSave from "@/app/hooks/dashboard/useProductFormSave";
 import { useProductForm } from "@/app/hooks/dashboard/useProductForm";
 import { useLocale } from "@/app/hooks/global/useLocale";
+import useSaveShortcut from "@/app/hooks/global/useSaveShortcut";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import type { ProductFormData } from "@/app/helpers/dashboard/getProductFormData";
 import { routes } from "@/app/lib/global/routes";
@@ -37,6 +41,8 @@ export default function ProductForm({
   const locale = useLocale();
   const t = useTranslation("productForm");
   const readOnly = data.store.status === "suspended";
+  const editing = data.mode === "edit";
+  const formRef = useRef<HTMLFormElement>(null);
   const form = useProductForm({
     mode: data.mode,
     product: data.product,
@@ -49,39 +55,52 @@ export default function ProductForm({
   const errors = useProductFormErrors(form);
   const save = useProductFormSave({ productForm: form, errors, scenario });
 
-  const title = data.mode === "edit" ? t.title.edit : t.title.new;
-  const subtitle =
-    data.mode === "edit" && data.product
-      ? data.product.name
-      : formatMessage(t.subtitleNew, { store: isolate(data.store.name) });
   const { uploadingCount } = form.photos;
+  const typedName = (form.name ?? "").trim();
+  const mainPhoto = form.photos.list[0];
+  const shortcutEnabled =
+    !readOnly && !save.saving && uploadingCount === 0 && !(editing && !form.dirty);
+  useSaveShortcut(formRef, shortcutEnabled);
 
-  function barStatus(): string {
-    if (uploadingCount > 0) return formatPlural(t.bar.uploading, uploadingCount, locale);
-    if (data.mode === "new") return t.bar.notSaved;
-    return form.dirty ? t.bar.unsaved : t.bar.saved;
+  const title = editing ? <bdi>{data.product?.name || t.title.edit}</bdi> : t.title.new;
+  const description = editing
+    ? t.title.edit
+    : formatMessage(t.subtitleNew, { store: isolate(data.store.name) });
+  const leading =
+    editing && mainPhoto ? (
+      <span className="relative block size-12 overflow-hidden rounded-[10px] border border-kerb-line bg-pavement">
+        <Image
+          src={mainPhoto.url}
+          alt=""
+          fill
+          sizes="48px"
+          unoptimized={isPickedPhoto(mainPhoto.url)}
+          className="object-cover"
+        />
+      </span>
+    ) : undefined;
+
+  function saveBarProps() {
+    const state = saveBarState(form.dirty, false);
+    if (uploadingCount > 0) {
+      const status = formatPlural(t.bar.uploading, uploadingCount, locale);
+      if (editing || form.dirty) return { state, status };
+      return { status };
+    }
+    if (!editing && !form.dirty) return { status: t.bar.notSaved };
+    return { state };
   }
 
   return (
     <>
-      <form onSubmit={save.submit} noValidate className="flex flex-col gap-6 pb-6">
-        <header className="flex flex-col gap-4">
-          <PillLink
-            href={routes.vendor.products(locale)}
-            variant="lineSmall"
-            className="inline-flex items-center gap-2 self-start"
-          >
-            <ArrowLeft className="size-4 rtl:rotate-180" aria-hidden="true" focusable="false" />
-            {t.back}
-          </PillLink>
-          <div className="flex flex-col gap-1.5">
-            <h1 className="text-headline text-night-ink">{title}</h1>
-            <p className="m-0 text-[0.98rem] text-dusk-ink">
-              <bdi>{subtitle}</bdi>
-            </p>
-          </div>
-          {readOnly && <ProductFormSuspendedNote />}
-        </header>
+      <form ref={formRef} onSubmit={save.submit} noValidate className="flex flex-col gap-6">
+        <DashboardPageHeading
+          title={title}
+          description={description}
+          leading={leading}
+          back={{ href: routes.vendor.products(locale), label: t.back }}
+        />
+        {readOnly && <ProductFormSuspendedNote />}
 
         <ErrorSummary
           title={errors.summaryTitle}
@@ -97,32 +116,33 @@ export default function ProductForm({
         )}
 
         <fieldset disabled={save.saving} className="m-0 min-w-0 border-0 p-0">
-          <div className="grid gap-6 lg:grid-cols-3">
-            <div className="lg:col-span-2">
-              <ProductFormBasics form={form} errors={errors} />
-            </div>
-            <div className="order-1 min-w-0 lg:order-none lg:col-span-3 lg:row-start-2">
+          <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start">
+            <div className="min-w-0 lg:col-start-1 lg:row-start-1">
               <ProductFormPhotos
                 photos={form.photos}
+                productName={typedName}
                 readOnly={form.readOnly}
                 locked={save.saving}
               />
             </div>
-            <div className="order-2 lg:order-none lg:col-span-3 lg:row-start-3">
-              <ProductFormOptions form={form} errors={errors} />
+            <div className="min-w-0 lg:col-start-1 lg:row-start-2">
+              <ProductFormBasics form={form} errors={errors} />
             </div>
-            <div className="order-3 lg:order-none lg:col-span-1 lg:col-start-3 lg:row-start-1">
+            <div className="min-w-0 lg:sticky lg:top-20 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-start">
               <ProductFormPreview form={form} />
+            </div>
+            <div className="min-w-0 lg:col-span-2 lg:col-start-1 lg:row-start-3">
+              <ProductFormOptions form={form} errors={errors} />
             </div>
           </div>
         </fieldset>
 
         {!readOnly && (
           <SaveBar
-            status={barStatus()}
+            {...saveBarProps()}
             saveLabel={t.bar.save}
             discardLabel={t.bar.cancel}
-            saveDisabled={uploadingCount > 0}
+            saveDisabled={uploadingCount > 0 || (editing && !form.dirty)}
             busy={save.saving}
             busyLabel={t.bar.saving}
             onDiscard={() => form.requestLeave(routes.vendor.products(locale))}

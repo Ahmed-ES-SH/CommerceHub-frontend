@@ -1,6 +1,8 @@
 import { couponsOfScenario, lastOrderOf } from "@/app/helpers/dashboard/couponSamples";
+import { NEW_COUPON_RULES } from "@/app/helpers/dashboard/couponFormValues";
 import { getCouponExample } from "@/app/helpers/dashboard/getCouponExample";
 import { scenarioFails } from "@/app/helpers/dashboard/vendorScenarioGate";
+import { vendorStoreCard } from "@/app/helpers/dashboard/vendorIndex";
 import type { CouponFormData } from "@/app/lib/dashboard/couponTypes";
 import { copperKettleClock } from "@/app/lib/dashboard/mockData/copperKettleLedger";
 import { vendorState } from "@/app/lib/dashboard/mockData/vendorStates";
@@ -32,8 +34,19 @@ export async function getCouponForm(
   try {
     const now = copperKettleClock(scenario);
     const store_status = vendorState(scenario).status;
+    const store_slug = vendorStoreCard().slug;
     if (couponId === null) {
-      return { ok: true, data: { coupon: null, last_used_at: null, now, store_status, example: null } };
+      return {
+        ok: true,
+        data: {
+          coupon: null,
+          last_used_at: null,
+          now,
+          store_status,
+          example: await getCouponExample(NEW_COUPON_RULES, null, scenario),
+          store_slug,
+        },
+      };
     }
     const coupon = couponsOfScenario(scenario).find((candidate) => candidate.id === couponId);
     if (!coupon) return { ok: false, code: "NOT_FOUND" };
@@ -45,6 +58,7 @@ export async function getCouponForm(
         now,
         store_status,
         example: await getCouponExample(coupon, coupon.id, scenario),
+        store_slug,
       },
     };
   } catch (error) {

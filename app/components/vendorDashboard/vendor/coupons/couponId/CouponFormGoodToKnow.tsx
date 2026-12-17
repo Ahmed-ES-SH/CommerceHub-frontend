@@ -15,20 +15,19 @@ export default function CouponFormGoodToKnow() {
   return (
     <section
       aria-labelledby="coupon-good-to-know"
-      className="flex flex-col gap-5 rounded-2xl border border-kerb-line bg-canvas-white p-6 max-sm:p-4"
+      className="flex flex-col gap-4 rounded-[14px] border border-kerb-line bg-canvas-white p-5 max-sm:p-4"
     >
-      <h2 id="coupon-good-to-know" className="font-heading text-[1.4rem] font-extrabold text-night-ink">
+      <h2 id="coupon-good-to-know" className="font-heading text-[1.15rem] font-extrabold text-night-ink">
         {t.title}
       </h2>
-      <ul className="m-0 grid list-none grid-cols-1 gap-5 p-0 md:grid-cols-3 md:gap-6">
+      <ul className="m-0 grid list-none grid-cols-1 gap-3 p-0 md:grid-cols-3 md:gap-4">
         {facts.map(({ key, icon: Icon, text }) => (
-          <li key={key} className="flex items-center gap-4">
-            <span
+          <li key={key} className="flex items-start gap-3">
+            <Icon
+              className="mt-0.5 size-5 shrink-0 text-dusk-ink"
               aria-hidden="true"
-              className="grid size-14 shrink-0 place-items-center rounded-full bg-awning-mist text-night-ink"
-            >
-              <Icon className="size-6" />
-            </span>
+              focusable="false"
+            />
             <p className="min-w-0 text-[0.96rem] leading-snug font-semibold text-night-ink">{text}</p>
           </li>
         ))}

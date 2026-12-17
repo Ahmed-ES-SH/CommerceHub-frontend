@@ -13,6 +13,7 @@ export type ChoiceCardsProps = RadioProps & {
   id: string;
   label: ReactNode;
   options: ChoiceCardOption[];
+  columns?: 2 | 3;
   value?: string;
   error?: ReactNode;
   hint?: ReactNode;
@@ -22,6 +23,7 @@ export default function ChoiceCards({
   id,
   label,
   options,
+  columns = 2,
   value,
   error,
   hint,
@@ -37,7 +39,7 @@ export default function ChoiceCards({
   return (
     <fieldset className="m-0 min-w-0 border-0 p-0" aria-describedby={describedBy || undefined}>
       <legend className="mb-2 min-h-6 text-[0.9rem] font-semibold">{label}</legend>
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className={`grid gap-3 ${columns === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
         {options.map((option, index) => {
           const optionId = index === 0 ? id : `${id}-${index}`;
           return (

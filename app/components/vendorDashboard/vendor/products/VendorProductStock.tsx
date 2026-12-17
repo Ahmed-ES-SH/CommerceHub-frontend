@@ -1,6 +1,7 @@
 "use client";
 
 import { CircleAlert, TriangleAlert } from "lucide-react";
+import Link from "next/link";
 import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { formatNumber } from "@/app/helpers/global/formatNumber";
 import { formatPlural } from "@/app/helpers/global/formatPlural";
@@ -8,6 +9,7 @@ import { richMessage } from "@/app/helpers/global/richMessage";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import type { VendorProductSummary } from "@/app/lib/dashboard/vendorTypes";
 import type { Locale } from "@/app/lib/global/locales";
+import { routes } from "@/app/lib/global/routes";
 import { cn } from "@/app/lib/global/utils";
 
 /** The row names this many nearly gone options; the rest are counted. */
@@ -26,7 +28,7 @@ export default function VendorProductStock({
 }: {
   product: Pick<
     VendorProductSummary,
-    "available" | "low_stock" | "sold_out" | "low_options" | "options"
+    "id" | "available" | "low_stock" | "sold_out" | "low_options" | "options"
   >;
   locale: Locale;
   /** The phone list says "8 available"; the table's column head already does. */
@@ -35,11 +37,17 @@ export default function VendorProductStock({
   const t = useTranslation("vendorProducts.stock");
   const count = formatNumber(product.available, locale);
   const badge = "inline-flex items-center gap-1 text-[0.85rem] font-semibold";
-  const named = product.options.length > 1 ? product.low_options.slice(0, NAMED_OPTIONS) : [];
-  const unnamed = product.low_options.length - named.length;
+  const several = product.options.length > 1;
+  const named = several ? product.low_options.slice(0, NAMED_OPTIONS) : [];
+  const unnamed = several ? product.low_options.length - named.length : 0;
 
   return (
-    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+    <div
+      className={cn(
+        "flex items-center gap-x-2.5 gap-y-1",
+        display === "labelled" ? "flex-wrap" : "flex-nowrap",
+      )}
+    >
       <span className="tnum text-[0.95rem] font-bold text-night-ink">
         {display === "labelled" ? formatMessage(t.available, { count }) : count}
       </span>
@@ -67,9 +75,12 @@ export default function VendorProductStock({
         </span>
       ))}
       {unnamed > 0 && (
-        <span className="text-[0.85rem] font-semibold text-dusk-ink">
+        <Link
+          href={`${routes.vendor.product(locale, product.id)}#stock`}
+          className="text-[0.85rem] font-semibold text-dusk-ink underline underline-offset-2 hover:text-night-ink"
+        >
           {formatPlural(t.moreLow, unnamed, locale)}
-        </span>
+        </Link>
       )}
     </div>
   );

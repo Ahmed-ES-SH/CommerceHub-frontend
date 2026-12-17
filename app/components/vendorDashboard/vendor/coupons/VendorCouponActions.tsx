@@ -2,74 +2,85 @@
 
 import PillButton from "@/app/components/global/PillButton";
 import PillLink from "@/app/components/global/PillLink";
+import VendorCouponRowMenu from "@/app/components/vendorDashboard/vendor/coupons/VendorCouponRowMenu";
+import { couponStatus } from "@/app/helpers/dashboard/couponStatus";
+import { couponMenuActions, couponRowActions } from "@/app/helpers/dashboard/couponActions";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import type { Coupon } from "@/app/lib/dashboard/couponTypes";
 import type { Locale } from "@/app/lib/global/locales";
-import { routes } from "@/app/lib/global/routes";
-import { cn } from "@/app/lib/global/utils";
 
 /*
-  What the seller can do with a coupon (build notes 20). "Delete" stands only
-  on a coupon without uses, and a suspended store can only look. While the
-  switch waits it is aria-disabled and not disabled, so it keeps the focus.
+  What the seller can do with a coupon (build notes 20). The actions follow
+  its status; the menu holds Delete for an unused coupon and Turn off for an
+  expired or full coupon that is still on. A suspended store can only look.
+  While the switch waits it is aria-disabled and not disabled, so it keeps
+  the focus.
 */
 export default function VendorCouponActions({
   locale,
   coupon,
+  now,
   layout,
   readOnly,
   busy,
   onToggle,
+  onToggleFromMenu,
   onDelete,
 }: {
   locale: Locale;
   coupon: Coupon;
-  /** "row" in the table; "stack" in the list: two side by side, "Delete" under them. */
+  now: string;
+  /** "row" in the table; "stack" in the list. */
   layout: "row" | "stack";
   readOnly: boolean;
   busy: boolean;
   onToggle: (coupon: Coupon) => void;
+  onToggleFromMenu: (coupon: Coupon) => void;
   onDelete: (coupon: Coupon) => void;
 }) {
   const t = useTranslation("coupons.actions");
-  const toggleLabel = coupon.is_active ? t.turnOff : t.turnOn;
-  const openLabel = readOnly ? t.view : t.edit;
+  const status = couponStatus(coupon, now);
+  const actions = couponRowActions(locale, coupon, status, readOnly);
+  const menuActions = couponMenuActions(coupon, status, readOnly);
 
   return (
-    <div className={layout === "row" ? "flex justify-end gap-1.5" : "grid grid-cols-2 gap-2.5"}>
-      <PillLink
-        variant="lineSmall"
-        href={routes.vendor.coupon(locale, coupon.id)}
-        data-coupon-edit={coupon.id}
-        aria-label={`${openLabel} ${coupon.code}`}
-        className={cn("min-h-11", readOnly && layout === "stack" && "col-span-2")}
-      >
-        {openLabel}
-      </PillLink>
-      {!readOnly && (
-        <PillButton
-          variant="lineSmall"
-          aria-label={`${toggleLabel} ${coupon.code}`}
-          aria-disabled={busy}
-          onClick={() => onToggle(coupon)}
-          className="min-h-11"
-        >
-          {toggleLabel}
-        </PillButton>
+    <div className={layout === "row" ? "flex justify-end gap-1.5" : "flex items-center gap-2"}>
+      {actions.map((action) =>
+        action.kind === "link" ? (
+          <PillLink
+            key={action.key}
+            variant="lineSmall"
+            href={action.href}
+            data-coupon-edit={coupon.id}
+            aria-label={`${t[action.key]} ${coupon.code}`}
+            className="min-h-11"
+          >
+            {t[action.key]}
+          </PillLink>
+        ) : (
+          <PillButton
+            key="toggle"
+            variant="lineSmall"
+            aria-label={`${t[action.key]} ${coupon.code}`}
+            aria-disabled={busy}
+            onClick={() => onToggle(coupon)}
+            className="min-h-11"
+          >
+            {t[action.key]}
+          </PillButton>
+        ),
       )}
-      {!readOnly && coupon.used_count === 0 && (
-        <PillButton
-          variant="lineSmall"
-          aria-label={`${t.delete} ${coupon.code}`}
-          aria-disabled={busy}
-          onClick={() => onDelete(coupon)}
-          className={cn(
-            "min-h-11 border-error-brick text-error-brick hover:bg-error-brick",
-            layout === "stack" && "col-span-2",
-          )}
-        >
-          {t.delete}
-        </PillButton>
+      {menuActions.length > 0 && (
+        <div className={layout === "stack" ? "ms-auto" : undefined}>
+          <VendorCouponRowMenu
+            locale={locale}
+            coupon={coupon}
+            menuActions={menuActions}
+            busy={busy}
+            onToggle={onToggleFromMenu}
+            onDelete={onDelete}
+          />
+        </div>
       )}
     </div>
   );

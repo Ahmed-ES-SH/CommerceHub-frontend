@@ -4,15 +4,18 @@ import {
   toProductSummary,
   vendorPage,
 } from "@/app/helpers/dashboard/vendorIndex";
-import { shelfFlags, shiftShelf, type ShelfFlags } from "@/app/helpers/dashboard/vendorStock";
+import {
+  knownSort,
+  sortedProducts,
+} from "@/app/helpers/dashboard/vendorProductSort";
+import {
+  productStatusFilters,
+  type ProductCounts,
+  type ProductListStatus,
+} from "@/app/helpers/dashboard/vendorProductsView";
 import { copperKettleProducts } from "@/app/lib/dashboard/mockData/copperKettleProducts";
 import { vendorState } from "@/app/lib/dashboard/mockData/vendorStates";
-import {
-  vendorProductStatuses,
-  type VendorProduct,
-  type VendorProductStatus,
-  type VendorProductSummary,
-} from "@/app/lib/dashboard/vendorTypes";
+import type { VendorProduct, VendorProductSummary } from "@/app/lib/dashboard/vendorTypes";
 import type { Paginated } from "@/app/lib/global/catalogTypes";
 
 /*
@@ -20,47 +23,45 @@ import type { Paginated } from "@/app/lib/global/catalogTypes";
   product for the form.
 */
 
-export type VendorProductFilters = { status?: string; q?: string; page?: number };
+export type VendorProductFilters = {
+  status?: string;
+  q?: string;
+  sort?: string;
+  page?: number;
+};
 
 export type VendorProductList = Paginated<VendorProductSummary> & {
   /** How many products each filter holds, for the filter row. */
-  counts: Record<VendorProductStatus | "all", number>;
-  /** The four numbers above the filters, for the whole store whatever the filter or page. */
-  shelf: ShelfFlags;
+  counts: ProductCounts;
 };
 
-/** The products that answer the filters of the address. */
-function matchedProducts(
-  products: VendorProduct[],
-  status: VendorProductStatus | null,
-  term: string,
-): VendorProduct[] {
-  return products.filter((product) => {
-    if (status && product.status !== status) return false;
-    return matchesTerm(product, term);
-  });
+/** Whether a product answers the status filter of the address. */
+function matchesStatus(product: VendorProduct, status: ProductListStatus | null): boolean {
+  if (!status) return true;
+  if (status === "low_stock") return toProductSummary(product).low_stock;
+  if (status === "sold_out") return toProductSummary(product).sold_out;
+  return product.status === status;
 }
 
 /** How many products each filter holds, for the filter row. */
-function productCounts(products: VendorProduct[]): VendorProductList["counts"] {
-  return {
-    all: products.length,
-    active: products.filter((product) => product.status === "active").length,
-    draft: products.filter((product) => product.status === "draft").length,
-    archived: products.filter((product) => product.status === "archived").length,
+function productCounts(summaries: VendorProductSummary[]): ProductCounts {
+  const counts: ProductCounts = {
+    all: summaries.length,
+    active: 0,
+    draft: 0,
+    archived: 0,
+    low_stock: 0,
+    sold_out: 0,
   };
+  for (const product of summaries) {
+    counts[product.status] += 1;
+    if (product.low_stock) counts.low_stock += 1;
+    if (product.sold_out) counts.sold_out += 1;
+  }
+  return counts;
 }
 
-/** On sale, low in stock, sold out and drafts, over every product of the store. */
-function shelfNumbers(products: VendorProduct[]): ShelfFlags {
-  const none: ShelfFlags = { on_sale: 0, low: 0, sold_out: 0, drafts: 0 };
-  return products.reduce(
-    (total, product) => shiftShelf(total, shelfFlags(toProductSummary(product)), 1),
-    none,
-  );
-}
-
-/** GET /vendor/products: the products of the store, filtered and paged. */
+/** GET /vendor/products: the products of the store, filtered, sorted and paged. */
 export async function getVendorProducts(
   filters: VendorProductFilters,
   scenario: string,
@@ -69,14 +70,19 @@ export async function getVendorProducts(
   // some while the review runs (vendorStates.ts).
   const storeProducts = vendorState(scenario).has_products ? copperKettleProducts() : [];
   const products = scenario === "empty" ? [] : storeProducts;
-  const status = filterValue(filters.status, vendorProductStatuses);
+  const status = filterValue(filters.status, productStatusFilters);
   const term = filters.q ?? "";
   const matched =
-    scenario === "no-results" ? [] : matchedProducts(products, status, term);
+    scenario === "no-results"
+      ? []
+      : products.filter(
+          (product) => matchesStatus(product, status) && matchesTerm(product, term),
+        );
+  const sort = knownSort(filters.sort ?? "");
+  const summaries = sortedProducts(matched.map(toProductSummary), sort);
 
   return {
-    ...vendorPage(matched.map(toProductSummary), filters.page),
-    counts: productCounts(products),
-    shelf: shelfNumbers(products),
+    ...vendorPage(summaries, filters.page),
+    counts: productCounts(products.map(toProductSummary)),
   };
 }

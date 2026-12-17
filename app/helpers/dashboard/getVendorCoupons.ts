@@ -6,6 +6,10 @@ import {
   productsOfScenario,
 } from "@/app/helpers/dashboard/couponSamples";
 import { couponStatus } from "@/app/helpers/dashboard/couponStatus";
+import {
+  sortedCoupons,
+  type CouponSort,
+} from "@/app/helpers/dashboard/vendorCouponsView";
 import { vendorPage, vendorStoreCard } from "@/app/helpers/dashboard/vendorIndex";
 import { scenarioFails } from "@/app/helpers/dashboard/vendorScenarioGate";
 import type {
@@ -22,8 +26,9 @@ import type { MockOrderRecord } from "@/app/lib/global/mockData/orders";
   The seller's coupons (build notes 20): one page of the list, the number of
   coupons per status, the last order with a coupon and the checkout preview.
 
-  SWAP POINT: GET /vendor/coupons?page=. The plan has the list only; the
-  numbers, the last order and the preview still need an answer from the API.
+  SWAP POINT: GET /vendor/coupons?status=&q=&sort=&page=. The plan has the
+  list only; the numbers, the last order and the preview still need an answer
+  from the API.
 
   Review states: "?mock=failed", "?mock=loading", "?mock=empty" (no coupons),
   "?mock=many" (14 coupons, two pages), "?mock=unused" (nobody used one yet),
@@ -32,6 +37,13 @@ import type { MockOrderRecord } from "@/app/lib/global/mockData/orders";
   "?mock=pending", "new", "rejected" and "suspended". The answers to a change
   are in setVendorCouponActive.ts and deleteVendorCoupon.ts.
 */
+
+export type VendorCouponsQuery = {
+  status?: CouponStatus;
+  q?: string;
+  sort?: CouponSort;
+  page?: number;
+};
 
 export type VendorCouponsResult = { ok: true; list: VendorCouponList } | { ok: false };
 
@@ -71,20 +83,31 @@ function couponUse(
   return { last_use: null, preview: exampleCouponPreview(shown, productsOfScenario(scenario)) };
 }
 
-export async function getVendorCoupons(page: number, scenario: string): Promise<VendorCouponsResult> {
+export async function getVendorCoupons(
+  query: VendorCouponsQuery,
+  scenario: string,
+): Promise<VendorCouponsResult> {
   if (await scenarioFails(scenario)) return { ok: false };
   try {
     const now = copperKettleClock(scenario);
     const coupons = couponsOfScenario(scenario);
     const newestActive = coupons.find((coupon) => couponStatus(coupon, now) === "active") ?? null;
+    const word = query.q?.trim().toLowerCase();
+    const filtered = coupons.filter(
+      (coupon) =>
+        (!query.status || couponStatus(coupon, now) === query.status) &&
+        (!word || coupon.code.toLowerCase().includes(word)),
+    );
+    const ordered = sortedCoupons(filtered, query.sort ?? null);
     const { slug, name, theme } = vendorStoreCard();
     return {
       ok: true,
       list: {
-        ...vendorPage(coupons, page),
+        ...vendorPage(ordered, query.page ?? 1),
         now,
         store: { slug, name, theme },
         counts: countByStatus(coupons, now),
+        total_all: coupons.length,
         newest_active: newestActive,
         ...couponUse(coupons, newestActive, scenario),
       },

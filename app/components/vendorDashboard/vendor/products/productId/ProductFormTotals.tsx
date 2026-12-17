@@ -45,7 +45,7 @@ export default function ProductFormTotals({
   ];
 
   return (
-    <dl className="m-0 grid gap-5 rounded-xl bg-awning-mist px-6 py-4 sm:grid-cols-3">
+    <dl className="m-0 grid gap-5 rounded-xl bg-pavement px-6 py-4 sm:grid-cols-3">
       {totals.map(({ label, value }) => (
         <div key={label} className="flex min-w-0 flex-col gap-1">
           <dt className="text-[0.9rem] font-semibold text-dusk-ink">{label}</dt>

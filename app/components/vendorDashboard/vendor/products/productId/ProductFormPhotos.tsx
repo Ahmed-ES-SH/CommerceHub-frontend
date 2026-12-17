@@ -15,15 +15,16 @@ const PHOTO_DRAG_TYPE = "application/x-product-photo";
 
 /*
   Photos (build notes 6): the product's photos in order, the main one first,
-  and the square that adds more. On a phone that square comes first. A
-  suspended store only sees the photos.
+  and the square that adds more. A suspended store only sees the photos.
 */
 export default function ProductFormPhotos({
   photos,
+  productName,
   readOnly,
   locked,
 }: {
   photos: ProductFormPhotosState;
+  productName: string;
   readOnly: boolean;
   /** While the product is being saved. Dragging doesn't follow the disabled fieldset. */
   locked: boolean;
@@ -34,22 +35,26 @@ export default function ProductFormPhotos({
   const drag = useDragReorder(PHOTO_DRAG_TYPE, photos.move);
 
   return (
-    <section className="flex flex-col gap-5 rounded-2xl border border-kerb-line bg-canvas-white p-8 max-sm:p-5">
+    <section className="flex flex-col gap-4 rounded-2xl border border-kerb-line bg-canvas-white p-6 max-sm:p-4">
       <div className="flex flex-col gap-1">
         <h2 className="font-heading text-[1.45rem] leading-tight font-extrabold [font-stretch:120%]">
           {t.title}
         </h2>
         <p className="m-0 text-[0.95rem] text-dusk-ink">{t.note}</p>
+        {!readOnly && list.length === 0 && (
+          <p className="m-0 text-[0.95rem] text-dusk-ink">{t.addNote}</p>
+        )}
       </div>
 
       {readOnly && list.length === 0 ? (
         <p className="m-0 text-[0.95rem] text-dusk-ink">{t.none}</p>
       ) : (
-        <ul className="m-0 grid list-none grid-cols-2 items-start gap-4 p-0 sm:grid-cols-[repeat(auto-fill,minmax(10rem,1fr))]">
+        <ul className="m-0 grid list-none grid-cols-2 items-start gap-3 p-0 sm:flex sm:flex-wrap">
           {list.map((photo, index) => (
             <ProductFormPhoto
               key={photo.key}
               photo={photo}
+              productName={productName}
               index={index}
               last={index === list.length - 1}
               actions={readOnly ? undefined : photos}
@@ -57,8 +62,13 @@ export default function ProductFormPhotos({
             />
           ))}
           {!readOnly && !photos.full && (
-            <li className="min-w-0 max-sm:order-first">
-              <ProductFormPhotoPicker id={photos.addId} locked={locked} onPick={photos.add} />
+            <li className="min-w-0">
+              <ProductFormPhotoPicker
+                id={photos.addId}
+                locked={locked}
+                dashed={list.length === 0}
+                onPick={photos.add}
+              />
             </li>
           )}
         </ul>

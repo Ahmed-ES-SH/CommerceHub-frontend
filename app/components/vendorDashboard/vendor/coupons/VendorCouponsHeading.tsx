@@ -1,3 +1,4 @@
+import DashboardPageHeading from "@/app/components/global/DashboardPageHeading";
 import PillLink from "@/app/components/global/PillLink";
 import { couponsHeadingId } from "@/app/helpers/dashboard/couponsFocus";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
@@ -24,27 +25,31 @@ export default function VendorCouponsHeading({
   const t = getTranslations(locale, "coupons").heading;
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-4">
-      <div className="flex min-w-0 flex-col gap-1.5">
-        <h1 id={couponsHeadingId} tabIndex={-1} className="text-headline text-night-ink">
+    <DashboardPageHeading
+      title={
+        <span id={couponsHeadingId} tabIndex={-1} className="outline-none">
           {t.title}
-        </h1>
-        <p className="text-[0.98rem] text-dusk-ink">
-          {richMessage(t.subtitle, { store: <bdi>{store.name}</bdi> })}
-        </p>
-        {store.status === "pending" && (
-          <p className="text-[0.98rem] font-semibold text-night-ink">{t.waiting}</p>
-        )}
-      </div>
-      {store.status !== "suspended" && (
-        <PillLink
-          href={routes.vendor.newCoupon(locale)}
-          variant={noCoupons ? "line" : "accent"}
-          className="min-h-11 w-full sm:w-auto"
-        >
-          {t.add}
-        </PillLink>
-      )}
-    </div>
+        </span>
+      }
+      description={
+        <>
+          <span className="block">{richMessage(t.subtitle, { store: <bdi>{store.name}</bdi> })}</span>
+          {store.status === "pending" && (
+            <span className="block font-semibold text-night-ink">{t.waiting}</span>
+          )}
+        </>
+      }
+      action={
+        store.status !== "suspended" ? (
+          <PillLink
+            href={routes.vendor.newCoupon(locale)}
+            variant={noCoupons ? "line" : "accent"}
+            className="min-h-11"
+          >
+            {t.add}
+          </PillLink>
+        ) : undefined
+      }
+    />
   );
 }

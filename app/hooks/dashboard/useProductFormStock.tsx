@@ -60,7 +60,7 @@ export default function useProductFormStock({
       id: product.id,
       name: productName,
       icon: product.icon,
-      image: photoUrl ? { url: photoUrl, alt_text: productName } : null,
+      image: photoUrl ? { url: photoUrl, alt_text: isolate(productName) } : null,
       // The product's name alone would read as the stock of all its options.
       saved_as: option
         ? formatMessage(t.options.fieldOf, { field: isolate(productName), option })

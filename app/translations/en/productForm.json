@@ -26,6 +26,7 @@
     "addressTooLong": "Use an address of {max} characters at most.",
     "addressTaken": "Another product already uses this address. Try {suggestion}.",
     "description": "Description",
+    "descriptionOptional": "Description (optional)",
     "descriptionTooLong": "Use a description of {max} characters at most.",
     "category": "Category",
     "categoryPlaceholder": "Choose a category",
@@ -63,22 +64,23 @@
     }
   },
   "statusNote": {
-    "storeWaiting": "Shoppers will see it once your store is approved.",
-    "addPhoto": "Add a photo, so shoppers can see what they buy."
+    "storeWaiting": "Shoppers will see it once your store is approved."
   },
   "photos": {
     "title": "Photos",
     "note": "The first photo is the main one. All options share these photos.",
+    "addNote": "Add a photo, so shoppers can see what they buy.",
     "none": "No photos yet.",
     "main": "Main photo",
+    "makeMain": "Make photo {number} the main photo",
     "add": "Add photos",
     "sizeLimit": "Up to 5 MB each",
     "full": "8 photos, the most a product can have.",
     "photo": "Photo {number}",
+    "photoAlt": "{name}, photo {number}",
     "place": "Photo {number} of {total}",
     "moveEarlier": "Move photo {number} earlier",
     "moveLater": "Move photo {number} later",
-    "remove": "Remove",
     "removePhoto": "Remove photo {number}",
     "uploading": "Uploading, {percent}%",
     "uploadingPhoto": "Uploading photo {number}",
@@ -161,8 +163,6 @@
   },
   "bar": {
     "notSaved": "Not saved yet",
-    "saved": "All changes saved",
-    "unsaved": "You have unsaved changes",
     "cancel": "Cancel",
     "save": "Save product",
     "saving": "Saving…",

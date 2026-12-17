@@ -7,6 +7,7 @@ import FieldWrapper, {
 import SelectField from "@/app/components/global/form/SelectField";
 import StoreAddressBox from "@/app/components/vendorDashboard/shared/StoreAddressBox";
 import ProductFormStatusNote from "@/app/components/vendorDashboard/vendor/products/productId/ProductFormStatusNote";
+import type { ProductCategoryOption } from "@/app/helpers/dashboard/getProductCategoryOptions";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import type { ProductFormErrors } from "@/app/hooks/dashboard/useProductFormErrors";
 import type { ProductFormState } from "@/app/hooks/dashboard/useProductForm";
@@ -21,6 +22,19 @@ import {
 import type { VendorProductStatus } from "@/app/lib/dashboard/vendorTypes";
 import { cn } from "@/app/lib/global/utils";
 
+/* Categories keep the parent order they come in, so each parent is one optgroup. */
+function groupCategories(categories: ProductCategoryOption[]) {
+  return categories.reduce<{ parent: string; options: ProductCategoryOption[] }[]>(
+    (groups, category) => {
+      const last = groups.at(-1);
+      if (last?.parent === category.parent) last.options.push(category);
+      else groups.push({ parent: category.parent, options: [category] });
+      return groups;
+    },
+    [],
+  );
+}
+
 /*
   Basics (build notes 6): the name, the web address, the description, the
   category and the status of the product.
@@ -34,9 +48,10 @@ export default function ProductFormBasics({
 }) {
   const t = useTranslation("productForm");
   const choices = form.mode === "edit" ? productEditStatusChoices : productStatusChoices;
+  const categoryGroups = groupCategories(form.categories);
 
   return (
-    <section className="flex flex-col gap-5 rounded-2xl border border-kerb-line bg-canvas-white p-8 max-sm:p-5">
+    <section className="flex flex-col gap-5 rounded-2xl border border-kerb-line bg-canvas-white p-6 max-sm:p-4">
       <h2 className="font-heading text-[1.45rem] leading-tight font-extrabold [font-stretch:120%]">
         {t.panels.basics}
       </h2>
@@ -48,6 +63,7 @@ export default function ProductFormBasics({
             type="text"
             dir="auto"
             autoComplete="off"
+            aria-required="true"
             maxLength={PRODUCT_NAME_MAX}
             value={form.name}
             readOnly={form.readOnly}
@@ -63,6 +79,7 @@ export default function ProductFormBasics({
             <StoreAddressBox
               {...controlProps}
               prefix={`/s/${form.store.slug}/products/`}
+              aria-required="true"
               value={form.slug}
               readOnly={form.readOnly}
               onChange={(event) => form.changeSlug(event.target.value)}
@@ -73,7 +90,7 @@ export default function ProductFormBasics({
 
       <FieldWrapper
         id="product-description"
-        label={t.fields.description}
+        label={t.fields.descriptionOptional}
         error={errors.errors.description}
       >
         {(controlProps) => (
@@ -95,14 +112,19 @@ export default function ProductFormBasics({
         label={t.fields.category}
         error={errors.errors.category}
         value={form.categoryId}
+        aria-required="true"
         disabled={form.readOnly}
         onChange={(event) => form.changeCategory(event.target.value)}
       >
         <option value="">{t.fields.categoryPlaceholder}</option>
-        {form.categories.map((category) => (
-          <option key={category.id} value={category.id}>
-            {category.path}
-          </option>
+        {categoryGroups.map((group) => (
+          <optgroup key={group.parent} label={group.parent}>
+            {group.options.map((category) => (
+              <option key={category.id} value={category.id}>
+                {category.name}
+              </option>
+            ))}
+          </optgroup>
         ))}
       </SelectField>
 
@@ -111,6 +133,7 @@ export default function ProductFormBasics({
           id="product-status"
           name="status"
           label={t.fields.status}
+          columns={choices.length === 3 ? 3 : 2}
           value={form.status}
           disabled={form.readOnly}
           onChange={(event) => form.changeStatus(event.target.value as VendorProductStatus)}
@@ -120,10 +143,7 @@ export default function ProductFormBasics({
             description: t.statusChoices[choice].description,
           }))}
         />
-        <ProductFormStatusNote
-          store={form.store}
-          hasPhoto={form.photos.list.length > 0}
-        />
+        <ProductFormStatusNote store={form.store} />
       </div>
     </section>
   );

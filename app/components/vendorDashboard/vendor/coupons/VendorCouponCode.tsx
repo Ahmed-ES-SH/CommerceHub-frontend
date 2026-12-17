@@ -1,11 +1,30 @@
-/* The code as a small ticket. It always reads left to right, also in Arabic. */
-export default function VendorCouponCode({ code }: { code: string }) {
+"use client";
+
+import { Copy } from "lucide-react";
+import { formatMessage } from "@/app/helpers/global/formatMessage";
+import { useCopyCouponCode } from "@/app/hooks/dashboard/useCopyCouponCode";
+import { useTranslation } from "@/app/hooks/global/useTranslations";
+import { cn } from "@/app/lib/global/utils";
+
+/* The code as a small ticket that copies itself; it always reads left to right, also in Arabic. */
+export default function VendorCouponCode({ code, className }: { code: string; className?: string }) {
+  const t = useTranslation("coupons.copy");
+  const copy = useCopyCouponCode();
+
   return (
-    <bdi
-      dir="ltr"
-      className="inline-block rounded-md bg-awning-mist px-3 py-1.5 font-heading text-[1rem] font-extrabold break-all text-night-ink"
+    <button
+      type="button"
+      onClick={() => void copy(code)}
+      aria-label={formatMessage(t.label, { code })}
+      className={cn(
+        "inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-md bg-pavement-deep px-2.5 py-1.5 font-heading text-[0.95rem] font-extrabold text-night-ink transition-colors duration-150 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-awning-cobalt",
+        className,
+      )}
     >
-      {code}
-    </bdi>
+      <bdi dir="ltr" className="whitespace-nowrap">
+        {code}
+      </bdi>
+      <Copy className="size-3.5 shrink-0 text-dusk-ink" aria-hidden="true" focusable="false" />
+    </button>
   );
 }

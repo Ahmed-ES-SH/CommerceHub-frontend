@@ -12,11 +12,13 @@ export default function ProductFormLoading({ locale }: { locale?: Locale }) {
     <div className="flex flex-col gap-6" role="status" aria-busy="true">
       {locale && <span className="sr-only">{getTranslations(locale, "productForm").loading}</span>}
       <div className={`${block} h-12 w-56 rounded-xl`} />
-      <div className="grid gap-6 lg:grid-cols-3">
-        <div className={`${block} h-96 lg:col-span-2`} />
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start">
+        <div className="flex flex-col gap-6">
+          <div className={`${block} h-96`} />
+          <div className={`${block} h-40`} />
+        </div>
         <div className={`${block} h-96`} />
       </div>
-      <div className={`${block} h-40`} />
     </div>
   );
 }

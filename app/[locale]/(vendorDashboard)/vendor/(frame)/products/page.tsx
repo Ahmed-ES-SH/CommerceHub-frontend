@@ -11,7 +11,7 @@ import { pickMessages } from "@/app/helpers/global/pickMessages";
 import { hasLocale } from "@/app/lib/global/locales";
 
 // The texts that the client parts of the page read.
-const namespaces = ["vendorProducts", "stockAdjust"] as const;
+const namespaces = ["vendorProducts", "stockAdjust", "common"] as const;
 
 type VendorProductsPageProps = {
   params: Promise<{ locale: string }>;

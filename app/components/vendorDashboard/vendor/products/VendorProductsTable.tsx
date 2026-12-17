@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import SortableColumnHeader from "@/app/components/global/SortableColumnHeader";
 import VendorProductAdjustButton from "@/app/components/vendorDashboard/vendor/products/VendorProductAdjustButton";
 import VendorProductHomeStatus from "@/app/components/vendorDashboard/vendor/products/VendorProductHomeStatus";
 import VendorProductPrice from "@/app/components/vendorDashboard/vendor/products/VendorProductPrice";
@@ -9,6 +10,11 @@ import VendorProductStatus from "@/app/components/vendorDashboard/vendor/product
 import VendorProductStock from "@/app/components/vendorDashboard/vendor/products/VendorProductStock";
 import VendorProductThumb from "@/app/components/vendorDashboard/shared/VendorProductThumb";
 import { formatPlural } from "@/app/helpers/global/formatPlural";
+import {
+  sortDirection,
+  type ProductSort,
+  type ProductSortKey,
+} from "@/app/helpers/dashboard/vendorProductSort";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import type { VendorProductSummary } from "@/app/lib/dashboard/vendorTypes";
 import type { Locale } from "@/app/lib/global/locales";
@@ -31,6 +37,8 @@ export type VendorProductRowsProps = {
 
 const head = "py-2 px-3 text-[0.88rem] font-semibold whitespace-nowrap text-dusk-ink text-start";
 const cell = "px-3 py-2 align-middle";
+const sortableHead = "py-2";
+const featuredHelpId = "vendor-products-featured-help";
 
 /*
   The products as a table, for the wide screens (build notes 5). Narrower ones
@@ -47,32 +55,53 @@ export default function VendorProductsTable({
   onDelete,
   onNominate,
   onAdjust,
-}: VendorProductRowsProps) {
+  sort,
+  sortHref,
+}: VendorProductRowsProps & {
+  sort: ProductSort | null;
+  sortHref: (key: ProductSortKey) => string;
+}) {
   const t = useTranslation("vendorProducts");
   const optionsCount = useTranslation("stockAdjust.optionsCount");
+  const sortable = (key: ProductSortKey, label: string) => (
+    <SortableColumnHeader
+      label={label}
+      href={sortHref(key)}
+      direction={sortDirection(sort, key)}
+      className={sortableHead}
+    />
+  );
+
+  function productOptionLine(product: VendorProductSummary) {
+    const sku = product.options[0]?.sku;
+    if (product.options.length > 1) {
+      return formatPlural(optionsCount, product.options.length, locale);
+    }
+    if (!sku) return <span aria-hidden="true">—</span>;
+    return (
+      <bdi dir="ltr" className="tnum">
+        {sku}
+      </bdi>
+    );
+  }
 
   return (
     <div className="hidden xl:block">
-      <table className="w-full border-collapse border-t-2 border-night-ink text-start">
+      <p id={featuredHelpId} className="sr-only">
+        {t.homeStatus.featuredHelp}
+      </p>
+      <table className="w-full table-auto border-collapse text-start">
         <caption className="sr-only">{t.table.caption}</caption>
         <thead>
           <tr className="h-12 border-b border-kerb-line">
-            <th scope="col" className={head}>
-              {t.columns.product}
-            </th>
+            {sortable("name", t.columns.product)}
             <th scope="col" className={cn(head, "hidden min-[90rem]:table-cell")}>
               {t.columns.category}
             </th>
-            <th scope="col" className={head}>
-              {t.columns.price}
-            </th>
-            <th scope="col" className={head}>
-              {t.columns.available}
-            </th>
-            <th scope="col" className={head}>
-              {t.columns.status}
-            </th>
-            <th scope="col" className={head}>
+            {sortable("price", t.columns.price)}
+            {sortable("stock", t.columns.available)}
+            {sortable("status", t.columns.status)}
+            <th scope="col" className={head} aria-describedby={featuredHelpId}>
               {t.columns.homePage}
             </th>
             <th scope="col" className={head}>
@@ -82,8 +111,8 @@ export default function VendorProductsTable({
         </thead>
         <tbody className="divide-y divide-kerb-line">
           {items.map((product) => (
-            <tr key={product.id} className="h-[88px]">
-              <td className={cell}>
+            <tr key={product.id}>
+              <td className={cn(cell, "min-w-64")}>
                 <div className="flex items-center gap-4">
                   <VendorProductThumb product={product} size="table" />
                   <div className="min-w-0">
@@ -94,26 +123,27 @@ export default function VendorProductsTable({
                       <bdi>{product.name}</bdi>
                     </Link>
                     <p className="line-clamp-1 text-[0.88rem] text-dusk-ink">
-                      {product.options.length > 1 ? (
-                        formatPlural(optionsCount, product.options.length, locale)
-                      ) : (
-                        <bdi>{product.description}</bdi>
-                      )}
+                      {productOptionLine(product)}
                     </p>
                   </div>
                 </div>
               </td>
-              <td className={cn(cell, "hidden text-[0.92rem] text-dusk-ink min-[90rem]:table-cell")}>
+              <td
+                className={cn(
+                  cell,
+                  "hidden whitespace-nowrap text-[0.92rem] text-dusk-ink min-[90rem]:table-cell",
+                )}
+              >
                 {product.category
                   ? (categoryNames[product.category.slug] ?? product.category.name)
                   : "—"}
               </td>
-              <td className={cn(cell, "text-[0.95rem] font-semibold text-night-ink")}>
+              <td className={cn(cell, "whitespace-nowrap text-[0.95rem] font-semibold text-night-ink")}>
                 <span className="tnum">
                   <VendorProductPrice product={product} locale={locale} />
                 </span>
               </td>
-              <td className={cell}>
+              <td className={cn(cell, "w-px whitespace-nowrap")}>
                 <VendorProductStock product={product} locale={locale} display="count" />
               </td>
               <td className={cn(cell, "whitespace-nowrap")}>
@@ -122,7 +152,7 @@ export default function VendorProductsTable({
               <td className={cn(cell, "whitespace-nowrap")}>
                 <VendorProductHomeStatus product={product} />
               </td>
-              <td className={cn(cell, "text-end")}>
+              <td className={cn(cell, "w-px whitespace-nowrap text-end")}>
                 <div className="inline-flex items-center gap-2">
                   <VendorProductAdjustButton
                     product={product}

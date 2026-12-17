@@ -43,6 +43,7 @@ export function useCouponFormSave({
   const router = useRouter();
   const { showToast } = useToast();
   const [saving, setSaving] = useState(false);
+  const [savedOnce, setSavedOnce] = useState(false);
   const [failed, setFailed] = useState(false);
   const [deleted, setDeleted] = useState(false);
 
@@ -69,6 +70,7 @@ export function useCouponFormSave({
       const next = coupon && result.data;
       onCouponChange(next);
       form.reset(couponFormDefaults(next));
+      setSavedOnce(true);
       const message = coupon ? t.bar.savedToast : t.bar.addedToast;
       showToast(formatMessage(message, { code: isolate(sent.code) }), null);
       router.push(routes.vendor.coupons(locale));
@@ -98,5 +100,5 @@ export function useCouponFormSave({
     void form.handleSubmit(send, focusFirstError)();
   }
 
-  return { saving, failed, deleted, forgetFailure: () => setFailed(false), submit };
+  return { saving, savedOnce, failed, deleted, forgetFailure: () => setFailed(false), submit };
 }

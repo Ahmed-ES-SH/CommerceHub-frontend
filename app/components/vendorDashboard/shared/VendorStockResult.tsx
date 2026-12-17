@@ -26,7 +26,7 @@ export default function VendorStockResult({
   const afters = options.map((option, index) => stockAfter(option, deltas[index] ?? 0));
 
   return (
-    <div className="flex flex-col gap-3 rounded-xl bg-awning-mist p-4">
+    <div className="flex flex-col gap-3 rounded-xl bg-pavement p-4">
       <VendorStockResultLine
         label={t.after}
         before={sum(options.map((option) => option.on_hand))}

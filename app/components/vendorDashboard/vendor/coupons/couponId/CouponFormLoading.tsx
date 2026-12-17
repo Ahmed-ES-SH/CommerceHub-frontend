@@ -9,12 +9,13 @@ export default function CouponFormLoading({ locale }: { locale?: Locale }) {
     <div className="flex flex-col gap-6" role="status" aria-busy="true">
       {locale && <span className="sr-only">{getTranslations(locale, "couponForm").loading}</span>}
       <div className={`${block} h-12 w-56`} />
-      <div className="grid gap-6 xl:grid-cols-[460px_minmax(0,1fr)]">
+      <div className={`${block} h-5 w-72 xl:hidden`} />
+      <div className="grid items-start gap-6 xl:grid-cols-[460px_minmax(0,1fr)]">
         <div className="flex flex-col gap-6">
           <div className={`${block} h-80`} />
           <div className={`${block} h-96`} />
         </div>
-        <div className={`${block} h-96 xl:h-full`} />
+        <div className={`${block} h-96`} />
       </div>
     </div>
   );

@@ -28,7 +28,11 @@ export default function ProductFormOptions({
   const only = versions.findIndex((version) => version.status === "active");
 
   return (
-    <section className="flex flex-col gap-5 rounded-2xl border border-kerb-line bg-canvas-white p-8 max-sm:p-5">
+    <section
+      id="stock"
+      tabIndex={-1}
+      className="flex scroll-mt-20 flex-col gap-5 rounded-2xl border border-kerb-line bg-canvas-white p-6 max-sm:p-4 focus:outline-none"
+    >
       <div className="flex flex-wrap items-start justify-between gap-4">
         <h2
           id={optionsTitleId}
@@ -52,7 +56,7 @@ export default function ProductFormOptions({
           {form.readOnly && (
             <h3 className="m-0 text-[1.05rem] font-bold">{t.options.oneVersion}</h3>
           )}
-          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="grid items-start gap-4 sm:grid-cols-2 xl:grid-cols-4">
             <ProductFormVersion form={form} errors={errors} index={only} />
           </div>
         </>

@@ -1,7 +1,6 @@
 "use client";
 
 import VendorCouponTotals from "@/app/components/vendorDashboard/shared/VendorCouponTotals";
-import CouponFormFacts from "@/app/components/vendorDashboard/vendor/coupons/couponId/CouponFormFacts";
 import CouponFormReceiptsTable from "@/app/components/vendorDashboard/vendor/coupons/couponId/CouponFormReceiptsTable";
 import CouponFormShipping from "@/app/components/vendorDashboard/vendor/coupons/couponId/CouponFormShipping";
 import { richMessage } from "@/app/helpers/global/richMessage";
@@ -38,7 +37,6 @@ export default function CouponFormReceipts({
       </div>
       <CouponFormReceiptsTable locale={locale} example={example} />
       <CouponFormShipping locale={locale} example={example} />
-      <CouponFormFacts locale={locale} example={example} />
     </>
   );
 }

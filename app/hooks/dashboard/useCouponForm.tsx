@@ -6,25 +6,35 @@ import { useForm, useWatch } from "react-hook-form";
 import { couponFieldIds, couponFormHeadingId, focusCouponField } from "@/app/helpers/dashboard/couponFormFocus";
 import { couponFormMessages } from "@/app/helpers/dashboard/couponFormText";
 import {
+  couponDiscountOf,
   couponFormDefaults,
   couponFormSaved,
   couponRulesOf,
   couponTimingOf,
+  couponValueEmpty,
 } from "@/app/helpers/dashboard/couponFormValues";
+import { setVendorCouponActive } from "@/app/helpers/dashboard/setVendorCouponActive";
 import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { isolate } from "@/app/helpers/global/isolate";
 import { useCouponExample } from "@/app/hooks/dashboard/useCouponExample";
 import { useCouponFormSave } from "@/app/hooks/dashboard/useCouponFormSave";
 import { useFocusRequest } from "@/app/hooks/dashboard/useFocusRequest";
 import { useBrowserTimeZone } from "@/app/hooks/global/useBrowserTimeZone";
+import { useToast } from "@/app/hooks/global/useToast";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import useUnsavedChanges from "@/app/hooks/global/useUnsavedChanges";
-import { couponFormSchema, type CouponFormValues } from "@/app/lib/dashboard/couponFormSchema";
+import { couponFormSchema, isCouponCode, type CouponFormValues } from "@/app/lib/dashboard/couponFormSchema";
 import type { CouponDiscount, CouponFormData } from "@/app/lib/dashboard/couponTypes";
 import type { Locale } from "@/app/lib/global/locales";
 import { routes } from "@/app/lib/global/routes";
 
 type FieldName = keyof CouponFormValues;
+
+function previewCodeOf(coupon: CouponFormData["coupon"], code: string): string {
+  if (coupon) return coupon.code;
+  if (isCouponCode(code)) return code;
+  return "";
+}
 
 /*
   The coupon form's state (build notes 20): the fields, their messages, the
@@ -42,9 +52,12 @@ export function useCouponForm({
   scenario: string;
 }) {
   const t = useTranslation("couponForm");
+  const tToast = useTranslation("coupons.toast");
   const requestFocus = useFocusRequest(focusCouponField);
+  const { showToast } = useToast();
   const timeZone = useBrowserTimeZone();
   const [coupon, setCoupon] = useState(data.coupon);
+  const [turningOff, setTurningOff] = useState(false);
   const readOnly = data.store_status === "suspended";
 
   const saved = useMemo(() => couponFormSaved(coupon, timeZone), [coupon, timeZone]);
@@ -59,16 +72,20 @@ export function useCouponForm({
   // Every field has a default, so none of them is ever missing.
   const values = useWatch({ control: form.control }) as CouponFormValues;
   const { errors, isDirty, dirtyFields } = form.formState;
+  const isActiveField = form.register("isActive");
 
   const { type, percent, amountCents, minSubtotalCents } = values;
   const rules = useMemo(
     () => couponRulesOf({ type, percent, amountCents, minSubtotalCents }),
     [type, percent, amountCents, minSubtotalCents],
   );
-  const example = useCouponExample({
+  const valueEmpty = couponValueEmpty(values);
+  const hasValue = couponDiscountOf(values) !== null;
+  const { example, isDefault: exampleIsDefault } = useCouponExample({
     initial: data.example,
     rules,
     couponId: coupon?.id ?? null,
+    empty: valueEmpty,
     scenario,
   });
 
@@ -120,19 +137,40 @@ export function useCouponForm({
     requestFocus(couponFormHeadingId);
   }
 
+  /** Turns a saved coupon off from the header; its other unsaved edits stay. */
+  async function turnOff() {
+    if (!coupon || turningOff || readOnly) return;
+    setTurningOff(true);
+    const result = await setVendorCouponActive(coupon, false, scenario);
+    setTurningOff(false);
+    const code = isolate(coupon.code);
+    if (!result.ok) {
+      showToast(formatMessage(tToast.notChanged, { code }), null);
+      return;
+    }
+    setCoupon(result.data);
+    form.resetField("isActive", { defaultValue: result.data.is_active });
+    showToast(formatMessage(tToast.off, { code }), null);
+  }
+
   return {
     coupon,
+    storeSlug: data.store_slug,
     values,
     saved,
     rules,
     timing: { ...couponTimingOf(values, coupon), used_count: saved.usedCount },
     clock: { locale, now: data.now, timeZone },
     storeWaiting: data.store_status === "pending" || data.store_status === "rejected",
-    // After a save the Back button finds an empty new form, so its old example goes too.
-    example: coupon || isDirty ? example : null,
+    example,
+    exampleIsDefault,
+    hasValue,
+    isActiveField,
+    previewCode: previewCodeOf(coupon, values.code),
     readOnly,
     dirty: isDirty,
     saving: save.saving,
+    savedOnce: save.savedOnce,
     failed: save.failed,
     deleted: save.deleted,
     unsavedDialog,
@@ -142,6 +180,8 @@ export function useCouponForm({
     changeDay,
     leave,
     discard,
+    turnOff,
+    turningOff,
     cancel: () => requestLeave(routes.vendor.coupons(locale)),
     submit: save.submit,
   };

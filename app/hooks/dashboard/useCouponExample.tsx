@@ -10,19 +10,22 @@ const TYPING_PAUSE_MS = 300;
 /*
   The example cart while the seller types (build notes 20). `rules` is null
   while the value isn't valid, and the last correct example stays until it is.
-  It must keep its identity while the rules stay the same.
+  An empty new coupon shows its default 10% example. It must keep its identity
+  while the rules stay the same.
 */
 export function useCouponExample({
   initial,
   rules,
   couponId,
+  empty,
   scenario,
 }: {
   initial: CouponExample | null;
   rules: CouponRules | null;
   couponId: string | null;
+  empty: boolean;
   scenario: string;
-}): CouponExample | null {
+}): { example: CouponExample | null; isDefault: boolean } {
   const [example, setExample] = useState(initial);
   // The page came with the answer for the saved coupon.
   const answeredRules = useRef(initial ? rules : null);
@@ -32,10 +35,10 @@ export function useCouponExample({
     let isCurrent = true;
     const timer = setTimeout(async () => {
       try {
-        const answer = await getCouponExample(rules, couponId, scenario);
+        const next = await getCouponExample(rules, couponId, scenario);
         if (!isCurrent) return;
         answeredRules.current = rules;
-        setExample(answer);
+        setExample(next);
       } catch {
         // No answer: the last correct example stays.
       }
@@ -46,5 +49,9 @@ export function useCouponExample({
     };
   }, [rules, couponId, scenario]);
 
-  return example;
+  const shown = couponId === null && empty ? initial : example;
+  return {
+    example: shown,
+    isDefault: couponId === null && initial !== null && shown === initial,
+  };
 }

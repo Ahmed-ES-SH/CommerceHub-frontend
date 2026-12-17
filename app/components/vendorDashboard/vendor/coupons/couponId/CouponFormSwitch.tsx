@@ -1,27 +1,31 @@
 "use client";
 
 import SwitchField from "@/app/components/global/form/SwitchField";
+import { couponFieldIds } from "@/app/helpers/dashboard/couponFormFocus";
 import { couponSwitchHint } from "@/app/helpers/dashboard/couponFormText";
 import type { CouponFormState } from "@/app/hooks/dashboard/useCouponForm";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 
 /*
-  The switch, with what it means for shoppers right now. For a new coupon the
-  bar at the bottom says that, because nobody can use it before it is added.
+  The switch in one row, with what it means for shoppers right now. For a new
+  coupon the bar at the bottom says that, because nobody can use it before it
+  is added.
 */
 export default function CouponFormSwitch({ form }: { form: CouponFormState }) {
   const t = useTranslation("couponForm.switch");
-  const { coupon, values, timing, clock, storeWaiting, readOnly } = form;
+  const { coupon, timing, clock, storeWaiting, readOnly } = form;
+  const id = couponFieldIds.isActive;
+  const hint = coupon && couponSwitchHint(timing, clock, storeWaiting, t);
 
   return (
-    <div className="mt-auto rounded-xl bg-pavement p-4">
+    <div className="border-t border-kerb-line pt-4">
       <SwitchField
-        id="coupon-active"
+        id={id}
         label={t.label}
-        hint={coupon && couponSwitchHint(timing, clock, storeWaiting, t)}
-        checked={values.isActive}
-        onChange={(event) => form.change("isActive", event.target.checked)}
+        hint={hint}
+        checked={form.values.isActive}
         disabled={readOnly}
+        {...form.isActiveField}
       />
     </div>
   );

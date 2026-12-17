@@ -38,7 +38,7 @@ export default function VendorOverviewLowStock({
         {products.map((product) => (
           <li key={product.product_id}>
             <Link
-              href={routes.vendor.product(locale, product.product_id)}
+              href={`${routes.vendor.product(locale, product.product_id)}#stock`}
               className="group flex min-h-11 items-center gap-3"
             >
               <VendorOrderThumb image={product.image} icon={product.icon} size="sm" />
@@ -67,7 +67,7 @@ export default function VendorOverviewLowStock({
         ))}
       </ul>
       <Link
-        href={routes.vendor.products(locale)}
+        href={routes.vendor.products(locale, { status: "low_stock" })}
         className="inline-flex min-h-11 min-w-11 items-center self-start text-[0.95rem] font-semibold text-awning-cobalt hover:underline"
       >
         {t.seeAll}

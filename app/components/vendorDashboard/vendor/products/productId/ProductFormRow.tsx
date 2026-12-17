@@ -48,7 +48,7 @@ export default function ProductFormRow({
   return (
     <li
       className={cn(
-        "rounded-[10px] border border-kerb-line lg:items-start lg:rounded-none lg:border-0 lg:border-b lg:py-3",
+        "items-start rounded-[10px] border border-kerb-line lg:rounded-none lg:border-0 lg:border-b lg:py-3",
         optionRowColumns,
       )}
     >
@@ -89,7 +89,7 @@ export default function ProductFormRow({
         // Once its last error is fixed, the row in use must not close.
         onFocus={() => form.rows.open([key])}
         className={cn(
-          open ? "grid gap-4 px-4 pb-4 sm:grid-cols-2" : "hidden",
+          open ? "grid items-start gap-4 px-4 pb-4 sm:grid-cols-2" : "hidden",
           "lg:contents",
         )}
       >

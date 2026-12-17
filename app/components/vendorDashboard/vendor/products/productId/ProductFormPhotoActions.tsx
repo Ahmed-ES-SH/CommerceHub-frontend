@@ -52,7 +52,7 @@ export default function ProductFormPhotoActions({
           {t.tryAgain}
         </PillButton>
       )}
-      <div className="flex flex-wrap items-center gap-x-1">
+      <div className="flex flex-nowrap items-center gap-x-0.5">
         <button
           type="button"
           id={photoFieldId(key, "earlier")}
@@ -78,10 +78,9 @@ export default function ProductFormPhotoActions({
           id={photoFieldId(key, "remove")}
           aria-label={formatMessage(t.removePhoto, { number })}
           onClick={() => actions.remove(key)}
-          className="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-full px-2.5 text-[0.88rem] font-semibold text-night-ink transition-colors duration-150 hover:bg-pavement"
+          className={ICON_BUTTON}
         >
-          <Trash2 className="size-4 shrink-0" aria-hidden="true" focusable="false" />
-          {t.remove}
+          <Trash2 className="size-5" aria-hidden="true" focusable="false" />
         </button>
       </div>
     </div>

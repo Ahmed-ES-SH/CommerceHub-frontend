@@ -14,6 +14,7 @@ export const couponFieldIds = {
   startDay: "coupon-start",
   endDay: "coupon-end",
   usageLimit: "coupon-limit",
+  isActive: "coupon-active",
 } as const;
 
 /** Must keep its identity, so it lives outside the hook (useFocusRequest). */
