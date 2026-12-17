@@ -1,6 +1,6 @@
 import { scenarioFails } from "@/app/helpers/dashboard/vendorScenarioGate";
 import { vendorStoreCard } from "@/app/helpers/dashboard/vendorIndex";
-import { reviewDraft } from "@/app/helpers/dashboard/landingPageReviewStates";
+import { reviewDraft, sampleDraft } from "@/app/helpers/dashboard/landingPageReviewStates";
 import { getCategories } from "@/app/helpers/website/getCategories";
 import { getStorePageData } from "@/app/helpers/website/getStorePageData";
 import type { DraftSection, HiddenProduct, LandingPage } from "@/app/lib/dashboard/landingPage";
@@ -15,9 +15,13 @@ import type { StorePageData } from "@/app/lib/global/storeSections/storePageData
   The seller's landing page: the draft of the sections and the version
   shoppers see.
 
-  SWAP POINT: GET /vendor/page. The sample draft is Copper Kettle's published
-  page (storePages.ts), read through each section's own schema, so the
-  builder shows what the API sends. Review states: "?mock=empty" and
+  SWAP POINT: GET /vendor/page. It must send the published sections too, not
+  only their ids, so "Discard changes" can put the draft back. The sample
+  draft is Copper Kettle's published page (storePages.ts), read through each
+  section's own schema, so the builder shows what the API sends. States whose
+  draft has no special change swap the FAQ and Text and image sections, so
+  there is something to discard and publish; "?mock=published" keeps the
+  published order. Review states: "?mock=empty" and
   "?mock=new" (no sections, never published; a new store has no products
   either), "?mock=full" (20 sections, with 8 products and 20 questions),
   "?mock=never-published" (sections, but never published), "?mock=published"
@@ -40,6 +44,18 @@ const SAMPLE_PUBLISHED_AT = "2026-12-12T13:42:00Z";
 
 /** A store that was never approved has not published in the sample either. */
 const NEVER_PUBLISHED_SCENARIOS = ["never-published", "pending", "rejected"];
+
+/** States whose draft has its own change, so it is not also swapped. */
+const SPECIAL_DRAFT_SCENARIOS = [
+  "empty",
+  "new",
+  "full",
+  "section-errors",
+  "photo-deleted",
+  "product-gone",
+  "category-gone",
+  "no-photos",
+];
 
 export type LandingPageResult =
   | { ok: true; page: LandingPage; pageData: StorePageData }
@@ -100,8 +116,12 @@ export async function getLandingPage(scenario: string): Promise<LandingPageResul
   const page = storePages[card.slug];
   const store: StoreCard = { ...card, status: vendorState(scenario).status };
   const pageData = reviewGoods(await getStorePageData(store.slug), scenario);
-  const published = draftFrom(page.sections);
-  const sections = reviewDraft(published, scenario, pageData.products);
+  const publishedSections = draftFrom(page.sections);
+  const draft = reviewDraft(publishedSections, scenario, pageData.products);
+  const sections =
+    scenario === "published" || SPECIAL_DRAFT_SCENARIOS.includes(scenario)
+      ? draft
+      : sampleDraft(draft);
   const neverPublished = sections.length === 0 || NEVER_PUBLISHED_SCENARIOS.includes(scenario);
 
   return {
@@ -111,12 +131,11 @@ export async function getLandingPage(scenario: string): Promise<LandingPageResul
       store,
       sections,
       draft_saved_at: scenario === "new" ? null : SAMPLE_SAVED_AT,
-      has_unpublished_changes: scenario !== "published",
       published: neverPublished
         ? null
         : {
             at: scenario === "published" ? SAMPLE_PUBLISHED_AT : page.published_at,
-            section_ids: published.map((section) => section.id),
+            sections: publishedSections,
           },
       hidden_products: hiddenProducts(sections),
       unused_categories: await unusedCategories(sections, pageData),

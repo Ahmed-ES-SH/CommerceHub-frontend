@@ -1,18 +1,24 @@
 "use client";
 
+import { ArrowLeft } from "lucide-react";
 import PillButton from "@/app/components/global/PillButton";
 import LandingPageSectionForm from "@/app/components/vendorDashboard/vendor/landing-page/LandingPageSectionForm";
 import type { LandingPageProblem } from "@/app/helpers/dashboard/landingPageProblems";
-import { removeSectionButtonId, sectionPanelId } from "@/app/helpers/dashboard/landingPageFocus";
+import {
+  removeSectionButtonId,
+  sectionFormScrollId,
+  sectionPanelId,
+} from "@/app/helpers/dashboard/landingPageFocus";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import type { DraftSection, LandingPage } from "@/app/lib/dashboard/landingPage";
 import type { ItemPlaces } from "@/app/lib/dashboard/landingPageForm";
 import type { StorePageData } from "@/app/lib/global/storeSections/storePageData";
 
 /*
-  The panel of the selected section (build notes 19): its title, its
-  form, and the way to remove it. The title can take the
-  focus, so a seller who adds a section lands on the new panel.
+  The panel of the selected section (build notes 19): the way back on narrow
+  screens, its title, its form, and the way to remove it. The title can take
+  the focus, so a seller who chooses a section lands on its panel. From xl
+  the panel scrolls by itself.
 */
 export default function LandingPageSectionPanel({
   section,
@@ -43,11 +49,23 @@ export default function LandingPageSectionPanel({
   const t = useTranslation("landingPage");
 
   return (
-    <section className="flex flex-col gap-5 rounded-2xl border border-kerb-line bg-canvas-white p-6 max-sm:p-4">
+    <section
+      id={sectionFormScrollId}
+      className="relative flex h-full min-h-0 flex-col gap-4 rounded-2xl border border-kerb-line bg-canvas-white p-4 xl:overflow-y-auto xl:overscroll-contain"
+    >
+      <PillButton
+        variant="line"
+        onClick={onBack}
+        className="min-h-11 self-start min-[90rem]:hidden"
+      >
+        <ArrowLeft className="size-4 rtl:-scale-x-100" aria-hidden="true" focusable="false" />
+        {t.mobile.back}
+      </PillButton>
+
       <h2
         id={sectionPanelId(section.id)}
         tabIndex={-1}
-        className="text-headline text-night-ink outline-none"
+        className="font-heading text-xl font-extrabold text-night-ink outline-none"
       >
         {t.types[section.type].edit}
       </h2>
@@ -64,16 +82,13 @@ export default function LandingPageSectionPanel({
         onLeaveField={onLeaveField}
       />
 
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <PillButton variant="line" onClick={onBack} className="min-h-11 xl:hidden">
-          {t.mobile.back}
-        </PillButton>
+      <div className="flex justify-end">
         <PillButton
           id={removeSectionButtonId}
           variant="line"
           disabled={disabled}
           onClick={onRemove}
-          className="ms-auto min-h-11 border-error-brick text-error-brick hover:bg-error-brick hover:text-canvas-white"
+          className="min-h-11 border-error-brick text-error-brick hover:bg-error-brick hover:text-canvas-white"
         >
           {t.panel.remove}
         </PillButton>

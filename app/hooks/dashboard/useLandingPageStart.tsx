@@ -9,9 +9,11 @@ import {
 /*
   What the builder opens with: the section that the address names
   ("?section="), or one of a type ("?add="), which is new unless the draft has
-  one already, as routes.vendor.landingPage writes them. Both leave the address once read, so a reload or a return to
-  the page never adds a second section. Without them the first section opens
-  on a desktop screen, and a phone starts on the list.
+  one already, as routes.vendor.landingPage writes them. Both leave the
+  address once read, so a reload or a return to the page never adds a second
+  section. Without them the first section is selected from xl, where the
+  list and the form share a pane; below xl the builder starts on the list.
+  Opening the page takes no focus.
 */
 export function useLandingPageStart({
   onSection,

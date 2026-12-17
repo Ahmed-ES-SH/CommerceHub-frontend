@@ -29,11 +29,11 @@ export default function VendorBalanceTerm({
     <div
       className={cn(
         "flex flex-1 items-start justify-between gap-4 xl:flex-col-reverse xl:justify-end xl:gap-1",
-        total ? "rounded-xl bg-pavement p-4 xl:p-5" : "py-3 xl:p-4",
+        total ? "rounded-xl bg-pavement p-3" : "py-2.5 xl:p-3",
       )}
     >
       <div className="flex flex-col gap-0.5">
-        <p className="text-[0.98rem] font-bold text-night-ink">
+        <p className="text-[0.92rem] font-bold text-night-ink">
           {spokenSign && <span className="sr-only">{spokenSign} </span>}
           {symbol && (
             <span aria-hidden="true" className="me-2 text-dusk-ink xl:hidden">
@@ -42,15 +42,12 @@ export default function VendorBalanceTerm({
           )}
           {label}
         </p>
-        <p className="text-[0.86rem] text-dusk-ink">{note}</p>
+        <p className="text-[0.84rem] text-dusk-ink">{note}</p>
       </div>
       <VendorBalanceAmount
         cents={cents}
         locale={locale}
-        className={cn(
-          "tnum font-heading leading-none font-extrabold whitespace-nowrap text-night-ink",
-          total ? "text-[1.6rem] xl:text-[2.2rem]" : "text-[1.4rem] xl:text-[2rem]",
-        )}
+        className="tnum font-heading text-[1.2rem] leading-none font-extrabold whitespace-nowrap text-night-ink xl:text-[1.5rem]"
       />
     </div>
   );

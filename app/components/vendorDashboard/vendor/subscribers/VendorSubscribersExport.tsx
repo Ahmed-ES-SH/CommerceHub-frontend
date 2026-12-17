@@ -8,7 +8,8 @@ import { cn } from "@/app/lib/global/utils";
 
 /*
   "Export CSV" and what went wrong with it (build notes 21). The button stays
-  focusable while the file is prepared, so the keyboard keeps its place.
+  focusable while the file is prepared, so the keyboard keeps its place. The
+  failure text stays under the button and never widens the heading's row.
 */
 export default function VendorSubscribersExport({
   status,
@@ -24,8 +25,8 @@ export default function VendorSubscribersExport({
   const Icon = preparing ? LoaderCircle : Download;
 
   return (
-    <div className={cn("flex flex-col gap-2 sm:items-end", className)}>
-      <PillButton variant="accent" aria-disabled={preparing} onClick={onExport} className="max-sm:w-full">
+    <div className={cn("flex flex-col items-end gap-1", className)}>
+      <PillButton variant="accent" aria-disabled={preparing} onClick={onExport}>
         <span className="inline-flex items-center gap-2">
           <Icon
             className={cn("size-5", preparing && "motion-safe:animate-spin")}
@@ -39,8 +40,11 @@ export default function VendorSubscribersExport({
         {preparing && t.preparing}
       </span>
       {status === "failed" && (
-        <p role="alert" className="flex items-center gap-2 text-[0.92rem] font-semibold text-error-brick">
-          <CircleAlert className="size-5 shrink-0" aria-hidden="true" focusable="false" />
+        <p
+          role="alert"
+          className="flex max-w-56 items-center gap-1.5 text-end text-[0.82rem] font-semibold text-error-brick"
+        >
+          <CircleAlert className="size-4 shrink-0" aria-hidden="true" focusable="false" />
           {t.failed}
         </p>
       )}

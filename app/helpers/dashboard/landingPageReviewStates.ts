@@ -73,6 +73,13 @@ function reviewSection(section: DraftSection, scenario: string): DraftSection {
   return section;
 }
 
+/** A featured section for the store whose published page has none, so products can be gone. */
+const GONE_FEATURED_SECTION: DraftSection = {
+  id: "ck-gone-featured",
+  type: "featured_products",
+  props: { heading: "A few favourites", lede: null, product_ids: ["301", ...GONE_PRODUCT_IDS] },
+};
+
 /** The published sections as the draft of one review state. */
 export function reviewDraft(
   published: DraftSection[],
@@ -81,5 +88,26 @@ export function reviewDraft(
 ): DraftSection[] {
   if (scenario === "empty" || scenario === "new") return [];
   if (scenario === "full") return fullPage(published, products);
-  return published.map((section) => reviewSection(section, scenario));
+  const draft = published.map((section) => reviewSection(section, scenario));
+  if (
+    scenario === "product-gone" &&
+    !published.some((section) => section.type === "featured_products")
+  ) {
+    return [...draft, GONE_FEATURED_SECTION];
+  }
+  return draft;
+}
+
+/**
+  The plain sample draft differs from the published page, so there is
+  something to discard and publish: its FAQ and Text and image sections swap
+  places. The published side keeps the order of storePages.ts.
+*/
+export function sampleDraft(sections: DraftSection[]): DraftSection[] {
+  const faq = sections.findIndex((section) => section.type === "faq");
+  const story = sections.findIndex((section) => section.type === "text_image");
+  if (faq === -1 || story === -1) return sections;
+  const swapped = [...sections];
+  [swapped[faq], swapped[story]] = [swapped[story], swapped[faq]];
+  return swapped;
 }

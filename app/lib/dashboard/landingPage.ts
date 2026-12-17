@@ -63,9 +63,8 @@ export type LandingPage = {
   sections: DraftSection[];
   /** When the server last saved the draft; null before the first save. */
   draft_saved_at: string | null;
-  /** Whether the draft differs from the published version. */
-  has_unpublished_changes: boolean;
-  published: { at: string; section_ids: string[] } | null;
+  /** The version shoppers see, with its sections so a draft can go back to it. */
+  published: { at: string; sections: DraftSection[] } | null;
   /** The draft's products that shoppers can't see. One that was deleted is not here. */
   hidden_products: HiddenProduct[];
   /** The draft's categories in which the store has no active product. */

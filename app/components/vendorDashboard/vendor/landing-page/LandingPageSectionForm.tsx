@@ -65,6 +65,7 @@ export default function LandingPageSectionForm({
           form={form}
           data={section.props}
           photos={pageData.photos}
+          heroPhoto={page.store.hero_image}
           onChange={(change) => onPropsChange({ ...section.props, ...change })}
         />
       );

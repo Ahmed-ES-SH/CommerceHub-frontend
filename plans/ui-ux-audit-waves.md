@@ -162,6 +162,16 @@ Everything later depends on this wave, so it gets the strictest review.
 - `SaveBar` must sit directly in its form. A wrapper of its own height stops it from sticking to the bottom.
 - A list that keeps the seller's changes in the page must not have a key made of the address, or the search loses the focus at every letter.
 
+**Found in wave 8, for later waves**
+
+- `formatMoney` writes the true minus (U+2212) on every page, so no page adds its own sign to a negative amount.
+- `routes.vendor.balance` takes `type`, `sort` and `page`; `routes.vendor.subscribers` takes `q` and `page`.
+- `sr-only` text inside a pane that scrolls needs `relative` on that pane. Without it the hidden text is laid out against the page and makes the whole document taller.
+- `useLandingPageHeight` keeps the builder's panes at the window's height, because the dashboard frame gives `main` only a minimum height.
+- Backend: GET /vendor/page must send the published sections, not only their ids, or "Discard changes" can't put the draft back.
+- English texts still say "landing page" instead of "store page" in `home.json` (line 59) and `coupons.json` (line 26).
+- The email field in the store page preview (`global/storeSections`) is 46px tall. Checked only.
+
 ### Wave 2: store photos
 
 **2A. Home, All stores** · `/impeccable layout`, `/frontend-design:frontend-design`
@@ -377,7 +387,7 @@ Tell me if you want any of these. I'd plan them separately.
 | 5 | Done | Done | 2026-12-16, passed. Built by OpenCode, 5A after two rounds of notes and 5B after one |
 | 6 | Done | Done | 2026-12-16, passed. Built by OpenCode, 6A after four rounds of notes and 6B after one |
 | 7 | Done | Done | 2026-12-17, passed. Built by OpenCode, 7A after two rounds of notes and 7B after three, plus one shared code cleanup |
-| 8 | Not started | Not started | |
+| 8 | Done | Done | 2026-12-17, passed. Built by OpenCode, 8A and 8B after two rounds of notes each. Not tried in the browser: dragging a section and the leave dialog |
 | 9 | Not started | Not started | |
 | 10 | Not started | Not started | |
 | 11 | Not started | Not started | |

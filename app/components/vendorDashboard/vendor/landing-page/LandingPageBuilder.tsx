@@ -1,19 +1,22 @@
 "use client";
 
-import { useState } from "react";
-import PillButton from "@/app/components/global/PillButton";
+import { useRef, useState } from "react";
 import LandingPageBar from "@/app/components/vendorDashboard/vendor/landing-page/LandingPageBar";
 import LandingPagePreview from "@/app/components/vendorDashboard/vendor/landing-page/LandingPagePreview";
-import type { PreviewScroll } from "@/app/components/vendorDashboard/vendor/landing-page/LandingPagePreviewFrame";
 import LandingPageRemoveDialog from "@/app/components/vendorDashboard/vendor/landing-page/LandingPageRemoveDialog";
 import LandingPageSectionList from "@/app/components/vendorDashboard/vendor/landing-page/LandingPageSectionList";
 import LandingPageSectionPanel from "@/app/components/vendorDashboard/vendor/landing-page/LandingPageSectionPanel";
 import LandingPageSectionPicker from "@/app/components/vendorDashboard/vendor/landing-page/LandingPageSectionPicker";
+import LandingPageViewPills from "@/app/components/vendorDashboard/vendor/landing-page/LandingPageViewPills";
 import { focusLandingPageTarget, publishButtonId } from "@/app/helpers/dashboard/landingPageFocus";
+import { useAnnouncement } from "@/app/hooks/dashboard/useAnnouncement";
 import { useFocusRequest } from "@/app/hooks/dashboard/useFocusRequest";
 import { useLandingPageDraft } from "@/app/hooks/dashboard/useLandingPageDraft";
+import { useLandingPageHeight } from "@/app/hooks/dashboard/useLandingPageHeight";
 import { useLandingPageLeave } from "@/app/hooks/dashboard/useLandingPageLeave";
+import { useLandingPagePanes } from "@/app/hooks/dashboard/useLandingPagePanes";
 import { useLandingPagePublishing } from "@/app/hooks/dashboard/useLandingPagePublishing";
+import { useLandingPageRemoval } from "@/app/hooks/dashboard/useLandingPageRemoval";
 import { useLandingPageStart } from "@/app/hooks/dashboard/useLandingPageStart";
 import { useToast } from "@/app/hooks/global/useToast";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
@@ -26,9 +29,11 @@ import type { StoreSectionType } from "@/app/lib/global/storeSections/storeSecti
 import { cn } from "@/app/lib/global/utils";
 
 /*
-  The landing page builder (build notes 19): the draft's sections and the
-  form of the selected one on the left, and the storefront's own sections as
-  a preview on the right. The bar above them publishes the draft, which
+  The store page builder (build notes 19): the draft's sections, the form of
+  the selected one, and the storefront's own sections as a preview. From
+  1440px the three stand side by side; from 1280px the list and the form
+  share one pane and the preview keeps the other; below that the Edit and
+  Preview pills show one at a time. The bar above publishes the draft, which
   saves itself. A suspended store is read-only and has no bar.
 */
 export default function LandingPageBuilder({
@@ -44,16 +49,25 @@ export default function LandingPageBuilder({
 }) {
   const t = useTranslation("landingPage");
   const draft = useLandingPageDraft(page.sections);
+  const panes = useLandingPagePanes();
   const requestFocus = useFocusRequest(focusLandingPageTarget);
-  const [view, setView] = useState<"edit" | "preview">("edit");
-  const [pane, setPane] = useState<"list" | "section">("list");
   const [pickerOpen, setPickerOpen] = useState(false);
-  const [removingId, setRemovingId] = useState<string | null>(null);
-  const [scrollTo, setScrollTo] = useState<PreviewScroll | null>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
+  const { announcement, announce } = useAnnouncement();
   const toast = useToast();
+  useLandingPageHeight(gridRef);
 
   const suspended = status === "suspended";
   const storeOpen = status === "active";
+  const removal = useLandingPageRemoval({
+    sections: draft.sections,
+    remove: draft.remove,
+    insert: draft.insert,
+    announce,
+    requestFocus,
+    showSection: panes.showSection,
+    showList: () => panes.setPane("list"),
+  });
   const publishing = useLandingPagePublishing({
     page,
     sections: draft.sections,
@@ -62,20 +76,20 @@ export default function LandingPageBuilder({
   const leaveDialog = useLandingPageLeave(publishing);
 
   const selected = draft.sections.find((section) => section.id === draft.selectedId) ?? null;
-  const removing = draft.sections.find((section) => section.id === removingId) ?? null;
+  const removing = removal.removing;
   const removingPublished =
-    storeOpen && removing !== null && !!publishing.published?.section_ids.includes(removing.id);
+    storeOpen &&
+    removing !== null &&
+    !!publishing.published?.sections.some((section) => section.id === removing.id);
 
   useLandingPageStart({
     onSection: openAtStart,
-    // A section of this type that the draft already has is opened, not doubled.
-    onAdd: (type) =>
-      openAtStart(draft.sections.find((section) => section.type === type)?.id) ||
-      (!suspended && addSection(type)),
+    onAdd: addAtStart,
     onFirst: draft.selectFirst,
   });
 
   function announcePublished() {
+    removal.clear();
     if (storeOpen) {
       const href = routes.store(locale, page.store.slug);
       toast.showToast(t.bar.toast, { label: t.bar.viewStore, href });
@@ -86,52 +100,70 @@ export default function LandingPageBuilder({
     if (document.activeElement?.id === publishButtonId) requestFocus({ kind: "bar" });
   }
 
-  /** The preview scrolls to the section that was just chosen or added. */
-  function showSection(id: string) {
-    setScrollTo((current) => ({ id, at: (current?.at ?? 0) + 1 }));
-  }
-
-  // On a phone a section opens alone; on a desktop the list stays beside it.
-  function openSection(id: string) {
+  function selectSection(id: string) {
     draft.select(id);
-    setPane("section");
-    showSection(id);
+    panes.setPane("section");
+    panes.showSection(id);
   }
 
-  /** Opens the section that the address asked for; answers whether the draft has it. */
+  function openSection(id: string) {
+    selectSection(id);
+    requestFocus({ kind: "panel", id });
+  }
+
+  /** The section that the address asked for; answers whether the draft has it. */
   function openAtStart(id: string | undefined): boolean {
     if (!id || !draft.sections.some((section) => section.id === id)) return false;
-    openSection(id);
-    requestFocus({ kind: "panel", id });
+    selectSection(id);
     return true;
+  }
+
+  function createSection(type: StoreSectionType): string | null {
+    const id = draft.add(type);
+    setPickerOpen(false);
+    return id;
   }
 
   /** Answers whether the page had room for it. */
   function addSection(type: StoreSectionType): boolean {
-    const id = draft.add(type);
-    setPickerOpen(false);
+    const id = createSection(type);
     if (!id) return false;
-    setPane("section");
-    showSection(id);
-    requestFocus({ kind: "panel", id });
+    openSection(id);
     return true;
   }
 
-  function confirmRemove() {
-    if (!removing) return;
-    const next = draft.remove(removing.id);
-    setRemovingId(null);
-    // A phone goes back to the list, where the next section's row takes the focus.
-    setPane("list");
-    if (next) showSection(next);
-    requestFocus(next ? { kind: "row", id: next } : { kind: "add" });
+  /** A section of this type that the draft already has is opened, not doubled. */
+  function addAtStart(type: StoreSectionType): boolean {
+    const existing = draft.sections.find((section) => section.type === type);
+    if (existing) return openAtStart(existing.id);
+    if (suspended) return false;
+    const id = createSection(type);
+    if (!id) return false;
+    selectSection(id);
+    return true;
   }
 
-  const listHidden = view === "preview" || pane === "section";
-  const panelHidden = view === "preview" || pane === "list";
+  function discardChanges() {
+    if (!publishing.published) return;
+    const [first] = publishing.published.sections;
+    draft.reset(publishing.published.sections);
+    removal.clear();
+    panes.setPane("list");
+    if (first) panes.showSection(first.id);
+    requestFocus({ kind: "bar" });
+  }
+
+  const listHidden = cn(
+    panes.pane === "section" && "max-[90rem]:hidden",
+    panes.view === "preview" && "max-xl:hidden",
+  );
+  const panelHidden = cn(
+    panes.pane === "list" && "max-[90rem]:hidden",
+    panes.view === "preview" && "max-xl:hidden",
+  );
 
   return (
-    <div className="flex flex-col gap-5 max-xl:flex-1">
+    <div className="flex flex-1 flex-col gap-4 xl:min-h-0">
       {!suspended && (
         <LandingPageBar
           state={publishing.bar}
@@ -141,77 +173,83 @@ export default function LandingPageBuilder({
             publishedAt: publishing.published?.at ?? null,
             storeOpen,
           }}
+          discardable={publishing.discardable}
           onPublish={publishing.publish}
+          onDiscard={discardChanges}
         />
       )}
-      <div className="flex gap-2 xl:hidden">
-        <PillButton
-          variant="line"
-          aria-pressed={view === "edit"}
-          onClick={() => setView("edit")}
-          className={cn("min-h-11 flex-1", view === "edit" && "bg-night-ink text-canvas-white")}
-        >
-          {t.mobile.edit}
-        </PillButton>
-        <PillButton
-          variant="line"
-          aria-pressed={view === "preview"}
-          onClick={() => setView("preview")}
-          className={cn(
-            "min-h-11 flex-1",
-            view === "preview" && "bg-night-ink text-canvas-white",
-          )}
-        >
-          {t.mobile.preview}
-        </PillButton>
-      </div>
+      <LandingPageViewPills view={panes.view} onChange={panes.setView} />
 
-      <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-[440px_minmax(0,1fr)]">
-        <div className="flex min-w-0 flex-col gap-6">
-          <div className={cn("min-w-0", listHidden && "max-xl:hidden")}>
-            <LandingPageSectionList
-              sections={draft.sections}
-              selectedId={draft.selectedId}
-              isWrong={(section) => draft.problemsShown(section).length > 0}
-              disabled={suspended}
-              onSelect={openSection}
-              onAdd={() => setPickerOpen(true)}
-              onMove={draft.move}
-              onRequestFocus={requestFocus}
-            />
-          </div>
-          {selected && (
-            <div className={cn("min-w-0", panelHidden && "max-xl:hidden")}>
-              <LandingPageSectionPanel
-                section={selected}
-                problems={draft.problemsShown(selected)}
-                page={page}
-                pageData={pageData}
-                disabled={suspended}
-                onPropsChange={(props) => draft.updateProps(selected.id, props)}
-                onQuestionsArrange={(places) => draft.arrangeQuestions(selected.id, places)}
-                onLeaveField={(field) => draft.leaveField(selected.id, field)}
-                onRemove={() => setRemovingId(selected.id)}
-                onBack={() => {
-                  // On a phone this is how a seller leaves a section's form.
-                  draft.leaveSection(selected.id);
-                  setPane("list");
-                  requestFocus({ kind: "row", id: selected.id });
-                }}
-              />
-            </div>
+      <div
+        ref={gridRef}
+        className="grid min-h-0 flex-1 grid-cols-1 gap-4 xl:flex-none xl:grid-rows-[minmax(0,1fr)] xl:grid-cols-[22rem_minmax(0,1fr)] min-[90rem]:grid-cols-[19rem_20rem_minmax(0,1fr)]"
+      >
+        <div
+          className={cn(
+            "min-w-0 xl:col-start-1 xl:row-start-1 xl:min-h-[28rem]",
+            listHidden,
           )}
+        >
+          <LandingPageSectionList
+            sections={draft.sections}
+            selectedId={draft.selectedId}
+            isWrong={(section) => draft.problemsShown(section).length > 0}
+            disabled={suspended}
+            photos={pageData.photos}
+            heroPhoto={page.store.hero_image}
+            removedName={removal.removedName}
+            announcement={announcement}
+            onAnnounce={announce}
+            onSelect={(id) => openSection(id)}
+            onAdd={() => setPickerOpen(true)}
+            onMove={draft.move}
+            onUndoRemove={removal.undo}
+            onDismissRemove={removal.dismiss}
+            onRequestFocus={requestFocus}
+          />
         </div>
 
-        <div className={cn("min-w-0", view === "edit" && "max-xl:hidden")}>
+        {selected && (
+          <div
+            className={cn(
+              "min-w-0 xl:col-start-1 xl:row-start-1 xl:min-h-[28rem] min-[90rem]:col-start-2",
+              panelHidden,
+            )}
+          >
+            <LandingPageSectionPanel
+              section={selected}
+              problems={draft.problemsShown(selected)}
+              page={page}
+              pageData={pageData}
+              disabled={suspended}
+              onPropsChange={(props) => draft.updateProps(selected.id, props)}
+              onQuestionsArrange={(places) => draft.arrangeQuestions(selected.id, places)}
+              onLeaveField={(field) => draft.leaveField(selected.id, field)}
+              onRemove={() => removal.ask(selected.id)}
+              onBack={() => {
+                // On a narrow screen this is how a seller leaves a section's form.
+                draft.leaveSection(selected.id);
+                panes.setPane("list");
+                requestFocus({ kind: "row", id: selected.id });
+              }}
+            />
+          </div>
+        )}
+
+        <div
+          className={cn(
+            "min-w-0 xl:col-start-2 xl:row-start-1 xl:min-h-[28rem] min-[90rem]:col-start-3",
+            panes.view === "edit" && "max-xl:hidden",
+          )}
+        >
           <LandingPagePreview
             store={page.store}
             locale={locale}
             pageData={pageData}
             sections={draft.sections}
             selectedId={draft.selectedId}
-            scrollTo={scrollTo}
-            onSelect={openSection}
+            scrollTo={panes.scrollTo}
+            onSelect={(id) => openSection(id)}
           />
         </div>
       </div>
@@ -222,13 +260,10 @@ export default function LandingPageBuilder({
         onAdd={addSection}
       />
       <LandingPageRemoveDialog
-        section={removing}
+        section={removal.removing}
         published={removingPublished}
-        onClose={() => {
-          setRemovingId(null);
-          requestFocus({ kind: "remove" });
-        }}
-        onConfirm={confirmRemove}
+        onClose={removal.cancel}
+        onConfirm={removal.confirm}
       />
       {leaveDialog}
     </div>

@@ -20,7 +20,7 @@
     "title": "المعلّق",
     "hold": "تبقى كل عملية بيع معلّقة لمدة 7 أيام.",
     "nothing": "لا يوجد مبلغ معلّق الآن.",
-    "barLabel": "موعد إتاحة المبلغ المعلّق",
+    "releaseLabel": "موعد إتاحة المبلغ المعلّق",
     "later": "لاحقًا"
   },
   "sum": {
@@ -40,7 +40,7 @@
     },
     "fee": {
       "label": "عمولة المنصة",
-      "note": "5% من قيمة القطع بعد الخصم"
+      "note": "5% من قيمة القطع بعد الخصم. لا تُحسب الضريبة ولا الشحن."
     },
     "paidOut": {
       "label": "ما صُرف لك",
@@ -65,7 +65,6 @@
   "example": {
     "title": "كيف تُحسب حصتك من عملية بيع",
     "badge": "مثال",
-    "order": "الطلب {number}",
     "orderTotal": "إجمالي الطلب",
     "fee": "عمولة المنصة",
     "feeNote": "5% من {amount}. لا تُحسب الضريبة ولا الشحن.",
@@ -91,19 +90,19 @@
     "columns": {
       "date": "التاريخ",
       "entry": "العملية",
-      "orderTotal": "إجمالي الطلب",
-      "fee": "عمولة المنصة",
       "amount": "المبلغ",
-      "available": "الإتاحة"
+      "status": "الحالة"
     },
     "kinds": {
       "sale": "بيع",
       "refund": "استرداد",
       "payout": "صرف"
     },
-    "availability": {
+    "status": {
       "onHoldUntil": "معلّق حتى {date}",
-      "since": "متاح منذ {date}",
+      "availableSince": "متاح منذ {date}",
+      "takenFromPending": "مأخوذ من المعلّق",
+      "takenFromAvailable": "مأخوذ من المتاح",
       "paidOut": "تم الصرف"
     },
     "details": {
@@ -119,7 +118,7 @@
       "label": "صفحات سجل الرصيد",
       "previous": "السابق",
       "next": "التالي",
-      "status": "المعروض {from} إلى {to} من {total}"
+      "page": "الصفحة {page}"
     }
   },
   "failed": {

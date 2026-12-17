@@ -6,6 +6,7 @@ import {
   draftProblems,
   landingPageBarState,
 } from "@/app/helpers/dashboard/landingPageBar";
+import { sectionsEqual } from "@/app/helpers/dashboard/landingPageSections";
 import { publishLandingPage } from "@/app/helpers/dashboard/publishLandingPage";
 import { useLandingPageAutosave } from "@/app/hooks/dashboard/useLandingPageAutosave";
 import { useMockScenario } from "@/app/hooks/global/useMockScenario";
@@ -28,10 +29,6 @@ export function useLandingPagePublishing({
 }) {
   const scenario = useMockScenario();
   const [published, setPublished] = useState(page.published);
-  // Null while the draft differs from the published page since before this visit.
-  const [publishedSections, setPublishedSections] = useState(
-    page.has_unpublished_changes ? null : sections,
-  );
   const [failedSections, setFailedSections] = useState<DraftSection[] | null>(null);
   const [publishing, setPublishing] = useState(false);
 
@@ -44,6 +41,9 @@ export function useLandingPagePublishing({
     scenario,
   });
 
+  // Content, not identity: a discarded draft is the published page again.
+  const changed = published !== null && !sectionsEqual(sections, published.sections);
+
   const bar = landingPageBarState({
     problems,
     empty: sections.length === 0,
@@ -51,7 +51,7 @@ export function useLandingPagePublishing({
     saveFailed: failed,
     publishFailed: failedSections === sections,
     everPublished: published !== null,
-    changed: publishedSections !== sections,
+    changed,
   });
 
   async function publish() {
@@ -63,11 +63,8 @@ export function useLandingPagePublishing({
       const answer = await publishLandingPage(scenario);
       if (answer.ok) {
         onPublished();
-        setPublished({
-          at: answer.data.published_at,
-          section_ids: sections.map((section) => section.id),
-        });
-        setPublishedSections(sections);
+        // The published page is what was just published, for a later discard.
+        setPublished({ at: answer.data.published_at, sections });
       } else {
         setFailedSections(sections);
       }
@@ -75,5 +72,15 @@ export function useLandingPagePublishing({
     setPublishing(false);
   }
 
-  return { bar, problems, published, unsaved, savedAt, saveFailed: failed, publish };
+  return {
+    bar,
+    problems,
+    published,
+    /** Discard is offered for a published page that differs, and disabled while publishing. */
+    discardable: published !== null && (publishing || changed),
+    unsaved,
+    savedAt,
+    saveFailed: failed,
+    publish,
+  };
 }

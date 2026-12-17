@@ -15,8 +15,9 @@ export default function LandingPageHeroForm({
   form,
   data,
   photos,
+  heroPhoto,
   onChange,
-}: SectionFormProps<"hero"> & { photos: ImageResource[] }) {
+}: SectionFormProps<"hero"> & { photos: ImageResource[]; heroPhoto: ImageResource }) {
   const t = useTranslation("landingPage.fields");
 
   return (
@@ -47,7 +48,9 @@ export default function LandingPageHeroForm({
       />
       <LandingPagePhotoField
         form={form}
+        sectionType="hero"
         photos={photos}
+        heroPhoto={heroPhoto}
         photoKey={data.image_key}
         onChange={(image_key) => onChange({ image_key })}
       />

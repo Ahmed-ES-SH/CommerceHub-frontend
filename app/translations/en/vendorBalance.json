@@ -20,7 +20,7 @@
     "title": "Pending",
     "hold": "Each sale stays on hold for 7 days.",
     "nothing": "Nothing is on hold right now.",
-    "barLabel": "When the money on hold becomes available",
+    "releaseLabel": "When the money on hold becomes available",
     "later": "Later"
   },
   "sum": {
@@ -36,7 +36,7 @@
     },
     "fee": {
       "label": "Platform fee",
-      "note": "5% of items after discounts"
+      "note": "5% of items after discounts. Tax and shipping aren't counted."
     },
     "paidOut": {
       "label": "Already paid out",
@@ -57,7 +57,6 @@
   "example": {
     "title": "How one sale becomes your share",
     "badge": "Example",
-    "order": "Order {number}",
     "orderTotal": "Order total",
     "fee": "Platform fee",
     "feeNote": "5% of {amount}. Tax and shipping aren't counted.",
@@ -83,19 +82,19 @@
     "columns": {
       "date": "Date",
       "entry": "Entry",
-      "orderTotal": "Order total",
-      "fee": "Platform fee",
       "amount": "Amount",
-      "available": "Available"
+      "status": "Status"
     },
     "kinds": {
       "sale": "Sale",
       "refund": "Refund",
       "payout": "Payout"
     },
-    "availability": {
+    "status": {
       "onHoldUntil": "On hold until {date}",
-      "since": "Since {date}",
+      "availableSince": "Available since {date}",
+      "takenFromPending": "Taken from pending",
+      "takenFromAvailable": "Taken from available",
       "paidOut": "Paid out"
     },
     "details": {
@@ -111,7 +110,7 @@
       "label": "Balance history pages",
       "previous": "Previous",
       "next": "Next",
-      "status": "Showing {from} to {to} of {total}"
+      "page": "Page {page}"
     }
   },
   "failed": {

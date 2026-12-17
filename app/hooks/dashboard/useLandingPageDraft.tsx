@@ -5,6 +5,7 @@ import { newSection } from "@/app/helpers/dashboard/emptySection";
 import {
   addSection,
   arrangeQuestions,
+  insertSection,
   moveSection,
   removeSection,
 } from "@/app/helpers/dashboard/landingPageSections";
@@ -39,7 +40,9 @@ type DraftAction =
   | { type: "select"; id: string }
   | { type: "selectFirst" }
   | { type: "add"; section: DraftSection }
+  | { type: "insert"; section: DraftSection; place: number }
   | { type: "remove"; id: string }
+  | { type: "reset"; sections: DraftSection[] }
   | { type: "move"; id: string; place: number }
   | { type: "leaveField"; id: string; field: string }
   | { type: "leaveSection"; id: string }
@@ -63,8 +66,17 @@ function reducer(state: DraftState, action: DraftAction): DraftState {
         ...addSection(state.sections, action.section, state.selectedId),
         touched: touchSection(state.touched, state.selectedId),
       };
+    case "insert":
+      return { ...state, ...insertSection(state.sections, action.section, action.place) };
     case "remove":
       return { ...state, ...removeSection(state.sections, action.id) };
+    case "reset":
+      // A discarded draft is the published page: nothing is left or wrong.
+      return {
+        sections: action.sections,
+        selectedId: action.sections[0]?.id ?? null,
+        touched: {},
+      };
     case "move":
       return { ...state, sections: moveSection(state.sections, action.id, action.place) };
     case "leaveField":
@@ -111,11 +123,24 @@ export function useLandingPageDraft(initialSections: DraftSection[]) {
     return change.selectedId;
   }
 
+  /** Puts a removed section back where it stood; answers its id. */
+  function insert(section: DraftSection, place: number): string {
+    dispatch({ type: "insert", section, place });
+    return section.id;
+  }
+
+  /** Makes the published sections the draft again, selecting the first. */
+  function reset(sections: DraftSection[]): void {
+    dispatch({ type: "reset", sections });
+  }
+
   return {
     sections: state.sections,
     selectedId: state.selectedId,
     add,
     remove,
+    insert,
+    reset,
     move: (id: string, place: number) => dispatch({ type: "move", id, place }),
     selectFirst: () => dispatch({ type: "selectFirst" }),
     select: (id: string) => dispatch({ type: "select", id }),

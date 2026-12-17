@@ -43,6 +43,11 @@ function dateText(iso: string, { locale, timeZone }: Clock, withYear: boolean): 
   }).format(new Date(iso));
 }
 
+/** The date a page was published, for the discard question. */
+export function publishedDateText(iso: string, clock: Clock): string {
+  return dateText(iso, clock, true);
+}
+
 function publishFailedDetail(
   { publishedAt, storeOpen }: LandingPageBarFacts,
   clock: Clock,

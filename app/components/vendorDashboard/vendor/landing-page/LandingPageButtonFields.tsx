@@ -55,9 +55,9 @@ export default function LandingPageButtonFields({
         path
         hint={richMessage(t.buttonLinkHint, {
           example: (
-            <bdi dir="ltr" className="wrap-anywhere">
+            <span dir="ltr" className="inline-block max-w-full wrap-anywhere">
               {EXAMPLE_PATH}
-            </bdi>
+            </span>
           ),
         })}
         onChange={(value) => onChange({ cta_href: value })}

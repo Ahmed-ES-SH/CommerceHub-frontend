@@ -1,4 +1,3 @@
-import { Info, Landmark } from "lucide-react";
 import Link from "next/link";
 import VendorBalanceAmount from "@/app/components/vendorDashboard/vendor/balance/VendorBalanceAmount";
 import VendorBalanceReference from "@/app/components/vendorDashboard/vendor/balance/VendorBalanceReference";
@@ -8,22 +7,20 @@ import { getTranslations } from "@/app/helpers/global/getTranslations";
 import type { VendorPayout } from "@/app/lib/dashboard/vendorTypes";
 import type { Locale } from "@/app/lib/global/locales";
 
-const SHOWN_PAYOUTS = 5;
+const SHOWN_PAYOUTS = 4;
 
 /*
-  "Paid out to you" (build notes 9): what the CommerceHub team has paid and
-  recorded, the latest payouts with their reference and the note the admin
-  wrote for the seller. The seller never enters bank details here.
+  The body of "Paid out to you" (build notes 9): the sentence that explains
+  payouts happen outside the site, then the latest payouts with their date,
+  reference and the note the admin wrote. The title and total sit in the fold.
 */
 export default function VendorBalancePayouts({
   locale,
   payouts,
-  paidOutCents,
   scenario,
 }: {
   locale: Locale;
   payouts: VendorPayout[];
-  paidOutCents: number;
   /** The state switch of the address, kept on the link to the whole list. */
   scenario: string;
 }) {
@@ -33,62 +30,42 @@ export default function VendorBalancePayouts({
     .slice(0, SHOWN_PAYOUTS);
 
   return (
-    <section
-      aria-labelledby="balance-payouts"
-      className="flex flex-col gap-5 rounded-2xl border border-kerb-line bg-canvas-white p-6"
-    >
-      <div className="flex flex-col gap-2">
-        <h2 id="balance-payouts" className="text-[1.35rem] font-bold text-night-ink">
-          {t.title}
-        </h2>
-        <VendorBalanceAmount
-          cents={paidOutCents}
-          locale={locale}
-          className="tnum font-heading text-[2.2rem] leading-none font-extrabold text-night-ink sm:text-[2.6rem]"
-        />
-      </div>
-
+    <div className="flex flex-col gap-4">
+      <p className="text-sm text-dusk-ink">{t.info}</p>
       {latest.length === 0 ? (
-        <p className="text-[0.98rem] text-dusk-ink">{t.empty}</p>
+        <p className="text-sm text-dusk-ink">{t.empty}</p>
       ) : (
-        <ul className="flex flex-col divide-y divide-kerb-line">
+        <div className="grid gap-x-10 gap-y-4 md:grid-cols-2">
           {latest.map((payout) => (
-            <li key={payout.id} className="flex items-center justify-between gap-4 py-3.5 first:pt-0">
-              <div className="flex min-w-0 items-center gap-3.5">
-                <span
-                  aria-hidden="true"
-                  className="grid size-11 shrink-0 place-items-center rounded-lg bg-pavement text-night-ink"
-                >
-                  <Landmark className="size-5" />
-                </span>
-                <div className="flex min-w-0 flex-col">
-                  <p className="text-[0.98rem] font-bold text-night-ink">
+            <div key={payout.id} className="flex items-start justify-between gap-3">
+              <div className="flex min-w-0 flex-col">
+                <div className="flex flex-wrap items-center gap-x-2">
+                  <span className="tnum text-[0.95rem] font-bold text-night-ink">
                     {formatVendorDate(payout.created_at, locale)}
-                  </p>
+                  </span>
                   {payout.reference && (
                     <VendorBalanceReference
                       locale={locale}
                       reference={payout.reference}
-                      className="tnum text-[0.86rem] text-dusk-ink"
+                      className="tnum text-sm text-dusk-ink"
                     />
                   )}
-                  {payout.note && (
-                    <p dir="auto" className="text-[0.86rem] text-dusk-ink">
-                      {payout.note}
-                    </p>
-                  )}
                 </div>
+                {payout.note && (
+                  <p dir="auto" className="text-sm text-dusk-ink">
+                    {payout.note}
+                  </p>
+                )}
               </div>
               <VendorBalanceAmount
                 cents={payout.amount_cents}
                 locale={locale}
-                className="tnum text-[1.1rem] font-bold text-night-ink"
+                className="tnum shrink-0 font-bold text-night-ink"
               />
-            </li>
+            </div>
           ))}
-        </ul>
+        </div>
       )}
-
       {payouts.length > SHOWN_PAYOUTS && (
         <Link
           href={balanceHref(locale, { type: "payout" }, scenario)}
@@ -97,13 +74,6 @@ export default function VendorBalancePayouts({
           {t.seeAll}
         </Link>
       )}
-
-      {latest.length > 0 && (
-        <p className="flex items-center gap-3 rounded-xl bg-awning-mist px-4 py-3 text-[0.9rem] font-semibold text-night-ink">
-          <Info aria-hidden="true" className="size-5 shrink-0" />
-          {t.info}
-        </p>
-      )}
-    </section>
+    </div>
   );
 }

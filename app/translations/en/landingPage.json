@@ -1,18 +1,19 @@
 {
-  "metaTitle": "Landing page — CommerceHub",
+  "metaTitle": "Store page — CommerceHub",
   "metaDescription": "Build the first page shoppers see.",
   "heading": {
-    "title": "Landing page",
-    "subtitle": "The first page shoppers see at {path}.",
-    "theme": "Store theme"
+    "title": "Store page",
+    "subtitle": "The first page shoppers see in your store.",
+    "theme": "Store theme",
+    "live": "See live page"
   },
   "failed": {
-    "title": "Your landing page didn't load",
+    "title": "Your store page didn't load",
     "body": "Something went wrong on our side. Your draft is safe.",
     "tryAgain": "Try again",
     "retrying": "Trying again…"
   },
-  "loading": "Loading your landing page…",
+  "loading": "Loading your store page…",
   "bar": {
     "label": "Publishing",
     "publish": "Publish",
@@ -38,9 +39,15 @@
     "failedBefore": "Shoppers still see the version from {date}. Try again.",
     "failedNever": "Shoppers can't see your page yet. Try again.",
     "failedWaiting": "Your draft is safe. Try again.",
-    "toast": "Landing page published. Shoppers see it within a minute.",
-    "toastWaiting": "Landing page published. Shoppers will see it once your store is approved.",
+    "toast": "Store page published. Shoppers see it within a minute.",
+    "toastWaiting": "Store page published. Shoppers will see it once your store is approved.",
     "viewStore": "View store"
+  },
+  "discard": {
+    "title": "Discard your changes?",
+    "body": "Your draft goes back to the version published on {date}. This can't be undone.",
+    "confirm": "Discard changes",
+    "cancel": "Keep editing"
   },
   "leave": {
     "title": "Leave with unsaved changes?",
@@ -63,7 +70,10 @@
     "emptyTitle": "Your page has no sections yet",
     "emptyBody": "Add a Hero first. It is the first thing shoppers see.",
     "moved": "{name}, now {place} of {total}",
-    "hasError": "Has an error"
+    "hasError": "Has an error",
+    "removedOne": "{name} removed",
+    "undo": "Undo",
+    "dismissRemoved": "Close"
   },
   "types": {
     "hero": {
@@ -165,7 +175,8 @@
     "cancel": "Cancel",
     "close": "Close",
     "nothingChosen": "Choose a photo first.",
-    "empty": "Your products have no photos yet. Add a photo to a product, then choose it here."
+    "empty": "Your products have no photos yet. Add a photo to a product, then choose it here.",
+    "storeFallback": "Your store photo. Choose another one if you like."
   },
   "photoSide": {
     "label": "Photo side",

@@ -3,7 +3,11 @@
   "metaDescription": "People who want your store’s news.",
   "heading": {
     "title": "Subscribers",
-    "subtitle": "People who asked for news from {store}"
+    "people": {
+      "one": "{count} person asked for news from",
+      "other": "{count} people asked for news from"
+    },
+    "latest": "Latest sign-up {date}."
   },
   "export": {
     "button": "Export CSV",
@@ -14,13 +18,8 @@
     },
     "failed": "The file wasn't created. Try again."
   },
-  "count": {
-    "one": "{count} subscriber",
-    "other": "{count} subscribers"
-  },
-  "latest": "Latest sign-up on {date}",
   "steps": {
-    "title": "Write to them with your own email tool",
+    "title": "How to send a newsletter",
     "text": "CommerceHub collects the emails for you, but doesn't send newsletters.",
     "export": {
       "title": "Export your list",
@@ -40,35 +39,51 @@
     "order": "Newest first",
     "hidden": "Real people's emails are hidden in the demo, also in the file."
   },
+  "search": {
+    "label": "Search emails",
+    "placeholder": "Search by email",
+    "found": {
+      "one": "{count} person found",
+      "other": "{count} people found"
+    }
+  },
+  "noResults": {
+    "title": "No one matches that search",
+    "withTerm": "No subscriber email matches {term}",
+    "clear": "Show everyone"
+  },
   "columns": {
     "email": "Email",
-    "signedUp": "Signed up",
-    "link": "Unsubscribe link"
+    "signedUp": "Signed up"
   },
   "pagination": {
     "label": "Pages of subscribers",
     "previous": "Previous",
     "next": "Next",
-    "status": "Showing {from} to {to} of {total}"
+    "page": "Page {page}"
   },
   "signUp": {
     "title": "Where shoppers sign up",
     "preview": "Preview of your Newsletter section: {heading}",
     "edit": "Edit this section",
     "add": "Add Newsletter section",
-    "removed": "Shoppers can't sign up right now. Your landing page has no Newsletter section.",
+    "removed": "Shoppers can't sign up right now. Your store page has no Newsletter section.",
     "suspended": "Shoppers can't sign up while your store is suspended."
   },
   "file": {
     "title": "What's in the file",
     "text": "Only people who are subscribed now. Anyone who unsubscribed is left out.",
-    "short": "The file has the email, the sign-up date and an unsubscribe link for each person.",
+    "columns": {
+      "email": { "term": "Email", "detail": "One address per row" },
+      "signedUp": { "term": "Signed up", "detail": "The date they joined" },
+      "unsubscribeLink": { "term": "Unsubscribe link", "detail": "Each person has their own link" }
+    },
     "again": "Export a new file before each newsletter, so people who unsubscribed are left out."
   },
   "empty": {
     "title": "No subscribers yet",
-    "withSection": "Shoppers can sign up in the Newsletter section of your landing page.",
-    "withoutSection": "Add the Newsletter section to your landing page, so shoppers can sign up.",
+    "withSection": "Shoppers can sign up in the Newsletter section of your store page.",
+    "withoutSection": "Add the Newsletter section to your store page, so shoppers can sign up.",
     "waiting": "Sign-up opens when your store is approved."
   },
   "failed": {

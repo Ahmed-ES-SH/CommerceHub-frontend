@@ -22,7 +22,7 @@ export default function LandingPageProductOption({
 
   return (
     <li>
-      <label className="flex min-h-11 cursor-pointer items-center gap-3 rounded-xl border border-kerb-line p-2 has-[:checked]:border-awning-cobalt has-[:checked]:bg-awning-mist has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-50">
+      <label className="flex min-h-11 cursor-pointer items-center gap-3 rounded-xl border border-kerb-line p-2 has-[:checked]:border-awning-cobalt has-[:checked]:bg-pavement has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-50">
         <input
           type="checkbox"
           checked={checked}

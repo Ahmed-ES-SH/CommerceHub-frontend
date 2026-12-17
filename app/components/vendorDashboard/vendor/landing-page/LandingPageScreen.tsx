@@ -29,7 +29,7 @@ export default async function LandingPageScreen({
   if (!outcome.ok) {
     return (
       <>
-        <LandingPageHeading locale={locale} slug={store.slug} />
+        <LandingPageHeading locale={locale} slug={store.slug} published={false} storeOpen={false} />
         <LandingPageFailure />
       </>
     );
@@ -37,7 +37,12 @@ export default async function LandingPageScreen({
 
   return (
     <>
-      <LandingPageHeading locale={locale} slug={outcome.page.store.slug} />
+      <LandingPageHeading
+        locale={locale}
+        slug={outcome.page.store.slug}
+        published={outcome.page.published !== null}
+        storeOpen={outcome.page.store.status === "active"}
+      />
       <FreshVisit>
         <LandingPageBuilder
           locale={locale}

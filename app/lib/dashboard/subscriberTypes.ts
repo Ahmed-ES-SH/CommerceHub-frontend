@@ -18,8 +18,10 @@ export type SubscriberFileRow = {
 
 export type VendorSubscriberList = Paginated<Subscriber> & {
   store: StoreCard;
-  /** The newest sign-ups, whatever the page. */
-  newest: Subscriber[];
+  /** Everyone on the list, whatever the search. */
+  total: number;
+  /** The newest sign-up, whatever the search; null when nobody is subscribed. */
+  latest_at: string | null;
   /** True when the list masks the emails of real people. */
   hides_people: boolean;
   /** The Newsletter section of the published page, or null without one. */
