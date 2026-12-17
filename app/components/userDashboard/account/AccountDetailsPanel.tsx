@@ -1,5 +1,6 @@
 "use client";
 
+import { useId } from "react";
 import { CircleAlert, User } from "lucide-react";
 import AccountEmailDialog from "@/app/components/userDashboard/account/AccountEmailDialog";
 import AccountEmailNotice from "@/app/components/userDashboard/account/AccountEmailNotice";
@@ -21,6 +22,8 @@ export default function AccountDetailsPanel({ details, demo }: AccountDetailsPan
   const t = useTranslation("account");
   const { form, busy, formError } = details;
   const { errors } = form.formState;
+  const saveHintId = useId();
+  const saveHint = demo ? t.details.saveHintDemo : t.details.saveHint;
 
   const emailHint = chooseEmailHint();
 
@@ -54,6 +57,7 @@ export default function AccountDetailsPanel({ details, demo }: AccountDetailsPan
           autoCapitalize="none"
           spellCheck={false}
           disabled={demo}
+          className="disabled:bg-pavement disabled:border-dashed disabled:opacity-100 disabled:text-dusk-ink"
           hint={emailHint}
           error={errors.email?.message}
           {...form.register("email")}
@@ -66,16 +70,22 @@ export default function AccountDetailsPanel({ details, demo }: AccountDetailsPan
             </p>
           )}
         </div>
-        <div>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           <PillButton
             type="submit"
             variant="accent"
             className="min-h-12 max-sm:w-full"
             disabled={!details.dirty || busy}
             aria-busy={busy || undefined}
+            aria-describedby={!details.dirty ? saveHintId : undefined}
           >
             {busy && !details.dialogOpen ? t.details.saving : t.details.save}
           </PillButton>
+          {!details.dirty && (
+            <p id={saveHintId} className="m-0 text-[0.92rem] text-dusk-ink">
+              {saveHint}
+            </p>
+          )}
         </div>
       </form>
       <AccountEmailDialog

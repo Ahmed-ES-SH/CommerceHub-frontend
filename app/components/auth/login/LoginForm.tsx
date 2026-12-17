@@ -1,14 +1,19 @@
 "use client";
 
 import Link from "next/link";
+import { Suspense } from "react";
 import AuthError from "@/app/components/auth/shared/AuthError";
 import AuthField from "@/app/components/auth/shared/AuthField";
 import PasswordField from "@/app/components/global/form/PasswordField";
+import SearchParamsReader from "@/app/components/global/SearchParamsReader";
 import LoginDemoButton from "@/app/components/auth/login/LoginDemoButton";
 import LoginDemoDialog from "@/app/components/auth/login/LoginDemoDialog";
 import PillButton from "@/app/components/global/PillButton";
+import { registerLink } from "@/app/helpers/global/authLink";
 import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { isolate } from "@/app/helpers/global/isolate";
+import { returnPath } from "@/app/helpers/global/signInDestination";
+import { signInReason } from "@/app/helpers/global/signInReason";
 import { useDemoAccountsDialog } from "@/app/hooks/global/useDemoAccountsDialog";
 import { useLocale } from "@/app/hooks/global/useLocale";
 import type { SignInForm } from "@/app/hooks/global/useSignInForm";
@@ -16,6 +21,8 @@ import { useTranslation } from "@/app/hooks/global/useTranslations";
 import { routes } from "@/app/lib/global/routes";
 
 const TITLE_ID = "login-form-title";
+const HINT_CLASS = "mt-3 mb-7 max-w-[46ch] text-dusk-ink";
+const LINK_CLASS = "font-bold text-awning-cobalt underline underline-offset-4";
 
 type LoginFormProps = { form: SignInForm };
 
@@ -24,8 +31,8 @@ type LoginFormProps = { form: SignInForm };
   checkbox and the forgot link in one row, then the one marigold action
   (DESIGN.md, Market Light Rule) with the polite demo status line under it.
   Field errors sit under their fields; a wrong email or password is one
-  form-level alert above the button. The demo accounts open in a dialog
-  from the dashed pill below the action.
+  form-level alert above the button. The demo accounts open in a dialog from
+  the line button below the action.
 */
 export default function LoginForm({ form }: LoginFormProps) {
   const locale = useLocale();
@@ -38,12 +45,25 @@ export default function LoginForm({ form }: LoginFormProps) {
   const emailError =
     errors.email && formatMessage(fields.errors[errors.email], { example: isolate("name@example.com") });
 
+  // A return path from another page says why this page opened; otherwise the
+  // normal hint stays under the title.
+  function hintFor(query: string): string {
+    const reason = signInReason(returnPath(new URLSearchParams(query)));
+    if (!reason) return t.formHint;
+    if (reason.key === "order") {
+      return formatMessage(t.reasons.order, { number: isolate(reason.number) });
+    }
+    return t.reasons[reason.key];
+  }
+
   return (
     <div className="p-6 sm:p-8 lg:p-10">
-      <h2 id={TITLE_ID} className="text-headline">
+      <h1 id={TITLE_ID} className="text-headline">
         {t.title}
-      </h2>
-      <p className="mt-3 mb-7 max-w-[46ch] text-dusk-ink">{t.formHint}</p>
+      </h1>
+      <Suspense fallback={<p className={HINT_CLASS}>{t.formHint}</p>}>
+        <SearchParamsReader>{(query) => <p className={HINT_CLASS}>{hintFor(query)}</p>}</SearchParamsReader>
+      </Suspense>
 
       <form noValidate aria-labelledby={TITLE_ID} aria-busy={pending} onSubmit={form.submit} className="grid gap-6">
         <AuthField
@@ -109,9 +129,18 @@ export default function LoginForm({ form }: LoginFormProps) {
 
       <p className="mt-6 border-t border-kerb-line pt-5 text-[0.95rem]">
         {t.noAccount}{" "}
-        <Link href={routes.register(locale)} className="font-bold text-awning-cobalt underline underline-offset-4">
-          {t.register}
-        </Link>
+        <Suspense fallback={<Link href={registerLink(locale)} className={LINK_CLASS}>{t.register}</Link>}>
+          <SearchParamsReader>
+            {(query) => (
+              <Link
+                href={registerLink(locale, returnPath(new URLSearchParams(query)))}
+                className={LINK_CLASS}
+              >
+                {t.register}
+              </Link>
+            )}
+          </SearchParamsReader>
+        </Suspense>
       </p>
 
       <LoginDemoDialog open={demoOpen} onOpenChange={setDemoOpen} onUse={form.fill} />

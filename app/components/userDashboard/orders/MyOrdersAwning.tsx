@@ -1,10 +1,8 @@
-import Link from "next/link";
+import ShopperTabs from "@/app/components/userDashboard/shared/ShopperTabs";
 import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { formatPlural } from "@/app/helpers/global/formatPlural";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
 import type { Locale } from "@/app/lib/global/locales";
-import { routes } from "@/app/lib/global/routes";
-import { cn } from "@/app/lib/global/utils";
 
 type MyOrdersSummary = { orders: number; stores: number };
 
@@ -14,16 +12,12 @@ type MyOrdersAwningProps = {
   summary: MyOrdersSummary | null;
 };
 
-const pill =
-  "inline-flex h-11 items-center justify-center rounded-full px-6 text-[0.95rem] font-bold whitespace-nowrap focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-marigold";
-
 /*
-  The striped awning over My orders (build notes 18): the page title, the
-  counts, and the two shopper tabs. "My orders" is the current page.
+  The compact awning over My orders: the title on the left, the summary under
+  it, and the two shopper tabs on the title row from wide screens.
 */
 export default function MyOrdersAwning({ locale, summary }: MyOrdersAwningProps) {
   const t = getTranslations(locale, "myOrders");
-  const common = getTranslations(locale, "common");
 
   const lede = summary
     ? formatMessage(summary.stores > 0 ? t.summary.withStores : t.summary.ordersOnly, {
@@ -33,26 +27,13 @@ export default function MyOrdersAwning({ locale, summary }: MyOrdersAwningProps)
     : null;
 
   return (
-    <section aria-label={t.title} className="awning focus-on-dark">
-      <div className="site-wrap flex flex-col gap-6 pt-[42px] pb-[38px] lg:flex-row lg:items-end lg:justify-between">
-        <div className="flex flex-col gap-2">
-          <h1 className="text-headline">{t.title}</h1>
-          {lede && <p className="tnum text-[1.06rem] text-awning-mist">{lede}</p>}
+    <section aria-label={t.title} className="awning-compact focus-on-dark">
+      <div className="site-wrap flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex flex-col gap-1.5">
+          <h1 className="text-tool-title text-canvas-white">{t.title}</h1>
+          {lede && <p className="tnum text-[0.98rem] text-awning-mist">{lede}</p>}
         </div>
-        <div className="flex flex-wrap items-center gap-3">
-          <span aria-current="page" className={cn(pill, "bg-canvas-white text-awning-cobalt-deep")}>
-            {t.title}
-          </span>
-          <Link
-            href={routes.account(locale)}
-            className={cn(
-              pill,
-              "border-2 border-canvas-white text-canvas-white transition-colors duration-150 hover:bg-canvas-white hover:text-night-ink",
-            )}
-          >
-            {common.account.accountSettings}
-          </Link>
-        </div>
+        <ShopperTabs locale={locale} label={t.sections} current="orders" />
       </div>
     </section>
   );

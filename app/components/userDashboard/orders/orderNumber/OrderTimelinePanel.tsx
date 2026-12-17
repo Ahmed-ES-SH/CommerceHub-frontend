@@ -11,7 +11,10 @@ export default function OrderTimelinePanel({ order, locale }: Props) {
   const entries = getMyOrderTimeline(order, t);
 
   return (
-    <section aria-labelledby="timeline-heading" className="flex flex-col">
+    <section
+      aria-labelledby="timeline-heading"
+      className="flex flex-col print:hidden lg:col-start-2 lg:row-span-2 lg:row-start-1"
+    >
       <div className="flex flex-1 flex-col gap-6 rounded-t-2xl bg-night-ink p-6 text-canvas-white sm:p-8">
         <h2 id="timeline-heading" className="font-heading text-[1.9rem] leading-tight font-extrabold text-canvas-white max-sm:text-[1.6rem]">
           {t.timeline}

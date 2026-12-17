@@ -2,28 +2,28 @@ import { getMyOrders, type MyOrder } from "@/app/helpers/dashboard/getMyOrders";
 import type {
   AccountPageData,
   AccountPageResult,
-  AccountPhoto,
+  AccountRecentOrder,
 } from "@/app/lib/dashboard/accountTypes";
-import type { StoreTheme } from "@/app/lib/global/catalogTypes";
 import { meForDemoRole } from "@/app/lib/global/mockSession";
 import { mockStores } from "@/app/lib/global/mockData/stores";
 
-/** Build notes 17: the photos come from the latest orders, up to six. */
-const MAX_PHOTOS = 6;
-
-/** Three of the sample stores stand in for the "Opening soon" fronts. */
-const OPENING_SOON_COUNT = 3;
+/** The latest orders shown in "Your orders" (build notes 17). */
+const RECENT_COUNT = 3;
 
 /** The sample store a review state gives the person (copper-kettle is active). */
 const SAMPLE_STORE_SLUG = "copper-kettle";
 
-function photoOf(order: MyOrder): AccountPhoto | null {
+function recentOf(order: MyOrder): AccountRecentOrder | null {
   const first = order.items[0];
   if (!first) return null;
   return {
-    id: first.id,
-    url: first.image?.url ?? null,
-    alt: first.image?.alt_text || first.product_name,
+    id: order.id,
+    number: order.number,
+    status: order.status,
+    fulfillment_status: order.fulfillment_status,
+    image: first.image
+      ? { url: first.image.url, alt: first.image.alt_text || first.product_name }
+      : null,
     icon: first.icon,
   };
 }
@@ -34,10 +34,6 @@ function photoOf(order: MyOrder): AccountPhoto | null {
 */
 function ordersScenario(scenario: string): string {
   return scenario === "no-orders" ? "empty" : scenario;
-}
-
-function sampleFronts(): Record<string, StoreTheme> {
-  return Object.fromEntries(mockStores.map((store) => [store.slug, store.theme]));
 }
 
 /*
@@ -54,10 +50,10 @@ export async function getAccountPageData(scenario: string): Promise<AccountPageR
   if (!answer.ok) return { ok: false };
 
   const newestFirst = scenario === "one-order" ? answer.list.data.slice(0, 1) : answer.list.data;
-  const photos = newestFirst
-    .slice(0, MAX_PHOTOS)
-    .map(photoOf)
-    .filter((photo): photo is AccountPhoto => photo !== null);
+  const recent = newestFirst
+    .slice(0, RECENT_COUNT)
+    .map(recentOf)
+    .filter((order): order is AccountRecentOrder => order !== null);
 
   const counts =
     scenario === "one-order"
@@ -71,10 +67,8 @@ export async function getAccountPageData(scenario: string): Promise<AccountPageR
   if (!sampleStore) return { ok: false };
 
   const data: AccountPageData = {
-    orders: { ...counts, photos },
+    orders: { ...counts, recent },
     emailConfirmed: scenario !== "email-unconfirmed",
-    fronts: sampleFronts(),
-    openingSoonFronts: mockStores.slice(0, OPENING_SOON_COUNT).map((store) => store.theme),
     sampleMe: { ...meForDemoRole("customer"), is_demo: false },
     sampleStore: {
       id: sampleStore.id,

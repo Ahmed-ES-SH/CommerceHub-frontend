@@ -1,5 +1,10 @@
+"use client";
+
+import { Printer } from "lucide-react";
 import LocalTime from "@/app/components/global/LocalTime";
 import Money from "@/app/components/global/Money";
+import PillButton from "@/app/components/global/PillButton";
+import BuyAgainButton from "@/app/components/userDashboard/shared/BuyAgainButton";
 import { richMessage } from "@/app/helpers/global/richMessage";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import type { Locale } from "@/app/lib/global/locales";
@@ -13,7 +18,7 @@ export default function OrderReceipt({ order, locale }: Props) {
   return (
     <section
       aria-labelledby="receipt-heading"
-      className="flex flex-col rounded-2xl bg-canvas-white p-6 sm:p-8"
+      className="flex flex-col rounded-2xl bg-canvas-white p-6 sm:p-8 print:rounded-none print:p-0"
     >
       <h3 id="receipt-heading" className="font-heading text-[1.5rem] leading-none font-extrabold text-night-ink">
         {t.receipt}
@@ -59,6 +64,20 @@ export default function OrderReceipt({ order, locale }: Props) {
           </dd>
         </div>
       </dl>
+
+      {(order.status !== "pending_payment" || order.paid_at) && (
+        <div className="mt-6 flex flex-wrap items-center gap-3 print:hidden">
+          {order.status !== "pending_payment" && (
+            <BuyAgainButton order={order} className="min-h-11" />
+          )}
+          {order.paid_at && (
+            <PillButton variant="line" className="min-h-11" onClick={() => window.print()}>
+              <Printer aria-hidden="true" focusable="false" className="size-4" />
+              {t.printReceipt}
+            </PillButton>
+          )}
+        </div>
+      )}
 
       <div className="mt-6 flex flex-col gap-1 border-t border-kerb-line pt-4 text-dusk-ink">
         <p>

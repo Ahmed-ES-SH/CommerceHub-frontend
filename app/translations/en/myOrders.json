@@ -2,6 +2,7 @@
   "metaTitle": "My orders — CommerceHub",
   "metaDescription": "Your orders from every store.",
   "title": "My orders",
+  "sections": "Account pages",
   "summary": {
     "withStores": "{orders} from {stores}, newest first.",
     "ordersOnly": "{orders}, newest first."
@@ -14,14 +15,42 @@
     "stores": {
       "one": "{count} store",
       "other": "{count} stores"
+    },
+    "products": {
+      "one": "{count} product",
+      "other": "{count} products"
     }
+  },
+  "filters": {
+    "label": "Filter orders",
+    "searchLabel": "Search orders",
+    "searchPlaceholder": "Order number, product or store",
+    "all": "All",
+    "onTheWay": "On the way",
+    "delivered": "Delivered",
+    "closed": "Cancelled or expired",
+    "waiting": "Waiting for payment"
+  },
+  "noMatch": {
+    "title": "No orders match",
+    "body": "Try another search or show every order.",
+    "showAll": "Show all orders"
   },
   "listLabel": "Your orders",
   "seeOrder": "See order",
+  "qtyBadge": "×{count}",
   "seeOrderLabel": "See order {number} from {store}",
   "payBefore": "Pay before {time}",
   "continuePayment": "Continue payment",
   "goToCart": "Go to cart",
+  "buyAgain": "Buy again",
+  "buyAgainLabel": "Buy again: order {number}",
+  "buyAgainToast": {
+    "allAdded": "Added to your {store} bag.",
+    "someAdded": "Added what's still available to your {store} bag. Some items are no longer sold or are out of stock.",
+    "alreadyInBag": "Those items are already in your {store} bag.",
+    "noneAvailable": "Those items aren't available right now."
+  },
   "andMore": {
     "one": "and {count} more",
     "other": "and {count} more"
@@ -65,6 +94,10 @@
     "free": "Free",
     "taxRate": "Tax (14%)",
     "total": "Total",
+    "printReceipt": "Print receipt",
+    "steps": {
+      "received": "Received"
+    },
     "paidOn": "Paid on {date}",
     "notPaid": "Not paid",
     "refunded": "Refunded on {date}",

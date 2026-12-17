@@ -1,4 +1,4 @@
-import type { ImageResource, StoreRef } from "@/app/lib/global/catalogTypes";
+import type { ImageResource, StoreCard, StoreRef } from "@/app/lib/global/catalogTypes";
 import type { ProductIconName } from "@/app/lib/global/productIcons";
 
 /*
@@ -170,7 +170,11 @@ type OrderBase = {
 
 /** Shopper view: omits platform fee, seller share, customer email and Stripe ids. */
 export type ShopperOrder = OrderBase & {
-  store: OrderStoreRef;
+  store: OrderStoreRef & {
+    hero_image: StoreCard["hero_image"] | null;
+    logo: StoreCard["logo"];
+    category: StoreCard["category"] | null;
+  };
   items: ShopperOrderItem[];
 };
 

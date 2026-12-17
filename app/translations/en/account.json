@@ -2,6 +2,7 @@
   "metaTitle": "Account settings — CommerceHub",
   "metaDescription": "Change your details, password and language.",
   "title": "Account settings",
+  "sections": "Account pages",
   "lede": "One account for every store on the street.",
   "loading": "Loading your account…",
   "failed": {
@@ -23,6 +24,8 @@
     "unconfirmed": "Not confirmed yet. We sent a code to {email}.",
     "confirmEmail": "Confirm email",
     "save": "Save details",
+    "saveHint": "Change something to save.",
+    "saveHintDemo": "Change your name to save.",
     "saving": "Saving…",
     "saved": "Details saved",
     "emailChanged": "Email changed",
@@ -67,7 +70,7 @@
   },
   "language": {
     "title": "Language",
-    "text": "We use it on every page and in the emails we send you.",
+    "text": "This is the same setting as the switch at the top of the page. Our emails come in this language too.",
     "names": {
       "en": "English",
       "ar": "العربية"
@@ -86,14 +89,14 @@
     "title": "Your orders",
     "line": "{orders} from {stores}",
     "word": {
-      "one": "order",
-      "other": "orders"
+      "one": "{count} order",
+      "other": "{count} orders"
     },
     "stores": {
       "one": "{count} store",
       "other": "{count} stores"
     },
-    "see": "See my orders",
+    "see": "See all orders",
     "empty": {
       "title": "No orders yet",
       "body": "Your orders from every store appear here.",
@@ -102,10 +105,8 @@
   },
   "store": {
     "openTitle": "Open your own store",
-    "openText": "Any account can open one store. Choose your color and lettering, then our team reviews it before it opens.",
+    "openText": "Any account can open one store.",
     "open": "Open a store",
-    "soon": "Opening soon",
-    "ownText": "Change its name, logo and description in the seller dashboard.",
     "goToDashboard": "Go to seller dashboard"
   }
 }

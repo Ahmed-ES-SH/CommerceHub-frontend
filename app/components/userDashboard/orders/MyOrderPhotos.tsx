@@ -1,32 +1,41 @@
 import Image from "next/image";
 import ProductIcon from "@/app/components/global/ProductIcon";
+import { formatMessage } from "@/app/helpers/global/formatMessage";
+import { formatNumber } from "@/app/helpers/global/formatNumber";
+import { getTranslations } from "@/app/helpers/global/getTranslations";
 import type { MyOrder } from "@/app/helpers/dashboard/getMyOrders";
-import { cn } from "@/app/lib/global/utils";
+import type { Locale } from "@/app/lib/global/locales";
 
-type MyOrderPhotosProps = { items: MyOrder["items"] };
+type MyOrderPhotosProps = { items: MyOrder["items"]; locale: Locale };
 
-/* Build notes 18: one or two photos from the first products, or their icons. */
-export default function MyOrderPhotos({ items }: MyOrderPhotosProps) {
-  const photos = items.slice(0, 2);
+/* Up to three 64px product tiles, with the quantity on any that carry more than one. */
+export default function MyOrderPhotos({ items, locale }: MyOrderPhotosProps) {
+  const t = getTranslations(locale, "myOrders");
+  const photos = items.slice(0, 3);
 
   return (
-    <div className={cn("grid h-full gap-3", photos.length > 1 && "grid-rows-2")}>
+    <div className="flex shrink-0 items-start gap-2">
       {photos.map((orderItem) => (
         <div
           key={orderItem.id}
-          className="relative min-h-[96px] overflow-hidden rounded-xl bg-store-tint"
+          className="relative size-16 shrink-0 overflow-hidden rounded-xl bg-store-tint ring-2 ring-canvas-white"
         >
           {orderItem.image ? (
             <Image
               src={orderItem.image.url}
               alt={orderItem.image.alt_text || orderItem.product_name}
               fill
-              sizes="(min-width: 1024px) 200px, 96px"
+              sizes="64px"
               className="object-cover"
             />
           ) : (
-            <span className="grid h-full place-items-center">
-              <ProductIcon name={orderItem.icon} className="size-12 text-store-tx" />
+            <span className="grid size-full place-items-center">
+              <ProductIcon name={orderItem.icon} className="size-8 text-store-tx" />
+            </span>
+          )}
+          {orderItem.qty > 1 && (
+            <span className="tnum absolute end-1 bottom-1 rounded-full bg-night-ink px-1.5 py-0.5 text-[0.7rem] leading-none font-bold text-canvas-white">
+              {formatMessage(t.qtyBadge, { count: formatNumber(orderItem.qty, locale) })}
             </span>
           )}
         </div>

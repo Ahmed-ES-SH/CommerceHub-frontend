@@ -1,6 +1,8 @@
 "use client";
 
 import { LogIn, User, UserPlus } from "lucide-react";
+import { Suspense } from "react";
+import PathnameReader from "@/app/components/global/PathnameReader";
 import PillLink from "@/app/components/global/PillLink";
 import Menu, { type MenuRow } from "@/app/components/ui/Menu";
 import { headerMenuRows } from "@/app/helpers/global/headerMenuRows";
@@ -43,9 +45,28 @@ export default function SignInMenu({ compact }: { compact: boolean }) {
   return (
     <>
       {!compact && (
-        <PillLink href={routes.login(locale)} className="h-11 max-sm:hidden">
-          {headerTexts.signIn}
-        </PillLink>
+        <Suspense
+          fallback={
+            <PillLink href={routes.login(locale)} className="h-11 max-sm:hidden">
+              {headerTexts.signIn}
+            </PillLink>
+          }
+        >
+          <PathnameReader>
+            {(pathname) => {
+              const current = pathname === routes.login(locale);
+              return (
+                <PillLink
+                  href={routes.login(locale)}
+                  aria-current={current ? "page" : undefined}
+                  className={cn("h-11 max-sm:hidden", current && "bg-night-ink text-canvas-white")}
+                >
+                  {headerTexts.signIn}
+                </PillLink>
+              );
+            }}
+          </PathnameReader>
+        </Suspense>
       )}
       <Menu
         label={t.menuLabel}

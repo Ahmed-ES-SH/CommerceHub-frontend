@@ -13,7 +13,7 @@ export type OrderTimelineEntry = {
 
 /**
  * light: white cards on a white panel (the vendor dashboard).
- * night: white text on Night Ink, one outlined 44px circle per event.
+ * night: white text on Night Ink, one outlined 32px circle per event.
  */
 type OrderTimelineTone = "light" | "night";
 
@@ -22,13 +22,13 @@ type Props = { label: string; locale: Locale; entries: OrderTimelineEntry[]; ton
 export default function OrderTimeline({ label, locale, entries, tone = "light" }: Props) {
   if (tone === "night") {
     return (
-      <ol aria-label={label} className="flex flex-col gap-5">
+      <ol aria-label={label} className="flex flex-col gap-4">
         {entries.map((entry) => (
           <li key={entry.id} className="flex items-start gap-4">
             {entry.icon && (
               <span
                 aria-hidden="true"
-                className="grid size-11 shrink-0 place-items-center rounded-full border-2 border-canvas-white text-canvas-white"
+                className="grid size-8 shrink-0 place-items-center rounded-full border-2 border-canvas-white text-canvas-white"
               >
                 {entry.icon}
               </span>

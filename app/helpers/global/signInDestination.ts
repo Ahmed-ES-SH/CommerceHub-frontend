@@ -23,12 +23,17 @@ export function safeReturnPath(value: string | null): string | null {
   return value;
 }
 
-// The page to open after a successful sign-in: a safe return path from the
-// query string first, otherwise the role's home.
-export function signInDestination(locale: Locale, role: DemoRole, search: URLSearchParams): string {
+/** The first safe return path in the query, "next" before "redirect". */
+export function returnPath(search: Pick<URLSearchParams, "get">): string | null {
   for (const param of RETURN_PARAMS) {
     const path = safeReturnPath(search.get(param));
     if (path) return path;
   }
-  return roleHome[role](locale);
+  return null;
+}
+
+// The page to open after a successful sign-in: a safe return path from the
+// query string first, otherwise the role's home.
+export function signInDestination(locale: Locale, role: DemoRole, search: URLSearchParams): string {
+  return returnPath(search) ?? roleHome[role](locale);
 }

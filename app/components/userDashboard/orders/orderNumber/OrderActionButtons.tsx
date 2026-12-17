@@ -22,7 +22,7 @@ export default function OrderActionButtons({ order, view, locale, cancelState }:
   if (!canContinue && !canCancel && !canGoToCart) return null;
 
   return (
-    <div className="mt-6 flex flex-wrap items-center gap-3">
+    <div className="mt-4 flex flex-wrap items-center gap-3">
       {canContinue && (
         // Below sm the same button rides at the bottom of the screen (OrderDetails).
         <PillLink

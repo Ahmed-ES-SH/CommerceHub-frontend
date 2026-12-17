@@ -1,21 +1,23 @@
-import type { StoreTheme } from "@/app/lib/global/catalogTypes";
-import type { Me, SessionStore } from "@/app/lib/global/mockSession";
 import type { ProductIconName } from "@/app/lib/global/productIcons";
+import type { FulfillmentStatus, OrderStatus } from "@/app/lib/global/orderTypes";
+import type { Me, SessionStore } from "@/app/lib/global/mockSession";
 
-/** One photo of the "Your orders" panel: a product from a recent order. */
-export type AccountPhoto = {
+/** One recent order in "Your orders": its product picture or icon and its statuses. */
+export type AccountRecentOrder = {
   id: string;
-  /** Null when the product has no photo; the panel draws its icon instead. */
-  url: string | null;
-  alt: string;
+  number: string;
+  status: OrderStatus;
+  fulfillment_status: FulfillmentStatus;
+  /** Null when the first product has no photo; the row draws its icon instead. */
+  image: { url: string; alt: string } | null;
   icon: ProductIconName;
 };
 
 export type AccountOrdersSummary = {
   orderCount: number;
   storeCount: number;
-  /** The latest orders' first products, at most six (build notes 17). */
-  photos: AccountPhoto[];
+  /** The latest orders, at most three (build notes 17). */
+  recent: AccountRecentOrder[];
 };
 
 /** What the server hands the Account settings page (research R5, R6). */
@@ -23,10 +25,6 @@ export type AccountPageData = {
   orders: AccountOrdersSummary;
   /** False while the address the person changed has not been confirmed. */
   emailConfirmed: boolean;
-  /** Each store's colors and lettering, by slug, for "its own front". */
-  fronts: Record<string, StoreTheme>;
-  /** Three painted fronts for the "Open your own store" panel. */
-  openingSoonFronts: StoreTheme[];
   /** Who the page shows when a review state is opened without signing in. */
   sampleMe: Me;
   sampleStore: SessionStore;

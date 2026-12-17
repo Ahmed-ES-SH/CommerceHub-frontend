@@ -9,15 +9,17 @@ import AuthField from "@/app/components/auth/shared/AuthField";
 import PasswordField from "@/app/components/global/form/PasswordField";
 import PillButton from "@/app/components/global/PillButton";
 import ChoiceCards from "@/app/components/global/form/ChoiceCards";
+import { loginLink } from "@/app/helpers/global/authLink";
 import { useLocale } from "@/app/hooks/global/useLocale";
 import type { RegisterFormState } from "@/app/hooks/global/useRegisterForm";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
-import { routes } from "@/app/lib/global/routes";
 
 type RegisterFormProps = {
   form: RegisterFormState;
   /** The id of the page heading, which labels the form. */
   labelledBy: string;
+  /** The return path from the address, kept through the sign-in links; loginLink() checks it. */
+  next?: string;
 };
 
 /** The translation key of each failure the sample helper can answer. */
@@ -31,7 +33,7 @@ const FAILURE_KEY = {
   person, and for a vendor the store behind it. Field errors sit under their
   fields; a failure of the whole attempt is one line above the button.
 */
-export default function RegisterForm({ form, labelledBy }: RegisterFormProps) {
+export default function RegisterForm({ form, labelledBy, next }: RegisterFormProps) {
   const locale = useLocale();
   const t = useTranslation("register");
   const fields = useTranslation("auth.fields");
@@ -44,7 +46,7 @@ export default function RegisterForm({ form, labelledBy }: RegisterFormProps) {
         <>
           {t.errors.emailTaken}{" "}
           <Link
-            href={routes.login(locale)}
+            href={loginLink(locale, next)}
             className="font-bold text-awning-cobalt underline underline-offset-4"
           >
             {t.signIn}
@@ -75,7 +77,7 @@ export default function RegisterForm({ form, labelledBy }: RegisterFormProps) {
         aria-labelledby={labelledBy}
         aria-busy={pending}
         onSubmit={form.submit}
-        className="grid gap-5"
+        className="grid gap-4"
       >
         <ChoiceCards
           id="register-account-type"
@@ -147,7 +149,7 @@ export default function RegisterForm({ form, labelledBy }: RegisterFormProps) {
 
       <p className="m-0 mt-6 border-t border-kerb-line pt-5 text-[0.95rem]">
         {t.haveAccount}{" "}
-        <Link href={routes.login(locale)} className="font-bold text-awning-cobalt underline underline-offset-4">
+        <Link href={loginLink(locale, next)} className="font-bold text-awning-cobalt underline underline-offset-4">
           {t.signIn}
         </Link>
       </p>

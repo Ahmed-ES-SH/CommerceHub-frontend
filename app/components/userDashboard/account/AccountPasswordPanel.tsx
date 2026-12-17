@@ -18,12 +18,25 @@ type AccountPasswordPanelProps = {
 };
 
 /*
-  "Password": the current one and the new one. A demo account sees both
-  fields disabled and no button, with the reason in words (build notes 17).
+  "Password": the current one and the new one. A demo account sees the
+  reason in words and no fields, so the locked panel stays short (build
+  notes 17).
 */
 export default function AccountPasswordPanel({ password, demo }: AccountPasswordPanelProps) {
   const t = useTranslation("account");
   const locale = useLocale();
+
+  if (demo) {
+    return (
+      <AccountPanel headingId="account-password-heading" tone="white">
+        <AccountPanelHeading id="account-password-heading" icon={KeyRound}>
+          {t.password.title}
+        </AccountPanelHeading>
+        <AccountDemoNotice />
+      </AccountPanel>
+    );
+  }
+
   const { form, busy, formError } = password;
   const { errors } = form.formState;
 
@@ -37,18 +50,16 @@ export default function AccountPasswordPanel({ password, demo }: AccountPassword
           id="account-current-password"
           label={t.password.current}
           autoComplete="current-password"
-          disabled={demo}
           error={errors.current_password?.message}
-          {...(demo ? {} : form.register("current_password"))}
+          {...form.register("current_password")}
         />
         <PasswordField
           id="account-new-password"
           label={t.password.next}
           autoComplete="new-password"
-          disabled={demo}
           hint={t.password.nextHint}
           error={errors.new_password?.message}
-          {...(demo ? {} : form.register("new_password"))}
+          {...form.register("new_password")}
         />
         <div role="alert" className={formError ? undefined : "sr-only"}>
           {formError && (
@@ -58,27 +69,23 @@ export default function AccountPasswordPanel({ password, demo }: AccountPassword
             </p>
           )}
         </div>
-        {demo ? (
-          <AccountDemoNotice />
-        ) : (
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-            <PillButton
-              type="submit"
-              variant="line"
-              className="min-h-12 px-7 max-sm:w-full"
-              disabled={busy}
-              aria-busy={busy || undefined}
-            >
-              {busy ? t.password.changing : t.password.change}
-            </PillButton>
-            <Link
-              href={routes.forgotPassword(locale)}
-              className="inline-flex min-h-11 items-center text-[0.92rem] font-bold text-awning-cobalt-deep underline underline-offset-4"
-            >
-              {t.password.forgot}
-            </Link>
-          </div>
-        )}
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+          <PillButton
+            type="submit"
+            variant="line"
+            className="min-h-12 px-7 max-sm:w-full"
+            disabled={busy}
+            aria-busy={busy || undefined}
+          >
+            {busy ? t.password.changing : t.password.change}
+          </PillButton>
+          <Link
+            href={routes.forgotPassword(locale)}
+            className="inline-flex min-h-11 items-center text-[0.92rem] font-bold text-awning-cobalt-deep underline underline-offset-4"
+          >
+            {t.password.forgot}
+          </Link>
+        </div>
       </form>
     </AccountPanel>
   );
