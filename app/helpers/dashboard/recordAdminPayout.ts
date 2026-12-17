@@ -1,4 +1,5 @@
 import { ledgerWithPayout } from "@/app/helpers/dashboard/adminPayoutBooks";
+import { adminStorePicture } from "@/app/helpers/dashboard/adminStorePicture";
 import { SAMPLE_ADMIN_NAME } from "@/app/lib/dashboard/adminConstants";
 import type { AdminPayoutDraft, AdminPayoutLedger, AdminPayoutRow } from "@/app/lib/dashboard/adminPayoutTypes";
 import type { ActionResult } from "@/app/lib/global/actionResult";
@@ -29,7 +30,7 @@ function availableCents(ledger: AdminPayoutLedger, storeId: string): number {
 }
 
 function payoutRow(draft: AdminPayoutDraft): AdminPayoutRow {
-  const { id, slug, name, initials, theme } = draft.balance.store;
+  const { id, slug, name } = draft.balance.store;
   const at = new Date().toISOString();
   return {
     id: `${id}-${at}`,
@@ -37,7 +38,7 @@ function payoutRow(draft: AdminPayoutDraft): AdminPayoutRow {
     reference: draft.reference,
     note: draft.note,
     created_at: at,
-    store: { id, slug, name, initials, theme },
+    store: { id, slug, name, ...adminStorePicture(draft.balance.store) },
     recorded_by: SAMPLE_ADMIN_NAME,
   };
 }

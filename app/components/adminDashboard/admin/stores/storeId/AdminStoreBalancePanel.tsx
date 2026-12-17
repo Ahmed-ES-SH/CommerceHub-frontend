@@ -1,8 +1,10 @@
-import { CircleAlert, Clock, Landmark, Mail, Package, ReceiptText, Wallet, type LucideIcon } from "lucide-react";
+import { CircleAlert } from "lucide-react";
+import Link from "next/link";
 import AdminStorePanel from "@/app/components/adminDashboard/admin/stores/storeId/AdminStorePanel";
 import Money from "@/app/components/global/Money";
 import PillLink from "@/app/components/global/PillLink";
 import { withScenario } from "@/app/helpers/dashboard/adminStoresView";
+import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { formatNumber } from "@/app/helpers/global/formatNumber";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import type { AdminStoreDetails } from "@/app/lib/dashboard/adminTypes";
@@ -26,73 +28,69 @@ export default function AdminStoreBalancePanel({
   const t = useTranslation("adminStores.details.balance");
   const { available_cents, pending_cents, paid_out_cents } = store.balance;
   const isNegative = available_cents < 0;
+  const ordersHref = withScenario(routes.admin.orders(locale, { store: store.slug }), scenario);
 
   return (
-    <AdminStorePanel
-      id="store-balance-title"
-      title={t.title}
-      className="@container border border-kerb-line bg-canvas-white lg:col-span-3"
-    >
-      <dl className="grid gap-3 @min-[30rem]:grid-cols-3">
-        <MoneyBox locale={locale} icon={isNegative ? CircleAlert : Wallet} label={t.available} cents={available_cents} />
-        <MoneyBox locale={locale} icon={Clock} label={t.pending} cents={pending_cents} />
-        <MoneyBox locale={locale} icon={Landmark} label={t.paidOut} cents={paid_out_cents} />
+    <AdminStorePanel id="store-balance-title" title={t.title} className="order-5 lg:order-none">
+      <dl className="grid grid-cols-3 divide-x divide-kerb-line rtl:divide-x-reverse">
+        <MoneyCell label={t.available} cents={available_cents} locale={locale} className="pe-3" />
+        <MoneyCell label={t.pending} cents={pending_cents} locale={locale} className="px-3" />
+        <MoneyCell label={t.paidOut} cents={paid_out_cents} locale={locale} className="ps-3" />
       </dl>
       {isNegative && (
-        <p className="flex items-start gap-2 text-[0.92rem] font-semibold text-error-brick">
+        <p className="flex items-start gap-2 text-[0.9rem] font-semibold text-error-brick">
           <CircleAlert className="mt-0.5 size-[18px] flex-none" aria-hidden="true" focusable="false" />
           {t.negative}
         </p>
       )}
-      <dl className="flex-1 divide-y divide-kerb-line">
-        <CountRow locale={locale} icon={Package} label={t.products} count={store.product_count} />
-        <CountRow locale={locale} icon={ReceiptText} label={t.orders} count={store.order_count} />
+      <dl className="grid auto-rows-fr divide-y divide-kerb-line border-t border-kerb-line">
+        <CountRow label={t.products} count={store.product_count} locale={locale} />
         <CountRow
+          label={t.orders}
+          count={store.order_count}
           locale={locale}
-          icon={Mail}
+          href={store.ever_approved ? ordersHref : undefined}
+          linkLabel={store.ever_approved ? formatMessage(t.ordersLink, { store: store.name }) : undefined}
+        />
+        <CountRow
           label={t.subscribers}
           hint={t.subscribersHint}
           count={store.subscriber_count}
+          locale={locale}
         />
       </dl>
-      <div className="flex flex-wrap items-center gap-2.5 border-t border-kerb-line pt-4">
-        {store.ever_approved ? (
-          <>
-            <PillLink href={withScenario(routes.admin.orders(locale, { store: store.slug }), scenario)} className="min-h-11">
-              {t.seeOrders}
-            </PillLink>
-            <PillLink href={withScenario(routes.admin.payouts(locale, { store: store.slug }), scenario)} className="min-h-11">
-              {t.seePayouts}
-            </PillLink>
-          </>
-        ) : (
-          <p className="text-[0.88rem] text-dusk-ink">{t.notOpenYet}</p>
-        )}
-      </div>
+      {store.ever_approved ? (
+        <PillLink
+          href={withScenario(routes.admin.payouts(locale, { store: store.slug }), scenario)}
+          variant="line"
+          className="min-h-11 self-start"
+        >
+          {t.seePayouts}
+        </PillLink>
+      ) : (
+        <p className="text-[0.88rem] text-dusk-ink">{t.notOpenYet}</p>
+      )}
     </AdminStorePanel>
   );
 }
 
-function MoneyBox({
-  locale,
-  icon: Icon,
+function MoneyCell({
   label,
   cents,
+  locale,
+  className,
 }: {
-  locale: Locale;
-  icon: LucideIcon;
   label: string;
   cents: number;
+  locale: Locale;
+  className: string;
 }) {
-  const tone = cents < 0 ? "text-error-brick" : "text-night-ink";
+  const negative = cents < 0;
 
   return (
-    <div className="flex min-w-0 flex-col gap-1.5 rounded-xl bg-pavement p-3">
-      <dt className="flex items-center gap-1.5 text-[0.84rem] font-semibold text-dusk-ink">
-        <Icon className={`size-[18px] flex-none ${cents < 0 ? tone : ""}`} aria-hidden="true" focusable="false" />
-        {label}
-      </dt>
-      <dd className={`tnum font-heading text-[1.15rem] leading-tight font-extrabold whitespace-nowrap ${tone}`}>
+    <div className={`flex min-w-0 flex-col gap-1 ${className}`}>
+      <dt className="text-[0.8rem] font-semibold text-dusk-ink">{label}</dt>
+      <dd className={`tnum text-base font-bold ${negative ? "text-error-brick" : "text-night-ink"}`}>
         <Money cents={cents} locale={locale} />
       </dd>
     </div>
@@ -100,28 +98,42 @@ function MoneyBox({
 }
 
 function CountRow({
-  locale,
-  icon: Icon,
   label,
   hint,
   count,
+  locale,
+  href,
+  linkLabel,
 }: {
-  locale: Locale;
-  icon: LucideIcon;
   label: string;
   hint?: string;
   count: number;
+  locale: Locale;
+  href?: string;
+  linkLabel?: string;
 }) {
+  const number = formatNumber(count, locale);
+
   return (
     <div className="flex items-center justify-between gap-4 py-3">
-      <dt className="flex min-w-0 items-start gap-3">
-        <Icon className="mt-0.5 size-[22px] flex-none" aria-hidden="true" focusable="false" />
-        <span>
-          <span className="block font-bold">{label}</span>
-          {hint && <span className="block text-[0.84rem] text-dusk-ink">{hint}</span>}
-        </span>
+      <dt>
+        <span className="block text-[0.9rem] font-semibold text-night-ink">{label}</span>
+        {hint && <span className="block text-[0.8rem] text-dusk-ink">{hint}</span>}
       </dt>
-      <dd className="tnum font-heading text-[1.6rem] leading-none font-extrabold">{formatNumber(count, locale)}</dd>
+      <dd className="tnum font-heading text-[1.4rem] leading-none font-extrabold text-night-ink">
+        {href ? (
+          <Link
+            href={href}
+            scroll={false}
+            aria-label={linkLabel}
+            className="relative inline-block text-awning-cobalt hover:underline after:absolute after:inset-x-0 after:top-1/2 after:h-11 after:-translate-y-1/2 after:content-['']"
+          >
+            {number}
+          </Link>
+        ) : (
+          number
+        )}
+      </dd>
     </div>
   );
 }

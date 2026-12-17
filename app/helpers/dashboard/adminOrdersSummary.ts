@@ -1,4 +1,5 @@
 import { demoSafeOrder } from "@/app/helpers/dashboard/adminOrderViews";
+import { adminStorePictureBySlug } from "@/app/helpers/dashboard/adminStorePictureBySlug";
 import { toAdminOrder } from "@/app/helpers/global/orderViews";
 import { adminAlerts } from "@/app/lib/dashboard/mockData/adminAlerts";
 import { adminStoreRecords } from "@/app/lib/dashboard/mockData/adminStores";
@@ -23,8 +24,8 @@ function safeOrder(record: MockOrderRecord, scenario: AdminScenario): AdminOrder
   return scenario === "demo" ? demoSafeOrder(order) : order;
 }
 
-function storeTile({ slug, name, initials, theme }: AdminOrder["store"]): AdminOrderStoreTile {
-  return { slug, name, initials, theme };
+function storeTile({ slug, name }: AdminOrder["store"]): AdminOrderStoreTile {
+  return { slug, name, ...adminStorePictureBySlug(slug) };
 }
 
 function firstItem(order: AdminOrder): AdminOrderFirstItem {
@@ -41,21 +42,13 @@ export function orderRow(record: MockOrderRecord, scenario: AdminScenario): Admi
     payment_status: order.payment_status,
     fulfillment_status: order.fulfillment_status,
     placed_at: order.placed_at,
+    paid_at: order.paid_at,
     store: storeTile(order.store),
     customer_name: order.customer.name,
     total_cents: order.totals.grand_total_cents,
     item_count: order.items.reduce((sum, line) => sum + line.qty, 0),
     first_item: firstItem(order),
   };
-}
-
-/** Every store with an order, the one with the newest order first. */
-export function newestOrderStores(newestFirst: readonly MockOrderRecord[]): AdminOrderStoreTile[] {
-  const tiles = new Map<string, AdminOrderStoreTile>();
-  for (const { store } of newestFirst) {
-    if (!tiles.has(store.slug)) tiles.set(store.slug, storeTile(store));
-  }
-  return [...tiles.values()];
 }
 
 /** The choices of the Store filter, A to Z. A store that never opened has no orders to look for. */

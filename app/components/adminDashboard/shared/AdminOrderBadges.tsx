@@ -2,14 +2,19 @@
 
 import type { ReactNode } from "react";
 import StatusBadge from "@/app/components/global/StatusBadge";
+import { adminDeliveryNeedsAction } from "@/app/helpers/dashboard/adminOrderAttention";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
-import type { AdminOrder } from "@/app/lib/global/orderTypes";
+import type { AdminOrderRow } from "@/app/lib/dashboard/adminTypes";
+import type { AdminOrderProgress } from "@/app/lib/dashboard/adminOrderTypes";
 
 /* The three statuses of an order, each with its own small label and never merged into one. */
 export default function AdminOrderBadges({
   order,
 }: {
-  order: Pick<AdminOrder, "status" | "payment_status" | "fulfillment_status">;
+  order: Pick<
+    AdminOrderRow | AdminOrderProgress,
+    "status" | "payment_status" | "fulfillment_status" | "placed_at" | "paid_at"
+  >;
 }) {
   const labels = useTranslation("status");
 
@@ -22,7 +27,11 @@ export default function AdminOrderBadges({
         <StatusBadge kind="payment" status={order.payment_status} />
       </LabelledBadge>
       <LabelledBadge label={labels.deliveryLabel}>
-        <StatusBadge kind="delivery" status={order.fulfillment_status} />
+        <StatusBadge
+          kind="delivery"
+          status={order.fulfillment_status}
+          needsAction={adminDeliveryNeedsAction(order)}
+        />
       </LabelledBadge>
     </div>
   );

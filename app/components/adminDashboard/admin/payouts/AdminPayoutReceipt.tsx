@@ -1,4 +1,3 @@
-import type { ReactNode } from "react";
 import AdminStoreTile from "@/app/components/adminDashboard/shared/AdminStoreTile";
 import Money from "@/app/components/global/Money";
 import StatusBadge from "@/app/components/global/StatusBadge";
@@ -12,21 +11,17 @@ export default function AdminPayoutReceipt({
   locale,
   chosen,
   amount,
-  children,
 }: {
   locale: Locale;
   chosen: AdminPayoutBalance | null;
   /** The text of the amount field. */
   amount: string;
-  /** The button, the last thing in the receipt. */
-  children: ReactNode;
 }) {
   const t = useTranslation("payouts.receipt");
 
   return (
-    <div className="flex min-w-0 flex-col justify-between gap-5 rounded-xl bg-pavement p-5 text-night-ink max-sm:p-4">
-      {chosen ? <ReceiptLines locale={locale} chosen={chosen} amount={amount} /> : <p>{t.empty}</p>}
-      <div className="flex flex-col gap-3">{children}</div>
+    <div className="flex min-w-0 flex-col gap-3 border-t border-kerb-line pt-3 text-night-ink @[40rem]:mt-8 @[40rem]:border-s-2 @[40rem]:border-kerb-line @[40rem]:border-t-0 @[40rem]:ps-4 @[40rem]:pt-0">
+      {chosen ? <ReceiptLines locale={locale} chosen={chosen} amount={amount} /> : <p className="text-[0.88rem] text-dusk-ink">{t.empty}</p>}
     </div>
   );
 }
@@ -37,32 +32,32 @@ function ReceiptLines({ locale, chosen, amount }: { locale: Locale; chosen: Admi
   const preview = payoutPreview(amount, available);
 
   return (
-    <div className="flex flex-col gap-5">
-      <div className="flex items-center gap-4">
-        <AdminStoreTile store={store} className="size-16 text-[1.3rem] font-bold" />
-        <div className="flex min-w-0 flex-col items-start gap-1.5">
-          <p className="font-heading text-[1.2rem] leading-tight font-extrabold wrap-anywhere">
+    <div className="flex flex-col gap-3">
+      <div className="flex items-center gap-2">
+        <AdminStoreTile store={store} size={32} className="size-8 flex-none" />
+        <div className="flex min-w-0 flex-wrap items-center gap-1.5">
+          <p className="text-[0.9rem] leading-tight font-bold wrap-anywhere">
             <bdi>{store.name}</bdi>
           </p>
           {store.status === "suspended" && <StatusBadge kind="store" status="suspended" />}
         </div>
       </div>
-      <dl className="tnum flex flex-col gap-3">
-        <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+      <dl className="tnum flex flex-col gap-2 text-[0.88rem]">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
           <dt className="text-dusk-ink">{t.available}</dt>
-          <dd className="font-bold">
+          <dd className="font-semibold">
             <Money cents={available} locale={locale} />
           </dd>
         </div>
-        <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
           <dt className="text-dusk-ink">{t.payout}</dt>
-          <dd className="font-bold">
+          <dd className="font-semibold">
             {preview ? <Money cents={-preview.amount_cents} locale={locale} /> : <NoAmount label={t.noAmount} />}
           </dd>
         </div>
-        <div className="flex flex-wrap items-baseline justify-between gap-x-3 border-t-2 border-night-ink pt-3">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 border-t-2 border-night-ink pt-2">
           <dt className="font-bold">{t.left}</dt>
-          <dd className="font-heading text-[1.6rem] leading-none font-extrabold">
+          <dd className="text-[1.15rem] leading-none font-bold">
             {preview ? <Money cents={preview.left_cents} locale={locale} /> : <NoAmount label={t.noAmount} />}
           </dd>
         </div>

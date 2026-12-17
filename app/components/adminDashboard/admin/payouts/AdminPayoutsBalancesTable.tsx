@@ -7,8 +7,8 @@ import StatusBadge from "@/app/components/global/StatusBadge";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import { cn } from "@/app/lib/global/utils";
 
-const head = "px-3 py-2 text-start text-[0.88rem] font-semibold whitespace-nowrap text-dusk-ink";
-const money = "tnum px-3 py-2.5 text-end whitespace-nowrap";
+const head = "px-2 py-2.5 text-start text-[0.88rem] font-semibold whitespace-nowrap text-dusk-ink";
+const money = "tnum px-2 py-2 text-end whitespace-nowrap";
 
 export default function AdminPayoutsBalancesTable({
   locale,
@@ -20,17 +20,17 @@ export default function AdminPayoutsBalancesTable({
   const t = useTranslation("payouts.balances");
 
   return (
-    <div className="hidden @[56rem]:block">
+    <div className="hidden @[48rem]:block">
       <table className="w-full border-collapse text-start text-night-ink">
         <caption className="sr-only">{t.title}</caption>
         <thead>
-          <tr className="h-11 bg-pavement">
-            <th scope="col" className={cn(head, "rounded-s-lg ps-4")}>{t.store}</th>
+          <tr className="border-b border-kerb-line">
+            <th scope="col" className={cn(head, "ps-0")}>{t.store}</th>
             <th scope="col" className={cn(head, "text-end")}>{t.available}</th>
             <th scope="col" className={cn(head, "text-end")}>{t.pending}</th>
             <th scope="col" className={cn(head, "text-end")}>{t.paidOut}</th>
             <th scope="col" className={head}>{t.lastPayout}</th>
-            <th scope="col" className={cn(head, "rounded-e-lg pe-4 text-end")}>{t.action}</th>
+            <th scope="col" className={cn(head, "pe-0 text-end")}>{t.action}</th>
           </tr>
         </thead>
         <tbody className="divide-y divide-kerb-line">
@@ -38,14 +38,14 @@ export default function AdminPayoutsBalancesTable({
             const { store, available_cents: available } = balance;
             const isChosen = store.id === chosenStoreId;
             return (
-              <tr key={store.id} className={cn("h-[76px]", isChosen && "bg-pavement")}>
-                <td className="py-2.5 ps-4 pe-3">
-                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                    <AdminPayoutStoreLink locale={locale} store={store} scenario={scenario} />
+              <tr key={store.id} className={cn("h-[60px]", isChosen && "bg-pavement")}>
+                <td className="py-2 ps-0 pe-2">
+                  <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                    <AdminPayoutStoreLink locale={locale} store={store} scenario={scenario} size={32} />
                     {store.status === "suspended" && <StatusBadge kind="store" status="suspended" />}
                   </div>
                 </td>
-                <td className={cn(money, "font-heading text-[1.15rem] font-extrabold", available < 0 && "text-error-brick")}>
+                <td className={cn(money, "font-bold", available < 0 && "text-error-brick")}>
                   <Money cents={available} locale={locale} />
                 </td>
                 <td className={money}>
@@ -54,14 +54,14 @@ export default function AdminPayoutsBalancesTable({
                 <td className={money}>
                   <Money cents={balance.paid_out_cents} locale={locale} />
                 </td>
-                <td className="px-3 py-2.5 text-[0.92rem] whitespace-nowrap text-dusk-ink">
+                <td className="px-2 py-2 text-[0.9rem] whitespace-nowrap text-dusk-ink">
                   {balance.last_payout_at ? (
                     <LocalTime iso={balance.last_payout_at} locale={locale} kind="date" />
                   ) : (
                     t.noPayout
                   )}
                 </td>
-                <td className="py-2.5 ps-3 pe-4 text-end">
+                <td className="py-2 ps-2 pe-0 text-end">
                   <AdminPayoutAction locale={locale} balance={balance} isChosen={isChosen} onPick={onPick} />
                 </td>
               </tr>

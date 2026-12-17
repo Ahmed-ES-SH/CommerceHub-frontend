@@ -2,6 +2,7 @@ import { adminPageNumber, adminReadScenario } from "@/app/helpers/dashboard/admi
 import { firstValue } from "@/app/helpers/global/firstValue";
 import { pageOf } from "@/app/helpers/global/pageOf";
 import { adminPayoutRecords, adminStoreBalances } from "@/app/helpers/dashboard/adminFinance";
+import { adminStorePicture } from "@/app/helpers/dashboard/adminStorePicture";
 import { payoutBooks } from "@/app/helpers/dashboard/adminPayoutBooks";
 import { hiddenPerson, shouldHideAccount } from "@/app/helpers/dashboard/hidePeople";
 import { adminStoreRecords } from "@/app/lib/dashboard/mockData/adminStores";
@@ -11,8 +12,9 @@ import type { AdminAddress, AdminPayout, AdminScenario, AdminStoreRecord } from 
 
 const storeById = new Map(adminStoreRecords.map((store) => [store.id, store]));
 
-function payoutStore({ id, slug, name, initials, theme }: AdminStoreRecord): AdminPayoutStore {
-  return { id, slug, name, initials, theme };
+function payoutStore(record: AdminStoreRecord): AdminPayoutStore {
+  const { id, slug, name } = record;
+  return { id, slug, name, ...adminStorePicture(record) };
 }
 
 function payoutBalances(scenario: AdminScenario, payouts: AdminPayout[]): AdminPayoutBalance[] {

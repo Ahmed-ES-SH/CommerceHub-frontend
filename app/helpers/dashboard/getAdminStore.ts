@@ -1,5 +1,6 @@
 import { adminReadScenario } from "@/app/helpers/dashboard/adminIndex";
 import { adminStoreBalances } from "@/app/helpers/dashboard/adminFinance";
+import { adminStorePicture } from "@/app/helpers/dashboard/adminStorePicture";
 import { hiddenPerson, shouldHideAccount } from "@/app/helpers/dashboard/hidePeople";
 import { EMPTY_ADMIN_STORE_BALANCE } from "@/app/lib/dashboard/adminConstants";
 import { adminStoreRecords } from "@/app/lib/dashboard/mockData/adminStores";
@@ -50,8 +51,7 @@ function storeDetails(record: AdminStoreRecord, scenario: AdminScenario): AdminS
     initials: record.initials,
     status: record.status,
     description: record.description,
-    logo: record.logo,
-    theme: record.theme,
+    ...adminStorePicture(record),
     product_count: record.product_count,
     owner: record.owner,
     ever_approved: record.ever_approved,

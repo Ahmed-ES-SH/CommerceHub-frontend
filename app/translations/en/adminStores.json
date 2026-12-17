@@ -5,7 +5,6 @@
   "subtitle": "Every store on the street, and the ones waiting to open",
   "loading": "Loading stores…",
   "queue": {
-    "label": "Stores waiting for review",
     "title": "Waiting for review",
     "oldestFirst": "Oldest first",
     "seeAll": "See all {count}",
@@ -14,7 +13,6 @@
     "sent": "Sent",
     "sentAgain": "Sent again",
     "review": "Review store",
-    "openingSoon": "Opening soon",
     "emptyTitle": "No stores to review",
     "emptyText": "New stores appear here as soon as a seller sends one."
   },
@@ -22,7 +20,8 @@
     "title": "All stores"
   },
   "search": {
-    "label": "Search by store, web address or owner"
+    "label": "Search by store, web address or owner",
+    "placeholder": "Store, address or owner"
   },
   "filters": {
     "label": "Filter stores by status",
@@ -30,16 +29,15 @@
     "pending": "Waiting for review",
     "active": "Active",
     "suspended": "Suspended",
-    "rejected": "Rejected",
-    "menu": "Status",
-    "menuLabel": "Choose a status"
+    "rejected": "Rejected"
   },
   "table": {
     "caption": "All stores",
     "store": "Store",
     "owner": "Owner",
     "status": "Status",
-    "lastChange": "Last change"
+    "lastChange": "Last change",
+    "opensInNewTab": "opens in a new tab"
   },
   "change": {
     "approved": "Approved",
@@ -50,8 +48,8 @@
     "reactivated": "Reactivated"
   },
   "noResults": {
-    "text": "No stores match your search.",
-    "clear": "Clear search"
+    "clear": "Clear search",
+    "withTerm": "No stores match “{term}”."
   },
   "noStatus": {
     "text": "There are no stores with this status.",
@@ -61,11 +59,15 @@
     "title": "No stores yet",
     "text": "Stores appear here once a seller creates one."
   },
+  "count": {
+    "one": "{count} store",
+    "other": "{count} stores"
+  },
   "pagination": {
     "label": "Stores pages",
     "previous": "Previous",
     "next": "Next",
-    "status": "Showing {from} to {to} of {total}"
+    "page": "Page {page}"
   },
   "failed": {
     "title": "Stores didn’t load",
@@ -94,6 +96,7 @@
     },
     "front": {
       "title": "What shoppers will see",
+      "activeTitle": "What shoppers see",
       "openingSoon": "Opening soon",
       "unavailable": "Store unavailable"
     },
@@ -104,7 +107,6 @@
       "approveText": "the store opens right away and can sell.",
       "rejectLead": "Reject:",
       "rejectText": "{name} sees your reason, fixes it and sends it again.",
-      "activeTitle": "{store} is open",
       "activeText": "Shoppers can visit and buy.",
       "view": "View store",
       "suspendedTitle": "{store} is suspended",
@@ -120,12 +122,13 @@
     "says": {
       "now": "What the store says now",
       "details": "Store details",
-      "name": "Store name",
       "address": "Web address",
       "logo": "Logo",
       "logoAlt": "Logo of {store}",
-      "noLogo": "No logo yet. Shoppers see {initials}",
-      "owner": "Owner"
+      "noLogo": "No logo yet. Shoppers see the store's name and photo.",
+      "noLogoNoPhoto": "No logo yet. Shoppers see the store's name.",
+      "owner": "Owner",
+      "opensInNewTab": "opens in a new tab"
     },
     "history": {
       "title": "Status history",
@@ -150,8 +153,8 @@
       "subscribers": "Newsletter subscribers",
       "subscribersHint": "Only the number is shown here, never the emails",
       "notOpenYet": "Sales start when the store opens.",
-      "seeOrders": "See orders",
-      "seePayouts": "See payouts"
+      "seePayouts": "See payouts",
+      "ordersLink": "See orders from {store}"
     },
     "failed": {
       "title": "This store didn’t load",
@@ -203,6 +206,11 @@
         "busy": "Reactivating…",
         "done": "{store} is open again"
       }
+    },
+    "suspend": {
+      "title": "Suspend {store}",
+      "text": "The storefront closes. Unpaid orders expire; paid orders can still be delivered.",
+      "action": "Suspend store"
     }
   }
 }

@@ -24,7 +24,7 @@ export default function AdminOverviewSplit({
 }) {
   const t = getTranslations(locale, "adminOverview").split;
   const parts = [
-    { id: "commission", label: t.commission, cents: sales.commission_cents, note: t.commissionNote, color: "bg-canvas-white" },
+    { id: "commission", label: t.commission, cents: sales.commission_cents, note: t.commissionNote, color: "bg-awning-cobalt" },
     { id: "paidOut", label: t.paidOut, cents: sales.paid_out_cents, note: formatPlural(t.payouts, sales.payout_count, locale), color: "bg-ink-haze" },
     { id: "balances", label: t.balances, cents: sales.store_balance_cents, note: t.balancesNote, color: "bg-night-ink" },
   ];
@@ -33,48 +33,45 @@ export default function AdminOverviewSplit({
   return (
     <section
       aria-labelledby="overview-split-title"
-      className="flex flex-col gap-6 rounded-2xl border border-kerb-line bg-canvas-white p-6 text-night-ink max-sm:p-4"
+      className="flex min-w-0 flex-col gap-4 border-t-2 border-night-ink pt-4 text-night-ink"
     >
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <h2 id="overview-split-title" className="font-heading text-[1.45rem] leading-tight font-extrabold">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 id="overview-split-title" className="text-[1.15rem] leading-tight font-bold wrap-anywhere">
           {t.title}
         </h2>
-        <PillLink href={withScenario(routes.admin.payouts(locale), scenario)} className="min-h-11">
+        <PillLink href={withScenario(routes.admin.payouts(locale), scenario)} variant="line" className="min-h-11">
           {t.openPayouts}
         </PillLink>
       </div>
       {hasBar && (
-        <div aria-hidden="true" className="flex h-12 overflow-hidden rounded-xl border-2 border-night-ink">
+        <div aria-hidden="true" className="flex h-6 overflow-hidden rounded-md bg-pavement-deep">
           {parts
             .filter((part) => part.cents > 0)
             .map((part) => (
               <span
                 key={part.id}
                 style={{ flexGrow: part.cents }}
-                className={cn("min-w-2.5 basis-0 border-e-2 border-night-ink last:border-e-0", part.color)}
+                className={cn("min-w-2.5 basis-0 border-e-2 border-canvas-white last:border-e-0", part.color)}
               />
             ))}
         </div>
       )}
-      <dl className="grid grid-cols-1 max-md:divide-y max-md:divide-kerb-line md:grid-cols-3 md:gap-6">
+      <dl className="grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-6">
         {parts.map((part) => (
           <div
             key={part.id}
-            className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 max-md:py-3 max-md:first:pt-0 max-md:last:pb-0 md:flex md:flex-col md:items-start md:gap-1.5"
+            className="grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-3 gap-y-1 md:flex md:flex-col md:items-start md:gap-1"
           >
-            <dt className="flex items-center gap-2.5 text-[0.98rem] font-bold">
+            <dt className="flex min-w-0 items-center gap-2 text-[0.92rem] font-semibold">
               {hasBar && (
-                <span
-                  aria-hidden="true"
-                  className={cn("size-4 flex-none rounded-sm border-2 border-night-ink", part.color)}
-                />
+                <span aria-hidden="true" className={cn("size-3 flex-none rounded-sm", part.color)} />
               )}
               {part.label}
             </dt>
-            <dd className="tnum font-heading text-[1.3rem] leading-none font-extrabold md:text-[1.5rem] xl:text-[2.1rem]">
+            <dd className="tnum font-heading text-[1.35rem] leading-none font-extrabold">
               <Money cents={part.cents} locale={locale} />
             </dd>
-            <dd className="text-[0.88rem] text-dusk-ink">{part.note}</dd>
+            <dd className="col-span-2 text-sm text-dusk-ink md:col-span-1">{part.note}</dd>
           </div>
         ))}
       </dl>

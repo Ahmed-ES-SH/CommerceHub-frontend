@@ -1,6 +1,6 @@
 import { CircleAlert } from "lucide-react";
+import AdminPayoutAmountField from "@/app/components/adminDashboard/admin/payouts/AdminPayoutAmountField";
 import AdminPayoutReceipt from "@/app/components/adminDashboard/admin/payouts/AdminPayoutReceipt";
-import AdminPayoutsPanel from "@/app/components/adminDashboard/admin/payouts/AdminPayoutsPanel";
 import SelectField from "@/app/components/global/form/SelectField";
 import TextareaField from "@/app/components/global/form/TextareaField";
 import TextField from "@/app/components/global/form/TextField";
@@ -28,80 +28,114 @@ export default function AdminPayoutForm({ locale, payout }: { locale: Locale; pa
   const t = useTranslation("payouts");
   const { form, ledger, chosen } = payout;
   const { errors } = form.formState;
+  const amountError = errors.amount?.message;
   const isBlocked = chosen !== null && !canBePaid(chosen);
+  const canPayAll = chosen !== null && canBePaid(chosen);
+
+  function payAll() {
+    if (!chosen || !canBePaid(chosen)) return;
+    form.setValue("amount", (chosen.available_cents / 100).toFixed(2), {
+      shouldDirty: true,
+      shouldValidate: true,
+    });
+  }
 
   return (
-    <AdminPayoutsPanel id="payouts-form-title" title={t.form.title} className="xl:col-span-2">
-      <form noValidate onSubmit={payout.ask} className="grid gap-6 @[40rem]:grid-cols-2">
-        <div className="flex min-w-0 flex-col gap-4">
-          <SelectField
-            id="payout-store"
-            label={t.form.store}
-            error={errors.storeId?.message}
-            required
-            className={field}
-            {...form.register("storeId", { onChange: payout.recheckAmount })}
-          >
-            <option value="">{t.form.chooseStore}</option>
-            {ledger.balances.map(({ store }) => (
-              <option key={store.id} value={store.id}>
-                {isolate(store.name)}
-              </option>
-            ))}
-          </SelectField>
-          <TextField
-            id={AMOUNT_ID}
-            label={t.form.amount}
-            hint={chosen ? amountHint(t, chosen, locale) : undefined}
-            error={errors.amount?.message}
-            inputMode="decimal"
-            autoComplete="off"
-            dir="ltr"
-            required
-            disabled={isBlocked}
-            className={`tnum font-semibold ${field}`}
-            {...form.register("amount")}
-          />
-          <TextField
-            id="payout-reference"
-            label={t.form.reference}
-            error={errors.reference?.message}
-            autoComplete="off"
-            dir="ltr"
-            className={field}
-            {...form.register("reference")}
-          />
-          <TextareaField
-            id="payout-note"
-            label={t.form.note}
-            hint={chosen ? formatMessage(t.form.noteHint, { owner: isolate(chosen.owner_name) }) : undefined}
-            error={errors.note?.message}
-            dir="auto"
-            className={field}
-            {...form.register("note")}
-          />
-        </div>
-        <AdminPayoutReceipt locale={locale} chosen={chosen} amount={payout.amount}>
-          <div role="alert">
-            {payout.notSaved && (
-              <p className="flex items-start gap-2 text-[0.9rem] font-semibold text-error-brick">
-                <CircleAlert className="mt-0.5 size-4 flex-none" aria-hidden="true" focusable="false" />
-                {t.errors.notSaved}
-              </p>
-            )}
-          </div>
+    <section
+      aria-labelledby="payouts-form-title"
+      className="@container flex flex-col gap-4 border-t-2 border-night-ink pt-4"
+    >
+      <h2 id="payouts-form-title" className="text-[1.15rem] leading-tight font-bold text-night-ink">
+        {t.form.title}
+      </h2>
+      <form
+        noValidate
+        onSubmit={payout.ask}
+        className="grid grid-cols-1 items-start gap-x-4 gap-y-4 @[40rem]:grid-cols-3 @[68rem]:grid-cols-[minmax(0,1.05fr)_minmax(0,0.9fr)_minmax(0,1fr)_minmax(0,1.15fr)_minmax(0,1.05fr)_auto]"
+      >
+        <SelectField
+          id="payout-store"
+          label={t.form.store}
+          error={errors.storeId?.message}
+          required
+          className={field}
+          {...form.register("storeId", { onChange: payout.recheckAmount })}
+        >
+          <option value="">{t.form.chooseStore}</option>
+          {ledger.balances.map(({ store }) => (
+            <option key={store.id} value={store.id}>
+              {isolate(store.name)}
+            </option>
+          ))}
+        </SelectField>
+        <AdminPayoutAmountField
+          id={AMOUNT_ID}
+          label={t.form.amount}
+          hint={
+            chosen ? (
+              <span className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+                {!amountError && <span>{amountHint(t, chosen, locale)}</span>}
+                {canPayAll && (
+                  <button
+                    type="button"
+                    onClick={payAll}
+                    className="-my-2.5 inline-flex min-h-11 items-center rounded-md text-[0.85rem] font-semibold whitespace-nowrap text-awning-cobalt underline underline-offset-4 hover:text-night-ink focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-awning-cobalt"
+                  >
+                    {formatMessage(t.form.payAll, { amount: moneyText(chosen.available_cents, locale) })}
+                  </button>
+                )}
+              </span>
+            ) : undefined
+          }
+          error={chosen ? amountError : undefined}
+          inputMode="decimal"
+          autoComplete="off"
+          required
+          disabled={isBlocked}
+          className={`tnum font-semibold ${field}`}
+          {...form.register("amount")}
+        />
+        <TextField
+          id="payout-reference"
+          label={t.form.reference}
+          error={errors.reference?.message}
+          autoComplete="off"
+          dir="ltr"
+          className={field}
+          {...form.register("reference")}
+        />
+        <TextareaField
+          id="payout-note"
+          label={t.form.note}
+          hint={chosen ? formatMessage(t.form.noteHint, { owner: isolate(chosen.owner_name) }) : undefined}
+          error={errors.note?.message}
+          dir="auto"
+          rows={2}
+          className={`min-h-0 ${field}`}
+          {...form.register("note")}
+        />
+        <AdminPayoutReceipt locale={locale} chosen={chosen} amount={payout.amount} />
+        <div className="flex w-full flex-col gap-2 @[40rem]:mt-8 @[68rem]:w-44">
           <PillButton
             type="submit"
             variant="accent"
             disabled={isBlocked}
             aria-describedby={isBlocked ? `${AMOUNT_ID}-hint` : undefined}
-            className="w-full"
+            className="w-full whitespace-nowrap"
           >
             {t.form.record}
           </PillButton>
-        </AdminPayoutReceipt>
+          {payout.notSaved && (
+            <div role="alert">
+              <p className="flex items-start gap-2 text-[0.85rem] font-semibold text-error-brick">
+                <CircleAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" focusable="false" />
+                {t.errors.notSaved}
+              </p>
+            </div>
+          )}
+        </div>
       </form>
-    </AdminPayoutsPanel>
+    </section>
   );
 }
 

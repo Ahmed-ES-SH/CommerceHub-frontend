@@ -54,10 +54,7 @@ export default function AdminUsersOwners({
               key={owner.store.id}
               className="relative flex min-w-0 items-center gap-2.5 rounded-xl bg-canvas-white p-2.5 transition-colors duration-150 hover:bg-pavement/40 sm:gap-3 sm:p-3"
             >
-              <AdminStoreTile
-                store={owner.store}
-                className="size-10 font-heading text-[0.9rem] font-extrabold sm:size-12 sm:text-[1.05rem]"
-              />
+              <AdminStoreTile store={owner.store} size={48} className="size-10 sm:size-12" />
               <div className="min-w-0">
                 <Link
                   href={withScenario(routes.admin.store(locale, owner.store.id), scenario)}

@@ -51,11 +51,7 @@ const ICONS: Record<AdminOrderEventKey, LucideIcon> = {
 
 const FAILED_EVENTS: readonly AdminOrderEventKey[] = ["paymentFailed", "refundFailed"];
 
-/*
-  "What happened" (build notes 12), newest first. Each event has three
-  parts: what happened with who and when, what changed, and why. The shared
-  OrderTimeline has no room for the second part, so this page has its own.
-*/
+/* "What happened", newest first: what changed on the start side, why on the end side. */
 export default function AdminOrderTimeline({ locale, order }: { locale: Locale; order: AdminOrderProgress }) {
   const t = useTranslation("adminOrderDetails.timeline");
 
@@ -65,16 +61,21 @@ export default function AdminOrderTimeline({ locale, order }: { locale: Locale; 
         {adminOrderEvents(order).map((event) => (
           <li
             key={event.at}
-            className="grid grid-cols-1 items-start gap-4 py-5 first:pt-0 last:pb-0 lg:grid-cols-[4fr_3fr_5fr] lg:gap-6"
+            className="grid grid-cols-1 items-start gap-4 py-4 first:pt-0 last:pb-0 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] md:gap-6"
           >
-            <EventHeading locale={locale} order={order} event={event} />
-            <div className="flex min-w-0 flex-col gap-1">
-              <p className="text-[0.84rem] font-semibold text-dusk-ink">{t.changed}</p>
-              {event.changes.map((change) => (
-                <StatusChange key={`${change.axis}-${change.to}`} change={change} />
-              ))}
+            <div className="flex min-w-0 items-start gap-3">
+              <EventIcon event={event} />
+              <div className="flex min-w-0 flex-1 flex-col gap-2">
+                <EventHeading locale={locale} order={order} event={event} />
+                <div className="flex min-w-0 flex-col gap-1">
+                  <p className="text-[0.84rem] font-semibold text-dusk-ink">{t.changed}</p>
+                  {event.changes.map((change) => (
+                    <StatusChange key={`${change.axis}-${change.to}`} change={change} />
+                  ))}
+                </div>
+              </div>
             </div>
-            <div className="flex min-w-0 flex-col gap-1 rounded-xl bg-pavement p-4">
+            <div className="flex min-w-0 flex-col gap-1 border-s-2 border-kerb-line ps-3">
               <p className="text-[0.84rem] font-semibold text-dusk-ink">{t.why}</p>
               <EventReason locale={locale} order={order} event={event} />
             </div>
@@ -89,29 +90,33 @@ type ActorNames = { admin: string; system: string; stripe: string };
 
 type EventProps = { locale: Locale; order: AdminOrderProgress; event: AdminOrderEvent };
 
-function EventHeading({ locale, order, event }: EventProps) {
-  const t = useTranslation("adminOrderDetails.timeline");
+function EventIcon({ event }: { event: AdminOrderEvent }) {
   const Icon = ICONS[event.key];
 
   return (
-    <div className="flex min-w-0 items-start gap-4">
-      <span
-        aria-hidden="true"
-        className={cn(
-          "grid size-12 flex-none place-items-center rounded-full",
-          FAILED_EVENTS.includes(event.key) ? "bg-error-brick text-canvas-white" : "bg-pavement text-night-ink",
-        )}
-      >
-        <Icon className="size-5" focusable="false" />
-      </span>
-      <div className="flex min-w-0 flex-col gap-0.5">
-        <h3 className="text-[1.05rem] font-bold">{t.events[event.key].title}</h3>
-        <p className="text-[0.9rem] text-dusk-ink">
-          <bdi>{actorName(event.actor, order, t.actors)}</bdi>
-          {" · "}
-          <LocalTime iso={event.at} locale={locale} kind="dateTime" />
-        </p>
-      </div>
+    <span
+      aria-hidden="true"
+      className={cn(
+        "grid size-9 flex-none place-items-center rounded-full",
+        FAILED_EVENTS.includes(event.key) ? "bg-error-brick text-canvas-white" : "bg-pavement text-night-ink",
+      )}
+    >
+      <Icon className="size-4" focusable="false" />
+    </span>
+  );
+}
+
+function EventHeading({ locale, order, event }: EventProps) {
+  const t = useTranslation("adminOrderDetails.timeline");
+
+  return (
+    <div className="flex min-w-0 flex-col gap-0.5">
+      <h3 className="text-[1rem] font-bold">{t.events[event.key].title}</h3>
+      <p className="text-[0.9rem] text-dusk-ink">
+        <bdi>{actorName(event.actor, order, t.actors)}</bdi>
+        {" · "}
+        <LocalTime iso={event.at} locale={locale} kind="dateTime" />
+      </p>
     </div>
   );
 }

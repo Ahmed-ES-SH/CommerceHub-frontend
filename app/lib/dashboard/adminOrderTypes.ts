@@ -13,6 +13,7 @@ export type AdminOrderProgress = Pick<
   | "payment_status"
   | "fulfillment_status"
   | "placed_at"
+  | "paid_at"
   | "coupon_code"
   | "platform_fee_cents"
   | "vendor_share_cents"

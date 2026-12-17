@@ -26,9 +26,7 @@ export default function AdminOrderReceipt({ locale, order }: { locale: Locale; o
         </ReceiptLine>
         {order.coupon_code && totals.discount_cents > 0 && (
           <ReceiptLine label={richMessage(t.discount, { code: <bdi dir="ltr">{order.coupon_code}</bdi> })}>
-            <bdi dir="ltr">
-              −<Money cents={totals.discount_cents} locale={locale} />
-            </bdi>
+            <Money cents={-totals.discount_cents} locale={locale} />
           </ReceiptLine>
         )}
         <ReceiptLine label={t.shipping}>
@@ -39,7 +37,7 @@ export default function AdminOrderReceipt({ locale, order }: { locale: Locale; o
         </ReceiptLine>
         <div className="flex items-baseline justify-between gap-4 border-t-2 border-night-ink pt-3">
           <dt className="text-[1.05rem] font-bold">{t.total}</dt>
-          <dd className="tnum font-heading text-[2rem] leading-none font-extrabold">
+          <dd className="tnum font-heading text-[1.8rem] leading-none font-extrabold">
             <Money cents={totals.grand_total_cents} locale={locale} />
           </dd>
         </div>
@@ -68,7 +66,7 @@ export default function AdminOrderReceipt({ locale, order }: { locale: Locale; o
 
 function ReceiptLine({ label, children }: { label: ReactNode; children: ReactNode }) {
   return (
-    <div className="flex items-center justify-between gap-4 text-[0.98rem]">
+    <div className="flex items-center justify-between gap-4 text-[0.96rem]">
       <dt className="text-dusk-ink">{label}</dt>
       <dd className="tnum font-semibold">{children}</dd>
     </div>

@@ -18,8 +18,8 @@ export default function AdminPayoutsNone({
   const t = useTranslation("payouts.list");
 
   return (
-    <div className="flex flex-col items-start gap-4 rounded-xl border-2 border-dashed border-kerb-line p-9 max-sm:p-6">
-      <p className="text-[1.25rem] font-bold text-night-ink">
+    <div className="flex flex-col items-start gap-4 py-8">
+      <p className="text-[1.15rem] leading-tight font-bold text-night-ink">
         {filterStore ? richMessage(t.noneForStore, { store: <bdi>{filterStore.name}</bdi> }) : t.none}
       </p>
       {filterStore && (
@@ -27,7 +27,7 @@ export default function AdminPayoutsNone({
           href={payoutsHref(locale, null, scenario)}
           scroll={false}
           className="min-h-11"
-          onClick={() => document.getElementById(PAYOUTS_FILTER_ID)?.focus()}
+          onClick={() => document.querySelector<HTMLSelectElement>(`#${PAYOUTS_FILTER_ID} select`)?.focus()}
         >
           {t.showAll}
         </PillLink>

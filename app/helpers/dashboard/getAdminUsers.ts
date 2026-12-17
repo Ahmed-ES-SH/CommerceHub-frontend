@@ -5,6 +5,7 @@ import {
   type AdminUserListItem,
   type AdminUserStore,
 } from "@/app/helpers/dashboard/adminUsersView";
+import { adminStorePicture } from "@/app/helpers/dashboard/adminStorePicture";
 import { pageOf } from "@/app/helpers/global/pageOf";
 import { adminUsers } from "@/app/lib/dashboard/mockData/adminUsers";
 import { adminStoreRecords } from "@/app/lib/dashboard/mockData/adminStores";
@@ -34,8 +35,7 @@ function enrichStore(store: NonNullable<AdminUser["store"]>): AdminUserStore {
     id: store.id,
     slug: store.slug,
     name: store.name,
-    initials: record.initials,
-    theme: record.theme,
+    ...adminStorePicture(record),
   };
 }
 

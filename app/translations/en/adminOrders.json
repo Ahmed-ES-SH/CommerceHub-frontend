@@ -10,23 +10,17 @@
     "stillOwed": "{customer} is still owed this money",
     "open": "Open order"
   },
-  "allOrders": {
-    "title": "All orders",
-    "fromStores": {
-      "one": "from {count} store",
-      "other": "from {count} stores"
-    },
-    "pickStore": "Pick a store to see only its orders"
-  },
   "filters": {
     "label": "Filter orders",
     "button": "Filters",
+    "searchLabel": "Search orders",
+    "searchPlaceholder": "Order or customer",
     "store": "Store",
     "status": "Order status",
     "payment": "Payment",
     "delivery": "Delivery",
     "all": "All",
-    "noStore": "No store has this name."
+    "clear": "Clear filters"
   },
   "count": {
     "all": {
@@ -57,14 +51,18 @@
     "text": "Orders appear here as soon as a shopper buys from any store."
   },
   "noMatch": {
-    "text": "No orders match these filters.",
+    "text": "No orders match this search or these filters.",
     "clear": "Clear filters"
   },
   "pagination": {
     "label": "Orders pages",
     "previous": "Previous",
     "next": "Next",
-    "status": "Showing {from} to {to} of {total}"
+    "page": "Page {page}"
+  },
+  "statesHelp": {
+    "summary": "How order states work",
+    "body": "Order says whether the purchase stands: waiting for payment, confirmed, expired or cancelled. Payment says where the money is: unpaid, paid, or on its way back to the customer. Delivery says how far the store is with the package. The three move separately, so a cancelled order can still wait for its refund."
   },
   "failed": {
     "title": "Orders didn’t load.",

@@ -7,7 +7,10 @@ import { useTranslation } from "@/app/hooks/global/useTranslations";
 import type { AdminOrderProgress } from "@/app/lib/dashboard/adminOrderTypes";
 import type { Locale } from "@/app/lib/global/locales";
 
-/* The question before "Cancel and refund": who gets what back and what the store loses. */
+/*
+  The question before "Cancel and refund". The money-destroying button is
+  filled Error Brick.
+*/
 export default function AdminOrderCancelDialog({
   locale,
   order,

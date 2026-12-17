@@ -1,6 +1,6 @@
 import AdminPayoutsBalancesList from "@/app/components/adminDashboard/admin/payouts/AdminPayoutsBalancesList";
 import AdminPayoutsBalancesTable from "@/app/components/adminDashboard/admin/payouts/AdminPayoutsBalancesTable";
-import AdminPayoutsPanel from "@/app/components/adminDashboard/admin/payouts/AdminPayoutsPanel";
+import DashboardListFrame from "@/app/components/global/DashboardListFrame";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import type { AdminPayoutBalance } from "@/app/lib/dashboard/adminPayoutTypes";
 import type { Locale } from "@/app/lib/global/locales";
@@ -13,14 +13,19 @@ export type AdminPayoutsBalancesProps = {
   onPick: (storeId: string) => void;
 };
 
-/* Every store with at least one sale. The table and the blocks hold the same rows; the panel's width picks one. */
+/* Every store with at least one sale. The table and the rows hold the same data; the frame's width picks one. */
 export default function AdminPayoutsBalances(props: AdminPayoutsBalancesProps) {
   const t = useTranslation("payouts.balances");
 
   return (
-    <AdminPayoutsPanel id="payouts-balances-title" title={t.title}>
-      <AdminPayoutsBalancesTable {...props} />
-      <AdminPayoutsBalancesList {...props} />
-    </AdminPayoutsPanel>
+    <section aria-labelledby="payouts-balances-title" className="flex min-w-0 flex-col gap-3">
+      <h2 id="payouts-balances-title" className="text-[1.15rem] leading-tight font-bold text-night-ink">
+        {t.title}
+      </h2>
+      <DashboardListFrame className="@container">
+        <AdminPayoutsBalancesTable {...props} />
+        <AdminPayoutsBalancesList {...props} />
+      </DashboardListFrame>
+    </section>
   );
 }

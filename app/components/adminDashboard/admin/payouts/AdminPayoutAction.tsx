@@ -32,8 +32,8 @@ export default function AdminPayoutAction({
   if (available === 0) return <span className="text-[0.88rem] text-dusk-ink">{t.balances.nothingToPay}</span>;
   if (isChosen) return <span className="text-[0.88rem] font-semibold text-dusk-ink">{t.balances.inForm}</span>;
   return (
-    <PillButton className="min-h-11" onClick={() => onPick(store.id)}>
-      {t.form.record}
+    <PillButton variant="line" className="min-h-11 whitespace-nowrap" onClick={() => onPick(store.id)}>
+      {t.balances.useInForm}
       <span className="sr-only">
         {" "}
         (<bdi>{store.name}</bdi>)

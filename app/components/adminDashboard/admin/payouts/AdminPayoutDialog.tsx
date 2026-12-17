@@ -4,6 +4,7 @@ import { moneyText } from "@/app/helpers/dashboard/adminPayoutMessages";
 import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { isolate } from "@/app/helpers/global/isolate";
 import { possessive } from "@/app/helpers/global/possessive";
+import { richMessage } from "@/app/helpers/global/richMessage";
 import type { AdminPayoutFormState } from "@/app/hooks/dashboard/useAdminPayoutForm";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import type { AdminPayoutDraft } from "@/app/lib/dashboard/adminPayoutTypes";
@@ -21,6 +22,7 @@ export default function AdminPayoutDialog({
 }) {
   const t = useTranslation("payouts.dialog");
   const { store, available_cents } = draft.balance;
+  const reference = (draft.reference ?? "").trim();
 
   return (
     <ConfirmDialog
@@ -28,11 +30,29 @@ export default function AdminPayoutDialog({
       onOpenChange={(next) => {
         if (!next) question.close();
       }}
-      title={formatMessage(t.title, { amount: moneyText(draft.amount_cents, locale) })}
-      description={formatMessage(t.text, {
-        store: isolate(possessive(store.name, locale)),
-        left: moneyText(leftAfterPayout(available_cents, draft.amount_cents), locale),
+      title={formatMessage(t.title, {
+        amount: moneyText(draft.amount_cents, locale),
+        store: isolate(store.name),
       })}
+      description={
+        <>
+          {formatMessage(t.text, {
+            store: isolate(possessive(store.name, locale)),
+            left: moneyText(leftAfterPayout(available_cents, draft.amount_cents), locale),
+          })}
+          {reference && (
+            <span className="mt-2 block">
+              {richMessage(t.reference, {
+                reference: (
+                  <bdi dir="ltr" className="tnum wrap-anywhere">
+                    {reference}
+                  </bdi>
+                ),
+              })}
+            </span>
+          )}
+        </>
+      }
       confirmLabel={t.confirm}
       busyLabel={t.busy}
       cancelLabel={t.cancel}

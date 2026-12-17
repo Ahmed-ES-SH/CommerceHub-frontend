@@ -68,8 +68,10 @@ const adminRoutes = {
   /** `state` is open (the default) or resolved. */
   alerts: (locale: Locale, filters: { state?: string; page?: number } = {}) =>
     withQuery(`/${locale}/admin/alerts`, filters),
-  stores: (locale: Locale, filters: { status?: string; q?: string; page?: number } = {}) =>
-    withQuery(`/${locale}/admin/stores`, filters),
+  stores: (
+    locale: Locale,
+    filters: { status?: string; q?: string; sort?: string; page?: number } = {},
+  ) => withQuery(`/${locale}/admin/stores`, filters),
   store: (locale: Locale, storeId: string) => `/${locale}/admin/stores/${storeId}`,
   orders: (locale: Locale, filters: OrderFilters & { store?: string } = {}) =>
     withQuery(`/${locale}/admin/orders`, filters),

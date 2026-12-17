@@ -1,4 +1,3 @@
-import { Clock, Landmark, type LucideIcon } from "lucide-react";
 import Money from "@/app/components/global/Money";
 import { formatPlural } from "@/app/helpers/global/formatPlural";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
@@ -13,49 +12,32 @@ export default function AdminPayoutsTotals({ locale, totals }: { locale: Locale;
   return (
     <section
       aria-labelledby="payouts-ready-title"
-      className="flex min-w-0 flex-col justify-between gap-5 rounded-2xl bg-night-ink p-6 text-canvas-white max-sm:p-5"
+      className="grid grid-cols-3 divide-x divide-kerb-line overflow-hidden rounded-[14px] border border-kerb-line bg-canvas-white text-night-ink rtl:divide-x-reverse"
     >
-      <div className="flex flex-col gap-3">
-        <h2 id="payouts-ready-title" className="font-heading text-[1.25rem] leading-tight font-extrabold">
+      <div className="flex min-w-0 flex-col gap-1 px-4 py-3 max-sm:px-2.5 max-sm:py-2.5">
+        <h2 id="payouts-ready-title" className="text-[0.82rem] leading-snug font-semibold text-dusk-ink">
           {t.ready}
         </h2>
-        <p className="tnum font-heading text-[2.15rem] leading-none font-extrabold">
+        <p className="tnum text-[1.05rem] leading-tight font-bold">
           <Money cents={totals.ready_to_pay_out_cents} locale={locale} />
         </p>
-        <p className="text-[0.98rem] text-ink-light">
+        <p className="text-[0.75rem] leading-snug text-dusk-ink">
           {storeCount === 0 ? t.noStores : formatPlural(t.stores, storeCount, locale)}
         </p>
       </div>
-      <dl className="flex flex-col gap-4 border-t border-ink-rule pt-5">
-        <TotalRow locale={locale} icon={Clock} label={t.pending} cents={totals.pending_cents} />
-        <TotalRow locale={locale} icon={Landmark} label={t.paidOut} cents={totals.paid_out_cents} />
-      </dl>
+      <Metric label={t.pending} cents={totals.pending_cents} locale={locale} />
+      <Metric label={t.paidOut} cents={totals.paid_out_cents} locale={locale} />
     </section>
   );
 }
 
-function TotalRow({
-  locale,
-  icon: Icon,
-  label,
-  cents,
-}: {
-  locale: Locale;
-  icon: LucideIcon;
-  label: string;
-  cents: number;
-}) {
+function Metric({ label, cents, locale }: { label: string; cents: number; locale: Locale }) {
   return (
-    <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-      <dt className="flex items-center gap-2.5 text-[0.95rem] font-semibold text-ink-light">
-        <span aria-hidden="true" className="grid size-10 flex-none place-items-center rounded-full bg-ink-raised">
-          <Icon className="size-5" aria-hidden="true" focusable="false" />
-        </span>
-        {label}
-      </dt>
-      <dd className="tnum font-heading text-[1.35rem] font-extrabold">
+    <div className="flex min-w-0 flex-col gap-1 px-4 py-3 max-sm:px-2.5 max-sm:py-2.5">
+      <p className="text-[0.82rem] leading-snug font-semibold text-dusk-ink">{label}</p>
+      <p className="tnum text-[1.05rem] leading-tight font-bold">
         <Money cents={cents} locale={locale} />
-      </dd>
+      </p>
     </div>
   );
 }

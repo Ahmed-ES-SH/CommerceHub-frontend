@@ -5,6 +5,7 @@ import AdminOrderFailure from "@/app/components/adminDashboard/admin/orders/orde
 import AdminOrderReceipt from "@/app/components/adminDashboard/admin/orders/orderNumber/AdminOrderReceipt";
 import AdminOrderStorePanel from "@/app/components/adminDashboard/admin/orders/orderNumber/AdminOrderStorePanel";
 import AdminOrderTitle from "@/app/components/adminDashboard/admin/orders/orderNumber/AdminOrderTitle";
+import { adminStorePictureBySlug } from "@/app/helpers/dashboard/adminStorePictureBySlug";
 import { getAdminOrder, type AdminOrderAnswer } from "@/app/helpers/dashboard/getAdminOrder";
 import { getMockScenario } from "@/app/helpers/global/getMockScenario";
 import type { AdminAddress } from "@/app/lib/dashboard/adminTypes";
@@ -43,6 +44,7 @@ export default async function AdminOrderScreen({
   if (!answer) notFound();
 
   const { order, progress, alerts } = answer;
+  const scenario = getMockScenario(address);
   return (
     <AdminOrderDetails
       // Another order starts from the server's answer, not from what was done to the last one.
@@ -51,8 +53,14 @@ export default async function AdminOrderScreen({
       order={progress}
       alerts={alerts}
       now={SAMPLE_NOW}
-      customer={<AdminOrderCustomerPanel locale={locale} order={order} />}
-      store={<AdminOrderStorePanel locale={locale} store={order.store} scenario={getMockScenario(address)} />}
+      customer={<AdminOrderCustomerPanel locale={locale} order={order} scenario={scenario} />}
+      store={
+        <AdminOrderStorePanel
+          locale={locale}
+          store={{ ...order.store, ...adminStorePictureBySlug(order.store.slug) }}
+          scenario={scenario}
+        />
+      }
       receipt={<AdminOrderReceipt locale={locale} order={order} />}
     />
   );

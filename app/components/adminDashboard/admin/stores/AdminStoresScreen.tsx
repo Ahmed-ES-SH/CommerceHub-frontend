@@ -10,9 +10,9 @@ import type { Locale } from "@/app/lib/global/locales";
 export type AdminStoresSearchParams = Promise<Record<string, string | string[] | undefined>>;
 
 /*
-  The status, the search word and the page come from the address. The queue
-  and the list load apart, so one that fails or is slow never hides the
-  other, and the queue never follows the filters (build notes 11).
+  The status, the search word, the sort and the page come from the address.
+  The queue and the list load apart, so one that fails or is slow never hides
+  the other, and the queue never follows the filters.
 */
 export default async function AdminStoresScreen({
   locale,
@@ -31,7 +31,7 @@ export default async function AdminStoresScreen({
       <Suspense fallback={<AdminStoresLoading locale={locale} part="queue" />}>
         <AdminStoresQueue locale={locale} address={address} scenario={scenario} />
       </Suspense>
-      <Suspense key={`${firstValue(address.status)}|${q}|${firstValue(address.page)}|${scenario}`} fallback={<AdminStoresLoading locale={locale} part="list" />}>
+      <Suspense fallback={<AdminStoresLoading locale={locale} part="list" />}>
         <AdminStoresPanel locale={locale} address={address} scenario={scenario} q={q} />
       </Suspense>
     </>

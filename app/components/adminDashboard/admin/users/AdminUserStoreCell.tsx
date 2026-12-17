@@ -26,7 +26,7 @@ export default function AdminUserStoreCell({
       href={withScenario(routes.admin.store(locale, store.id), scenario)}
       className="group inline-flex min-h-11 items-center gap-2.5"
     >
-      <AdminStoreTile store={store} className="size-11 text-[0.86rem] font-bold" />
+      <AdminStoreTile store={store} size={44} className="size-11" />
       <span className="text-[0.95rem] font-semibold text-awning-cobalt group-hover:underline">
         <bdi>{store.name}</bdi>
       </span>
