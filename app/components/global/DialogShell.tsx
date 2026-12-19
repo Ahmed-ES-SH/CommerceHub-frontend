@@ -18,6 +18,8 @@ type BaseDialogShellProps = {
   cancelLabel: string;
   closeLabel: string;
   busy?: boolean;
+  /** Turns the primary action off, for a form whose choices don't allow it yet. */
+  primaryDisabled?: boolean;
   error?: ReactNode | null;
   variant?: DialogVariant;
   size?: DialogSize;
@@ -59,6 +61,7 @@ export default function DialogShell(props: DialogShellProps) {
     cancelLabel,
     closeLabel,
     busy = false,
+    primaryDisabled = false,
     error,
     variant = "default",
     size = "default",
@@ -110,7 +113,7 @@ export default function DialogShell(props: DialogShellProps) {
   }
 
   function handleConfirmClick() {
-    if (props.mode !== "confirm" || busy) return;
+    if (props.mode !== "confirm" || busy || primaryDisabled) return;
     props.onConfirm();
   }
 
@@ -139,7 +142,7 @@ export default function DialogShell(props: DialogShellProps) {
           <PillButton
             type={props.mode === "form" ? "submit" : "button"}
             variant="accent"
-            disabled={busy}
+            disabled={busy || primaryDisabled}
             onClick={props.mode === "confirm" ? handleConfirmClick : undefined}
             className={cn(
               variant === "destructive" &&

@@ -6,16 +6,14 @@ import { useTranslation } from "@/app/hooks/global/useTranslations";
 import type { AdminPayoutBalance } from "@/app/lib/dashboard/adminPayoutTypes";
 import type { Locale } from "@/app/lib/global/locales";
 
-/* Brings the store into the form, or says why it can't be paid. */
+/* Opens the payout popup with this store, or says why it can't be paid. */
 export default function AdminPayoutAction({
   locale,
   balance,
-  isChosen,
   onPick,
 }: {
   locale: Locale;
   balance: AdminPayoutBalance;
-  isChosen: boolean;
   onPick: (storeId: string) => void;
 }) {
   const t = useTranslation("payouts");
@@ -30,10 +28,9 @@ export default function AdminPayoutAction({
     );
   }
   if (available === 0) return <span className="text-[0.88rem] text-dusk-ink">{t.balances.nothingToPay}</span>;
-  if (isChosen) return <span className="text-[0.88rem] font-semibold text-dusk-ink">{t.balances.inForm}</span>;
   return (
     <PillButton variant="line" className="min-h-11 whitespace-nowrap" onClick={() => onPick(store.id)}>
-      {t.balances.useInForm}
+      {t.balances.record}
       <span className="sr-only">
         {" "}
         (<bdi>{store.name}</bdi>)

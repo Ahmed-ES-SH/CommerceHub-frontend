@@ -8,7 +8,7 @@ import StatusBadge from "@/app/components/global/StatusBadge";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import { cn } from "@/app/lib/global/utils";
 
-/* The stores as phone rows: the name, the three amounts in one row, then the last payout and the action. */
+/* The stores as phone rows: the name, the three amounts in one well, then the last payout and the action. */
 export default function AdminPayoutsBalancesList({
   locale,
   balances,
@@ -22,15 +22,24 @@ export default function AdminPayoutsBalancesList({
     <ul aria-labelledby="payouts-balances-title" className="divide-y divide-kerb-line text-night-ink @[48rem]:hidden">
       {balances.map((balance) => {
         const { store, available_cents: available } = balance;
+        const isChosen = store.id === chosenStoreId;
         return (
-          <li key={store.id} className="flex flex-col items-start gap-2.5 py-3.5">
+          <li
+            key={store.id}
+            className={cn("relative flex flex-col gap-3 p-4", isChosen && "bg-awning-mist/50")}
+          >
+            {isChosen && (
+              <span aria-hidden="true" className="absolute inset-y-0 start-0 w-1 bg-awning-cobalt" />
+            )}
             <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
               <AdminPayoutStoreLink locale={locale} store={store} scenario={scenario} />
               {store.status === "suspended" && <StatusBadge kind="store" status="suspended" />}
             </div>
-            <dl className="tnum grid w-full grid-cols-3 gap-x-2 gap-y-1">
+            <dl className="tnum grid grid-cols-3 gap-3 rounded-[14px] bg-pavement p-3">
               <Fact label={t.available} className={cn(available < 0 && "text-error-brick")}>
-                <Money cents={available} locale={locale} />
+                <span className="font-heading text-[1.05rem] leading-none font-extrabold [font-stretch:115%]">
+                  <Money cents={available} locale={locale} />
+                </span>
               </Fact>
               <Fact label={t.pending}>
                 <Money cents={balance.pending_cents} locale={locale} />
@@ -48,12 +57,7 @@ export default function AdminPayoutsBalancesList({
                   t.noPayout
                 )}
               </p>
-              <AdminPayoutAction
-                locale={locale}
-                balance={balance}
-                isChosen={store.id === chosenStoreId}
-                onPick={onPick}
-              />
+              <AdminPayoutAction locale={locale} balance={balance} onPick={onPick} />
             </div>
           </li>
         );
@@ -65,7 +69,7 @@ export default function AdminPayoutsBalancesList({
 function Fact({ label, children, className }: { label: string; children: ReactNode; className?: string }) {
   return (
     <div className="min-w-0">
-      <dt className="text-[0.78rem] leading-snug font-semibold text-dusk-ink">{label}</dt>
+      <dt className="text-[0.76rem] leading-snug font-semibold text-dusk-ink">{label}</dt>
       <dd className={cn("text-[0.92rem] leading-tight font-semibold whitespace-nowrap", className)}>{children}</dd>
     </div>
   );

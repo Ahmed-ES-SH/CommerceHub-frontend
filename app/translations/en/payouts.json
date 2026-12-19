@@ -73,8 +73,7 @@
     "lastPayout": "Last payout",
     "noPayout": "None yet",
     "action": "Action",
-    "inForm": "In the form above",
-    "useInForm": "Use in form",
+    "record": "Record payout",
     "nothingToPay": "Nothing to pay out",
     "owes": "Owes {amount}, can't be paid"
   },

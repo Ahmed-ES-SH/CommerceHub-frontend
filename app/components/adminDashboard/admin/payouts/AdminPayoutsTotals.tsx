@@ -1,3 +1,4 @@
+import { Banknote, Clock, type LucideIcon } from "lucide-react";
 import Money from "@/app/components/global/Money";
 import { formatPlural } from "@/app/helpers/global/formatPlural";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
@@ -12,32 +13,56 @@ export default function AdminPayoutsTotals({ locale, totals }: { locale: Locale;
   return (
     <section
       aria-labelledby="payouts-ready-title"
-      className="grid grid-cols-3 divide-x divide-kerb-line overflow-hidden rounded-[14px] border border-kerb-line bg-canvas-white text-night-ink rtl:divide-x-reverse"
+      className="grid gap-5 rounded-2xl bg-night-ink p-5 text-canvas-white sm:p-6 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] md:items-center"
     >
-      <div className="flex min-w-0 flex-col gap-1 px-4 py-3 max-sm:px-2.5 max-sm:py-2.5">
-        <h2 id="payouts-ready-title" className="text-[0.82rem] leading-snug font-semibold text-dusk-ink">
+      <div className="flex min-w-0 flex-col gap-1.5">
+        <h2
+          id="payouts-ready-title"
+          className="flex items-center gap-2.5 text-[0.88rem] leading-snug font-semibold text-ink-mist"
+        >
+          <span aria-hidden="true" className="h-0.5 w-2.5 flex-none bg-marigold" />
           {t.ready}
         </h2>
-        <p className="tnum text-[1.05rem] leading-tight font-bold">
+        <p className="tnum font-heading text-[clamp(2rem,6vw,2.75rem)] leading-none font-extrabold whitespace-nowrap [font-stretch:118%]">
           <Money cents={totals.ready_to_pay_out_cents} locale={locale} />
         </p>
-        <p className="text-[0.75rem] leading-snug text-dusk-ink">
+        <p className="text-[0.92rem] leading-snug text-ink-haze">
           {storeCount === 0 ? t.noStores : formatPlural(t.stores, storeCount, locale)}
         </p>
       </div>
-      <Metric label={t.pending} cents={totals.pending_cents} locale={locale} />
-      <Metric label={t.paidOut} cents={totals.paid_out_cents} locale={locale} />
+      <dl className="flex flex-col gap-4 border-t border-ink-rule pt-4 md:border-t-0 md:border-s md:ps-6 md:pt-0">
+        <Metric icon={Clock} label={t.pending} cents={totals.pending_cents} locale={locale} />
+        <Metric icon={Banknote} label={t.paidOut} cents={totals.paid_out_cents} locale={locale} />
+      </dl>
     </section>
   );
 }
 
-function Metric({ label, cents, locale }: { label: string; cents: number; locale: Locale }) {
+function Metric({
+  icon: Icon,
+  label,
+  cents,
+  locale,
+}: {
+  icon: LucideIcon;
+  label: string;
+  cents: number;
+  locale: Locale;
+}) {
   return (
-    <div className="flex min-w-0 flex-col gap-1 px-4 py-3 max-sm:px-2.5 max-sm:py-2.5">
-      <p className="text-[0.82rem] leading-snug font-semibold text-dusk-ink">{label}</p>
-      <p className="tnum text-[1.05rem] leading-tight font-bold">
+    <div className="flex flex-wrap items-center justify-between gap-3">
+      <dt className="flex min-w-0 items-center gap-2.5">
+        <span
+          aria-hidden="true"
+          className="inline-flex size-10 flex-none items-center justify-center rounded-full bg-ink-raised text-ink-light"
+        >
+          <Icon className="size-5" aria-hidden="true" focusable="false" />
+        </span>
+        <span className="text-[0.92rem] font-semibold text-ink-light">{label}</span>
+      </dt>
+      <dd className="tnum font-heading text-[1.3rem] leading-none font-extrabold whitespace-nowrap [font-stretch:115%]">
         <Money cents={cents} locale={locale} />
-      </p>
+      </dd>
     </div>
   );
 }
