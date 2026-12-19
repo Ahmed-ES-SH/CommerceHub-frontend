@@ -25,8 +25,8 @@ export async function generateMetadata({ params }: AdminUsersPageProps): Promise
 }
 
 /*
-  D9 Users (build notes 13): account counts, store owners, and searchable
-  read-only directory. Suspense stays unkeyed so searches keep focus.
+  D9 Users (build notes 13): a searchable, filterable and sortable read-only
+  directory with role pills and numbered pages. Suspense stays unkeyed so searches keep focus.
 */
 export default async function AdminUsersPage({ params, searchParams }: AdminUsersPageProps) {
   const { locale } = await params;

@@ -9,6 +9,8 @@ export type AdminFeaturedProduct = {
   name: string;
   description: string;
   price_from_cents: number;
+  stock: number;
+  category_name: string | null;
   /** True when the product has several prices; the page then says "from". */
   has_price_range: boolean;
   image: ImageResource | null;

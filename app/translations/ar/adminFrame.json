@@ -46,7 +46,6 @@
     "webhookText": "تعذّرت معالجة رسالة من Stripe بعد عدة محاولات.",
     "openOrder": "افتح الطلب",
     "noOrder": "لا يوجد طلب مرتبط",
-    "resolve": "حُلّ التنبيه",
     "resolvedBy": "حلّه {name} في {date}",
     "noNote": "بلا ملاحظة",
     "noOpenTitle": "لا شيء يحتاج إلى انتباهك",
@@ -84,10 +83,23 @@
     "since": "منذ {date}",
     "stillOwedMoney": "لم يصل هذا المبلغ إلى {customer} بعد",
     "refundNotDone": "تعذّر استرداد مبلغ الطلب {order}.",
-    "newestFirst": "الأحدث أولًا",
     "statusFilter": "حالة التنبيه",
     "pageStatus": "صفحة {page} من {pages}",
     "resolving": "جارٍ تحديد التنبيه كمحلول…",
-    "closeDialog": "إغلاق"
+    "closeDialog": "إغلاق",
+    "filterType": "نوع التنبيه",
+    "filterStore": "المتجر",
+    "all": "الكل",
+    "clearFilters": "مسح عوامل التصفية",
+    "typeOption": "{type} ({count})",
+    "orderOpen": "ما يحتاج إجراءً أولًا، ثم الأحدث",
+    "orderResolved": "الأحدث حلًّا أولًا",
+    "needsAction": "يحتاج إجراءً",
+    "forInfo": "للمعلومات",
+    "resolveNamed": "حدّده كمحلول: {type} في {order}",
+    "resolveNamedNoOrder": "حدّده كمحلول: {type}",
+    "seeAllResolved": "عرض كل المحلولة",
+    "noOtherOpen": "لا توجد تنبيهات مفتوحة أخرى.",
+    "noMatch": "لا توجد تنبيهات تطابق عوامل التصفية هذه."
   }
 }

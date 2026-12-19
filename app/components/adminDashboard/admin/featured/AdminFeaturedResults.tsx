@@ -31,8 +31,8 @@ export default function AdminFeaturedResults({
   }
 
   return (
-    <>
-      <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+    <div className="flex min-w-0 flex-col gap-3">
+      <ul className="flex flex-col divide-y divide-kerb-line border-y border-kerb-line">
         {results.slice(0, visible).map((product) => (
           <AdminFeaturedResult key={product.id} locale={locale} product={product} board={board} />
         ))}
@@ -42,6 +42,6 @@ export default function AdminFeaturedResults({
           {t.more}
         </PillButton>
       )}
-    </>
+    </div>
   );
 }

@@ -5,7 +5,7 @@ import type { AdminCategoryAction } from "@/app/lib/dashboard/adminCategoryTypes
 import type { AdminCategory } from "@/app/lib/dashboard/adminTypes";
 import { cn } from "@/app/lib/global/utils";
 
-/* Delete, hide or show, as quiet text buttons under the others. */
+/* Delete, hide or show, as quiet text buttons under the fields. */
 export default function AdminCategoryActionButtons({
   category,
   busy,

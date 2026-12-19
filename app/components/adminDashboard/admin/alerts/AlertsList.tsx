@@ -3,10 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import AlertRows from "@/app/components/adminDashboard/admin/alerts/AlertRows";
 import AlertsPager from "@/app/components/adminDashboard/admin/alerts/AlertsPager";
-import AlertsStatusFilters from "@/app/components/adminDashboard/admin/alerts/AlertsStatusFilters";
 import AlertsSummary from "@/app/components/adminDashboard/admin/alerts/AlertsSummary";
+import AlertsToolbar from "@/app/components/adminDashboard/admin/alerts/AlertsToolbar";
 import ResolvedAlertsPreview from "@/app/components/adminDashboard/admin/alerts/ResolvedAlertsPreview";
 import AdminAlertResolveDialog from "@/app/components/adminDashboard/shared/AdminAlertResolveDialog";
+import DashboardListFrame from "@/app/components/global/DashboardListFrame";
 import { adminAlertsView, type AdminAlertsData } from "@/app/helpers/dashboard/adminAlertsView";
 import { useResolveAdminAlert } from "@/app/hooks/dashboard/useResolveAdminAlert";
 import { useToast } from "@/app/hooks/global/useToast";
@@ -36,6 +37,17 @@ export default function AlertsList({ locale, scenario, currentPage, lastPage, ..
     showToast(t.resolvedToast, null);
   });
   const view = adminAlertsView(data, resolvedHere);
+  const filtered = Boolean(data.filters.type || data.filters.store);
+  const emptyMessage =
+    view.alerts.length > 0
+      ? null
+      : data.state === "resolved"
+        ? t.noResolved
+        : filtered
+          ? t.noMatch
+          : view.mostUrgent
+            ? t.noOtherOpen
+            : null;
 
   useEffect(() => {
     if (resolvedHere.length > 0) listRef.current?.focus();
@@ -48,28 +60,54 @@ export default function AlertsList({ locale, scenario, currentPage, lastPage, ..
           locale={locale}
           scenario={scenario}
           openCount={view.openCount}
-          counts={view.typeCounts}
-          mostUrgent={view.mostUrgent}
+          mostUrgent={filtered ? null : view.mostUrgent}
           onResolve={resolve.open}
         />
       )}
-      <div
-        ref={listRef}
-        tabIndex={-1}
-        className="flex flex-col gap-4 rounded-2xl border border-kerb-line bg-canvas-white p-6 outline-none max-sm:p-4"
+      <DashboardListFrame
+        toolbar={
+          <AlertsToolbar
+            locale={locale}
+            scenario={scenario}
+            openCount={view.openCount}
+            resolvedCount={view.resolvedCount}
+            filters={data.filters}
+            typeCounts={view.typeCounts}
+            storeOptions={data.storeOptions}
+          />
+        }
+        pagination={
+          view.alerts.length > 0 ? (
+            <AlertsPager
+              locale={locale}
+              scenario={scenario}
+              state={data.state}
+              type={data.filters.type}
+              store={data.filters.store}
+              currentPage={currentPage}
+              lastPage={lastPage}
+            />
+          ) : undefined
+        }
       >
-        <AlertsStatusFilters
+        <div ref={listRef} tabIndex={-1} className="outline-none">
+          <AlertRows
+            locale={locale}
+            scenario={scenario}
+            state={data.state}
+            alerts={view.alerts}
+            emptyMessage={emptyMessage}
+            onResolve={resolve.open}
+          />
+        </div>
+      </DashboardListFrame>
+      {data.state === "open" && (
+        <ResolvedAlertsPreview
+          alerts={view.resolvedLately}
           locale={locale}
           scenario={scenario}
-          state={data.state}
-          openCount={view.openCount}
-          resolvedCount={view.resolvedCount}
+          resolvedHereIds={view.resolvedHereIds}
         />
-        <AlertRows locale={locale} scenario={scenario} state={data.state} alerts={view.alerts} onResolve={resolve.open} />
-        <AlertsPager locale={locale} scenario={scenario} state={data.state} currentPage={currentPage} lastPage={lastPage} />
-      </div>
-      {data.state === "open" && (
-        <ResolvedAlertsPreview alerts={view.resolvedLately} locale={locale} resolvedHereIds={view.resolvedHereIds} />
       )}
       {resolve.alert && (
         <AdminAlertResolveDialog

@@ -3,7 +3,6 @@ import AdminFeaturedFailure from "@/app/components/adminDashboard/admin/featured
 import AdminFeaturedHeading from "@/app/components/adminDashboard/admin/featured/AdminFeaturedHeading";
 import { getAdminFeatured } from "@/app/helpers/dashboard/getAdminFeatured";
 import { firstValue } from "@/app/helpers/global/firstValue";
-import { getMockScenario } from "@/app/helpers/global/getMockScenario";
 import type { AdminFeaturedData } from "@/app/lib/dashboard/adminFeaturedTypes";
 import type { AdminAddress } from "@/app/lib/dashboard/adminTypes";
 import type { Locale } from "@/app/lib/global/locales";
@@ -21,7 +20,7 @@ export default async function AdminFeaturedScreen({
   const q = firstValue(address.q).trim();
   let data: AdminFeaturedData;
   try {
-    data = await getAdminFeatured({ ...address, q });
+    data = await getAdminFeatured({ ...address, q }, locale);
   } catch (error) {
     console.error(error);
     return (
@@ -31,10 +30,5 @@ export default async function AdminFeaturedScreen({
       </>
     );
   }
-  return (
-    <>
-      <AdminFeaturedHeading />
-      <AdminFeaturedBoard locale={locale} server={data} q={q} scenario={getMockScenario(address)} />
-    </>
-  );
+  return <AdminFeaturedBoard locale={locale} server={data} q={q} />;
 }

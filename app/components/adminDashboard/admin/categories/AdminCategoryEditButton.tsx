@@ -1,4 +1,4 @@
-import PillButton from "@/app/components/global/PillButton";
+import { Pencil } from "lucide-react";
 import { categoryName } from "@/app/helpers/dashboard/adminCategoryNames";
 import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { isolate } from "@/app/helpers/global/isolate";
@@ -21,15 +21,16 @@ export default function AdminCategoryEditButton({
   const t = useTranslation("categories.list");
 
   return (
-    <PillButton
+    <button
       id={ADMIN_CATEGORY_IDS.edit(category.id)}
-      variant="lineSmall"
+      type="button"
+      aria-haspopup="dialog"
       disabled={busy}
       onClick={() => onEdit(category)}
       aria-label={formatMessage(t.editNamed, { name: isolate(categoryName(category, locale)) })}
-      className="min-h-11 scroll-mt-40"
+      className="inline-flex size-10 scroll-mt-40 cursor-pointer items-center justify-center rounded-full text-night-ink transition-colors duration-150 hover:bg-pavement-deep disabled:pointer-events-none disabled:opacity-50 pointer-coarse:size-11"
     >
-      {t.edit}
-    </PillButton>
+      <Pencil className="size-[1.1rem]" aria-hidden="true" focusable="false" />
+    </button>
   );
 }

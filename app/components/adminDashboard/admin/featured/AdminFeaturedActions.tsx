@@ -1,5 +1,6 @@
 import { CircleAlert } from "lucide-react";
 import PillButton from "@/app/components/global/PillButton";
+import { featuredActionFailure } from "@/app/helpers/dashboard/adminFeaturedView";
 import type { AdminFeaturedState } from "@/app/hooks/dashboard/useAdminFeatured";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import type {
@@ -30,7 +31,7 @@ export default function AdminFeaturedActions({
   const { pending, failed, open, press } = board;
   const onDark = place === "next";
   const isHere = (other: AdminFeaturedPress | null) => other?.product.id === product.id && other.place === place;
-  const failedDecision = isHere(failed) && !open ? failed?.decision : undefined;
+  const showFailure = isHere(failed) && !open && failed?.place !== "search";
 
   return (
     <div className="flex flex-wrap items-center gap-2">
@@ -58,19 +59,17 @@ export default function AdminFeaturedActions({
           </PillButton>
         );
       })}
-      <div role="alert" className={failedDecision ? "basis-full" : "sr-only"}>
-        {failedDecision && (
-          <p
-            className={cn(
-              "flex items-start gap-2 text-[0.9rem] font-semibold",
-              onDark ? "text-canvas-white" : "text-error-brick",
-            )}
-          >
-            <CircleAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" focusable="false" />
-            <span>{t[failedDecision].failed}</span>
-          </p>
-        )}
-      </div>
+      {failed && showFailure && (
+        <p
+          className={cn(
+            "flex basis-full items-start gap-2 text-[0.9rem] font-semibold",
+            onDark ? "text-canvas-white" : "text-error-brick",
+          )}
+        >
+          <CircleAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" focusable="false" />
+          <span>{featuredActionFailure(t[failed.decision].failed, failed.product)}</span>
+        </p>
+      )}
     </div>
   );
 }

@@ -46,7 +46,6 @@
     "webhookText": "A message from Stripe couldn't be processed after several tries.",
     "openOrder": "Open order",
     "noOrder": "No order linked",
-    "resolve": "Resolve",
     "resolvedBy": "Resolved by {name} on {date}",
     "noNote": "No note",
     "noOpenTitle": "Nothing needs your attention",
@@ -80,10 +79,23 @@
     "since": "Since {date}",
     "stillOwedMoney": "{customer} is still owed this money",
     "refundNotDone": "The refund for order {order} didn't go through.",
-    "newestFirst": "Newest first",
     "statusFilter": "Alert status",
     "pageStatus": "Page {page} of {pages}",
     "resolving": "Marking as resolved…",
-    "closeDialog": "Close"
+    "closeDialog": "Close",
+    "filterType": "Alert type",
+    "filterStore": "Store",
+    "all": "All",
+    "clearFilters": "Clear filters",
+    "typeOption": "{type} ({count})",
+    "orderOpen": "Needs action first, then newest",
+    "orderResolved": "Newest resolved first",
+    "needsAction": "Needs action",
+    "forInfo": "For your information",
+    "resolveNamed": "Mark as resolved: {type} on {order}",
+    "resolveNamedNoOrder": "Mark as resolved: {type}",
+    "seeAllResolved": "See all resolved",
+    "noOtherOpen": "No other open alerts.",
+    "noMatch": "No alerts match these filters."
   }
 }

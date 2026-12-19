@@ -4,7 +4,7 @@ import { getTranslations } from "@/app/helpers/global/getTranslations";
 import type { Locale } from "@/app/lib/global/locales";
 
 const badgeClass =
-  "inline-flex h-8 items-center gap-1.5 rounded-full border-[1.5px] border-night-ink bg-canvas-white px-3 text-[0.84rem] font-semibold whitespace-nowrap text-night-ink";
+  "inline-flex h-7 items-center gap-1.5 rounded-full border-[1.5px] border-night-ink bg-canvas-white px-2.5 text-[0.8rem] font-semibold whitespace-nowrap text-night-ink";
 
 /* Everyone is a shopper; store owners add Seller and platform admins add Admin. */
 export default function AdminUserRoleBadges({

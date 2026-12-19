@@ -5,7 +5,7 @@ import { useTranslation } from "@/app/hooks/global/useTranslations";
 
 const block = "rounded-2xl bg-pavement-deep motion-safe:animate-pulse";
 
-/* The title and the shapes of the nominations, the featured products and the search. */
+/* The title and the shapes of the nominations and the featured products. */
 export default function AdminFeaturedLoading() {
   const t = useTranslation("featured");
 
@@ -13,12 +13,11 @@ export default function AdminFeaturedLoading() {
     <div className="flex flex-col gap-6" role="status" aria-busy="true">
       <span className="sr-only">{t.loading}</span>
       <AdminFeaturedHeading />
-      <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
-        <div className={`${block} h-96`} />
-        <div className={`${block} h-96`} />
+      <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-2">
+        <div className={`${block} h-80`} />
+        <div className={`${block} h-80`} />
       </div>
-      <div className={`${block} h-[40rem]`} />
-      <div className={`${block} h-40`} />
+      <div className={`${block} h-[34rem]`} />
     </div>
   );
 }

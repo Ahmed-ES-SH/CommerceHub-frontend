@@ -1,9 +1,9 @@
-import { CircleAlert } from "lucide-react";
 import AdminCategoryActionButtons from "@/app/components/adminDashboard/admin/categories/AdminCategoryActionButtons";
+import AdminCategoryPreview from "@/app/components/adminDashboard/admin/categories/AdminCategoryPreview";
 import AdminCategoryProblemText from "@/app/components/adminDashboard/admin/categories/AdminCategoryProblemText";
 import SelectField from "@/app/components/global/form/SelectField";
 import TextField from "@/app/components/global/form/TextField";
-import PillButton from "@/app/components/global/PillButton";
+import FormDialog from "@/app/components/global/FormDialog";
 import { categoryLanguages, categoryName, categoryNameField } from "@/app/helpers/dashboard/adminCategoryNames";
 import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { isolate } from "@/app/helpers/global/isolate";
@@ -15,8 +15,9 @@ import type { AdminCategory } from "@/app/lib/dashboard/adminTypes";
 import { localeDirection, type Locale } from "@/app/lib/global/locales";
 
 /*
-  "Add a category", and the same panel as "Edit Garden tools" (build notes
-  14). The page's own language comes first, as it does in the list.
+  "Add a category", and the same dialog as "Edit Garden tools" (build notes
+  14), beside what shoppers will see. The page's own language comes first, as
+  it does in the list.
 */
 export default function AdminCategoryForm({
   locale,
@@ -38,19 +39,23 @@ export default function AdminCategoryForm({
   }
 
   return (
-    <section
-      aria-labelledby={ADMIN_CATEGORY_IDS.formTitle}
-      className="flex min-w-0 flex-col gap-5 rounded-2xl border border-kerb-line bg-canvas-white p-6 max-sm:p-4 xl:col-span-2"
+    <FormDialog
+      open={panel.isOpen}
+      onOpenChange={(next) => {
+        if (!next) panel.requestClose();
+      }}
+      size="wide"
+      title={editedName ? formatMessage(t.form.editTitle, { name: editedName }) : t.form.addTitle}
+      submitLabel={edited ? t.form.save : t.form.add}
+      busyLabel={t.form.saving}
+      cancelLabel={t.form.cancel}
+      closeLabel={t.dialogs.close}
+      busy={busy}
+      error={panel.notSaved ? t.errors.notSaved : null}
+      onSubmit={panel.submit}
     >
-      <h2
-        id={ADMIN_CATEGORY_IDS.formTitle}
-        tabIndex={-1}
-        className="scroll-mt-40 font-heading text-[1.35rem] leading-tight font-extrabold wrap-anywhere text-night-ink [font-stretch:120%]"
-      >
-        {editedName ? formatMessage(t.form.editTitle, { name: editedName }) : t.form.addTitle}
-      </h2>
-      <form noValidate aria-busy={busy || undefined} onSubmit={panel.submit} className="grid gap-5">
-        <div className="grid items-start gap-4 sm:grid-cols-2">
+      <div className="grid gap-6 sm:grid-cols-2">
+        <div className="flex min-w-0 flex-col gap-4">
           {categoryLanguages(locale).map((language) => {
             const field = categoryNameField(language);
             return (
@@ -64,54 +69,42 @@ export default function AdminCategoryForm({
                 autoComplete="off"
                 required
                 readOnly={busy}
-                className="scroll-mt-40"
                 {...form.register(field)}
               />
             );
           })}
+          <SelectField
+            id="category-parent"
+            label={t.form.parent}
+            hint={
+              isLocked && editedName
+                ? formatMessage(t.form.parentLocked, { name: editedName })
+                : t.form.parentHint
+            }
+            error={errorOf("parent_id")}
+            {...form.register("parent_id", { onChange: panel.recheck })}
+            disabled={busy || isLocked}
+          >
+            <option value="">{t.form.noParent}</option>
+            {tree
+              .filter((main) => main.id !== edited?.id)
+              .map((main) => (
+                <option key={main.id} value={main.id}>
+                  {categoryName(main, locale)}
+                </option>
+              ))}
+          </SelectField>
         </div>
-        <SelectField
-          id="category-parent"
-          label={t.form.parent}
-          hint={
-            isLocked && editedName
-              ? formatMessage(t.form.parentLocked, { name: editedName })
-              : t.form.parentHint
-          }
-          error={errorOf("parent_id")}
-          className="scroll-mt-40"
-          {...form.register("parent_id", { onChange: panel.recheck })}
-          disabled={busy || isLocked}
-        >
-          <option value="">{t.form.noParent}</option>
-          {tree
-            .filter((main) => main.id !== edited?.id)
-            .map((main) => (
-              <option key={main.id} value={main.id}>
-                {categoryName(main, locale)}
-              </option>
-            ))}
-        </SelectField>
-        <div>
-          <div role="alert">
-            {panel.notSaved && (
-              <p className="mb-4 flex items-start gap-2 text-[0.9rem] font-semibold text-error-brick">
-                <CircleAlert className="mt-0.5 size-4 flex-none" aria-hidden="true" focusable="false" />
-                {t.errors.notSaved}
-              </p>
-            )}
-          </div>
-          <div className="flex flex-wrap items-center gap-3">
-            <PillButton id={ADMIN_CATEGORY_IDS.save} type="submit" variant="accent" disabled={busy}>
-              {busy ? t.form.saving : edited ? t.form.save : t.form.add}
-            </PillButton>
-            <PillButton variant="line" disabled={busy} onClick={panel.cancel} className="min-h-11">
-              {edited ? t.form.cancel : t.form.clear}
-            </PillButton>
-          </div>
+        <AdminCategoryPreview locale={locale} panel={panel} />
+      </div>
+      {edited && (
+        <div className="flex flex-col gap-1">
+          <AdminCategoryActionButtons category={edited} busy={busy} onAction={onAction} />
+          <p role="status" className="text-[0.95rem] font-semibold text-night-ink">
+            {panel.notice && t.messages[panel.notice]}
+          </p>
         </div>
-      </form>
-      {edited && <AdminCategoryActionButtons category={edited} busy={busy} onAction={onAction} />}
-    </section>
+      )}
+    </FormDialog>
   );
 }

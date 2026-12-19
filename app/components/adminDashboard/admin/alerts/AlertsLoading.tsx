@@ -12,7 +12,7 @@ export default function AlertsLoading({ locale, part }: { locale: Locale; part: 
     <div className="flex flex-col gap-6" role="status" aria-busy="true">
       <span className="sr-only">{t.loading}</span>
       {part === "all" && <AlertsHeading locale={locale} />}
-      <div className={`${block} h-56`} />
+      <div className={`${block} h-32`} />
       <div className={`${block} h-96`} />
     </div>
   );
