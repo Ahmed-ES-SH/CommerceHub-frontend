@@ -4,9 +4,19 @@ import { pickMessages } from "@/app/helpers/global/pickMessages";
 import { hasLocale } from "@/app/lib/global/locales";
 
 // The texts that client components on public pages read. The error pages
-// read "errorPages": their client components need it, and the error
-// boundary has no page of its own to hand the texts over.
-const namespaces = ["common", "home", "search", "storefront", "street", "errorPages"] as const;
+// read "errorPages" and "street".
+const namespaces = [
+  "home",
+  "search",
+  "storefront",
+  "product",
+  "cart",
+  "checkout",
+  "paymentResult",
+  "unsubscribe",
+  "street",
+  "errorPages",
+] as const;
 
 // Public website pages: platform header and footer, the guest cart and the toast.
 export default async function WebsiteLayout({ children, params }: LayoutProps<"/[locale]">) {

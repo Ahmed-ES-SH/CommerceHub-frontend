@@ -14,7 +14,18 @@ import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { pickMessages } from "@/app/helpers/global/pickMessages";
 import { hasLocale, type Locale } from "@/app/lib/global/locales";
 
-const namespaces = ["common", "adminFrame"] as const;
+// The texts that client components in the frame and on the admin pages read.
+const namespaces = [
+  "adminFrame",
+  "adminOverview",
+  "adminStores",
+  "adminOrders",
+  "adminOrderDetails",
+  "payouts",
+  "users",
+  "categories",
+  "featured",
+] as const;
 
 async function loadAdminFrame(locale: Locale) {
   const t = getTranslations(locale, "adminFrame");

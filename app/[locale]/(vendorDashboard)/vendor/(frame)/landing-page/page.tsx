@@ -1,17 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import TranslationsProvider from "@/app/components/global/TranslationsProvider";
 import LandingPageLoading from "@/app/components/vendorDashboard/vendor/landing-page/LandingPageLoading";
 import LandingPageScreen, {
   type LandingPageSearchParams,
 } from "@/app/components/vendorDashboard/vendor/landing-page/LandingPageScreen";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
-import { pickMessages } from "@/app/helpers/global/pickMessages";
 import { hasLocale } from "@/app/lib/global/locales";
-
-// The texts of the builder, and "storefront" for the sections in its preview.
-const namespaces = ["landingPage", "storefront"] as const;
 
 type VendorLandingPageProps = {
   params: Promise<{ locale: string }>;
@@ -35,10 +30,8 @@ export default async function VendorLandingPage({ params, searchParams }: Vendor
   if (!hasLocale(locale)) notFound();
 
   return (
-    <TranslationsProvider messages={pickMessages(locale, namespaces)}>
-      <Suspense fallback={<LandingPageLoading locale={locale} />}>
-        <LandingPageScreen locale={locale} searchParams={searchParams} />
-      </Suspense>
-    </TranslationsProvider>
+    <Suspense fallback={<LandingPageLoading locale={locale} />}>
+      <LandingPageScreen locale={locale} searchParams={searchParams} />
+    </Suspense>
   );
 }

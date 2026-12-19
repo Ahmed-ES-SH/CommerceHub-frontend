@@ -59,7 +59,7 @@ function getNestedValue<T, P extends NestedKeys<T>>(
 // Hook
 // ==============================
 
-/** The texts this page may read. Needs <TranslationsProvider> (mounted by each layout). */
+/** The texts that client components may read: <TranslationsProvider> in the root and area layouts fills it. */
 export const TranslationsContext = createContext<Partial<Messages> | null>(null);
 
 // Client components: useTranslation("home.street") returns that subtree.

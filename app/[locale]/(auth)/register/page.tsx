@@ -2,11 +2,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import RegisterPanel from "@/app/components/auth/register/RegisterPanel";
 import AuthPageHead from "@/app/components/auth/shared/AuthPageHead";
-import TranslationsProvider from "@/app/components/global/TranslationsProvider";
 import { firstValue } from "@/app/helpers/global/firstValue";
 import { getMockScenario } from "@/app/helpers/global/getMockScenario";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
-import { pickMessages } from "@/app/helpers/global/pickMessages";
 import { defaultLocale, hasLocale } from "@/app/lib/global/locales";
 
 const HEADING_ID = "register-title";
@@ -40,15 +38,13 @@ export default async function RegisterPage({
   return (
     <main id="main" className="flex-1 pt-8 pb-section lg:pt-10">
       <div className="site-wrap">
-        <TranslationsProvider messages={pickMessages(locale, ["register"])}>
-          <RegisterPanel
-            labelledBy={HEADING_ID}
-            heading={<AuthPageHead id={HEADING_ID} title={t.title} />}
-            initialType={firstValue(query.type) === "vendor" ? "vendor" : "shopper"}
-            scenario={getMockScenario(query)}
-            next={firstValue(query.next)}
-          />
-        </TranslationsProvider>
+        <RegisterPanel
+          labelledBy={HEADING_ID}
+          heading={<AuthPageHead id={HEADING_ID} title={t.title} />}
+          initialType={firstValue(query.type) === "vendor" ? "vendor" : "shopper"}
+          scenario={getMockScenario(query)}
+          next={firstValue(query.next)}
+        />
       </div>
     </main>
   );

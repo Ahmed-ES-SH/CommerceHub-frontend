@@ -5,13 +5,8 @@ import AdminStoreLoading from "@/app/components/adminDashboard/admin/stores/stor
 import AdminStoreScreen, {
   type AdminStoreSearchParams,
 } from "@/app/components/adminDashboard/admin/stores/storeId/AdminStoreScreen";
-import TranslationsProvider from "@/app/components/global/TranslationsProvider";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
-import { pickMessages } from "@/app/helpers/global/pickMessages";
 import { hasLocale } from "@/app/lib/global/locales";
-
-// The texts that the client parts of the page read; the status badge reads "status".
-const namespaces = ["adminStores", "status"] as const;
 
 type AdminStorePageProps = {
   params: Promise<{ locale: string; storeId: string }>;
@@ -37,11 +32,9 @@ export default function AdminStorePage({ params, searchParams }: AdminStorePageP
       {params.then(({ locale, storeId }) => {
         if (!hasLocale(locale)) notFound();
         return (
-          <TranslationsProvider messages={pickMessages(locale, namespaces)}>
-            <Suspense fallback={<AdminStoreLoading locale={locale} />}>
-              <AdminStoreScreen locale={locale} storeId={storeId} searchParams={searchParams} />
-            </Suspense>
-          </TranslationsProvider>
+          <Suspense fallback={<AdminStoreLoading locale={locale} />}>
+            <AdminStoreScreen locale={locale} storeId={storeId} searchParams={searchParams} />
+          </Suspense>
         );
       })}
     </Suspense>

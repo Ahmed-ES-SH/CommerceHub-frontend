@@ -2,9 +2,14 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import "../globals.css";
 import LocaleProvider from "@/app/components/global/LocaleProvider";
+import TranslationsProvider from "@/app/components/global/TranslationsProvider";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
+import { pickMessages } from "@/app/helpers/global/pickMessages";
 import { fontVariables } from "@/app/lib/global/fonts";
 import { defaultLocale, hasLocale, localeDirection, locales } from "@/app/lib/global/locales";
+
+// The texts that the areas share. Each area's layout adds its own.
+const namespaces = ["common", "status"] as const;
 
 export async function generateMetadata({
   params,
@@ -33,7 +38,9 @@ export default async function RootLayout({
       className={`${fontVariables} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
-        <LocaleProvider locale={locale}>{children}</LocaleProvider>
+        <LocaleProvider locale={locale}>
+          <TranslationsProvider messages={pickMessages(locale, namespaces)}>{children}</TranslationsProvider>
+        </LocaleProvider>
       </body>
     </html>
   );

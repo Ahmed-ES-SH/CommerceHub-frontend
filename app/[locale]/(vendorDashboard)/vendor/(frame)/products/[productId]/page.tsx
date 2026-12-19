@@ -1,15 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import TranslationsProvider from "@/app/components/global/TranslationsProvider";
 import ProductFormLoading from "@/app/components/vendorDashboard/vendor/products/productId/ProductFormLoading";
 import ProductFormScreen from "@/app/components/vendorDashboard/vendor/products/productId/ProductFormScreen";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
-import { pickMessages } from "@/app/helpers/global/pickMessages";
 import { hasLocale } from "@/app/lib/global/locales";
-
-// The texts that the client parts of the page read.
-const namespaces = ["productForm", "stockAdjust", "common"] as const;
 
 type EditProductPageProps = {
   params: Promise<{ locale: string; productId: string }>;
@@ -35,11 +30,9 @@ export default function EditProductPage({ params, searchParams }: EditProductPag
       {params.then(({ locale, productId }) => {
         if (!hasLocale(locale)) notFound();
         return (
-          <TranslationsProvider messages={pickMessages(locale, namespaces)}>
-            <Suspense fallback={<ProductFormLoading locale={locale} />}>
-              <ProductFormScreen locale={locale} productId={productId} searchParams={searchParams} />
-            </Suspense>
-          </TranslationsProvider>
+          <Suspense fallback={<ProductFormLoading locale={locale} />}>
+            <ProductFormScreen locale={locale} productId={productId} searchParams={searchParams} />
+          </Suspense>
         );
       })}
     </Suspense>

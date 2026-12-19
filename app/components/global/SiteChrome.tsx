@@ -11,7 +11,7 @@ import type { Messages } from "@/app/lib/global/translations";
 
 type SiteChromeProps = {
   locale: Locale;
-  /** The namespaces the client components of this area read. */
+  /** The namespaces this area's client components read, besides those of the root layout. */
   messages: Partial<Messages>;
   children: ReactNode;
 };

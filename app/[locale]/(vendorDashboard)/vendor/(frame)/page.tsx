@@ -1,17 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import TranslationsProvider from "@/app/components/global/TranslationsProvider";
 import VendorOverviewLoading from "@/app/components/vendorDashboard/vendor/VendorOverviewLoading";
 import VendorOverviewScreen, {
   type VendorOverviewSearchParams,
 } from "@/app/components/vendorDashboard/vendor/VendorOverviewScreen";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
-import { pickMessages } from "@/app/helpers/global/pickMessages";
 import { hasLocale } from "@/app/lib/global/locales";
-
-// The texts that the client parts of the page read.
-const namespaces = ["vendorOverview", "status"] as const;
 
 type VendorOverviewPageProps = {
   params: Promise<{ locale: string }>;
@@ -40,10 +35,8 @@ export default async function VendorOverviewPage({
   if (!hasLocale(locale)) notFound();
 
   return (
-    <TranslationsProvider messages={pickMessages(locale, namespaces)}>
-      <Suspense fallback={<VendorOverviewLoading locale={locale} />}>
-        <VendorOverviewScreen locale={locale} searchParams={searchParams} />
-      </Suspense>
-    </TranslationsProvider>
+    <Suspense fallback={<VendorOverviewLoading locale={locale} />}>
+      <VendorOverviewScreen locale={locale} searchParams={searchParams} />
+    </Suspense>
   );
 }

@@ -6,14 +6,9 @@ import AdminOrderScreen, {
   type AdminOrderSearchParams,
 } from "@/app/components/adminDashboard/admin/orders/orderNumber/AdminOrderScreen";
 import AdminOrderTitle from "@/app/components/adminDashboard/admin/orders/orderNumber/AdminOrderTitle";
-import TranslationsProvider from "@/app/components/global/TranslationsProvider";
 import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
-import { pickMessages } from "@/app/helpers/global/pickMessages";
 import { hasLocale } from "@/app/lib/global/locales";
-
-// The texts that the client parts of the page read; the badges and the timeline read "status".
-const namespaces = ["adminOrderDetails", "status"] as const;
 
 type AdminOrderPageProps = {
   params: Promise<{ locale: string; orderNumber: string }>;
@@ -43,18 +38,16 @@ export default function AdminOrderPage({ params, searchParams }: AdminOrderPageP
       {params.then(({ locale, orderNumber }) => {
         if (!hasLocale(locale)) notFound();
         return (
-          <TranslationsProvider messages={pickMessages(locale, namespaces)}>
-            <Suspense
-              fallback={
-                <>
-                  <AdminOrderTitle locale={locale} orderNumber={orderNumber} />
-                  <AdminOrderLoading locale={locale} />
-                </>
-              }
-            >
-              <AdminOrderScreen locale={locale} orderNumber={orderNumber} searchParams={searchParams} />
-            </Suspense>
-          </TranslationsProvider>
+          <Suspense
+            fallback={
+              <>
+                <AdminOrderTitle locale={locale} orderNumber={orderNumber} />
+                <AdminOrderLoading locale={locale} />
+              </>
+            }
+          >
+            <AdminOrderScreen locale={locale} orderNumber={orderNumber} searchParams={searchParams} />
+          </Suspense>
         );
       })}
     </Suspense>
