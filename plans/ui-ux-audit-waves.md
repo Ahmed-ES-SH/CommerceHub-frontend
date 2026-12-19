@@ -409,5 +409,5 @@ Tell me if you want any of these. I'd plan them separately.
 | 7 | Done | Done | 2026-12-17, passed. Built by OpenCode, 7A after two rounds of notes and 7B after three, plus one shared code cleanup |
 | 8 | Done | Done | 2026-12-17, passed. Built by OpenCode, 8A and 8B after two rounds of notes each. Not tried in the browser: dragging a section and the leave dialog |
 | 9 | Done | Done | 2026-12-17, passed. Built by OpenCode (free limit reached once, same sessions resumed), 9A after two rounds of notes and 9B after three. Not tried in the browser: confirming a suspension or a rejection, and reactivating a store |
-| 10 | Done | Done | 2026-12-19, code review passed, **not tried in the browser yet** (the dev server answered 500). Started by OpenCode (free limit reached), finished by Claude Code on the owner's order |
-| 11 | Not started | Not started | |
+| 10 | Done | Done | 2026-12-19, passed. Code reviewed by Claude Code, pages checked by the owner. Started by OpenCode (free limit reached), finished by Claude Code on the owner's order |
+| 11 | Done | Done | 2026-12-19, closed by the owner without running the final check, to save time and tokens. No new scores were taken |
