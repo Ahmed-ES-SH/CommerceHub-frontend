@@ -13,8 +13,26 @@ import { getTranslations } from "@/app/helpers/global/getTranslations";
 import { pickMessages } from "@/app/helpers/global/pickMessages";
 import { hasLocale } from "@/app/lib/global/locales";
 
-// The texts that the client parts of the frame read.
-const namespaces = ["common", "vendorFrame"] as const;
+// The texts that client components in the frame and on the seller's pages read.
+// Store settings and Store theme use words of "createStore"; the previews show
+// the storefront's own sections, which read "storefront".
+const namespaces = [
+  "vendorFrame",
+  "vendorOverview",
+  "vendorProducts",
+  "productForm",
+  "stockAdjust",
+  "vendorOrders",
+  "vendorBalance",
+  "storeSettings",
+  "createStore",
+  "landingPage",
+  "storeTheme",
+  "storefront",
+  "coupons",
+  "couponForm",
+  "subscribers",
+] as const;
 
 /*
   The seller dashboard (build notes 04): the frame, the store's name in the

@@ -7,8 +7,7 @@ import type { FulfillmentStatus, OrderStatus, PaymentStatus } from "@/app/lib/gl
 
 /*
   The three statuses of an order side by side (build notes 4 and 7), each with
-  its own small label and never merged into one. Needs "status" in an
-  ancestor <TranslationsProvider>.
+  its own small label and never merged into one.
 */
 export default function VendorOrderBadges({
   order,

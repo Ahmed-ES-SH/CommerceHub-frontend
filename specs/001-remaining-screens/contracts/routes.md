@@ -3,7 +3,7 @@
 One row per screen. An agent creates exactly these and nothing else. Addresses are below `/[locale]`.
 
 - **Components** are in `app/components/<group>/<folder>/`. **Text** is the namespace in `app/translations/{en,ar}/`.
-- A page whose client components read its text file wraps its content in `<TranslationsProvider messages={pickMessages(locale, ["..."])}>` in its own `page.tsx`. Agents don't edit the layouts for this.
+- The texts that a page's client components read are listed in its area's layout (AGENTS.md, Hooks, helpers and lib). A page never mounts `<TranslationsProvider>` itself.
 - Keep in the address: `q`, `page`, and the filters in the last column.
 - Dashboard folders repeat `vendor/` or `admin/`, because the folder is the page's path inside its group (`AGENTS.md`).
 

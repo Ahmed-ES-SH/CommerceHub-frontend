@@ -1,17 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import TranslationsProvider from "@/app/components/global/TranslationsProvider";
 import VendorProductsLoading from "@/app/components/vendorDashboard/vendor/products/VendorProductsLoading";
 import VendorProductsScreen, {
   type VendorProductsSearchParams,
 } from "@/app/components/vendorDashboard/vendor/products/VendorProductsScreen";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
-import { pickMessages } from "@/app/helpers/global/pickMessages";
 import { hasLocale } from "@/app/lib/global/locales";
-
-// The texts that the client parts of the page read.
-const namespaces = ["vendorProducts", "stockAdjust", "common"] as const;
 
 type VendorProductsPageProps = {
   params: Promise<{ locale: string }>;
@@ -38,10 +33,8 @@ export default async function VendorProductsPage({
   if (!hasLocale(locale)) notFound();
 
   return (
-    <TranslationsProvider messages={pickMessages(locale, namespaces)}>
-      <Suspense fallback={<VendorProductsLoading locale={locale} />}>
-        <VendorProductsScreen locale={locale} searchParams={searchParams} />
-      </Suspense>
-    </TranslationsProvider>
+    <Suspense fallback={<VendorProductsLoading locale={locale} />}>
+      <VendorProductsScreen locale={locale} searchParams={searchParams} />
+    </Suspense>
   );
 }

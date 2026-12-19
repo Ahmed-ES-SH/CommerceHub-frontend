@@ -17,7 +17,7 @@ export default async function RootNotFound() {
   const data = await getHomeData();
 
   return (
-    <SiteChrome locale={locale} messages={pickMessages(locale, ["common", "errorPages", "street"])}>
+    <SiteChrome locale={locale} messages={pickMessages(locale, ["errorPages", "street"])}>
       <NotFoundAddressPage
         locale={locale}
         street={<ErrorStreet stores={data.stores} windows={data.windows} empty="empty" emptyLabel={t.notFound.emptyLabel} />}

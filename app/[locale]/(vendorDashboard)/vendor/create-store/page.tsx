@@ -7,9 +7,6 @@ import { getTranslations } from "@/app/helpers/global/getTranslations";
 import { pickMessages } from "@/app/helpers/global/pickMessages";
 import { defaultLocale, hasLocale } from "@/app/lib/global/locales";
 
-// The texts the client components of this page read.
-const namespaces = ["createStore", "common"] as const;
-
 /*
   The props are written out because the generated route types only know the
   routes of the last run; the page itself reads the locale from them.
@@ -35,7 +32,7 @@ export default async function CreateStorePage({ params }: CreateStorePageProps) 
   const pageData = createStorePageData();
 
   return (
-    <SiteChrome locale={locale} messages={pickMessages(locale, namespaces)}>
+    <SiteChrome locale={locale} messages={pickMessages(locale, ["createStore"])}>
       <CreateStoreScreen locale={locale} pageData={pageData} />
     </SiteChrome>
   );

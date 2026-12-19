@@ -5,13 +5,8 @@ import AdminOverviewLoading from "@/app/components/adminDashboard/admin/AdminOve
 import AdminOverviewScreen, {
   type AdminOverviewSearchParams,
 } from "@/app/components/adminDashboard/admin/AdminOverviewScreen";
-import TranslationsProvider from "@/app/components/global/TranslationsProvider";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
-import { pickMessages } from "@/app/helpers/global/pickMessages";
 import { hasLocale } from "@/app/lib/global/locales";
-
-// The texts that the client parts of the page read; the status badge reads "status".
-const namespaces = ["adminOverview", "status"] as const;
 
 type AdminOverviewPageProps = {
   params: Promise<{ locale: string }>;
@@ -35,10 +30,8 @@ export default async function AdminOverviewPage({ params, searchParams }: AdminO
   if (!hasLocale(locale)) notFound();
 
   return (
-    <TranslationsProvider messages={pickMessages(locale, namespaces)}>
-      <Suspense fallback={<AdminOverviewLoading locale={locale} />}>
-        <AdminOverviewScreen locale={locale} searchParams={searchParams} />
-      </Suspense>
-    </TranslationsProvider>
+    <Suspense fallback={<AdminOverviewLoading locale={locale} />}>
+      <AdminOverviewScreen locale={locale} searchParams={searchParams} />
+    </Suspense>
   );
 }

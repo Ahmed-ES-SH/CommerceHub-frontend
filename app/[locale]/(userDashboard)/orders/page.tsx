@@ -1,13 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import TranslationsProvider from "@/app/components/global/TranslationsProvider";
 import MyOrdersLoading from "@/app/components/userDashboard/orders/MyOrdersLoading";
 import MyOrdersScreen, {
   type MyOrdersSearchParams,
 } from "@/app/components/userDashboard/orders/MyOrdersScreen";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
-import { pickMessages } from "@/app/helpers/global/pickMessages";
 import { hasLocale } from "@/app/lib/global/locales";
 
 type MyOrdersPageProps = {
@@ -32,10 +30,8 @@ export default async function MyOrdersPage({ params, searchParams }: MyOrdersPag
   if (!hasLocale(locale)) notFound();
 
   return (
-    <TranslationsProvider messages={pickMessages(locale, ["myOrders", "status"])}>
-      <Suspense fallback={<MyOrdersLoading locale={locale} />}>
-        <MyOrdersScreen locale={locale} searchParams={searchParams} />
-      </Suspense>
-    </TranslationsProvider>
+    <Suspense fallback={<MyOrdersLoading locale={locale} />}>
+      <MyOrdersScreen locale={locale} searchParams={searchParams} />
+    </Suspense>
   );
 }
