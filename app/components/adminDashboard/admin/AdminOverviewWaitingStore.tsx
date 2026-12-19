@@ -1,5 +1,5 @@
 import Link from "next/link";
-import AdminOverviewSmallFront from "@/app/components/adminDashboard/admin/AdminOverviewSmallFront";
+import AdminStoreTile from "@/app/components/adminDashboard/shared/AdminStoreTile";
 import LocalTime from "@/app/components/global/LocalTime";
 import StoreFrontPreview from "@/app/components/global/StoreFrontPreview";
 import { withScenario } from "@/app/helpers/dashboard/adminStoresView";
@@ -10,9 +10,9 @@ import type { Locale } from "@/app/lib/global/locales";
 import { routes } from "@/app/lib/global/routes";
 
 /*
-  One waiting store, as a link to its review. On small screens it is a row
-  with a small shopfront; from there up the shopfront itself shows the name,
-  so the heading is only for screen readers.
+  One waiting store as a link to its review. From a tablet up the drawn
+  shopfront shows the name; on a phone the 64px picture and the full name
+  stand in one row, so stores with similar names stay distinguishable.
 */
 export default function AdminOverviewWaitingStore({
   locale,
@@ -28,24 +28,28 @@ export default function AdminOverviewWaitingStore({
   return (
     <Link
       href={withScenario(routes.admin.store(locale, store.id), scenario)}
-      className="group flex items-center gap-4 rounded-lg md:flex-col md:items-stretch md:gap-3"
+      className="group flex min-w-0 items-center gap-4 md:flex-col md:items-stretch md:gap-3"
     >
       <StoreFrontPreview
         name={store.name}
         color={store.theme.primary_color}
         face={store.theme.face}
         openingSoon={t.openingSoon}
-        className="h-[180px] max-md:hidden"
+        photoUrl={store.hero_image?.url}
+        className="h-[140px] max-md:hidden"
       />
-      <AdminOverviewSmallFront store={store} className="md:hidden" />
-      <div className="flex min-w-0 flex-col gap-0.5">
-        <h3 className="font-bold wrap-anywhere md:sr-only">
+      <AdminStoreTile store={store} size={64} className="size-16 max-md:rounded-[8px] md:hidden" />
+      <div className="flex min-w-0 flex-1 flex-col gap-1">
+        <h3 className="text-[1.02rem] leading-tight font-bold wrap-anywhere group-hover:underline">
           <bdi>{store.name}</bdi>
         </h3>
-        <p className="line-clamp-1 text-[0.95rem] font-semibold group-hover:underline">
+        <p
+          dir="auto"
+          className="line-clamp-2 text-start text-[0.9rem] leading-snug text-ink-haze wrap-anywhere"
+        >
           <bdi>{store.description}</bdi>
         </p>
-        <p className="text-[0.85rem] text-ink-haze">
+        <p className="text-[0.82rem] text-ink-haze">
           {richMessage(store.sent_again ? t.sentAgain : t.sent, {
             date: <LocalTime iso={store.last_submitted_at} locale={locale} kind="day" />,
           })}

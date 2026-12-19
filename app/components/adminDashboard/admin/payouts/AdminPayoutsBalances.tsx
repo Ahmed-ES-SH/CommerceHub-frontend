@@ -1,6 +1,6 @@
 import AdminPayoutsBalancesList from "@/app/components/adminDashboard/admin/payouts/AdminPayoutsBalancesList";
 import AdminPayoutsBalancesTable from "@/app/components/adminDashboard/admin/payouts/AdminPayoutsBalancesTable";
-import AdminPayoutsPanel from "@/app/components/adminDashboard/admin/payouts/AdminPayoutsPanel";
+import PillButton from "@/app/components/global/PillButton";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import type { AdminPayoutBalance } from "@/app/lib/dashboard/adminPayoutTypes";
 import type { Locale } from "@/app/lib/global/locales";
@@ -11,16 +11,30 @@ export type AdminPayoutsBalancesProps = {
   chosenStoreId: string | null;
   scenario: string;
   onPick: (storeId: string) => void;
+  onRecord: () => void;
 };
 
-/* Every store with at least one sale. The table and the blocks hold the same rows; the panel's width picks one. */
+/* Every store with at least one sale. The table and the rows hold the same data; the frame's width picks one. */
 export default function AdminPayoutsBalances(props: AdminPayoutsBalancesProps) {
   const t = useTranslation("payouts.balances");
 
   return (
-    <AdminPayoutsPanel id="payouts-balances-title" title={t.title}>
-      <AdminPayoutsBalancesTable {...props} />
-      <AdminPayoutsBalancesList {...props} />
-    </AdminPayoutsPanel>
+    <section aria-labelledby="payouts-balances-title" className="flex min-w-0 flex-col gap-3">
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <h2
+          id="payouts-balances-title"
+          className="font-heading text-[1.35rem] leading-tight font-extrabold text-night-ink [font-stretch:118%]"
+        >
+          {t.title}
+        </h2>
+        <PillButton variant="accent" onClick={props.onRecord} className="max-sm:w-full">
+          {t.record}
+        </PillButton>
+      </div>
+      <div className="@container overflow-hidden rounded-2xl border border-kerb-line bg-canvas-white">
+        <AdminPayoutsBalancesTable {...props} />
+        <AdminPayoutsBalancesList {...props} />
+      </div>
+    </section>
   );
 }

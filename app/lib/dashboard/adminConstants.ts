@@ -50,7 +50,7 @@ export const EMPTY_ADMIN_STORE_BALANCE: AdminStoreBalance = {
 export const ADMIN_PAGE_SIZES = {
   alerts: 20,
   stores: 20,
-  orders: 10,
+  orders: 20,
   payouts: 20,
   users: 10,
 } as const;

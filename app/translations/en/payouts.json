@@ -13,11 +13,13 @@
     "store": "Store",
     "chooseStore": "Choose a store",
     "amount": "Amount",
+    "payAll": "Pay all {amount}",
     "upTo": "Up to {amount}",
     "reference": "Reference (optional)",
     "note": "Note for the store (optional)",
     "noteHint": "{owner} can read this.",
-    "record": "Record payout"
+    "record": "Record payout",
+    "closeForm": "Close form"
   },
   "receipt": {
     "empty": "Choose a store to see how much you can pay it.",
@@ -42,7 +44,8 @@
     "notSaved": "The payout wasn't recorded. Check the list below, then try again."
   },
   "dialog": {
-    "title": "Record a payout of {amount}?",
+    "title": "Record {amount} paid to {store}?",
+    "reference": "Reference: {reference}",
     "text": "{store} available balance goes down to {left}. This doesn't send any money, and a recorded payout can't be changed or deleted.",
     "suspended": "{store} is suspended. Make sure nothing about its orders is still open before you pay it.",
     "confirm": "Record payout",
@@ -70,7 +73,7 @@
     "lastPayout": "Last payout",
     "noPayout": "None yet",
     "action": "Action",
-    "inForm": "In the form above",
+    "record": "Record payout",
     "nothingToPay": "Nothing to pay out",
     "owes": "Owes {amount}, can't be paid"
   },
@@ -95,7 +98,7 @@
     "label": "Payouts pages",
     "previous": "Previous",
     "next": "Next",
-    "status": "Showing {from} to {to} of {total}"
+    "page": "Page {page}"
   },
   "none": {
     "title": "Nothing to pay out yet",

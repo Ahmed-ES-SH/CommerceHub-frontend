@@ -1,10 +1,9 @@
-import { CircleAlert } from "lucide-react";
+import AdminPayoutAmountField from "@/app/components/adminDashboard/admin/payouts/AdminPayoutAmountField";
 import AdminPayoutReceipt from "@/app/components/adminDashboard/admin/payouts/AdminPayoutReceipt";
-import AdminPayoutsPanel from "@/app/components/adminDashboard/admin/payouts/AdminPayoutsPanel";
+import FormDialog from "@/app/components/global/FormDialog";
 import SelectField from "@/app/components/global/form/SelectField";
 import TextareaField from "@/app/components/global/form/TextareaField";
 import TextField from "@/app/components/global/form/TextField";
-import PillButton from "@/app/components/global/PillButton";
 import { canBePaid } from "@/app/helpers/dashboard/adminPayoutAmount";
 import { moneyText } from "@/app/helpers/dashboard/adminPayoutMessages";
 import { formatMessage } from "@/app/helpers/global/formatMessage";
@@ -16,30 +15,59 @@ import type { Locale } from "@/app/lib/global/locales";
 import type { Messages } from "@/app/lib/global/translations";
 
 const AMOUNT_ID = "payout-amount";
-/** Keeps a focused field clear of the bars at the top of the page. */
-const field = "scroll-mt-40";
 
 /*
-  "Record a payout" with its receipt (build notes 13). A store that can't be
-  paid can still be chosen: the reason stands under the amount, and the
-  amount and the button are off.
+  "Record a payout" as a popup (build notes 13): the fields on one side, the
+  receipt that follows them on the other. A store that can't be paid can still
+  be chosen: the reason stands under the amount, and the amount and the button
+  are off.
 */
-export default function AdminPayoutForm({ locale, payout }: { locale: Locale; payout: AdminPayoutFormState }) {
+export default function AdminPayoutForm({
+  locale,
+  payout,
+  open,
+  onOpenChange,
+}: {
+  locale: Locale;
+  payout: AdminPayoutFormState;
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+}) {
   const t = useTranslation("payouts");
   const { form, ledger, chosen } = payout;
   const { errors } = form.formState;
+  const amountError = errors.amount?.message;
   const isBlocked = chosen !== null && !canBePaid(chosen);
+  const canPayAll = chosen !== null && canBePaid(chosen);
+
+  function payAll() {
+    if (!chosen || !canBePaid(chosen)) return;
+    form.setValue("amount", (chosen.available_cents / 100).toFixed(2), {
+      shouldDirty: true,
+      shouldValidate: true,
+    });
+  }
 
   return (
-    <AdminPayoutsPanel id="payouts-form-title" title={t.form.title} className="xl:col-span-2">
-      <form noValidate onSubmit={payout.ask} className="grid gap-6 @[40rem]:grid-cols-2">
-        <div className="flex min-w-0 flex-col gap-4">
+    <FormDialog
+      open={open}
+      onOpenChange={onOpenChange}
+      size="wide"
+      title={t.form.title}
+      submitLabel={t.form.record}
+      cancelLabel={t.form.closeForm}
+      closeLabel={t.dialog.close}
+      primaryDisabled={isBlocked}
+      onSubmit={payout.ask}
+      error={payout.notSaved ? t.errors.notSaved : null}
+    >
+      <div className="grid gap-5 sm:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] sm:items-stretch">
+        <div className="flex flex-col gap-4">
           <SelectField
             id="payout-store"
             label={t.form.store}
             error={errors.storeId?.message}
             required
-            className={field}
             {...form.register("storeId", { onChange: payout.recheckAmount })}
           >
             <option value="">{t.form.chooseStore}</option>
@@ -49,17 +77,31 @@ export default function AdminPayoutForm({ locale, payout }: { locale: Locale; pa
               </option>
             ))}
           </SelectField>
-          <TextField
+          <AdminPayoutAmountField
             id={AMOUNT_ID}
             label={t.form.amount}
-            hint={chosen ? amountHint(t, chosen, locale) : undefined}
-            error={errors.amount?.message}
+            hint={
+              chosen ? (
+                <span className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+                  {!amountError && <span>{amountHint(t, chosen, locale)}</span>}
+                  {canPayAll && (
+                    <button
+                      type="button"
+                      onClick={payAll}
+                      className="-my-2.5 inline-flex min-h-11 items-center rounded-md text-[0.85rem] font-semibold whitespace-nowrap text-awning-cobalt underline underline-offset-4 hover:text-night-ink focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-awning-cobalt"
+                    >
+                      {formatMessage(t.form.payAll, { amount: moneyText(chosen.available_cents, locale) })}
+                    </button>
+                  )}
+                </span>
+              ) : undefined
+            }
+            error={chosen ? amountError : undefined}
             inputMode="decimal"
             autoComplete="off"
-            dir="ltr"
             required
             disabled={isBlocked}
-            className={`tnum font-semibold ${field}`}
+            className="tnum font-semibold"
             {...form.register("amount")}
           />
           <TextField
@@ -68,7 +110,6 @@ export default function AdminPayoutForm({ locale, payout }: { locale: Locale; pa
             error={errors.reference?.message}
             autoComplete="off"
             dir="ltr"
-            className={field}
             {...form.register("reference")}
           />
           <TextareaField
@@ -77,31 +118,14 @@ export default function AdminPayoutForm({ locale, payout }: { locale: Locale; pa
             hint={chosen ? formatMessage(t.form.noteHint, { owner: isolate(chosen.owner_name) }) : undefined}
             error={errors.note?.message}
             dir="auto"
-            className={field}
+            rows={2}
+            className="min-h-0"
             {...form.register("note")}
           />
         </div>
-        <AdminPayoutReceipt locale={locale} chosen={chosen} amount={payout.amount}>
-          <div role="alert">
-            {payout.notSaved && (
-              <p className="flex items-start gap-2 text-[0.9rem] font-semibold text-error-brick">
-                <CircleAlert className="mt-0.5 size-4 flex-none" aria-hidden="true" focusable="false" />
-                {t.errors.notSaved}
-              </p>
-            )}
-          </div>
-          <PillButton
-            type="submit"
-            variant="accent"
-            disabled={isBlocked}
-            aria-describedby={isBlocked ? `${AMOUNT_ID}-hint` : undefined}
-            className="w-full"
-          >
-            {t.form.record}
-          </PillButton>
-        </AdminPayoutReceipt>
-      </form>
-    </AdminPayoutsPanel>
+        <AdminPayoutReceipt locale={locale} chosen={chosen} amount={payout.amount} />
+      </div>
+    </FormDialog>
   );
 }
 

@@ -5,6 +5,12 @@
   "title": "Order {number}",
   "placed": "Placed by {customer} on {date}",
   "loading": "Loading the order…",
+  "copy": {
+    "label": "Copy order number",
+    "button": "Copy order number",
+    "copied": "Order number copied.",
+    "failed": "Couldn’t copy the order number."
+  },
   "failed": {
     "title": "This order didn’t load.",
     "body": "Try again.",
@@ -52,15 +58,13 @@
     },
     "quantity": "{count} ×",
     "sku": "SKU {sku}",
-    "each": "{price} each",
     "restocked": "Back in stock since {date}"
   },
   "customer": {
     "title": "Customer"
   },
   "store": {
-    "title": "Store",
-    "open": "Open store"
+    "title": "Store"
   },
   "receipt": {
     "title": "Customer paid",

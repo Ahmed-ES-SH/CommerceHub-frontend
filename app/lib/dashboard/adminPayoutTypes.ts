@@ -1,7 +1,7 @@
-import type { AdminPayout, AdminStore } from "@/app/lib/dashboard/adminTypes";
+import type { AdminPayout, AdminStore, AdminStorePicture } from "@/app/lib/dashboard/adminTypes";
 
 /** What a store's tile, name and link need, without its owner. */
-export type AdminPayoutStore = Pick<AdminStore, "id" | "slug" | "name" | "initials" | "theme">;
+export type AdminPayoutStore = Pick<AdminStore, "id" | "slug" | "name"> & AdminStorePicture;
 
 /** One store with at least one sale, and its money. It carries no email. */
 export type AdminPayoutBalance = {

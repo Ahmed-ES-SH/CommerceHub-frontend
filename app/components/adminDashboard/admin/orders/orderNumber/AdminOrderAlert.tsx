@@ -11,7 +11,7 @@ import type { AdminAlert } from "@/app/lib/dashboard/adminTypes";
 import type { Locale } from "@/app/lib/global/locales";
 import { routes } from "@/app/lib/global/routes";
 
-/* An open alert: what went wrong at the start, what to do about it at the end. */
+/* An open alert: what went wrong at the start, then what to do about it beside a start rule. */
 export default function AdminOrderAlert({
   locale,
   order,
@@ -33,30 +33,30 @@ export default function AdminOrderAlert({
   return (
     <section
       aria-labelledby={titleId}
-      className="focus-on-dark grid grid-cols-1 items-center gap-6 rounded-2xl bg-night-ink p-6 text-canvas-white max-sm:p-4 lg:grid-cols-2 lg:gap-8"
+      className="focus-on-dark grid grid-cols-1 items-start gap-5 rounded-[14px] bg-night-ink p-5 text-canvas-white max-sm:p-4 md:grid-cols-2 md:gap-6"
     >
-      <div className="flex min-w-0 flex-col gap-4">
-        <div className="flex items-center gap-3">
-          <span className="grid size-11 flex-none place-items-center rounded-full bg-error-brick">
-            <CircleAlert className="size-6" aria-hidden="true" focusable="false" />
-          </span>
-          <h2 id={titleId} className="text-headline">{titles[alert.type]}</h2>
+      <div className="flex min-w-0 flex-col gap-3">
+        <div className="flex items-center gap-2.5">
+          <CircleAlert className="size-5 flex-none text-marigold" aria-hidden="true" focusable="false" />
+          <h2 id={titleId} className="text-[1.15rem] leading-tight font-bold text-canvas-white">
+            {titles[alert.type]}
+          </h2>
         </div>
-        {amount && <p className="tnum font-heading text-[3rem] leading-none font-extrabold max-sm:text-[2.4rem]">{amount}</p>}
+        {amount && <p className="tnum font-heading text-[1.8rem] leading-none font-extrabold">{amount}</p>}
         <div className="flex flex-col gap-1">
-          {headline && <p className="text-[1.15rem] font-bold">{headline}</p>}
-          {detail && <p className="text-[0.98rem] text-ink-light">{detail}</p>}
-          <p className="text-[0.92rem] text-ink-haze">
+          {headline && <p className="text-[1.05rem] font-bold">{headline}</p>}
+          {detail && <p className="text-[0.95rem] text-ink-light">{detail}</p>}
+          <p className="text-[0.9rem] text-ink-haze">
             <LocalTime iso={alert.created_at} locale={locale} kind="dateTime" />
           </p>
         </div>
       </div>
-      <div className="flex min-w-0 flex-col gap-4 rounded-xl border border-ink-rule bg-ink-raised p-5 max-sm:p-4">
-        <h3 className="text-[1.1rem] font-bold">{t.todo}</h3>
+      <div className="flex min-w-0 flex-col gap-3 border-s-2 border-ink-rule ps-4">
+        <h3 className="text-[1rem] font-bold">{t.todo}</h3>
         {steps.length === 1 ? (
-          <p className="text-[0.98rem] text-ink-light">{steps[0]}</p>
+          <p className="text-[0.95rem] text-ink-light">{steps[0]}</p>
         ) : (
-          <ol className="flex list-decimal flex-col gap-2.5 ps-6 text-[0.98rem] text-ink-light marker:font-bold marker:text-marigold">
+          <ol className="flex list-decimal flex-col gap-2 ps-5 text-[0.95rem] text-ink-light marker:font-bold marker:text-marigold">
             {steps.map((step, index) => (
               <li key={index} className="ps-1">{step}</li>
             ))}

@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useOptimistic, useTransition } from "react";
-import SelectField from "@/app/components/global/form/SelectField";
+import ListFilterSelect from "@/app/components/global/ListFilterSelect";
 import { payoutsHref, PAYOUTS_FILTER_ID } from "@/app/helpers/dashboard/adminPayoutsView";
 import { isolate } from "@/app/helpers/global/isolate";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
@@ -41,21 +41,20 @@ export default function AdminPayoutsFilter({
   }
 
   return (
-    <div className="w-60 max-w-full max-sm:w-full">
-      <SelectField
-        id={PAYOUTS_FILTER_ID}
+    <div
+      id={PAYOUTS_FILTER_ID}
+      aria-busy={loading}
+      className="flex min-w-0 [&>div]:max-sm:w-full max-sm:w-full"
+    >
+      <ListFilterSelect
         label={t.filter}
         value={chosenSlug}
-        aria-busy={loading}
-        onChange={(event) => choose(event.target.value)}
-      >
-        <option value="">{t.allStores}</option>
-        {options.map((store) => (
-          <option key={store.id} value={store.slug}>
-            {isolate(store.name)}
-          </option>
-        ))}
-      </SelectField>
+        options={[
+          { value: "", label: t.allStores },
+          ...options.map((store) => ({ value: store.slug, label: isolate(store.name) })),
+        ]}
+        onChange={choose}
+      />
     </div>
   );
 }

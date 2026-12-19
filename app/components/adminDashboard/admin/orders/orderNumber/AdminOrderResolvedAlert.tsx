@@ -37,9 +37,9 @@ export default function AdminOrderResolvedAlert({
       ref={panelRef}
       tabIndex={-1}
       aria-label={title}
-      className="flex items-start gap-4 rounded-2xl border border-kerb-line bg-canvas-white p-6 text-night-ink max-sm:p-4"
+      className="flex items-start gap-3 border-t-2 border-night-ink pt-4 text-night-ink outline-none"
     >
-      <CircleCheck className="size-7 flex-none" aria-hidden="true" focusable="false" />
+      <CircleCheck className="mt-0.5 size-5 flex-none" aria-hidden="true" focusable="false" />
       <div className="flex min-w-0 flex-col gap-1">
         <p className="text-[0.9rem] font-semibold text-dusk-ink">{title}</p>
         <p className="text-[1.05rem] font-bold">

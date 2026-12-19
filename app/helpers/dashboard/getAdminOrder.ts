@@ -39,6 +39,7 @@ function orderProgress(order: AdminOrder): AdminOrderProgress {
     payment_status: order.payment_status,
     fulfillment_status: order.fulfillment_status,
     placed_at: order.placed_at,
+    paid_at: order.paid_at,
     coupon_code: order.coupon_code,
     platform_fee_cents: order.platform_fee_cents,
     vendor_share_cents: order.vendor_share_cents,

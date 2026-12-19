@@ -1,31 +1,37 @@
-import type { ReactNode, Ref } from "react";
+import type { ReactNode } from "react";
 import { cn } from "@/app/lib/global/utils";
 
-/* One titled panel of the store page. The caller sets its ground and its place in the grid. */
+/* One titled section of the store page: plain by default, or the one dark review block. */
 export default function AdminStorePanel({
   id,
   title,
-  titleRef,
+  tone = "plain",
   className,
   children,
 }: {
   id: string;
   title: ReactNode;
-  /** Given when focus has to be able to land on the title. */
-  titleRef?: Ref<HTMLHeadingElement>;
-  className: string;
+  tone?: "plain" | "dark";
+  className?: string;
   children: ReactNode;
 }) {
   return (
     <section
       aria-labelledby={id}
-      className={cn("flex min-w-0 flex-col gap-5 rounded-2xl p-6 max-sm:p-4", className)}
+      className={cn(
+        "flex min-w-0 flex-col gap-4",
+        tone === "dark"
+          ? "focus-on-dark rounded-[14px] bg-night-ink p-5 text-canvas-white max-sm:p-4"
+          : "border-t-2 border-night-ink pt-4 text-night-ink",
+        className,
+      )}
     >
       <h2
         id={id}
-        ref={titleRef}
-        tabIndex={titleRef ? -1 : undefined}
-        className="scroll-mt-32 font-heading text-[1.35rem] leading-tight font-extrabold wrap-anywhere [font-stretch:120%]"
+        className={cn(
+          "text-[1.15rem] leading-tight font-bold wrap-anywhere",
+          tone === "dark" ? "text-canvas-white" : "text-night-ink",
+        )}
       >
         {title}
       </h2>

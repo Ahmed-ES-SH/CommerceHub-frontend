@@ -47,37 +47,42 @@ export type AdminStore = StoreCard & {
 
 export type AdminStoreRecord = Omit<AdminStore, "balance">;
 
+/** What a store's picture needs: its theme, hero photo, logo and category. */
+export type AdminStorePicture = Pick<AdminStore, "theme" | "hero_image" | "logo" | "category">;
+
 /*
   What the Stores list shows of a store. It carries no email and no history
   entry with a person in it, so a client module can receive it as it is.
 */
 export type AdminStoreRow = Pick<
   AdminStore,
-  "id" | "slug" | "name" | "initials" | "status" | "description" | "theme" | "last_submitted_at"
-> & {
-  owner_name: string;
-  /** True when the store was rejected before and the seller sent it again. */
-  sent_again: boolean;
-  /** The newest entry of the status history; null when there is none. */
-  last_change: { action: AdminStoreHistory["action"]; at: string } | null;
-};
+  "id" | "slug" | "name" | "initials" | "status" | "description" | "last_submitted_at"
+> &
+  AdminStorePicture & {
+    owner_name: string;
+    /** True when the store was rejected before and the seller sent it again. */
+    sent_again: boolean;
+    /** The newest entry of the status history; null when there is none. */
+    last_change: { action: AdminStoreHistory["action"]; at: string } | null;
+  };
 
 /* One store on Store details: only what that page shows, plus `updated_at`. */
 export type AdminStoreDetails = Pick<
   AdminStore,
-  | "id" | "slug" | "name" | "initials" | "status" | "description" | "logo" | "theme"
+  | "id" | "slug" | "name" | "initials" | "status" | "description"
   | "product_count" | "owner" | "ever_approved"
-> & {
-  /** Newest first. */
-  status_history: AdminStoreHistory[];
-  balance: Pick<AdminStoreBalance, "available_cents" | "pending_cents" | "paid_out_cents">;
-  order_count: number;
-  subscriber_count: number;
-  /** Up to three product photos for the shop window; empty when there are no products. */
-  window_photos: ImageResource[];
-  /** Sent back unchanged with approve and reject, so nobody decides on a text they didn't read. */
-  updated_at: string;
-};
+> &
+  AdminStorePicture & {
+    /** Newest first. */
+    status_history: AdminStoreHistory[];
+    balance: Pick<AdminStoreBalance, "available_cents" | "pending_cents" | "paid_out_cents">;
+    order_count: number;
+    subscriber_count: number;
+    /** Up to three product photos for the shop window; empty when there are no products. */
+    window_photos: ImageResource[];
+    /** Sent back unchanged with approve and reject, so nobody decides on a text they didn't read. */
+    updated_at: string;
+  };
 
 export type AdminStoreCounts = Record<"all" | AdminStore["status"], number>;
 
@@ -113,7 +118,7 @@ export type AdminAlert = {
 };
 
 /** What a store's tile and name need, without its owner. */
-export type AdminOrderStoreTile = Pick<AdminOrder["store"], "slug" | "name" | "initials" | "theme">;
+export type AdminOrderStoreTile = Pick<AdminOrder["store"], "slug" | "name"> & AdminStorePicture;
 
 /** The product whose photo stands for the whole order. */
 export type AdminOrderFirstItem = Pick<AdminOrder["items"][number], "product_name" | "icon" | "image">;
@@ -121,7 +126,13 @@ export type AdminOrderFirstItem = Pick<AdminOrder["items"][number], "product_nam
 /** What the Orders list shows of an order. It carries no email and no seller's name. */
 export type AdminOrderRow = Pick<
   AdminOrder,
-  "id" | "number" | "status" | "payment_status" | "fulfillment_status" | "placed_at"
+  | "id"
+  | "number"
+  | "status"
+  | "payment_status"
+  | "fulfillment_status"
+  | "placed_at"
+  | "paid_at"
 > & {
   store: AdminOrderStoreTile;
   customer_name: string;

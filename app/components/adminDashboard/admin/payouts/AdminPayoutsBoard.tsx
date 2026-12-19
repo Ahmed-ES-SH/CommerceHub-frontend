@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import AdminPayoutDialog from "@/app/components/adminDashboard/admin/payouts/AdminPayoutDialog";
 import AdminPayoutForm from "@/app/components/adminDashboard/admin/payouts/AdminPayoutForm";
 import AdminPayoutsBalances from "@/app/components/adminDashboard/admin/payouts/AdminPayoutsBalances";
@@ -21,19 +22,29 @@ export default function AdminPayoutsBoard({
 }) {
   const payout = useAdminPayoutForm(locale, answer);
   const { ledger, chosen, question } = payout;
+  const [formOpen, setFormOpen] = useState(false);
+  const recordedCount = ledger.recorded.length;
+
+  // A recorded payout closes the form; the books already show it below.
+  useEffect(() => {
+    if (recordedCount > 0) setFormOpen(false);
+  }, [recordedCount]);
+
+  function pickStore(storeId: string) {
+    setFormOpen(true);
+    payout.startOver(storeId);
+  }
 
   return (
-    <>
-      <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
-        <AdminPayoutForm locale={locale} payout={payout} />
-        <AdminPayoutsTotals locale={locale} totals={ledger.totals} />
-      </div>
+    <div className="flex flex-col gap-6">
+      <AdminPayoutsTotals locale={locale} totals={ledger.totals} />
       <AdminPayoutsBalances
         locale={locale}
         balances={ledger.balances}
-        chosenStoreId={chosen?.store.id ?? null}
+        chosenStoreId={formOpen ? chosen?.store.id ?? null : null}
         scenario={scenario}
-        onPick={payout.startOver}
+        onPick={pickStore}
+        onRecord={() => setFormOpen(true)}
       />
       <AdminPayoutsRecorded
         locale={locale}
@@ -42,7 +53,8 @@ export default function AdminPayoutsBoard({
         stores={ledger.balances.map((balance) => balance.store)}
         scenario={scenario}
       />
+      <AdminPayoutForm locale={locale} payout={payout} open={formOpen} onOpenChange={setFormOpen} />
       {question.draft && <AdminPayoutDialog locale={locale} question={question} draft={question.draft} />}
-    </>
+    </div>
   );
 }

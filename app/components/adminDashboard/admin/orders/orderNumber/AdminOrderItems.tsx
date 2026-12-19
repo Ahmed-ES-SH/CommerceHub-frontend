@@ -12,7 +12,7 @@ import { useTranslation } from "@/app/hooks/global/useTranslations";
 import type { AdminOrderProgress } from "@/app/lib/dashboard/adminOrderTypes";
 import type { Locale } from "@/app/lib/global/locales";
 
-/* The products as they were bought. One product gets a large photo, several get one row each. */
+/* The bought products, one compact row per product with quantity, unit price and line total. */
 export default function AdminOrderItems({ locale, order }: { locale: Locale; order: AdminOrderProgress }) {
   const t = useTranslation("adminOrderDetails.items");
   const count = order.items.reduce((sum, item) => sum + item.qty, 0);
@@ -21,47 +21,38 @@ export default function AdminOrderItems({ locale, order }: { locale: Locale; ord
   return (
     <AdminOrderPanel
       id="order-items-title"
-      className="md:col-span-2"
-      title={
-        <span className="flex flex-wrap items-baseline justify-between gap-x-4">
-          {t.title}
-          <span className="tnum font-sans text-[0.94rem] font-semibold text-dusk-ink">
-            {formatPlural(t.count, count, locale)}
-          </span>
-        </span>
-      }
+      title={t.title}
+      meta={formatPlural(t.count, count, locale)}
     >
       <ul className="flex flex-col divide-y divide-kerb-line">
         {order.items.map((item) => (
-          <li key={item.id} className="flex items-start gap-5 py-4 first:pt-0 last:pb-0 max-sm:gap-4">
-            <AdminOrderPhoto product={item} size={order.items.length === 1 ? "single" : "item"} />
+          <li key={item.id} className="flex items-start gap-4 py-4 first:pt-0 last:pb-0">
+            <AdminOrderPhoto product={item} size="detail" />
             <div className="flex min-w-0 flex-1 flex-col gap-1">
-              <p className="tnum font-heading text-[1.6rem] leading-none font-extrabold">
-                {formatMessage(t.quantity, { count: formatNumber(item.qty, locale) })}
-              </p>
-              <h3 className="text-[1.15rem] leading-tight font-bold">
-                <bdi>{item.product_name}</bdi>
-              </h3>
-              <p className="text-[0.95rem] text-dusk-ink">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                <h3 className="min-w-0 text-[1rem] leading-tight font-bold">
+                  <bdi>{item.product_name}</bdi>
+                </h3>
+                <p className="tnum flex-none font-bold whitespace-nowrap">
+                  <Money cents={item.line_total_cents} locale={locale} />
+                </p>
+              </div>
+              <p className="text-[0.92rem] text-dusk-ink">
                 <bdi>{item.variant_title}</bdi>
               </p>
-              <p className="text-[0.9rem] text-dusk-ink">
+              <p className="text-[0.88rem] text-dusk-ink">
                 {richMessage(t.sku, { sku: <bdi dir="ltr">{item.sku}</bdi> })}
               </p>
-              <p className="tnum pt-1 font-heading text-[1.3rem] leading-none font-extrabold">
-                <Money cents={item.line_total_cents} locale={locale} />
+              <p className="tnum text-[0.9rem] text-dusk-ink">
+                {formatMessage(t.quantity, { count: formatNumber(item.qty, locale) })}{" "}
+                <Money cents={item.unit_price_cents} locale={locale} className="font-semibold text-night-ink" />
               </p>
-              {item.qty > 1 && (
-                <p className="tnum text-[0.9rem] text-dusk-ink">
-                  {richMessage(t.each, { price: <Money cents={item.unit_price_cents} locale={locale} /> })}
-                </p>
-              )}
             </div>
           </li>
         ))}
       </ul>
       {backInStockAt && (
-        <p className="mt-auto inline-flex w-fit items-center gap-2 rounded-xl bg-pavement px-3.5 py-2.5 text-[0.9rem] font-semibold">
+        <p className="flex items-center gap-2 text-[0.9rem] font-semibold text-dusk-ink">
           <PackageCheck className="size-[18px] flex-none" aria-hidden="true" focusable="false" />
           <span>
             {richMessage(t.restocked, { date: <LocalTime iso={backInStockAt} locale={locale} kind="date" /> })}

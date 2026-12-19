@@ -1,6 +1,6 @@
 import { adminPageNumber, adminReadScenario, matchingText } from "@/app/helpers/dashboard/adminIndex";
 import { pageOf } from "@/app/helpers/global/pageOf";
-import { storeRow } from "@/app/helpers/dashboard/adminStoresView";
+import { storeRow, storeSort, type StoreSort } from "@/app/helpers/dashboard/adminStoresView";
 import { adminStoreRecords } from "@/app/lib/dashboard/mockData/adminStores";
 import { filterValue } from "@/app/helpers/dashboard/vendorIndex";
 import { ADMIN_PAGE_SIZES } from "@/app/lib/dashboard/adminConstants";
@@ -8,7 +8,12 @@ import { storeStatuses } from "@/app/lib/global/orderTypes";
 import type { AdminAddress, AdminFailedPart, AdminScenario, AdminStoreCounts, AdminStoreRecord } from "@/app/lib/dashboard/adminTypes";
 import { hiddenPerson, shouldHideAccount } from "@/app/helpers/dashboard/hidePeople";
 
-export type AdminStoreFilters = AdminAddress & { status?: string; q?: string; page?: string | string[] };
+export type AdminStoreFilters = AdminAddress & {
+  status?: string;
+  q?: string;
+  sort?: string;
+  page?: string | string[];
+};
 
 /** The review queue shows this many cards; the rest is behind "See all". */
 const QUEUE_CARDS = 3;
@@ -23,6 +28,21 @@ function demoSafeStore(record: AdminStoreRecord): AdminStoreRecord {
 
 function oldestSentFirst(first: AdminStoreRecord, second: AdminStoreRecord) {
   return first.last_submitted_at.localeCompare(second.last_submitted_at);
+}
+
+function lastChangeAt(store: AdminStoreRecord): string {
+  const newest = [...store.status_history].sort((first, second) => second.at.localeCompare(first.at))[0];
+  return newest?.at ?? store.last_submitted_at;
+}
+
+function sortStores(records: AdminStoreRecord[], sort: StoreSort | null, status: string | null | undefined) {
+  if (!sort) {
+    if (status === "pending") return [...records].sort(oldestSentFirst);
+    return [...records].sort((first, second) => first.name.localeCompare(second.name));
+  }
+  const direction = sort.endsWith("-desc") ? -1 : 1;
+  const value = sort.startsWith("change") ? lastChangeAt : (store: AdminStoreRecord) => store.name;
+  return [...records].sort((first, second) => direction * value(first).localeCompare(value(second)));
 }
 
 function recordsForScenario(scenario: AdminScenario): AdminStoreRecord[] {
@@ -46,6 +66,7 @@ export async function getAdminStores(filters: AdminStoreFilters) {
   // SWAP POINT: GET /admin/stores?status&q&page; mock states are ADMIN_MOCK_SCENARIO_NAMES in adminConstants.ts.
   const records = await readRecords(filters);
   const status = filterValue(filters.status, storeStatuses);
+  const sort = storeSort(filters.sort);
   // The search is in the words of the pills too: each count answers "how many with this search".
   const searched = records.filter((store) =>
     matchingText(`${store.name} ${store.slug} ${store.owner.name}`, filters.q),
@@ -58,8 +79,8 @@ export async function getAdminStores(filters: AdminStoreFilters) {
     rejected: searched.filter((store) => store.status === "rejected").length,
   };
   const matched = searched.filter((store) => !status || store.status === status);
-  matched.sort(status === "pending" ? oldestSentFirst : (first, second) => first.name.localeCompare(second.name));
-  const page = pageOf(matched.map(storeRow), adminPageNumber(filters.page), ADMIN_PAGE_SIZES.stores);
+  const sorted = sortStores(matched, sort, status);
+  const page = pageOf(sorted.map(storeRow), adminPageNumber(filters.page), ADMIN_PAGE_SIZES.stores);
   return { ...page, counts };
 }
 

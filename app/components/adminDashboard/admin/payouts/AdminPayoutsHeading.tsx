@@ -1,27 +1,20 @@
 import { Info } from "lucide-react";
+import DashboardPageHeading from "@/app/components/global/DashboardPageHeading";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
 import type { Locale } from "@/app/lib/global/locales";
 
-/* The title, and the strip that says what the page doesn't do. Both stand in every state. */
+/* The title, and the compact strip that says what the page doesn't do. Both stand in every state. */
 export default function AdminPayoutsHeading({ locale }: { locale: Locale }) {
   const t = getTranslations(locale, "payouts");
 
   return (
     <>
-      <div className="flex flex-col gap-1.5">
-        <h1 className="text-display text-night-ink">{t.title}</h1>
-        <p className="text-[0.98rem] text-dusk-ink">{t.subtitle}</p>
-      </div>
-      <div className="flex items-center gap-4 rounded-2xl bg-awning-mist px-6 py-4 text-night-ink max-sm:px-4">
-        <span
-          aria-hidden="true"
-          className="grid size-11 flex-none place-items-center rounded-full bg-night-ink text-canvas-white"
-        >
-          <Info className="size-6" aria-hidden="true" focusable="false" />
-        </span>
-        <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-          <strong className="font-heading text-[1.15rem] font-extrabold">{t.strip.title}</strong>
-          <span>{t.strip.text}</span>
+      <DashboardPageHeading title={t.title} description={t.subtitle} />
+      <div className="flex items-start gap-2.5 rounded-full border border-kerb-line bg-canvas-white px-4 py-2 text-night-ink max-sm:rounded-2xl">
+        <Info className="mt-0.5 size-4 flex-none text-awning-cobalt" aria-hidden="true" focusable="false" />
+        <p className="text-[0.9rem] leading-snug">
+          <strong className="font-semibold">{t.strip.title}</strong>{" "}
+          <span className="text-dusk-ink">{t.strip.text}</span>
         </p>
       </div>
     </>

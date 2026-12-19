@@ -172,6 +172,17 @@ Everything later depends on this wave, so it gets the strictest review.
 - English texts still say "landing page" instead of "store page" in `home.json` (line 59) and `coupons.json` (line 26).
 - The email field in the store page preview (`global/storeSections`) is 46px tall. Checked only.
 
+**Found in wave 9, for later waves**
+
+- `AdminStoreTile` takes `store` (an `AdminStorePicture`: theme, hero photo, logo, category), `size` and `className`, and draws `StorePhoto`. The Users and Featured pages already pass it.
+- `adminStorePictureBySlug` is for server code only: it reads the records that hold the owners' names and emails. Client code uses `adminStorePicture`, which only picks fields.
+- `AdminOrderLink` (`adminDashboard/shared`) is the order-number link for every admin page. 10A can use it for the alerts.
+- The Store filter on Orders is a `ListFilterSelect`, not the typed list of build notes 12. The recorded payouts use the same.
+- Orders shows 20 orders a page. `routes.admin.stores` takes `sort`.
+- Order details keeps Customer and Store under the items, and "What happened" over the full width.
+- To give a text link a 44px touch area without making its row taller, use an `::after`, as in `AdminStoreSays`.
+- Cancelling an order has no reason field: build notes 12 don't ask for one.
+
 ### Wave 2: store photos
 
 **2A. Home, All stores** · `/impeccable layout`, `/frontend-design:frontend-design`
@@ -388,6 +399,6 @@ Tell me if you want any of these. I'd plan them separately.
 | 6 | Done | Done | 2026-12-16, passed. Built by OpenCode, 6A after four rounds of notes and 6B after one |
 | 7 | Done | Done | 2026-12-17, passed. Built by OpenCode, 7A after two rounds of notes and 7B after three, plus one shared code cleanup |
 | 8 | Done | Done | 2026-12-17, passed. Built by OpenCode, 8A and 8B after two rounds of notes each. Not tried in the browser: dragging a section and the leave dialog |
-| 9 | Not started | Not started | |
+| 9 | Done | Done | 2026-12-17, passed. Built by OpenCode (free limit reached once, same sessions resumed), 9A after two rounds of notes and 9B after three. Not tried in the browser: confirming a suspension or a rejection, and reactivating a store |
 | 10 | Not started | Not started | |
 | 11 | Not started | Not started | |

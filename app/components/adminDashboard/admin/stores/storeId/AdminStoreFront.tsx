@@ -15,22 +15,14 @@ const SHUTTERS: Record<AdminStoreDetails["status"], { height: string; label: Shu
   suspended: { height: "h-full", label: "unavailable" },
 };
 
-/*
-  The front as the street shows it (build notes 11): the shutter is a
-  quarter down before the store opens, up while it is open and all the way
-  down when it is suspended. The shared StoreFrontPreview has one fixed
-  shutter and no photos, so this page draws its own.
-*/
+/* The front as the street shows it, with the shutter at the height for its status. */
 export default function AdminStoreFront({ store }: { store: AdminStoreDetails }) {
   const t = useTranslation("adminStores.details.front");
   const shutter = SHUTTERS[store.status];
+  const title = store.status === "active" ? t.activeTitle : t.title;
 
   return (
-    <AdminStorePanel
-      id="store-front-title"
-      title={t.title}
-      className="border border-kerb-line bg-canvas-white lg:col-span-4"
-    >
+    <AdminStorePanel id="store-front-title" title={title} className="order-2 lg:order-none">
       <div style={storeThemeStyle(store.theme)} className="flex flex-1 flex-col">
         <div className="flex h-[72px] flex-none items-center justify-center rounded-t-lg bg-store px-4 text-store-on">
           <StoreName store={store} role="fascia" className="min-w-0 truncate" />

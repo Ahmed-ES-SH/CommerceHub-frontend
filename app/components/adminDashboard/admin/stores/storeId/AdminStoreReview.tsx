@@ -21,21 +21,21 @@ export default function AdminStoreReview({
 
   return (
     <>
-      <p className="font-heading text-[1.6rem] leading-[1.12] font-extrabold wrap-anywhere [font-stretch:115%] [&:lang(ar)]:leading-snug">
+      <p className="font-heading text-[1.3rem] leading-tight font-extrabold wrap-anywhere">
         {richMessage(t.decision.question, { store: <bdi>{store.name}</bdi> })}
       </p>
-      <ul className="flex flex-1 flex-col gap-4 text-[0.95rem]">
+      <ul className="flex flex-1 flex-col gap-3 text-[0.93rem]">
         <li className="flex items-start gap-3">
-          <span className="grid size-9 flex-none place-items-center rounded-full bg-canvas-white">
-            <Check className="size-5" aria-hidden="true" focusable="false" />
+          <span className="grid size-8 flex-none place-items-center rounded-full bg-canvas-white text-night-ink">
+            <Check className="size-[18px]" aria-hidden="true" focusable="false" />
           </span>
           <p>
             <strong>{t.decision.approveLead}</strong> {t.decision.approveText}
           </p>
         </li>
         <li className="flex items-start gap-3">
-          <span className="grid size-9 flex-none place-items-center rounded-full bg-canvas-white text-error-brick">
-            <X className="size-5" aria-hidden="true" focusable="false" />
+          <span className="grid size-8 flex-none place-items-center rounded-full bg-canvas-white text-error-brick">
+            <X className="size-[18px]" aria-hidden="true" focusable="false" />
           </span>
           <p>
             <strong>{t.decision.rejectLead}</strong>{" "}
@@ -53,7 +53,7 @@ export default function AdminStoreReview({
         </PillButton>
         <PillButton
           onClick={() => onAsk("reject")}
-          className="min-h-12 border-error-brick bg-canvas-white text-error-brick hover:bg-error-brick max-md:flex-1 max-md:px-2"
+          className="min-h-12 border-error-brick bg-canvas-white text-error-brick hover:bg-error-brick hover:text-canvas-white max-md:flex-1 max-md:px-2"
         >
           {t.dialogs.reject.confirm}
         </PillButton>

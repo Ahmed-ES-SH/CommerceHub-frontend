@@ -1,5 +1,6 @@
 import { isOnSale } from "@/app/helpers/dashboard/adminFeaturedView";
 import { featuredSamples } from "@/app/helpers/dashboard/adminFeaturedSamples";
+import { adminStorePicture } from "@/app/helpers/dashboard/adminStorePicture";
 import { addressText, adminReadScenario, matchingText } from "@/app/helpers/dashboard/adminIndex";
 import { featuredProducts, storeBySlug, toProductCard } from "@/app/helpers/website/catalogIndex";
 import { SEARCH_MIN_LENGTH } from "@/app/helpers/website/searchCatalog";
@@ -28,8 +29,7 @@ function toFeaturedProduct(product: MockProduct, facts: FeaturedFacts): AdminFea
     store: {
       slug: store.slug,
       name: store.name,
-      initials: store.initials,
-      theme: store.theme,
+      ...adminStorePicture(store),
       status: store.status,
     },
     ...facts,

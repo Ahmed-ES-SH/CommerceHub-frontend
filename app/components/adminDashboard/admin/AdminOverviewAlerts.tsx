@@ -1,7 +1,6 @@
 import { CircleCheck } from "lucide-react";
+import AdminOverviewAlertRow from "@/app/components/adminDashboard/admin/AdminOverviewAlertRow";
 import AdminOverviewFailure from "@/app/components/adminDashboard/admin/AdminOverviewFailure";
-import AdminOverviewUrgent from "@/app/components/adminDashboard/admin/AdminOverviewUrgent";
-import AdminAlertTypeCounts from "@/app/components/adminDashboard/shared/AdminAlertTypeCounts";
 import PillLink from "@/app/components/global/PillLink";
 import { alertsHref } from "@/app/helpers/dashboard/adminAlertHref";
 import { getAdminOverviewAlerts } from "@/app/helpers/dashboard/getAdminOverview";
@@ -11,7 +10,7 @@ import type { AdminOverviewAlerts as AlertsAnswer } from "@/app/lib/dashboard/ad
 import type { AdminAddress } from "@/app/lib/dashboard/adminTypes";
 import type { Locale } from "@/app/lib/global/locales";
 
-/* The open alerts: the most urgent one, or how many of each kind when no refund failed. */
+/* Open alerts: the three most important rows, or a quiet note when nothing is open. */
 export default async function AdminOverviewAlerts({
   locale,
   address,
@@ -34,31 +33,33 @@ export default async function AdminOverviewAlerts({
   return (
     <section
       aria-labelledby="overview-alerts-title"
-      className="flex flex-col justify-between gap-5 rounded-2xl bg-awning-mist p-6 text-night-ink max-sm:p-4"
+      className="flex min-w-0 flex-col gap-4 border-t-2 border-night-ink pt-4 text-night-ink"
     >
-      <div className="flex items-center gap-4">
-        <span className="tnum font-heading text-[3.5rem] leading-none font-extrabold">
-          {formatNumber(alerts.open_count, locale)}
-        </span>
-        <h2 id="overview-alerts-title" className="font-heading text-[1.45rem] leading-tight font-extrabold">
+      <div className="flex flex-wrap items-center gap-3">
+        <h2 id="overview-alerts-title" className="text-[1.15rem] leading-tight font-bold wrap-anywhere">
           {t.title}
         </h2>
+        <span className="tnum inline-flex min-h-6 items-center rounded-full bg-night-ink px-2.5 text-sm font-bold text-canvas-white">
+          {formatNumber(alerts.open_count, locale)}
+        </span>
       </div>
-      {noneOpen && (
-        <div className="flex flex-col items-start gap-3">
-          <CircleCheck className="size-20" aria-hidden="true" focusable="false" />
-          <p className="font-semibold">{t.none}</p>
+      {noneOpen ? (
+        <div className="flex items-start gap-2 text-[0.92rem] text-dusk-ink">
+          <CircleCheck className="mt-0.5 size-5 flex-none text-night-ink" aria-hidden="true" focusable="false" />
+          <p>{t.none}</p>
         </div>
+      ) : (
+        <ul className="flex flex-col divide-y divide-kerb-line">
+          {alerts.alerts.map((alert) => (
+            <AdminOverviewAlertRow key={alert.id} locale={locale} alert={alert} />
+          ))}
+        </ul>
       )}
-      {alerts.most_urgent && <AdminOverviewUrgent locale={locale} alert={alerts.most_urgent} scenario={scenario} />}
-      {!noneOpen && !alerts.most_urgent && (
-        <AdminAlertTypeCounts
-          locale={locale}
-          titles={getTranslations(locale, "adminFrame").alertsPage.titles}
-          counts={alerts.type_counts}
-        />
-      )}
-      <PillLink href={alertsHref(locale, { state: noneOpen ? "resolved" : "open" }, scenario)} className="min-h-11 w-full">
+      <PillLink
+        href={alertsHref(locale, { state: noneOpen ? "resolved" : "open" }, scenario)}
+        variant="line"
+        className="min-h-11 self-start"
+      >
         {noneOpen ? t.seeResolved : t.open}
       </PillLink>
     </section>

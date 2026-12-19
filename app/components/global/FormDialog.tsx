@@ -1,7 +1,7 @@
 "use client";
 
 import type { FormEvent, ReactNode } from "react";
-import DialogShell, { type DialogVariant } from "@/app/components/global/DialogShell";
+import DialogShell, { type DialogSize, type DialogVariant } from "@/app/components/global/DialogShell";
 
 type FormDialogProps = {
   open: boolean;
@@ -15,8 +15,10 @@ type FormDialogProps = {
   closeLabel: string;
   onSubmit: (event: FormEvent<HTMLFormElement>) => void | Promise<void>;
   busy?: boolean;
+  primaryDisabled?: boolean;
   error?: string | null;
   variant?: DialogVariant;
+  size?: DialogSize;
 };
 
 /*

@@ -3,23 +3,16 @@ import AdminOrdersFailure from "@/app/components/adminDashboard/admin/orders/Adm
 import AdminOrdersHeading from "@/app/components/adminDashboard/admin/orders/AdminOrdersHeading";
 import AdminOrdersPanel from "@/app/components/adminDashboard/admin/orders/AdminOrdersPanel";
 import AdminOrdersRefundFailed from "@/app/components/adminDashboard/admin/orders/AdminOrdersRefundFailed";
-import AdminOrdersStores from "@/app/components/adminDashboard/admin/orders/AdminOrdersStores";
-import { adminOrdersFilters, type AdminOrdersFilters } from "@/app/helpers/dashboard/adminOrdersView";
+import { adminOrdersAddress } from "@/app/helpers/dashboard/adminOrdersView";
 import { getAdminOrders, type AdminOrdersAnswer } from "@/app/helpers/dashboard/getAdminOrders";
-import { firstValue } from "@/app/helpers/global/firstValue";
 import { getMockScenario } from "@/app/helpers/global/getMockScenario";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
 import type { AdminAddress } from "@/app/lib/dashboard/adminTypes";
 import type { Locale } from "@/app/lib/global/locales";
-import { cn } from "@/app/lib/global/utils";
 
 export type AdminOrdersSearchParams = Promise<AdminAddress>;
 
-/*
-  The filters and the page come from the address (build notes 12). The two
-  panels at the top never follow them. With no orders at all, only the title
-  and the message are left.
-*/
+/* The admin orders list reads its search, filters, sort and page from the address. */
 export default async function AdminOrdersScreen({
   locale,
   searchParams,
@@ -29,10 +22,15 @@ export default async function AdminOrdersScreen({
 }) {
   const address = await searchParams;
   const scenario = getMockScenario(address);
-  const requested = adminOrdersFilters(address);
+  const requested = adminOrdersAddress(address);
   let orders: AdminOrdersAnswer;
   try {
-    orders = await getAdminOrders({ ...address, ...setFilters(requested), page: firstValue(address.page) });
+    orders = await getAdminOrders({
+      ...address,
+      q: requested.q || undefined,
+      sort: requested.sort ?? undefined,
+      page: String(requested.page),
+    });
   } catch (error) {
     console.error(error);
     return (
@@ -53,35 +51,29 @@ export default async function AdminOrdersScreen({
     );
   }
 
-  // The server skips a store it does not know, so the filter must not look set either.
-  const knownStore = orders.filter_stores.some((store) => store.slug === requested.store);
-  const filters = knownStore ? requested : { ...requested, store: null };
+  const knownStore = orders.filter_stores.some((store) => store.slug === requested.filters.store);
+  const filters = knownStore ? requested.filters : { ...requested.filters, store: null };
   const refund = orders.oldest_failed_refund;
 
   return (
     <>
       <AdminOrdersHeading locale={locale} />
-      <div className={cn("grid grid-cols-1 items-stretch gap-6", refund && "xl:grid-cols-2")}>
-        {refund && (
-          <AdminOrdersRefundFailed
-            locale={locale}
-            refund={refund}
-            openCount={orders.open_refund_failed_count}
-            scenario={scenario}
-          />
-        )}
-        <AdminOrdersStores locale={locale} orders={orders} filters={filters} scenario={scenario} />
-      </div>
-      <AdminOrdersPanel locale={locale} orders={orders} filters={filters} scenario={scenario} />
+      {refund && (
+        <AdminOrdersRefundFailed
+          locale={locale}
+          refund={refund}
+          openCount={orders.open_refund_failed_count}
+          scenario={scenario}
+        />
+      )}
+      <AdminOrdersPanel
+        locale={locale}
+        orders={orders}
+        filters={filters}
+        q={requested.q}
+        sort={requested.sort}
+        scenario={scenario}
+      />
     </>
   );
-}
-
-function setFilters({ store, status, payment, delivery }: AdminOrdersFilters) {
-  return {
-    store: store ?? undefined,
-    status: status ?? undefined,
-    payment: payment ?? undefined,
-    delivery: delivery ?? undefined,
-  };
 }

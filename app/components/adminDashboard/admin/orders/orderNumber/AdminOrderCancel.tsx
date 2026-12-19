@@ -26,10 +26,10 @@ export default function AdminOrderCancel({
   return (
     <section
       aria-labelledby="order-cancel-title"
-      className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-kerb-line bg-canvas-white p-6 max-sm:p-4"
+      className="flex flex-wrap items-center justify-between gap-4 border-t-2 border-night-ink pt-4"
     >
       <div className="flex min-w-0 flex-col gap-1">
-        <h2 id="order-cancel-title" className="text-[1.15rem] font-bold text-night-ink">{t.title}</h2>
+        <h2 id="order-cancel-title" className="text-[1.15rem] leading-tight font-bold text-night-ink">{t.title}</h2>
         <p className="text-[0.95rem] text-dusk-ink">
           {richMessage(t.body, {
             customer: <bdi>{order.customer_name}</bdi>,

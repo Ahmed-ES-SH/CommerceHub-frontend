@@ -1,16 +1,9 @@
 import { withScenario } from "@/app/helpers/dashboard/adminStoresView";
 import type { Locale } from "@/app/lib/global/locales";
-import type { StoreTheme } from "@/app/lib/global/catalogTypes";
 import { routes } from "@/app/lib/global/routes";
-import type { AdminUser } from "@/app/lib/dashboard/adminTypes";
+import type { AdminStore, AdminStorePicture, AdminUser } from "@/app/lib/dashboard/adminTypes";
 
-export type AdminUserStore = {
-  id: string;
-  slug: string;
-  name: string;
-  initials: string;
-  theme: StoreTheme;
-};
+export type AdminUserStore = Pick<AdminStore, "id" | "slug" | "name"> & AdminStorePicture;
 
 export type AdminUserListItem = Omit<AdminUser, "store"> & {
   initials: string;
