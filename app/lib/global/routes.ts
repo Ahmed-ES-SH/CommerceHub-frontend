@@ -66,8 +66,10 @@ const vendorRoutes = {
 const adminRoutes = {
   overview: (locale: Locale) => `/${locale}/admin`,
   /** `state` is open (the default) or resolved. */
-  alerts: (locale: Locale, filters: { state?: string; page?: number } = {}) =>
-    withQuery(`/${locale}/admin/alerts`, filters),
+  alerts: (
+    locale: Locale,
+    filters: { state?: string; type?: string; store?: string; page?: number } = {},
+  ) => withQuery(`/${locale}/admin/alerts`, filters),
   stores: (
     locale: Locale,
     filters: { status?: string; q?: string; sort?: string; page?: number } = {},
@@ -78,9 +80,12 @@ const adminRoutes = {
   order: (locale: Locale, orderNumber: string) => `/${locale}/admin/orders/${orderNumber}`,
   payouts: (locale: Locale, filters: { store?: string; page?: number } = {}) =>
     withQuery(`/${locale}/admin/payouts`, filters),
-  users: (locale: Locale, filters: { q?: string; page?: number } = {}) =>
-    withQuery(`/${locale}/admin/users`, filters),
-  categories: (locale: Locale) => `/${locale}/admin/categories`,
+  users: (
+    locale: Locale,
+    filters: { role?: string; q?: string; sort?: string; page?: number } = {},
+  ) => withQuery(`/${locale}/admin/users`, filters),
+  categories: (locale: Locale, filters: { q?: string } = {}) =>
+    withQuery(`/${locale}/admin/categories`, filters),
   featured: (locale: Locale) => `/${locale}/admin/featured`,
 };
 

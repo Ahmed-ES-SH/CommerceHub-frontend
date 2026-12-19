@@ -1,8 +1,18 @@
+import { formatMessage } from "@/app/helpers/global/formatMessage";
+import { isolate } from "@/app/helpers/global/isolate";
 import type { AdminFeaturedData, AdminFeaturedProduct } from "@/app/lib/dashboard/adminFeaturedTypes";
 import { HOME_FEATURED_LIMIT } from "@/app/lib/global/homeFeatured";
 
 /** Why a featured product is not on the home page, or "shown". */
 export type FeaturedVisibility = "shown" | "overLimit" | "storeSuspended" | "productArchived";
+
+/** How many of the featured products belong to this product's store, and how many there are. */
+export function storeFeaturedCount(featured: AdminFeaturedProduct[], storeSlug: string) {
+  return {
+    count: featured.filter((product) => product.store.slug === storeSlug).length,
+    total: featured.length,
+  };
+}
 
 /** On sale in an active store; only such a product can stand on the home page or be found in the search. */
 export function isOnSale(product: AdminFeaturedProduct): boolean {
@@ -36,5 +46,13 @@ export function featuredVisibility(
     if (product.store.status !== "active") return { product, visibility: "storeSuspended" };
     if (product.status !== "active") return { product, visibility: "productArchived" };
     return { product, visibility: shownIds.has(product.id) ? "shown" : "overLimit" };
+  });
+}
+
+/** A failed decision, naming the product and its store in the console's language. */
+export function featuredActionFailure(template: string, product: AdminFeaturedProduct): string {
+  return formatMessage(template, {
+    name: isolate(product.name),
+    store: isolate(product.store.name),
   });
 }

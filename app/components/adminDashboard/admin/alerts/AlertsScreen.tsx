@@ -8,7 +8,7 @@ import type { Locale } from "@/app/lib/global/locales";
 
 export type AlertsSearchParams = Promise<Record<string, string | string[] | undefined>>;
 
-/* D7 Alerts (build notes 10). The state and the page come from the address. */
+/* D7 Alerts (build notes 10). The state, filters and page come from the address. */
 export default async function AlertsScreen({
   locale,
   searchParams,
@@ -23,7 +23,7 @@ export default async function AlertsScreen({
     <>
       <AlertsHeading locale={locale} />
       <Suspense
-        key={`${firstValue(address.state)}|${firstValue(address.page)}|${scenario}`}
+        key={`${firstValue(address.state)}|${firstValue(address.type)}|${firstValue(address.store)}|${firstValue(address.page)}|${scenario}`}
         fallback={<AlertsLoading locale={locale} part="list" />}
       >
         <AlertsData locale={locale} address={address} scenario={scenario} />

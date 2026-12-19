@@ -27,7 +27,7 @@ export default function AdminFeaturedNominations({
         {t.title}
       </AdminFeaturedTitle>
       {next ? (
-        <div className={cn("grid grid-cols-1 gap-6", waiting.length > 0 && "xl:grid-cols-2")}>
+        <div className={cn("grid grid-cols-1 items-start gap-6", waiting.length > 0 && "xl:grid-cols-2")}>
           <AdminFeaturedNext locale={locale} product={next} board={board} />
           {waiting.length > 0 && <AdminFeaturedWaiting locale={locale} waiting={waiting} board={board} />}
         </div>

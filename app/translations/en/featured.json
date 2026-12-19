@@ -12,11 +12,10 @@
       "one": "{count} more waiting",
       "other": "{count} more waiting"
     },
-    "nominated": "Nominated {date}",
     "seeAll": "See all {count}",
     "seeLess": "Show fewer",
     "emptyTitle": "No nominations waiting",
-    "emptyText": "Sellers nominate products from their Products page. You can still feature any product below."
+    "emptyText": "Sellers nominate products from their Products page. You can still feature any product using the button above."
   },
   "now": {
     "title": "Featured now",
@@ -29,12 +28,11 @@
     "overLimit": "Not shown right now",
     "storeSuspended": "Hidden, the store is suspended",
     "productArchived": "Hidden, the product is archived",
-    "empty": "Nothing is featured yet. Approve a nomination, or feature a product below."
+    "empty": "Nothing is featured yet. Approve a nomination, or use the button above to feature a product."
   },
   "search": {
     "title": "Feature any product",
     "label": "Search by product name",
-    "submit": "Search",
     "tooShort": "Type at least 2 letters.",
     "matches": {
       "one": "{count} product matches",
@@ -45,10 +43,26 @@
     "more": "Show more"
   },
   "actions": {
-    "approve": { "label": "Approve", "busy": "Approving…", "failed": "The product wasn't approved. Try again." },
-    "feature": { "label": "Feature", "busy": "Featuring…", "failed": "The product wasn't featured. Try again." },
-    "reject": { "label": "Reject", "busy": "Rejecting…", "failed": "The nomination wasn't rejected. Try again." },
-    "unfeature": { "label": "Remove", "busy": "Removing…", "failed": "The product wasn't removed. Try again." }
+    "approve": {
+      "label": "Approve",
+      "busy": "Approving…",
+      "failed": "{name} at {store} wasn't approved. Try again."
+    },
+    "feature": {
+      "label": "Feature",
+      "busy": "Featuring…",
+      "failed": "{name} at {store} wasn't featured. Try again."
+    },
+    "reject": {
+      "label": "Reject",
+      "busy": "Rejecting…",
+      "failed": "The nomination for {name} at {store} wasn't rejected. Try again."
+    },
+    "unfeature": {
+      "label": "Remove",
+      "busy": "Removing…",
+      "failed": "{name} at {store} wasn't removed. Try again."
+    }
   },
   "dialogs": {
     "cancel": "Go back",
@@ -74,5 +88,15 @@
     "body": "Try again.",
     "tryAgain": "Try again",
     "retrying": "Trying again…"
+  },
+  "openSearch": "Feature a product",
+  "facts": {
+    "stock": "In stock",
+    "category": "Category",
+    "nominated": "Nominated"
+  },
+  "storeCount": {
+    "one": "{store} already has {count} of the {total} featured products.",
+    "other": "{store} already has {count} of the {total} featured products."
   }
 }

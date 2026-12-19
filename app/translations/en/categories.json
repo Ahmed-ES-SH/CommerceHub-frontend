@@ -3,6 +3,7 @@
   "metaDescription": "The kinds of products stores can sell.",
   "title": "Categories",
   "subtitle": "Shared by every store, in two levels",
+  "summary": "Shared by every store, in two levels: {main}, {inside}",
   "loading": "Loading categories…",
   "counts": {
     "main": {
@@ -30,7 +31,6 @@
     "parentHint": "Only main categories are listed, because categories have two levels at most.",
     "parentLocked": "{name} has categories inside it, so it can't go inside another one.",
     "add": "Add category",
-    "clear": "Clear",
     "save": "Save changes",
     "cancel": "Cancel",
     "saving": "Saving…"
@@ -93,17 +93,23 @@
       "en": "In English",
       "ar": "In Arabic"
     },
-    "empty": "Type a name to see it here."
+    "empty": "Type a name to see it here.",
+    "unseen": "Hidden, shoppers don't see it"
   },
   "list": {
     "title": "All categories",
-    "edit": "Edit",
     "editNamed": "Edit {name}",
     "hidden": "Hidden",
     "nothingInside": "Nothing inside yet. Sellers can't use this category until you add one.",
     "addHere": "Add a category here",
     "emptyTitle": "No categories yet.",
-    "emptyText": "Sellers can't add products until there is a main category with one category inside it."
+    "emptyText": "Sellers can't add products until there is a main category with one category inside it.",
+    "search": "Search categories",
+    "seeStores": "see the stores that sell it"
+  },
+  "noMatch": {
+    "title": "No category matches “{term}”.",
+    "clear": "Clear search"
   },
   "failed": {
     "title": "Categories didn't load.",

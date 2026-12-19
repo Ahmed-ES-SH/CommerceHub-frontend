@@ -1,7 +1,17 @@
 import AdminUserRoleBadges from "@/app/components/adminDashboard/admin/users/AdminUserRoleBadges";
 import AdminUserStoreCell from "@/app/components/adminDashboard/admin/users/AdminUserStoreCell";
+import AdminUsersAvatar from "@/app/components/adminDashboard/admin/users/AdminUsersAvatar";
 import LocalTime from "@/app/components/global/LocalTime";
-import type { AdminUserListItem } from "@/app/helpers/dashboard/adminUsersView";
+import SortableColumnHeader from "@/app/components/global/SortableColumnHeader";
+import {
+  nextUserSort,
+  userSortDirection,
+  usersHref,
+  type AdminUserListItem,
+  type UserRole,
+  type UserSort,
+} from "@/app/helpers/dashboard/adminUsersView";
+import { formatNumber } from "@/app/helpers/global/formatNumber";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
 import type { Locale } from "@/app/lib/global/locales";
 import { cn } from "@/app/lib/global/utils";
@@ -9,53 +19,75 @@ import { cn } from "@/app/lib/global/utils";
 export type AdminUserRowsProps = {
   locale: Locale;
   users: AdminUserListItem[];
+  role: UserRole | null;
+  q: string;
+  sort: UserSort | null;
   scenario: string;
 };
 
-const head = "px-3 py-2 text-start text-[0.86rem] font-semibold whitespace-nowrap text-dusk-ink";
+const head = "px-3 text-start text-[0.88rem] font-semibold whitespace-nowrap text-dusk-ink";
 
-export default function AdminUsersTable({ locale, users, scenario }: AdminUserRowsProps) {
+/* The users as a fixed-column table for wide screens. Smaller ones read the same rows as blocks. */
+export default function AdminUsersTable({ locale, users, role, q, sort, scenario }: AdminUserRowsProps) {
   const t = getTranslations(locale, "users").table;
+  const sortHref = (key: "name" | "joined") =>
+    usersHref(locale, { role, q, sort: nextUserSort(sort, key) }, scenario);
 
   return (
-    <div className="hidden overflow-x-auto lg:block">
-      <table className="w-full border-collapse text-start">
+    <div className="hidden lg:block">
+      <table className="w-full table-fixed border-collapse text-start">
         <caption className="sr-only">{t.caption}</caption>
+        <colgroup>
+          <col className="w-[21%]" />
+          <col className="w-[25%]" />
+          <col className="w-[28%]" />
+          <col className="w-[10%]" />
+          <col className="w-[16%]" />
+        </colgroup>
         <thead>
-          <tr className="h-11 bg-pavement">
-            <th scope="col" className={cn(head, "rounded-s-lg ps-4")}>{t.name}</th>
+          <tr className="h-11">
+            <SortableColumnHeader
+              label={t.name}
+              href={sortHref("name")}
+              direction={userSortDirection(sort, "name")}
+              className="ps-0"
+            />
             <th scope="col" className={head}>{t.email}</th>
             <th scope="col" className={head}>{t.roles}</th>
-            <th scope="col" className={head}>{t.store}</th>
-            <th scope="col" className={cn(head, "rounded-e-lg pe-4 text-end")}>{t.joined}</th>
+            <th scope="col" className={cn(head, "text-end")}>{t.orders}</th>
+            <SortableColumnHeader
+              label={t.joined}
+              href={sortHref("joined")}
+              direction={userSortDirection(sort, "joined")}
+              align="start"
+              className="pe-0"
+            />
           </tr>
         </thead>
         <tbody className="divide-y divide-kerb-line">
           {users.map((user) => (
-            <tr key={user.id} className="h-[76px] transition-colors duration-150 hover:bg-pavement/40">
-              <td className="py-2.5 ps-4 pe-3">
-                <div className="flex items-center gap-3.5">
-                  <span
-                    aria-hidden="true"
-                    className="grid size-12 flex-none place-items-center rounded-full bg-awning-mist text-[0.95rem] font-bold text-night-ink"
-                  >
-                    {user.initials}
-                  </span>
-                  <span className="text-[1rem] font-bold text-night-ink">
+            <tr key={user.id} className="h-[60px] transition-colors duration-150 hover:bg-pavement/50">
+              <td className="py-2 pe-3 ps-0">
+                <div className="flex min-w-0 items-center gap-3">
+                  <AdminUsersAvatar />
+                  <span className="min-w-0 text-[0.98rem] font-bold text-night-ink wrap-anywhere">
                     <bdi>{user.name}</bdi>
                   </span>
                 </div>
               </td>
-              <td className="px-3 py-2.5 text-[0.94rem] text-dusk-ink">
+              <td className="px-3 py-2 text-[0.9rem] text-dusk-ink">
                 <bdi dir="ltr" className="break-all">{user.email}</bdi>
               </td>
-              <td className="px-3 py-2.5">
-                <AdminUserRoleBadges locale={locale} user={user} />
+              <td className="px-3 py-2">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                  <AdminUserRoleBadges locale={locale} user={user} />
+                  <AdminUserStoreCell locale={locale} store={user.store} scenario={scenario} />
+                </div>
               </td>
-              <td className="px-3 py-2.5">
-                <AdminUserStoreCell locale={locale} store={user.store} scenario={scenario} />
+              <td className="px-3 py-2 text-end tnum text-[0.95rem] text-night-ink">
+                {formatNumber(user.orders_count, locale)}
               </td>
-              <td className="py-2.5 ps-3 pe-4 text-end text-[0.92rem] text-dusk-ink">
+              <td className="py-2 ps-3 pe-0 text-start text-[0.9rem] text-dusk-ink">
                 <LocalTime iso={user.joined_at} locale={locale} kind="date" className="whitespace-nowrap" />
               </td>
             </tr>

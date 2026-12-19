@@ -1,13 +1,14 @@
 import { isCategoryUsed } from "@/app/helpers/dashboard/adminCategoryActions";
 import { categoriesInside } from "@/app/helpers/dashboard/adminCategoryTree";
-import { adminCategoryPhoto } from "@/app/lib/dashboard/adminCategoryPhotos";
 import type { AdminCategory } from "@/app/lib/dashboard/adminTypes";
 
 type CategoryPreview = {
   /** The others of the same place. */
   beside: AdminCategory[];
-  /** The photo of the main category, or of the one that is edited. */
-  photo: string | null;
+  /** The main category whose photo stands above the names; null while a new one is being added. */
+  mainSlug: string | null;
+  /** The edited category is hidden and nothing uses it. */
+  isUnseen: boolean;
 };
 
 /** A hidden category still reaches shoppers while products use it, so only the unused ones are left out. */
@@ -25,6 +26,7 @@ export function categoryPreview(
     beside: categoriesInside(tree, parentId).filter(
       (category) => category.id !== edited?.id && isSeenByShoppers(category),
     ),
-    photo: main ? adminCategoryPhoto(main.slug) : null,
+    mainSlug: main?.slug ?? null,
+    isUnseen: edited !== null && !isSeenByShoppers(edited),
   };
 }

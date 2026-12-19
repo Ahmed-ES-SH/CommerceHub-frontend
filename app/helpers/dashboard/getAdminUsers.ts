@@ -1,28 +1,23 @@
 import { addressText, adminPageNumber, adminReadScenario, matchingText } from "@/app/helpers/dashboard/adminIndex";
-import {
-  personInitials,
-  type AdminStoreOwnerItem,
-  type AdminUserListItem,
-  type AdminUserStore,
-} from "@/app/helpers/dashboard/adminUsersView";
+import type { AdminUserListItem, AdminUserStore, UserRole, UserSort } from "@/app/helpers/dashboard/adminUsersView";
+import { userHasRole, userRole, userSort } from "@/app/helpers/dashboard/adminUsersView";
 import { adminStorePicture } from "@/app/helpers/dashboard/adminStorePicture";
+import { hiddenPerson, shouldHideAccount } from "@/app/helpers/dashboard/hidePeople";
 import { pageOf } from "@/app/helpers/global/pageOf";
 import { adminUsers } from "@/app/lib/dashboard/mockData/adminUsers";
 import { adminStoreRecords } from "@/app/lib/dashboard/mockData/adminStores";
 import { ADMIN_PAGE_SIZES } from "@/app/lib/dashboard/adminConstants";
 import type { AdminAddress, AdminUser } from "@/app/lib/dashboard/adminTypes";
-import { hiddenPerson, shouldHideAccount } from "@/app/helpers/dashboard/hidePeople";
+import { mockOrders } from "@/app/lib/global/mockData/orders";
 
-export type AdminUserFilters = AdminAddress & { q?: string; page?: string | string[] };
+export type AdminUserFilters = AdminAddress & {
+  q?: string;
+  page?: string | string[];
+  role?: string | string[];
+  sort?: string | string[];
+};
 
-const MAX_RECENT_OWNERS = 12;
 const storeBySlug = new Map(adminStoreRecords.map((store) => [store.slug, store]));
-
-type StoreOwnerUser = AdminUser & { store: NonNullable<AdminUser["store"]> };
-
-function hasStore(user: AdminUser): user is StoreOwnerUser {
-  return user.store !== null;
-}
 
 function visibleAccount(user: AdminUser, scenario: string): AdminUser {
   return scenario === "demo" && shouldHideAccount(user.email) ? { ...user, ...hiddenPerson } : user;
@@ -39,50 +34,69 @@ function enrichStore(store: NonNullable<AdminUser["store"]>): AdminUserStore {
   };
 }
 
+function orderCountsByEmail(): Map<string, number> {
+  const counts = new Map<string, number>();
+  for (const order of mockOrders) {
+    const email = order.customer.email.toLowerCase();
+    counts.set(email, (counts.get(email) ?? 0) + 1);
+  }
+  return counts;
+}
+
+const orderCounts = orderCountsByEmail();
+
 function toUserListItem(user: AdminUser, scenario: string): AdminUserListItem {
-  // Mask personal details before computing initials so hidden names never leak real initials.
   const visible = visibleAccount(user, scenario);
   return {
     ...visible,
-    initials: personInitials(visible.name),
+    orders_count: orderCounts.get(user.email.toLowerCase()) ?? 0,
     store: visible.store ? enrichStore(visible.store) : null,
   };
 }
 
-function userCounts(users: AdminUser[]) {
+function sortUsers(users: AdminUserListItem[], sort: UserSort | null): AdminUserListItem[] {
+  const list = [...users];
+  if (!sort || sort === "joined-desc") return list;
+  if (sort === "joined") return list.sort((first, second) => first.joined_at.localeCompare(second.joined_at));
+  const compareNames = (first: AdminUserListItem, second: AdminUserListItem) =>
+    first.name.localeCompare(second.name, undefined, { numeric: true });
+  return list.sort((first, second) => {
+    const names = sort === "name" ? compareNames(first, second) : compareNames(second, first);
+    return names !== 0 ? names : second.joined_at.localeCompare(first.joined_at);
+  });
+}
+
+function userCounts(users: AdminUserListItem[]) {
   return {
-    people: users.length,
-    store_owners: new Set(users.filter(hasStore).map((user) => user.store.slug)).size,
-    admins: users.filter((user) => user.is_platform_admin).length,
+    all: users.length,
+    shopper: users.filter((user) => userHasRole(user, "shopper")).length,
+    owner: users.filter((user) => userHasRole(user, "owner")).length,
+    admin: users.filter((user) => userHasRole(user, "admin")).length,
   };
 }
 
-function recentStoreOwners(users: AdminUser[], scenario: string): { total: number; data: AdminStoreOwnerItem[] } {
-  const owners = users.filter(hasStore);
-  const recent = owners.slice(0, MAX_RECENT_OWNERS).map((owner) => {
-    const visible = visibleAccount(owner, scenario);
-    return {
-      id: visible.id,
-      owner_name: visible.name,
-      store: enrichStore(owner.store),
-    };
-  });
-  return { total: owners.length, data: recent };
-}
-
 export async function getAdminUsers(filters: AdminUserFilters) {
-  // SWAP POINT: GET /admin/users?q&page; mock states are ADMIN_MOCK_SCENARIO_NAMES in adminConstants.ts.
+  // SWAP POINT: GET /admin/users?role&q&sort&page; mock states are ADMIN_MOCK_SCENARIO_NAMES in adminConstants.ts.
   const scenario = await adminReadScenario(filters);
-  const allUsers = scenario === "empty" ? [] : [...adminUsers].sort((first, second) => second.joined_at.localeCompare(first.joined_at));
-  const searchUsers = scenario === "demo" && addressText(filters.q)?.trim()
-    ? allUsers.filter((user) => !shouldHideAccount(user.email))
-    : allUsers;
-  const matched = searchUsers.filter((user) => matchingText(`${user.name} ${user.email}`, filters.q));
-  const visible = matched.map((user) => toUserListItem(user, scenario));
+  const base = scenario === "empty"
+    ? []
+    : [...adminUsers].sort((first, second) => second.joined_at.localeCompare(first.joined_at));
+  const rows = base.map((user) => ({
+    hidden: scenario === "demo" && shouldHideAccount(user.email),
+    user: toUserListItem(user, scenario),
+  }));
+  const searching = Boolean(addressText(filters.q)?.trim());
+  const searchable = scenario === "demo" && searching ? rows.filter((row) => !row.hidden) : rows;
+  const matched = searchable
+    .filter((row) => matchingText(`${row.user.name} ${row.user.email}`, filters.q))
+    .map((row) => row.user);
+  const counts = userCounts(matched);
+  const role: UserRole | null = userRole(filters.role);
+  const inRole = role ? matched.filter((user) => userHasRole(user, role)) : matched;
+  const sorted = sortUsers(inRole, userSort(filters.sort));
   return {
-    ...pageOf(visible, adminPageNumber(filters.page), ADMIN_PAGE_SIZES.users),
-    counts: userCounts(allUsers),
-    owners: recentStoreOwners(allUsers, scenario),
+    ...pageOf(sorted, adminPageNumber(filters.page), ADMIN_PAGE_SIZES.users),
+    counts,
   };
 }
 

@@ -7,7 +7,7 @@ import type { AdminFeaturedProduct } from "@/app/lib/dashboard/adminFeaturedType
 import type { Locale } from "@/app/lib/global/locales";
 
 /* "Since Dec 11", or in its place the reason why the home page leaves the product out. */
-export default function AdminFeaturedCardNote({
+export default function AdminFeaturedNowNote({
   locale,
   product,
   visibility,
@@ -28,7 +28,7 @@ export default function AdminFeaturedCardNote({
   }
   if (!product.featured_at) return null;
   return (
-    <p className="text-[0.84rem] text-dusk-ink">
+    <p className="text-[0.84rem] leading-snug text-dusk-ink">
       {richMessage(t.since, { date: <LocalTime iso={product.featured_at} locale={locale} kind="day" /> })}
     </p>
   );

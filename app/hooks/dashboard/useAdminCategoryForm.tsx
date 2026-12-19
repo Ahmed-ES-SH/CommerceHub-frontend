@@ -5,6 +5,7 @@ import { useMemo, useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { categoryLanguages, categoryNameField } from "@/app/helpers/dashboard/adminCategoryNames";
 import { findCategory } from "@/app/helpers/dashboard/adminCategoryTree";
+import { focusFirst } from "@/app/helpers/dashboard/focusFirst";
 import { saveAdminCategory } from "@/app/helpers/dashboard/saveAdminCategory";
 import type { AdminCategoryTreeState } from "@/app/hooks/dashboard/useAdminCategoryTree";
 import { useAdminDemoReadOnly } from "@/app/hooks/dashboard/useAdminDemoReadOnly";
@@ -18,6 +19,7 @@ import {
   ADMIN_CATEGORY_PROBLEMS,
   type AdminCategoryDraft,
   type AdminCategoryField,
+  type AdminCategoryNotice,
 } from "@/app/lib/dashboard/adminCategoryTypes";
 import type { AdminCategory } from "@/app/lib/dashboard/adminTypes";
 
@@ -26,30 +28,28 @@ type FormStart = { edited: AdminCategory | null; parentId: string };
 
 const NEW_CATEGORY: FormStart = { edited: null, parentId: "" };
 
-function focusElement(elementId: string) {
-  document.getElementById(elementId)?.focus();
-}
-
 function startValues({ edited, parentId }: FormStart): AdminCategoryValues {
   return { name: edited?.name ?? "", name_ar: edited?.name_ar ?? "", parent_id: parentId };
 }
 
 /*
-  The one panel that adds and edits (build notes 14). Opening another category
-  asks first when something typed would be lost. Errors appear on saving and
-  not on leaving a field: the text would push the list down between pressing
-  and releasing its "Edit" button, and the click would be lost.
+  The one dialog that adds and edits (build notes 14). Closing it asks first
+  when something typed would be lost. It closes while it asks, because Escape
+  has already closed the native dialog by then; what was typed stays here, so
+  "Keep editing" opens it again as it was.
 */
 export function useAdminCategoryForm({ tree, busy, send }: AdminCategoryTreeState) {
   const t = useTranslation("categories.messages");
   const { showToast } = useToast();
   const demoReadOnly = useAdminDemoReadOnly();
-  const focusOn = useFocusRequest(focusElement);
+  const focusOn = useFocusRequest(focusFirst);
   const firstNameId = ADMIN_CATEGORY_IDS[categoryNameField(categoryLanguages(useLocale())[0])];
   const [editedId, setEditedId] = useState<string | null>(null);
-  const [waiting, setWaiting] = useState<FormStart>(NEW_CATEGORY);
+  const [openerId, setOpenerId] = useState<string>(ADMIN_CATEGORY_IDS.add);
+  const [isOpen, setIsOpen] = useState(false);
   const [askDiscard, setAskDiscard] = useState(false);
   const [notSaved, setNotSaved] = useState(false);
+  const [notice, setNotice] = useState<AdminCategoryNotice | null>(null);
 
   const edited = findCategory(tree, editedId);
   const schema = useMemo(() => createAdminCategorySchema(tree, edited), [tree, edited]);
@@ -60,26 +60,45 @@ export function useAdminCategoryForm({ tree, busy, send }: AdminCategoryTreeStat
   const { errors, isDirty, isSubmitted } = form.formState;
   const [name, nameAr, parentId] = useWatch({ control: form.control, name: ["name", "name_ar", "parent_id"] });
 
-  function start(next: FormStart, focusId: string) {
+  function clearMessages() {
+    setNotSaved(false);
+    setNotice(null);
+  }
+
+  function start(next: FormStart) {
     setEditedId(next.edited?.id ?? null);
     form.reset(startValues(next));
-    setNotSaved(false);
-    focusOn(focusId);
+    clearMessages();
   }
 
-  function open(next: FormStart) {
-    start(next, next.edited ? ADMIN_CATEGORY_IDS.formTitle : firstNameId);
+  function open(next: FormStart, openedBy: string) {
+    start(next);
+    setOpenerId(openedBy);
+    setIsOpen(true);
+    focusOn([firstNameId]);
   }
 
-  function openOrAsk(next: FormStart) {
-    if (!isDirty) return open(next);
-    setWaiting(next);
+  /** Closes for good. The button that opened it can be gone, so "Add category" is next in line. */
+  function finish(focusId = openerId) {
+    setAskDiscard(false);
+    setIsOpen(false);
+    start(NEW_CATEGORY);
+    focusOn([focusId, ADMIN_CATEGORY_IDS.add]);
+  }
+
+  /** Cancel, the X, Escape and the backdrop. A native dialog reports its own closing too, so only the first counts. */
+  function requestClose() {
+    if (!isOpen) return;
+    if (!isDirty) return finish();
+    setIsOpen(false);
     setAskDiscard(true);
   }
 
-  function edit(category: AdminCategory) {
-    if (category.id === editedId) focusOn(ADMIN_CATEGORY_IDS.formTitle);
-    else openOrAsk({ edited: category, parentId: category.parent_id ?? "" });
+  function keepEditing() {
+    if (!askDiscard) return;
+    setAskDiscard(false);
+    setIsOpen(true);
+    focusOn([firstNameId]);
   }
 
   /** A name is compared with the names in the chosen place, so a new place checks it again. */
@@ -87,29 +106,15 @@ export function useAdminCategoryForm({ tree, busy, send }: AdminCategoryTreeStat
     if (isSubmitted) void form.trigger();
   }
 
-  /** "Add a category here". A new category that was already being typed keeps its names. */
-  function addInside(main: AdminCategory) {
-    if (edited || !isDirty) return openOrAsk({ edited: null, parentId: main.id });
-    form.setValue("parent_id", main.id, { shouldDirty: true });
-    recheck();
-    focusOn(firstNameId);
-  }
-
-  /** Clears a new category, or leaves the edited one as it was and goes back to its row. */
-  function cancel() {
-    start(NEW_CATEGORY, edited ? ADMIN_CATEGORY_IDS.edit(edited.id) : firstNameId);
-  }
-
   async function save(draft: AdminCategoryDraft) {
-    setNotSaved(false);
+    clearMessages();
     const answer = await send((current, scenario) => saveAdminCategory(current, { draft, edited }, scenario));
     if (answer.ok) {
-      cancel();
+      finish();
       showToast(edited ? t.saved : t.added, null);
       return;
     }
-    if (!demoReadOnly(answer.code)) setNotSaved(true);
-    focusOn(ADMIN_CATEGORY_IDS.save);
+    if (!demoReadOnly(answer.code, finish)) setNotSaved(true);
   }
 
   return {
@@ -121,23 +126,24 @@ export function useAdminCategoryForm({ tree, busy, send }: AdminCategoryTreeStat
     isDirty,
     notSaved,
     setNotSaved,
+    notice,
+    setNotice,
+    clearMessages,
     problemOf: (field: AdminCategoryField) =>
       ADMIN_CATEGORY_PROBLEMS.find((problem) => problem === errors[field]?.message),
-    discard: {
-      open: askDiscard,
-      close: () => setAskDiscard(false),
-      confirm: () => {
-        setAskDiscard(false);
-        open(waiting);
-      },
-    },
-    edit,
-    addInside,
-    cancel,
+    isOpen,
+    requestClose,
+    finish,
+    discard: { open: askDiscard, keep: keepEditing, confirm: () => finish() },
+    add: () => open(NEW_CATEGORY, ADMIN_CATEGORY_IDS.add),
+    edit: (category: AdminCategory) =>
+      open({ edited: category, parentId: category.parent_id ?? "" }, ADMIN_CATEGORY_IDS.edit(category.id)),
+    addInside: (main: AdminCategory) =>
+      open({ edited: null, parentId: main.id }, ADMIN_CATEGORY_IDS.addInside(main.id)),
     recheck,
     focusOn,
-    /** Leaves a category that was deleted. Its row is gone, so the list takes the focus. */
-    leaveDeleted: () => start(NEW_CATEGORY, ADMIN_CATEGORY_IDS.listTitle),
+    /** The row of a deleted category is gone, so the list takes the focus. */
+    leaveDeleted: () => finish(ADMIN_CATEGORY_IDS.listTitle),
     // Not awaited: the submit must be over before a saved form is emptied, or the new one starts as submitted.
     submit: form.handleSubmit((draft) => void save(draft)),
   };

@@ -183,6 +183,15 @@ Everything later depends on this wave, so it gets the strictest review.
 - To give a text link a 44px touch area without making its row taller, use an `::after`, as in `AdminStoreSays`.
 - Cancelling an order has no reason field: build notes 12 don't ask for one.
 
+**Found in wave 10, for later waves**
+
+- The API must send the open alerts with "needs action" first, then the newest. The sample data sorts them in `getAdminAlerts.ts` with `adminAlertNeedsAction`.
+- The featured products need stock and category from the API, and the users need their number of orders.
+- Users show 20 on a page, not the 25 of the audit. The "Who owns which store" block is gone: the store is a link on its owner's row.
+- The number of products links to the shoppers' stores for a main category only. A category inside has no page to link to.
+- A dialog that asks before it closes must close first and open again on "Keep editing" (`useAdminCategoryForm`), because Escape closes the native dialog before `DialogShell` hears of it.
+- `AdminPayoutsBoard.tsx` fails `npm run lint` (`react-hooks/set-state-in-effect`). It is older than wave 10 and was left alone.
+
 ### Wave 2: store photos
 
 **2A. Home, All stores** · `/impeccable layout`, `/frontend-design:frontend-design`
@@ -400,5 +409,5 @@ Tell me if you want any of these. I'd plan them separately.
 | 7 | Done | Done | 2026-12-17, passed. Built by OpenCode, 7A after two rounds of notes and 7B after three, plus one shared code cleanup |
 | 8 | Done | Done | 2026-12-17, passed. Built by OpenCode, 8A and 8B after two rounds of notes each. Not tried in the browser: dragging a section and the leave dialog |
 | 9 | Done | Done | 2026-12-17, passed. Built by OpenCode (free limit reached once, same sessions resumed), 9A after two rounds of notes and 9B after three. Not tried in the browser: confirming a suspension or a rejection, and reactivating a store |
-| 10 | Not started | Not started | |
+| 10 | Done | Done | 2026-12-19, code review passed, **not tried in the browser yet** (the dev server answered 500). Started by OpenCode (free limit reached), finished by Claude Code on the owner's order |
 | 11 | Not started | Not started | |

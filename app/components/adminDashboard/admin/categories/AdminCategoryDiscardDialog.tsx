@@ -7,7 +7,7 @@ import { useTranslation } from "@/app/hooks/global/useTranslations";
 import type { AdminCategory } from "@/app/lib/dashboard/adminTypes";
 import type { Locale } from "@/app/lib/global/locales";
 
-/* Another category was opened while the form holds something unsaved. */
+/* The form was closed while it holds something unsaved. It opens again when the answer is to keep editing. */
 export default function AdminCategoryDiscardDialog({
   locale,
   edited,
@@ -23,7 +23,7 @@ export default function AdminCategoryDiscardDialog({
     <ConfirmDialog
       open={discard.open}
       onOpenChange={(next) => {
-        if (!next) discard.close();
+        if (!next) discard.keep();
       }}
       title={t.discard.title}
       description={

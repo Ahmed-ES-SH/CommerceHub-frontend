@@ -1,15 +1,40 @@
 "use client";
 
+import DashboardPageHeading from "@/app/components/global/DashboardPageHeading";
+import PillButton from "@/app/components/global/PillButton";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
+import { ADMIN_FEATURED_IDS } from "@/app/lib/dashboard/adminFeaturedIds";
 
-/* The title stands in every state of the page. */
-export default function AdminFeaturedHeading() {
+/* The title and the header action that opens the product search dialog. */
+export default function AdminFeaturedHeading({
+  onOpenSearch,
+  searchOpen = false,
+  mainAction = false,
+}: {
+  onOpenSearch?: () => void;
+  searchOpen?: boolean;
+  mainAction?: boolean;
+} = {}) {
   const t = useTranslation("featured");
 
   return (
-    <div className="flex flex-col gap-1.5">
-      <h1 className="text-display text-night-ink">{t.title}</h1>
-      <p className="text-[0.98rem] text-dusk-ink">{t.subtitle}</p>
-    </div>
+    <DashboardPageHeading
+      title={t.title}
+      description={t.subtitle}
+      action={
+        onOpenSearch ? (
+          <PillButton
+            id={ADMIN_FEATURED_IDS.searchOpen}
+            variant={mainAction ? "accent" : "line"}
+            aria-haspopup="dialog"
+            aria-expanded={searchOpen}
+            onClick={onOpenSearch}
+            className="min-h-11 shrink-0 px-5"
+          >
+            {t.openSearch}
+          </PillButton>
+        ) : undefined
+      }
+    />
   );
 }

@@ -5,44 +5,22 @@
   "subtitle": "Everyone with a CommerceHub account",
   "demoNote": "Real people's names and emails are hidden in the demo.",
   "loading": "Loading users…",
-  "overview": {
-    "people": {
-      "one": "person, and they can shop",
-      "other": "people, and all of them can shop"
-    },
-    "storeOwners": {
-      "one": "owns a store",
-      "other": "own a store"
-    },
-    "admins": {
-      "one": "is an admin",
-      "other": "are admins"
-    }
-  },
-  "owners": {
-    "title": "Who owns which store",
-    "seeAll": "See all stores",
-    "empty": "No one owns a store yet."
-  },
   "search": {
-    "label": "Search by name or email",
-    "submit": "Search"
+    "label": "Search by name or email"
   },
   "list": {
     "count": {
       "one": "{count} user",
       "other": "{count} users"
-    },
-    "newestFirst": "Newest first"
+    }
   },
   "table": {
     "caption": "All users",
     "name": "Name",
     "email": "Email",
     "roles": "Roles",
-    "store": "Store",
     "joined": "Joined",
-    "noStore": "No store"
+    "orders": "Orders"
   },
   "roles": {
     "shopper": "Shopper",
@@ -62,12 +40,24 @@
     "label": "Users pages",
     "previous": "Previous",
     "next": "Next",
-    "status": "Showing {from} to {to} of {total}"
+    "page": "Page {page}"
   },
   "failed": {
     "title": "Users didn’t load.",
     "body": "Try again.",
     "tryAgain": "Try again",
     "retrying": "Trying again…"
+  },
+  "filters": {
+    "label": "Filter users by role",
+    "all": "All",
+    "shopper": "Only shoppers",
+    "owner": "Store owners",
+    "admin": "Admins"
+  },
+  "noRole": {
+    "title": "No users have this role.",
+    "text": "Try another role, or show everyone.",
+    "showAll": "Show everyone"
   }
 }

@@ -8,13 +8,16 @@ type Props = {
   scenario: string;
   state: "open" | "resolved";
   alerts: AdminAlert[];
+  emptyMessage: string | null;
   onResolve: (alert: AdminAlert) => void;
 };
 
-/* The list of the chosen state. With no open alert the summary says so and there is no list. */
-export default function AlertRows({ locale, scenario, state, alerts, onResolve }: Props) {
+/* The list of the chosen state, or the line that says why it has no rows. */
+export default function AlertRows({ locale, scenario, state, alerts, emptyMessage, onResolve }: Props) {
   const t = useTranslation("adminFrame.alertsPage");
-  if (alerts.length === 0) return state === "resolved" ? <p className="text-dusk-ink">{t.noResolved}</p> : null;
+  if (alerts.length === 0) {
+    return emptyMessage ? <p className="py-3 text-dusk-ink">{emptyMessage}</p> : null;
+  }
   return (
     <ul aria-label={state === "open" ? t.openAlerts : t.resolved} className="flex flex-col divide-y divide-kerb-line">
       {alerts.map((alert) => (

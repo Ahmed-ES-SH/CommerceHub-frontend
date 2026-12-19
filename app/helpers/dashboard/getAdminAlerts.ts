@@ -1,4 +1,7 @@
-import { adminReadScenario, adminPageNumber } from "@/app/helpers/dashboard/adminIndex";
+import { adminReadScenario, adminPageNumber, addressText } from "@/app/helpers/dashboard/adminIndex";
+import { adminAlertNeedsAction } from "@/app/helpers/dashboard/adminAlertNeedsAction";
+import { adminAlertTypes } from "@/app/helpers/dashboard/adminAlertTypes";
+import type { AdminAlertChosenFilters, AdminAlertStoreOption } from "@/app/helpers/dashboard/adminAlertsView";
 import { pageOf } from "@/app/helpers/global/pageOf";
 import { adminAlerts } from "@/app/lib/dashboard/mockData/adminAlerts";
 import { ADMIN_PAGE_SIZES } from "@/app/lib/dashboard/adminConstants";
@@ -6,7 +9,12 @@ import type { AdminAddress, AdminAlert, AdminScenario } from "@/app/lib/dashboar
 import { demoSafeResolution } from "@/app/helpers/dashboard/adminAlertDemo";
 import { hiddenPerson, shouldHideAccount } from "@/app/helpers/dashboard/hidePeople";
 
-export type AdminAlertFilters = AdminAddress & { state?: string; page?: string | string[] };
+export type AdminAlertFilters = AdminAddress & {
+  state?: string;
+  type?: string;
+  store?: string;
+  page?: string | string[];
+};
 
 /** For the demo admin: the resolving admin and the note are hidden, and a real customer's name and email too. */
 function demoSafeAlert(alert: AdminAlert): AdminAlert {
@@ -30,38 +38,69 @@ function alertsForScenario(scenario: AdminScenario): AdminAlert[] {
   return adminAlerts;
 }
 
-function alertCounts(alerts: AdminAlert[]) {
-  const openAlerts = alerts.filter((alert) => alert.state === "open");
-  return {
-    open: openAlerts.length,
-    resolved: alerts.filter((alert) => alert.state === "resolved").length,
-    byType: {
-      refund_failed: openAlerts.filter((alert) => alert.type === "refund_failed").length,
-      auto_refund_order_not_payable: openAlerts.filter((alert) => alert.type === "auto_refund_order_not_payable").length,
-      auto_refund_amount_mismatch: openAlerts.filter((alert) => alert.type === "auto_refund_amount_mismatch").length,
-      webhook_processing_failed: openAlerts.filter((alert) => alert.type === "webhook_processing_failed").length,
-    },
+function typeCountsFor(alerts: AdminAlert[]): Record<AdminAlert["type"], number> {
+  const counts: Record<AdminAlert["type"], number> = {
+    refund_failed: 0,
+    auto_refund_order_not_payable: 0,
+    auto_refund_amount_mismatch: 0,
+    webhook_processing_failed: 0,
   };
+  for (const alert of alerts) counts[alert.type] += 1;
+  return counts;
+}
+
+function uniqueStores(alerts: AdminAlert[]): AdminAlertStoreOption[] {
+  const byId = new Map<string, AdminAlertStoreOption>();
+  for (const alert of alerts) {
+    if (!byId.has(alert.store.id)) byId.set(alert.store.id, { id: alert.store.id, name: alert.store.name });
+  }
+  return [...byId.values()].sort((first, second) => first.name.localeCompare(second.name));
 }
 
 export async function getAdminAlerts(filters: AdminAlertFilters) {
-  // SWAP POINT: GET /admin/alerts?state&page; mock states are ADMIN_MOCK_SCENARIO_NAMES in adminConstants.ts.
+  // SWAP POINT: GET /admin/alerts?state&type&store&page; mock states are ADMIN_MOCK_SCENARIO_NAMES in adminConstants.ts.
   const scenario = await adminReadScenario(filters, "alerts-failed");
-  const requestedState = filters.state === "open" || filters.state === "resolved" ? filters.state : null;
+  const state: "open" | "resolved" = filters.state === "resolved" ? "resolved" : "open";
+  const requestedType = adminAlertTypes.find((type) => type === addressText(filters.type)) ?? null;
   const alerts = alertsForScenario(scenario);
   const safeAlerts = (scenario === "demo" ? alerts.map(demoSafeAlert) : alerts).map(withoutEmail);
-  const counts = alertCounts(safeAlerts);
-  const mostUrgent = safeAlerts
-    .filter((alert) => alert.state === "open" && alert.type === "refund_failed")
-    .sort((first, second) => first.created_at.localeCompare(second.created_at))[0] ?? null;
-  const filteredAlerts = requestedState ? safeAlerts.filter((alert) => alert.state === requestedState) : safeAlerts;
-  const sortedAlerts = requestedState === "resolved"
-    ? [...filteredAlerts].sort((first, second) => (second.resolved_at ?? "").localeCompare(first.resolved_at ?? ""))
-    : filteredAlerts;
+  const knownStores = uniqueStores(safeAlerts);
+  const requestedStore = addressText(filters.store);
+  const validStore = requestedStore && knownStores.some((store) => store.id === requestedStore) ? requestedStore : null;
+
+  const openAlerts = safeAlerts.filter((alert) => alert.state === "open");
+  const resolvedAlerts = safeAlerts.filter((alert) => alert.state === "resolved");
+  const stateAlerts = state === "open" ? openAlerts : resolvedAlerts;
+  const typeCounts = typeCountsFor(stateAlerts);
+  const stateStores = uniqueStores(stateAlerts);
+  const storeOptions =
+    validStore && !stateStores.some((store) => store.id === validStore)
+      ? [...stateStores, ...knownStores.filter((store) => store.id === validStore)].sort((first, second) =>
+          first.name.localeCompare(second.name),
+        )
+      : stateStores;
+
+  const mostUrgent =
+    openAlerts
+      .filter((alert) => alert.type === "refund_failed")
+      .sort((first, second) => first.created_at.localeCompare(second.created_at))[0] ?? null;
+
+  const filtered = stateAlerts.filter(
+    (alert) => (!requestedType || alert.type === requestedType) && (!validStore || alert.store.id === validStore),
+  );
+  const sorted = [...filtered].sort((first, second) => {
+    if (state === "resolved") return (second.resolved_at ?? "").localeCompare(first.resolved_at ?? "");
+    const actionOrder = Number(adminAlertNeedsAction(second)) - Number(adminAlertNeedsAction(first));
+    return actionOrder !== 0 ? actionOrder : second.created_at.localeCompare(first.created_at);
+  });
+
+  const chosen: AdminAlertChosenFilters = { state, type: requestedType, store: validStore };
   return {
-    ...pageOf(sortedAlerts, adminPageNumber(filters.page), ADMIN_PAGE_SIZES.alerts),
+    ...pageOf(sorted, adminPageNumber(filters.page), ADMIN_PAGE_SIZES.alerts),
     mostUrgent,
-    counts: { open: counts.open, resolved: counts.resolved },
-    typeCounts: counts.byType,
+    counts: { open: openAlerts.length, resolved: resolvedAlerts.length },
+    typeCounts,
+    storeOptions,
+    filters: chosen,
   };
 }

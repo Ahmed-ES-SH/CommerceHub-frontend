@@ -52,7 +52,7 @@ export const ADMIN_PAGE_SIZES = {
   stores: 20,
   orders: 20,
   payouts: 20,
-  users: 10,
+  users: 20,
 } as const;
 
 /** A sample answer needs a name for the acting admin; the API reads it from the session. */

@@ -19,8 +19,11 @@ export const ADMIN_CATEGORY_PROBLEMS = [
 
 export type AdminCategoryProblem = (typeof ADMIN_CATEGORY_PROBLEMS)[number];
 
-/** What the edit panel offers below its buttons. */
+/** What the edit dialog offers below its fields. */
 export type AdminCategoryAction = "delete" | "hide" | "show";
+
+/** What the edit dialog says after it changed whether sellers can choose the category. */
+export type AdminCategoryNotice = "hidden" | "shown";
 
 /** A change answers with the whole tree, because the numbers of the main categories follow it. */
 export type AdminCategoryAnswer = ActionResult<
