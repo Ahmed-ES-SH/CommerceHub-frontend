@@ -1,4 +1,4 @@
-import type { SessionStore } from "@/app/lib/global/mockSession";
+import type { SessionStore } from "@/app/lib/global/me";
 
 /* The common.account copy that says why a store is not open. */
 const statusKeys = {

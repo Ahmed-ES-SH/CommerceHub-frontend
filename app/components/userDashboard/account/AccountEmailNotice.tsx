@@ -7,8 +7,7 @@ import { useTranslation } from "@/app/hooks/global/useTranslations";
 import { routes } from "@/app/lib/global/routes";
 
 /*
-  Under the email field after the address changed (build notes 17): not
-  confirmed yet, with the way to the page that takes the code. Shopping and
+  Under the email field while the address is not confirmed (build notes 17), with the way to the page that takes the code. Shopping and
   selling work without confirming.
 */
 export default function AccountEmailNotice({ email }: { email: string }) {

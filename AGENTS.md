@@ -60,7 +60,7 @@ proxy.ts                       redirects paths without a locale to /ar or /en
 
 ### Routes: `app/[locale]/`
 
-- The root layout is `app/[locale]/layout.tsx`. Nothing routable sits directly in `app/`; `proxy.ts` sends a path without a locale to the visitor's language (a saved `locale` cookie, then `Accept-Language`, then `en`). Supported locales come from `app/lib/global/locales.ts`.
+- The root layout is `app/[locale]/layout.tsx`. Nothing routable sits directly in `app/`, except the route handlers in `app/bff/` (the sign-in endpoints of spec §15.2, without a locale); `proxy.ts` sends a path without a locale to the visitor's language (a saved `locale` cookie, then `Accept-Language`, then `en`). Supported locales come from `app/lib/global/locales.ts`.
 - One route group per area: `(website)` for public pages (home, search, storefronts at `/s/{store-slug}`, product, cart, checkout), `(auth)`, `(userDashboard)`, `(vendorDashboard)` and `(adminDashboard)`. A group may add its own `layout.tsx`.
 - Dashboard pages sit in a `(frame)` route group inside `vendor/` and `admin/`. Its `layout.tsx` draws the dashboard frame (`app/components/global/DashboardFrame.tsx`). `(frame)` appears in neither the address nor the components path. `vendor/create-store` is outside it, because it has no frame.
 - Link addresses come from `app/lib/global/routes.ts`.

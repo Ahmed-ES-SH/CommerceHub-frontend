@@ -8,6 +8,7 @@ import VendorOverviewNumbersLoading from "@/app/components/vendorDashboard/vendo
 import VendorOverviewOrders from "@/app/components/vendorDashboard/vendor/VendorOverviewOrders";
 import VendorOverviewSetup from "@/app/components/vendorDashboard/vendor/VendorOverviewSetup";
 import { getVendorOverview, type VendorOverviewResult } from "@/app/helpers/dashboard/getVendorOverview";
+import { requireStoreOwner } from "@/app/helpers/global/currentUser";
 import { getMockScenario } from "@/app/helpers/global/getMockScenario";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
 import type { Locale } from "@/app/lib/global/locales";
@@ -39,6 +40,7 @@ export default async function VendorOverviewScreen({
   locale: Locale;
   searchParams: VendorOverviewSearchParams;
 }) {
+  await requireStoreOwner(locale);
   const scenario = getMockScenario(await searchParams);
   const outcome = await loadOverview(scenario);
 

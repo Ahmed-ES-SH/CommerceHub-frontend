@@ -1,11 +1,11 @@
 import { getMyOrders, type MyOrder } from "@/app/helpers/dashboard/getMyOrders";
+import { SAMPLE_STORE_ID } from "@/app/helpers/global/sellerHome";
 import type {
   AccountPageData,
   AccountPageResult,
   AccountRecentOrder,
   AccountStoreFront,
 } from "@/app/lib/dashboard/accountTypes";
-import { meForDemoRole } from "@/app/lib/global/mockSession";
 import { mockStores, type MockStore } from "@/app/lib/global/mockData/stores";
 
 /** The latest orders shown in "Your orders" (build notes 17). */
@@ -48,13 +48,13 @@ function ordersScenario(scenario: string): string {
 }
 
 /*
-  GET /me, plus the shopper's order summary from GET /shopper/orders: what
-  the Account settings page shows around the forms (build notes 17).
+  What the Account settings page shows around the forms (build notes 17): the
+  shopper's order summary from GET /shopper/orders, and sample shopfronts.
 
   SWAP POINT: replace the sample records with the API responses. A failed
   call is { ok: false }; the page then shows its load-error panel, never an
   empty account. The review states are opened with `?mock=` (loading,
-  failed, no-orders, one-order, email-unconfirmed).
+  failed, no-orders, one-order).
 */
 export async function getAccountPageData(scenario: string): Promise<AccountPageResult> {
   const answer = await getMyOrders({ scenario: ordersScenario(scenario) });
@@ -83,13 +83,13 @@ export async function getAccountPageData(scenario: string): Promise<AccountPageR
       (slug) => mockStores.find((store) => store.slug === slug) ?? [],
     ),
     storeFronts: mockStores.map(storeFrontOf),
-    emailConfirmed: scenario !== "email-unconfirmed",
-    sampleMe: { ...meForDemoRole("customer"), is_demo: false },
     sampleStore: {
-      id: sampleStore.id,
+      id: SAMPLE_STORE_ID,
       slug: sampleStore.slug,
       name: sampleStore.name,
       status: "active",
+      can_sell: true,
+      rejection_reason: null,
     },
   };
   return { ok: true, data };

@@ -3,6 +3,7 @@ import AdminUsersHeading from "@/app/components/adminDashboard/admin/users/Admin
 import AdminUsersPanel from "@/app/components/adminDashboard/admin/users/AdminUsersPanel";
 import { userRole, userSort } from "@/app/helpers/dashboard/adminUsersView";
 import { getAdminUsers, type AdminUsersAnswer } from "@/app/helpers/dashboard/getAdminUsers";
+import { requirePlatformAdmin } from "@/app/helpers/global/currentUser";
 import { firstValue } from "@/app/helpers/global/firstValue";
 import { getMockScenario } from "@/app/helpers/global/getMockScenario";
 import type { AdminAddress } from "@/app/lib/dashboard/adminTypes";
@@ -18,6 +19,7 @@ export default async function AdminUsersScreen({
   locale: Locale;
   searchParams: AdminUsersSearchParams;
 }) {
+  await requirePlatformAdmin(locale);
   const address = await searchParams;
   const scenario = getMockScenario(address);
   const q = firstValue(address.q).trim();

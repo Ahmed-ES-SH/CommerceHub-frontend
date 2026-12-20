@@ -2,6 +2,7 @@ import AdminFeaturedBoard from "@/app/components/adminDashboard/admin/featured/A
 import AdminFeaturedFailure from "@/app/components/adminDashboard/admin/featured/AdminFeaturedFailure";
 import AdminFeaturedHeading from "@/app/components/adminDashboard/admin/featured/AdminFeaturedHeading";
 import { getAdminFeatured } from "@/app/helpers/dashboard/getAdminFeatured";
+import { requirePlatformAdmin } from "@/app/helpers/global/currentUser";
 import { firstValue } from "@/app/helpers/global/firstValue";
 import type { AdminFeaturedData } from "@/app/lib/dashboard/adminFeaturedTypes";
 import type { AdminAddress } from "@/app/lib/dashboard/adminTypes";
@@ -16,6 +17,7 @@ export default async function AdminFeaturedScreen({
   locale: Locale;
   searchParams: AdminFeaturedSearchParams;
 }) {
+  await requirePlatformAdmin(locale);
   const address = await searchParams;
   const q = firstValue(address.q).trim();
   let data: AdminFeaturedData;

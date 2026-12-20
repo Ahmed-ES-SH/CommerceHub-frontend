@@ -6,8 +6,8 @@ import { deleteVendorStore } from "@/app/helpers/dashboard/deleteVendorStore";
 import { useLocale } from "@/app/hooks/global/useLocale";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import type { VendorStoreSettings } from "@/app/lib/dashboard/vendorTypes";
-import { getSessionSnapshot, writeSession } from "@/app/lib/global/mockSession";
 import { routes } from "@/app/lib/global/routes";
+import { patchSessionInMemory } from "@/app/lib/global/sessionStore";
 
 /*
   Delete store (build notes 8). The page knows two reasons to refuse and
@@ -40,10 +40,9 @@ export default function useVendorStoreDelete(settings: VendorStoreSettings, scen
     setMismatch(false);
   }
 
-  // The seller has no store from now on, so the session forgets it.
+  // The delete is a sample: the store is gone in this tab until the page reloads.
   function forgetStore() {
-    const session = getSessionSnapshot();
-    if (session.status === "signedIn") writeSession({ ...session.me, store: null });
+    patchSessionInMemory((me) => ({ ...me, store: null }));
   }
 
   async function confirm() {

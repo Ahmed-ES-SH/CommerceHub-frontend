@@ -1,22 +1,16 @@
-import { mockSignOut } from "@/app/helpers/global/mockSignIn";
-
-export type SignOutResult = { ok: true } | { ok: false; error: "failed" };
+import { sendToBff } from "@/app/helpers/global/sendToBff";
+import type { Locale } from "@/app/lib/global/locales";
+import { announceSessionChange } from "@/app/lib/global/sessionStore";
 
 /*
-  Signing out (build notes 16). The session ends and the cart is emptied,
-  because the cart is saved in the account.
-
-  SWAP POINT: replace mockSignOut() with a POST to the Next.js logout Route
-  Handler, which clears the httpOnly session cookie. The handler answers 204
-  when the session ends and 401 when there is no session left to end; a 401
-  means the shopper is already signed out, so signing out has succeeded.
+  Signing out (build notes 16). The /bff handler ends the session in the API
+  and clears the cookie, also while the API is down. It fails only when the
+  site itself can't be reached or refuses the request: the person is then
+  still signed in.
 */
-export async function signOut(scenario = "normal"): Promise<SignOutResult> {
-  if (scenario === "signout-failed") {
-    // The connection dropped before the session ended.
-    await new Promise((resolve) => setTimeout(resolve, 600));
-    return { ok: false, error: "failed" };
-  }
-  await mockSignOut();
+export async function signOut(locale: Locale): Promise<{ ok: boolean }> {
+  const answer = await sendToBff({ path: "/bff/auth/logout", locale });
+  if (answer.kind !== "ok") return { ok: false };
+  announceSessionChange();
   return { ok: true };
 }

@@ -1,11 +1,13 @@
 import { checkStoreSlug } from "@/app/helpers/dashboard/checkStoreSlug";
+import { SAMPLE_STORE_ID } from "@/app/helpers/global/sellerHome";
 import { SAMPLE_STORE_RETRY_AT } from "@/app/lib/dashboard/vendorConstants";
-import { setSessionStore } from "@/app/lib/global/mockSession";
+import type { SessionStore } from "@/app/lib/global/me";
+import { getSessionSnapshot, patchSessionInMemory } from "@/app/lib/global/sessionStore";
 import type { StoreFaceId } from "@/app/lib/global/storeFaces";
 
 /*
   Sends the store of a seller for review (build notes 08). The store waits
-  for the review team; the seller's session learns about it right away.
+  for the review team; the account menu learns about it right away.
 */
 
 export type SubmitStoreInput = {
@@ -23,7 +25,7 @@ export type SubmitStoreInput = {
 };
 
 export type SubmitStoreResult =
-  | { ok: true; data: { id: string; slug: string; name: string } }
+  | { ok: true; data: SessionStore }
   | { ok: false; code: "COULD_NOT_SEND" | "SLUG_TAKEN" }
   | { ok: false; code: "TOO_MANY_TRIES"; retry_at: string };
 
@@ -49,8 +51,17 @@ export async function submitStore(input: SubmitStoreInput): Promise<SubmitStoreR
     if (availability.status === "taken") return { ok: false, code: "SLUG_TAKEN" };
   }
 
-  const store = { id: "local-new", slug: input.slug.trim(), name: input.name.trim() };
-  // The seller's store waits for the review team from now on.
-  setSessionStore({ ...store, status: "pending" });
+  // The sample store waits for the review team in this tab, until the page reloads.
+  const session = getSessionSnapshot();
+  const current = session.status === "signedIn" ? session.me.store : null;
+  const store: SessionStore = {
+    id: current?.id ?? SAMPLE_STORE_ID,
+    slug: input.slug.trim(),
+    name: input.name.trim(),
+    status: "pending",
+    can_sell: false,
+    rejection_reason: null,
+  };
+  patchSessionInMemory((me) => ({ ...me, store }));
   return { ok: true, data: store };
 }

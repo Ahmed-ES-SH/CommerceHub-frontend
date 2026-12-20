@@ -9,7 +9,6 @@ type ResetPasswordPanelProps = {
   locale: Locale;
   email: string;
   token: string;
-  scenario: string;
 };
 
 /*
@@ -17,8 +16,8 @@ type ResetPasswordPanelProps = {
   under the card below 1080px), like Forgot password. The card and the steps
   share one state, so the step marks follow the card.
 */
-export default function ResetPasswordPanel({ locale, email, token, scenario }: ResetPasswordPanelProps) {
-  const form = useResetPasswordForm({ email, token, scenario });
+export default function ResetPasswordPanel({ locale, email, token }: ResetPasswordPanelProps) {
+  const form = useResetPasswordForm({ email, token });
   const { state } = form;
 
   return (

@@ -13,8 +13,8 @@ const namespaces = ["account", "myOrders", "auth", "errorPages", "street"] as co
   and footer around every page, so the cart and the account menu work here
   too.
 
-  SWAP POINT (research R5): signing in is not enforced yet; the L1 auth task
-  replaces these open pages with the session check the BFF cookie provides.
+  Each page checks for itself that someone is signed in (requireSignedIn): a
+  layout does not run again when the shopper moves between its pages.
 */
 export default async function UserDashboardLayout({
   children,

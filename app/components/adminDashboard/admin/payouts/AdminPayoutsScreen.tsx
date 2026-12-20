@@ -3,6 +3,7 @@ import AdminPayoutsBoard from "@/app/components/adminDashboard/admin/payouts/Adm
 import AdminPayoutsFailure from "@/app/components/adminDashboard/admin/payouts/AdminPayoutsFailure";
 import AdminPayoutsHeading from "@/app/components/adminDashboard/admin/payouts/AdminPayoutsHeading";
 import { getAdminPayouts, type AdminPayoutsAnswer } from "@/app/helpers/dashboard/getAdminPayouts";
+import { requirePlatformAdmin } from "@/app/helpers/global/currentUser";
 import { getMockScenario } from "@/app/helpers/global/getMockScenario";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
 import type { AdminAddress } from "@/app/lib/dashboard/adminTypes";
@@ -18,6 +19,7 @@ export default async function AdminPayoutsScreen({
   locale: Locale;
   searchParams: AdminPayoutsSearchParams;
 }) {
+  await requirePlatformAdmin(locale);
   const address = await searchParams;
   let answer: AdminPayoutsAnswer;
   try {

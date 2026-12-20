@@ -12,23 +12,62 @@ This repository is the Next.js app. The API is a separate Laravel project. Comme
 |---|---|
 | Pages | All built, in English and Arabic: website, sign-in, shopper, vendor dashboard and admin dashboard |
 | UI/UX audit | Fix waves 1 to 10 are done. Wave 11, the final check, was closed without being run |
-| API | **Not connected.** Every page runs on sample data |
-| Sign-in | **A mock.** The dashboards open without signing in, and nothing is access control yet |
-| Emails | Four templates are designed but not built. They belong to the backend |
+| API | **Connected for accounts only.** The catalogue, the cart, orders and both dashboards run on sample data |
+| Sign-in | Connected: sign in, register, sign out, password reset, the email code, name, email and password changes, and server checks on the pages that need an account. The language setting is not saved to the account yet |
+| Emails | The backend sends the password reset link and the email code. The other designed templates are not built |
 | Automated tests | None yet |
 
 [screens/SCREENS-STATUS.md](screens/SCREENS-STATUS.md) tracks each page and what is still open. Many pages there still wait for the owner's final review.
 
-**Next:** connect sign-in, the cart, checkout and payments to the API. [api-gaps.md](specs/001-remaining-screens/contracts/api-gaps.md) lists the data that the pages need and the API doesn't send yet.
+**Next:** connect the cart, checkout and payments to the API. [api-gaps.md](specs/001-remaining-screens/contracts/api-gaps.md) lists the data that the pages need and the API doesn't send yet.
 
 ## Run it
 
-You need Node.js 20.9 or newer. The app needs no environment variables while it runs on sample data.
+You need Node.js 20.9 or newer.
 
 ```bash
 npm install
+cp .env.example .env.local
 npm run dev
 ```
+
+The public pages work without the API. To sign in, the API has to run too:
+
+1. Open the folder that holds the `Makefile`, `compose.yaml` and `backend/`. Create the backend's settings, unless it has them already:
+
+   ```bash
+   [ -f backend/.env ] || cp backend/.env.example backend/.env
+   ```
+
+2. Put the same `BFF_SHARED_SECRET` in `backend/.env` and in this app's `.env.local`.
+3. Check who runs the containers (see below), then start the backend on <http://localhost:8000> and add the demo accounts:
+
+   ```bash
+   make up
+   make artisan ARGS="key:generate"   # only for a new backend/.env
+   make migrate
+   make artisan ARGS="db:seed --class=DemoAccountsSeeder"
+   make restart
+   ```
+
+4. Restart `npm run dev` after you change `.env.local`.
+
+`make up` builds the API image for the user who runs it, and the containers run as that user: uid 1000 for the first user on most Linux systems. They write to `backend/storage` and `backend/bootstrap/cache`, and `key:generate` writes to `backend/.env`. If the checkout belongs to another user, hand these over before `make up`:
+
+```bash
+sudo chown -R "$(id -u):$(id -g)" backend/storage backend/bootstrap/cache backend/.env
+```
+
+As root, `make up` fails, because the image can't be built for root. Use these commands in its place; the containers then run as uid 1000:
+
+```bash
+chown -R 1000:1000 backend/storage backend/bootstrap/cache backend/.env
+docker compose build
+make install
+make start
+```
+
+The reset link and the email code arrive by email. Locally the backend's `queue` service has to run, and the emails open in Mailpit at <http://localhost:8025>. The backend's `FRONTEND_URL` has to be the same address as `APP_ORIGIN`, because the reset link is built from it.
 
 Open <http://localhost:3000>. You are redirected to `/en` or `/ar`, depending on your browser's language. The sign-in page lists a demo account for each role: customer, vendor and admin.
 
@@ -44,6 +83,18 @@ Open <http://localhost:3000>. You are redirected to `/en` or `/ar`, depending on
 
 In development, many pages can show another state when you add `?mock=` to the address, for example `?mock=empty` or `?mock=save-failed`. Each page supports its own values. Production ignores the switch.
 
+## Sign-in and the API
+
+The browser never talks to the API. It calls this app's own `/bff/...` addresses, and this server calls Laravel and keeps the token in an `httpOnly` cookie, `ch_session`. So the two projects can live on different domains, and the API needs no CORS rule for this site.
+
+| Variable | In production |
+|---|---|
+| `API_INTERNAL_URL` | The API's origin, such as `https://api.example.com`. It must be `https`, without `/api` |
+| `APP_ORIGIN` | This site's public origin, such as `https://shop.example.com`. Signing in works on this address only, so not on Vercel's preview addresses. The API's `FRONTEND_URL` has the same value |
+| `BFF_SHARED_SECRET` | A long random value, the same in the API. Never in a `NEXT_PUBLIC_` variable |
+
+On Vercel, also keep "Enable access to System Environment Variables" on. The app passes the visitor's IP address to the API only where Vercel guarantees it. Without it, the API's rate limits see every visitor as one address.
+
 ## Stack
 
 - Next.js 16 (App Router, with `cacheComponents` on), React 19 and TypeScript
@@ -58,6 +109,7 @@ This Next.js version has breaking changes. Read the guides in `node_modules/next
 app/
   [locale]/       routes only, one group per area:
                   (website) (auth) (userDashboard) (vendorDashboard) (adminDashboard)
+  bff/            route handlers for the account: sign-in, passwords, email code, "who am I"
   components/     one folder per page, plus global/ and ui/ (shadcn/ui)
   hooks/  helpers/  lib/     each split into global/, website/ and dashboard/
   translations/   en/ and ar/, one JSON file per page or area
@@ -65,7 +117,7 @@ app/
 proxy.ts          adds the language to addresses that don't have one
 ```
 
-The sample data is in `app/lib/global/mockData/`, and the mock session is in `app/lib/global/mockSession.ts`.
+The sample data is in `app/lib/global/mockData/`. The server checks who is signed in with `app/helpers/global/currentUser.ts`.
 
 ## Rules to know
 

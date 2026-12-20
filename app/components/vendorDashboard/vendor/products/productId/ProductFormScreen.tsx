@@ -3,6 +3,7 @@ import FreshVisit from "@/app/components/global/FreshVisit";
 import ProductForm from "@/app/components/vendorDashboard/vendor/products/productId/ProductForm";
 import ProductFormFailure from "@/app/components/vendorDashboard/vendor/products/productId/ProductFormFailure";
 import { getProductFormData } from "@/app/helpers/dashboard/getProductFormData";
+import { requireStoreOwner } from "@/app/helpers/global/currentUser";
 import { getMockScenario } from "@/app/helpers/global/getMockScenario";
 import type { Locale } from "@/app/lib/global/locales";
 
@@ -22,6 +23,7 @@ export default async function ProductFormScreen({
   productId?: string;
   searchParams: Promise<SearchParams>;
 }) {
+  await requireStoreOwner(locale);
   const params = await searchParams;
   const outcome = await getProductFormData({ locale, productId, searchParams: params });
 

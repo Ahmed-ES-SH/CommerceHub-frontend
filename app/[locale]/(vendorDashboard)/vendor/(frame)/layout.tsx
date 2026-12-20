@@ -1,15 +1,10 @@
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import CartProvider from "@/app/components/global/CartProvider";
-import DashboardFrame from "@/app/components/global/DashboardFrame";
+import DashboardFrameLoading from "@/app/components/global/DashboardFrameLoading";
 import ToastProvider from "@/app/components/global/ToastProvider";
 import TranslationsProvider from "@/app/components/global/TranslationsProvider";
-import VendorPanelActions from "@/app/components/vendorDashboard/shared/VendorPanelActions";
-import VendorStoreBanner from "@/app/components/vendorDashboard/shared/VendorStoreBanner";
-import VendorStoreName from "@/app/components/vendorDashboard/shared/VendorStoreName";
-import VendorTopBarActions from "@/app/components/vendorDashboard/shared/VendorTopBarActions";
-import { getVendorStore } from "@/app/helpers/dashboard/getVendorStore";
-import { vendorNavRows } from "@/app/helpers/dashboard/vendorNavRows";
-import { getTranslations } from "@/app/helpers/global/getTranslations";
+import VendorFrame from "@/app/components/vendorDashboard/shared/VendorFrame";
 import { pickMessages } from "@/app/helpers/global/pickMessages";
 import { hasLocale } from "@/app/lib/global/locales";
 
@@ -34,12 +29,8 @@ const namespaces = [
   "subscribers",
 ] as const;
 
-/*
-  The seller dashboard (build notes 04): the frame, the store's name in the
-  top bar and the banner of a store that is not open, on every page of the
-  dashboard. The layout cannot read the address, so the banner reads the
-  state switch in the browser.
-*/
+// The seller dashboard. The frame reads who is signed in, so it waits inside
+// Suspense; nothing about the store stands outside it.
 export default async function VendorFrameLayout({
   children,
   params,
@@ -47,25 +38,13 @@ export default async function VendorFrameLayout({
   const { locale } = await params;
   if (!hasLocale(locale)) notFound();
 
-  const t = getTranslations(locale, "vendorFrame");
-  const store = getVendorStore();
-  const nav = vendorNavRows(locale, t.nav);
-
   return (
     <TranslationsProvider messages={pickMessages(locale, namespaces)}>
       <CartProvider>
         <ToastProvider>
-          <DashboardFrame
-            locale={locale}
-            labels={{ nav: t.frame.nav, menu: t.frame.menu, close: t.frame.close }}
-            nav={nav}
-            brand={<VendorStoreName store={store} demoLabel={t.topBar.demoStore} />}
-            actions={<VendorTopBarActions locale={locale} store={store} />}
-            panelExtra={<VendorPanelActions locale={locale} store={store} />}
-          >
-            <VendorStoreBanner store={store} />
-            {children}
-          </DashboardFrame>
+          <Suspense fallback={<DashboardFrameLoading />}>
+            <VendorFrame locale={locale}>{children}</VendorFrame>
+          </Suspense>
         </ToastProvider>
       </CartProvider>
     </TranslationsProvider>

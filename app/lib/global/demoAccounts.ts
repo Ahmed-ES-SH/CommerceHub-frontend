@@ -2,9 +2,9 @@
   Demo accounts (PRD §6.13 US-DEMO-01 AC1): exactly one shared account per
   demo role, shown with its credentials on the login page.
 
-  These are fake test values for the mocked sign-in (app/helpers/global/
-  mockSignIn.ts). The ".test" domain is reserved and never delivers mail.
-  When the BFF login lands, the real seed accounts replace these values.
+  The API's demo seeder (backend, DemoAccountsSeeder) creates the same three
+  accounts, so the two lists change together. They are public on purpose. The
+  ".test" domain is reserved and never delivers mail.
 */
 
 export const demoRoles = ["customer", "vendor", "admin"] as const;

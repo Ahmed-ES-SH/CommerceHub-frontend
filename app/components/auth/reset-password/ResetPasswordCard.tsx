@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import ResetPasswordChecking from "@/app/components/auth/reset-password/ResetPasswordChecking";
 import ResetPasswordDone from "@/app/components/auth/reset-password/ResetPasswordDone";
 import ResetPasswordExpired from "@/app/components/auth/reset-password/ResetPasswordExpired";
 import ResetPasswordForm from "@/app/components/auth/reset-password/ResetPasswordForm";
@@ -12,19 +11,17 @@ import { useTranslation } from "@/app/hooks/global/useTranslations";
 import { routes } from "@/app/lib/global/routes";
 
 /*
-  The card with the kerb under it. It holds one state at a time: the check,
-  the form, the password that was changed, or the link that no longer works.
+  The card with the kerb under it. It holds one state at a time: the form,
+  the password that was changed, or the link that no longer works.
   The link to sign in sits under the form, where the card has room for it.
 */
 export default function ResetPasswordCard({ form }: { form: ResetPasswordFormState }) {
   const locale = useLocale();
-  const t = useTranslation("resetPassword");
   const back = useTranslation("auth.forgotPassword");
   const { state, titleRef } = form;
 
   return (
     <AuthCard>
-      {state === "checking" && <ResetPasswordChecking label={t.checking} />}
       {state === "expired" && <ResetPasswordExpired titleRef={titleRef} />}
       {state === "done" && <ResetPasswordDone titleRef={titleRef} />}
       {state === "form" && (

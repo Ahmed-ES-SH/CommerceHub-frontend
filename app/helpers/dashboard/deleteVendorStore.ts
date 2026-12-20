@@ -1,6 +1,7 @@
 "use server";
 
 import { storeHasOrders } from "@/app/helpers/dashboard/getVendorStoreSettings";
+import { getCurrentUser } from "@/app/helpers/global/currentUser";
 import { mockLatency } from "@/app/helpers/global/mockLatency";
 import type { ActionResult } from "@/app/lib/global/actionResult";
 
@@ -28,6 +29,9 @@ export async function deleteVendorStore(
   scenario: string,
 ): Promise<DeleteVendorStoreResult> {
   try {
+    // Anyone can call a server action, whatever page is on their screen.
+    const me = await getCurrentUser();
+    if (!me?.store) return { ok: false, code: "FAILED" };
     await mockLatency();
     if (scenario === "demo" || scenario === "delete-demo") return { ok: false, code: "DEMO_RESTRICTED" };
     if (scenario === "delete-has-orders" || storeHasOrders(scenario)) return { ok: false, code: "STORE_HAS_ORDERS" };

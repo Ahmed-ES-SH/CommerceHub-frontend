@@ -45,7 +45,7 @@ export default function ResetPasswordForm({ form }: { form: ResetPasswordFormSta
 
       <AuthAccountChip icon={<User className="size-[22px]" />} label={t.accountPrefix} email={email} />
 
-      <form noValidate aria-labelledby={TITLE_ID} onSubmit={submit} className="grid gap-5">
+      <form method="post" noValidate aria-labelledby={TITLE_ID} onSubmit={submit} className="grid gap-5">
         <input
           type="text"
           name="username"

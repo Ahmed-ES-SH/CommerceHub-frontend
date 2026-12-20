@@ -1,16 +1,16 @@
 import type { ReactNode } from "react";
+import SessionWatch from "@/app/components/global/SessionWatch";
 import MyOrdersAwning from "@/app/components/userDashboard/orders/MyOrdersAwning";
 import MyOrdersEmpty from "@/app/components/userDashboard/orders/MyOrdersEmpty";
 import MyOrdersFailure from "@/app/components/userDashboard/orders/MyOrdersFailure";
 import MyOrdersFilters from "@/app/components/userDashboard/orders/MyOrdersFilters";
 import MyOrdersList from "@/app/components/userDashboard/orders/MyOrdersList";
-import MyOrdersLoading from "@/app/components/userDashboard/orders/MyOrdersLoading";
 import MyOrdersNoMatch from "@/app/components/userDashboard/orders/MyOrdersNoMatch";
 import MyOrdersPagination from "@/app/components/userDashboard/orders/MyOrdersPagination";
 import StillInCart from "@/app/components/userDashboard/orders/StillInCart";
-import SignedInOnly from "@/app/components/userDashboard/shared/SignedInOnly";
 import { getMyOrders, type MyOrdersList as MyOrdersListData } from "@/app/helpers/dashboard/getMyOrders";
-import { readMyOrdersAddress, myOrdersHref, type MyOrdersAddress } from "@/app/helpers/dashboard/myOrdersView";
+import { readMyOrdersAddress, type MyOrdersAddress } from "@/app/helpers/dashboard/myOrdersView";
+import { requireSignedIn } from "@/app/helpers/global/currentUser";
 import { firstValue } from "@/app/helpers/global/firstValue";
 import { getMockScenario } from "@/app/helpers/global/getMockScenario";
 import type { Locale } from "@/app/lib/global/locales";
@@ -46,6 +46,7 @@ function ordersSection(
   empty list, a search with no matches, or a load error.
 */
 export default async function MyOrdersScreen({ locale, searchParams }: MyOrdersScreenProps) {
+  const me = await requireSignedIn(locale);
   const searchValues = await searchParams;
   const scenario = getMockScenario(searchValues);
   const requestedPage = Number.parseInt(firstValue(searchValues.page), 10) || 1;
@@ -68,25 +69,20 @@ export default async function MyOrdersScreen({ locale, searchParams }: MyOrdersS
       : null;
 
   return (
-    <SignedInOnly
-      locale={locale}
-      returnTo={myOrdersHref(locale, address)}
-      fallback={<MyOrdersLoading locale={locale} />}
-    >
-      <main id="main" className="flex-1">
-        <MyOrdersAwning locale={locale} summary={summary} />
-        <div className="site-wrap pt-12 pb-12">
-          <div className="flex flex-col gap-10">
-            <div className="flex flex-col gap-6">
-              {orderPage && orderPage.orderCount > 0 && (
-                <MyOrdersFilters locale={locale} address={address} counts={orderPage.filterCounts} />
-              )}
-              {ordersSection(locale, orderPage, address)}
-            </div>
-            {orderPage && <StillInCart />}
+    <main id="main" className="flex-1">
+      <SessionWatch userId={me.id} />
+      <MyOrdersAwning locale={locale} summary={summary} />
+      <div className="site-wrap pt-12 pb-12">
+        <div className="flex flex-col gap-10">
+          <div className="flex flex-col gap-6">
+            {orderPage && orderPage.orderCount > 0 && (
+              <MyOrdersFilters locale={locale} address={address} counts={orderPage.filterCounts} />
+            )}
+            {ordersSection(locale, orderPage, address)}
           </div>
+          {orderPage && <StillInCart />}
         </div>
-      </main>
-    </SignedInOnly>
+      </div>
+    </main>
   );
 }

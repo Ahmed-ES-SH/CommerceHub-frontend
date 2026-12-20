@@ -6,13 +6,12 @@ import {
   getSessionSnapshot,
   subscribeSession,
   type Session,
-} from "@/app/lib/global/mockSession";
+} from "@/app/lib/global/sessionStore";
 
 /*
-  Current signed-in user for UI state (header account menu, demo banner).
-
-  SWAP POINT (research R5): this is NOT access control. Replace with the real
-  session check when the BFF auth endpoints land (L1).
+  The signed-in person for the interface (header account menu, demo strip).
+  It is not access control: pages and server actions check on the server
+  (app/helpers/global/currentUser.ts).
 */
 export function useSession(): Session {
   return useSyncExternalStore(subscribeSession, getSessionSnapshot, getServerSessionSnapshot);

@@ -10,8 +10,8 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/forgot-p
   return { title: t.metaTitle, description: t.metaDescription };
 }
 
-// Forgot password. UI only: a valid email shows the sent view; no request is
-// sent and no session changes. Wiring it to the BFF is a later task.
+// Forgot password. The form posts to /bff/auth/forgot-password, which answers
+// the same whether or not the address has an account.
 export default async function ForgotPasswordPage({ params }: PageProps<"/[locale]/forgot-password">) {
   const { locale } = await params;
   if (!hasLocale(locale)) notFound();

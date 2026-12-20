@@ -1,5 +1,5 @@
-import type { AccountType } from "@/app/helpers/global/mockRegister";
 import { safeReturnPath } from "@/app/helpers/global/signInDestination";
+import type { AccountType } from "@/app/lib/global/accountType";
 import type { Locale } from "@/app/lib/global/locales";
 import { routes } from "@/app/lib/global/routes";
 

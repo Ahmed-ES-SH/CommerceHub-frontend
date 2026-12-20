@@ -5,6 +5,7 @@ import VendorSubscribersHeading from "@/app/components/vendorDashboard/vendor/su
 import { getVendorStore } from "@/app/helpers/dashboard/getVendorStore";
 import { getVendorSubscribers } from "@/app/helpers/dashboard/getVendorSubscribers";
 import { subscribersAddress } from "@/app/helpers/dashboard/vendorSubscribersView";
+import { requireStoreOwner } from "@/app/helpers/global/currentUser";
 import { getMockScenario } from "@/app/helpers/global/getMockScenario";
 import type { Locale } from "@/app/lib/global/locales";
 
@@ -22,6 +23,7 @@ export default async function VendorSubscribersScreen({
   locale: Locale;
   searchParams: VendorSubscribersSearchParams;
 }) {
+  await requireStoreOwner(locale);
   const params = await searchParams;
   const scenario = getMockScenario(params);
   const { q, page } = subscribersAddress(params);

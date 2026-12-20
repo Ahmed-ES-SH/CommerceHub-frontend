@@ -11,8 +11,8 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/login">)
   return { title: t.metaTitle, description: t.metaDescription };
 }
 
-// Login (PRD §6.1, §6.13, §5.5). Sign-in is mocked until the BFF lands; see
-// app/helpers/global/mockSignIn.ts. The ?next= return path is read on submit.
+// Login (PRD §6.1, §6.13, §5.5). The form posts to /bff/auth/login. The ?next=
+// return path is read on submit.
 // The store wall and the form panel share one client form state; only the
 // six store fields the wall draws are sent to the browser.
 export default async function LoginPage({ params }: PageProps<"/[locale]/login">) {

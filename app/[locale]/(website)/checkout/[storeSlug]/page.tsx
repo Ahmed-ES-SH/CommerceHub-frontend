@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import SessionWatch from "@/app/components/global/SessionWatch";
 import CheckoutPage from "@/app/components/website/checkout/storeSlug/CheckoutPage";
 import CheckoutUnavailable from "@/app/components/website/checkout/storeSlug/CheckoutUnavailable";
+import { requireSignedIn } from "@/app/helpers/global/currentUser";
 import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
 import { getStore } from "@/app/helpers/website/getStore";
@@ -31,12 +33,18 @@ export default async function CheckoutRoute({
 }: PageProps<"/[locale]/checkout/[storeSlug]">) {
   const { locale, storeSlug } = await params;
   if (!hasLocale(locale)) notFound();
+  const me = await requireSignedIn(locale);
   const storefront = await getStore(storeSlug);
   if (!storefront) notFound();
 
-  return "unavailable" in storefront ? (
-    <CheckoutUnavailable locale={locale} storeName={storefront.store.name} />
-  ) : (
-    <CheckoutPage locale={locale} store={storefront.store} />
+  return (
+    <>
+      <SessionWatch userId={me.id} />
+      {"unavailable" in storefront ? (
+        <CheckoutUnavailable locale={locale} storeName={storefront.store.name} />
+      ) : (
+        <CheckoutPage locale={locale} store={storefront.store} />
+      )}
+    </>
   );
 }

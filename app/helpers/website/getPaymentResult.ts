@@ -60,9 +60,8 @@ export type PaymentResult = {
   address is only a key that finds it.
 
   SWAP POINT: replace this sample lookup with GET /orders/{orderNumber}. The
-  real answer holds the details only for the buyer's own cookie; this sample
-  takes the "owned" flag, because the sample session lives in the browser and
-  the server cannot check it.
+  real answer holds the details only for the buyer; this sample takes the
+  "owned" flag from the page, which checks who is signed in.
 */
 export function getPaymentResult(request: {
   orderNumber: string;

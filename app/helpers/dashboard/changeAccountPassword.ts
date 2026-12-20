@@ -1,45 +1,22 @@
-import { mockLatency } from "@/app/helpers/global/mockLatency";
-import type { AccountFailureCode } from "@/app/lib/dashboard/accountTypes";
+import { patchAccount } from "@/app/helpers/dashboard/patchAccount";
+import type { AccountFailureCode, AccountTooManyTries } from "@/app/lib/dashboard/accountTypes";
 import type { ActionResult } from "@/app/lib/global/actionResult";
+import type { Locale } from "@/app/lib/global/locales";
+import type { Me } from "@/app/lib/global/me";
 
-export type ChangeAccountPasswordCode = AccountFailureCode | "SAME_PASSWORD";
+export type ChangeAccountPasswordResult =
+  | ActionResult<Me, AccountFailureCode | "SAME_PASSWORD">
+  | AccountTooManyTries;
 
-export type ChangeAccountPasswordResult = ActionResult<null, ChangeAccountPasswordCode>;
-
-export type ChangeAccountPasswordInput = {
-  currentPassword: string;
-  newPassword: string;
-  scenario: string;
-};
-
-/*
-  Changes the password. This device stays signed in; the API signs the
-  others out (build notes 17).
-
-  SWAP POINT: replace the body with a PATCH to the Next.js route handler
-  that calls Laravel's PATCH /api/me/password with the current and the new
-  password. Neither is logged or stored here. Demo accounts get
-  DEMO_RESTRICTED from the API. Review states: "?mock=wrong-password",
-  "too-many", "save-failed", "demo".
-*/
+/* Changes the password. This device stays signed in; the API signs the others out (build notes 17). */
 export async function changeAccountPassword(
-  input: ChangeAccountPasswordInput,
+  passwords: { password: string; current_password: string },
+  locale: Locale,
 ): Promise<ChangeAccountPasswordResult> {
-  try {
-    await mockLatency();
-    const refused = refusalOf(input);
-    if (refused) return { ok: false, code: refused };
-    return { ok: true, data: null };
-  } catch {
-    return { ok: false, code: "FAILED" };
+  const answer = await patchAccount(passwords, locale);
+  // The form has checked the length, so what is left is that it is the current one.
+  if (!answer.ok && answer.code === "FAILED" && answer.fields.includes("password")) {
+    return { ok: false, code: "SAME_PASSWORD" };
   }
-}
-
-function refusalOf(input: ChangeAccountPasswordInput): ChangeAccountPasswordCode | null {
-  if (input.scenario === "demo") return "DEMO_RESTRICTED";
-  if (input.scenario === "too-many") return "TOO_MANY";
-  if (input.scenario === "wrong-password") return "WRONG_PASSWORD";
-  if (input.scenario === "save-failed") return "FAILED";
-  if (input.newPassword === input.currentPassword) return "SAME_PASSWORD";
-  return null;
+  return answer;
 }

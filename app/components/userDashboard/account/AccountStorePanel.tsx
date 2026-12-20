@@ -5,11 +5,12 @@ import AccountPanel from "@/app/components/userDashboard/account/AccountPanel";
 import AccountStorePreview from "@/app/components/userDashboard/account/AccountStorePreview";
 import PillLink from "@/app/components/global/PillLink";
 import { storeStatusKey } from "@/app/helpers/dashboard/storeStatusKey";
+import { sellerHome } from "@/app/helpers/global/sellerHome";
 import { useLocale } from "@/app/hooks/global/useLocale";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import { accountPillOnNight } from "@/app/lib/dashboard/accountStyles";
 import type { AccountStoreFront } from "@/app/lib/dashboard/accountTypes";
-import type { SessionStore } from "@/app/lib/global/mockSession";
+import type { SessionStore } from "@/app/lib/global/me";
 import { routes } from "@/app/lib/global/routes";
 import { cn } from "@/app/lib/global/utils";
 
@@ -61,7 +62,7 @@ export default function AccountStorePanel({ store, storeFronts }: AccountStorePa
             </p>
           </div>
           <PillLink
-            href={store ? routes.vendor.overview(locale) : routes.vendor.createStore(locale)}
+            href={store ? sellerHome(locale, store) : routes.vendor.createStore(locale)}
             variant="line"
             className={cn(accountPillOnNight, "shrink-0 px-7")}
           >

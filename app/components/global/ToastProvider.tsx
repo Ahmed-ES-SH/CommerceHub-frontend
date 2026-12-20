@@ -6,6 +6,7 @@ import { useLocale } from "@/app/hooks/global/useLocale";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import { ToastContext, type ToastLink } from "@/app/hooks/global/useToast";
 import { routes } from "@/app/lib/global/routes";
+import { takeKeptToast } from "@/app/lib/global/toastAfterLoad";
 
 const TOAST_MS = 3400;
 
@@ -34,6 +35,15 @@ export default function ToastProvider({ children }: { children: ReactNode }) {
   );
 
   useEffect(() => () => clearTimeout(timer.current), []);
+
+  // After the first paint, so the live region is there before its message.
+  useEffect(() => {
+    const opening = setTimeout(() => {
+      const kept = takeKeptToast();
+      if (kept) showToast(kept, null);
+    });
+    return () => clearTimeout(opening);
+  }, [showToast]);
 
   const api = useMemo(() => ({ showToast }), [showToast]);
 

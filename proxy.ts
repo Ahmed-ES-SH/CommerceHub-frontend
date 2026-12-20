@@ -1,16 +1,26 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { defaultLocale, hasLocale, type Locale } from "@/app/lib/global/locales";
+import { PAGE_PATH_HEADER } from "@/app/lib/global/pagePathHeader";
 
 // Every page lives under app/[locale]. A path without a locale is sent to the
 // visitor's preferred language: "/" becomes "/ar" or "/en".
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const firstSegment = pathname.split("/")[1] ?? "";
-  if (hasLocale(firstSegment)) return;
+  if (hasLocale(firstSegment)) return withPagePath(request);
 
   const locale = preferredLocale(request);
   request.nextUrl.pathname = `/${locale}${pathname === "/" ? "" : pathname}`;
   return NextResponse.redirect(request.nextUrl);
+}
+
+// Tells the page its own address, so a guard can send the visitor back to it
+// after signing in. This is not access control: the pages check for themselves
+// (app/helpers/global/currentUser.ts).
+function withPagePath(request: NextRequest) {
+  const headers = new Headers(request.headers);
+  headers.set(PAGE_PATH_HEADER, request.nextUrl.pathname + request.nextUrl.search);
+  return NextResponse.next({ request: { headers } });
 }
 
 // A saved choice (the "locale" cookie, set by a future language switcher)
@@ -33,6 +43,7 @@ function preferredLocale(request: NextRequest): Locale {
 }
 
 export const config = {
-  // Skip Next internals, API routes and files with an extension (public/).
-  matcher: ["/((?!_next|api|.*\\..*).*)"],
+  // Skip Next internals, API routes, the /bff/ route handlers and files with an
+  // extension (public/).
+  matcher: ["/((?!_next|api|bff/|.*\\..*).*)"],
 };

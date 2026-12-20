@@ -86,7 +86,7 @@ export default function StoreNewsletterSection({
             </p>
           </div>
 
-          <form noValidate onSubmit={submit} aria-labelledby={headingId} className="grid gap-3">
+          <form method="post" noValidate onSubmit={submit} aria-labelledby={headingId} className="grid gap-3">
             <label htmlFor={`${formId}-email`} className="text-[0.85rem] font-semibold">
               {t.emailLabel}
             </label>

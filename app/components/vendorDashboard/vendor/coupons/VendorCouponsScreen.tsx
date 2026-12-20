@@ -9,6 +9,7 @@ import {
   knownCouponSort,
   knownCouponStatus,
 } from "@/app/helpers/dashboard/vendorCouponsView";
+import { requireStoreOwner } from "@/app/helpers/global/currentUser";
 import { firstValue } from "@/app/helpers/global/firstValue";
 import { getMockScenario } from "@/app/helpers/global/getMockScenario";
 import type { Locale } from "@/app/lib/global/locales";
@@ -29,6 +30,7 @@ export default async function VendorCouponsScreen({
   locale: Locale;
   searchParams: VendorCouponsSearchParams;
 }) {
+  await requireStoreOwner(locale);
   const params = await searchParams;
   const scenario = getMockScenario(params);
   const status = knownCouponStatus(firstValue(params.status));

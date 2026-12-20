@@ -48,7 +48,7 @@ export default function AccountPasswordPanel({ password, demo }: AccountPassword
         </AccountPanelHeading>
         <p className="m-0 text-[0.95rem] text-dusk-ink">{t.password.devicesHint}</p>
       </div>
-      <form noValidate onSubmit={password.submit} className="flex flex-1 flex-col gap-5">
+      <form method="post" noValidate onSubmit={password.submit} className="flex flex-1 flex-col gap-5">
         <PasswordField
           id="account-current-password"
           label={t.password.current}

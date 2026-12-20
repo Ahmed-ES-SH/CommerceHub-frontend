@@ -205,7 +205,7 @@ export default function DialogShell(props: DialogShellProps) {
           </button>
         </div>
         {props.mode === "form" ? (
-          <form noValidate aria-busy={busy || undefined} onSubmit={handleFormSubmit} className="grid gap-5">
+          <form method="post" noValidate aria-busy={busy || undefined} onSubmit={handleFormSubmit} className="grid gap-5">
             {body}
           </form>
         ) : (

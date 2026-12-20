@@ -1,0 +1,88 @@
+import * as z from "zod/mini";
+import type { Locale } from "@/app/lib/global/locales";
+import { refreshSession } from "@/app/lib/global/sessionStore";
+
+/*
+  The way the browser talks to this site's own /bff handlers. The answers
+  never hold the token.
+*/
+
+/** Why a request failed, when the values that were sent are not the reason. */
+export type BffFailure =
+  | { kind: "tooMany"; seconds: number }
+  /** The API behind the site doesn't answer. */
+  | { kind: "unavailable" }
+  /** The site itself can't be reached. */
+  | { kind: "offline" }
+  | { kind: "unexpected" };
+
+export type BffAnswer =
+  /** `body` is null when the answer has none (204). */
+  | { kind: "ok"; body: unknown }
+  /** The API understood the request and said no: its code, and the fields it names. */
+  | { kind: "refused"; status: number; code: string; fields: string[] }
+  | { kind: "failed"; failure: BffFailure };
+
+export type BffRequest = {
+  method?: "POST" | "PATCH";
+  path: `/bff/${string}`;
+  body?: Record<string, string | boolean | undefined>;
+  /** The language of the page: an email that follows is written in it. */
+  locale: Locale;
+};
+
+/** What a 429 without Retry-After stands for. */
+const DEFAULT_WAIT_S = 60;
+
+const refusalSchema = z.object({
+  code: z.string(),
+  errors: z.nullable(z.record(z.string(), z.unknown())),
+});
+
+function failed(failure: BffFailure): BffAnswer {
+  return { kind: "failed", failure };
+}
+
+function secondsToWait(retryAfter: string | null): number {
+  const seconds = Number(retryAfter);
+  return seconds > 0 ? Math.ceil(seconds) : DEFAULT_WAIT_S;
+}
+
+async function readAnswer(response: Response): Promise<BffAnswer> {
+  if (response.status === 429) {
+    return failed({ kind: "tooMany", seconds: secondsToWait(response.headers.get("retry-after")) });
+  }
+  if (response.status === 503) return failed({ kind: "unavailable" });
+  // The session is over: asking again lets SessionWatch send the person to sign in.
+  if (response.status === 401) refreshSession();
+
+  const text = await response.text();
+  const body: unknown = text ? JSON.parse(text) : null;
+  if (response.ok) return { kind: "ok", body };
+  const { code, errors } = refusalSchema.parse(body);
+  return { kind: "refused", status: response.status, code, fields: Object.keys(errors ?? {}) };
+}
+
+export async function sendToBff({ method = "POST", path, body, locale }: BffRequest): Promise<BffAnswer> {
+  const headers = new Headers({ "Accept-Language": locale });
+  if (body) headers.set("Content-Type", "application/json");
+  let response: Response;
+  try {
+    response = await fetch(path, {
+      method,
+      headers,
+      body: body && JSON.stringify(body),
+      // The address of the reset page holds a token, so it is never the referrer.
+      // "no-referrer" could make a browser send "Origin: null", which /bff refuses.
+      referrerPolicy: "origin",
+    });
+  } catch {
+    return failed({ kind: "offline" });
+  }
+  try {
+    return await readAnswer(response);
+  } catch {
+    // Not the JSON that /bff sends, such as an error page of the host.
+    return failed({ kind: "unexpected" });
+  }
+}

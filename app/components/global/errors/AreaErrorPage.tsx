@@ -11,8 +11,8 @@ type AreaErrorPageProps = {
 };
 
 /*
-  Shared error boundary body for areas that sit inside SiteChrome (website and
-  shopper dashboard): supplies the fixed closed-front street and passes retry
+  Shared error boundary body of the areas (website, shopper, vendor and admin;
+  the last two show it without a frame): supplies the fixed closed-front street and passes retry
   to GeneralErrorPage (research R9).
 */
 export default function AreaErrorPage({ error, retry }: AreaErrorPageProps) {

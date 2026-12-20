@@ -5,9 +5,9 @@ import { useRouter } from "next/navigation";
 import type { CreateStoreMode } from "@/app/hooks/dashboard/useCreateStoreForm";
 import { isFailedRequest } from "@/app/helpers/dashboard/isFailedRequest";
 import { submitStore, type SubmitStoreInput, type SubmitStoreResult } from "@/app/helpers/dashboard/submitStore";
+import { sellerHome } from "@/app/helpers/global/sellerHome";
 import { useLocale } from "@/app/hooks/global/useLocale";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
-import { routes } from "@/app/lib/global/routes";
 import { clearStoreDraft } from "@/app/lib/global/storeDraftStore";
 
 /*
@@ -50,9 +50,9 @@ export function useCreateStoreSend({
       }
     }
     if (result.ok) {
-      // Still pending until the overview opens, so the store can't be sent twice.
+      // Still pending until the next page opens, so the store can't be sent twice.
       clearStoreDraft();
-      router.replace(routes.vendor.overview(locale));
+      router.replace(sellerHome(locale, result.data));
       return;
     }
     setPending(false);

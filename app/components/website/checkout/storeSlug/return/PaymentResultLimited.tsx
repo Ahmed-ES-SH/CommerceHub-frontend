@@ -4,7 +4,7 @@ import PillLink from "@/app/components/global/PillLink";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import type { PaymentResult } from "@/app/helpers/website/getPaymentResult";
 import type { Locale } from "@/app/lib/global/locales";
-import type { Session } from "@/app/lib/global/mockSession";
+import type { Session } from "@/app/lib/global/sessionStore";
 import { routes } from "@/app/lib/global/routes";
 import { PAYMENT_OUTCOME_ICONS } from "@/app/lib/website/paymentOutcomeIcons";
 

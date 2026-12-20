@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import PaymentResultPage from "@/app/components/website/checkout/storeSlug/return/PaymentResultPage";
+import { getCurrentUser, SessionUnavailableError } from "@/app/helpers/global/currentUser";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
 import { getMyOrder } from "@/app/helpers/dashboard/getMyOrder";
 import { getPaymentResult } from "@/app/helpers/website/getPaymentResult";
@@ -21,6 +22,19 @@ export async function generateMetadata({
   };
 }
 
+/*
+  Someone who has just paid sees the payment's status even while nobody can
+  say who is signed in; only the order's details wait for that.
+*/
+async function signedInUserId(): Promise<number | null> {
+  try {
+    return (await getCurrentUser())?.id ?? null;
+  } catch (error) {
+    if (error instanceof SessionUnavailableError) return null;
+    throw error;
+  }
+}
+
 export default async function PaymentResultRoute({
   params,
   searchParams,
@@ -32,11 +46,13 @@ export default async function PaymentResultRoute({
   // Stripe sends the shopper back with canceled=1 when they left the payment
   // page without paying.
   const canceled = query.canceled === "1";
-  const owned = orderNumber !== "" && (await getMyOrder(orderNumber)) !== null;
+  const userId = await signedInUserId();
+  const owned =
+    orderNumber !== "" && userId !== null && (await getMyOrder(orderNumber)) !== null;
   const paymentResult = orderNumber
     ? getPaymentResult({ orderNumber, storeSlug, locale, canceled, owned })
     : null;
   if (!paymentResult) notFound();
 
-  return <PaymentResultPage locale={locale} paymentResult={paymentResult} />;
+  return <PaymentResultPage locale={locale} paymentResult={paymentResult} ownerId={owned ? userId : null} />;
 }

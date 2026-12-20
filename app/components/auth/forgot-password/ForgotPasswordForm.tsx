@@ -1,15 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState, type FormEvent } from "react";
 import ForgotPasswordSent from "@/app/components/auth/forgot-password/ForgotPasswordSent";
 import AuthCard from "@/app/components/auth/shared/AuthCard";
 import AuthCardTitle from "@/app/components/auth/shared/AuthCardTitle";
+import AuthError from "@/app/components/auth/shared/AuthError";
 import AuthField from "@/app/components/auth/shared/AuthField";
 import PillButton from "@/app/components/global/PillButton";
+import { authFailureText } from "@/app/helpers/global/authFailureText";
 import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { isolate } from "@/app/helpers/global/isolate";
-import { validateEmail, type EmailError } from "@/app/helpers/global/validateCredentials";
+import { useForgotPasswordForm } from "@/app/hooks/global/useForgotPasswordForm";
 import { useLocale } from "@/app/hooks/global/useLocale";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import { routes } from "@/app/lib/global/routes";
@@ -17,46 +18,16 @@ import { routes } from "@/app/lib/global/routes";
 const TITLE_ID = "forgot-password-title";
 
 /*
-  The reset card. A valid email swaps the request form for the sent view;
-  nothing is sent and no session changes. The sent view takes focus, and
-  "Try another email" brings the form back with the email field focused.
+  The reset card. Once the API has taken the request, the form gives way to
+  the sent view, which takes focus; "Try another email" brings it back.
 */
 export default function ForgotPasswordForm() {
   const locale = useLocale();
   const t = useTranslation("auth.forgotPassword");
   const fields = useTranslation("auth.fields");
-  const [email, setEmail] = useState("");
-  const [error, setError] = useState<EmailError | undefined>();
-  const [checkAsTyped, setCheckAsTyped] = useState(false);
-  const [sentEmail, setSentEmail] = useState<string | null>(null);
-  const emailRef = useRef<HTMLInputElement>(null);
-  const returnFocus = useRef(false);
-
-  useEffect(() => {
-    if (returnFocus.current && sentEmail === null) {
-      returnFocus.current = false;
-      emailRef.current?.focus();
-    }
-  }, [sentEmail]);
-
-  function changeEmail(value: string) {
-    setEmail(value);
-    if (checkAsTyped) setError(validateEmail(value));
-  }
-
-  function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const found = validateEmail(email);
-    setError(found);
-    setCheckAsTyped(true);
-    if (found) return emailRef.current?.focus();
-    setSentEmail(email.trim());
-  }
-
-  function tryAnother() {
-    returnFocus.current = true;
-    setSentEmail(null);
-  }
+  const failures = useTranslation("auth.failures");
+  const { email, error, failure, sending, sentEmail, emailRef, changeEmail, submit, tryAnother } =
+    useForgotPasswordForm();
 
   const emailError =
     error && formatMessage(fields.errors[error], { example: isolate("name@example.com") });
@@ -72,7 +43,7 @@ export default function ForgotPasswordForm() {
             <p className="m-0 max-w-[46ch] text-dusk-ink">{t.lede}</p>
           </div>
 
-          <form noValidate aria-labelledby={TITLE_ID} onSubmit={submit} className="grid gap-5">
+          <form method="post" noValidate aria-labelledby={TITLE_ID} onSubmit={submit} className="grid gap-5">
             <AuthField
               ref={emailRef}
               id="forgot-password-email"
@@ -94,8 +65,11 @@ export default function ForgotPasswordForm() {
             <div role="alert" className="sr-only">
               {emailError}
             </div>
-            <PillButton type="submit" variant="accent" className="w-full">
-              {t.submit}
+            <div role="alert" className={failure ? undefined : "sr-only"}>
+              {failure && <AuthError>{authFailureText(failure, failures, locale)}</AuthError>}
+            </div>
+            <PillButton type="submit" variant="accent" className="w-full" disabled={sending}>
+              {sending ? t.submitting : t.submit}
             </PillButton>
           </form>
         </div>

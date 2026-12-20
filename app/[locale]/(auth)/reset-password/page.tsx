@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ResetPasswordPanel from "@/app/components/auth/reset-password/ResetPasswordPanel";
 import { firstValue } from "@/app/helpers/global/firstValue";
-import { getMockScenario } from "@/app/helpers/global/getMockScenario";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
 import { defaultLocale, hasLocale } from "@/app/lib/global/locales";
 
@@ -22,9 +21,8 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/reset-pa
 // for the request: the route is opted out of the instant validation.
 export const instant = false;
 
-// Set a new password (build notes 17). UI only: the link is checked and the
-// password is saved by the sample helpers; no request is sent and no session
-// changes. Wiring it to the BFF is a later task.
+// Set a new password (build notes 17). The form posts to
+// /bff/auth/reset-password, which also tells whether the link still works.
 export default async function ResetPasswordPage({
   params,
   searchParams,
@@ -40,7 +38,6 @@ export default async function ResetPasswordPage({
           locale={locale}
           email={firstValue(query.email)}
           token={firstValue(query.token)}
-          scenario={getMockScenario(query)}
         />
       </div>
     </main>

@@ -7,7 +7,8 @@ export type SignInReason =
   | { key: "order"; number: string }
   | { key: "account" }
   | { key: "checkout" }
-  | { key: "createStore" };
+  | { key: "createStore" }
+  | { key: "verifyEmail" };
 
 const LOCALE = `(?:${locales.join("|")})`;
 const ORDERS = new RegExp(`^/${LOCALE}/orders$`);
@@ -15,6 +16,7 @@ const ORDER = new RegExp(`^/${LOCALE}/orders/([^/]+)$`);
 const ACCOUNT = new RegExp(`^/${LOCALE}/account$`);
 const CHECKOUT = new RegExp(`^/${LOCALE}/checkout/`);
 const CREATE_STORE = new RegExp(`^/${LOCALE}/vendor/create-store$`);
+const VERIFY_EMAIL = new RegExp(`^/${LOCALE}/verify-email$`);
 
 /** An order number that may be put in the page as text. */
 const ORDER_NUMBER = /^CH-\d+$/;
@@ -33,6 +35,7 @@ export function signInReason(value: string | null): SignInReason | null {
   if (ACCOUNT.test(clean)) return { key: "account" };
   if (CHECKOUT.test(clean)) return { key: "checkout" };
   if (CREATE_STORE.test(clean)) return { key: "createStore" };
+  if (VERIFY_EMAIL.test(clean)) return { key: "verifyEmail" };
 
   const order = clean.match(ORDER);
   if (order && ORDER_NUMBER.test(order[1])) return { key: "order", number: order[1] };
