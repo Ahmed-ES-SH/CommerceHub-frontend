@@ -8,9 +8,7 @@ import ProductStoreBand from "@/app/components/website/s/storeSlug/products/prod
 import ProductWindow from "@/app/components/website/s/storeSlug/products/productSlug/ProductWindow";
 import StoreBreadcrumb from "@/app/components/website/shared/StoreBreadcrumb";
 import StoreUnavailablePage from "@/app/components/website/shared/StoreUnavailablePage";
-import TranslationsProvider from "@/app/components/global/TranslationsProvider";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
-import { pickMessages } from "@/app/helpers/global/pickMessages";
 import { getProduct } from "@/app/helpers/website/getProduct";
 import { getAllProductParams } from "@/app/helpers/website/getAllProductParams";
 import { getStoreProducts } from "@/app/helpers/website/getStoreProducts";
@@ -58,20 +56,18 @@ export default async function ProductPage({
   const longDescription = product.description.length > DESCRIPTION_INLINE_LIMIT;
 
   return (
-    <TranslationsProvider messages={pickMessages(locale, ["product"])}>
-      <main id="main" className="site-wrap flex-1 py-8 max-sm:py-5" style={storeThemeStyle(product.store.theme)}>
-        <div className="flex flex-col gap-7">
-          <StoreBreadcrumb store={product.store} locale={locale} productName={product.name} mobileStoreOnly />
-          <div>
-            <ProductStoreBand product={product} locale={locale} />
-            <ProductWindow product={product} locale={locale} />
-            <div aria-hidden="true" className="kerb -ms-2.5 -me-2.5" />
-          </div>
-          {longDescription && <ProductDescription description={product.description} locale={locale} />}
-          <ProductBagWorks store={product.store} locale={locale} />
-          <MoreFromStore products={moreProducts} productCount={productCount} store={product.store} locale={locale} />
+    <main id="main" className="site-wrap flex-1 py-8 max-sm:py-5" style={storeThemeStyle(product.store.theme)}>
+      <div className="flex flex-col gap-7">
+        <StoreBreadcrumb store={product.store} locale={locale} productName={product.name} mobileStoreOnly />
+        <div>
+          <ProductStoreBand product={product} locale={locale} />
+          <ProductWindow product={product} locale={locale} />
+          <div aria-hidden="true" className="kerb -ms-2.5 -me-2.5" />
         </div>
-      </main>
-    </TranslationsProvider>
+        {longDescription && <ProductDescription description={product.description} locale={locale} />}
+        <ProductBagWorks store={product.store} locale={locale} />
+        <MoreFromStore products={moreProducts} productCount={productCount} store={product.store} locale={locale} />
+      </div>
+    </main>
   );
 }

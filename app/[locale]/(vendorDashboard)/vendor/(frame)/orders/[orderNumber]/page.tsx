@@ -1,18 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import TranslationsProvider from "@/app/components/global/TranslationsProvider";
 import VendorOrderLoading from "@/app/components/vendorDashboard/vendor/orders/orderNumber/VendorOrderLoading";
 import VendorOrderScreen, {
   type VendorOrderSearchParams,
 } from "@/app/components/vendorDashboard/vendor/orders/orderNumber/VendorOrderScreen";
 import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
-import { pickMessages } from "@/app/helpers/global/pickMessages";
 import { hasLocale } from "@/app/lib/global/locales";
-
-// The texts that the client parts of the page read.
-const namespaces = ["vendorOrders", "status"] as const;
 
 type VendorOrderPageProps = {
   params: Promise<{ locale: string; orderNumber: string }>;
@@ -41,11 +36,9 @@ export default function VendorOrderPage({ params, searchParams }: VendorOrderPag
       {params.then(({ locale, orderNumber }) => {
         if (!hasLocale(locale)) notFound();
         return (
-          <TranslationsProvider messages={pickMessages(locale, namespaces)}>
-            <Suspense fallback={<VendorOrderLoading locale={locale} />}>
-              <VendorOrderScreen locale={locale} orderNumber={orderNumber} searchParams={searchParams} />
-            </Suspense>
-          </TranslationsProvider>
+          <Suspense fallback={<VendorOrderLoading locale={locale} />}>
+            <VendorOrderScreen locale={locale} orderNumber={orderNumber} searchParams={searchParams} />
+          </Suspense>
         );
       })}
     </Suspense>

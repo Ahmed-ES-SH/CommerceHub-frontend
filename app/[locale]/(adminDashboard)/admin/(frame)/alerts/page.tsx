@@ -18,7 +18,6 @@ export async function generateMetadata({ params }: AlertsPageProps): Promise<Met
   return { title: t.metaTitle, description: t.metaDescription };
 }
 
-// The frame's provider already carries the texts of "adminFrame" that the client parts read.
 export default async function AlertsPage({ params, searchParams }: AlertsPageProps) {
   const { locale } = await params;
   if (!hasLocale(locale)) notFound();

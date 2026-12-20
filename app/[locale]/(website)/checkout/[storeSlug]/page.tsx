@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import TranslationsProvider from "@/app/components/global/TranslationsProvider";
 import CheckoutPage from "@/app/components/website/checkout/storeSlug/CheckoutPage";
 import CheckoutUnavailable from "@/app/components/website/checkout/storeSlug/CheckoutUnavailable";
 import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
-import { pickMessages } from "@/app/helpers/global/pickMessages";
 import { getStore } from "@/app/helpers/website/getStore";
 import { hasLocale } from "@/app/lib/global/locales";
 
@@ -36,13 +34,9 @@ export default async function CheckoutRoute({
   const storefront = await getStore(storeSlug);
   if (!storefront) notFound();
 
-  return (
-    <TranslationsProvider messages={pickMessages(locale, ["checkout"])}>
-      {"unavailable" in storefront ? (
-        <CheckoutUnavailable locale={locale} storeName={storefront.store.name} />
-      ) : (
-        <CheckoutPage locale={locale} store={storefront.store} />
-      )}
-    </TranslationsProvider>
+  return "unavailable" in storefront ? (
+    <CheckoutUnavailable locale={locale} storeName={storefront.store.name} />
+  ) : (
+    <CheckoutPage locale={locale} store={storefront.store} />
   );
 }

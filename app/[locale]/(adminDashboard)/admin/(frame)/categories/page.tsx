@@ -1,13 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import TranslationsProvider from "@/app/components/global/TranslationsProvider";
 import AdminCategoriesLoading from "@/app/components/adminDashboard/admin/categories/AdminCategoriesLoading";
 import AdminCategoriesScreen, {
   type AdminCategoriesSearchParams,
 } from "@/app/components/adminDashboard/admin/categories/AdminCategoriesScreen";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
-import { pickMessages } from "@/app/helpers/global/pickMessages";
 import { hasLocale } from "@/app/lib/global/locales";
 
 type AdminCategoriesPageProps = {
@@ -32,10 +30,8 @@ export default async function AdminCategoriesPage({ params, searchParams }: Admi
   if (!hasLocale(locale)) notFound();
 
   return (
-    <TranslationsProvider messages={pickMessages(locale, ["categories"])}>
-      <Suspense fallback={<AdminCategoriesLoading />}>
-        <AdminCategoriesScreen locale={locale} searchParams={searchParams} />
-      </Suspense>
-    </TranslationsProvider>
+    <Suspense fallback={<AdminCategoriesLoading />}>
+      <AdminCategoriesScreen locale={locale} searchParams={searchParams} />
+    </Suspense>
   );
 }

@@ -91,8 +91,7 @@ export type StatusBadgeProps = (
   One badge style across order, payment, delivery and store statuses (build
   notes 04): 28px pill, distinct icon per status so it never relies on color
   alone. White with a 1.5px outline, grey without one for a status that has
-  ended, and light marigold for one that waits for the reader. Needs
-  "status" in an ancestor <TranslationsProvider>.
+  ended, and light marigold for one that waits for the reader.
 */
 export default function StatusBadge(props: StatusBadgeProps) {
   const t = useTranslation("status");

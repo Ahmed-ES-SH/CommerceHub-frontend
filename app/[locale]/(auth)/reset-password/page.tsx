@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ResetPasswordPanel from "@/app/components/auth/reset-password/ResetPasswordPanel";
-import TranslationsProvider from "@/app/components/global/TranslationsProvider";
 import { firstValue } from "@/app/helpers/global/firstValue";
 import { getMockScenario } from "@/app/helpers/global/getMockScenario";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
-import { pickMessages } from "@/app/helpers/global/pickMessages";
 import { defaultLocale, hasLocale } from "@/app/lib/global/locales";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/reset-password">): Promise<Metadata> {
@@ -38,14 +36,12 @@ export default async function ResetPasswordPage({
   return (
     <main id="main" className="flex-1 pt-12 pb-section max-sm:pt-8">
       <div className="site-wrap">
-        <TranslationsProvider messages={pickMessages(locale, ["resetPassword"])}>
-          <ResetPasswordPanel
-            locale={locale}
-            email={firstValue(query.email)}
-            token={firstValue(query.token)}
-            scenario={getMockScenario(query)}
-          />
-        </TranslationsProvider>
+        <ResetPasswordPanel
+          locale={locale}
+          email={firstValue(query.email)}
+          token={firstValue(query.token)}
+          scenario={getMockScenario(query)}
+        />
       </div>
     </main>
   );

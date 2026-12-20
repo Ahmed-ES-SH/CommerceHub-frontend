@@ -96,6 +96,7 @@ These rows show the patterns. `specs/001-remaining-screens/contracts/routes.md` 
 - `app/hooks/`, `app/helpers/` and `app/lib/` each split into `global/` (any area), `website/` (public pages) and `dashboard/` (the user, vendor and admin dashboards). Auth uses `global/`.
 - Hooks are `useName.tsx` and start with `"use client"` when they use client APIs. Helpers are camelCase functions (`getTranslations.ts`). `lib/` holds configuration, constants and clients (`fonts.ts`, `storeFaces.ts`, `locales.ts`, `utils.ts`).
 - Translations live in `app/translations/<locale>/<namespace>.json`. Each namespace has one line in the `Messages` type in `app/lib/global/translations.ts`, which loads the files. When one nears 300 lines, split it into two namespaces (`adminOrders`, `adminOrderDetails`).
+- **Layouts provide the texts of client components, pages never do.** The root layout gives every area `common` and `status`; each area's layout lists that area's other namespaces. When a client component reads a new namespace with `useTranslation()`, add it to the list in its area's layout; a missing one fails only when the page opens, not in the type check. Never mount `<TranslationsProvider>` in a `page.tsx`. Only `not-found.tsx` in `app/[locale]/` and `vendor/create-store/page.tsx` pass their own texts, through `SiteChrome`, because no area layout is above them.
 - Import through the `@/` alias (`@/app/components/website/home/HomeAwning`), not long relative paths.
 
 ### Arabic and English

@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import TranslationsProvider from "@/app/components/global/TranslationsProvider";
 import PaymentResultPage from "@/app/components/website/checkout/storeSlug/return/PaymentResultPage";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
-import { pickMessages } from "@/app/helpers/global/pickMessages";
 import { getMyOrder } from "@/app/helpers/dashboard/getMyOrder";
 import { getPaymentResult } from "@/app/helpers/website/getPaymentResult";
 import { hasLocale } from "@/app/lib/global/locales";
@@ -40,9 +38,5 @@ export default async function PaymentResultRoute({
     : null;
   if (!paymentResult) notFound();
 
-  return (
-    <TranslationsProvider messages={pickMessages(locale, ["paymentResult", "status"])}>
-      <PaymentResultPage locale={locale} paymentResult={paymentResult} />
-    </TranslationsProvider>
-  );
+  return <PaymentResultPage locale={locale} paymentResult={paymentResult} />;
 }

@@ -1,17 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import TranslationsProvider from "@/app/components/global/TranslationsProvider";
 import AdminStoresLoading from "@/app/components/adminDashboard/admin/stores/AdminStoresLoading";
 import AdminStoresScreen, {
   type AdminStoresSearchParams,
 } from "@/app/components/adminDashboard/admin/stores/AdminStoresScreen";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
-import { pickMessages } from "@/app/helpers/global/pickMessages";
 import { hasLocale } from "@/app/lib/global/locales";
-
-// The texts that the client parts of the page read; the status badge reads "status".
-const namespaces = ["adminStores", "status"] as const;
 
 type AdminStoresPageProps = {
   params: Promise<{ locale: string }>;
@@ -35,10 +30,8 @@ export default async function AdminStoresPage({ params, searchParams }: AdminSto
   if (!hasLocale(locale)) notFound();
 
   return (
-    <TranslationsProvider messages={pickMessages(locale, namespaces)}>
-      <Suspense fallback={<AdminStoresLoading locale={locale} part="all" />}>
-        <AdminStoresScreen locale={locale} searchParams={searchParams} />
-      </Suspense>
-    </TranslationsProvider>
+    <Suspense fallback={<AdminStoresLoading locale={locale} part="all" />}>
+      <AdminStoresScreen locale={locale} searchParams={searchParams} />
+    </Suspense>
   );
 }
