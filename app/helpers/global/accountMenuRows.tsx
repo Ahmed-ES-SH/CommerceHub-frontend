@@ -1,9 +1,10 @@
 import { LogOut, Settings, ShieldCheck, ShoppingBag, Store } from "lucide-react";
 import type { ReactNode } from "react";
 import type { MenuRow } from "@/app/components/ui/Menu";
+import { sellerHome } from "@/app/helpers/global/sellerHome";
 import { accountMenuItems, accountStoreLine, type AccountMenuItem } from "@/app/lib/global/accountMenu";
 import type { Locale } from "@/app/lib/global/locales";
-import type { Me, SessionStore } from "@/app/lib/global/mockSession";
+import type { Me, SessionStore } from "@/app/lib/global/me";
 import { routes } from "@/app/lib/global/routes";
 import type { Messages } from "@/app/lib/global/translations";
 
@@ -74,13 +75,14 @@ function accountSettingsRow(options: AccountMenuOptions): MenuRow {
 }
 
 function sellerDashboardRow(options: AccountMenuOptions): MenuRow {
-  const href = routes.vendor.overview(options.locale);
+  const { store } = options.me;
+  const href = store ? sellerHome(options.locale, store) : routes.vendor.overview(options.locale);
   return {
     id: "sellerDashboard",
     label: options.texts.sellerDashboard,
     icon: <Store className="size-6" />,
     href,
-    hint: options.me.store ? storeLine(options.me.store, options.texts) : undefined,
+    hint: store ? storeLine(store, options.texts) : undefined,
     divider: true,
     current: options.pathname === href,
   };

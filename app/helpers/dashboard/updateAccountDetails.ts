@@ -1,26 +1,27 @@
-import { mockLatency } from "@/app/helpers/global/mockLatency";
+import { patchAccount, type AccountChanges } from "@/app/helpers/dashboard/patchAccount";
+import type { AccountFailureCode, AccountTooManyTries } from "@/app/lib/dashboard/accountTypes";
 import type { ActionResult } from "@/app/lib/global/actionResult";
+import type { Locale } from "@/app/lib/global/locales";
+import type { Me } from "@/app/lib/global/me";
 
-export type UpdateAccountDetailsResult = ActionResult<{ name: string }, "FAILED">;
+export type UpdateAccountDetailsResult =
+  | ActionResult<Me, AccountFailureCode | "EMAIL_TAKEN">
+  | AccountTooManyTries;
 
 /*
-  Changes the name on the account. Orders already placed keep the name they
-  were placed with (build notes 17). Works for demo accounts too.
-
-  SWAP POINT: replace the body with a PATCH to the Next.js route handler
-  that calls Laravel's PATCH /api/me with { name } (planned, not built yet).
-  An exception of the request is a failure, never a busy button.
-  Review state: "?mock=save-failed".
+  Saves the name, the email, or both in one request. Orders already placed
+  keep the name they were placed with. A new address works for signing in at
+  once and counts as not confirmed; the API sends a code to it (build notes 17).
 */
 export async function updateAccountDetails(
-  name: string,
-  scenario: string,
+  changes: Pick<AccountChanges, "name" | "email" | "current_password">,
+  locale: Locale,
 ): Promise<UpdateAccountDetailsResult> {
-  try {
-    await mockLatency();
-    if (scenario === "save-failed") return { ok: false, code: "FAILED" };
-    return { ok: true, data: { name } };
-  } catch {
-    return { ok: false, code: "FAILED" };
+  const answer = await patchAccount(changes, locale);
+  // The API doesn't say why. Mostly someone uses the address; a mistyped one that
+  // passed the form's check ends here too, so the text covers both.
+  if (!answer.ok && answer.code === "FAILED" && answer.fields.includes("email")) {
+    return { ok: false, code: "EMAIL_TAKEN" };
   }
+  return answer;
 }

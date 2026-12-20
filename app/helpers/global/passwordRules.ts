@@ -10,8 +10,14 @@ export const NEW_PASSWORD_MIN_LENGTH = 8;
 /** What is wrong with a new password right now, if anything. */
 export type NewPasswordProblem = { kind: "empty" } | { kind: "tooShort"; count: number };
 
+/** Counts characters as the API does: an emoji is one, although its `length` is two. */
+export function passwordLength(password: string): number {
+  return [...password].length;
+}
+
 export function checkNewPassword(password: string): NewPasswordProblem | undefined {
   if (!password) return { kind: "empty" };
-  if (password.length < NEW_PASSWORD_MIN_LENGTH) return { kind: "tooShort", count: password.length };
+  const count = passwordLength(password);
+  if (count < NEW_PASSWORD_MIN_LENGTH) return { kind: "tooShort", count };
   return undefined;
 }

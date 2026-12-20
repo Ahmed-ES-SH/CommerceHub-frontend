@@ -5,6 +5,7 @@ import AdminOrdersPanel from "@/app/components/adminDashboard/admin/orders/Admin
 import AdminOrdersRefundFailed from "@/app/components/adminDashboard/admin/orders/AdminOrdersRefundFailed";
 import { adminOrdersAddress } from "@/app/helpers/dashboard/adminOrdersView";
 import { getAdminOrders, type AdminOrdersAnswer } from "@/app/helpers/dashboard/getAdminOrders";
+import { requirePlatformAdmin } from "@/app/helpers/global/currentUser";
 import { getMockScenario } from "@/app/helpers/global/getMockScenario";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
 import type { AdminAddress } from "@/app/lib/dashboard/adminTypes";
@@ -20,6 +21,7 @@ export default async function AdminOrdersScreen({
   locale: Locale;
   searchParams: AdminOrdersSearchParams;
 }) {
+  await requirePlatformAdmin(locale);
   const address = await searchParams;
   const scenario = getMockScenario(address);
   const requested = adminOrdersAddress(address);

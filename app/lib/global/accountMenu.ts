@@ -1,4 +1,4 @@
-import type { Me, SessionStore } from "@/app/lib/global/mockSession";
+import type { Me, SessionStore } from "@/app/lib/global/me";
 
 /** The account trigger's look: a Night Ink line pill in the white bar, 44px to touch. */
 export const accountTriggerClass =

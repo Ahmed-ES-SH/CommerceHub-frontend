@@ -4,6 +4,7 @@ import LandingPageFailure from "@/app/components/vendorDashboard/vendor/landing-
 import LandingPageHeading from "@/app/components/vendorDashboard/vendor/landing-page/LandingPageHeading";
 import { getLandingPage } from "@/app/helpers/dashboard/getLandingPage";
 import { getVendorStore } from "@/app/helpers/dashboard/getVendorStore";
+import { requireStoreOwner } from "@/app/helpers/global/currentUser";
 import { getMockScenario } from "@/app/helpers/global/getMockScenario";
 import type { Locale } from "@/app/lib/global/locales";
 
@@ -21,6 +22,7 @@ export default async function LandingPageScreen({
   locale: Locale;
   searchParams: LandingPageSearchParams;
 }) {
+  await requireStoreOwner(locale);
   const params = await searchParams;
   const scenario = getMockScenario(params);
   const store = getVendorStore(params);

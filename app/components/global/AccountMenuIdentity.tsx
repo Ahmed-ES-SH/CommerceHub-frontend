@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslation } from "@/app/hooks/global/useTranslations";
-import type { Me } from "@/app/lib/global/mockSession";
+import type { Me } from "@/app/lib/global/me";
 
 /*
   The block at the top of the account menu: who is signed in. Long names and

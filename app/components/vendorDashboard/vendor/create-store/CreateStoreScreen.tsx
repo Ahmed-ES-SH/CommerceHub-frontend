@@ -8,6 +8,7 @@ import CreateStoreHero from "@/app/components/vendorDashboard/vendor/create-stor
 import CreateStoreLoading from "@/app/components/vendorDashboard/vendor/create-store/CreateStoreLoading";
 import type { CreateStorePageData } from "@/app/helpers/dashboard/createStorePageData";
 import { followedStoreSlug } from "@/app/helpers/dashboard/storeSlug";
+import { sellerHome } from "@/app/helpers/global/sellerHome";
 import { useMockScenario } from "@/app/hooks/global/useMockScenario";
 import { useSession } from "@/app/hooks/global/useSession";
 import { useStoreDraft } from "@/app/hooks/global/useStoreDraft";
@@ -16,8 +17,7 @@ import type { CreateStoreMode, CreateStoreSeed } from "@/app/hooks/dashboard/use
 import { createStoreFaces, DEFAULT_STORE_COLOR } from "@/app/lib/dashboard/createStoreOptions";
 import type { Locale } from "@/app/lib/global/locales";
 import type { StoreDraft } from "@/app/lib/global/storeDraftStore";
-import type { Session } from "@/app/lib/global/mockSession";
-import { routes } from "@/app/lib/global/routes";
+import type { Session } from "@/app/lib/global/sessionStore";
 
 /*
   The states the address can ask for (research R6): a seller without a
@@ -46,24 +46,17 @@ type ScreenState =
   | { kind: "form"; mode: CreateStoreMode };
 
 /*
-  Who sees this page (build notes 08): a seller without a store opens it, a
-  seller whose store waits for review or is open goes to the overview, and a
-  visitor who is not signed in goes to sign in and comes back. These are the
-  page's own rules, not access control (research R5).
+  What a signed-in person sees here (build notes 08): the form without a store
+  or with a rejected one, and otherwise the store they have. Signing in is
+  checked on the server (CreateStoreEntry).
 */
 function screenState(session: Session, scenario: string, locale: Locale): ScreenState {
   const forced = FORCED_MODES[scenario];
   if (forced) return { kind: "form", mode: forced };
-  if (session.status === "unknown") return { kind: "loading" };
-  if (session.status === "signedOut") {
-    return {
-      kind: "redirect",
-      href: routes.login(locale, routes.vendor.createStore(locale)),
-    };
-  }
+  if (session.status !== "signedIn") return { kind: "loading" };
   const store = session.me.store;
   if (store && store.status !== "rejected") {
-    return { kind: "redirect", href: routes.vendor.overview(locale) };
+    return { kind: "redirect", href: sellerHome(locale, store) };
   }
   return { kind: "form", mode: store ? "rejected" : "create" };
 }

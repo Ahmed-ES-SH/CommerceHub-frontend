@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import AlertsData from "@/app/components/adminDashboard/admin/alerts/AlertsData";
 import AlertsHeading from "@/app/components/adminDashboard/admin/alerts/AlertsHeading";
 import AlertsLoading from "@/app/components/adminDashboard/admin/alerts/AlertsLoading";
+import { requirePlatformAdmin } from "@/app/helpers/global/currentUser";
 import { firstValue } from "@/app/helpers/global/firstValue";
 import { getMockScenario } from "@/app/helpers/global/getMockScenario";
 import type { Locale } from "@/app/lib/global/locales";
@@ -16,6 +17,7 @@ export default async function AlertsScreen({
   locale: Locale;
   searchParams: AlertsSearchParams;
 }) {
+  await requirePlatformAdmin(locale);
   const address = await searchParams;
   const scenario = getMockScenario(address);
 

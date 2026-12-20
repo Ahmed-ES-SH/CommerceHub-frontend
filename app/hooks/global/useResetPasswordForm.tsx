@@ -1,69 +1,41 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { mockCheckResetLink } from "@/app/helpers/global/mockCheckResetLink";
-import { mockResetPassword } from "@/app/helpers/global/mockResetPassword";
 import {
   checkNewPassword,
   NEW_PASSWORD_MIN_LENGTH,
+  passwordLength,
   type NewPasswordProblem,
 } from "@/app/helpers/global/passwordRules";
+import { saveNewPassword } from "@/app/helpers/global/saveNewPassword";
+import { useLocale } from "@/app/hooks/global/useLocale";
 
-/** What the card shows: the link is checked, the form, the result. */
-export type ResetPasswordState = "checking" | "form" | "done" | "expired";
-
-/** What is wrong with the password right now, if anything. */
-export type PasswordProblem = NewPasswordProblem;
-
-type ResetPasswordRequest = {
-  email: string;
-  token: string;
-  scenario: string;
-};
+/** What the card shows: the form, or the result. */
+export type ResetPasswordState = "form" | "done" | "expired";
 
 /*
   The state of the set-a-new-password card.
 
-  The link is checked when the page opens. The password is checked on submit
-  and again on every change after that, so an error clears the moment it is
-  fixed. The focus follows the state: the password field when the link works,
-  the title when the card changes to the result.
+  Nothing checks the link when the page opens: the API tells only when the
+  password is saved. A link without an address or a token is broken at once.
+  The password is checked on submit and again on every change after that, so
+  an error clears the moment it is fixed. The focus follows the state: the
+  password field in the form, the title when the card changes to the result.
 */
-export function useResetPasswordForm({ email, token, scenario }: ResetPasswordRequest) {
-  const [link, setLink] = useState<"checking" | "valid" | "invalid">("checking");
+export function useResetPasswordForm({ email, token }: { email: string; token: string }) {
+  const locale = useLocale();
+  const [state, setState] = useState<ResetPasswordState>(email && token ? "form" : "expired");
   const [password, setPassword] = useState("");
-  const [problem, setProblem] = useState<PasswordProblem | undefined>();
+  const [problem, setProblem] = useState<NewPasswordProblem | undefined>();
   const [checkAsTyped, setCheckAsTyped] = useState(false);
   const [saving, setSaving] = useState(false);
-  const [saved, setSaved] = useState(false);
   const [saveError, setSaveError] = useState<"COULD_NOT_SAVE" | "TOO_MANY_TRIES" | undefined>();
   const passwordRef = useRef<HTMLInputElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
-    let active = true;
-    void mockCheckResetLink({ token, email, scenario }).then((result) => {
-      if (!active) return;
-      if (!result.ok) {
-        setLink("invalid");
-        return;
-      }
-      setLink("valid");
-    });
-    return () => {
-      active = false;
-    };
-  }, [email, scenario, token]);
-
-  const state: ResetPasswordState =
-    link === "checking" ? "checking" : link === "invalid" ? "expired" : saved ? "done" : "form";
-
-  useEffect(() => {
-    if (link === "valid") passwordRef.current?.focus();
-  }, [link]);
-
-  useEffect(() => {
-    if (state === "done" || state === "expired") titleRef.current?.focus();
+    if (state === "form") passwordRef.current?.focus();
+    else titleRef.current?.focus();
   }, [state]);
 
   function changePassword(value: string) {
@@ -71,27 +43,19 @@ export function useResetPasswordForm({ email, token, scenario }: ResetPasswordRe
     if (checkAsTyped) setProblem(checkNewPassword(value));
   }
 
-  function savePassword() {
+  function refusePassword(found: NewPasswordProblem) {
+    setProblem(found);
+    passwordRef.current?.focus();
+  }
+
+  async function savePassword() {
     setSaving(true);
-    setSaveError(undefined);
-    void mockResetPassword({
-      email,
-      token,
-      password,
-      password_confirmation: password,
-      scenario,
-    }).then((result) => {
-      setSaving(false);
-      if (result.ok) {
-        setSaved(true);
-        return;
-      }
-      if (result.code === "LINK_EXPIRED") {
-        setLink("invalid");
-        return;
-      }
-      setSaveError(result.code);
-    });
+    const answer = await saveNewPassword({ email, token, password }, locale);
+    setSaving(false);
+    if (answer.ok) return setState("done");
+    if (answer.code === "LINK_EXPIRED") return setState("expired");
+    if (answer.code === "TOO_SHORT") return refusePassword({ kind: "tooShort", count: passwordLength(password) });
+    setSaveError(answer.code);
   }
 
   function submit(event: FormEvent<HTMLFormElement>) {
@@ -100,10 +64,11 @@ export function useResetPasswordForm({ email, token, scenario }: ResetPasswordRe
 
     const found = checkNewPassword(password);
     setProblem(found);
+    setSaveError(undefined);
     setCheckAsTyped(true);
-    if (found) return passwordRef.current?.focus();
+    if (found) return refusePassword(found);
 
-    savePassword();
+    void savePassword();
   }
 
   return {
@@ -113,7 +78,7 @@ export function useResetPasswordForm({ email, token, scenario }: ResetPasswordRe
     problem,
     saving,
     saveError,
-    ruleMet: password.length >= NEW_PASSWORD_MIN_LENGTH,
+    ruleMet: passwordLength(password) >= NEW_PASSWORD_MIN_LENGTH,
     passwordRef,
     titleRef,
     changePassword,

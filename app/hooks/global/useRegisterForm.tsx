@@ -1,17 +1,14 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { useRef, useState, type FormEvent } from "react";
-import {
-  mockRegister,
-  type AccountType,
-  type RegisterResult,
-} from "@/app/helpers/global/mockRegister";
 import { checkNewPassword } from "@/app/helpers/global/passwordRules";
+import { postAuth, type AuthAnswer } from "@/app/helpers/global/postAuth";
 import { registerDestination } from "@/app/helpers/global/registerDestination";
+import type { BffFailure } from "@/app/helpers/global/sendToBff";
 import { validateEmail, type EmailError } from "@/app/helpers/global/validateCredentials";
 import { useLocale } from "@/app/hooks/global/useLocale";
 import { writeStoreDraft } from "@/app/lib/global/storeDraftStore";
+import type { AccountType } from "@/app/lib/global/accountType";
 import type { StoreFaceId } from "@/app/lib/global/storeFaces";
 import { STORE_NAME_MAX, studioFaces, studioSwatches } from "@/app/lib/global/studioOptions";
 
@@ -25,9 +22,6 @@ export type RegisterFieldErrors = {
   password?: "passwordMissing" | "passwordTooShort";
   storeName?: "storeNameMissing" | "storeNameTooLong";
 };
-
-/** Why the attempt failed, when the fields themselves were fine. */
-export type RegisterFailure = "COULD_NOT_CREATE" | "TOO_MANY_TRIES";
 
 type RegisterValues = {
   name: string;
@@ -75,22 +69,30 @@ function validateRegister(values: RegisterValues): RegisterFieldErrors {
 }
 
 /*
+  The fields that the API refused, though the form has checked them. An email
+  is then usually in use, and now and then mistyped in a way the form lets
+  through; the API doesn't say which, so the text covers both.
+*/
+function refusedFields(fields: string[]): RegisterFieldErrors {
+  const errors: RegisterFieldErrors = {};
+  if (fields.includes("name")) errors.name = "nameTooLong";
+  if (fields.includes("email")) errors.email = "emailTaken";
+  if (fields.includes("password")) errors.password = "passwordTooShort";
+  return errors;
+}
+
+/*
   State and behaviour of the registration form.
   - The fields are checked on submit; after the first submit each field is
     re-checked as it changes, so an error clears the moment it is fixed.
   - The first invalid field takes focus.
   - Switching the account type keeps everything that was typed.
-  - Success signs the new account in and opens its next page.
+  - The account type decides which page opens next. It is not sent: an account
+    becomes a seller's when it opens a store.
+  - Success signs the new account in and opens its next page as a new document.
 */
-export function useRegisterForm({
-  initialType,
-  scenario,
-}: {
-  initialType: AccountType;
-  scenario: string;
-}) {
+export function useRegisterForm(initialType: AccountType) {
   const locale = useLocale();
-  const router = useRouter();
   const [accountType, setAccountType] = useState<AccountType>(initialType);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -99,7 +101,7 @@ export function useRegisterForm({
   const [storeColor, setStoreColor] = useState<string>(studioSwatches[0].color);
   const [storeFace, setStoreFace] = useState<StoreFaceId>(studioFaces[0].face);
   const [errors, setErrors] = useState<RegisterFieldErrors>({});
-  const [failure, setFailure] = useState<RegisterFailure | undefined>();
+  const [failure, setFailure] = useState<BffFailure | null>(null);
   const [checkAsTyped, setCheckAsTyped] = useState(false);
   const [pending, setPending] = useState(false);
   const nameRef = useRef<HTMLInputElement>(null);
@@ -138,43 +140,35 @@ export function useRegisterForm({
     const found = validateRegister({ name, email, password, storeName, accountType });
     setErrors(found);
     setCheckAsTyped(true);
-    setFailure(undefined);
-    if (found.name) return nameRef.current?.focus();
-    if (found.email) return emailRef.current?.focus();
-    if (found.password) return passwordRef.current?.focus();
-    if (found.storeName) return storeNameRef.current?.focus();
+    setFailure(null);
+    if (Object.keys(found).length > 0) return focusFirst(found);
 
-    createAccount();
-  }
-
-  function createAccount() {
     setPending(true);
-    void mockRegister({
-      name: name.trim(),
-      email: email.trim(),
-      password,
-      accountType,
-      scenario,
-    }).then(handleCreated);
+    const account = { name: name.trim(), email: email.trim(), password };
+    void postAuth("/bff/auth/register", account, locale).then(handleAnswer);
   }
 
-  function handleCreated(result: RegisterResult) {
-    if (!result.ok) {
+  function focusFirst(found: RegisterFieldErrors) {
+    if (found.name) nameRef.current?.focus();
+    else if (found.email) emailRef.current?.focus();
+    else if (found.password) passwordRef.current?.focus();
+    else if (found.storeName) storeNameRef.current?.focus();
+  }
+
+  function handleAnswer(answer: AuthAnswer) {
+    if (!answer.ok) {
       setPending(false);
-      if (result.code === "EMAIL_TAKEN") {
-        setErrors((current) => ({ ...current, email: "emailTaken" }));
-        emailRef.current?.focus();
-        return;
-      }
-      setFailure(result.code);
-      return;
+      if ("failure" in answer) return setFailure(answer.failure);
+      const refused = refusedFields(answer.fields);
+      if (Object.keys(refused).length === 0) return setFailure({ kind: "unexpected" });
+      setErrors(refused);
+      return focusFirst(refused);
     }
     if (accountType === "vendor") {
       writeStoreDraft({ name: storeName.trim(), color: storeColor, face: storeFace });
     }
-    router.replace(
-      registerDestination(locale, new URLSearchParams(window.location.search), accountType),
-    );
+    const search = new URLSearchParams(window.location.search);
+    window.location.replace(registerDestination(locale, search, accountType));
   }
 
   return {

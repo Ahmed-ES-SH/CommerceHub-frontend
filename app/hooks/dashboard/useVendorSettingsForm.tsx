@@ -12,7 +12,7 @@ import { useTranslation } from "@/app/hooks/global/useTranslations";
 import useUnsavedChanges from "@/app/hooks/global/useUnsavedChanges";
 import type { VendorStoreSettings } from "@/app/lib/dashboard/vendorTypes";
 import { vendorSettingsSchema, type VendorSettingsValues } from "@/app/lib/dashboard/vendorSettingsSchema";
-import { getSessionSnapshot, setSessionStore } from "@/app/lib/global/mockSession";
+import { patchSessionInMemory } from "@/app/lib/global/sessionStore";
 
 /*
   The details form of Store settings (build notes 8). The form starts from
@@ -65,12 +65,10 @@ export default function useVendorSettingsForm(settings: VendorStoreSettings, sce
     image.inputRef.current?.focus();
   }
 
-  // The header and the account menu read the store's name from the session.
+  // The account menu reads the store's name from the session. The save is a
+  // sample, so the name lasts until the page reloads.
   function keepSessionName(next: string) {
-    const session = getSessionSnapshot();
-    if (session.status === "signedIn" && session.me.store) {
-      setSessionStore({ ...session.me.store, name: next });
-    }
+    patchSessionInMemory((me) => ({ ...me, store: me.store && { ...me.store, name: next } }));
   }
 
   async function save(values: VendorSettingsValues) {

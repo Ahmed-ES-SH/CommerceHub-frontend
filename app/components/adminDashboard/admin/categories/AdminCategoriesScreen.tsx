@@ -2,6 +2,7 @@ import AdminCategoriesBoard from "@/app/components/adminDashboard/admin/categori
 import AdminCategoriesFailure from "@/app/components/adminDashboard/admin/categories/AdminCategoriesFailure";
 import AdminCategoriesHeading from "@/app/components/adminDashboard/admin/categories/AdminCategoriesHeading";
 import { getAdminCategories } from "@/app/helpers/dashboard/getAdminCategories";
+import { requirePlatformAdmin } from "@/app/helpers/global/currentUser";
 import { firstValue } from "@/app/helpers/global/firstValue";
 import type { AdminAddress, AdminCategory } from "@/app/lib/dashboard/adminTypes";
 import type { Locale } from "@/app/lib/global/locales";
@@ -16,6 +17,7 @@ export default async function AdminCategoriesScreen({
   locale: Locale;
   searchParams: AdminCategoriesSearchParams;
 }) {
+  await requirePlatformAdmin(locale);
   const address = await searchParams;
   let tree: AdminCategory[];
   try {

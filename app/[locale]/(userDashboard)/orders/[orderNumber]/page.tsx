@@ -1,19 +1,20 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getMyOrder } from "@/app/helpers/dashboard/getMyOrder";
-import OrderDetails from "@/app/components/userDashboard/orders/orderNumber/OrderDetails";
+import { Suspense } from "react";
 import OrderDetailsLoading from "@/app/components/userDashboard/orders/orderNumber/OrderDetailsLoading";
-import SignedInOnly from "@/app/components/userDashboard/shared/SignedInOnly";
+import OrderDetailsScreen, {
+  type OrderDetailsSearchParams,
+} from "@/app/components/userDashboard/orders/orderNumber/OrderDetailsScreen";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
-import { getMockScenario } from "@/app/helpers/global/getMockScenario";
 import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { hasLocale } from "@/app/lib/global/locales";
-import { routes } from "@/app/lib/global/routes";
 
 export const instant = false;
 
-type SearchParams = Record<string, string | string[] | undefined>;
-type Props = { params: Promise<{ locale: string; orderNumber: string }>; searchParams: Promise<SearchParams> };
+type Props = {
+  params: Promise<{ locale: string; orderNumber: string }>;
+  searchParams: OrderDetailsSearchParams;
+};
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, orderNumber } = await params;
@@ -28,16 +29,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function OrderDetailsPage({ params, searchParams }: Props) {
   const { locale, orderNumber } = await params;
   if (!hasLocale(locale)) notFound();
-  const scenario = getMockScenario(await searchParams);
-  const order = await getMyOrder(orderNumber, scenario);
-  if (!order) notFound();
+
   return (
-    <SignedInOnly
-      locale={locale}
-      returnTo={routes.myOrder(locale, orderNumber)}
-      fallback={<OrderDetailsLoading locale={locale} />}
-    >
-      <OrderDetails locale={locale} order={order} />
-    </SignedInOnly>
+    <Suspense fallback={<OrderDetailsLoading locale={locale} />}>
+      <OrderDetailsScreen locale={locale} orderNumber={orderNumber} searchParams={searchParams} />
+    </Suspense>
   );
 }

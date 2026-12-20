@@ -7,6 +7,7 @@ import AdminOrderStorePanel from "@/app/components/adminDashboard/admin/orders/o
 import AdminOrderTitle from "@/app/components/adminDashboard/admin/orders/orderNumber/AdminOrderTitle";
 import { adminStorePictureBySlug } from "@/app/helpers/dashboard/adminStorePictureBySlug";
 import { getAdminOrder, type AdminOrderAnswer } from "@/app/helpers/dashboard/getAdminOrder";
+import { requirePlatformAdmin } from "@/app/helpers/global/currentUser";
 import { getMockScenario } from "@/app/helpers/global/getMockScenario";
 import type { AdminAddress } from "@/app/lib/dashboard/adminTypes";
 import { SAMPLE_NOW } from "@/app/lib/dashboard/vendorConstants";
@@ -28,6 +29,7 @@ export default async function AdminOrderScreen({
   orderNumber: string;
   searchParams: AdminOrderSearchParams;
 }) {
+  await requirePlatformAdmin(locale);
   const address = await searchParams;
   let answer: AdminOrderAnswer | null;
   try {

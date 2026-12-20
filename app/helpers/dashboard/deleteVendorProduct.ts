@@ -1,5 +1,6 @@
 "use server";
 
+import { getCurrentUser } from "@/app/helpers/global/currentUser";
 import { mockLatency } from "@/app/helpers/global/mockLatency";
 import { copperKettleOrders } from "@/app/lib/dashboard/mockData/copperKettleOrders";
 import type { ActionResult } from "@/app/lib/global/actionResult";
@@ -26,6 +27,9 @@ export async function deleteVendorProduct(
   scenario: string,
 ): Promise<DeleteVendorProductResult> {
   try {
+    // Anyone can call a server action, whatever page is on their screen.
+    const me = await getCurrentUser();
+    if (!me?.store) return { ok: false, code: "FAILED" };
     await mockLatency();
     if (scenario === "delete-failed") return { ok: false, code: "FAILED" };
     const inOrders = copperKettleOrders.some((order) =>

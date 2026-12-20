@@ -7,6 +7,7 @@ import {
   vendorOrderNow,
 } from "@/app/helpers/dashboard/getVendorOrder";
 import { getVendorStore } from "@/app/helpers/dashboard/getVendorStore";
+import { requireStoreOwner } from "@/app/helpers/global/currentUser";
 import { getMockScenario } from "@/app/helpers/global/getMockScenario";
 import type { Locale } from "@/app/lib/global/locales";
 import type { VendorOrder } from "@/app/lib/global/orderTypes";
@@ -39,6 +40,7 @@ export default async function VendorOrderScreen({
   orderNumber: string;
   searchParams: VendorOrderSearchParams;
 }) {
+  await requireStoreOwner(locale);
   const params = await searchParams;
   const scenario = getMockScenario(params);
   const outcome = await loadOrder(orderNumber, scenario);

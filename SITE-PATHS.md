@@ -7,7 +7,7 @@ Checked against the code and the live site on 2026-12-15.
 - Every page exists in English (`/en`) and Arabic (`/ar`). `{locale}` in a path is one of these two.
 - A path without a language redirects to the visitor's language: `/login` opens `/en/login` or `/ar/login`.
 - Other parts in braces, such as `{storeSlug}`, change with the item. Their links open a sample item.
-- The site runs on sample data, so the dashboards open without signing in.
+- The site runs on sample data. The shopper pages, checkout and both dashboards ask you to sign in first; the sign-in page lists a demo account for each role.
 
 | Area | Starts at | Pages |
 |---|---|---|
@@ -38,9 +38,9 @@ Checked against the code and the live site on 2026-12-15.
 |---|---|---|---|
 | **Sign in** | `/{locale}/login` | Sign in, or pick a demo account. `#demo-accounts` opens the demo list | [EN](https://commerce-hub-frontend-smoky.vercel.app/en/login) · [AR](https://commerce-hub-frontend-smoky.vercel.app/ar/login) |
 | **Create account** | `/{locale}/register` | Sign up as a shopper. `?type=vendor` opens the seller form | [EN](https://commerce-hub-frontend-smoky.vercel.app/en/register) · [AR](https://commerce-hub-frontend-smoky.vercel.app/ar/register) |
-| **Forgot password** | `/{locale}/forgot-password` | Asks for an email to send a reset link | [EN](https://commerce-hub-frontend-smoky.vercel.app/en/forgot-password) · [AR](https://commerce-hub-frontend-smoky.vercel.app/ar/forgot-password) |
-| **Set a new password** | `/{locale}/reset-password` | Opened from the reset email, with `email` and `token` | [EN](https://commerce-hub-frontend-smoky.vercel.app/en/reset-password?email=mona.hassan@example.com&token=sample) · [AR](https://commerce-hub-frontend-smoky.vercel.app/ar/reset-password?email=mona.hassan@example.com&token=sample) |
-| **Verify email** | `/{locale}/verify-email` | Confirms the account's email address | [EN](https://commerce-hub-frontend-smoky.vercel.app/en/verify-email) · [AR](https://commerce-hub-frontend-smoky.vercel.app/ar/verify-email) |
+| **Forgot password** | `/{locale}/forgot-password` | Asks for an email address and sends a reset link to it | [EN](https://commerce-hub-frontend-smoky.vercel.app/en/forgot-password) · [AR](https://commerce-hub-frontend-smoky.vercel.app/ar/forgot-password) |
+| **Set a new password** | `/{locale}/reset-password` | Opened from the reset email, with `email` and `token`. The sample link opens the form, but the API refuses its token | [EN](https://commerce-hub-frontend-smoky.vercel.app/en/reset-password?email=mona.hassan@example.com&token=sample) · [AR](https://commerce-hub-frontend-smoky.vercel.app/ar/reset-password?email=mona.hassan@example.com&token=sample) |
+| **Verify email** | `/{locale}/verify-email` | Confirms the account's email address with a 6-digit code. Asks you to sign in first | [EN](https://commerce-hub-frontend-smoky.vercel.app/en/verify-email) · [AR](https://commerce-hub-frontend-smoky.vercel.app/ar/verify-email) |
 
 ## User dashboard (shopper)
 

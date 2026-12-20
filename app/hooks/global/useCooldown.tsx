@@ -1,36 +1,33 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
+
+const TICK_MS = 1000;
 
 /*
-  A wait after each press. start() counts down from `seconds`, and the seconds
-  left reach zero and stay there. The interval is cleared when the wait ends
-  and when the component unmounts.
+  A wait before something may be pressed again. start(30) begins one, and the
+  seconds left reach zero and stay there. They are read from the clock, not
+  counted: a tab in the background ticks too rarely, and a page that Next.js
+  keeps hidden doesn't tick at all until the visitor comes back to it.
 */
-export function useCooldown(seconds: number) {
+export function useCooldown() {
+  const [endsAt, setEndsAt] = useState<number | null>(null);
   const [secondsLeft, setSecondsLeft] = useState(0);
-  const timer = useRef<ReturnType<typeof setInterval> | null>(null);
 
   useEffect(() => {
-    return () => {
-      if (timer.current) clearInterval(timer.current);
-    };
-  }, []);
+    if (endsAt === null) return;
+    const timer = setInterval(() => {
+      const left = Math.max(0, Math.ceil((endsAt - Date.now()) / 1000));
+      setSecondsLeft(left);
+      if (left === 0) clearInterval(timer);
+    }, TICK_MS);
+    return () => clearInterval(timer);
+  }, [endsAt]);
 
-  function start() {
-    if (timer.current) clearInterval(timer.current);
+  function start(seconds: number) {
+    setEndsAt(Date.now() + seconds * 1000);
     setSecondsLeft(seconds);
-    timer.current = setInterval(() => {
-      setSecondsLeft((left) => Math.max(0, left - 1));
-    }, 1000);
   }
-
-  useEffect(() => {
-    if (secondsLeft !== 0) return;
-    const running = timer.current;
-    if (running) clearInterval(running);
-    timer.current = null;
-  }, [secondsLeft]);
 
   return { secondsLeft, start };
 }

@@ -13,8 +13,6 @@ type StepState = "done" | "current" | undefined;
 /* Which steps are behind the visitor, and which one they are on. */
 function stepStates(state: ResetPasswordState): StepState[] {
   switch (state) {
-    case "checking":
-      return ["done", "current", undefined];
     case "done":
       return ["done", "done", "done"];
     case "expired":

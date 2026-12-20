@@ -12,8 +12,7 @@
     "retrying": "Trying again…"
   },
   "errors": {
-    "wrongPassword": "This password is wrong. Try again.",
-    "tooMany": "Too many tries. Wait a few minutes and try again."
+    "wrongPassword": "This password is wrong. Try again."
   },
   "details": {
     "title": "Your details",
@@ -21,7 +20,7 @@
     "nameHint": "Stores see this name on your orders.",
     "email": "Email",
     "emailHint": "You sign in with this address.",
-    "unconfirmed": "Not confirmed yet. We sent a code to {email}.",
+    "unconfirmed": "{email} isn't confirmed yet. You confirm it with a 6-digit code sent by email.",
     "confirmEmail": "Confirm email",
     "save": "Save details",
     "saveHint": "Change something to save.",
@@ -34,7 +33,7 @@
       "nameTooLong": "Use 120 characters or fewer.",
       "emailInvalid": "Enter a full email address, like name@example.com.",
       "emailTooLong": "Use 255 characters or fewer.",
-      "emailTaken": "Another account uses this email. Enter a different one.",
+      "emailTaken": "This email can't be used. Check it for typing mistakes, or enter a different one.",
       "saveFailed": "Your changes weren't saved. Check your connection and try again."
     }
   },

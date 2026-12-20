@@ -1,0 +1,139 @@
+import "server-only";
+import * as z from "zod/mini";
+import { defaultLocale, type Locale } from "@/app/lib/global/locales";
+import { apiOrigin, bffSharedSecret, ServerConfigError } from "@/app/lib/global/serverEnv";
+
+/*
+  The one way this server talks to Laravel. The token and the shared secret
+  go into the request headers and nowhere else: not into an answer, an error
+  or a log line.
+*/
+
+const DEFAULT_TIMEOUT_MS = 8000;
+
+/** The code of an error that Laravel sent without one. */
+const UNKNOWN_CODE = "REQUEST_FAILED";
+
+export type LaravelRequest = {
+  method: "GET" | "POST" | "PATCH";
+  path: `/api/${string}`;
+  body?: Record<string, unknown>;
+  token?: string;
+  locale?: Locale;
+  /** Only an address that the host guarantees (clientIp.ts). */
+  clientIp?: string | null;
+  timeoutMs?: number;
+};
+
+const errorSchema = z.object({
+  code: z.optional(z.string()),
+  message: z.optional(z.string()),
+  errors: z.optional(z.nullable(z.record(z.string(), z.array(z.string())))),
+});
+
+export type LaravelError = {
+  code: string;
+  message: string;
+  errors: Record<string, string[]> | null;
+};
+
+export type LaravelAnswer<T> =
+  | { kind: "ok"; data: T }
+  /** Laravel understood the request and said no (4xx). */
+  | { kind: "refused"; status: number; error: LaravelError; retryAfter: string | null }
+  /** No usable answer: unreachable, too slow, a 5xx, or a wrong setting here. */
+  | { kind: "unavailable" };
+
+const UNAVAILABLE = { kind: "unavailable" } as const;
+
+function logUnavailable(request: LaravelRequest, reason: string) {
+  console.error(`[laravel] ${request.method} ${request.path}: ${reason}`);
+}
+
+/*
+  Why the request failed, without the error's own message: for a header that
+  can't be sent, that message quotes the value, which is the token or the secret.
+*/
+function failureReason(error: unknown): string {
+  if (error instanceof ServerConfigError) return error.message;
+  if (!(error instanceof Error)) return "failed";
+  const { cause } = error;
+  const code = cause instanceof Error && "code" in cause ? ` (${String(cause.code)})` : "";
+  return `${error.name}${code}`;
+}
+
+function headersFor(request: LaravelRequest): Headers {
+  const headers = new Headers({
+    Accept: "application/json",
+    "Accept-Language": request.locale ?? defaultLocale,
+    "X-BFF-Secret": bffSharedSecret(),
+  });
+  if (request.body) headers.set("Content-Type", "application/json");
+  if (request.clientIp) headers.set("X-Client-IP", request.clientIp);
+  if (request.token) headers.set("Authorization", `Bearer ${request.token}`);
+  return headers;
+}
+
+function refusal(request: LaravelRequest, response: Response, body: unknown): LaravelAnswer<never> {
+  const parsed = errorSchema.safeParse(body);
+  if (!parsed.success) {
+    logUnavailable(request, `unusable ${response.status} answer`);
+    return UNAVAILABLE;
+  }
+  const { code = UNKNOWN_CODE, message = "", errors = null } = parsed.data;
+  if (code === "BFF_REQUIRED") {
+    logUnavailable(request, "Laravel refused BFF_SHARED_SECRET; set the same value on both sides");
+    return UNAVAILABLE;
+  }
+  return {
+    kind: "refused",
+    status: response.status,
+    error: { code, message, errors },
+    retryAfter: response.headers.get("retry-after"),
+  };
+}
+
+function accepted<T>(request: LaravelRequest, body: unknown, schema: z.ZodMiniType<T>): LaravelAnswer<T> {
+  const parsed = schema.safeParse(body);
+  if (parsed.success) return { kind: "ok", data: parsed.data };
+  // The names of the fields only: the values hold personal data and the token.
+  const fields = parsed.error.issues.map((issue) => issue.path.join(".")).join(", ");
+  logUnavailable(request, `unexpected answer, check: ${fields}`);
+  return UNAVAILABLE;
+}
+
+/**
+ * Sends one request and checks the answer with `schema`. Without a schema the
+ * answer's body is not read (a 204).
+ */
+export async function callLaravel(request: LaravelRequest): Promise<LaravelAnswer<undefined>>;
+export async function callLaravel<T>(
+  request: LaravelRequest,
+  schema: z.ZodMiniType<T>,
+): Promise<LaravelAnswer<T>>;
+export async function callLaravel<T>(
+  request: LaravelRequest,
+  schema?: z.ZodMiniType<T>,
+): Promise<LaravelAnswer<T | undefined>> {
+  try {
+    const response = await fetch(`${apiOrigin()}${request.path}`, {
+      method: request.method,
+      headers: headersFor(request),
+      body: request.body ? JSON.stringify(request.body) : undefined,
+      cache: "no-store",
+      // A redirect could carry the token and the secret to another host.
+      redirect: "error",
+      signal: AbortSignal.timeout(request.timeoutMs ?? DEFAULT_TIMEOUT_MS),
+    });
+    if (response.status >= 500) {
+      logUnavailable(request, `answered ${response.status}`);
+      return UNAVAILABLE;
+    }
+    if (!response.ok) return refusal(request, response, await response.json());
+    if (!schema) return { kind: "ok", data: undefined };
+    return accepted(request, await response.json(), schema);
+  } catch (error) {
+    logUnavailable(request, failureReason(error));
+    return UNAVAILABLE;
+  }
+}

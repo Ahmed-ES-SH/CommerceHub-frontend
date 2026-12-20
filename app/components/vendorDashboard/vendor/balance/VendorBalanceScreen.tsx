@@ -13,6 +13,7 @@ import { loadVendorBalancePage } from "@/app/helpers/dashboard/loadVendorBalance
 import { balanceSorts, releaseDays } from "@/app/helpers/dashboard/vendorBalanceView";
 import { filterValue } from "@/app/helpers/dashboard/vendorIndex";
 import { pageOfAddress } from "@/app/helpers/dashboard/vendorProductsView";
+import { requireStoreOwner } from "@/app/helpers/global/currentUser";
 import { firstValue } from "@/app/helpers/global/firstValue";
 import { getMockScenario } from "@/app/helpers/global/getMockScenario";
 import { vendorLedgerTypes } from "@/app/lib/dashboard/vendorTypes";
@@ -35,6 +36,7 @@ export default async function VendorBalanceScreen({
   locale: Locale;
   searchParams: VendorBalanceSearchParams;
 }) {
+  await requireStoreOwner(locale);
   const params = await searchParams;
   const scenario = getMockScenario(params);
   const type = filterValue(firstValue(params.type), vendorLedgerTypes);

@@ -31,9 +31,7 @@
     "passwordTooShort": "Use at least 8 characters.",
     "storeNameMissing": "Enter a store name.",
     "storeNameTooLong": "Use 20 characters or fewer.",
-    "emailTaken": "This email already has an account.",
-    "couldNotCreate": "Your account wasn't created. Check your connection and try again.",
-    "tooManyTries": "Too many tries. Wait a minute, then try again."
+    "emailTaken": "This email can't be used. Check it for typing mistakes, or enter a different one."
   },
   "shopperAside": {
     "title": "One account, every shopfront",

@@ -1,8 +1,9 @@
 "use client";
 
-import { useRouter } from "next/navigation";
-import { useRef, useState, useTransition, type FormEvent } from "react";
-import { mockSignIn } from "@/app/helpers/global/mockSignIn";
+import { useRef, useState, type FormEvent } from "react";
+import { postAuth, type AuthAnswer } from "@/app/helpers/global/postAuth";
+import { roleOf } from "@/app/helpers/global/roleOf";
+import type { BffFailure } from "@/app/helpers/global/sendToBff";
 import { signInDestination } from "@/app/helpers/global/signInDestination";
 import {
   validateCredentials,
@@ -19,22 +20,22 @@ import type { DemoAccount, DemoRole } from "@/app/lib/global/demoAccounts";
     re-checked as it changes, so an error clears the moment it is fixed.
   - The first invalid field takes focus.
   - fill() copies a demo account into the form and moves focus to "Sign in".
-  - Success opens a safe ?next= path or the role's home (signInDestination).
-    The transition keeps the pending state until that page has loaded.
+  - Success opens a safe ?next= path or the role's home (signInDestination)
+    as a new document, so no page that was prepared for a visitor who was not
+    signed in is shown again. The form stays pending until it is there.
 */
 export function useSignInForm() {
   const locale = useLocale();
-  const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  // Held here only: the future BFF sign-in handler reads it to choose a
-  // persistent or a session cookie. Nothing else consumes it yet.
+  // Chooses between a cookie that stays and one that ends with the browser.
   const [remember, setRemember] = useState(false);
   const [errors, setErrors] = useState<CredentialErrors>({});
   const [wrongCredentials, setWrongCredentials] = useState(false);
+  const [failure, setFailure] = useState<BffFailure | null>(null);
   const [checkAsTyped, setCheckAsTyped] = useState(false);
   const [filledRole, setFilledRole] = useState<DemoRole | null>(null);
-  const [pending, startTransition] = useTransition();
+  const [pending, setPending] = useState(false);
   const emailRef = useRef<HTMLInputElement>(null);
   const passwordRef = useRef<HTMLInputElement>(null);
   const submitRef = useRef<HTMLButtonElement>(null);
@@ -58,6 +59,7 @@ export function useSignInForm() {
     setPassword(account.password);
     setErrors({});
     setWrongCredentials(false);
+    setFailure(null);
     setFilledRole(account.role);
     submitRef.current?.focus();
   }
@@ -70,19 +72,25 @@ export function useSignInForm() {
     setErrors(found);
     setCheckAsTyped(true);
     setWrongCredentials(false);
+    setFailure(null);
     if (found.email) return emailRef.current?.focus();
     if (found.password) return passwordRef.current?.focus();
 
-    startTransition(async () => {
-      const result = await mockSignIn(email, password);
-      if (!result.ok) {
-        setWrongCredentials(true);
-        setFilledRole(null);
-        return;
-      }
+    setPending(true);
+    void postAuth("/bff/auth/login", { email: email.trim(), password, remember }, locale).then(handleAnswer);
+  }
+
+  function handleAnswer(answer: AuthAnswer) {
+    if (answer.ok) {
       const search = new URLSearchParams(window.location.search);
-      startTransition(() => router.replace(signInDestination(locale, result.role, search)));
-    });
+      window.location.replace(signInDestination(locale, roleOf(answer.me), search));
+      return;
+    }
+    setPending(false);
+    setFilledRole(null);
+    // Any refused value counts: the API never says which of the two was wrong.
+    if ("fields" in answer) setWrongCredentials(true);
+    else setFailure(answer.failure);
   }
 
   return {
@@ -91,6 +99,7 @@ export function useSignInForm() {
     remember,
     errors,
     wrongCredentials,
+    failure,
     filledRole,
     pending,
     emailRef,

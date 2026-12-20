@@ -3,128 +3,100 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
-import { changeAccountEmail } from "@/app/helpers/dashboard/changeAccountEmail";
-import { updateAccountDetails } from "@/app/helpers/dashboard/updateAccountDetails";
+import {
+  updateAccountDetails,
+  type UpdateAccountDetailsResult,
+} from "@/app/helpers/dashboard/updateAccountDetails";
+import { authFailureText } from "@/app/helpers/global/authFailureText";
+import { useFocusRequest } from "@/app/hooks/dashboard/useFocusRequest";
+import { useLocale } from "@/app/hooks/global/useLocale";
 import { useToast } from "@/app/hooks/global/useToast";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import {
   createAccountDetailsSchema,
   type AccountDetailsValues,
 } from "@/app/lib/dashboard/accountSchema";
-import type { AccountFailureCode } from "@/app/lib/dashboard/accountTypes";
-import { getSessionSnapshot, writeSession, type Me } from "@/app/lib/global/mockSession";
+import type { Me } from "@/app/lib/global/me";
 
-type Options = {
-  me: Me;
-  /** False when a review state stands in for the person: the session stays as it is. */
-  signedIn: boolean;
-  scenario: string;
-  emailConfirmed: boolean;
-  changedEmail: string | null;
-  onEmailChanged: (email: string) => void;
-};
+type Failure = Extract<UpdateAccountDetailsResult, { ok: false }>;
 
 /*
   The "Your details" form (build notes 17). Changing only the name saves at
-  once. Changing the email asks for the password first, in a dialog; the new
-  address then counts as not confirmed. The session in the browser takes the
-  new name and email, so the header shows them.
+  once. Changing the email asks for the password first, in a dialog. Both go
+  in one request, so they are saved together or not at all.
 */
-export default function useAccountDetailsForm({
-  me,
-  signedIn,
-  scenario,
-  emailConfirmed,
-  changedEmail,
-  onEmailChanged,
-}: Options) {
+export default function useAccountDetailsForm(me: Me) {
   const t = useTranslation("account");
+  const failures = useTranslation("auth.failures");
+  const locale = useLocale();
   const { showToast } = useToast();
+  // What the API has, as far as this form knows: only what differs from it is sent.
+  const [saved, setSaved] = useState<AccountDetailsValues>({ name: me.name, email: me.email });
   const form = useForm<AccountDetailsValues>({
     resolver: zodResolver(createAccountDetailsSchema(t.details.errors)),
-    defaultValues: { name: me.name, email: me.email },
+    defaultValues: saved,
     mode: "onChange",
   });
+  const focusField = useFocusRequest<keyof AccountDetailsValues>(form.setFocus);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [dialogError, setDialogError] = useState<string | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
 
   const newEmail = useWatch({ control: form.control, name: "email" });
-  const unconfirmedEmail = changedEmail ?? (emailConfirmed ? null : me.email);
 
-  function keepSession(next: Partial<Pick<Me, "name" | "email">>) {
-    if (!signedIn) return;
-    // `me` may be a review state (its own store, is_demo): only name and email are ours to change.
-    const current = getSessionSnapshot();
-    if (current.status === "signedIn") writeSession({ ...current.me, ...next });
+  // The API keeps addresses in lower case, so a change of case alone is no change.
+  function isNewEmail(email: string): boolean {
+    return email.trim().toLowerCase() !== saved.email.toLowerCase();
   }
 
-  function failureText(code: AccountFailureCode): string {
-    if (code === "WRONG_PASSWORD") return t.errors.wrongPassword;
-    if (code === "TOO_MANY") return t.errors.tooMany;
-    if (code === "DEMO_RESTRICTED") return t.demo.notice;
+  function failureText(failure: Failure): string {
+    if (failure.code === "TOO_MANY") {
+      return authFailureText({ kind: "tooMany", seconds: failure.seconds }, failures, locale);
+    }
+    if (failure.code === "WRONG_PASSWORD") return t.errors.wrongPassword;
+    if (failure.code === "DEMO_RESTRICTED") return t.demo.notice;
     return t.details.errors.saveFailed;
   }
 
-  // Each step answers whether the next one may go on; a failure has already been shown.
-  async function saveName(name: string): Promise<boolean> {
-    const answer = await updateAccountDetails(name, scenario);
-    if (!answer.ok) {
-      report(failureText(answer.code));
-      return false;
-    }
-    keepSession({ name });
-    // The name stays saved even if the email is refused: the form compares against it from now on.
-    form.reset({ name, email: me.email }, { keepValues: true });
-    return true;
-  }
-
-  async function saveEmail(name: string, email: string, password: string): Promise<boolean> {
-    const answer = await changeAccountEmail(email, password, scenario);
-    if (answer.ok) {
-      keepSession({ name, email });
-      onEmailChanged(email);
-      return true;
-    }
-    if (answer.code === "EMAIL_TAKEN") {
+  function showFailure(failure: Failure) {
+    if (failure.code === "EMAIL_TAKEN") {
       setDialogOpen(false);
-      form.setError("email", { message: t.details.errors.emailTaken }, { shouldFocus: true });
-    } else {
-      report(failureText(answer.code));
+      form.setError("email", { message: t.details.errors.emailTaken });
+      // The field can't take the focus while the dialog is open, and closing the
+      // dialog gives the focus back to Save.
+      focusField("email");
+      return;
     }
-    return false;
+    // While the dialog is open the failure shows in it, so a wrong password can be retyped.
+    if (dialogOpen) setDialogError(failureText(failure));
+    else setFormError(failureText(failure));
   }
 
-  async function save(values: AccountDetailsValues, password: string | null) {
+  async function save(values: AccountDetailsValues, currentPassword: string | null) {
     const name = values.name.trim();
-    const email = values.email.trim();
     setBusy(true);
     setFormError(null);
     setDialogError(null);
-    try {
-      if (name !== me.name && !(await saveName(name))) return;
-      const emailChanged = password !== null && email !== me.email;
-      if (emailChanged && !(await saveEmail(name, email, password))) return;
-      form.reset({ name, email });
-      setDialogOpen(false);
-      showToast(emailChanged ? t.details.emailChanged : t.details.saved, null);
-    } finally {
-      setBusy(false);
-    }
-  }
+    const answer = await updateAccountDetails(
+      {
+        ...(name !== saved.name && { name }),
+        ...(currentPassword !== null && { email: values.email.trim(), current_password: currentPassword }),
+      },
+      locale,
+    );
+    setBusy(false);
+    if (!answer.ok) return showFailure(answer);
 
-  // While the dialog is open the failure shows in it, so a wrong password can be retyped.
-  function report(message: string) {
-    if (dialogOpen) setDialogError(message);
-    else setFormError(message);
+    const next = { name: answer.data.name, email: answer.data.email };
+    setSaved(next);
+    form.reset(next);
+    setDialogOpen(false);
+    showToast(currentPassword === null ? t.details.saved : t.details.emailChanged, null);
   }
 
   const submit = form.handleSubmit(async (values) => {
-    if (values.email.trim() === me.email) {
-      await save(values, null);
-      return;
-    }
+    if (!isNewEmail(values.email)) return save(values, null);
     setDialogError(null);
     setDialogOpen(true);
   });
@@ -143,7 +115,7 @@ export default function useAccountDetailsForm({
     busy,
     formError,
     dirty: form.formState.isDirty,
-    unconfirmedEmail,
+    unconfirmedEmail: me.email_verified_at === null ? me.email : null,
     dialogOpen,
     dialogError,
     newEmail: newEmail.trim(),

@@ -9,6 +9,7 @@ import AuthField from "@/app/components/auth/shared/AuthField";
 import PasswordField from "@/app/components/global/form/PasswordField";
 import PillButton from "@/app/components/global/PillButton";
 import ChoiceCards from "@/app/components/global/form/ChoiceCards";
+import { authFailureText } from "@/app/helpers/global/authFailureText";
 import { loginLink } from "@/app/helpers/global/authLink";
 import { useLocale } from "@/app/hooks/global/useLocale";
 import type { RegisterFormState } from "@/app/hooks/global/useRegisterForm";
@@ -22,12 +23,6 @@ type RegisterFormProps = {
   next?: string;
 };
 
-/** The translation key of each failure the sample helper can answer. */
-const FAILURE_KEY = {
-  COULD_NOT_CREATE: "couldNotCreate",
-  TOO_MANY_TRIES: "tooManyTries",
-} as const;
-
 /*
   The card with the registration form: the account type, the details of the
   person, and for a vendor the store behind it. Field errors sit under their
@@ -37,6 +32,7 @@ export default function RegisterForm({ form, labelledBy, next }: RegisterFormPro
   const locale = useLocale();
   const t = useTranslation("register");
   const fields = useTranslation("auth.fields");
+  const failures = useTranslation("auth.failures");
   const { emailRef, errors, nameRef, passwordRef, pending } = form;
 
   function emailError(): ReactNode {
@@ -44,7 +40,7 @@ export default function RegisterForm({ form, labelledBy, next }: RegisterFormPro
     if (errors.email === "emailTaken") {
       return (
         <>
-          {t.errors.emailTaken}{" "}
+          {t.errors.emailTaken} {t.haveAccount}{" "}
           <Link
             href={loginLink(locale, next)}
             className="font-bold text-awning-cobalt underline underline-offset-4"
@@ -63,7 +59,7 @@ export default function RegisterForm({ form, labelledBy, next }: RegisterFormPro
     return t.errors.passwordTooShort;
   }
 
-  const failureMessage = form.failure ? t.errors[FAILURE_KEY[form.failure]] : undefined;
+  const failureMessage = form.failure && authFailureText(form.failure, failures, locale);
 
   function submitLabel(): string {
     if (pending) return t.pending;
@@ -72,7 +68,9 @@ export default function RegisterForm({ form, labelledBy, next }: RegisterFormPro
 
   return (
     <AuthCard>
+      {/* method="post": a submit before the page is interactive must not put the password in the address. */}
       <form
+        method="post"
         noValidate
         aria-labelledby={labelledBy}
         aria-busy={pending}

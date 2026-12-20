@@ -10,8 +10,8 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/verify-e
   return { title: t.metaTitle, description: t.metaDescription };
 }
 
-// Verify email. UI only: six digits show the verified view; no request is
-// sent and no session changes. Wiring it to the BFF is a later task.
+// Verify email, for a signed-in person (VerifyEmailEntry checks). The card
+// posts to /bff/auth/email/confirm, and Resend to /bff/auth/email/code.
 export default async function VerifyEmailPage({ params }: PageProps<"/[locale]/verify-email">) {
   const { locale } = await params;
   if (!hasLocale(locale)) notFound();

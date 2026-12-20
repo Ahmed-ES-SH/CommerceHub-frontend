@@ -5,6 +5,7 @@ import AdminOverviewPartLoading from "@/app/components/adminDashboard/admin/Admi
 import AdminOverviewSales from "@/app/components/adminDashboard/admin/AdminOverviewSales";
 import AdminOverviewTopStores from "@/app/components/adminDashboard/admin/AdminOverviewTopStores";
 import AdminOverviewWaiting from "@/app/components/adminDashboard/admin/AdminOverviewWaiting";
+import { requirePlatformAdmin } from "@/app/helpers/global/currentUser";
 import { getMockScenario } from "@/app/helpers/global/getMockScenario";
 import type { AdminOverviewPart } from "@/app/lib/dashboard/adminOverviewTypes";
 import type { AdminAddress } from "@/app/lib/dashboard/adminTypes";
@@ -20,6 +21,7 @@ export default async function AdminOverviewScreen({
   locale: Locale;
   searchParams: AdminOverviewSearchParams;
 }) {
+  await requirePlatformAdmin(locale);
   const address = await searchParams;
   const props = { locale, address, scenario: getMockScenario(address) };
 

@@ -14,17 +14,13 @@ import useAccountPasswordForm from "@/app/hooks/dashboard/useAccountPasswordForm
 import useUnsavedChanges from "@/app/hooks/global/useUnsavedChanges";
 import type { AccountPageData } from "@/app/lib/dashboard/accountTypes";
 import type { Locale } from "@/app/lib/global/locales";
-import type { Me } from "@/app/lib/global/mockSession";
+import type { Me } from "@/app/lib/global/me";
 
 type AccountFormsProps = {
   locale: Locale;
   data: AccountPageData;
   me: Me;
-  signedIn: boolean;
   scenario: string;
-  /** The address changed on this visit to the site, not confirmed yet. */
-  changedEmail: string | null;
-  onEmailChanged: (email: string) => void;
 };
 
 /*
@@ -38,20 +34,10 @@ export default function AccountForms({
   locale,
   data,
   me,
-  signedIn,
   scenario,
-  changedEmail,
-  onEmailChanged,
 }: AccountFormsProps) {
-  const details = useAccountDetailsForm({
-    me,
-    signedIn,
-    scenario,
-    emailConfirmed: data.emailConfirmed,
-    changedEmail,
-    onEmailChanged,
-  });
-  const password = useAccountPasswordForm(scenario);
+  const details = useAccountDetailsForm(me);
+  const password = useAccountPasswordForm();
   // Text typed in either form and not saved: leaving the page, or changing
   // the language, asks first.
   const dirty = details.dirty || password.dirty;

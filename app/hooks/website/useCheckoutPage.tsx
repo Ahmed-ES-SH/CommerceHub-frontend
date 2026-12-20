@@ -59,7 +59,8 @@ export function useCheckoutPage(locale: Locale, store: StoreCard) {
   const cart = useCart();
   const session = useSession();
   const scenario = useMockScenario();
-  // A shopper who is not signed in signs in first, and comes back to this bag.
+  // The server lets only a signed-in shopper in. Someone who signed out in
+  // another tab signs in again, and comes back to this bag.
   const signInHref = routes.login(locale, routes.checkout(locale, store.slug));
   const [attempt, setAttempt] = useState<CheckoutPhase>("idle");
   const [outcome, setOutcome] = useState<CheckoutOutcome>(null);
@@ -148,10 +149,10 @@ export function useCheckoutPage(locale: Locale, store: StoreCard) {
       checkout.itemCount > 0 &&
       !checkout.hasUnavailableItem &&
       !coupon.applying,
-    // A shopper who is not signed in signs in first; the review states keep the form.
+    // A shopper who signed out meanwhile signs in first; the review states keep the form.
     signInRequired: session.status === "signedOut" && scenario === "normal",
     signInHref,
-    // The form waits for the saved cart and the sample session, as it does for the cart alone.
+    // The form waits for the saved cart and for who is signed in.
     ready: cart.hydrated && session.status !== "unknown",
     missingFields: scenario === "missing",
     unavailable: checkout.unavailable || outcome === "unavailable",

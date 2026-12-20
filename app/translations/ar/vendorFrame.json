@@ -18,8 +18,7 @@
     "settings": "إعدادات المتجر"
   },
   "topBar": {
-    "viewStore": "اعرض المتجر",
-    "demoStore": "متجر تجريبي"
+    "viewStore": "اعرض المتجر"
   },
   "banners": {
     "reasonLabel": "السبب:",

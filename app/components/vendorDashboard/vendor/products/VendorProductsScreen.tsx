@@ -5,6 +5,7 @@ import { getVendorStore } from "@/app/helpers/dashboard/getVendorStore";
 import { loadVendorProductsPage } from "@/app/helpers/dashboard/loadVendorProductsPage";
 import { knownSort } from "@/app/helpers/dashboard/vendorProductSort";
 import { knownStatus, pageOfAddress } from "@/app/helpers/dashboard/vendorProductsView";
+import { requireStoreOwner } from "@/app/helpers/global/currentUser";
 import { firstValue } from "@/app/helpers/global/firstValue";
 import { getMockScenario } from "@/app/helpers/global/getMockScenario";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
@@ -25,6 +26,7 @@ export default async function VendorProductsScreen({
   locale: Locale;
   searchParams: VendorProductsSearchParams;
 }) {
+  await requireStoreOwner(locale);
   const params = await searchParams;
   const scenario = getMockScenario(params);
   const status = knownStatus(firstValue(params.status));

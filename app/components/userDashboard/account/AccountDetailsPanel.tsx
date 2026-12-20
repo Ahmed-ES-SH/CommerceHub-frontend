@@ -38,7 +38,7 @@ export default function AccountDetailsPanel({ details, demo }: AccountDetailsPan
       <AccountPanelHeading id="account-details-heading" icon={User}>
         {t.details.title}
       </AccountPanelHeading>
-      <form noValidate onSubmit={details.submit} className="flex flex-1 flex-col gap-5">
+      <form method="post" noValidate onSubmit={details.submit} className="flex flex-1 flex-col gap-5">
         <TextField
           id="account-name"
           label={t.details.name}

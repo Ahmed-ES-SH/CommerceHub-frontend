@@ -6,6 +6,7 @@ import VendorOrdersNumbers from "@/app/components/vendorDashboard/vendor/orders/
 import VendorOrdersPanel from "@/app/components/vendorDashboard/vendor/orders/VendorOrdersPanel";
 import { loadVendorOrdersPage } from "@/app/helpers/dashboard/loadVendorOrdersPage";
 import { ordersAddress } from "@/app/helpers/dashboard/vendorOrdersView";
+import { requireStoreOwner } from "@/app/helpers/global/currentUser";
 import { getMockScenario } from "@/app/helpers/global/getMockScenario";
 import type { Locale } from "@/app/lib/global/locales";
 
@@ -25,6 +26,7 @@ export default async function VendorOrdersScreen({
   locale: Locale;
   searchParams: VendorOrdersSearchParams;
 }) {
+  await requireStoreOwner(locale);
   const params = await searchParams;
   const scenario = getMockScenario(params);
   const { filters, q, sort, page } = ordersAddress(params);

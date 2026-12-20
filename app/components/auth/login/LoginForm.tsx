@@ -9,6 +9,7 @@ import SearchParamsReader from "@/app/components/global/SearchParamsReader";
 import LoginDemoButton from "@/app/components/auth/login/LoginDemoButton";
 import LoginDemoDialog from "@/app/components/auth/login/LoginDemoDialog";
 import PillButton from "@/app/components/global/PillButton";
+import { authFailureText } from "@/app/helpers/global/authFailureText";
 import { registerLink } from "@/app/helpers/global/authLink";
 import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { isolate } from "@/app/helpers/global/isolate";
@@ -30,20 +31,27 @@ type LoginFormProps = { form: SignInForm };
   The form panel: "Sign in", the email and password fields, the remember-me
   checkbox and the forgot link in one row, then the one marigold action
   (DESIGN.md, Market Light Rule) with the polite demo status line under it.
-  Field errors sit under their fields; a wrong email or password is one
-  form-level alert above the button. The demo accounts open in a dialog from
-  the line button below the action.
+  Field errors sit under their fields; a wrong email or password, or a request
+  that failed, is one form-level alert above the button. The demo
+  accounts open in a dialog from the line button below the action.
 */
 export default function LoginForm({ form }: LoginFormProps) {
   const locale = useLocale();
   const t = useTranslation("auth.login");
   const fields = useTranslation("auth.fields");
+  const failures = useTranslation("auth.failures");
   const roles = useTranslation("auth.demo.roles");
   const [demoOpen, setDemoOpen] = useDemoAccountsDialog();
   const { errors, pending, emailRef, passwordRef, submitRef } = form;
 
   const emailError =
     errors.email && formatMessage(fields.errors[errors.email], { example: isolate("name@example.com") });
+
+  function formError(): string | null {
+    if (form.wrongCredentials) return t.errors.wrong;
+    return form.failure && authFailureText(form.failure, failures, locale);
+  }
+  const formErrorText = formError();
 
   // A return path from another page says why this page opened; otherwise the
   // normal hint stays under the title.
@@ -65,7 +73,15 @@ export default function LoginForm({ form }: LoginFormProps) {
         <SearchParamsReader>{(query) => <p className={HINT_CLASS}>{hintFor(query)}</p>}</SearchParamsReader>
       </Suspense>
 
-      <form noValidate aria-labelledby={TITLE_ID} aria-busy={pending} onSubmit={form.submit} className="grid gap-6">
+      {/* method="post": a submit before the page is interactive must not put the password in the address. */}
+      <form
+        method="post"
+        noValidate
+        aria-labelledby={TITLE_ID}
+        aria-busy={pending}
+        onSubmit={form.submit}
+        className="grid gap-6"
+      >
         <AuthField
           ref={emailRef}
           id="login-email"
@@ -115,7 +131,7 @@ export default function LoginForm({ form }: LoginFormProps) {
             {t.forgot}
           </Link>
         </div>
-        <div role="alert">{form.wrongCredentials && <AuthError>{t.errors.wrong}</AuthError>}</div>
+        <div role="alert">{formErrorText && <AuthError>{formErrorText}</AuthError>}</div>
         <div className="grid gap-3">
           <PillButton ref={submitRef} type="submit" variant="accent" className="w-full">
             {pending ? t.pending : t.submit}

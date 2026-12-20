@@ -3,6 +3,7 @@ import StoreThemeFailure from "@/app/components/vendorDashboard/vendor/theme/Sto
 import StoreThemeForm from "@/app/components/vendorDashboard/vendor/theme/StoreThemeForm";
 import StoreThemeHeading from "@/app/components/vendorDashboard/vendor/theme/StoreThemeHeading";
 import { getStoreTheme } from "@/app/helpers/dashboard/getStoreTheme";
+import { requireStoreOwner } from "@/app/helpers/global/currentUser";
 import { getMockScenario } from "@/app/helpers/global/getMockScenario";
 import type { Locale } from "@/app/lib/global/locales";
 
@@ -20,6 +21,7 @@ export default async function StoreThemeScreen({
   locale: Locale;
   searchParams: StoreThemeSearchParams;
 }) {
+  await requireStoreOwner(locale);
   const scenario = getMockScenario(await searchParams);
   const outcome = await getStoreTheme(scenario);
 

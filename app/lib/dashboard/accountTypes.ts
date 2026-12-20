@@ -1,6 +1,6 @@
 import type { StoreCard } from "@/app/lib/global/catalogTypes";
 import type { ProductIconName } from "@/app/lib/global/productIcons";
-import type { Me, SessionStore } from "@/app/lib/global/mockSession";
+import type { SessionStore } from "@/app/lib/global/me";
 import type { StoreFaceId } from "@/app/lib/global/storeFaces";
 
 /** One recent order in "Your orders": its number and its product picture or icon. */
@@ -36,18 +36,14 @@ export type AccountPageData = {
   streetStores: AccountStreetStore[];
   /** In street order. A store opened a moment ago is not among them yet. */
   storeFronts: AccountStoreFront[];
-  /** False while the address the person changed has not been confirmed. */
-  emailConfirmed: boolean;
-  /** Who the page shows when a review state is opened without signing in. */
-  sampleMe: Me;
+  /** The store of the review states that need one (`?mock=with-store`). */
   sampleStore: SessionStore;
 };
 
 export type AccountPageResult = { ok: true; data: AccountPageData } | { ok: false };
 
 /** The words a save can fail with (contracts/ui-data.md). */
-export type AccountFailureCode =
-  | "WRONG_PASSWORD"
-  | "TOO_MANY"
-  | "DEMO_RESTRICTED"
-  | "FAILED";
+export type AccountFailureCode = "WRONG_PASSWORD" | "DEMO_RESTRICTED" | "FAILED";
+
+/** Too many tries: the API says how long to wait, which can be up to an hour. */
+export type AccountTooManyTries = { ok: false; code: "TOO_MANY"; seconds: number };

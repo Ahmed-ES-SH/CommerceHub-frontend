@@ -3,6 +3,7 @@ import AdminStoresHeading from "@/app/components/adminDashboard/admin/stores/Adm
 import AdminStoresLoading from "@/app/components/adminDashboard/admin/stores/AdminStoresLoading";
 import AdminStoresPanel from "@/app/components/adminDashboard/admin/stores/AdminStoresPanel";
 import AdminStoresQueue from "@/app/components/adminDashboard/admin/stores/AdminStoresQueue";
+import { requirePlatformAdmin } from "@/app/helpers/global/currentUser";
 import { firstValue } from "@/app/helpers/global/firstValue";
 import { getMockScenario } from "@/app/helpers/global/getMockScenario";
 import type { Locale } from "@/app/lib/global/locales";
@@ -21,6 +22,7 @@ export default async function AdminStoresScreen({
   locale: Locale;
   searchParams: AdminStoresSearchParams;
 }) {
+  await requirePlatformAdmin(locale);
   const address = await searchParams;
   const scenario = getMockScenario(address);
   const q = firstValue(address.q).trim();

@@ -18,8 +18,7 @@
     "settings": "Store settings"
   },
   "topBar": {
-    "viewStore": "View store",
-    "demoStore": "Demo store"
+    "viewStore": "View store"
   },
   "banners": {
     "reasonLabel": "Reason:",

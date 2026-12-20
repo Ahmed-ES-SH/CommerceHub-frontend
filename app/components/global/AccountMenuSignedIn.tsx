@@ -1,23 +1,23 @@
 "use client";
 
 import { useState } from "react";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { ChevronDown, User } from "lucide-react";
 import AccountMenuIdentity from "@/app/components/global/AccountMenuIdentity";
 import Menu, { type MenuRow } from "@/app/components/ui/Menu";
 import { accountMenuRows } from "@/app/helpers/global/accountMenuRows";
 import { headerMenuRows } from "@/app/helpers/global/headerMenuRows";
 import { signOut } from "@/app/helpers/global/signOut";
+import { skipLeaveWarning } from "@/app/helpers/global/skipLeaveWarning";
 import { useCart } from "@/app/hooks/global/useCart";
 import { useHomeHasFeatured } from "@/app/hooks/global/useHomeHasFeatured";
 import { useLocale } from "@/app/hooks/global/useLocale";
-import { useMockScenario } from "@/app/hooks/global/useMockScenario";
-import { useToast } from "@/app/hooks/global/useToast";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import { accountIconTriggerClass, accountTriggerClass } from "@/app/lib/global/accountMenu";
 import { localeDirection } from "@/app/lib/global/locales";
-import type { Me } from "@/app/lib/global/mockSession";
+import type { Me } from "@/app/lib/global/me";
 import { routes } from "@/app/lib/global/routes";
+import { keepToastForNextPage } from "@/app/lib/global/toastAfterLoad";
 import { cn } from "@/app/lib/global/utils";
 
 /*
@@ -27,10 +27,7 @@ import { cn } from "@/app/lib/global/utils";
 export default function AccountMenuSignedIn({ me, compact }: { me: Me; compact: boolean }) {
   const locale = useLocale();
   const pathname = usePathname();
-  const router = useRouter();
-  const toast = useToast();
   const cart = useCart();
-  const scenario = useMockScenario();
   const t = useTranslation("common.account");
   const headerTexts = useTranslation("common.header");
   const hasFeatured = useHomeHasFeatured();
@@ -41,16 +38,19 @@ export default function AccountMenuSignedIn({ me, compact }: { me: Me; compact: 
   async function handleSignOut() {
     setSigningOut(true);
     setSignOutError(null);
-    const result = await signOut(scenario);
+    const result = await signOut(locale);
     if (!result.ok) {
       setSigningOut(false);
       setSignOutError(t.signOutFailed);
       return;
     }
     cart.clear();
-    toast.showToast(t.signedOut, null);
+    keepToastForNextPage(t.signedOut);
     handleOpenChange(false);
-    router.push(routes.home(locale));
+    // A new document: the router keeps visited pages in memory, and they hold
+    // what this person saw.
+    skipLeaveWarning();
+    window.location.assign(routes.home(locale));
   }
 
   function handleOpenChange(next: boolean) {
