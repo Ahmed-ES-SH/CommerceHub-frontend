@@ -1,11 +1,11 @@
 import { scenarioFails } from "@/app/helpers/dashboard/vendorScenarioGate";
 import { vendorStoreCard } from "@/app/helpers/dashboard/vendorIndex";
 import { reviewDraft, sampleDraft } from "@/app/helpers/dashboard/landingPageReviewStates";
-import { getCategories } from "@/app/helpers/website/getCategories";
 import { getStorePageData } from "@/app/helpers/website/getStorePageData";
 import type { DraftSection, HiddenProduct, LandingPage } from "@/app/lib/dashboard/landingPage";
 import { copperKettleProducts } from "@/app/lib/dashboard/mockData/copperKettleProducts";
 import { vendorState } from "@/app/lib/dashboard/mockData/vendorStates";
+import { mockCategories } from "@/app/lib/global/mockData";
 import { storePages } from "@/app/lib/global/mockData/storePages";
 import type { CategoryRef, StoreCard } from "@/app/lib/global/catalogTypes";
 import { isSectionType, storeSectionPropsSchemas } from "@/app/lib/global/storeSections/storeSectionSchemas";
@@ -96,7 +96,8 @@ async function unusedCategories(
       section.type === "categories_grid" ? section.props.category_ids : [],
     ),
   );
-  const tree = await getCategories();
+  // The store's products are samples, so their category ids are too; change both together.
+  const tree = mockCategories;
   return tree
     .flatMap((parent) => parent.children)
     .filter((category) => chosen.has(category.id) && !used.has(category.id));

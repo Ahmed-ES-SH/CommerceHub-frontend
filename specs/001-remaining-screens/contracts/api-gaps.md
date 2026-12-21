@@ -19,7 +19,6 @@ this feature, because the screens use sample data. Each must be settled before i
 | V5 | Uploading photos before the form is saved. `POST /vendor/products/{id}/images` needs a product that exists, and adds the photo at once: cancelling the form would leave it there, and replacing one of 8 photos is refused as a 9th | 06 |
 | D2 | Up to three product photos for each waiting store | 11 |
 | D3 | The total paid out | 11 |
-| D4 | The Arabic name, and products in each category | 14 |
 | D8 | All balances in one request, and the three totals | 13 |
 | D9 | The joined date and the three counts | 13 |
 | D10 | Finding any product by name with its featured state | 14 |

@@ -24,9 +24,9 @@ export type BffAnswer =
   | { kind: "failed"; failure: BffFailure };
 
 export type BffRequest = {
-  method?: "POST" | "PATCH";
+  method?: "POST" | "PATCH" | "DELETE";
   path: `/bff/${string}`;
-  body?: Record<string, string | boolean | undefined>;
+  body?: Record<string, string | boolean | number | null | undefined>;
   /** The language of the page: an email that follows is written in it. */
   locale: Locale;
 };

@@ -108,7 +108,7 @@ export function useAdminCategoryForm({ tree, busy, send }: AdminCategoryTreeStat
 
   async function save(draft: AdminCategoryDraft) {
     clearMessages();
-    const answer = await send((current, scenario) => saveAdminCategory(current, { draft, edited }, scenario));
+    const answer = await send((current, locale) => saveAdminCategory(current, { draft, edited }, locale));
     if (answer.ok) {
       finish();
       showToast(edited ? t.saved : t.added, null);

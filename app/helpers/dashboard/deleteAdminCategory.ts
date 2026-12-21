@@ -1,17 +1,20 @@
-import { isCategoryUsed } from "@/app/helpers/dashboard/adminCategoryActions";
+import { categoryRefusal } from "@/app/helpers/dashboard/adminCategoryRefusal";
 import { withoutCategory } from "@/app/helpers/dashboard/adminCategoryTree";
+import { sendToBff } from "@/app/helpers/global/sendToBff";
 import type { AdminCategoryAnswer } from "@/app/lib/dashboard/adminCategoryTypes";
 import type { AdminCategory } from "@/app/lib/dashboard/adminTypes";
+import type { Locale } from "@/app/lib/global/locales";
 
-/* SWAP POINT: DELETE /admin/categories/{id}; the API refuses a category that is used. Then the page reads the tree again. */
 export async function deleteAdminCategory(
   tree: AdminCategory[],
   category: AdminCategory,
-  scenario: string,
+  locale: Locale,
 ): Promise<AdminCategoryAnswer> {
-  await new Promise((resolve) => setTimeout(resolve, 600));
-  if (scenario === "demo") return { ok: false, code: "DEMO_READ_ONLY" };
-  if (isCategoryUsed(category)) return { ok: false, code: "CATEGORY_IN_USE" };
-  if (scenario === "save-failed") return { ok: false, code: "FAILED" };
+  const answer = await sendToBff({
+    method: "DELETE",
+    path: `/bff/admin/categories/${category.id}`,
+    locale,
+  });
+  if (answer.kind !== "ok") return categoryRefusal(answer);
   return { ok: true, data: withoutCategory(tree, category.id) };
 }

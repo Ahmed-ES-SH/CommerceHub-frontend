@@ -7,6 +7,7 @@ import type { Locale } from "@/app/lib/global/locales";
  * translations don't know yet (admins can add them) keeps its own label.
  */
 export function categoryName(locale: Locale, category: CategoryRef): string {
+  if (category.name_ar) return locale === "ar" ? category.name_ar : category.name;
   const names: Record<string, string> = getTranslations(locale, "common").storeCategories;
   return names[category.slug] ?? category.name;
 }

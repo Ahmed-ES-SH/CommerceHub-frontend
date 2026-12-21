@@ -34,7 +34,7 @@ function placeProblem(
 ): AdminCategoryProblem | undefined {
   if (parentId === null) {
     const leavesSecondLevel = edited !== null && edited.parent_id !== null;
-    return leavesSecondLevel && edited.product_count > 0 ? "hasProducts" : undefined;
+    return leavesSecondLevel && edited.has_products ? "hasProducts" : undefined;
   }
   const isInsideMain = tree.some((main) => main.id === parentId && main.id !== edited?.id);
   const hasCategoriesInside = edited !== null && edited.children.length > 0;

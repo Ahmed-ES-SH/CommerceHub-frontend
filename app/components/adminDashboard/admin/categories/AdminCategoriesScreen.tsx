@@ -21,7 +21,7 @@ export default async function AdminCategoriesScreen({
   const address = await searchParams;
   let tree: AdminCategory[];
   try {
-    tree = await getAdminCategories(address);
+    tree = await getAdminCategories();
   } catch (error) {
     console.error(error);
     return (

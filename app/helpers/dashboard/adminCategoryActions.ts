@@ -2,7 +2,7 @@ import type { AdminCategoryAction } from "@/app/lib/dashboard/adminCategoryTypes
 import type { AdminCategory } from "@/app/lib/dashboard/adminTypes";
 
 export function isCategoryUsed(category: AdminCategory): boolean {
-  return category.product_count > 0 || category.children.length > 0;
+  return category.has_products || category.children.length > 0;
 }
 
 /**
