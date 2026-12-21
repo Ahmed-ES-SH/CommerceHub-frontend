@@ -65,7 +65,13 @@ export type StoreRef = Pick<StoreCard, "slug" | "name" | "theme">;
 /** The store on a product card: its tag also shows the store's category. */
 export type ProductStoreRef = StoreRef & Pick<StoreCard, "category">;
 
-export type CategoryRef = { id: string; slug: string; name: string };
+export type CategoryRef = {
+  id: string;
+  slug: string;
+  name: string;
+  /** Sent by the API; sample categories use the translations. */
+  name_ar?: string;
+};
 
 /** CategoryTreeResource. */
 export type CategoryTree = CategoryRef & { children: CategoryRef[] };

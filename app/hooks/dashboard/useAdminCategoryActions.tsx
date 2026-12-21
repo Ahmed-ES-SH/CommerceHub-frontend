@@ -39,8 +39,8 @@ export function useAdminCategoryActions(send: AdminCategoryTreeState["send"], pa
 
   async function show(category: AdminCategory) {
     panel.clearMessages();
-    const answer = await send((tree, scenario) =>
-      saveAdminCategoryVisibility(tree, { ...category, is_active: true }, scenario),
+    const answer = await send((tree, locale) =>
+      saveAdminCategoryVisibility(tree, { ...category, is_active: true }, locale),
     );
     if (answer.ok) {
       showChanged("shown", { ...category, is_active: true });
@@ -61,10 +61,10 @@ export function useAdminCategoryActions(send: AdminCategoryTreeState["send"], pa
 
   async function confirm({ action, category }: AdminCategoryQuestion) {
     setFailed(false);
-    const answer = await send((tree, scenario) =>
+    const answer = await send((tree, locale) =>
       action === "delete"
-        ? deleteAdminCategory(tree, category, scenario)
-        : saveAdminCategoryVisibility(tree, { ...category, is_active: false }, scenario),
+        ? deleteAdminCategory(tree, category, locale)
+        : saveAdminCategoryVisibility(tree, { ...category, is_active: false }, locale),
     );
     if (!answer.ok) {
       const closeBoth = () => {

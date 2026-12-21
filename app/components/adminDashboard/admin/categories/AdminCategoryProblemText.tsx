@@ -33,9 +33,9 @@ export default function AdminCategoryProblemText({
   }
   if (problem === "hasProducts") {
     if (!edited) return null;
-    return formatPlural(t.hasProducts, edited.product_count, locale, {
-      name: isolate(categoryName(edited, locale)),
-    });
+    const name = isolate(categoryName(edited, locale));
+    if (edited.product_count === 0) return richMessage(t.hasUnlistedProducts, { name });
+    return formatPlural(t.hasProducts, edited.product_count, locale, { name });
   }
   return t[problem];
 }

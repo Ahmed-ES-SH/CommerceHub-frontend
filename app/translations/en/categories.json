@@ -52,6 +52,7 @@
       "one": "{name} has {count} product, so it can't become a main category. Products belong to the second level.",
       "other": "{name} has {count} products, so it can't become a main category. Products belong to the second level."
     },
+    "hasUnlistedProducts": "{name} has products that aren't on sale, so it can't become a main category. Products belong to the second level.",
     "notSaved": "The category wasn't saved. Try again."
   },
   "messages": {

@@ -1,5 +1,5 @@
-import { getCategories } from "@/app/helpers/website/getCategories";
 import { getStoreProducts } from "@/app/helpers/website/getStoreProducts";
+import { mockCategories } from "@/app/lib/global/mockData";
 import type { StoreCategory } from "@/app/lib/global/storeSections/storePageData";
 
 /** The category the address asks for; a missing or unknown slug gives null (show everything). */
@@ -19,7 +19,8 @@ export function categoryFromQuery(
   the API offers it; today the page asks for each category's products.
 */
 export async function getStoreCategories(storeSlug: string): Promise<StoreCategory[]> {
-  const tree = await getCategories();
+  // The store's products are samples, so their category ids are too; change both together.
+  const tree = mockCategories;
   const children = tree.flatMap((parent) => parent.children);
   const lists = await Promise.all(
     children.map((child) => getStoreProducts(storeSlug, { category: child.slug })),

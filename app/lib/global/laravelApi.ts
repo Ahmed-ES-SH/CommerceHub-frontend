@@ -15,7 +15,7 @@ const DEFAULT_TIMEOUT_MS = 8000;
 const UNKNOWN_CODE = "REQUEST_FAILED";
 
 export type LaravelRequest = {
-  method: "GET" | "POST" | "PATCH";
+  method: "GET" | "POST" | "PATCH" | "DELETE";
   path: `/api/${string}`;
   body?: Record<string, unknown>;
   token?: string;

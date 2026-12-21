@@ -175,6 +175,8 @@ export type AdminCategory = {
   parent_id: string | null;
   is_active: boolean;
   product_count: number;
+  /** Any product uses it, even one that isn't on sale. */
+  has_products: boolean;
   children: AdminCategory[];
 };
 
