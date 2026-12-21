@@ -29,12 +29,14 @@ const errorSchema = z.object({
   code: z.optional(z.string()),
   message: z.optional(z.string()),
   errors: z.optional(z.nullable(z.record(z.string(), z.array(z.string())))),
+  details: z.optional(z.nullable(z.record(z.string(), z.unknown()))),
 });
 
 export type LaravelError = {
   code: string;
   message: string;
   errors: Record<string, string[]> | null;
+  details: Record<string, unknown> | null;
 };
 
 export type LaravelAnswer<T> =
@@ -80,7 +82,7 @@ function refusal(request: LaravelRequest, response: Response, body: unknown): La
     logUnavailable(request, `unusable ${response.status} answer`);
     return UNAVAILABLE;
   }
-  const { code = UNKNOWN_CODE, message = "", errors = null } = parsed.data;
+  const { code = UNKNOWN_CODE, message = "", errors = null, details = null } = parsed.data;
   if (code === "BFF_REQUIRED") {
     logUnavailable(request, "Laravel refused BFF_SHARED_SECRET; set the same value on both sides");
     return UNAVAILABLE;
@@ -88,7 +90,7 @@ function refusal(request: LaravelRequest, response: Response, body: unknown): La
   return {
     kind: "refused",
     status: response.status,
-    error: { code, message, errors },
+    error: { code, message, errors, details },
     retryAfter: response.headers.get("retry-after"),
   };
 }

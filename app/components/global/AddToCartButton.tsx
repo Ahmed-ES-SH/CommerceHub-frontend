@@ -5,8 +5,8 @@ import PillLink from "@/app/components/global/PillLink";
 import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { isolate } from "@/app/helpers/global/isolate";
 import { useLocale } from "@/app/hooks/global/useLocale";
+import { useToast } from "@/app/hooks/global/useToast";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
-import { useAddToCart } from "@/app/hooks/global/useAddToCart";
 import { routes } from "@/app/lib/global/routes";
 import type { PillVariant } from "@/app/lib/global/pillButton";
 import type { ProductCard } from "@/app/lib/global/catalogTypes";
@@ -24,7 +24,7 @@ type AddToCartButtonProps = {
 export default function AddToCartButton({ product, variant = "line", className }: AddToCartButtonProps) {
   const locale = useLocale();
   const t = useTranslation("common.product");
-  const addToCart = useAddToCart();
+  const { showToast } = useToast();
   const soldOut = !product.default_variant_id;
   const names = { product: isolate(product.name), store: isolate(product.store.name) };
 
@@ -47,7 +47,7 @@ export default function AddToCartButton({ product, variant = "line", className }
       className={className}
       disabled={soldOut}
       aria-label={soldOut ? undefined : formatMessage(t.addLabel, names)}
-      onClick={() => addToCart(product)}
+      onClick={() => showToast(t.cartNotConnected, null)}
     >
       {soldOut ? t.soldOut : t.add}
     </PillButton>

@@ -4,7 +4,7 @@ import { adminStorePicture } from "@/app/helpers/dashboard/adminStorePicture";
 import { addressText, adminReadScenario, matchingText } from "@/app/helpers/dashboard/adminIndex";
 import { featuredProducts, storeBySlug, toProductCard } from "@/app/helpers/website/catalogIndex";
 import { categoryName } from "@/app/helpers/website/categoryName";
-import { SEARCH_MIN_LENGTH } from "@/app/helpers/website/searchCatalog";
+import { SEARCH_MIN_LENGTH } from "@/app/lib/website/searchConstants";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
 import { FEATURED_SINCE, NOMINATED_AT } from "@/app/lib/dashboard/mockData/adminFeatured";
 import { copperKettleProducts } from "@/app/lib/dashboard/mockData/copperKettleProducts";

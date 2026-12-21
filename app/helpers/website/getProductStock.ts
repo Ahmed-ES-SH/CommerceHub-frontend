@@ -1,6 +1,17 @@
-import { getAvailability } from "@/app/helpers/website/getAvailability";
+import * as z from "zod/mini";
 import { MAX_LINE_QTY } from "@/app/lib/global/cartStore";
 import type { VariantAvailability } from "@/app/lib/global/catalogTypes";
+
+const AVAILABILITY_PATH = "/bff/variants/availability";
+const MAX_IDS_PER_REQUEST = 50;
+
+const availabilityAnswerSchema = z.object({
+  data: z.array(z.object({
+    variant_id: z.string(),
+    available: z.number(),
+    purchasable: z.boolean(),
+  })),
+});
 
 export const productStockScenarios = [
   "checking",
@@ -23,13 +34,29 @@ function overrideFirstStock(rows: ProductStockRow[], available: number) {
     : row);
 }
 
-/** SWAP POINT: GET /variants/availability?ids=; scenarios shape the local demo response. */
+async function fetchAvailability(variantIds: string[]): Promise<ProductStockRow[]> {
+  const uniqueIds = [...new Set(variantIds)];
+  const rows: ProductStockRow[] = [];
+  for (let start = 0; start < uniqueIds.length; start += MAX_IDS_PER_REQUEST) {
+    const ids = uniqueIds.slice(start, start + MAX_IDS_PER_REQUEST).join(",");
+    const query = new URLSearchParams({ ids });
+    const response = await fetch(`${AVAILABILITY_PATH}?${query.toString()}`, { cache: "no-store" });
+    if (!response.ok) throw new Error(`Availability answered ${response.status}`);
+    const payload: unknown = await response.json();
+    const parsed = availabilityAnswerSchema.safeParse(payload);
+    if (!parsed.success) throw new Error("Availability answer could not be read");
+    rows.push(...parsed.data.data);
+  }
+  return rows;
+}
+
+/** GET /bff/variants/availability?ids=; scenarios shape the live answer for demo states. */
 export async function getProductStock(
   variantIds: string[],
   scenario: string,
   retryCount = 0,
 ): Promise<ProductStockRow[]> {
-  const rows = await getAvailability(variantIds);
+  const rows = await fetchAvailability(variantIds);
   if (!isProductStockScenario(scenario)) return rows;
   if (scenario === "checking") await new Promise((resolve) => setTimeout(resolve, 900));
   if (scenario === "stock-failed" && retryCount === 0) throw new Error("Stock check failed");
