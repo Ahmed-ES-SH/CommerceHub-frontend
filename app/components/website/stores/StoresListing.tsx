@@ -58,7 +58,7 @@ async function storesIn(category: CategoryTree | null, page: number): Promise<Li
   const { stores, perPage } = await everyStore();
   const sells = category ? await Promise.all(stores.map((store) => sellsIn(store, category))) : [];
   const matches = stores.filter((_, index) => sells[index]);
-  const lastPage = Math.max(1, Math.ceil(matches.length / perPage));
+  const lastPage = perPage > 0 ? Math.max(1, Math.ceil(matches.length / perPage)) : 1;
   const current = Math.min(Math.max(1, page), lastPage);
   return {
     stores: matches.slice((current - 1) * perPage, current * perPage),

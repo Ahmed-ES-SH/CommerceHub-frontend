@@ -7,7 +7,7 @@ import { formatPlural } from "@/app/helpers/global/formatPlural";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
 import { richMessage } from "@/app/helpers/global/richMessage";
 import { quotedTerm } from "@/app/helpers/website/quotedTerm";
-import { SEARCH_MIN_LENGTH } from "@/app/helpers/website/searchCatalog";
+import { SEARCH_MIN_LENGTH } from "@/app/lib/website/searchConstants";
 import { routes } from "@/app/lib/global/routes";
 import type { CategoryRef, ProductCard } from "@/app/lib/global/catalogTypes";
 import type { Locale } from "@/app/lib/global/locales";

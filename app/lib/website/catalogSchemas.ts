@@ -1,0 +1,165 @@
+import * as z from "zod/mini";
+
+/*
+  The shapes the catalogue API sends (contracts/public.md, Catalog and
+  storefront). Ids are integers here; catalogMappers.ts turns them into the
+  frontend's string ids and single-image shapes.
+*/
+
+const urlsSchema = z.record(z.string(), z.string());
+
+const themeSchema = z.object({
+  primary_color: z.optional(z.string()),
+  on_color: z.optional(z.string()),
+  text_color: z.optional(z.string()),
+  tint_color: z.optional(z.string()),
+  face: z.optional(z.string()),
+  bag: z.optional(
+    z.object({
+      handle: z.optional(z.string()),
+      width: z.optional(z.number()),
+      height: z.optional(z.number()),
+    }),
+  ),
+});
+
+const cardImageSchema = z.object({
+  urls: urlsSchema,
+  width: z.number(),
+  height: z.number(),
+  alt_text: z.nullable(z.string()),
+});
+
+export const apiStoreCardSchema = z.object({
+  id: z.number(),
+  slug: z.string(),
+  name: z.string(),
+  description: z.nullable(z.string()),
+  logo: z.nullable(z.object({ urls: urlsSchema })),
+  initials: z.string(),
+  theme: themeSchema,
+  product_count: z.optional(z.number()),
+});
+
+const categorySchema = z.object({
+  id: z.number(),
+  slug: z.string(),
+  name: z.string(),
+  name_ar: z.string(),
+});
+
+const productImageSchema = z.object({
+  id: z.number(),
+  urls: urlsSchema,
+  width: z.number(),
+  height: z.number(),
+  alt_text: z.nullable(z.string()),
+  sort_order: z.number(),
+});
+
+const variantSchema = z.object({
+  id: z.number(),
+  sku: z.string(),
+  attributes: z.record(z.string(), z.union([z.string(), z.number()])),
+  price_cents: z.number(),
+  compare_at_price_cents: z.nullable(z.number()),
+  position: z.number(),
+});
+
+export const apiProductCardSchema = z.object({
+  id: z.number(),
+  slug: z.string(),
+  name: z.string(),
+  price_from_cents: z.nullable(z.number()),
+  compare_at_from_cents: z.nullable(z.number()),
+  image: z.nullable(cardImageSchema),
+  store: z.object({
+    slug: z.string(),
+    name: z.string(),
+    theme: themeSchema,
+  }),
+  default_variant_id: z.nullable(z.number()),
+  has_options: z.boolean(),
+});
+
+export const apiProductPageSchema = z.object({
+  id: z.number(),
+  slug: z.string(),
+  name: z.string(),
+  description: z.nullable(z.string()),
+  category: z.nullable(categorySchema),
+  images: z.array(productImageSchema),
+  variants: z.array(variantSchema),
+  store: apiStoreCardSchema,
+});
+
+export const apiProductPageAnswerSchema = z.object({
+  data: apiProductPageSchema,
+});
+
+export const apiStorefrontSchema = z.object({
+  data: z.object({
+    store: apiStoreCardSchema,
+    page: z.object({
+      sections: z.array(z.unknown()),
+      published_at: z.nullable(z.string()),
+    }),
+  }),
+});
+
+export const apiStoreUnavailableSchema = z.object({
+  store: z.object({
+    slug: z.string(),
+    name: z.string(),
+  }),
+});
+
+export const apiVariantAvailabilitySchema = z.object({
+  variant_id: z.number(),
+  available: z.number(),
+  purchasable: z.boolean(),
+});
+
+export const paginationMetaSchema = z.object({
+  current_page: z.number(),
+  last_page: z.number(),
+  per_page: z.number(),
+  total: z.number(),
+});
+
+export const apiHomeSchema = z.object({
+  data: z.object({
+    featured: z.array(apiProductCardSchema),
+    stores: z.array(apiStoreCardSchema),
+    windows: z.record(z.string(), z.array(apiProductCardSchema)),
+    street_open: z.nullable(z.string()),
+  }),
+});
+
+export const apiStoresPageSchema = z.object({
+  data: z.array(apiStoreCardSchema),
+  meta: paginationMetaSchema,
+});
+
+export const apiSearchSchema = z.object({
+  data: z.array(apiProductCardSchema),
+  meta: paginationMetaSchema,
+});
+
+export const apiStoreProductsSchema = z.object({
+  data: z.array(apiProductCardSchema),
+  meta: paginationMetaSchema,
+});
+
+export const apiAvailabilityAnswerSchema = z.object({
+  data: z.array(apiVariantAvailabilitySchema),
+});
+
+export type ApiStoreCard = z.infer<typeof apiStoreCardSchema>;
+export type ApiProductCard = z.infer<typeof apiProductCardSchema>;
+export type ApiProductPage = z.infer<typeof apiProductPageSchema>;
+export type ApiVariantAvailability = z.infer<typeof apiVariantAvailabilitySchema>;
+export type ApiCardImage = z.infer<typeof cardImageSchema>;
+export type ApiProductImage = z.infer<typeof productImageSchema>;
+export type ApiVariant = z.infer<typeof variantSchema>;
+export type ApiTheme = z.infer<typeof themeSchema>;

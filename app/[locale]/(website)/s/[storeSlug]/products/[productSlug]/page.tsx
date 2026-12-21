@@ -15,11 +15,17 @@ import { getStoreProducts } from "@/app/helpers/website/getStoreProducts";
 import { unavailableMetadata } from "@/app/helpers/website/unavailableMetadata";
 import { storeThemeStyle } from "@/app/helpers/global/storeThemeStyle";
 import { hasLocale } from "@/app/lib/global/locales";
+import { PLACEHOLDER_SLUG } from "@/app/lib/website/placeholderSlug";
 
 export const instant = false;
 
 export async function generateStaticParams() {
-  return getAllProductParams();
+  const params = await getAllProductParams();
+  if (params.length === 0) {
+    // Cache Components needs one param; the API may be down at build time.
+    return [{ storeSlug: PLACEHOLDER_SLUG, productSlug: PLACEHOLDER_SLUG }];
+  }
+  return params;
 }
 
 export async function generateMetadata({

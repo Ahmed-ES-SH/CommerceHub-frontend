@@ -9,6 +9,7 @@ import { getStore } from "@/app/helpers/website/getStore";
 import { getStores } from "@/app/helpers/website/getStores";
 import { unavailableMetadata } from "@/app/helpers/website/unavailableMetadata";
 import { hasLocale } from "@/app/lib/global/locales";
+import { PLACEHOLDER_SLUG } from "@/app/lib/website/placeholderSlug";
 
 // Navigations here may block on the store slug. Reading it inside Suspense
 // would make them instant, but an unknown store would then stream a 200
@@ -21,6 +22,10 @@ export const instant = false;
 // [locale] layout supplies the locales).
 export async function generateStaticParams() {
   const stores = await getStores();
+  if (stores.data.length === 0) {
+    // Cache Components needs one param; the API may be down at build time.
+    return [{ storeSlug: PLACEHOLDER_SLUG }];
+  }
   return stores.data.map((store) => ({ storeSlug: store.slug }));
 }
 

@@ -41,8 +41,8 @@ export function useProductPurchase(product: ProductPage, scenario: string) {
   const variant = matchingVariant(variants, selected);
   const availability = selectedStock(stock.rows, variant?.id);
   const optionChoices = buildOptionChoices(variants);
-  const everythingSoldOut = stock.rows.length > 0
-    && stock.rows.every(({ purchasable }) => !purchasable);
+  const everythingSoldOut = variants.length > 0
+    && variants.every((item) => selectedStock(stock.rows, item.id)?.purchasable === false);
   const quantityLimit = availability?.purchasable
     ? Math.min(MAX_LINE_QTY, availability.available)
     : 0;

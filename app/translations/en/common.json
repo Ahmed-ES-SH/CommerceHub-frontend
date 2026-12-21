@@ -88,7 +88,8 @@
     "addLabel": "Add {product} to your {store} bag",
     "chooseOptions": "Choose options",
     "chooseOptionsLabel": "Choose options for {product} from {store}",
-    "soldOut": "Sold out"
+    "soldOut": "Sold out",
+    "cartNotConnected": "The cart isn't connected yet."
   },
   "cart": {
     "items": {

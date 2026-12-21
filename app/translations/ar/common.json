@@ -88,7 +88,8 @@
     "addLabel": "أضِف {product} إلى كيس {store}",
     "chooseOptions": "اختر الخيارات",
     "chooseOptionsLabel": "اختر الخيارات: {product} من {store}",
-    "soldOut": "نفدت الكمية"
+    "soldOut": "نفدت الكمية",
+    "cartNotConnected": "لم تُربط السلة بعد."
   },
   "cart": {
     "items": {

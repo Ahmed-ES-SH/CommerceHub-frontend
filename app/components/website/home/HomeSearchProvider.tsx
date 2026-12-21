@@ -1,15 +1,17 @@
 "use client";
 
 import { useEffect, useEffectEvent, useMemo, useRef, useState, type ReactNode } from "react";
-import { searchCatalog, SEARCH_MIN_LENGTH } from "@/app/helpers/website/searchCatalog";
+import { fetchSearch } from "@/app/helpers/website/fetchSearch";
+import { useLocale } from "@/app/hooks/global/useLocale";
 import { HomeSearchContext, type HomeSearchState } from "@/app/hooks/website/useHomeSearch";
 import { mostMatchedFront, useStreetFronts } from "@/app/hooks/website/useStreetFronts";
+import { SEARCH_MIN_LENGTH } from "@/app/lib/website/searchConstants";
 import type { HomeData, ProductCard } from "@/app/lib/global/catalogTypes";
 
+/** Pause after typing before calling /bff/search so each key doesn't fire a request. */
+const DEBOUNCE_MS = 250;
 /** Pause after typing before the street walks to a store that has matches. */
 const WALK_DELAY_MS = 320;
-/** Enough to hold every match on the street in one page. */
-const RESULTS_PER_PAGE = 96;
 
 type SearchResult = { term: string; items: ProductCard[]; failed: boolean };
 
@@ -28,6 +30,7 @@ function searchTerm(query: string): string {
   up, so nothing says "no store sells that" before the answer is in.
 */
 export default function HomeSearchProvider({ data, children }: { data: HomeData; children: ReactNode }) {
+  const locale = useLocale();
   const [query, setQuery] = useState("");
   const [result, setResult] = useState<SearchResult>(NO_SEARCH);
   const [attempt, setAttempt] = useState(0);
@@ -43,17 +46,28 @@ export default function HomeSearchProvider({ data, children }: { data: HomeData;
   useEffect(() => {
     if (!typedTerm) return;
     let current = true;
-    const settle = (items: ProductCard[], failed: boolean) => {
-      if (current) setResult({ term: typedTerm, items, failed });
-    };
-    searchCatalog(typedTerm, { perPage: RESULTS_PER_PAGE }).then(
-      (page) => settle(page.data, false),
-      () => settle([], true),
-    );
+    const controller = new AbortController();
+    const delay = walkNow.current ? 0 : DEBOUNCE_MS;
+    const timer = setTimeout(() => {
+      const settle = (items: ProductCard[], failed: boolean) => {
+        if (current) setResult({ term: typedTerm, items, failed });
+      };
+      fetchSearch(typedTerm, locale, controller.signal).then(
+        (page) => settle(page.data, false),
+        (error: unknown) => {
+          if (controller.signal.aborted || (error instanceof DOMException && error.name === "AbortError")) {
+            return;
+          }
+          settle([], true);
+        },
+      );
+    }, delay);
     return () => {
       current = false;
+      clearTimeout(timer);
+      controller.abort();
     };
-  }, [typedTerm, attempt]);
+  }, [typedTerm, locale, attempt]);
 
   const retry = () => {
     setResult(NO_SEARCH);

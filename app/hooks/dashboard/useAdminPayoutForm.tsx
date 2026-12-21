@@ -28,7 +28,11 @@ const EMPTY_FORM: AdminPayoutValues = { storeId: "", amount: "", reference: "", 
   payout too. A balance that changed meanwhile or a payout that was not saved
   closes the question and keeps what was typed.
 */
-export function useAdminPayoutForm(locale: Locale, serverBooks: AdminPayoutBooks) {
+export function useAdminPayoutForm(
+  locale: Locale,
+  serverBooks: AdminPayoutBooks,
+  onRecorded?: () => void,
+) {
   const t = useTranslation("payouts");
   const { showToast } = useToast();
   const scenario = useAdminActionScenario();
@@ -90,6 +94,7 @@ export function useAdminPayoutForm(locale: Locale, serverBooks: AdminPayoutBooks
       changeLedger(answer.data);
       startOver("");
       showToast(t.recorded, null);
+      onRecorded?.();
     } else if (answer.code === "INSUFFICIENT_BALANCE") {
       showChangedBalance(answer.data, confirmed.balance.store.id);
     } else {
