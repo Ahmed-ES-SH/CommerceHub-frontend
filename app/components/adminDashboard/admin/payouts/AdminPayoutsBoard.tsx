@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import AdminPayoutDialog from "@/app/components/adminDashboard/admin/payouts/AdminPayoutDialog";
 import AdminPayoutForm from "@/app/components/adminDashboard/admin/payouts/AdminPayoutForm";
 import AdminPayoutsBalances from "@/app/components/adminDashboard/admin/payouts/AdminPayoutsBalances";
@@ -20,15 +20,10 @@ export default function AdminPayoutsBoard({
   answer: AdminPayoutsAnswer;
   scenario: string;
 }) {
-  const payout = useAdminPayoutForm(locale, answer);
-  const { ledger, chosen, question } = payout;
   const [formOpen, setFormOpen] = useState(false);
-  const recordedCount = ledger.recorded.length;
-
   // A recorded payout closes the form; the books already show it below.
-  useEffect(() => {
-    if (recordedCount > 0) setFormOpen(false);
-  }, [recordedCount]);
+  const payout = useAdminPayoutForm(locale, answer, () => setFormOpen(false));
+  const { ledger, chosen, question } = payout;
 
   function pickStore(storeId: string) {
     setFormOpen(true);

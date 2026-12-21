@@ -5,7 +5,6 @@ import { storeStatusKey } from "@/app/helpers/dashboard/storeStatusKey";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import type { AccountStoreFront } from "@/app/lib/dashboard/accountTypes";
 import type { SessionStore } from "@/app/lib/global/me";
-import { cn } from "@/app/lib/global/utils";
 
 type AccountStorePreviewProps = {
   store: SessionStore | null;
