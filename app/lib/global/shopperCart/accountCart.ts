@@ -198,14 +198,20 @@ export function createAccountCart({ userId, audience, onChange, announceChange }
     return new Map(sets.map((job) => [String(job.variantId), job.quantity]));
   }
 
+  function isSaving(): boolean {
+    const jobs = running ? [running, ...waiting] : waiting;
+    return jobs.some(({ kind }) => kind === "add" || kind === "set");
+  }
+
   function view(): CartView {
+    const saving = isSaving();
     if (!saved) {
       // The guest lines are about to be merged: the header keeps counting them.
       const count = unitsIn(readGuestLines());
-      return { status: loadFailed ? "failed" : "loading", stores: [], count, noLongerSold: [] };
+      return { status: loadFailed ? "failed" : "loading", stores: [], count, noLongerSold: [], saving };
     }
     const asked = askedQuantities();
-    return { status: "ready", ...overlayCart(saved, (variantId) => asked.get(variantId)) };
+    return { status: "ready", saving, ...overlayCart(saved, (variantId) => asked.get(variantId)) };
   }
 
   function reload() {
@@ -230,7 +236,10 @@ export function createAccountCart({ userId, audience, onChange, announceChange }
   return {
     view,
     add: (variantId, quantity) =>
-      new Promise((finish) => push({ kind: "add", variantId, quantity, finish })),
+      new Promise((finish) => {
+        push({ kind: "add", variantId, quantity, finish });
+        onChange();
+      }),
     setQuantity: (variantId, quantity) =>
       new Promise((finish) => {
         const older = waiting.find((job): job is SetJob => job.kind === "set" && job.variantId === variantId);

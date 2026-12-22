@@ -37,6 +37,8 @@ export type CartView = {
   count: number;
   /** Lines the cart still holds although nobody can buy them any more. They are in no store. */
   noLongerSold: CartAdjustment[];
+  /** A change of this tab still waits for Laravel's answer, so the saved cart may differ from this one. */
+  saving: boolean;
 };
 
 /** The latest add in this tab. `seq` grows with each one, so an animation can start again. */

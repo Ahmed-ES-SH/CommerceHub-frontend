@@ -3,22 +3,37 @@
 import { useId } from "react";
 import CheckoutPayButton from "@/app/components/website/checkout/storeSlug/CheckoutPayButton";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
-import type { CheckoutPhase } from "@/app/hooks/website/useCheckoutPage";
 import { cn } from "@/app/lib/global/utils";
 
 type Props = {
-  phase: CheckoutPhase;
+  /** The address form, which the button submits. */
+  formId: string;
+  canPay: boolean;
+  /** The payment page is opening. */
   locked: boolean;
-  /** The bag's total, in the money of the shopper. */
-  total: string;
-  /** The total is still the one from before the shopper's last change. */
+  /** The last try didn't open the payment page. */
+  isRetry: boolean;
+  /** A review state: nothing can be paid for, and the bar says so. */
+  isPreview: boolean;
+  /** The bag's total, in the money of the shopper, or null while nobody knows it. */
+  total: string | null;
+  /** A newer total is on its way. */
   updating: boolean;
   /** True while the summary's own button is below the screen. */
   belowViewport: boolean | null;
 };
 
 /** The phone's way to pay: the total and the button, under the thumb. */
-export default function CheckoutPayBar({ phase, locked, total, updating, belowViewport }: Props) {
+export default function CheckoutPayBar({
+  formId,
+  canPay,
+  locked,
+  isRetry,
+  isPreview,
+  total,
+  updating,
+  belowViewport,
+}: Props) {
   const t = useTranslation("checkout");
   const noteId = useId();
   if (belowViewport !== true) return null;
@@ -26,20 +41,24 @@ export default function CheckoutPayBar({ phase, locked, total, updating, belowVi
   return (
     <div className="fixed inset-x-0 bottom-0 z-30 flex flex-col gap-2 border-t border-kerb-line bg-canvas-white p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:hidden">
       <div className="flex items-center justify-between gap-3">
-        <div className="flex min-w-0 items-baseline gap-2">
-          <span className="text-sm text-dusk-ink">{t.total}</span>
-          <span aria-busy={updating} className={cn("text-lg font-bold text-night-ink", updating && "opacity-60")}>
-            <bdi dir="ltr">{total}</bdi>
-          </span>
-        </div>
+        {total !== null && (
+          <div className="flex min-w-0 items-baseline gap-2">
+            <span className="text-sm text-dusk-ink">{t.total}</span>
+            <span aria-busy={updating} className={cn("text-lg font-bold text-night-ink", updating && "opacity-60")}>
+              <bdi dir="ltr">{total}</bdi>
+            </span>
+          </div>
+        )}
         <CheckoutPayButton
-          phase={phase}
+          formId={formId}
+          canPay={canPay}
           locked={locked}
-          noteId={noteId}
-          className="min-h-12 shrink-0"
+          isRetry={isRetry}
+          noteId={isPreview ? noteId : undefined}
+          className={cn("min-h-12 shrink-0", total === null && "flex-1")}
         />
       </div>
-      <p id={noteId} className="text-center text-sm text-dusk-ink">{t.paymentNotConnected}</p>
+      {isPreview && <p id={noteId} className="text-center text-sm text-dusk-ink">{t.previewOnly}</p>}
     </div>
   );
 }

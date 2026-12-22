@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 const TICK_MS = 1000;
 
@@ -24,10 +24,11 @@ export function useCooldown() {
     return () => clearInterval(timer);
   }, [endsAt]);
 
-  function start(seconds: number) {
+  // The same function on every render, so an effect may use it.
+  const start = useCallback((seconds: number) => {
     setEndsAt(Date.now() + seconds * 1000);
     setSecondsLeft(seconds);
-  }
+  }, []);
 
   return { secondsLeft, start };
 }

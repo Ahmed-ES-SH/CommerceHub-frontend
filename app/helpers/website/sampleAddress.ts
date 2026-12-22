@@ -1,4 +1,4 @@
-import type { ShippingAddress } from "@/app/lib/website/shippingAddressSchema";
+import type { ShippingAddressInput } from "@/app/lib/website/shippingAddressSchema";
 
 /*
   The starting values of the checkout address form.
@@ -12,7 +12,7 @@ import type { ShippingAddress } from "@/app/lib/website/shippingAddressSchema";
   GET /me/address.
 */
 
-const DESIGN_ADDRESS: ShippingAddress = {
+const DESIGN_ADDRESS: ShippingAddressInput = {
   recipient_name: "Mona Hassan",
   line1: "12 Harbour Street",
   line2: "Apt 4",
@@ -23,7 +23,7 @@ const DESIGN_ADDRESS: ShippingAddress = {
   phone: "",
 };
 
-const EMPTY_ADDRESS: ShippingAddress = {
+const EMPTY_ADDRESS: ShippingAddressInput = {
   recipient_name: "",
   line1: "",
   line2: "",
@@ -35,7 +35,7 @@ const EMPTY_ADDRESS: ShippingAddress = {
 };
 
 /** The form's starting values for a scenario and the shopper who is signed in. */
-export function addressDefaultsFor(scenario: string, recipientName: string): ShippingAddress {
+export function addressDefaultsFor(scenario: string, recipientName: string): ShippingAddressInput {
   if (scenario === "filled") return { ...DESIGN_ADDRESS };
   if (scenario === "missing") return { ...DESIGN_ADDRESS, line1: "", city: "" };
   return { ...EMPTY_ADDRESS, recipient_name: recipientName };

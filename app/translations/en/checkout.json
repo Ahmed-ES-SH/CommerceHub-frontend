@@ -26,7 +26,9 @@
     "cityRequired": "Enter the city.",
     "postalCodeRequired": "Enter the postal code.",
     "countryRequired": "Choose a country.",
-    "countryInvalid": "Choose a valid country."
+    "countryInvalid": "Choose a valid country.",
+    "tooLong": "Use {count} characters at most.",
+    "refused": "Check this field and try again."
   },
   "items": {
     "one": "{count} item",
@@ -42,6 +44,7 @@
   "freeShippingNote": "Free when your items come to {amount} or more after discounts.",
   "taxLabel": "Tax (14%)",
   "total": "Total",
+  "calculatingTotal": "Calculating…",
   "exclTaxDetails": "Product prices exclude tax. Tax is calculated on the discounted subtotal.",
   "haveCoupon": "Have a coupon code?",
   "couponCode": "Coupon code",
@@ -62,7 +65,7 @@
   "continuePayment": "Continue to payment",
   "tryAgain": "Try again",
   "openingPayment": "Opening the payment page…",
-  "paymentNotConnected": "Payment isn't connected yet.",
+  "previewOnly": "This is a preview, so you can't pay here.",
   "demoNotice": "Demo: no real money is charged. Use the test card 4242 4242 4242 4242.",
   "signInTitle": "Sign in to check out",
   "signInFirst": "You'll sign in first, then pay on Stripe's secure page.",
@@ -75,7 +78,21 @@
   "soldOutItem": "Remove the sold out item to check out this bag.",
   "stockProblem": "Only {quantity} {product} is left. Nothing was charged.",
   "stockShort": "{product}: only {quantity} left, and your cart has more. Edit your cart to check out this bag.",
+  "stockLost": "{product}: there isn't enough left. Nothing was charged. Edit your cart to check out this bag.",
+  "stockLostUnnamed": "There isn't enough stock left for this bag. Nothing was charged. Edit your cart to check out.",
   "paymentFailed": "We couldn't open the payment page. Nothing was charged, and your items are still in your cart.",
+  "paymentWait": {
+    "one": "We can't open the payment page yet. Nothing was charged. Wait {count} second, then try again.",
+    "other": "We can't open the payment page yet. Nothing was charged. Wait {count} seconds, then try again."
+  },
+  "totalFailed": "We couldn't work out your total, so you can't pay yet.",
+  "totalWait": {
+    "one": "We can't work out your total yet. Wait {count} second, then try again.",
+    "other": "We can't work out your total yet. Wait {count} seconds, then try again."
+  },
+  "paidTitle": "You've already paid",
+  "alreadyPaid": "You've already paid for an earlier order from this store. Nothing was charged again.",
+  "seeOrder": "See your order",
   "editCart": "Edit cart",
   "combinedCartTitle": "We combined your two carts",
   "combinedCartAdjustment": "{product}: quantity is now {quantity}, because only {quantity} are left.",

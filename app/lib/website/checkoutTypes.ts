@@ -3,7 +3,7 @@ import type { FulfillmentStatus, OrderStatus, PaymentStatus } from "@/app/lib/gl
 
 /* Checkout as the /bff/checkout and /bff/orders handlers answer it. */
 
-type QuoteTotals = {
+export type QuoteTotals = {
   subtotalCents: number;
   discountCents: number;
   shippingCents: number;

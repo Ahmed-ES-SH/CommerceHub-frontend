@@ -1,5 +1,6 @@
 "use client";
 
+import { useId } from "react";
 import LoadError from "@/app/components/global/LoadError";
 import CheckoutAddressForm from "@/app/components/website/checkout/storeSlug/CheckoutAddressForm";
 import CheckoutCartCombinedNotice from "@/app/components/website/checkout/storeSlug/CheckoutCartCombinedNotice";
@@ -10,9 +11,11 @@ import CheckoutHeader from "@/app/components/website/checkout/storeSlug/Checkout
 import CheckoutLoading from "@/app/components/website/checkout/storeSlug/CheckoutLoading";
 import CheckoutNextSteps from "@/app/components/website/checkout/storeSlug/CheckoutNextSteps";
 import CheckoutOrderSummary from "@/app/components/website/checkout/storeSlug/CheckoutOrderSummary";
+import CheckoutPaidBag from "@/app/components/website/checkout/storeSlug/CheckoutPaidBag";
 import CheckoutPaymentAction from "@/app/components/website/checkout/storeSlug/CheckoutPaymentAction";
 import CheckoutProblems from "@/app/components/website/checkout/storeSlug/CheckoutProblems";
 import CheckoutSignIn from "@/app/components/website/checkout/storeSlug/CheckoutSignIn";
+import CheckoutStateAlert from "@/app/components/website/checkout/storeSlug/CheckoutStateAlert";
 import CheckoutTotals from "@/app/components/website/checkout/storeSlug/CheckoutTotals";
 import CheckoutUnavailableState from "@/app/components/website/checkout/storeSlug/CheckoutUnavailableState";
 import CartMergeNotice from "@/app/components/website/shared/CartMergeNotice";
@@ -35,6 +38,8 @@ export default function CheckoutPage({
   const cartTexts = useTranslation("cart");
   const page = useCheckoutPage(locale, store);
   const { checkout } = page;
+  // Unique, because Next.js keeps the checkout of another store hidden in the document.
+  const formId = useId();
   const formSlot = "order-2 lg:col-start-1 lg:row-start-1";
 
   return (
@@ -46,6 +51,7 @@ export default function CheckoutPage({
           <CheckoutCartCombinedNotice adjustments={sampleMergeAdjustments} className="mb-8 lg:mb-10" />
         )}
         {!page.isSample && <CartMergeNotice className="mb-8 lg:mb-10" />}
+        <CheckoutStateAlert view={page.answeredView} storeName={store.name} />
         {page.view === "unavailable" ? (
           <CheckoutUnavailableState
             heading={(
@@ -70,15 +76,20 @@ export default function CheckoutPage({
           />
         ) : page.view === "empty" ? (
           <CheckoutEmptyBag backHref={page.backToCartHref} />
+        ) : page.view === "paid" ? (
+          <CheckoutPaidBag orderHref={page.paidOrderHref} backHref={page.backToCartHref} />
         ) : (
           <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_480px] lg:grid-rows-[auto_auto_1fr]">
             {page.signInRequired ? (
               <CheckoutSignIn signInHref={page.signInHref} className={formSlot} />
             ) : (
               <CheckoutAddressForm
+                formId={formId}
                 defaults={page.addressDefaults}
                 missingFields={page.missingFields}
+                refusedFields={page.refusedFields}
                 locked={page.locked}
+                onPay={page.pay}
                 className={formSlot}
               />
             )}
@@ -103,17 +114,28 @@ export default function CheckoutPage({
                   className="order-4"
                 />
               )}
-              <CheckoutTotals totals={checkout.totals} updating={page.updating} className="order-5" />
+              <CheckoutTotals
+                subtotal={checkout.subtotal}
+                totals={checkout.totals}
+                updating={page.updating}
+                className="order-5"
+              />
               <CheckoutProblems
                 problem={page.problem}
                 editCartHref={page.editCartHref}
+                paidOrderHref={page.paidOrderHref}
+                retryTotal={page.retryTotal}
+                retryBlocked={page.retryBlocked}
                 className="order-6"
               />
               {!page.signInRequired && (
                 <CheckoutPaymentAction
-                  phase={page.phase}
+                  formId={formId}
+                  canPay={page.canPay}
                   locked={page.locked}
-                  total={checkout.totals.total}
+                  isRetry={page.isRetry}
+                  isPreview={page.isPreview}
+                  total={checkout.totals?.total ?? null}
                   updating={page.updating}
                   className="order-7"
                 />

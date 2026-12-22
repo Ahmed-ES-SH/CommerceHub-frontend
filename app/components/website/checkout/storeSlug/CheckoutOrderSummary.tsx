@@ -14,7 +14,7 @@ import { cn } from "@/app/lib/global/utils";
 type Props = {
   checkout: CheckoutData;
   locale: Locale;
-  /** The totals are still the ones from before the shopper's last change. */
+  /** Newer totals are on their way. */
   updating: boolean;
   editCartHref: string;
   /** The coupon, the totals, the problems and the payment action. */

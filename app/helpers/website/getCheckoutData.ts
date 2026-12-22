@@ -1,19 +1,19 @@
 import { formatMoney } from "@/app/helpers/global/formatMoney";
 import { unitsInBag } from "@/app/helpers/global/unitsInBag";
-import { calculateOrderTotals, type OrderTotalsCents } from "@/app/helpers/website/orderTotals";
-import type { AppliedCoupon } from "@/app/helpers/website/mockApplyCoupon";
 import type { CartItem, CartStore } from "@/app/lib/global/cartTypes";
 import type { StoreCard } from "@/app/lib/global/catalogTypes";
 import type { Locale } from "@/app/lib/global/locales";
 import { FREE_SHIPPING_MIN_CENTS } from "@/app/lib/global/shipping";
+import type { QuoteTotals } from "@/app/lib/website/checkoutTypes";
 
 export type CheckoutRequest = {
   store: StoreCard;
   /** This store's bag: the shopper's, or a review state's. Undefined while there is none to show. */
   bag: CartStore | undefined;
   locale: Locale;
-  /** The coupon the shopper applied, when there is one. */
-  coupon: AppliedCoupon | null;
+  /** Laravel's quote, or a review state's sample. Null while there is none to show. */
+  totals: QuoteTotals | null;
+  hasCoupon: boolean;
 };
 
 /** What the coupon does to the shipping, in the words of the page. */
@@ -25,7 +25,6 @@ export type CouponShippingNote = {
 };
 
 export type CheckoutTotals = {
-  subtotal: string;
   discount: string;
   shipping: string;
   tax: string;
@@ -51,24 +50,22 @@ export type CheckoutData = {
   store: StoreCard;
   lines: CheckoutLine[];
   itemCount: number;
-  totals: CheckoutTotals;
+  subtotal: string;
+  /** What comes on top of the subtotal, and the total. Null while nobody knows. */
+  totals: CheckoutTotals | null;
 };
 
-/*
-  SWAP POINT: the subtotal is Laravel's, but shipping, tax and total are only
-  an estimate made here. Plan 04 replaces them with the totals of
-  GET /checkout/{storeSlug}/quote.
-*/
-export function getCheckoutData({ store, bag, locale, coupon }: CheckoutRequest): CheckoutData {
+/** The bag and its totals, as the page writes them. Nothing is calculated here. */
+export function getCheckoutData({ store, bag, locale, totals, hasCoupon }: CheckoutRequest): CheckoutData {
   const lines = (bag?.items ?? []).map((item) => toLine(item, locale));
-  const subtotalCents = bag?.subtotalCents ?? 0;
-  const totals = calculateOrderTotals(subtotalCents, discountFor(subtotalCents, coupon));
+  const subtotalCents = totals?.subtotalCents ?? bag?.subtotalCents ?? 0;
 
   return {
     store,
     lines,
     itemCount: unitsInBag(lines),
-    totals: formatTotals({ totals, locale, subtotalCents, hasCoupon: coupon !== null }),
+    subtotal: formatMoney(subtotalCents, locale),
+    totals: totals && formatTotals({ totals, locale, hasCoupon }),
   };
 }
 
@@ -88,31 +85,24 @@ function toLine(item: CartItem, locale: Locale): CheckoutLine {
   };
 }
 
-/** What the coupon takes off the subtotal. */
-function discountFor(subtotalCents: number, coupon: AppliedCoupon | null): number {
-  if (!coupon) return 0;
-  return Math.round((subtotalCents * coupon.percent) / 100);
-}
-
 /** The price lines of the page, in the money of the shopper. */
 function formatTotals(request: {
-  totals: OrderTotalsCents;
+  totals: QuoteTotals;
   locale: Locale;
-  subtotalCents: number;
   hasCoupon: boolean;
 }): CheckoutTotals {
-  const { totals, locale } = request;
-  const discountedSubtotal = totals.subtotal_cents - totals.discount_cents;
+  const { totals, locale, hasCoupon } = request;
+  const { subtotalCents, discountCents } = totals;
+  const discountedSubtotal = subtotalCents - discountCents;
   return {
-    subtotal: formatMoney(totals.subtotal_cents, locale),
-    discount: formatMoney(totals.discount_cents, locale),
-    shipping: formatMoney(totals.shipping_cents, locale),
-    tax: formatMoney(totals.tax_cents, locale),
-    total: formatMoney(totals.grand_total_cents, locale),
+    discount: formatMoney(discountCents, locale),
+    shipping: formatMoney(totals.shippingCents, locale),
+    tax: formatMoney(totals.taxCents, locale),
+    total: formatMoney(totals.grandTotalCents, locale),
     freeShippingThreshold: formatMoney(FREE_SHIPPING_MIN_CENTS, locale),
-    isShippingFree: totals.shipping_cents === 0 && totals.subtotal_cents > 0,
-    discountCents: totals.discount_cents,
-    couponNote: couponShippingNote({ ...request, discountedSubtotal }),
+    isShippingFree: totals.shippingCents === 0 && subtotalCents > 0,
+    discountCents,
+    couponNote: couponShippingNote({ hasCoupon, subtotalCents, discountedSubtotal, locale }),
   };
 }
 
