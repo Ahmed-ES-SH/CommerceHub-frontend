@@ -1,33 +1,35 @@
-import { matchesSearch, paginate, toProductCard } from "@/app/helpers/website/catalogIndex";
-import { isStoreOpen } from "@/app/helpers/website/isStoreOpen";
-import { mockProducts } from "@/app/lib/global/mockData";
-import type { SearchSort } from "@/app/lib/website/searchSort";
+import { cacheTag } from "next/cache";
+import { callLaravel } from "@/app/lib/global/laravelApi";
+import { CATALOGUE_TAG } from "@/app/lib/global/cacheTags";
+import { apiSearchSchema } from "@/app/lib/website/catalogSchemas";
+import { cacheCatalogue, cacheCatalogueFailure } from "@/app/helpers/website/catalogCache";
+import { toProductCard } from "@/app/helpers/website/catalogMappers";
+import { emptyPage, pageNumber } from "@/app/helpers/website/catalogPage";
+import { SEARCH_MIN_LENGTH } from "@/app/lib/website/searchConstants";
 import type { Paginated, ProductCard } from "@/app/lib/global/catalogTypes";
 
-/** The API rejects shorter queries (GET /search, q: minLength 2). */
-export const SEARCH_MIN_LENGTH = 2;
+async function fetchSearchPage(term: string, page: number): Promise<Paginated<ProductCard>> {
+  "use cache";
+  cacheTag(CATALOGUE_TAG);
+  const params = new URLSearchParams({ q: term, page: String(page) });
+  const answer = await callLaravel(
+    { method: "GET", path: `/api/search?${params.toString()}` },
+    apiSearchSchema,
+  );
+  if (answer.kind !== "ok") {
+    cacheCatalogueFailure();
+    return emptyPage();
+  }
+  cacheCatalogue();
+  return {
+    data: answer.data.data.map(toProductCard),
+    meta: answer.data.meta,
+  };
+}
 
-/** GET /search?q=: products across every open store, in street order. */
-export async function searchCatalog(
-  query: string,
-  options: { page?: number; perPage?: number; store?: string; sort?: SearchSort } = {},
-): Promise<Paginated<ProductCard>> {
+/** GET /api/search?q=&page=: products across every sellable store. */
+export async function searchCatalog(query: string, page = 1): Promise<Paginated<ProductCard>> {
   const term = query.trim();
-  const cards =
-    term.length < SEARCH_MIN_LENGTH
-      ? []
-      : mockProducts
-          .filter((product) => matchesSearch(product, term) && isStoreOpen(product.store_slug))
-          .map(toProductCard);
-  const storeHits = options.store ? cards.filter((card) => card.store.slug === options.store) : [];
-  const matching = storeHits.length ? storeHits : cards;
-  const sort = options.sort;
-  const sorted = sort
-    ? [...matching].sort((a, b) =>
-        sort === "price_asc"
-          ? a.price_from_cents - b.price_from_cents
-          : b.price_from_cents - a.price_from_cents,
-      )
-    : matching;
-  return paginate(sorted, options.page, options.perPage);
+  if (term.length < SEARCH_MIN_LENGTH) return emptyPage();
+  return fetchSearchPage(term, pageNumber(page));
 }

@@ -3,17 +3,14 @@ import SearchFronts from "@/app/components/website/search/SearchFronts";
 import SearchGrid from "@/app/components/website/search/SearchGrid";
 import SearchState from "@/app/components/website/search/SearchState";
 import { firstValue } from "@/app/helpers/global/firstValue";
+import { pageNumber } from "@/app/helpers/website/catalogPage";
 import { getCategories } from "@/app/helpers/website/getCategories";
 import { getHomeData } from "@/app/helpers/website/getHomeData";
-import { searchCatalog, SEARCH_MIN_LENGTH } from "@/app/helpers/website/searchCatalog";
-import { parseSearchSort } from "@/app/lib/website/searchSort";
+import { searchCatalog } from "@/app/helpers/website/searchCatalog";
+import { SEARCH_MIN_LENGTH } from "@/app/lib/website/searchConstants";
+import { parseSearchSort, type SearchSort } from "@/app/lib/website/searchSort";
 import type { Locale } from "@/app/lib/global/locales";
 import type { ProductCard } from "@/app/lib/global/catalogTypes";
-
-/** Products per page of the results grid: three rows of four. */
-const PER_PAGE = 12;
-/** Enough to hold every match on the street in one page, as on the home page. */
-const STREET_MATCHES = 96;
 
 type SearchResultsProps = {
   locale: Locale;
@@ -26,35 +23,37 @@ function groupByStore(products: ProductCard[]): Record<string, ProductCard[]> {
   return groups;
 }
 
+function sortProducts(products: ProductCard[], sort?: SearchSort): ProductCard[] {
+  if (!sort) return products;
+  return [...products].sort((a, b) =>
+    sort === "price_asc"
+      ? a.price_from_cents - b.price_from_cents
+      : b.price_from_cents - a.price_from_cents,
+  );
+}
+
 /*
   Reads `?q=`, `?page=`, `?store=` and `?sort=`, then lays out the search:
   the awning with the refine field, one row of store fronts that filters
   the grid, then one page of matching products or a state that says what
-  to try next.
+  to try next. GET /api/search accepts only `q` and `page`, so store
+  filtering, store hit counts and sorting apply to the returned page.
 */
 export default async function SearchResults({ locale, searchParams }: SearchResultsProps) {
   const params = await searchParams;
   const query = firstValue(params.q).trim();
-  const requestedPage = Number.parseInt(firstValue(params.page), 10) || 1;
+  const requestedPage = pageNumber(Number.parseInt(firstValue(params.page), 10));
   const term = query.length >= SEARCH_MIN_LENGTH ? query : "";
   const requestedStore = firstValue(params.store);
   const sort = parseSearchSort(firstValue(params.sort));
 
-  const [home, street, grid, categories] = await Promise.all([
+  const [home, search, categories] = await Promise.all([
     getHomeData(),
-    term ? searchCatalog(term, { perPage: STREET_MATCHES }) : null,
-    term
-      ? searchCatalog(term, {
-          page: requestedPage,
-          perPage: PER_PAGE,
-          store: requestedStore || undefined,
-          sort,
-        })
-      : null,
+    term ? searchCatalog(term, requestedPage) : null,
     getCategories(),
   ]);
-  const hitsByStore = groupByStore(street?.data ?? []);
-  const streetTotal = street?.meta.total ?? 0;
+  const hitsByStore = groupByStore(search?.data ?? []);
+  const streetTotal = search?.meta.total ?? 0;
   const selectedStore =
     requestedStore &&
     Object.hasOwn(hitsByStore, requestedStore) &&
@@ -64,7 +63,10 @@ export default async function SearchResults({ locale, searchParams }: SearchResu
   const selectedStoreName = selectedStore
     ? (home.stores.find((store) => store.slug === selectedStore)?.name ?? null)
     : null;
-  const total = grid?.meta.total ?? 0;
+  const matching = selectedStore ? hitsByStore[selectedStore] : (search?.data ?? []);
+  const products = sortProducts(matching, sort);
+  const gridMeta =
+    search && selectedStore ? { ...search.meta, total: products.length } : search?.meta;
 
   return (
     <>
@@ -87,12 +89,12 @@ export default async function SearchResults({ locale, searchParams }: SearchResu
           sort={sort}
         />
       )}
-      {grid && total > 0 ? (
+      {search && gridMeta && products.length > 0 ? (
         <SearchGrid
           locale={locale}
           term={term}
-          products={grid.data}
-          meta={grid.meta}
+          products={products}
+          meta={gridMeta}
           store={selectedStore}
           storeName={selectedStoreName}
           sort={sort}

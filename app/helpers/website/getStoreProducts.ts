@@ -1,10 +1,11 @@
-import {
-  byFeatured,
-  paginate,
-  productsOf,
-  toProductCard,
-} from "@/app/helpers/website/catalogIndex";
-import { isStoreOpen } from "@/app/helpers/website/isStoreOpen";
+import { cacheTag } from "next/cache";
+import { callLaravel } from "@/app/lib/global/laravelApi";
+import { CATALOGUE_TAG } from "@/app/lib/global/cacheTags";
+import { apiStoreProductsSchema } from "@/app/lib/website/catalogSchemas";
+import { cacheCatalogue, cacheCatalogueFailure } from "@/app/helpers/website/catalogCache";
+import { classifyRefusal } from "@/app/helpers/website/catalogRefusal";
+import { toProductCard } from "@/app/helpers/website/catalogMappers";
+import { emptyPage, pageNumber } from "@/app/helpers/website/catalogPage";
 import type { Paginated, ProductCard } from "@/app/lib/global/catalogTypes";
 import { UNSUBSCRIBE_SHELF_SIZE } from "@/app/lib/website/unsubscribe";
 
@@ -16,12 +17,33 @@ export async function getStoreProducts(
   slug: string,
   options: { category?: string; page?: number } = {},
 ): Promise<Paginated<ProductCard> | null> {
-  if (!isStoreOpen(slug)) return null;
-  const products = productsOf(slug)
-    .filter((product) => !options.category || product.category?.slug === options.category)
-    .sort(byFeatured)
-    .map(toProductCard);
-  return paginate(products, options.page);
+  "use cache";
+  cacheTag(CATALOGUE_TAG);
+  const query = new URLSearchParams({ page: String(pageNumber(options.page ?? 1)) });
+  if (options.category) query.set("category", options.category);
+  const answer = await callLaravel(
+    {
+      method: "GET",
+      path: `/api/stores/${encodeURIComponent(slug)}/products?${query.toString()}`,
+    },
+    apiStoreProductsSchema,
+  );
+  if (answer.kind === "ok") {
+    cacheCatalogue();
+    return {
+      data: answer.data.data.map(toProductCard),
+      meta: answer.data.meta,
+    };
+  }
+  if (answer.kind === "refused") {
+    const refusal = classifyRefusal(answer.status, answer.error);
+    if (refusal.kind === "store-unavailable" || refusal.kind === "not-found") {
+      cacheCatalogue();
+      return null;
+    }
+  }
+  cacheCatalogueFailure();
+  return emptyPage();
 }
 
 /** The first four goods that can be bought on the store's unsubscribe shelf (build notes 21). */

@@ -1,34 +1,46 @@
-import { findProduct, storeBySlug, storeRef } from "@/app/helpers/website/catalogIndex";
-import { isStoreHidden, unavailableStore } from "@/app/helpers/website/unavailableStore";
+import { cacheTag } from "next/cache";
+import { callLaravel } from "@/app/lib/global/laravelApi";
+import { CATALOGUE_TAG } from "@/app/lib/global/cacheTags";
+import { apiProductPageAnswerSchema } from "@/app/lib/website/catalogSchemas";
+import { cacheCatalogue, cacheCatalogueFailure } from "@/app/helpers/website/catalogCache";
+import { classifyRefusal } from "@/app/helpers/website/catalogRefusal";
+import { toProductPage } from "@/app/helpers/website/catalogMappers";
 import type { ProductPage, UnavailableStore } from "@/app/lib/global/catalogTypes";
 
 /**
  * GET /stores/{slug}/products/{productSlug}: null when the product or the
- * store is unknown. A suspended store answers { unavailable: true, store }
- * first, so its product pages show Store unavailable and not a missing
- * product. A store that waits for review or was rejected answers null,
- * like an address that doesn't exist.
+ * store is unknown. A store that cannot sell answers 404 STORE_UNAVAILABLE,
+ * which becomes { unavailable: true, store } first, so its product pages
+ * show Store unavailable and not a missing product.
  */
 export async function getProduct(
   storeSlug: string,
   productSlug: string,
 ): Promise<ProductPage | UnavailableStore | null> {
-  const store = storeBySlug.get(storeSlug);
-  if (!store) return null;
-  if (isStoreHidden(store)) return null;
-  const unavailable = unavailableStore(store);
-  if (unavailable) return unavailable;
-  const product = findProduct(storeSlug, productSlug);
-  if (!product) return null;
-  return {
-    id: product.id,
-    slug: product.slug,
-    name: product.name,
-    description: product.description,
-    category: product.category,
-    images: product.images,
-    variants: product.variants,
-    icon: product.icon,
-    store: { ...storeRef(store), description: store.description },
-  };
+  "use cache";
+  cacheTag(CATALOGUE_TAG);
+  const answer = await callLaravel(
+    {
+      method: "GET",
+      path: `/api/stores/${encodeURIComponent(storeSlug)}/products/${encodeURIComponent(productSlug)}`,
+    },
+    apiProductPageAnswerSchema,
+  );
+  if (answer.kind === "ok") {
+    cacheCatalogue();
+    return toProductPage(answer.data.data);
+  }
+  if (answer.kind === "refused") {
+    const refusal = classifyRefusal(answer.status, answer.error);
+    if (refusal.kind === "store-unavailable") {
+      cacheCatalogue();
+      return refusal.value;
+    }
+    if (refusal.kind === "not-found") {
+      cacheCatalogue();
+      return null;
+    }
+  }
+  cacheCatalogueFailure();
+  return null;
 }
