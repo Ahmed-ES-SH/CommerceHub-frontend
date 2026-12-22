@@ -6,9 +6,9 @@ import * as z from "zod/mini";
   frontend's string ids and single-image shapes.
 */
 
-const urlsSchema = z.record(z.string(), z.string());
+export const urlsSchema = z.record(z.string(), z.string());
 
-const themeSchema = z.object({
+export const themeSchema = z.object({
   primary_color: z.optional(z.string()),
   on_color: z.optional(z.string()),
   text_color: z.optional(z.string()),

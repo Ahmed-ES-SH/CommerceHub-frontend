@@ -23,10 +23,13 @@ export type BffAnswer =
   | { kind: "refused"; status: number; code: string; fields: string[] }
   | { kind: "failed"; failure: BffFailure };
 
+type BffValue = string | boolean | number | null | undefined;
+
 export type BffRequest = {
-  method?: "POST" | "PATCH" | "DELETE";
+  method?: "POST" | "PUT" | "PATCH" | "DELETE";
   path: `/bff/${string}`;
-  body?: Record<string, string | boolean | number | null | undefined>;
+  /** Plain values, or a list of flat objects such as the lines of a cart. */
+  body?: Record<string, BffValue | readonly Record<string, BffValue>[]>;
   /** The language of the page: an email that follows is written in it. */
   locale: Locale;
 };
