@@ -30,6 +30,5 @@ this feature, because the screens use sample data. Each must be settled before i
 | /search | `store` and `sort` params on `GET /api/search`: `/search` applies `?store=` and `?sort=` to the current API page only (exact for 20 or fewer matches) | Plan 02 |
 | W1, W2 | When the API is down, store and product pages show "not found" for about 5 minutes (open owner decision) | Plan 02 |
 | Catalogue | No way for Laravel to invalidate `CATALOGUE_TAG`: catalogue pages are cached for hours, so vendor edits can take hours to show (open owner decision) | Plan 02 |
-| Catalogue | `useAddToCart` has no callers until plan 03 ("Add to cart" shows "The cart isn't connected yet", D5) | Plan 02 |
 
 Hand this list, and emails E1 to E4 with build notes 23 and 24, to the backend plan (T076).
