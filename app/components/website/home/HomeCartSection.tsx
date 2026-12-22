@@ -31,7 +31,7 @@ export default function HomeCartSection() {
         )}
       >
         <div>
-          <SectionHead id="cart-heading" title={t.title} lede={t.lede} />
+          <SectionHead id="cart-heading" title={t.title} lede={t.lede} rail />
           <HomeSteps inOneRow={!hasBags} />
         </div>
         {hasBags ? (

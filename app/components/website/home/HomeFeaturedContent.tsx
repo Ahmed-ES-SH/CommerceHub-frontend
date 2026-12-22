@@ -39,7 +39,7 @@ export default function HomeFeaturedContent() {
   return (
     <div className="grid grid-cols-4 gap-x-[22px] gap-y-7 max-md:grid-cols-2 max-sm:gap-x-3.5 max-sm:gap-y-[22px]">
       {products.map((product) => (
-        <ProductCard key={product.id} product={product} locale={locale} />
+        <ProductCard key={product.id} product={product} locale={locale} className="scroll-stock" />
       ))}
     </div>
   );

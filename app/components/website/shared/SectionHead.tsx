@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { cn } from "@/app/lib/global/utils";
 
 export type SectionHeadProps = {
   id: string;
@@ -10,6 +11,11 @@ export type SectionHeadProps = {
   link?: { href: string; label: string };
   /** A button after the link, e.g. "Clear search". */
   action?: ReactNode;
+  /**
+   * Home page sections: open on the 2px rail, which draws across as the row
+   * scrolls into view while the heading hangs down from it (app/styles/scroll.css).
+   */
+  rail?: boolean;
 };
 
 /*
@@ -17,13 +23,13 @@ export type SectionHeadProps = {
   Dusk Ink description at the start, an optional cobalt link and button at the end,
   24px above the content (20px below 560px).
 */
-export default function SectionHead({ id, title, level = 2, lede, link, action }: SectionHeadProps) {
+export default function SectionHead({ id, title, level = 2, lede, link, action, rail }: SectionHeadProps) {
   const Heading = level === 1 ? "h1" : "h2";
 
   return (
-    <div className="mb-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-3 max-sm:mb-5">
+    <div className={cn("mb-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-3 max-sm:mb-5", rail && "scroll-rail")}>
       <div className="min-w-0">
-        <Heading id={id} className="text-headline max-w-[18ch] wrap-anywhere">
+        <Heading id={id} className={cn("text-headline max-w-[18ch] wrap-anywhere", rail && "scroll-hang")}>
           {title}
         </Heading>
         {lede && <p className="mt-2 max-w-[54ch] text-dusk-ink">{lede}</p>}

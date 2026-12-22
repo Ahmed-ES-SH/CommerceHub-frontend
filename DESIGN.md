@@ -320,7 +320,7 @@ Each place a store name appears multiplies `fs` by a fixed factor:
 
 Content sits in a centered 1240px column with 28px side gutters (18px below 560px). Sections stack with 64px between them (48px below 560px), and the studio band keeps the same gap from the last section. The gap is one token, `--section` in `app/globals.css`, used as `pt-section` and `pb-section`; never write the number on a page. White space separates sections, it never fills a page: an area with nothing to show shrinks to its content. Each section opens with a heading row: the heading and a one-line description (Dusk Ink, max 54ch) on the left, an optional cobalt text link on the right, 24px above the content (20px below 560px), wrapping on narrow screens.
 
-**Home page order:** header → hero (awning, then street, then the category links) → featured / search results → "Your cart, packed by store" → the street directory → the studio band ("Letter your own front") → footer. Search results replace the featured grid in place; they never open a new page section.
+**Home page order:** header → hero (awning, then street, then the category links) → featured / search results → "Your cart, packed by store" → the store walk → the studio band ("Letter your own front") → footer. Every section below the hero opens on the rail: a 2px Night Ink line 22px above its heading row, so the page reads as one street. Search results replace the featured grid in place; they never open a new page section.
 
 **The awning** is a two-column grid (flexible headline column, 470px column for lede, search and chips; gap 28px 56px; bottom-aligned), padded 42px top and 38px bottom before the 30px scallops. It stacks to one column at 1080px. Inner pages use the compact awning instead (Components, The Awning).
 
@@ -330,7 +330,8 @@ Content sits in a centered 1240px column with 28px side gutters (18px below 560p
 - Products: 4 columns (gaps 28px rows, 22px columns), 3 at 1080px, 2 at 820px (22px / 14px below 560px).
 - "Your cart, packed by store": steps (0.9fr) beside bags (1.1fr), 64px gap, bottom-aligned; stacked at 1080px with a 44px gap.
 - Bags: a grid that adds one column per store (min 184px, 156px below 560px), scrolling sideways when the cart holds more stores than fit.
-- Directory: one row per store (10px post, store photo, name, description and count, "Visit" button), 26px gaps, 22px row padding.
+- Directory (/stores): one row per store (10px post, store photo, name, description and count, "Visit" button), 26px gaps, 22px row padding.
+- Store walk (home): one row of 320px fronts (288px below 1080px, min(76vw, 300px) below 820px) with 20px gaps (14px below 820px) on one kerb. From 820px wide and 800px tall it pins 86px below the top of the screen and the page scroll walks it sideways; elsewhere it swipes.
 - Studio: copy beside a maker panel (1fr and 1.1fr, 56px gap), stacked at 820px; the maker's preview front sits above its controls below 1080px.
 
 **Breakpoints** are 1080px, 820px and 560px, and the layout must hold at 360px.
@@ -459,6 +460,9 @@ A true sequence only: 52px circles with a 2px Night Ink ring and an Anybody nume
 ### Store Directory (signature)
 Rows, not a card grid: a photo shows what the store sells and its own lettering says who it is. A 2px Night Ink top rule, then one row per store: a 10px post in `c` the full height of the row, the store photo (Cards / Containers), the store name in its own face at 1.6 × fs in `tx` (underlines on hover), its description and product count in Dusk Ink, and a line "Visit" button. From 1080px up the description starts right after the longest name; below, it goes under the name. Rows divide with Kerb Line hairlines. The logo appears only in the photo's place, when the store has no photo, never beside it. When a category leaves two stores or fewer, "Other stores on the street" follows: up to five 96px-tall store photos, each a link with the name under it in its own face (0.82 × fs).
 
+### Store Walk (signature, home)
+The home page's "Every front on the street": up to eight stores as full shopfronts in a row, standing on one 12px Night Ink kerb. Each front is a fascia in `c` (76px or more, 8px top corners) with the name in its own face at 1.6 × fs in `on` (underlines on hover), then glass in `tint` behind a 10px frame in `c`. The glass holds the store photo at 16:10 in the plinths' 3px white frame under the glass reflection, the description (two lines at most, Night Ink), the category with its line icon in `tx` beside the exact product count in Dusk Ink, and a line "Visit" button. Each front has a shutter at the top of its glass. Where the walk pins (Layout), the section holds still under the header while the page scroll slides the street sideways by exactly what overflows the column (to the right in Arabic); a front reached by keyboard scrolls the page to the point of the walk that shows it. Elsewhere it is a rail that swipes with snap points. The /stores page keeps the Store Directory rows.
+
 ### Studio Band (signature, sellers)
 A full-bleed Night Ink band ("Letter your own front"), about 430px tall at full width: the headline step, a lede in Ink Mist that opens with the plain promise ("Open your own store on CommerceHub"), a three-item fact list marked with 10×2px marigold dashes, and the marigold "Open a store". Beside it, the maker panel (Ink Raised, 20px radius, 24px padding) holds a live preview front (fascia, glass, shutter at "Opening soon", kerb) and the controls: store name (max 20 characters), color swatches and type options. The preview picks `on` automatically by contrast and derives `tint` as 18% of the color in white.
 
@@ -467,7 +471,7 @@ A Night Ink pill fixed 24px above the bottom, centered, white 0.93rem text with 
 
 ## Motion
 
-One orchestrated entrance, then motion only in answer to what the person does.
+One orchestrated entrance, then the walk down the page, then motion only in answer to what the person does.
 
 - **Easing:** `--ease-out: cubic-bezier(.2, .8, .2, 1)` for shutters and the street; `--spring: cubic-bezier(.2, .9, .25, 1.15)` for small objects that land (pills, count, bags, toast, scallops).
 - **Entrance (the only unprompted motion):** scallops unroll (600ms, 100ms delay), then shutters roll up front by front (800ms, 110ms stagger, from 450ms).
@@ -475,7 +479,8 @@ One orchestrated entrance, then motion only in answer to what the person does.
 - **Search:** shutters fall or rise (800ms); match pills drop in (350ms spring); a matching store's product photo grows to 1.12× while the rest fade to 25%. The page keeps the last settled search until the new one answers; after 250ms the grid dims to 60% and the lede says it is still looking. If the open window has no matches, the street walks to the store with the most matches after 320ms of no typing (immediately on submit or a chip).
 - **Add to cart:** count bump (400ms), bag hop (500ms), toast (300ms).
 - **Controls:** 150ms color changes, 1px press.
-- **Reduced motion:** with `prefers-reduced-motion: reduce`, every animation and transition is off and every state change is instant; shutters start up.
+- **Walking the street (scroll, home page only, owner's request of 2026-12-21):** tied to scroll position, never to time, with CSS scroll-driven animations (`app/styles/scroll.css`). Each section's rail draws across from the start edge and its heading hangs down from it. Product cards, the cart steps and the studio's headline and facts rise 28px into place, a few percent of the scroll apart along a row. The store walk's shutters roll up front by front as it arrives, then the street slides sideways while it is pinned. Browsers without scroll-driven animations show the final state and the swiping rail.
+- **Reduced motion:** with `prefers-reduced-motion: reduce`, every animation and transition is off and every state change is instant; shutters start up, and the store walk is the swiping rail.
 
 ## Voice and Content
 
@@ -560,7 +565,7 @@ Future surfaces keep both layers and the same vocabulary:
 - **Do** keep the two layers apart: platform cobalt, marigold, Night Ink, pavement, Anybody and Familjen Grotesk; store color and face only on things the store owns.
 - **Do** set a store's name in its own face wherever the store is the subject, using its base size times the role factor.
 - **Do** give every store color an `on` and a `tx` that reach 4.5:1, and a `tint` of about 18% in white.
-- **Do** use the shutter for every store state change: entrance, no match, switching windows, opening soon.
+- **Do** use the shutter for every store state change: entrance, the store walk's arrival, no match, switching windows, opening soon.
 - **Do** stand objects on a 12px Night Ink kerb or shelf instead of giving them shadows.
 - **Do** keep one marigold action per region and make every other action a Night Ink line pill, or a quiet pill for the way out beside it.
 - **Do** show the store on every product, except on that store's own pages, and "excl. tax" on every pre-checkout price.
@@ -579,7 +584,7 @@ Future surfaces keep both layers and the same vocabulary:
 - **Don't** chop content into identical bordered cards with one radius and a soft grey shadow.
 - **Don't** use all-caps labels, eyebrow text, middle-dot meta strings or trailing arrows on buttons; only a way back carries an arrow, at its start.
 - **Don't** use pure black or a warm cream ground; text is Night Ink (#1b1a3a) and the ground is Pavement (#eef0f5).
-- **Don't** add motion that nobody asked for beyond the one entrance.
+- **Don't** add motion that nobody asked for beyond the one entrance and the home page's scroll walk.
 - **Don't** use `left`/`right`, `ml-*`/`mr-*` or `text-left`/`text-right` in components, or letter-space Arabic text.
 - **Don't** hard-code interface text; every string comes from the translation files in both languages.
 - **Don't** add a dark theme until one is designed; the app is light only.

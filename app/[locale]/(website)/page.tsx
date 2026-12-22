@@ -1,9 +1,9 @@
 import { notFound } from "next/navigation";
 import HomeCartSection from "@/app/components/website/home/HomeCartSection";
-import StoreDirectory from "@/app/components/website/shared/StoreDirectory";
 import HomeFeatured from "@/app/components/website/home/HomeFeatured";
 import HomeHero from "@/app/components/website/home/HomeHero";
 import HomeSearchProvider from "@/app/components/website/home/HomeSearchProvider";
+import HomeStoreWalk from "@/app/components/website/home/HomeStoreWalk";
 import HomeStudio from "@/app/components/website/home/HomeStudio";
 import { getCategories } from "@/app/helpers/website/getCategories";
 import { getHomeData } from "@/app/helpers/website/getHomeData";
@@ -23,7 +23,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         <HomeFeatured />
       </HomeSearchProvider>
       <HomeCartSection />
-      <StoreDirectory locale={locale} stores={data.stores} />
+      <HomeStoreWalk locale={locale} stores={data.stores} />
       <HomeStudio locale={locale} />
     </main>
   );

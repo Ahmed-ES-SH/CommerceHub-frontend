@@ -25,7 +25,7 @@ export default function HomeSteps({ inOneRow }: HomeStepsProps) {
         <li
           key={step.title}
           className={cn(
-            "grid grid-cols-[52px_1fr] gap-[18px]",
+            "scroll-stock grid grid-cols-[52px_1fr] gap-[18px]",
             inOneRow && "md:max-lg:grid-cols-1 md:max-lg:content-start md:max-lg:gap-2",
           )}
         >
