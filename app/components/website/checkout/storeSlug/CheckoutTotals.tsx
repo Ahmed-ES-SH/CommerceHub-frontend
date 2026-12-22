@@ -7,14 +7,17 @@ import { cn } from "@/app/lib/global/utils";
 /** The price lines of the bag: what it comes to before the payment. */
 export default function CheckoutTotals({
   totals,
+  updating,
   className,
 }: {
   totals: CheckoutData["totals"];
+  /** The totals are still the ones from before the shopper's last change. */
+  updating: boolean;
   className?: string;
 }) {
   const t = useTranslation("checkout");
   return (
-    <dl className={cn("flex flex-col gap-2", className)}>
+    <dl aria-busy={updating} className={cn("flex flex-col gap-2", updating && "opacity-60", className)}>
       <div className="flex items-baseline justify-between gap-4">
         <dt className="text-dusk-ink">{t.subtotal}</dt>
         <dd className="font-semibold text-night-ink"><bdi dir="ltr">{totals.subtotal}</bdi></dd>

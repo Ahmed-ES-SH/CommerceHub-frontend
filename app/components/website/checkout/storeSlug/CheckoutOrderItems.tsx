@@ -15,6 +15,8 @@ import { cn } from "@/app/lib/global/utils";
 type Props = {
   checkout: CheckoutData;
   locale: Locale;
+  /** The total is still the one from before the shopper's last change. */
+  updating: boolean;
   /** Draws the phone's one-line summary, which opens to show the items and this way back to the cart. */
   compactEditHref?: string;
   className?: string;
@@ -28,6 +30,7 @@ type Props = {
 export default function CheckoutOrderItems({
   checkout,
   locale,
+  updating,
   compactEditHref,
   className,
 }: Props) {
@@ -57,8 +60,13 @@ export default function CheckoutOrderItems({
             <p className="font-semibold text-night-ink" dir="auto">
               <bdi>{line.productName}</bdi>
             </p>
+            {line.variantTitle && (
+              <p className="text-sm text-dusk-ink">
+                <bdi>{line.variantTitle}</bdi>
+              </p>
+            )}
             <p className="text-sm text-dusk-ink">
-              <bdi dir="ltr">{line.qty} × {line.unitPrice}</bdi>
+              <bdi dir="ltr">{line.quantity} × {line.unitPrice}</bdi>
             </p>
           </div>
           <p className="shrink-0 font-semibold text-night-ink">
@@ -79,7 +87,11 @@ export default function CheckoutOrderItems({
           <span>
             {richMessage(t.mobileSummary, {
               items: count,
-              total: <bdi dir="ltr">{checkout.totals.total}</bdi>,
+              total: (
+                <bdi dir="ltr" aria-busy={updating} className={cn(updating && "opacity-60")}>
+                  {checkout.totals.total}
+                </bdi>
+              ),
             })}
           </span>
           <ChevronDown

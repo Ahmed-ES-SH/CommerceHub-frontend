@@ -1,6 +1,6 @@
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 
-/** The saved cart is still being read, so the bag is not empty yet. */
+/** The cart is still loading or being merged, so the bag is not called empty yet. */
 export default function CheckoutLoading() {
   const t = useTranslation("checkout");
   return (

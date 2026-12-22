@@ -1,18 +1,21 @@
 import CartLineItem from "@/app/components/website/cart/CartLineItem";
 import { richMessage } from "@/app/helpers/global/richMessage";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
-import type { ResolvedCartStore } from "@/app/helpers/website/resolveCart";
+import type { LoweredQuantities } from "@/app/hooks/website/useLoweredQuantities";
+import type { CartItem, CartStore } from "@/app/lib/global/cartTypes";
 import type { Locale } from "@/app/lib/global/locales";
 
 type Props = {
-  group: ResolvedCartStore;
+  group: CartStore;
+  lowered: LoweredQuantities;
   locale: Locale;
-  onChange: (variantId: string, quantity: number) => void;
-  onRemove: (storeSlug: string, variantId: string, productName: string) => void;
+  onChange: (item: CartItem, quantity: number) => void;
+  onRemove: (item: CartItem) => void;
 };
 
 export default function CartItemsPanel({
   group,
+  lowered,
   locale,
   onChange,
   onRemove,
@@ -26,16 +29,16 @@ export default function CartItemsPanel({
         </p>
       )}
       <div className="divide-y divide-kerb-line">
-        {group.lines.map((line) => (
+        {group.items.map((item) => (
           <CartLineItem
-            key={line.variantId}
-            line={line}
-            storeSlug={group.storeSlug}
+            key={item.variantId}
+            item={item}
+            lowered={lowered[item.variantId]}
             storeName={group.store.name}
             locale={locale}
             disabled={!group.canSell}
-            onChange={(quantity) => onChange(line.variantId, quantity)}
-            onRemove={() => onRemove(group.storeSlug, line.variantId, line.productName)}
+            onChange={(quantity) => onChange(item, quantity)}
+            onRemove={() => onRemove(item)}
           />
         ))}
       </div>

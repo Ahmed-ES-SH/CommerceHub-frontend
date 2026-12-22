@@ -18,7 +18,7 @@ const namespaces = [
   "errorPages",
 ] as const;
 
-// Public website pages: platform header and footer, the guest cart and the toast.
+// Public website pages: platform header and footer and the toast.
 export default async function WebsiteLayout({ children, params }: LayoutProps<"/[locale]">) {
   const { locale } = await params;
   if (!hasLocale(locale)) notFound();

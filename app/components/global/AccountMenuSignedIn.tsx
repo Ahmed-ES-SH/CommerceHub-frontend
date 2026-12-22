@@ -9,7 +9,6 @@ import { accountMenuRows } from "@/app/helpers/global/accountMenuRows";
 import { headerMenuRows } from "@/app/helpers/global/headerMenuRows";
 import { signOut } from "@/app/helpers/global/signOut";
 import { skipLeaveWarning } from "@/app/helpers/global/skipLeaveWarning";
-import { useCart } from "@/app/hooks/global/useCart";
 import { useHomeHasFeatured } from "@/app/hooks/global/useHomeHasFeatured";
 import { useLocale } from "@/app/hooks/global/useLocale";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
@@ -17,6 +16,7 @@ import { accountIconTriggerClass, accountTriggerClass } from "@/app/lib/global/a
 import { localeDirection } from "@/app/lib/global/locales";
 import type { Me } from "@/app/lib/global/me";
 import { routes } from "@/app/lib/global/routes";
+import { clearCartForSignOut } from "@/app/lib/global/shopperCart/shopperCartStore";
 import { keepToastForNextPage } from "@/app/lib/global/toastAfterLoad";
 import { cn } from "@/app/lib/global/utils";
 
@@ -27,7 +27,6 @@ import { cn } from "@/app/lib/global/utils";
 export default function AccountMenuSignedIn({ me, compact }: { me: Me; compact: boolean }) {
   const locale = useLocale();
   const pathname = usePathname();
-  const cart = useCart();
   const t = useTranslation("common.account");
   const headerTexts = useTranslation("common.header");
   const hasFeatured = useHomeHasFeatured();
@@ -44,7 +43,9 @@ export default function AccountMenuSignedIn({ me, compact }: { me: Me; compact: 
       setSignOutError(t.signOutFailed);
       return;
     }
-    cart.clear();
+    // Not through useShopperCart(): the dashboards use this menu too, and they
+    // need no cart.
+    clearCartForSignOut();
     keepToastForNextPage(t.signedOut);
     handleOpenChange(false);
     // A new document: the router keeps visited pages in memory, and they hold

@@ -4,8 +4,8 @@ import PillButton from "@/app/components/global/PillButton";
 import PillLink from "@/app/components/global/PillLink";
 import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { isolate } from "@/app/helpers/global/isolate";
+import { useAddToCart } from "@/app/hooks/global/useAddToCart";
 import { useLocale } from "@/app/hooks/global/useLocale";
-import { useToast } from "@/app/hooks/global/useToast";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import { routes } from "@/app/lib/global/routes";
 import type { PillVariant } from "@/app/lib/global/pillButton";
@@ -24,11 +24,19 @@ type AddToCartButtonProps = {
 export default function AddToCartButton({ product, variant = "line", className }: AddToCartButtonProps) {
   const locale = useLocale();
   const t = useTranslation("common.product");
-  const { showToast } = useToast();
-  const soldOut = !product.default_variant_id;
+  const { adding, add } = useAddToCart();
+  const variantId = product.default_variant_id;
   const names = { product: isolate(product.name), store: isolate(product.store.name) };
 
-  if (!soldOut && product.has_options) {
+  if (!variantId) {
+    return (
+      <PillButton variant={variant} className={className} disabled>
+        {t.soldOut}
+      </PillButton>
+    );
+  }
+
+  if (product.has_options) {
     return (
       <PillLink
         variant={variant}
@@ -45,11 +53,14 @@ export default function AddToCartButton({ product, variant = "line", className }
     <PillButton
       variant={variant}
       className={className}
-      disabled={soldOut}
-      aria-label={soldOut ? undefined : formatMessage(t.addLabel, names)}
-      onClick={() => showToast(t.cartNotConnected, null)}
+      aria-disabled={adding}
+      aria-busy={adding}
+      aria-label={formatMessage(t.addLabel, names)}
+      onClick={() =>
+        void add({ variantId, quantity: 1, productName: product.name, storeName: product.store.name })
+      }
     >
-      {soldOut ? t.soldOut : t.add}
+      {t.add}
     </PillButton>
   );
 }

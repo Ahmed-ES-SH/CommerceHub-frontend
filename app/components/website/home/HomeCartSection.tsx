@@ -3,8 +3,7 @@
 import HomeBags from "@/app/components/website/home/HomeBags";
 import HomeSteps from "@/app/components/website/home/HomeSteps";
 import SectionHead from "@/app/components/website/shared/SectionHead";
-import { useCart } from "@/app/hooks/global/useCart";
-import { useCartBags } from "@/app/hooks/global/useCartBags";
+import { useShopperCartBags } from "@/app/hooks/global/useShopperCartBags";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import { cn } from "@/app/lib/global/utils";
 
@@ -12,14 +11,15 @@ import { cn } from "@/app/lib/global/utils";
   "Your cart, packed by store": the three steps beside the shopper's live
   bags. With no bag the steps run in one row and the empty-cart line stands
   under them. The server can't see the cart, so that is also the first
-  render; its line stays unseen until the saved cart has been read.
+  render; its line stays unseen until the cart is known to be empty, and so
+  also when the cart didn't load or holds only items that are no longer sold.
 */
 export default function HomeCartSection() {
   const t = useTranslation("home.cart");
   const emptyText = useTranslation("common.cart.empty");
-  const { hydrated } = useCart();
-  const bags = useCartBags();
-  const hasBags = bags.length > 0;
+  const { status, stores, noLongerSold, lastAdd } = useShopperCartBags();
+  const hasBags = stores.length > 0;
+  const isEmpty = status === "ready" && !hasBags && noLongerSold.length === 0;
 
   return (
     <section id="cart" aria-labelledby="cart-heading" className="pt-section">
@@ -35,9 +35,9 @@ export default function HomeCartSection() {
           <HomeSteps inOneRow={!hasBags} />
         </div>
         {hasBags ? (
-          <HomeBags bags={bags} />
+          <HomeBags bags={stores} lastAdd={lastAdd} />
         ) : (
-          <p className={cn("mt-6 text-dusk-ink", !hydrated && "invisible")}>{emptyText}</p>
+          <p className={cn("mt-6 text-dusk-ink", !isEmpty && "invisible")}>{emptyText}</p>
         )}
       </div>
     </section>

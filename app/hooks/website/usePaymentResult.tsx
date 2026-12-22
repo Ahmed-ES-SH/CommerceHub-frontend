@@ -3,8 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { mockCancelPaymentOrder } from "@/app/helpers/website/mockCancelPaymentOrder";
-import { resolveCart } from "@/app/helpers/website/resolveCart";
-import { sampleBagsWithout } from "@/app/helpers/website/cartScenarios";
+import { sampleBagsWithout } from "@/app/helpers/website/sampleBags";
 import { useMockScenario } from "@/app/hooks/global/useMockScenario";
 import type { PaymentOutcome } from "@/app/helpers/website/paymentOutcome";
 import type { PaymentOrderDetails } from "@/app/helpers/website/getPaymentResult";
@@ -63,8 +62,8 @@ export function usePaymentResult(locale: Locale, outcome: PaymentOutcome, detail
   // The page is still sample data, so "still in your cart" shows the sample
   // bags of the other shops and never touches the shopper's cart.
   const otherBags = useMemo(
-    () => resolveCart(sampleBagsWithout(details.order.store.slug), "normal", locale).stores,
-    [details.order.store.slug, locale],
+    () => sampleBagsWithout(details.order.store.slug),
+    [details.order.store.slug],
   );
 
   // The server's answer leads. The page's own limit turns it into "taking

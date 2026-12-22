@@ -49,9 +49,11 @@ export type ShopperCartSnapshot = CartView & {
   lastAdd: LastAdd | null;
 };
 
-/** Which parts of the page need the cart: nothing is asked in the background without one. */
+/** Which parts of the page need the cart. */
 export type CartAudience = {
+  /** A component needs the cart, maybe only its count. Nothing is asked in the background without one. */
   hasSubscribers: () => boolean;
+  /** Bags are on screen, so prices and stock have to be fresh. */
   showsBags: () => boolean;
 };
 
@@ -66,7 +68,9 @@ export type OwnedCart = {
   /** Another tab wrote the guest lines. */
   guestLinesChanged: () => void;
   /** The first component that needs the cart appeared, or the last one went. */
-  audienceChanged: () => void;
+  subscribersChanged: () => void;
+  /** The first bags came on screen, or the last ones went. */
+  bagWatchersChanged: () => void;
   /** Someone else owns the cart from now on: later answers are ignored. */
   stop: () => void;
 };

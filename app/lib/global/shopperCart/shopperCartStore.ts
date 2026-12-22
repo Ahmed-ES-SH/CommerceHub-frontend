@@ -127,10 +127,10 @@ function start(): OwnedCart {
 export function subscribeShopperCart(listener: () => void): () => void {
   listeners.add(listener);
   if (!cart) start();
-  else if (listeners.size === 1) cart.audienceChanged();
+  else if (listeners.size === 1) cart.subscribersChanged();
   return () => {
     listeners.delete(listener);
-    if (listeners.size === 0) cart?.audienceChanged();
+    if (listeners.size === 0) cart?.subscribersChanged();
   };
 }
 
@@ -143,13 +143,13 @@ export function getServerShopperCartSnapshot(): ShopperCartSnapshot {
   return LOADING_CART;
 }
 
-/** Keeps a guest's bags priced until the returned function is called. */
+/** Says that bags are on screen, until the returned function is called: their prices and stock are asked again. */
 export function watchCartBags(): () => void {
   bagWatchers += 1;
-  if (bagWatchers === 1) cart?.audienceChanged();
+  if (bagWatchers === 1) cart?.bagWatchersChanged();
   return () => {
     bagWatchers -= 1;
-    if (bagWatchers === 0) cart?.audienceChanged();
+    if (bagWatchers === 0) cart?.bagWatchersChanged();
   };
 }
 
@@ -194,8 +194,10 @@ export function dismissMergeNotice() {
 
 /** Empties this browser after signing out. Laravel is not told: the saved cart stays. */
 export function clearCartForSignOut() {
-  start().stop();
+  cart?.stop();
   clearCartStorage();
+  // The dashboards show no cart. Starting one here would ask for the cart of a session that is over.
+  if (!cart) return;
   cart = openCart(null);
   show();
 }

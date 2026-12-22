@@ -17,12 +17,15 @@ export default function CheckoutPaymentAction({
   phase,
   locked,
   total,
+  updating,
   className,
 }: {
   phase: CheckoutPhase;
   locked: boolean;
   /** The bag's total, in the money of the shopper. */
   total: string;
+  /** The total is still the one from before the shopper's last change. */
+  updating: boolean;
   className?: string;
 }) {
   const t = useTranslation("checkout");
@@ -45,6 +48,7 @@ export default function CheckoutPaymentAction({
         phase={phase}
         locked={locked}
         total={total}
+        updating={updating}
         belowViewport={actionBelow}
       />
     </>

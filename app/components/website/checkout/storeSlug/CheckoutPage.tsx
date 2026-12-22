@@ -1,5 +1,6 @@
 "use client";
 
+import LoadError from "@/app/components/global/LoadError";
 import CheckoutAddressForm from "@/app/components/website/checkout/storeSlug/CheckoutAddressForm";
 import CheckoutCartCombinedNotice from "@/app/components/website/checkout/storeSlug/CheckoutCartCombinedNotice";
 import CheckoutCouponField from "@/app/components/website/checkout/storeSlug/CheckoutCouponField";
@@ -14,7 +15,10 @@ import CheckoutProblems from "@/app/components/website/checkout/storeSlug/Checko
 import CheckoutSignIn from "@/app/components/website/checkout/storeSlug/CheckoutSignIn";
 import CheckoutTotals from "@/app/components/website/checkout/storeSlug/CheckoutTotals";
 import CheckoutUnavailableState from "@/app/components/website/checkout/storeSlug/CheckoutUnavailableState";
+import CartMergeNotice from "@/app/components/website/shared/CartMergeNotice";
 import { richMessage } from "@/app/helpers/global/richMessage";
+import { focusCheckoutHeading } from "@/app/helpers/website/cartFocus";
+import { sampleMergeAdjustments } from "@/app/helpers/website/sampleBags";
 import { useCheckoutPage } from "@/app/hooks/website/useCheckoutPage";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import type { StoreCard } from "@/app/lib/global/catalogTypes";
@@ -28,6 +32,7 @@ export default function CheckoutPage({
   store: StoreCard;
 }) {
   const t = useTranslation("checkout");
+  const cartTexts = useTranslation("cart");
   const page = useCheckoutPage(locale, store);
   const { checkout } = page;
   const formSlot = "order-2 lg:col-start-1 lg:row-start-1";
@@ -38,9 +43,10 @@ export default function CheckoutPage({
 
       <div className="site-wrap pt-12 pb-12">
         {page.scenario === "merged" && (
-          <CheckoutCartCombinedNotice adjustments={checkout.cartCombined} className="mb-8 lg:mb-10" />
+          <CheckoutCartCombinedNotice adjustments={sampleMergeAdjustments} className="mb-8 lg:mb-10" />
         )}
-        {page.unavailable ? (
+        {!page.isSample && <CartMergeNotice className="mb-8 lg:mb-10" />}
+        {page.view === "unavailable" ? (
           <CheckoutUnavailableState
             heading={(
               <h2 className="text-headline font-bold text-night-ink">
@@ -49,9 +55,20 @@ export default function CheckoutPage({
             )}
             backHref={page.backToCartHref}
           />
-        ) : !page.ready ? (
+        ) : page.view === "loading" ? (
           <CheckoutLoading />
-        ) : page.emptyBag ? (
+        ) : page.view === "failed" ? (
+          <LoadError
+            title={cartTexts.failed.title}
+            body={cartTexts.failed.body}
+            tryAgain={cartTexts.failed.tryAgain}
+            busyLabel={cartTexts.failed.retrying}
+            onRetry={() => {
+              focusCheckoutHeading();
+              page.reloadCart();
+            }}
+          />
+        ) : page.view === "empty" ? (
           <CheckoutEmptyBag backHref={page.backToCartHref} />
         ) : (
           <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_480px] lg:grid-rows-[auto_auto_1fr]">
@@ -73,6 +90,7 @@ export default function CheckoutPage({
             <CheckoutOrderSummary
               checkout={checkout}
               locale={locale}
+              updating={page.updating}
               editCartHref={page.editCartHref}
               className="lg:col-start-2 lg:row-start-1 lg:row-span-3"
             >
@@ -85,10 +103,9 @@ export default function CheckoutPage({
                   className="order-4"
                 />
               )}
-              <CheckoutTotals totals={checkout.totals} className="order-5" />
+              <CheckoutTotals totals={checkout.totals} updating={page.updating} className="order-5" />
               <CheckoutProblems
                 problem={page.problem}
-                stockIssue={page.stockIssue}
                 editCartHref={page.editCartHref}
                 className="order-6"
               />
@@ -97,6 +114,7 @@ export default function CheckoutPage({
                   phase={page.phase}
                   locked={page.locked}
                   total={checkout.totals.total}
+                  updating={page.updating}
                   className="order-7"
                 />
               )}

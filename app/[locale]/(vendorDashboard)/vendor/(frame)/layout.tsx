@@ -1,6 +1,5 @@
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import CartProvider from "@/app/components/global/CartProvider";
 import DashboardFrameLoading from "@/app/components/global/DashboardFrameLoading";
 import ToastProvider from "@/app/components/global/ToastProvider";
 import TranslationsProvider from "@/app/components/global/TranslationsProvider";
@@ -40,13 +39,11 @@ export default async function VendorFrameLayout({
 
   return (
     <TranslationsProvider messages={pickMessages(locale, namespaces)}>
-      <CartProvider>
-        <ToastProvider>
-          <Suspense fallback={<DashboardFrameLoading />}>
-            <VendorFrame locale={locale}>{children}</VendorFrame>
-          </Suspense>
-        </ToastProvider>
-      </CartProvider>
+      <ToastProvider>
+        <Suspense fallback={<DashboardFrameLoading />}>
+          <VendorFrame locale={locale}>{children}</VendorFrame>
+        </Suspense>
+      </ToastProvider>
     </TranslationsProvider>
   );
 }

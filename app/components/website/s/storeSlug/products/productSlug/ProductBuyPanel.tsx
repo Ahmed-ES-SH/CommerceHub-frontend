@@ -64,7 +64,9 @@ export default function ProductBuyPanel({ product, locale, buyBox }: Props) {
             ref={addButtonRef}
             variant="accent"
             disabled={!buyBox.canAdd}
-            onClick={buyBox.add}
+            aria-disabled={buyBox.adding}
+            aria-busy={buyBox.adding}
+            onClick={buyBox.addToBag}
             className="min-h-12 flex-1"
           >
             {t.addToBag}

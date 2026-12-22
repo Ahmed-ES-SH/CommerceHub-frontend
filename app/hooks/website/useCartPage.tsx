@@ -1,34 +1,51 @@
 "use client";
 
-import { useCallback, useMemo, useState } from "react";
+import { useState } from "react";
+import { formatMessage } from "@/app/helpers/global/formatMessage";
+import { isolate } from "@/app/helpers/global/isolate";
 import { focusAfterCartRemoval } from "@/app/helpers/website/cartFocus";
-import { resolveCart } from "@/app/helpers/website/resolveCart";
-import { useCart } from "@/app/hooks/global/useCart";
 import { useSession } from "@/app/hooks/global/useSession";
-import type { CartState } from "@/app/lib/global/cartStore";
-import type { Locale } from "@/app/lib/global/locales";
+import { useShopperCartBags } from "@/app/hooks/global/useShopperCartBags";
+import { useToast } from "@/app/hooks/global/useToast";
+import { useTranslation } from "@/app/hooks/global/useTranslations";
+import { useLoweredQuantities } from "@/app/hooks/website/useLoweredQuantities";
+import { useNoLongerSoldItems } from "@/app/hooks/website/useNoLongerSoldItems";
+import type { CartItem, CartStore } from "@/app/lib/global/cartTypes";
 
-export function useCartPage(locale: Locale) {
-  const cart = useCart();
+export function useCartPage() {
+  const cart = useShopperCartBags();
   const session = useSession();
+  const { showToast } = useToast();
+  const changeTexts = useTranslation("cart.changes");
+  const noLongerSold = useNoLongerSoldItems(cart);
+  const { lowered, forgetLowered } = useLoweredQuantities(cart);
   const [removedProduct, setRemovedProduct] = useState<string | null>(null);
-  const currentState = useMemo(
-    () => Object.fromEntries(cart.stores.map(({ storeSlug, lines }) => [storeSlug, lines])) as CartState,
-    [cart.stores],
-  );
-  const resolved = resolveCart(currentState, "normal", locale);
 
-  const removeLine = useCallback((storeSlug: string, variantId: string, productName: string) => {
-    focusAfterCartRemoval({ stores: resolved.stores, storeSlug, variantId });
-    cart.remove(storeSlug, variantId);
-    setRemovedProduct(productName);
-  }, [cart, resolved.stores]);
+  /** Says in the toast why a change turned out differently. True when it was saved as asked. */
+  async function changeQuantity({ store }: CartStore, item: CartItem, quantity: number): Promise<boolean> {
+    forgetLowered(item.variantId);
+    const outcome = await cart.setQuantity(item.variantId, quantity);
+    if (outcome.kind === "saved") return true;
+    const names = { product: isolate(item.productName), store: isolate(store.name) };
+    showToast(formatMessage(changeTexts[outcome.kind], { ...names, ...outcome }), null);
+    return false;
+  }
+
+  async function removeItem(group: CartStore, item: CartItem) {
+    focusAfterCartRemoval(cart.stores, group.store.slug, item.variantId);
+    const isRemoved = await changeQuantity(group, item, 0);
+    if (isRemoved) setRemovedProduct(item.productName);
+  }
 
   return {
     cart,
-    session,
-    resolved,
+    signedOut: session.status === "signedOut",
+    noLongerSold,
+    lowered,
     removedProduct,
-    removeLine,
+    changeQuantity,
+    removeItem,
   };
 }
+
+export type CartPageState = ReturnType<typeof useCartPage>;

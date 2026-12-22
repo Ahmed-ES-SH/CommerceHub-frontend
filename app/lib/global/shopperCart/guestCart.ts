@@ -102,7 +102,8 @@ export function createGuestCart(audience: CartAudience, onChange: () => void): O
       onChange();
     },
     guestLinesChanged: () => showLines(readGuestLines()),
-    audienceChanged: () => schedulePreview(0),
+    subscribersChanged: () => schedulePreview(0),
+    bagWatchersChanged: () => schedulePreview(0),
     stop() {
       stopped = true;
       clearTimeout(timer);

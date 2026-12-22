@@ -1,6 +1,6 @@
 import * as z from "zod/mini";
-import { MAX_LINE_QTY } from "@/app/lib/global/cartStore";
 import type { VariantAvailability } from "@/app/lib/global/catalogTypes";
+import { MAX_LINE_QUANTITY } from "@/app/lib/global/shopperCart/cartLines";
 
 const AVAILABILITY_PATH = "/bff/variants/availability";
 const MAX_IDS_PER_REQUEST = 50;
@@ -63,6 +63,6 @@ export async function getProductStock(
   if (scenario === "sold-out") return rows.map((row) => ({ ...row, available: 0, purchasable: false }));
   if (scenario === "low-stock") return overrideFirstStock(rows, 4);
   if (scenario === "option-sold-out") return overrideFirstStock(rows, 0);
-  if (scenario === "quantity-limit") return overrideFirstStock(rows, MAX_LINE_QTY);
+  if (scenario === "quantity-limit") return overrideFirstStock(rows, MAX_LINE_QUANTITY);
   return rows;
 }

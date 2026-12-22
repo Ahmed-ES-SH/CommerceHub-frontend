@@ -1,18 +1,21 @@
 import Image from "next/image";
+import Money from "@/app/components/global/Money";
 import ProductIcon from "@/app/components/global/ProductIcon";
+import CartLineNote from "@/app/components/website/cart/CartLineNote";
+import QuantityStepper from "@/app/components/website/shared/QuantityStepper";
 import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { isolate } from "@/app/helpers/global/isolate";
-import { richMessage } from "@/app/helpers/global/richMessage";
+import { cartRemoveButtonId } from "@/app/helpers/website/cartFocus";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
+import type { LoweredQuantity } from "@/app/hooks/website/useLoweredQuantities";
+import type { CartItem } from "@/app/lib/global/cartTypes";
 import type { Locale } from "@/app/lib/global/locales";
-import QuantityStepper from "@/app/components/website/shared/QuantityStepper";
+import { MAX_LINE_QUANTITY } from "@/app/lib/global/shopperCart/cartLines";
 import { cn } from "@/app/lib/global/utils";
-import type { ResolvedCartLine } from "@/app/helpers/website/resolveCart";
-import { MAX_LINE_QTY } from "@/app/lib/global/cartStore";
 
 type Props = {
-  line: ResolvedCartLine;
-  storeSlug: string;
+  item: CartItem;
+  lowered: LoweredQuantity | undefined;
   storeName: string;
   locale: Locale;
   disabled: boolean;
@@ -21,8 +24,8 @@ type Props = {
 };
 
 export default function CartLineItem({
-  line,
-  storeSlug,
+  item,
+  lowered,
   storeName,
   locale,
   disabled,
@@ -30,66 +33,65 @@ export default function CartLineItem({
   onRemove,
 }: Props) {
   const t = useTranslation("cart");
+  const soldOut = item.available <= 0;
+  const wasCents = item.compareAtPriceCents;
   const labels = {
-    decrease: formatMessage(t.decreaseQuantity, { product: isolate(line.productName) }),
-    increase: formatMessage(t.increaseQuantity, { product: isolate(line.productName) }),
+    decrease: formatMessage(t.decreaseQuantity, { product: isolate(item.productName) }),
+    increase: formatMessage(t.increaseQuantity, { product: isolate(item.productName) }),
   };
   const removeLabel = formatMessage(t.removeItem, {
-    product: isolate(line.productName),
+    product: isolate(item.productName),
     store: isolate(storeName),
   });
 
   return (
     <article className="grid grid-cols-[72px_minmax(0,1fr)] items-start gap-x-3 gap-y-3 py-4 sm:grid-cols-[88px_minmax(0,1fr)_136px_96px] sm:grid-rows-[auto_1fr] sm:gap-x-5 sm:gap-y-1">
-      {line.image && (
+      {item.image && (
         <Image
-          src={line.image.url}
-          alt={line.image.alt_text}
+          src={item.image.url}
+          alt={item.image.alt_text}
           width={88}
           height={88}
           sizes="(max-width: 640px) 72px, 88px"
           className={cn(
             "col-start-1 row-start-1 size-[72px] shrink-0 rounded-xl object-cover sm:row-span-2 sm:size-[88px]",
-            !line.purchasable && "opacity-50",
+            soldOut && "opacity-50",
           )}
         />
       )}
-      {!line.image && (
+      {!item.image && (
         <div className="col-start-1 row-start-1 grid size-[72px] shrink-0 place-items-center rounded-xl bg-store-tint text-store-tx sm:row-span-2 sm:size-[88px]">
-          <ProductIcon name={line.icon} className="size-14" />
+          <ProductIcon name={item.icon} className="size-14" />
         </div>
       )}
       <div className="col-start-2 row-start-1 min-w-0 sm:row-span-2">
-        <h3 className="text-title font-semibold text-night-ink"><bdi>{line.productName}</bdi></h3>
-        <p className="mt-1 text-sm text-dusk-ink"><bdi>{line.variantTitle}</bdi></p>
+        <h3 className="text-title font-semibold text-night-ink"><bdi>{item.productName}</bdi></h3>
+        {item.variantTitle && (
+          <p className="mt-1 text-sm text-dusk-ink"><bdi>{item.variantTitle}</bdi></p>
+        )}
         <p className="mt-1 text-night-ink">
-          <bdi dir="ltr">{line.unitPrice}</bdi>
-          {line.compareAtPrice && (
+          <Money cents={item.unitPriceCents} locale={locale} />
+          {wasCents !== null && wasCents > item.unitPriceCents && (
             <>
               {" "}
-              <s className="text-dusk-ink"><bdi dir="ltr">{line.compareAtPrice}</bdi></s>
+              <s className="text-dusk-ink"><Money cents={wasCents} locale={locale} /></s>
             </>
           )}
           {" "}
           <span className="whitespace-nowrap text-sm text-dusk-ink">{t.exclTax}</span>
         </p>
-        {line.adjustment?.type === "quantity_reduced" && (
-          <p className="mt-2 text-sm text-night-ink" role="status">
-            {richMessage(t.quantityChanged, { from: line.adjustment.from, to: line.adjustment.to })}
-          </p>
-        )}
-        {!line.purchasable && (
-          <p className="mt-2 text-sm text-night-ink">
-            {t.notIncluded}
-          </p>
-        )}
+        <CartLineNote item={item} lowered={lowered} />
       </div>
       <div className="col-span-2 flex items-center justify-between gap-3 sm:contents">
-        {line.purchasable ? (
+        {soldOut ? (
+          <p className="flex min-h-11 items-center px-2 font-semibold text-error-brick sm:col-start-3 sm:row-start-1">
+            {t.soldOut}
+          </p>
+        ) : (
           <div className="sm:col-start-3 sm:row-start-1">
             <QuantityStepper
-              value={line.qty}
-              limit={Math.min(MAX_LINE_QTY, line.available)}
+              value={item.quantity}
+              limit={Math.min(MAX_LINE_QUANTITY, item.available)}
               locale={locale}
               decreaseLabel={labels.decrease}
               increaseLabel={labels.increase}
@@ -97,14 +99,10 @@ export default function CartLineItem({
               disabled={disabled}
             />
           </div>
-        ) : (
-          <p className="flex min-h-11 items-center px-2 font-semibold text-error-brick sm:col-start-3 sm:row-start-1">
-            {t.soldOut}
-          </p>
         )}
         <button
           type="button"
-          id={`cart-remove-${storeSlug}-${line.variantId}`}
+          id={cartRemoveButtonId(item.variantId)}
           aria-label={removeLabel}
           onClick={onRemove}
           className={cn(
@@ -115,7 +113,7 @@ export default function CartLineItem({
           {t.remove}
         </button>
         <p className="shrink-0 whitespace-nowrap text-end text-title font-bold text-night-ink tnum sm:col-start-4 sm:row-start-1">
-          {line.lineTotal ? <bdi dir="ltr">{line.lineTotal}</bdi> : ""}
+          {!soldOut && <Money cents={item.unitPriceCents * item.quantity} locale={locale} />}
         </p>
       </div>
     </article>

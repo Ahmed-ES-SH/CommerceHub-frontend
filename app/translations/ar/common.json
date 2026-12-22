@@ -77,6 +77,11 @@
   "toast": {
     "viewCart": "اعرض السلة",
     "added": "أضفنا {product} إلى كيس {store}",
+    "limited": "في كيس {store} الآن {quantity} من {product}، وهذا أقصى ما يمكنك شراؤه حاليًا.",
+    "soldOut": "نفدت كمية {product}.",
+    "storeClosed": "متجر {store} غير متاح حاليًا، لذا لا يمكنك إضافة {product}.",
+    "cartFull": "سلتك ممتلئة: فيها 50 منتجًا مختلفًا. أزِل أحدها لتتمكن من إضافة {product}.",
+    "failed": "تعذّرت إضافة {product}. حاول مرة أخرى.",
     "checkoutOne": "ستدفع لمتجر {store} وحده، وتبقى أكياسك الأخرى في سلتك."
   },
   "price": {
@@ -88,8 +93,7 @@
     "addLabel": "أضِف {product} إلى كيس {store}",
     "chooseOptions": "اختر الخيارات",
     "chooseOptionsLabel": "اختر الخيارات: {product} من {store}",
-    "soldOut": "نفدت الكمية",
-    "cartNotConnected": "لم تُربط السلة بعد."
+    "soldOut": "نفدت الكمية"
   },
   "cart": {
     "items": {
@@ -105,7 +109,8 @@
     "subtotal": "{amount} غير شامل الضريبة",
     "empty": "سلتك فارغة. أضِف أي منتج، وسيجهّز متجره كيسًا له هنا.",
     "bagSummary": "{store}، {items}",
-    "bagsLabel": "سلتك، كيس لكل متجر"
+    "bagsLabel": "سلتك، كيس لكل متجر",
+    "storeUnavailable": "هذا المتجر غير متاح حاليًا."
   },
   "store": {
     "products": {

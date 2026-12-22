@@ -187,7 +187,7 @@ export function createAccountCart({ userId, audience, onChange, announceChange }
     if (stopped || isMergeRefused) return;
     const wait = mergeBlockedUntil - Date.now();
     if (wait <= 0) push({ kind: "merge" });
-    // Without an audience, audienceChanged() asks again later.
+    // Without subscribers, subscribersChanged() asks again later.
     else if (audience.hasSubscribers()) mergeTimer = setTimeout(askToMerge, wait);
   }
 
@@ -220,6 +220,10 @@ export function createAccountCart({ userId, audience, onChange, announceChange }
     onChange();
   }
 
+  function isLoadUnderway(): boolean {
+    return running?.kind === "load" || waiting.some((job) => job.kind === "load");
+  }
+
   // Loads the cart too, when there is nothing to merge or the merge fails.
   askToMerge();
 
@@ -238,10 +242,16 @@ export function createAccountCart({ userId, audience, onChange, announceChange }
       }),
     reload,
     guestLinesChanged: askToMerge,
-    audienceChanged() {
+    subscribersChanged() {
       if (!audience.hasSubscribers()) clearTimeout(mergeTimer);
       else if (isStale) reload();
       else askToMerge();
+    },
+    bagWatchersChanged() {
+      // The header keeps one cart for hours, and stock and prices change meanwhile.
+      // A first load, or one that is on its way, is fresh enough.
+      const hasFirstAnswer = saved !== null || loadFailed;
+      if (audience.showsBags() && hasFirstAnswer && !isLoadUnderway()) reload();
     },
     stop() {
       stopped = true;

@@ -14,6 +14,8 @@ import { cn } from "@/app/lib/global/utils";
 type Props = {
   checkout: CheckoutData;
   locale: Locale;
+  /** The totals are still the ones from before the shopper's last change. */
+  updating: boolean;
   editCartHref: string;
   /** The coupon, the totals, the problems and the payment action. */
   children?: ReactNode;
@@ -31,6 +33,7 @@ type Props = {
 export default function CheckoutOrderSummary({
   checkout,
   locale,
+  updating,
   editCartHref,
   children,
   className,
@@ -64,11 +67,13 @@ export default function CheckoutOrderSummary({
             checkout={checkout}
             locale={locale}
             compactEditHref={editCartHref}
+            updating={updating}
             className="order-1 lg:hidden"
           />
           <CheckoutOrderItems
             checkout={checkout}
             locale={locale}
+            updating={updating}
             className="max-lg:hidden"
           />
           {children}

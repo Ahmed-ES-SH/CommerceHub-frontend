@@ -6,32 +6,26 @@ import type { CheckoutProblem } from "@/app/hooks/website/useCheckoutPage";
 import type { ReactNode } from "react";
 import { cn } from "@/app/lib/global/utils";
 
-type StockIssue = { productName: string; available: number };
-
 type ProblemTexts = {
   soldOutItem: string;
   paymentFailed: string;
   stockProblem: string;
-  stockChanged: string;
+  stockShort: string;
 };
 
 /** What the page says about the problem, in the words of the shopper. */
-function problemMessage(
-  problem: CheckoutProblem,
-  stockIssue: StockIssue | null,
-  t: ProblemTexts,
-): ReactNode {
-  if (problem === "soldOut") return t.soldOutItem;
-  if (problem === "payment") return t.paymentFailed;
-  if (problem === "stock") {
-    return stockIssue
-      ? richMessage(t.stockProblem, {
-        product: <bdi>{stockIssue.productName}</bdi>,
-        quantity: stockIssue.available,
-      })
-      : t.stockChanged;
+function problemMessage(problem: CheckoutProblem, t: ProblemTexts): ReactNode {
+  switch (problem.kind) {
+    case "soldOut":
+      return t.soldOutItem;
+    case "payment":
+      return t.paymentFailed;
+    case "stock":
+      return richMessage(problem.triedToPay ? t.stockProblem : t.stockShort, {
+        product: <bdi>{problem.productName}</bdi>,
+        quantity: problem.available,
+      });
   }
-  return null;
 }
 
 /**
@@ -40,12 +34,10 @@ function problemMessage(
  */
 export default function CheckoutProblems({
   problem,
-  stockIssue,
   editCartHref,
   className,
 }: {
-  problem: CheckoutProblem;
-  stockIssue: StockIssue | null;
+  problem: CheckoutProblem | null;
   editCartHref: string;
   className?: string;
 }) {
@@ -56,9 +48,9 @@ export default function CheckoutProblems({
         <>
           <p className="flex min-w-0 items-start gap-2 text-error-brick">
             <CircleAlert aria-hidden="true" className="mt-1 size-4 shrink-0" />
-            <span>{problemMessage(problem, stockIssue, t)}</span>
+            <span>{problemMessage(problem, t)}</span>
           </p>
-          {problem !== "payment" && (
+          {problem.kind !== "payment" && (
             <PillLink href={editCartHref} variant="lineSmall" className="min-h-12 text-error-brick sm:min-h-[34px]">
               {t.editCart}
             </PillLink>
