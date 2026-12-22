@@ -12,7 +12,7 @@ export type BffFailure =
   | { kind: "tooMany"; seconds: number }
   /** The API behind the site doesn't answer. */
   | { kind: "unavailable" }
-  /** The site itself can't be reached. */
+  /** The site itself can't be reached, or not in time. */
   | { kind: "offline" }
   | { kind: "unexpected" };
 
@@ -26,12 +26,14 @@ export type BffAnswer =
 type BffValue = string | boolean | number | null | undefined;
 
 export type BffRequest = {
-  method?: "POST" | "PUT" | "PATCH" | "DELETE";
+  method?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
   path: `/bff/${string}`;
   /** Plain values, or a list of flat objects such as the lines of a cart. */
   body?: Record<string, BffValue | readonly Record<string, BffValue>[]>;
   /** The language of the page: an email that follows is written in it. */
   locale: Locale;
+  /** Gives up after this long and answers "offline". Without it, the browser decides. */
+  timeoutMs?: number;
 };
 
 /** What a 429 without Retry-After stands for. */
@@ -66,7 +68,13 @@ async function readAnswer(response: Response): Promise<BffAnswer> {
   return { kind: "refused", status: response.status, code, fields: Object.keys(errors ?? {}) };
 }
 
-export async function sendToBff({ method = "POST", path, body, locale }: BffRequest): Promise<BffAnswer> {
+export async function sendToBff({
+  method = "POST",
+  path,
+  body,
+  locale,
+  timeoutMs,
+}: BffRequest): Promise<BffAnswer> {
   const headers = new Headers({ "Accept-Language": locale });
   if (body) headers.set("Content-Type", "application/json");
   let response: Response;
@@ -75,6 +83,9 @@ export async function sendToBff({ method = "POST", path, body, locale }: BffRequ
       method,
       headers,
       body: body && JSON.stringify(body),
+      // A GET is never answered from the browser's cache: the answers belong to one person.
+      cache: "no-store",
+      signal: timeoutMs === undefined ? undefined : AbortSignal.timeout(timeoutMs),
       // The address of the reset page holds a token, so it is never the referrer.
       // "no-referrer" could make a browser send "Origin: null", which /bff refuses.
       referrerPolicy: "origin",

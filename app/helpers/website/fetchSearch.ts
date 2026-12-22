@@ -1,19 +1,10 @@
 import * as z from "zod/mini";
 import { paginationMetaSchema } from "@/app/lib/website/catalogSchemas";
-import { productIcons, type ProductIconName } from "@/app/lib/global/productIcons";
-import { storeFaces, type StoreFaceId } from "@/app/lib/global/storeFaces";
+import { productIconSchema, storeThemeSchema } from "@/app/lib/global/catalogTypeSchemas";
 import type { Locale } from "@/app/lib/global/locales";
 import type { Paginated, ProductCard } from "@/app/lib/global/catalogTypes";
 
 const SEARCH_PATH = "/bff/search";
-
-const storeFaceSchema = z.custom<StoreFaceId>(
-  (value: unknown) => typeof value === "string" && Object.hasOwn(storeFaces, value),
-);
-
-const productIconSchema = z.custom<ProductIconName>(
-  (value: unknown) => typeof value === "string" && Object.hasOwn(productIcons, value),
-);
 
 const imageSchema = z.object({
   id: z.string(),
@@ -35,18 +26,7 @@ const productCardSchema = z.object({
   store: z.object({
     slug: z.string(),
     name: z.string(),
-    theme: z.object({
-      primary_color: z.string(),
-      on_color: z.string(),
-      text_color: z.string(),
-      tint_color: z.string(),
-      face: storeFaceSchema,
-      bag: z.object({
-        handle: z.enum(["tote", "rope", "twist", "box"]),
-        width: z.number(),
-        height: z.number(),
-      }),
-    }),
+    theme: storeThemeSchema,
     category: z.object({
       id: z.string(),
       slug: z.string(),
