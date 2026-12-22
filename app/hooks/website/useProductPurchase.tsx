@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { getProductStock, type ProductStockRow } from "@/app/helpers/website/getProductStock";
-import { MAX_LINE_QTY } from "@/app/lib/global/cartStore";
 import type { ProductPage, ProductVariant } from "@/app/lib/global/catalogTypes";
+import { MAX_LINE_QUANTITY } from "@/app/lib/global/shopperCart/cartLines";
 
 type StockState = { rows: ProductStockRow[]; loading: boolean; failed: boolean };
 export type ProductOptionChoice = { name: string; values: string[] };
@@ -44,7 +44,7 @@ export function useProductPurchase(product: ProductPage, scenario: string) {
   const everythingSoldOut = variants.length > 0
     && variants.every((item) => selectedStock(stock.rows, item.id)?.purchasable === false);
   const quantityLimit = availability?.purchasable
-    ? Math.min(MAX_LINE_QTY, availability.available)
+    ? Math.min(MAX_LINE_QUANTITY, availability.available)
     : 0;
 
   useEffect(() => {
@@ -66,7 +66,7 @@ export function useProductPurchase(product: ProductPage, scenario: string) {
     const nextStock = selectedStock(stock.rows, nextVariant?.id);
     const nextAvailability = nextStock?.purchasable ? nextStock.available : 0;
     setSelected(nextSelection);
-    setQuantity((currentQuantity) => Math.min(currentQuantity, Math.max(1, Math.min(MAX_LINE_QTY, nextAvailability))));
+    setQuantity((currentQuantity) => Math.min(currentQuantity, Math.max(1, Math.min(MAX_LINE_QUANTITY, nextAvailability))));
   }
 
   function changeQuantity(nextQuantity: number) {
@@ -85,7 +85,7 @@ export function useProductPurchase(product: ProductPage, scenario: string) {
     everythingSoldOut,
     loading: stock.loading,
     failed: stock.failed,
-    maxLineQty: MAX_LINE_QTY,
+    maxLineQty: MAX_LINE_QUANTITY,
     optionChoices,
     quantity,
     quantityLimit,

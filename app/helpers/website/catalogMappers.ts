@@ -32,8 +32,8 @@ import type {
 /*
   How the catalogue API's shapes map onto catalogTypes.ts. Ids are integers in
   Laravel and strings here. An image sends one URL per size; the frontend
-  takes one: 400px on product cards, 800px on product pages and 512px for
-  store logos.
+  takes one: 400px on product cards and in the cart, 800px on product pages
+  and 512px for store logos.
 */
 
 const CARD_IMAGE_SIZE = "400";
@@ -71,7 +71,12 @@ function pickUrl(urls: Record<string, string>, size: string): string {
   return urls[size] ?? Object.values(urls)[0] ?? "";
 }
 
-function mapTheme(theme: ApiTheme): StoreTheme {
+/** The size for a small picture of a product; empty when the image has no URL. */
+export function cardImageUrl(urls: Record<string, string>): string {
+  return pickUrl(urls, CARD_IMAGE_SIZE);
+}
+
+export function mapTheme(theme: ApiTheme): StoreTheme {
   const handle = theme.bag?.handle;
   return {
     primary_color: theme.primary_color ?? NEUTRAL_THEME.primary_color,
@@ -105,7 +110,7 @@ function mapCategory(category: NonNullable<ApiProductPage["category"]>): Categor
 function mapCardImage(image: ApiCardImage, productId: number, productName: string): ImageResource {
   return {
     id: `${productId}-image`,
-    url: pickUrl(image.urls, CARD_IMAGE_SIZE),
+    url: cardImageUrl(image.urls),
     alt_text: image.alt_text ?? productName,
     width: image.width,
     height: image.height,

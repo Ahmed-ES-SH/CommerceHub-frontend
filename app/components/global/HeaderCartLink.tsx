@@ -5,8 +5,8 @@ import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { formatNumber } from "@/app/helpers/global/formatNumber";
 import { formatPlural } from "@/app/helpers/global/formatPlural";
 import { useLocale } from "@/app/hooks/global/useLocale";
+import { useShopperCart } from "@/app/hooks/global/useShopperCart";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
-import { useCart } from "@/app/hooks/global/useCart";
 import { cn } from "@/app/lib/global/utils";
 import { routes } from "@/app/lib/global/routes";
 
@@ -15,7 +15,7 @@ export default function HeaderCartLink() {
   const locale = useLocale();
   const header = useTranslation("common.header");
   const items = useTranslation("common.cart.items");
-  const { count, lastAdd } = useCart();
+  const { count, lastAdd } = useShopperCart();
   const bumpKey = lastAdd?.seq ?? 0;
   const label =
     count > 0

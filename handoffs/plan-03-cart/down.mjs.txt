@@ -1,0 +1,85 @@
+// Minimal WebDriver BiDi client for headless Firefox (Node's built-in WebSocket).
+// Usage: node bidi.mjs <base-url> <locale>
+const [base = "http://localhost:3000", locale = "en"] = process.argv.slice(2);
+const ws = new WebSocket("ws://127.0.0.1:9222/session");
+let nextId = 1;
+const pending = new Map();
+const events = [];
+ws.onmessage = (msg) => {
+  const data = JSON.parse(msg.data);
+  if (data.id && pending.has(data.id)) {
+    const { resolve, reject } = pending.get(data.id);
+    pending.delete(data.id);
+    data.type === "error" ? reject(new Error(`${data.error}: ${data.message}`)) : resolve(data.result);
+  } else if (data.type === "event") events.push(data);
+};
+await new Promise((resolve, reject) => { ws.onopen = resolve; ws.onerror = reject; });
+const send = (method, params = {}) => new Promise((resolve, reject) => {
+  const id = nextId++;
+  pending.set(id, { resolve, reject });
+  ws.send(JSON.stringify({ id, method, params }));
+});
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+await send("session.new", { capabilities: {} });
+await send("session.subscribe", { events: ["log.entryAdded"] });
+const { contexts } = await send("browsingContext.getTree", {});
+const context = contexts[0].context;
+const go = (path) => send("browsingContext.navigate", { context, url: base + path, wait: "complete" });
+const run = async (expression) => {
+  const r = await send("script.evaluate", { expression, target: { context }, awaitPromise: true });
+  if (r.type === "exception") throw new Error(r.exceptionDetails.text);
+  return r.result.value;
+};
+const waitFor = async (expression, timeoutMs = 10000) => {
+  const end = Date.now() + timeoutMs;
+  while (Date.now() < end) {
+    if (await run(`Boolean(${expression})`)) return true;
+    await sleep(250);
+  }
+  return false;
+};
+const typeText = async (text) => {
+  const actions = [];
+  for (const ch of text) actions.push({ type: "keyDown", value: ch }, { type: "keyUp", value: ch });
+  await send("input.performActions", { context, actions: [{ type: "key", id: "kb", actions }] });
+};
+const clickSelector = async (js) => {
+  await run(`(${js}).scrollIntoView({ block: "center" })`);
+  await sleep(300);
+  const ref = await send("script.evaluate", { expression: js, target: { context }, awaitPromise: false, resultOwnership: "root" });
+  await send("input.performActions", {
+    context,
+    actions: [{ type: "pointer", id: "mouse", actions: [
+      { type: "pointerMove", x: 0, y: 0, origin: { type: "element", element: { sharedId: ref.result.sharedId } } },
+      { type: "pointerDown", button: 0 }, { type: "pointerUp", button: 0 },
+    ] }],
+  });
+};
+const results = [];
+const check = (name, ok, detail = "") => results.push(`${ok ? "PASS" : "FAIL"}  ${name}${detail ? `  (${detail})` : ""}`);
+const resources = (part) => `performance.getEntriesByType("resource").some((e) => e.name.includes(${JSON.stringify(part)}))`;
+const bodyHas = (text) => `document.body.innerText.includes(${JSON.stringify(text)})`;
+const texts = locale === "ar"
+  ? { notConnected: "لم تُربط السلة بعد." }
+  : { notConnected: "The cart isn't connected yet.", inStock: "In stock", failed: "We couldn't check the stock." };
+
+try {
+// API stopped after the pages were cached: the client calls must fail visibly.
+await go(`/${locale}`);
+await run(`document.querySelector('input[type="search"]').focus()`);
+await typeText("kettle");
+check("down: home search shows its failure message",
+  await waitFor(bodyHas("We couldn’t reach the stores."), 10000));
+await go(`/${locale}/s/copper-kettle/products/speckled-stoneware-mug`);
+check("down: product page still served from cache", await waitFor(bodyHas("Speckled stoneware mug"), 8000));
+check("down: stock line says the check failed", await waitFor(bodyHas("We couldn't check the stock."), 10000));
+check("down: add button disabled when stock is unknown", !(await run(`Boolean(${"[...document.querySelectorAll('button')].find((b) => /Add to bag/.test(b.innerText) && !b.disabled)"})`)));
+} catch (error) {
+  results.push(`ERROR ${error.message}`);
+} finally {
+  console.log(`--- ${locale} ---\n${results.join("\n")}`);
+  await send("session.end", {});
+}
+ws.close();
+process.exit(0);

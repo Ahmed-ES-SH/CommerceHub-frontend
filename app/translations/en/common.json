@@ -77,6 +77,11 @@
   "toast": {
     "viewCart": "View cart",
     "added": "Added {product} to your {store} bag",
+    "limited": "Your {store} bag has {quantity} of {product}, the most you can buy right now.",
+    "soldOut": "{product} is sold out.",
+    "storeClosed": "{store} is unavailable right now, so you can't add {product}.",
+    "cartFull": "Your cart is full: it holds 50 different items. Remove one to add {product}.",
+    "failed": "We couldn't add {product}. Try again.",
     "checkoutOne": "Checking out {store} only. Your other bags stay in your cart."
   },
   "price": {
@@ -88,8 +93,7 @@
     "addLabel": "Add {product} to your {store} bag",
     "chooseOptions": "Choose options",
     "chooseOptionsLabel": "Choose options for {product} from {store}",
-    "soldOut": "Sold out",
-    "cartNotConnected": "The cart isn't connected yet."
+    "soldOut": "Sold out"
   },
   "cart": {
     "items": {
@@ -101,7 +105,8 @@
     "subtotal": "{amount} excl. tax",
     "empty": "Your cart is empty. Add something and that store packs a bag for it here.",
     "bagSummary": "{store}, {items}",
-    "bagsLabel": "Your cart, one bag per store"
+    "bagsLabel": "Your cart, one bag per store",
+    "storeUnavailable": "This store is unavailable right now."
   },
   "store": {
     "products": {

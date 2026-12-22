@@ -32,7 +32,14 @@ export default function ProductStickyBar({ locale, buyBox, belowViewport }: Prop
           <p className="truncate text-sm text-dusk-ink"><bdi>{buyBox.variant.title}</bdi></p>
         )}
       </div>
-      <PillButton variant="accent" disabled={!buyBox.canAdd} onClick={buyBox.add} className="shrink-0">
+      <PillButton
+        variant="accent"
+        disabled={!buyBox.canAdd}
+        aria-disabled={buyBox.adding}
+        aria-busy={buyBox.adding}
+        onClick={buyBox.addToBag}
+        className="shrink-0"
+      >
         {t.addToBag}
       </PillButton>
     </div>

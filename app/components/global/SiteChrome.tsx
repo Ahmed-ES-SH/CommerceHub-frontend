@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import CartProvider from "@/app/components/global/CartProvider";
 import HomeHasFeaturedProvider from "@/app/components/global/HomeHasFeaturedProvider";
 import SiteFooter from "@/app/components/global/SiteFooter";
 import SiteHeader from "@/app/components/global/SiteHeader";
@@ -20,7 +19,7 @@ type SiteChromeProps = {
   The platform frame of every page outside the seller and admin dashboards:
   the public website, the auth pages, the shopper's dashboard, Create store
   and page not found. It is the only place that renders the site's header and
-  footer, with the guest cart and the toast they need.
+  footer, with the toast they need.
 */
 export default async function SiteChrome({ locale, messages, children }: SiteChromeProps) {
   const { featured, stores } = await getHomeData();
@@ -28,15 +27,13 @@ export default async function SiteChrome({ locale, messages, children }: SiteChr
 
   return (
     <TranslationsProvider messages={messages}>
-      <CartProvider>
-        <ToastProvider>
-          <HomeHasFeaturedProvider hasFeatured={hasFeatured}>
-            <SiteHeader locale={locale} />
-            {children}
-          </HomeHasFeaturedProvider>
-          <SiteFooter locale={locale} stores={stores} hasFeatured={hasFeatured} />
-        </ToastProvider>
-      </CartProvider>
+      <ToastProvider>
+        <HomeHasFeaturedProvider hasFeatured={hasFeatured}>
+          <SiteHeader locale={locale} />
+          {children}
+        </HomeHasFeaturedProvider>
+        <SiteFooter locale={locale} stores={stores} hasFeatured={hasFeatured} />
+      </ToastProvider>
     </TranslationsProvider>
   );
 }

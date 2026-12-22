@@ -45,12 +45,7 @@
   "goToCart": "Go to cart",
   "buyAgain": "Buy again",
   "buyAgainLabel": "Buy again: order {number}",
-  "buyAgainToast": {
-    "allAdded": "Added to your {store} bag.",
-    "someAdded": "Added what's still available to your {store} bag. Some items are no longer sold or are out of stock.",
-    "alreadyInBag": "Those items are already in your {store} bag.",
-    "noneAvailable": "Those items aren't available right now."
-  },
+  "buyAgainNotConnected": "Buy again isn't connected yet.",
   "andMore": {
     "one": "and {count} more",
     "other": "and {count} more"

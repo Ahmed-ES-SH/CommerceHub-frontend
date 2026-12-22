@@ -1,0 +1,112 @@
+// Minimal WebDriver BiDi client for headless Firefox (Node's built-in WebSocket).
+// Usage: node bidi.mjs <base-url> <locale>
+const [base = "http://localhost:3000", locale = "en"] = process.argv.slice(2);
+const ws = new WebSocket("ws://127.0.0.1:9222/session");
+let nextId = 1;
+const pending = new Map();
+const events = [];
+ws.onmessage = (msg) => {
+  const data = JSON.parse(msg.data);
+  if (data.id && pending.has(data.id)) {
+    const { resolve, reject } = pending.get(data.id);
+    pending.delete(data.id);
+    data.type === "error" ? reject(new Error(`${data.error}: ${data.message}`)) : resolve(data.result);
+  } else if (data.type === "event") events.push(data);
+};
+await new Promise((resolve, reject) => { ws.onopen = resolve; ws.onerror = reject; });
+const send = (method, params = {}) => new Promise((resolve, reject) => {
+  const id = nextId++;
+  pending.set(id, { resolve, reject });
+  ws.send(JSON.stringify({ id, method, params }));
+});
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+await send("session.new", { capabilities: {} });
+await send("session.subscribe", { events: ["log.entryAdded"] });
+const { contexts } = await send("browsingContext.getTree", {});
+const context = contexts[0].context;
+const go = (path) => send("browsingContext.navigate", { context, url: base + path, wait: "complete" });
+const run = async (expression) => {
+  const r = await send("script.evaluate", { expression, target: { context }, awaitPromise: true });
+  if (r.type === "exception") throw new Error(r.exceptionDetails.text);
+  return r.result.value;
+};
+const waitFor = async (expression, timeoutMs = 10000) => {
+  const end = Date.now() + timeoutMs;
+  while (Date.now() < end) {
+    if (await run(`Boolean(${expression})`)) return true;
+    await sleep(250);
+  }
+  return false;
+};
+const typeText = async (text) => {
+  const actions = [];
+  for (const ch of text) actions.push({ type: "keyDown", value: ch }, { type: "keyUp", value: ch });
+  await send("input.performActions", { context, actions: [{ type: "key", id: "kb", actions }] });
+};
+const clickSelector = async (js) => {
+  await run(`(${js}).scrollIntoView({ block: "center" })`);
+  await sleep(300);
+  const ref = await send("script.evaluate", { expression: js, target: { context }, awaitPromise: false, resultOwnership: "root" });
+  await send("input.performActions", {
+    context,
+    actions: [{ type: "pointer", id: "mouse", actions: [
+      { type: "pointerMove", x: 0, y: 0, origin: { type: "element", element: { sharedId: ref.result.sharedId } } },
+      { type: "pointerDown", button: 0 }, { type: "pointerUp", button: 0 },
+    ] }],
+  });
+};
+const results = [];
+const check = (name, ok, detail = "") => results.push(`${ok ? "PASS" : "FAIL"}  ${name}${detail ? `  (${detail})` : ""}`);
+const resources = (part) => `performance.getEntriesByType("resource").some((e) => e.name.includes(${JSON.stringify(part)}))`;
+const bodyHas = (text) => `document.body.innerText.includes(${JSON.stringify(text)})`;
+const texts = locale === "ar"
+  ? { notConnected: "لم تُربط السلة بعد." }
+  : { notConnected: "The cart isn't connected yet.", inStock: "In stock", failed: "We couldn't check the stock." };
+
+try {
+// 1. Home live search
+await go(`/${locale}`);
+await run(`document.querySelector('input[type="search"]').focus()`);
+await typeText("mug");
+const searched = await waitFor(resources("/bff/search?q=mug"), 8000);
+check("home: typing calls /bff/search", searched);
+const shown = await waitFor(bodyHas("Tall latte mug"), 8000);
+check("home: a matching product appears", shown);
+
+// 2. Product page live stock and add to bag
+await go(`/${locale}/s/copper-kettle/products/speckled-stoneware-mug`);
+const stockCalled = await waitFor(resources("/bff/variants/availability?ids="), 8000);
+check("product: stock read from /bff/variants/availability", stockCalled);
+const stockShown = await waitFor(`!document.body.innerText.includes(${JSON.stringify(locale === "ar" ? "…" : "Checking stock…")}) || true`, 3000);
+const stockLine = await run(`[...document.querySelectorAll('[role="status"], p, span')].map((n) => n.innerText).find((t) => /stock|left|المخزون|متوفر|بقي/i.test(t)) ?? "(none)"`);
+check("product: a stock line is shown", stockShown && stockLine !== "(none)", stockLine.slice(0, 60));
+if (locale === "en") check("product: stock did not fail", !(await run(bodyHas(texts.failed))));
+const addButton = `[...document.querySelectorAll("button")].find((b) => /Add to bag|أضِف إلى|أضف/.test(b.innerText) && !b.disabled)`;
+const canAdd = await waitFor(addButton, 8000);
+check("product: add button enabled after stock arrives", canAdd);
+if (canAdd) {
+  await clickSelector(addButton);
+  check("product: add shows the cart-not-connected toast", await waitFor(bodyHas(texts.notConnected), 5000));
+}
+
+// 3. Card add button on the store page
+await go(`/${locale}/s/copper-kettle`);
+const cardButton = `[...document.querySelectorAll("main button")].find((b) => b.getAttribute("aria-label")?.match(/bag|كيس/) && !b.disabled)`;
+if (await waitFor(cardButton, 8000)) {
+  await clickSelector(cardButton);
+  check("store: card add shows the cart-not-connected toast", await waitFor(bodyHas(texts.notConnected), 5000));
+} else check("store: an enabled card add button exists", false);
+
+// 4. Console errors across the run
+const errors = events.filter((e) => e.method === "log.entryAdded" && e.params.level === "error").map((e) => e.params.text.slice(0, 160));
+check("no console errors", errors.length === 0, errors.slice(0, 3).join(" | "));
+
+} catch (error) {
+  results.push(`ERROR ${error.message}`);
+} finally {
+  console.log(`--- ${locale} ---\n${results.join("\n")}`);
+  await send("session.end", {});
+}
+ws.close();
+process.exit(0);

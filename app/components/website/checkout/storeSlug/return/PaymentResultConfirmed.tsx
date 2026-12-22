@@ -10,7 +10,7 @@ import PaymentResultOtherBags from "@/app/components/website/checkout/storeSlug/
 import PaymentResultTotals from "@/app/components/website/checkout/storeSlug/return/PaymentResultTotals";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import type { PaymentOrderDetails } from "@/app/helpers/website/getPaymentResult";
-import type { ResolvedCartStore } from "@/app/helpers/website/resolveCart";
+import type { CartStore } from "@/app/lib/global/cartTypes";
 import type { Locale } from "@/app/lib/global/locales";
 import { routes } from "@/app/lib/global/routes";
 import { cn } from "@/app/lib/global/utils";
@@ -18,7 +18,7 @@ import { cn } from "@/app/lib/global/utils";
 type Props = {
   locale: Locale;
   details: PaymentOrderDetails;
-  otherBags: ResolvedCartStore[];
+  otherBags: CartStore[];
   headingRef: RefObject<HTMLHeadingElement | null>;
 };
 

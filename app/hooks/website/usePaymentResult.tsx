@@ -3,14 +3,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { mockCancelPaymentOrder } from "@/app/helpers/website/mockCancelPaymentOrder";
-import { resolveCart } from "@/app/helpers/website/resolveCart";
-import { sampleBagsWithout } from "@/app/helpers/website/cartScenarios";
-import { useCart } from "@/app/hooks/global/useCart";
+import { sampleBagsWithout } from "@/app/helpers/website/sampleBags";
 import { useMockScenario } from "@/app/hooks/global/useMockScenario";
-import { replaceCart } from "@/app/lib/global/cartStore";
 import type { PaymentOutcome } from "@/app/helpers/website/paymentOutcome";
 import type { PaymentOrderDetails } from "@/app/helpers/website/getPaymentResult";
-import type { CartState } from "@/app/lib/global/cartStore";
 import type { Locale } from "@/app/lib/global/locales";
 import { routes } from "@/app/lib/global/routes";
 
@@ -54,30 +50,20 @@ function viewOf(
 
 export function usePaymentResult(locale: Locale, outcome: PaymentOutcome, details: PaymentOrderDetails) {
   const router = useRouter();
-  const cart = useCart();
   const scenario = useMockScenario();
   const [attempts, setAttempts] = useState(0);
   /* What the shopper's own action decided, until then the scenario decides. */
   const [shopperDecision, setShopperDecision] = useState<ShopperDecision>(null);
   const [cancelling, setCancelling] = useState(false);
   const [cancelError, setCancelError] = useState<CancelError | null>(null);
-  const basketSeeded = useRef(false);
   const previousView = useRef<PaymentOutcome | null>(null);
   const headingRef = useRef<HTMLHeadingElement | null>(null);
 
-  const cartState = useMemo(
-    () =>
-      Object.fromEntries(
-        cart.stores.map(({ storeSlug, lines }) => [storeSlug, lines]),
-      ) as CartState,
-    [cart.stores],
-  );
+  // The page is still sample data, so "still in your cart" shows the sample
+  // bags of the other shops and never touches the shopper's cart.
   const otherBags = useMemo(
-    () =>
-      resolveCart(cartState, "normal", locale).stores.filter(
-        (group) => group.storeSlug !== details.order.store.slug,
-      ),
-    [cartState, details.order.store.slug, locale],
+    () => sampleBagsWithout(details.order.store.slug),
+    [details.order.store.slug],
   );
 
   // The server's answer leads. The page's own limit turns it into "taking
@@ -104,15 +90,6 @@ export function usePaymentResult(locale: Locale, outcome: PaymentOutcome, detail
     }
     previousView.current = view;
   }, [view]);
-
-  // The review state brings the bags of the other shops, so the confirmed
-  // page has something to show. Only the mock does this.
-  useEffect(() => {
-    if (scenario !== "confirmed") return;
-    if (!cart.hydrated || cart.count > 0 || basketSeeded.current) return;
-    basketSeeded.current = true;
-    replaceCart(sampleBagsWithout(details.order.store.slug));
-  }, [cart.count, cart.hydrated, details.order.store.slug, scenario]);
 
   const cancelOrder = useCallback(async () => {
     setCancelling(true);

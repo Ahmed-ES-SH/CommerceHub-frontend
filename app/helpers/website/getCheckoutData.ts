@@ -1,17 +1,16 @@
 import { formatMoney } from "@/app/helpers/global/formatMoney";
-import type { ResolvedCart, ResolvedCartLine } from "@/app/helpers/website/resolveCart";
+import { unitsInBag } from "@/app/helpers/global/unitsInBag";
 import { calculateOrderTotals, type OrderTotalsCents } from "@/app/helpers/website/orderTotals";
 import type { AppliedCoupon } from "@/app/helpers/website/mockApplyCoupon";
+import type { CartItem, CartStore } from "@/app/lib/global/cartTypes";
 import type { StoreCard } from "@/app/lib/global/catalogTypes";
 import type { Locale } from "@/app/lib/global/locales";
 import { FREE_SHIPPING_MIN_CENTS } from "@/app/lib/global/shipping";
 
 export type CheckoutRequest = {
-  storeSlug: string;
   store: StoreCard;
-  /** The bag of the shopper, already joined with the catalogue. */
-  resolved: ResolvedCart;
-  scenario: string;
+  /** This store's bag: the shopper's, or a review state's. Undefined while there is none to show. */
+  bag: CartStore | undefined;
   locale: Locale;
   /** The coupon the shopper applied, when there is one. */
   coupon: AppliedCoupon | null;
@@ -37,47 +36,55 @@ export type CheckoutTotals = {
   couponNote: CouponShippingNote | null;
 };
 
-export type CheckoutData = {
-  store: StoreCard;
-  lines: ResolvedCartLine[];
-  itemCount: number;
-  /** The subtotal in cents, before any discount. */
-  subtotalCents: number;
-  totals: CheckoutTotals;
-  /** The line whose stock ran out, when one did. */
-  stockShortfall: { productName: string; available: number } | null;
-  /** A sold out line is in the bag, so the bag cannot be paid for. */
-  hasUnavailableItem: boolean;
-  cartCombined: { productName: string; quantity: number }[];
-  unavailable: boolean;
+export type CheckoutLine = Pick<
+  CartItem,
+  "variantId" | "productName" | "variantTitle" | "image" | "icon"
+> & {
+  /** The units the subtotal counts, or the wanted ones of a sold out line. */
+  quantity: number;
+  unitPrice: string;
+  /** Null for a sold out line: the subtotal doesn't count it. */
+  lineTotal: string | null;
 };
 
-// SWAP POINT: replace this sample cart/catalog join with GET /checkout/{storeSlug}.
-export function getCheckoutData(request: CheckoutRequest): CheckoutData {
-  const group = request.resolved.stores.find((store) => store.storeSlug === request.storeSlug);
-  const subtotalCents = group?.totals.subtotal_cents ?? 0;
-  const totals = calculateOrderTotals(subtotalCents, discountFor(subtotalCents, request.coupon));
-  const adjustedLine = group?.lines.find((line) => line.adjustment?.type === "quantity_reduced");
+export type CheckoutData = {
+  store: StoreCard;
+  lines: CheckoutLine[];
+  itemCount: number;
+  totals: CheckoutTotals;
+};
+
+/*
+  SWAP POINT: the subtotal is Laravel's, but shipping, tax and total are only
+  an estimate made here. Plan 04 replaces them with the totals of
+  GET /checkout/{storeSlug}/quote.
+*/
+export function getCheckoutData({ store, bag, locale, coupon }: CheckoutRequest): CheckoutData {
+  const lines = (bag?.items ?? []).map((item) => toLine(item, locale));
+  const subtotalCents = bag?.subtotalCents ?? 0;
+  const totals = calculateOrderTotals(subtotalCents, discountFor(subtotalCents, coupon));
 
   return {
-    store: request.store,
-    lines: group?.lines ?? [],
-    itemCount: group?.itemCount ?? 0,
-    subtotalCents,
-    totals: formatTotals({
-      totals,
-      locale: request.locale,
-      subtotalCents,
-      hasCoupon: request.coupon !== null,
-    }),
-    stockShortfall: adjustedLine
-      ? { productName: adjustedLine.productName, available: adjustedLine.adjustment?.to ?? 0 }
-      : null,
-    hasUnavailableItem: group?.hasUnavailableItem ?? false,
-    cartCombined: request.resolved.adjustments
-      .filter((adjustment) => adjustment.type === "quantity_reduced")
-      .map((adjustment) => ({ productName: adjustment.productName, quantity: adjustment.to })),
-    unavailable: group?.canSell === false,
+    store,
+    lines,
+    itemCount: unitsInBag(lines),
+    totals: formatTotals({ totals, locale, subtotalCents, hasCoupon: coupon !== null }),
+  };
+}
+
+/** Laravel's subtotal counts only the units in stock, so the line does too and the lines add up to it. */
+function toLine(item: CartItem, locale: Locale): CheckoutLine {
+  const isSoldOut = item.available <= 0;
+  const quantity = isSoldOut ? item.quantity : Math.min(item.quantity, item.available);
+  return {
+    variantId: item.variantId,
+    productName: item.productName,
+    variantTitle: item.variantTitle,
+    image: item.image,
+    icon: item.icon,
+    quantity,
+    unitPrice: formatMoney(item.unitPriceCents, locale),
+    lineTotal: isSoldOut ? null : formatMoney(item.unitPriceCents * quantity, locale),
   };
 }
 

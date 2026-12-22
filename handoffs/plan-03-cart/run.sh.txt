@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Starts a fresh headless Firefox, runs bidi.mjs for one locale, stops Firefox.
+dir="$(cd "$(dirname "$0")" && pwd)"
+rm -rf "$dir/profile"; mkdir -p "$dir/profile"
+firefox --headless --no-remote --profile "$dir/profile" --remote-debugging-port=9222 \
+  --remote-allow-hosts=127.0.0.1,localhost --remote-allow-origins=null > "$dir/firefox.log" 2>&1 &
+ff=$!
+for _ in $(seq 1 30); do grep -q 'WebDriver BiDi listening' "$dir/firefox.log" && break; sleep 1; done
+timeout 150 node "$dir/${3:-bidi}.mjs" "$1" "$2"
+kill "$ff" 2>/dev/null; wait "$ff" 2>/dev/null

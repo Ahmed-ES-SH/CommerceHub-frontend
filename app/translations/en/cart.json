@@ -4,6 +4,12 @@
   "title": "Your cart",
   "lede": "Each store packs its own bag. Check out one bag at a time.",
   "loading": "Loading your cart…",
+  "failed": {
+    "title": "Your cart didn't load",
+    "body": "Check your connection and try again.",
+    "tryAgain": "Try again",
+    "retrying": "Trying again…"
+  },
   "items": {
     "one": "{count} item",
     "other": "{count} items"
@@ -22,16 +28,31 @@
   "soldOut": "Sold out",
   "notIncluded": "Not included in the subtotal.",
   "quantityChanged": "Only {to} left, so we changed the quantity from {from} to {to}.",
+  "onlyLeft": "Only {available} left.",
+  "quantityLimit": "You can buy up to 10 of one item.",
+  "unnamedItem": "An item",
+  "noLongerSold": "{product} is no longer sold, so we removed it from your cart.",
   "storeUnavailable": "{store} is unavailable right now. Its items stay in your cart, but you can't check out.",
   "cannotCheckoutStore": "This store is unavailable, so you can't check out this bag.",
   "cannotCheckoutSoldOut": "Remove the sold out item to check out this bag.",
   "freeShippingProgress": "Progress toward free shipping",
   "freeShippingRemaining": "{amount} more for free shipping",
-  "adjustmentsTitle": "We combined your two carts",
-  "adjustmentsText": "Some items changed:",
-  "adjustmentQuantity": "{product}: quantity is now {to}, because only {to} are left.",
-  "adjustmentRemoved": "{product}: removed, because it is sold out.",
-  "gotIt": "Got it",
+  "merge": {
+    "title": "We combined your two carts",
+    "text": "Some items changed:",
+    "fewerLeft": "{product}: only {to} left, so the quantity is now {to}.",
+    "mostPerItem": "{product}: quantity is now {to}, the most you can buy of one item.",
+    "soldOut": "{product}: removed, because it is sold out or no longer sold.",
+    "storeUnavailable": "{product}: removed, because its store is unavailable right now.",
+    "gotIt": "Got it"
+  },
+  "changes": {
+    "limited": "Only {quantity} of {product} left, so we changed the quantity to {quantity}.",
+    "notSold": "{product} is no longer sold.",
+    "soldOut": "{product} is sold out.",
+    "storeClosed": "{store} is unavailable right now, so you can't change {product}.",
+    "failed": "We couldn't save your change to {product}. Try again."
+  },
   "emptyTitle": "Your cart is empty",
   "emptyText": "Add something and that store packs a bag for it here.",
   "browseStores": "Browse stores",

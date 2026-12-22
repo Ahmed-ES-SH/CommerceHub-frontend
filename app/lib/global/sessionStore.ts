@@ -2,8 +2,8 @@ import * as z from "zod/mini";
 import { meSchema, type Me } from "@/app/lib/global/me";
 
 /*
-  Who is signed in, for the interface (built like cartStore.ts, read through
-  useSession()). The first component that needs it asks /bff/me once, and
+  Who is signed in, for the interface: an external store, read through
+  useSession(). The first component that needs it asks /bff/me once, and
   every other one shares the answer. Nothing here is access control: the
   server checks every page itself (app/helpers/global/currentUser.ts).
 */

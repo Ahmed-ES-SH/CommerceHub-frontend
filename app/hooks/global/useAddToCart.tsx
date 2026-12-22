@@ -1,29 +1,45 @@
 "use client";
 
-import { useCallback } from "react";
+import { useState } from "react";
 import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { isolate } from "@/app/helpers/global/isolate";
-import { useTranslation } from "@/app/hooks/global/useTranslations";
-import { useCart } from "@/app/hooks/global/useCart";
 import { useToast } from "@/app/hooks/global/useToast";
-import type { ProductCard } from "@/app/lib/global/catalogTypes";
+import { useTranslation } from "@/app/hooks/global/useTranslations";
+import { addToCart } from "@/app/lib/global/shopperCart/shopperCartStore";
+
+type ItemToAdd = {
+  variantId: string;
+  quantity: number;
+  productName: string;
+  storeName: string;
+};
 
 /**
- * Adds a product to its store's bag and says so in the toast
- * ("Added Ramen bowl to your Copper Kettle bag"). Uses the card's default
- * variant unless another variant id is given.
+ * Adds an item to its store's bag and says in the toast what happened
+ * ("Added Ramen bowl to your Copper Kettle bag"). While `adding`, another
+ * call does nothing: an add without an answer yet is never sent twice. Give
+ * the button aria-disabled then, because `disabled` would take its focus away.
  */
 export function useAddToCart() {
-  const { add } = useCart();
+  const [adding, setAdding] = useState(false);
   const { showToast } = useToast();
-  const added = useTranslation("common.toast.added");
+  const t = useTranslation("common.toast");
 
-  return useCallback(
-    (product: ProductCard, variantId = product.default_variant_id, qty = 1) => {
-      if (!variantId) return;
-      add(product.store.slug, product.slug, variantId, qty);
-      showToast(formatMessage(added, { product: isolate(product.name), store: isolate(product.store.name) }));
-    },
-    [add, showToast, added],
-  );
+  async function add({ variantId, quantity, productName, storeName }: ItemToAdd) {
+    if (adding) return;
+    setAdding(true);
+    const outcome = await addToCart(variantId, quantity);
+    setAdding(false);
+
+    const message = formatMessage(t[outcome.kind], {
+      product: isolate(productName),
+      store: isolate(storeName),
+      ...outcome,
+    });
+    const isInCart = outcome.kind === "added" || outcome.kind === "limited";
+    // Without a second argument the toast links to the cart.
+    showToast(message, isInCart ? undefined : null);
+  }
+
+  return { adding, add };
 }

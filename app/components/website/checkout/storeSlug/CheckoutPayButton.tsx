@@ -17,16 +17,21 @@ function paymentLabel(phase: CheckoutPhase, locked: boolean, t: PaymentTexts): s
   return phase === "idle" ? t.continuePayment : t.tryAgain;
 }
 
-/** The way to pay, in the summary and in the phone's bar. */
+/**
+ * The way to pay, in the summary and in the phone's bar. Paying is off until
+ * plan 04 connects it, so the button is always disabled and points to the text
+ * that says so.
+ */
 export default function CheckoutPayButton({
   phase,
   locked,
-  canSubmit,
+  noteId,
   className,
 }: {
   phase: CheckoutPhase;
   locked: boolean;
-  canSubmit: boolean;
+  /** The id of the visible text that says why the button is off. */
+  noteId: string;
   className?: string;
 }) {
   const t = useTranslation("checkout");
@@ -37,7 +42,8 @@ export default function CheckoutPayButton({
       type="submit"
       form="checkout-address-form"
       variant="accent"
-      disabled={!canSubmit || locked}
+      disabled
+      aria-describedby={noteId}
       className={className}
     >
       {locked ? (

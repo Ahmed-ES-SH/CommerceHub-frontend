@@ -1,7 +1,8 @@
 import PillButton from "@/app/components/global/PillButton";
 import PillLink from "@/app/components/global/PillLink";
+import { hasSoldOutItem } from "@/app/helpers/website/hasSoldOutItem";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
-import type { ResolvedCartStore } from "@/app/helpers/website/resolveCart";
+import type { CartStore } from "@/app/lib/global/cartTypes";
 import type { Locale } from "@/app/lib/global/locales";
 import { routes } from "@/app/lib/global/routes";
 
@@ -11,13 +12,13 @@ export default function CartCheckoutAction({
   signedOut,
   primary,
 }: {
-  group: ResolvedCartStore;
+  group: CartStore;
   locale: Locale;
   signedOut: boolean;
   primary: boolean;
 }) {
   const t = useTranslation("cart");
-  const checkoutDisabled = !group.canSell || group.hasUnavailableItem;
+  const checkoutDisabled = !group.canSell || hasSoldOutItem(group);
   return (
     <div className="flex flex-col items-center gap-2 lg:order-3">
       {checkoutDisabled ? (
@@ -26,7 +27,7 @@ export default function CartCheckoutAction({
         </PillButton>
       ) : (
         <PillLink
-          href={routes.checkout(locale, group.storeSlug)}
+          href={routes.checkout(locale, group.store.slug)}
           variant={primary ? "accent" : "line"}
           className="w-full"
         >

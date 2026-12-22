@@ -9,15 +9,15 @@ import { clientIp } from "@/app/helpers/global/clientIp";
 import { callLaravel } from "@/app/lib/global/laravelApi";
 import { toVariantAvailability } from "@/app/helpers/website/catalogMappers";
 import { apiAvailabilityAnswerSchema } from "@/app/lib/website/catalogSchemas";
+import { VARIANT_ID_PATTERN } from "@/app/lib/website/variantId";
 
 const MAX_IDS = 50;
-const ID_PATTERN = /^[1-9]\d{0,17}$/;
 
 function readIds(raw: string | null): string[] | null {
   if (!raw) return null;
   const ids = [...new Set(raw.split(","))];
   if (ids.length > MAX_IDS) return null;
-  return ids.every((id) => ID_PATTERN.test(id)) ? ids : null;
+  return ids.every((id) => VARIANT_ID_PATTERN.test(id)) ? ids : null;
 }
 
 /** GET /bff/variants/availability?ids=1,2,3: live stock, never cached. */

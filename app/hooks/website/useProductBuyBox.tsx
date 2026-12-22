@@ -3,8 +3,8 @@
 import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { isolate } from "@/app/helpers/global/isolate";
 import { UNKNOWN_AVAILABILITY } from "@/app/helpers/website/catalogMappers";
+import { useAddToCart } from "@/app/hooks/global/useAddToCart";
 import { useMockScenario } from "@/app/hooks/global/useMockScenario";
-import { useToast } from "@/app/hooks/global/useToast";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import { useProductPurchase } from "@/app/hooks/website/useProductPurchase";
 import type { ProductPage } from "@/app/lib/global/catalogTypes";
@@ -23,8 +23,7 @@ function stockStatus(loading: boolean, failed: boolean, soldOut: boolean, availa
 export function useProductBuyBox(product: ProductPage) {
   const t = useTranslation("product");
   const joiner = useTranslation("common.listJoiner");
-  const cartNotConnected = useTranslation("common.product.cartNotConnected");
-  const { showToast } = useToast();
+  const { adding, add } = useAddToCart();
   // The state switch in the address is read in the browser, so the panel
   // stays in the static HTML and is not rendered twice.
   const scenario = useMockScenario();
@@ -48,11 +47,19 @@ export function useProductBuyBox(product: ProductPage) {
     && purchase.quantity <= availability && !purchase.loading && !purchase.failed;
   const limitReached = purchase.quantity === purchase.quantityLimit && purchase.quantityLimit === purchase.maxLineQty;
 
-  function add() {
-    showToast(cartNotConnected, null);
+  function addToBag() {
+    if (!purchase.variant) return;
+    void add({
+      variantId: purchase.variant.id,
+      quantity: purchase.quantity,
+      productName: product.name,
+      storeName: product.store.name,
+    });
   }
 
   return {
+    addToBag,
+    adding,
     availability,
     canAdd,
     changeQuantity: purchase.changeQuantity,
@@ -68,7 +75,6 @@ export function useProductBuyBox(product: ProductPage) {
     stockMessage,
     stockRows: purchase.stockRows,
     variant: purchase.variant,
-    add,
   };
 }
 

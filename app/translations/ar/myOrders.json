@@ -57,12 +57,7 @@
   "goToCart": "اذهب إلى السلة",
   "buyAgain": "اشترِ مرة أخرى",
   "buyAgainLabel": "اشترِ مرة أخرى: الطلب {number}",
-  "buyAgainToast": {
-    "allAdded": "أضفنا المنتجات إلى كيس {store}.",
-    "someAdded": "أضفنا ما هو متاح إلى كيس {store}. بعض المنتجات لم تعد تُباع أو نفدت من المخزون.",
-    "alreadyInBag": "هذه المنتجات في كيس {store} بالفعل.",
-    "noneAvailable": "هذه المنتجات غير متاحة حاليًا."
-  },
+  "buyAgainNotConnected": "لم تُربط خدمة «اشترِ مرة أخرى» بعد.",
   "andMore": {
     "zero": "و{count} أخرى",
     "one": "وواحد آخر",

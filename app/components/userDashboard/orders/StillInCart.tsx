@@ -3,22 +3,23 @@
 import StillInCartBag from "@/app/components/userDashboard/orders/StillInCartBag";
 import { formatPlural } from "@/app/helpers/global/formatPlural";
 import { useLocale } from "@/app/hooks/global/useLocale";
+import { useShopperCartBags } from "@/app/hooks/global/useShopperCartBags";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
-import { useStillInCartBags } from "@/app/hooks/dashboard/useStillInCartBags";
 
 /** Build notes 18: three bags at most, then "and N more bags". */
 const MAX_BAGS = 3;
 
 /*
   The compact dark band under the orders: the shopper's live cart, one row
-  per store, hidden while the cart is empty. Each bag is its own order.
+  per store. A cart that is empty, loading or failed has no bags, so the band
+  is hidden. Each bag is its own order.
 */
 export default function StillInCart() {
   const locale = useLocale();
   const t = useTranslation("myOrders");
-  const { hydrated, bags } = useStillInCartBags();
+  const { stores: bags } = useShopperCartBags();
 
-  if (!hydrated || bags.length === 0) return null;
+  if (bags.length === 0) return null;
 
   const shown = bags.slice(0, MAX_BAGS);
   const more = bags.length - shown.length;
@@ -36,7 +37,7 @@ export default function StillInCart() {
       </div>
       <ul className="mt-4 flex flex-col divide-y divide-ink-rule">
         {shown.map((bag) => (
-          <StillInCartBag key={bag.storeSlug} bag={bag} locale={locale} />
+          <StillInCartBag key={bag.store.slug} bag={bag} locale={locale} />
         ))}
       </ul>
       {more > 0 && (

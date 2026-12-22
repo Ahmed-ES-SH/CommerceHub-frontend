@@ -4,7 +4,7 @@ import { RotateCcw } from "lucide-react";
 import PillButton from "@/app/components/global/PillButton";
 import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { isolate } from "@/app/helpers/global/isolate";
-import useBuyAgain from "@/app/hooks/dashboard/useBuyAgain";
+import { useToast } from "@/app/hooks/global/useToast";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import type { ShopperOrder } from "@/app/lib/global/orderTypes";
 
@@ -14,10 +14,14 @@ type BuyAgainButtonProps = {
   variant?: "line" | "lineSmall";
 };
 
-/* "Buy again": the same items back in the store's bag, never for a closed store. */
+/*
+  "Buy again", never for a closed store. It waits for plan 08: sample orders
+  hold sample ids, which must not reach the cart, so it only says it isn't
+  connected.
+*/
 export default function BuyAgainButton({ order, className, variant = "line" }: BuyAgainButtonProps) {
   const t = useTranslation("myOrders");
-  const { buyAgain } = useBuyAgain();
+  const { showToast } = useToast();
 
   if (order.store.status !== "active") return null;
 
@@ -26,7 +30,7 @@ export default function BuyAgainButton({ order, className, variant = "line" }: B
       variant={variant}
       className={className}
       aria-label={formatMessage(t.buyAgainLabel, { number: isolate(order.number) })}
-      onClick={() => buyAgain(order)}
+      onClick={() => showToast(t.buyAgainNotConnected, null)}
     >
       <RotateCcw aria-hidden="true" focusable="false" className="size-4 rtl:-scale-x-100" />
       {t.buyAgain}

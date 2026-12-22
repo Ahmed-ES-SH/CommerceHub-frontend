@@ -1,15 +1,17 @@
 "use client";
 
 import Image from "next/image";
+import Money from "@/app/components/global/Money";
 import StoreName from "@/app/components/global/StoreName";
 import { formatPlural } from "@/app/helpers/global/formatPlural";
 import { storeThemeStyle } from "@/app/helpers/global/storeThemeStyle";
+import { unitsInBag } from "@/app/helpers/global/unitsInBag";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
-import type { ResolvedCartStore } from "@/app/helpers/website/resolveCart";
+import type { CartStore } from "@/app/lib/global/cartTypes";
 import type { Locale } from "@/app/lib/global/locales";
 
 type Props = {
-  bags: ResolvedCartStore[];
+  bags: CartStore[];
   locale: Locale;
 };
 
@@ -24,23 +26,23 @@ export default function PaymentResultOtherBags({ bags, locale }: Props) {
       </h2>
       <ul className="flex flex-col gap-4">
         {bags.map((bag) => {
-          const photos = bag.lines.flatMap((line) => (line.image ? [line.image] : []));
+          const photos = bag.items.flatMap(({ variantId, image }) => (image ? [{ variantId, image }] : []));
           return (
             <li
-              key={bag.storeSlug}
+              key={bag.store.slug}
               className="overflow-hidden rounded-xl bg-canvas-white"
               style={storeThemeStyle(bag.store.theme)}
             >
               <div className="flex min-h-12 items-center justify-between gap-4 bg-store px-4 text-store-on">
                 <StoreName store={bag.store} role="fascia" />
-                <span className="shrink-0 text-sm">{formatPlural(t.items, bag.itemCount, locale)}</span>
+                <span className="shrink-0 text-sm">{formatPlural(t.items, unitsInBag(bag.items), locale)}</span>
               </div>
               <div className="flex items-center gap-3 p-3 sm:px-4">
-                {photos.slice(0, 3).map((photo) => (
+                {photos.slice(0, 3).map(({ variantId, image }) => (
                   <Image
-                    key={photo.id}
-                    src={photo.url}
-                    alt={photo.alt_text}
+                    key={variantId}
+                    src={image.url}
+                    alt={image.alt_text}
                     width={56}
                     height={56}
                     sizes="56px"
@@ -48,9 +50,11 @@ export default function PaymentResultOtherBags({ bags, locale }: Props) {
                   />
                 ))}
                 <p className="ms-auto text-end">
-                  <bdi dir="ltr" className="tnum text-lg font-bold text-night-ink">
-                    {bag.subtotal}
-                  </bdi>{" "}
+                  <Money
+                    cents={bag.subtotalCents}
+                    locale={locale}
+                    className="tnum text-lg font-bold text-night-ink"
+                  />{" "}
                   <span className="block text-xs text-dusk-ink">{t.exclTax}</span>
                 </p>
               </div>
