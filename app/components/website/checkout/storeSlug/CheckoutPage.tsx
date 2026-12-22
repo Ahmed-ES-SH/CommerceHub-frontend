@@ -62,7 +62,6 @@ export default function CheckoutPage({
                 defaults={page.addressDefaults}
                 missingFields={page.missingFields}
                 locked={page.locked}
-                onSubmit={page.submitAddress}
                 className={formSlot}
               />
             )}
@@ -77,13 +76,15 @@ export default function CheckoutPage({
               editCartHref={page.editCartHref}
               className="lg:col-start-2 lg:row-start-1 lg:row-span-3"
             >
-              <CheckoutCouponField
-                coupon={page.coupon}
-                locked={page.locked}
-                storeName={store.name}
-                locale={locale}
-                className="order-4"
-              />
+              {page.showsCoupon && (
+                <CheckoutCouponField
+                  coupon={page.coupon}
+                  locked={page.locked}
+                  storeName={store.name}
+                  locale={locale}
+                  className="order-4"
+                />
+              )}
               <CheckoutTotals totals={checkout.totals} className="order-5" />
               <CheckoutProblems
                 problem={page.problem}
@@ -95,7 +96,6 @@ export default function CheckoutPage({
                 <CheckoutPaymentAction
                   phase={page.phase}
                   locked={page.locked}
-                  canSubmit={page.canSubmit}
                   total={checkout.totals.total}
                   className="order-7"
                 />

@@ -17,11 +17,10 @@ export default function CartPage({ locale, featured }: { locale: Locale; feature
   const page = useCartPage(locale);
   const { cart, session, resolved, removedProduct } = page;
   const empty = cart.hydrated && resolved.stores.length === 0;
-  const showLede = page.scenario !== "empty" && (!cart.hydrated || resolved.stores.length > 0);
 
   return (
     <main id="main" className="flex-1">
-      <CartAwning locale={locale} empty={empty} showLede={showLede} />
+      <CartAwning locale={locale} empty={empty} />
       <div className="site-wrap pt-12 pb-8">
         <div className="flex flex-col gap-8">
           <div className="sr-only" aria-live="polite" aria-atomic="true">

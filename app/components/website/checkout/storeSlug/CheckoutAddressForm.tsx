@@ -18,7 +18,6 @@ type Props = {
   /** The review state that shows the empty street and city with their errors. */
   missingFields: boolean;
   locked: boolean;
-  onSubmit: (address: ShippingAddress) => void;
   className?: string;
 };
 
@@ -26,7 +25,6 @@ export default function CheckoutAddressForm({
   defaults,
   missingFields,
   locked,
-  onSubmit,
   className,
 }: Props) {
   const t = useTranslation("checkout");
@@ -55,11 +53,12 @@ export default function CheckoutAddressForm({
       <h2 id="checkout-shipping-heading" className="text-xl font-semibold text-night-ink">
         {t.shippingAddress}
       </h2>
+      {/* Paying is off until plan 04: Enter in a field must neither order nor reload the page. */}
       <form
         id="checkout-address-form"
         className="mt-5 flex flex-col gap-5"
         noValidate
-        onSubmit={form.handleSubmit(onSubmit)}
+        onSubmit={(event) => event.preventDefault()}
       >
         <fieldset disabled={locked} className="flex min-w-0 flex-col gap-5">
           <TextField

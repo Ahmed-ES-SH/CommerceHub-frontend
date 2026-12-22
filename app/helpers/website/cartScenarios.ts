@@ -17,10 +17,8 @@ const copperKettleBag: CartLine[] = [
 ];
 
 /**
- * The bag of the combined-carts and the problems states (build notes 1):
- * five items in three bags. The states differ in the stock, not in the bag:
- * only one mug is left, so its quantity drops from 2 to 1, and the beanie is
- * sold out.
+ * The bag of the combined-carts state (build notes 1): five items in three
+ * bags. The payment result takes the bags of the other shops from it.
  */
 const sampleCart: CartState = {
   "copper-kettle": copperKettleBag,
@@ -54,7 +52,7 @@ const checkoutCart: CartState = {
 
 const SCENARIO_CARTS: Record<string, CartState> = {
   merged: sampleCart,
-  problems: sampleCart,
+  empty: {},
   "not-enough-stock": stockCart,
   coupon: couponCart,
   // The checkout states (build notes 3) each start from a bag of their own,
@@ -72,8 +70,8 @@ const SCENARIO_CARTS: Record<string, CartState> = {
   "coupon-limit": couponCart,
 };
 
-/** The bag a scenario starts from, or null when it starts from the shopper's own bag. */
-export function seedCartFor(scenario: string): CartState | null {
+/** The sample bag of a scenario, or null when the shopper's own bag is shown. */
+export function sampleCartFor(scenario: string): CartState | null {
   return SCENARIO_CARTS[scenario] ?? null;
 }
 
@@ -96,17 +94,10 @@ export function scenarioStock(
   if (scenario === "not-enough-stock" && line.productSlug === "ramen-bowl") {
     return { available: 1, purchasable: true };
   }
-  if (scenario === "problems" && line.productSlug === "ribbed-wool-beanie") {
-    return { available: 0, purchasable: false };
-  }
-  if (scenario === "problems" && line.productSlug === "speckled-stoneware-mug") {
-    return { available: 1, purchasable: true };
-  }
   return { available: variant.available, purchasable: variant.available > 0 };
 }
 
-/** A store a scenario closes, so its items stay in the bag and cannot be paid for. */
-export function scenarioClosesStore(storeSlug: string, scenario: string): boolean {
-  if (scenario === "unavailable") return true;
-  return scenario === "problems" && storeSlug === "salt-lane-tea";
+/** A scenario that closes the store: its items stay in the bag and cannot be paid for. */
+export function scenarioClosesStore(scenario: string): boolean {
+  return scenario === "unavailable";
 }

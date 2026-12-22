@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useId, useRef } from "react";
 import CheckoutPayBar from "@/app/components/website/checkout/storeSlug/CheckoutPayBar";
 import CheckoutPayButton from "@/app/components/website/checkout/storeSlug/CheckoutPayButton";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
@@ -9,19 +9,18 @@ import type { CheckoutPhase } from "@/app/hooks/website/useCheckoutPage";
 import { cn } from "@/app/lib/global/utils";
 
 /**
- * The way to pay: the button in the summary, the small text under it, and the
- * phone's bar, which takes over while the summary's button is below the screen.
+ * The way to pay: the button in the summary, the text that says why it is off,
+ * and the phone's bar, which takes over while the summary's button is below
+ * the screen.
  */
 export default function CheckoutPaymentAction({
   phase,
   locked,
-  canSubmit,
   total,
   className,
 }: {
   phase: CheckoutPhase;
   locked: boolean;
-  canSubmit: boolean;
   /** The bag's total, in the money of the shopper. */
   total: string;
   className?: string;
@@ -29,6 +28,7 @@ export default function CheckoutPaymentAction({
   const t = useTranslation("checkout");
   const actionRef = useRef<HTMLDivElement>(null);
   const actionBelow = useIsBelowViewport(actionRef);
+  const noteId = useId();
 
   return (
     <>
@@ -36,15 +36,14 @@ export default function CheckoutPaymentAction({
         <CheckoutPayButton
           phase={phase}
           locked={locked}
-          canSubmit={canSubmit}
+          noteId={noteId}
           className="min-h-14 w-full"
         />
-        <p className="text-center text-sm text-dusk-ink">{t.stripeReturn}</p>
+        <p id={noteId} className="text-center text-sm text-dusk-ink">{t.paymentNotConnected}</p>
       </div>
       <CheckoutPayBar
         phase={phase}
         locked={locked}
-        canSubmit={canSubmit}
         total={total}
         belowViewport={actionBelow}
       />

@@ -8,10 +8,9 @@ import { routes } from "@/app/lib/global/routes";
 type Props = {
   locale: Locale;
   empty: boolean;
-  showLede: boolean;
 };
 
-export default function CartAwning({ locale, empty, showLede }: Props) {
+export default function CartAwning({ locale, empty }: Props) {
   const t = useTranslation("cart");
   return (
     <header className="awning-compact focus-on-dark z-2">
@@ -20,8 +19,7 @@ export default function CartAwning({ locale, empty, showLede }: Props) {
           <h1 id="cart-heading" tabIndex={-1} className="text-tool-title">
             {empty ? t.emptyTitle : t.title}
           </h1>
-          {empty && <p className="max-w-[52ch] text-lg text-awning-mist">{t.emptyText}</p>}
-          {!empty && showLede && <p className="max-w-[52ch] text-lg text-awning-mist">{t.lede}</p>}
+          <p className="max-w-[52ch] text-lg text-awning-mist">{empty ? t.emptyText : t.lede}</p>
         </div>
         {empty && (
           <PillLink href={routes.stores(locale)} variant="accent" className="self-start sm:self-auto">

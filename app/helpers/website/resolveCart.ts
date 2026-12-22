@@ -1,6 +1,6 @@
 import { formatMoney } from "@/app/helpers/global/formatMoney";
 import { findProduct, storeBySlug, storeRef } from "@/app/helpers/website/catalogIndex";
-import { scenarioClosesStore, scenarioStock, seedCartFor } from "@/app/helpers/website/cartScenarios";
+import { sampleCartFor, scenarioClosesStore, scenarioStock } from "@/app/helpers/website/cartScenarios";
 import { isStoreOpen } from "@/app/helpers/website/isStoreOpen";
 import type { CartAdjustment, CartLine, CartState } from "@/app/lib/global/cartStore";
 import { FREE_SHIPPING_MIN_CENTS } from "@/app/lib/global/shipping";
@@ -44,7 +44,6 @@ export type ResolvedCartStore = {
 export type ResolvedCart = {
   stores: ResolvedCartStore[];
   adjustments: (CartAdjustment & { productName: string })[];
-  seedState: CartState | null;
   bagsSubtotal: string;
 };
 
@@ -81,14 +80,6 @@ export function resolveCartLine(
     unitPriceCents: match.variant.price_cents,
     available: match.variant.available,
   };
-}
-
-/** The bag a scenario starts from; an empty bag falls back to the shopper's own. */
-function initialCart(state: CartState, scenario: string) {
-  const seedState = seedCartFor(scenario);
-  const shouldSeed = seedState !== null && Object.keys(state).length === 0;
-  const resolvedState = scenario === "empty" ? {} : shouldSeed ? seedState : state;
-  return { state: resolvedState, seedState };
 }
 
 function resolveLine(
@@ -152,7 +143,7 @@ function resolveStore(
     totals,
     freeShippingProgress: Math.min(100, cents / FREE_SHIPPING_MIN_CENTS * 100),
     remainingForFreeShipping: formatMoney(Math.max(0, FREE_SHIPPING_MIN_CENTS - cents), locale),
-    canSell: isStoreOpen(storeSlug) && !scenarioClosesStore(storeSlug, scenario),
+    canSell: isStoreOpen(storeSlug) && !scenarioClosesStore(scenario),
     hasUnavailableItem: resolvedLines.some(({ purchasable }) => !purchasable),
   };
 }
@@ -169,8 +160,9 @@ function mergedAdjustments(): ResolvedCart["adjustments"] {
 }
 
 export function resolveCart(state: CartState, scenario: string, locale: Locale): ResolvedCart {
-  const initial = initialCart(state, scenario);
-  const stores = Object.entries(initial.state).flatMap(([storeSlug, lines]) => {
+  // A review state shows its own sample bag, whatever the shopper's cart holds.
+  const bags = sampleCartFor(scenario) ?? state;
+  const stores = Object.entries(bags).flatMap(([storeSlug, lines]) => {
     const resolved = resolveStore(storeSlug, lines, scenario, locale);
     return resolved ? [resolved] : [];
   });
@@ -178,7 +170,6 @@ export function resolveCart(state: CartState, scenario: string, locale: Locale):
   return {
     stores,
     adjustments: scenario === "merged" ? mergedAdjustments() : [],
-    seedState: initial.seedState,
     bagsSubtotal: formatMoney(bagsSubtotalCents, locale),
   };
 }

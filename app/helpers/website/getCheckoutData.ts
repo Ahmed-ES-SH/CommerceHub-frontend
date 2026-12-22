@@ -9,7 +9,7 @@ import { FREE_SHIPPING_MIN_CENTS } from "@/app/lib/global/shipping";
 export type CheckoutRequest = {
   storeSlug: string;
   store: StoreCard;
-  /** The bag of the shopper, already joined with the catalogue. */
+  /** The bags the page shows, already joined with the catalogue: the shopper's, or a review state's. */
   resolved: ResolvedCart;
   scenario: string;
   locale: Locale;

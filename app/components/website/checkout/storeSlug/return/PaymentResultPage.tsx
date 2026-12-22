@@ -4,7 +4,6 @@ import SessionWatch from "@/app/components/global/SessionWatch";
 import PaymentResultLimited from "@/app/components/website/checkout/storeSlug/return/PaymentResultLimited";
 import PaymentResultOwned from "@/app/components/website/checkout/storeSlug/return/PaymentResultOwned";
 import { useSession } from "@/app/hooks/global/useSession";
-import { useRemoveBoughtItems } from "@/app/hooks/website/useRemoveBoughtItems";
 import type { PaymentResult } from "@/app/helpers/website/getPaymentResult";
 import type { Locale } from "@/app/lib/global/locales";
 
@@ -23,8 +22,7 @@ type Props = {
 */
 export default function PaymentResultPage({ locale, paymentResult, ownerId }: Props) {
   const session = useSession();
-  const { outcome, orderNumber } = paymentResult;
-  useRemoveBoughtItems({ outcome, orderNumber });
+  const { outcome } = paymentResult;
 
   const isOwner = session.status === "signedIn" && session.me.id === ownerId;
   const details = isOwner || session.status === "unknown" ? paymentResult.details : null;

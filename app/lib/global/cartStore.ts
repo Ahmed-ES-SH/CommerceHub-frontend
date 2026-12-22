@@ -93,10 +93,6 @@ export function writeCart(update: (current: CartState) => CartState) {
   emit();
 }
 
-export function replaceCart(next: CartState) {
-  writeCart(() => next);
-}
-
 // ---------- pure updates ----------
 
 export function withQty(

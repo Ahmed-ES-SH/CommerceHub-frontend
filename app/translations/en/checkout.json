@@ -62,7 +62,7 @@
   "continuePayment": "Continue to payment",
   "tryAgain": "Try again",
   "openingPayment": "Opening the payment page…",
-  "stripeReturn": "You'll pay on Stripe's secure page, then come back here.",
+  "paymentNotConnected": "Payment isn't connected yet.",
   "demoNotice": "Demo: no real money is charged. Use the test card 4242 4242 4242 4242.",
   "signInTitle": "Sign in to check out",
   "signInFirst": "You'll sign in first, then pay on Stripe's secure page.",
