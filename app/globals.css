@@ -3,6 +3,7 @@
 @import "shadcn/tailwind.css";
 @import "./styles/utilities.css";
 @import "./styles/motion.css";
+@import "./styles/scroll.css";
 
 /*
   CommerceHub design tokens: "The High Street". See DESIGN.md.

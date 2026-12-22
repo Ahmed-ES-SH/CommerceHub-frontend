@@ -59,6 +59,7 @@ export default function HomeFeatured() {
           lede={waiting ? t.searching : lede}
           link={results.length ? { href: routes.search(locale, term), label: t.seeEvery } : undefined}
           action={results.length ? <HomeClearSearch /> : undefined}
+          rail
         />
         <div aria-busy={searching} className={cn("transition-opacity duration-150", waiting && "opacity-60")}>
           <HomeFeaturedContent />

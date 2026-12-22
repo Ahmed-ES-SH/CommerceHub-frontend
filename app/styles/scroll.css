@@ -1,0 +1,155 @@
+/*
+  Scroll motion on the home page (DESIGN.md, Motion: Walking the street).
+  CSS scroll-driven animations only, no script. Browsers without
+  animation-timeline, and anyone who prefers reduced motion, see every
+  element in its final place, and the store walk falls back to a rail that
+  swipes sideways. Keyframes give only the start, so the resting state is
+  always the element's own style.
+
+  These rules are left out of the cascade layers on purpose: the walk's
+  overflow and sizing must win over Tailwind utilities on the same page.
+*/
+
+@keyframes rail-draw {
+  from {
+    scale: 0 1;
+  }
+}
+@keyframes sign-hang {
+  from {
+    clip-path: inset(0 0 100% 0);
+    translate: 0 -0.4em;
+  }
+}
+@keyframes stock-rise {
+  from {
+    opacity: 0;
+    translate: 0 28px;
+  }
+}
+@keyframes shutter-roll {
+  from {
+    height: 100%;
+  }
+}
+@keyframes street-walk {
+  to {
+    translate: var(--walk-shift) 0;
+  }
+}
+
+/* The rail: every home section opens on the same 2px Night Ink line. */
+.scroll-rail {
+  position: relative;
+  padding-top: 22px;
+  view-timeline: --rail block;
+}
+.scroll-rail::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 2px;
+  background: var(--night-ink);
+  transform-origin: left;
+}
+[dir="rtl"] .scroll-rail::before {
+  transform-origin: right;
+}
+
+/*
+  The store walk (DESIGN.md, Store Walk). By default a rail that swipes
+  sideways; pinned below, where the page scroll walks the street instead.
+*/
+.walk {
+  /* the header (72px), its awning edge (4px) and the scallops hanging 10px below */
+  --walk-top: 86px;
+  --walk-dir: 1;
+}
+[dir="rtl"] .walk {
+  --walk-dir: -1;
+}
+.walk-view {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 2px;
+  padding-block-end: 14px;
+}
+.walk-track {
+  width: max-content;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .scroll-rail::before {
+      animation-name: rail-draw;
+      animation-timing-function: var(--ease-street);
+      animation-fill-mode: both;
+      animation-timeline: --rail;
+      animation-range: entry 40% cover 40%;
+    }
+    .scroll-hang {
+      animation-name: sign-hang;
+      animation-timing-function: var(--ease-street);
+      animation-fill-mode: both;
+      animation-timeline: --rail;
+      animation-range: entry 70% cover 48%;
+    }
+    .scroll-stock {
+      --stagger: 0%;
+      animation-name: stock-rise;
+      animation-timing-function: var(--ease-street);
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: entry calc(10% + var(--stagger)) cover calc(24% + var(--stagger));
+    }
+    .scroll-stock:nth-child(4n + 2) {
+      --stagger: 4%;
+    }
+    .scroll-stock:nth-child(4n + 3) {
+      --stagger: 8%;
+    }
+    .scroll-stock:nth-child(4n + 4) {
+      --stagger: 12%;
+    }
+    /* Each front's shutter rolls up as the street comes into view, front by front. */
+    .walk-shutter {
+      animation-name: shutter-roll;
+      animation-timing-function: var(--ease-street);
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: entry calc(30% + var(--i) * 7%) cover calc(30% + var(--i) * 4%);
+    }
+
+    @media (min-width: 820px) and (min-height: 800px) {
+      .walk-pin {
+        height: calc(100svh - var(--walk-top) + (var(--walk-count) - 3) * 300px);
+        view-timeline: --walk block;
+        view-timeline-inset: var(--walk-top) 0;
+      }
+      .walk-pin .walk-panel {
+        position: sticky;
+        top: var(--walk-top);
+        height: calc(100svh - var(--walk-top));
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        overflow: clip;
+      }
+      .walk-pin .walk-view {
+        overflow: visible;
+        container-type: inline-size;
+      }
+      /* Slides the street by exactly what overflows the column, mirrored in Arabic. */
+      .walk-pin .walk-track {
+        --walk-shift: calc(min(0px, 100cqw - 100%) * var(--walk-dir));
+        animation-name: street-walk;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --walk;
+        animation-range: contain 0% contain 100%;
+      }
+    }
+  }
+}
