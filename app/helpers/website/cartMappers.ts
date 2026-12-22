@@ -16,7 +16,7 @@ function mapImage(image: ApiCartItem["image"], productName: string): CartItem["i
   return url ? { url, alt_text: productName } : null;
 }
 
-function mapItem(item: ApiCartItem): CartItem {
+export function mapCartItem(item: ApiCartItem): CartItem {
   return {
     variantId: String(item.variant_id),
     productSlug: item.product_slug,
@@ -35,7 +35,7 @@ function mapStore({ store, items, subtotal_cents }: ApiCartStore): CartStore {
   return {
     store: { slug: store.slug, name: store.name, theme: mapTheme(store.theme) },
     canSell: store.can_sell,
-    items: items.map(mapItem),
+    items: items.map(mapCartItem),
     subtotalCents: subtotal_cents,
   };
 }

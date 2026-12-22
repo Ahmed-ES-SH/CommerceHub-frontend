@@ -20,7 +20,14 @@ export type BffAnswer =
   /** `body` is null when the answer has none (204). */
   | { kind: "ok"; body: unknown }
   /** The API understood the request and said no: its code, and the fields it names. */
-  | { kind: "refused"; status: number; code: string; fields: string[] }
+  | {
+      kind: "refused";
+      status: number;
+      code: string;
+      fields: string[];
+      /** What some codes add, such as the variants that are short. Unchecked JSON: parse it before use. */
+      details: unknown;
+    }
   | { kind: "failed"; failure: BffFailure };
 
 type BffValue = string | boolean | number | null | undefined;
@@ -28,8 +35,8 @@ type BffValue = string | boolean | number | null | undefined;
 export type BffRequest = {
   method?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
   path: `/bff/${string}`;
-  /** Plain values, or a list of flat objects such as the lines of a cart. */
-  body?: Record<string, BffValue | readonly Record<string, BffValue>[]>;
+  /** Plain values, a flat object such as an address, or a list of them such as the lines of a cart. */
+  body?: Record<string, BffValue | Record<string, BffValue> | readonly Record<string, BffValue>[]>;
   /** The language of the page: an email that follows is written in it. */
   locale: Locale;
   /** Gives up after this long and answers "offline". Without it, the browser decides. */
@@ -42,6 +49,8 @@ const DEFAULT_WAIT_S = 60;
 const refusalSchema = z.object({
   code: z.string(),
   errors: z.nullable(z.record(z.string(), z.unknown())),
+  // /bff's own refusals have none.
+  details: z.optional(z.unknown()),
 });
 
 function failed(failure: BffFailure): BffAnswer {
@@ -64,8 +73,9 @@ async function readAnswer(response: Response): Promise<BffAnswer> {
   const text = await response.text();
   const body: unknown = text ? JSON.parse(text) : null;
   if (response.ok) return { kind: "ok", body };
-  const { code, errors } = refusalSchema.parse(body);
-  return { kind: "refused", status: response.status, code, fields: Object.keys(errors ?? {}) };
+  const { code, errors, details } = refusalSchema.parse(body);
+  const fields = Object.keys(errors ?? {});
+  return { kind: "refused", status: response.status, code, fields, details };
 }
 
 export async function sendToBff({
