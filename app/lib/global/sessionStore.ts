@@ -1,5 +1,4 @@
-import * as z from "zod/mini";
-import { meSchema, type Me } from "@/app/lib/global/me";
+import { sessionAnswerSchema, type Me } from "@/app/lib/global/me";
 
 /*
   Who is signed in, for the interface: an external store, read through
@@ -26,8 +25,6 @@ const CHANNEL = "commercehub.session";
 const FIRST_RETRY_MS = 2000;
 const LONGEST_RETRY_MS = 60_000;
 
-const meAnswerSchema = z.object({ data: z.nullable(meSchema) });
-
 let state: Session = UNKNOWN_SESSION;
 let channel: BroadcastChannel | null = null;
 let started = false;
@@ -45,7 +42,7 @@ function show(next: Session) {
 async function askWhoIsSignedIn(): Promise<Session> {
   const response = await fetch("/bff/me", { cache: "no-store" });
   if (!response.ok) throw new Error(`/bff/me answered ${response.status}`);
-  const { data } = meAnswerSchema.parse(await response.json());
+  const { data } = sessionAnswerSchema.parse(await response.json());
   return data ? { status: "signedIn", me: data } : SIGNED_OUT_SESSION;
 }
 
@@ -122,16 +119,4 @@ export function showSignedInPerson(me: Me) {
 /** Call it after the cookie or the account changed: the other tabs ask again. */
 export function announceSessionChange() {
   channel?.postMessage("changed");
-}
-
-/**
- * Shows a change that the sample forms made to the signed-in person. It lives
- * in this tab's memory until the page reloads: the account itself is not
- * changed.
- *
- * SWAP POINT: goes away with the sample forms. The real ones save through
- * /bff and ask /bff/me again.
- */
-export function patchSessionInMemory(update: (me: Me) => Me) {
-  if (state.status === "signedIn") show({ status: "signedIn", me: update(state.me) });
 }

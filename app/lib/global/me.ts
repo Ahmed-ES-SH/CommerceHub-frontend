@@ -16,6 +16,8 @@ const sessionStoreSchema = z.object({
   status: z.enum(storeStatuses),
   can_sell: z.boolean(),
   rejection_reason: z.nullable(z.string()),
+  // Optional: this schema checks every sign-in, and an older API doesn't send it.
+  status_reason: z.optional(z.nullable(z.string())),
 });
 
 export const meSchema = z.object({
@@ -28,6 +30,9 @@ export const meSchema = z.object({
   demo_role: z.nullable(z.enum(demoRoles)),
   store: z.nullable(sessionStoreSchema),
 });
+
+/** What /bff/me answers: the person, or nobody. */
+export const sessionAnswerSchema = z.object({ data: z.nullable(meSchema) });
 
 export type Me = z.infer<typeof meSchema>;
 

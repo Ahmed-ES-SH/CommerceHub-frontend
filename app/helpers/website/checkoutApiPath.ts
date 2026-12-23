@@ -1,9 +1,7 @@
-/**
- * Laravel's checkout address of one store, or null for a name that would
- * change the path: encodeURIComponent leaves "." and ".." as they are, and
- * fetch resolves them.
- */
+import { apiPathSegment } from "@/app/helpers/global/apiPathSegment";
+
+/** Laravel's checkout address of one store, or null for a name that would change the path. */
 export function checkoutApiPath(storeSlug: string): `/api/checkout/${string}` | null {
-  if (storeSlug === "." || storeSlug === "..") return null;
-  return `/api/checkout/${encodeURIComponent(storeSlug)}`;
+  const segment = apiPathSegment(storeSlug);
+  return segment === null ? null : `/api/checkout/${segment}`;
 }

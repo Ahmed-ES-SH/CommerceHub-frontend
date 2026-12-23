@@ -1,5 +1,4 @@
 import { getMyOrders, type MyOrder } from "@/app/helpers/dashboard/getMyOrders";
-import { SAMPLE_STORE_ID } from "@/app/helpers/global/sellerHome";
 import type {
   AccountPageData,
   AccountPageResult,
@@ -13,6 +12,8 @@ const RECENT_COUNT = 6;
 
 /** The sample store a review state gives the person (copper-kettle is active). */
 const SAMPLE_STORE_SLUG = "copper-kettle";
+/** Real ids start at 1, so no real store can be mistaken for the sample one. */
+const SAMPLE_STORE_ID = 0;
 
 /** The shops in "Stores on your street", in the order they are shown. */
 const STREET_STORE_SLUGS = ["copper-kettle", "northwind-knits", "paper-and-pine"];

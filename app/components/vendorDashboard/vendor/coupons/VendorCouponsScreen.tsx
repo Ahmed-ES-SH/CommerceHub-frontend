@@ -3,7 +3,7 @@ import VendorCouponsBoard from "@/app/components/vendorDashboard/vendor/coupons/
 import VendorCouponsFailure from "@/app/components/vendorDashboard/vendor/coupons/VendorCouponsFailure";
 import VendorCouponsHeading from "@/app/components/vendorDashboard/vendor/coupons/VendorCouponsHeading";
 import { getVendorCoupons } from "@/app/helpers/dashboard/getVendorCoupons";
-import { getVendorStore } from "@/app/helpers/dashboard/getVendorStore";
+import { getSampleStore } from "@/app/helpers/dashboard/getSampleStore";
 import { pageOfAddress } from "@/app/helpers/dashboard/vendorProductsView";
 import {
   knownCouponSort,
@@ -37,7 +37,7 @@ export default async function VendorCouponsScreen({
   const q = firstValue(params.q).trim();
   const sort = knownCouponSort(firstValue(params.sort));
   const page = pageOfAddress(firstValue(params.page));
-  const store = getVendorStore(params);
+  const store = getSampleStore(params);
   const outcome = await getVendorCoupons(
     { status: status ?? undefined, q, sort: sort ?? undefined, page },
     scenario,

@@ -6,7 +6,7 @@ import {
   getVendorOrderNeighbours,
   vendorOrderNow,
 } from "@/app/helpers/dashboard/getVendorOrder";
-import { getVendorStore } from "@/app/helpers/dashboard/getVendorStore";
+import { getSampleStore } from "@/app/helpers/dashboard/getSampleStore";
 import { requireStoreOwner } from "@/app/helpers/global/currentUser";
 import { getMockScenario } from "@/app/helpers/global/getMockScenario";
 import type { Locale } from "@/app/lib/global/locales";
@@ -48,7 +48,7 @@ export default async function VendorOrderScreen({
   if (!outcome.ok) return <VendorOrderFailure />;
   if (!outcome.order) notFound();
 
-  const store = getVendorStore(params);
+  const store = getSampleStore(params);
 
   return (
     <VendorOrderDetails

@@ -23,10 +23,9 @@ export async function generateMetadata({ params }: CreateStorePageProps): Promis
 }
 
 // Create store (spec V2, build notes 08): the page a seller without a store
-// opens, and the page a seller whose store was rejected opens again. Signing
-// in is real; the form is still a sample: no store is created and no request
-// is sent. "?mock=" opens another state. It sits
-// outside the dashboard frame, so it carries the site's header and footer.
+// opens, and the page a seller whose store was rejected opens again. The server
+// reads their store to decide which. It sits outside the dashboard frame, so it
+// carries the site's header and footer.
 export default async function CreateStorePage({ params }: CreateStorePageProps) {
   const { locale } = await params;
   if (!hasLocale(locale)) notFound();

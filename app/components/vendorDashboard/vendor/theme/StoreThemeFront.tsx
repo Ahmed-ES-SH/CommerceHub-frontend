@@ -1,4 +1,5 @@
 import Image from "next/image";
+import StoreBandLogo from "@/app/components/global/StoreBandLogo";
 import StoreName from "@/app/components/global/StoreName";
 import StoreThemePlinth from "@/app/components/vendorDashboard/vendor/theme/StoreThemePlinth";
 import { sizedPhotoUrl } from "@/app/helpers/global/sizedPhotoUrl";
@@ -29,16 +30,7 @@ export default function StoreThemeFront({
   return (
     <div aria-hidden="true" className="flex h-40 flex-col px-2 md:h-[300px]">
       <div className="flex h-13 flex-none items-center gap-3 rounded-t-lg bg-store px-4 text-store-on md:h-16 md:px-5">
-        {store.logo && (
-          <Image
-            src={store.logo.urls}
-            alt=""
-            width={40}
-            height={40}
-            unoptimized
-            className="size-9 flex-none rounded-lg bg-canvas-white object-contain p-1 md:size-10"
-          />
-        )}
+        <StoreBandLogo logo={store.logo} />
         <StoreName store={store} role="fascia" className="block min-w-0 truncate py-2" />
       </div>
       <div className="relative flex min-h-0 flex-1 justify-center gap-3 overflow-hidden border-x-10 border-store bg-store-tint px-3 pt-3 max-md:pt-2">

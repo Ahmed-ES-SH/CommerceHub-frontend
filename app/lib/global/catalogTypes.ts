@@ -42,6 +42,12 @@ export type ImageResource = {
   sort_order: number;
 };
 
+/** A store's hero photo. */
+export type StoreHeroImage = ImageResource & {
+  /** Not the store's own picture: the API keeps none yet, so a sample one fills the place. */
+  is_stand_in?: boolean;
+};
+
 /** StoreCardResource plus theme, counts and the storefront hero photo. */
 export type StoreCard = {
   id: string;
@@ -56,7 +62,7 @@ export type StoreCard = {
   /** The top-level category the store mainly sells in. */
   category: CategoryRef;
   product_count: number;
-  hero_image: ImageResource;
+  hero_image: StoreHeroImage;
 };
 
 /** The slice of a store that product cards, tags and bags need. */

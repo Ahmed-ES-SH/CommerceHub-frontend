@@ -1,56 +1,61 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { checkStoreSlug, type SlugAvailability } from "@/app/helpers/dashboard/checkStoreSlug";
+import { useEffect, useRef, useState } from "react";
+import { askStoreSlug } from "@/app/helpers/dashboard/storeRequests";
+import { isCheckableSlug } from "@/app/helpers/dashboard/storeSlug";
+import { useLocale } from "@/app/hooks/global/useLocale";
+import type { ApiSlugCheck } from "@/app/lib/dashboard/vendorStoreSchemas";
 
-export type SlugStatus = SlugAvailability | "idle" | "checking";
+/** "idle" says nothing about the address: not asked, badly written, or nobody could say. */
+export type SlugStatus = "idle" | "checking" | "free" | "taken";
 
 const SLUG_CHECK_DELAY_MS = 400;
 
-export function useCreateStoreAddressCheck({
-  mode,
-  scenario,
-  slug,
-}: {
-  mode: "create" | "rejected";
-  scenario: string;
+type SlugAnswer = {
   slug: string;
-}) {
-  const [slugStatus, setSlugStatus] = useState<SlugStatus>(() => initialStatus(mode, slug));
-  const [slugSuggestion, setSlugSuggestion] = useState<string | null>(null);
+  check: Pick<ApiSlugCheck, "available" | "suggestion"> | null;
+};
 
-  useEffect(() => {
-    if (mode === "rejected") return;
-    const trimmed = slug.trim();
-    if (!trimmed) return;
-    let cancelled = false;
-    const timer = setTimeout(() => {
-      void checkStoreSlug(trimmed, scenario).then((result) => {
-        if (cancelled) return;
-        setSlugStatus(result.status);
-        setSlugSuggestion(result.suggestion);
-      });
-    }, SLUG_CHECK_DELAY_MS);
-    return () => {
-      cancelled = true;
-      clearTimeout(timer);
-    };
-  }, [mode, scenario, slug]);
-
-  function markChecking(value: string) {
-    setSlugStatus(value.trim() ? "checking" : "idle");
-    setSlugSuggestion(null);
-  }
-
-  function markTaken(suggestion: string) {
-    setSlugStatus("taken");
-    setSlugSuggestion(suggestion);
-  }
-
-  return { slugStatus, slugSuggestion, markChecking, markTaken };
+function statusOf(address: string, answer: SlugAnswer | null): SlugStatus {
+  if (!isCheckableSlug(address)) return "idle";
+  // An answer about another address says nothing about this one.
+  if (answer?.slug !== address) return "checking";
+  if (!answer.check) return "idle";
+  return answer.check.available ? "free" : "taken";
 }
 
-function initialStatus(mode: "create" | "rejected", slug: string): SlugStatus {
-  if (mode === "rejected" || !slug) return "idle";
-  return "checking";
+/*
+  Is the web address free? Asked while the seller types, after a short pause.
+  Only the newest answer is kept, and it counts only for the address it was
+  asked about. It is a hint: sending the store decides.
+*/
+export function useCreateStoreAddressCheck(slug: string | null) {
+  const locale = useLocale();
+  const [answer, setAnswer] = useState<SlugAnswer | null>(null);
+  const newestRequest = useRef(0);
+  // Null is an address that can't change, so there is nothing to ask.
+  const address = slug?.trim() ?? "";
+
+  useEffect(() => {
+    if (!isCheckableSlug(address)) return;
+    const timer = setTimeout(async () => {
+      const request = ++newestRequest.current;
+      const check = await askStoreSlug(address, locale);
+      if (request === newestRequest.current) setAnswer({ slug: address, check });
+    }, SLUG_CHECK_DELAY_MS);
+    return () => clearTimeout(timer);
+  }, [address, locale]);
+
+  /** Sending found the address taken, which is newer than any check under way. */
+  function reportTaken(taken: string, suggestion: string | null) {
+    newestRequest.current += 1;
+    setAnswer({ slug: taken, check: { available: false, suggestion } });
+  }
+
+  const status = statusOf(address, answer);
+  return {
+    status,
+    suggestion: status === "taken" ? (answer?.check?.suggestion ?? null) : null,
+    reportTaken,
+  };
 }

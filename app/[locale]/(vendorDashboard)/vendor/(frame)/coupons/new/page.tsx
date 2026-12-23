@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import VendorSampleNote from "@/app/components/vendorDashboard/shared/VendorSampleNote";
 import CouponFormLoading from "@/app/components/vendorDashboard/vendor/coupons/couponId/CouponFormLoading";
 import CouponFormScreen from "@/app/components/vendorDashboard/vendor/coupons/couponId/CouponFormScreen";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
@@ -27,8 +28,11 @@ export default async function NewCouponPage({ params, searchParams }: NewCouponP
   if (!hasLocale(locale)) notFound();
 
   return (
-    <Suspense fallback={<CouponFormLoading locale={locale} />}>
-      <CouponFormScreen locale={locale} searchParams={searchParams} />
-    </Suspense>
+    <>
+      <VendorSampleNote />
+      <Suspense fallback={<CouponFormLoading locale={locale} />}>
+        <CouponFormScreen locale={locale} searchParams={searchParams} />
+      </Suspense>
+    </>
   );
 }

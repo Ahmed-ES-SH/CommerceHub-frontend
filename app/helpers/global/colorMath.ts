@@ -2,10 +2,15 @@ type Rgb = [number, number, number];
 type Oklab = [number, number, number];
 
 const NIGHT_INK = "#1b1a3a";
+const HEX_COLOR = /^#[\da-f]{6}$/i;
+
+/** #RRGGBB, the only way a store color is written. */
+export function isHexColor(value: string): boolean {
+  return HEX_COLOR.test(value);
+}
 
 export function parseHexColor(hex: string): Rgb {
-  const matched = /^#([\da-f]{6})$/i.exec(hex);
-  const normalizedHex = matched?.[1] ?? NIGHT_INK.slice(1);
+  const normalizedHex = (isHexColor(hex) ? hex : NIGHT_INK).slice(1);
   return [0, 2, 4].map((offset) => Number.parseInt(normalizedHex.slice(offset, offset + 2), 16)) as Rgb;
 }
 

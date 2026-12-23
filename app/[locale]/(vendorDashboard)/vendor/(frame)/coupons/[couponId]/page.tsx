@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import VendorSampleNote from "@/app/components/vendorDashboard/shared/VendorSampleNote";
 import CouponFormLoading from "@/app/components/vendorDashboard/vendor/coupons/couponId/CouponFormLoading";
 import CouponFormScreen from "@/app/components/vendorDashboard/vendor/coupons/couponId/CouponFormScreen";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
@@ -26,15 +27,18 @@ export async function generateMetadata({ params }: EditCouponPageProps): Promise
 */
 export default function EditCouponPage({ params, searchParams }: EditCouponPageProps) {
   return (
-    <Suspense fallback={<CouponFormLoading />}>
-      {params.then(({ locale, couponId }) => {
-        if (!hasLocale(locale)) notFound();
-        return (
-          <Suspense fallback={<CouponFormLoading locale={locale} />}>
-            <CouponFormScreen locale={locale} couponId={couponId} searchParams={searchParams} />
-          </Suspense>
-        );
-      })}
-    </Suspense>
+    <>
+      <VendorSampleNote />
+      <Suspense fallback={<CouponFormLoading />}>
+        {params.then(({ locale, couponId }) => {
+          if (!hasLocale(locale)) notFound();
+          return (
+            <Suspense fallback={<CouponFormLoading locale={locale} />}>
+              <CouponFormScreen locale={locale} couponId={couponId} searchParams={searchParams} />
+            </Suspense>
+          );
+        })}
+      </Suspense>
+    </>
   );
 }

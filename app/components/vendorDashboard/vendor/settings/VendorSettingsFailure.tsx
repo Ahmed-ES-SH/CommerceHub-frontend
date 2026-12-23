@@ -1,5 +1,6 @@
 "use client";
 
+import { useTransition } from "react";
 import { useRouter } from "next/navigation";
 import LoadError from "@/app/components/global/LoadError";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
@@ -11,6 +12,7 @@ import { useTranslation } from "@/app/hooks/global/useTranslations";
 export default function VendorSettingsFailure() {
   const t = useTranslation("storeSettings.failed");
   const router = useRouter();
+  const [isRetrying, startRetry] = useTransition();
 
   return (
     <LoadError
@@ -18,7 +20,8 @@ export default function VendorSettingsFailure() {
       body={t.body}
       tryAgain={t.tryAgain}
       busyLabel={t.retrying}
-      onRetry={() => router.refresh()}
+      isRetrying={isRetrying}
+      onRetry={() => startRetry(() => router.refresh())}
     />
   );
 }

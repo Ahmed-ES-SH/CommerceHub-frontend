@@ -7,23 +7,15 @@ import CreateStorePhoneStrip from "@/app/components/vendorDashboard/vendor/creat
 import CreateStorePreviewPanel from "@/app/components/vendorDashboard/vendor/create-store/CreateStorePreviewPanel";
 import CreateStoreRejectedPanel from "@/app/components/vendorDashboard/vendor/create-store/CreateStoreRejectedPanel";
 import CreateStoreSend from "@/app/components/vendorDashboard/vendor/create-store/CreateStoreSend";
+import type { RejectedStore } from "@/app/helpers/dashboard/savedStore";
 import { storeLayerStyle } from "@/app/helpers/dashboard/storeLayerStyle";
-import {
-  useCreateStoreForm,
-  type CreateStoreMode,
-  type CreateStoreSeed,
-} from "@/app/hooks/dashboard/useCreateStoreForm";
+import { useCreateStoreForm, type CreateStoreSeed } from "@/app/hooks/dashboard/useCreateStoreForm";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 
 type CreateStoreFormProps = {
-  mode: CreateStoreMode;
   seed: CreateStoreSeed;
-  scenario: string;
-  /** True when the seller sent too often and must wait. */
-  limitReached: boolean;
-  /** The admin's reason for turning the store down. */
-  rejectionReason: string;
-  retryAt: string;
+  /** The store to fix and resend, or null to open a new one. */
+  rejected: RejectedStore | null;
 };
 
 /*
@@ -31,20 +23,13 @@ type CreateStoreFormProps = {
   first, then the fields with the live preview, and the button that sends the
   store for review ends it. The same form is used again after a rejection.
 */
-export default function CreateStoreForm({
-  mode,
-  seed,
-  scenario,
-  limitReached,
-  rejectionReason,
-  retryAt,
-}: CreateStoreFormProps) {
+export default function CreateStoreForm({ seed, rejected }: CreateStoreFormProps) {
   const t = useTranslation("createStore.preview");
-  const form = useCreateStoreForm({ mode, seed, scenario, limitReached, retryAt });
+  const form = useCreateStoreForm({ seed, rejected });
 
   return (
     <>
-      {mode === "rejected" && <CreateStoreRejectedPanel reason={rejectionReason} />}
+      {rejected && <CreateStoreRejectedPanel reason={rejected.reason} />}
       <CreateStoreInfoBand />
       <form
         onSubmit={form.submit}

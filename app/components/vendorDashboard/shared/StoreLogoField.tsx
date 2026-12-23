@@ -4,8 +4,9 @@ import { Tag } from "lucide-react";
 import Image from "next/image";
 import StoreImageField, { type StoreImageFieldProps } from "@/app/components/vendorDashboard/shared/StoreImageField";
 import StoreUploadProgress from "@/app/components/vendorDashboard/shared/StoreUploadProgress";
+import { STORE_LOGO_TYPES } from "@/app/lib/dashboard/storeLogo";
 
-type StoreLogoFieldProps = Omit<StoreImageFieldProps, "preview"> & {
+type StoreLogoFieldProps = Omit<StoreImageFieldProps, "preview" | "accept"> & {
   /** The logo to show, or null when the store has none. */
   url: string | null;
   alt: string;
@@ -21,6 +22,7 @@ export default function StoreLogoField({ url, alt, uploadingLabel, ...field }: S
   return (
     <StoreImageField
       {...field}
+      accept={STORE_LOGO_TYPES.join(",")}
       preview={
         <div className="relative grid size-24 flex-none place-items-center overflow-hidden rounded-[14px] border border-kerb-line bg-pavement text-dusk-ink">
           {url ? (

@@ -1,5 +1,5 @@
 import StorePhoto from "@/app/components/global/StorePhoto";
-import type { CategoryRef } from "@/app/lib/global/catalogTypes";
+import type { CategoryRef, StoreHeroImage } from "@/app/lib/global/catalogTypes";
 import { directoryPhoto } from "@/app/lib/global/directoryPhoto";
 import { storeNameStyle, type StoreFaceId } from "@/app/lib/global/storeFaces";
 
@@ -9,7 +9,7 @@ type VendorStoreDirectoryProps = {
   /** The store's main color, as chosen. */
   color: string;
   face: StoreFaceId;
-  photoUrl: string | null;
+  photo: Pick<StoreHeroImage, "url" | "is_stand_in"> | null;
   logoUrl: string | null;
   /** Its line icon stands in for the photo and the logo; a new store has none yet. */
   category?: Pick<CategoryRef, "slug">;
@@ -27,14 +27,14 @@ export default function VendorStoreDirectory({
   description,
   color,
   face,
-  photoUrl,
+  photo,
   logoUrl,
   category,
   products,
 }: VendorStoreDirectoryProps) {
   const store = {
     theme: { primary_color: color },
-    hero_image: photoUrl ? { url: photoUrl } : null,
+    hero_image: photo,
     logo: logoUrl ? { urls: logoUrl } : null,
     category,
   };

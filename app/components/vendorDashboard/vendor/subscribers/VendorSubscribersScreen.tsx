@@ -2,7 +2,7 @@ import FreshVisit from "@/app/components/global/FreshVisit";
 import VendorSubscribersBoard from "@/app/components/vendorDashboard/vendor/subscribers/VendorSubscribersBoard";
 import VendorSubscribersFailure from "@/app/components/vendorDashboard/vendor/subscribers/VendorSubscribersFailure";
 import VendorSubscribersHeading from "@/app/components/vendorDashboard/vendor/subscribers/VendorSubscribersHeading";
-import { getVendorStore } from "@/app/helpers/dashboard/getVendorStore";
+import { getSampleStore } from "@/app/helpers/dashboard/getSampleStore";
 import { getVendorSubscribers } from "@/app/helpers/dashboard/getVendorSubscribers";
 import { subscribersAddress } from "@/app/helpers/dashboard/vendorSubscribersView";
 import { requireStoreOwner } from "@/app/helpers/global/currentUser";
@@ -27,7 +27,7 @@ export default async function VendorSubscribersScreen({
   const params = await searchParams;
   const scenario = getMockScenario(params);
   const { q, page } = subscribersAddress(params);
-  const store = getVendorStore(params);
+  const store = getSampleStore(params);
   const outcome = await getVendorSubscribers({ q: q || undefined, page }, scenario);
 
   if (!outcome.ok) {

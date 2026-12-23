@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import VendorSampleNote from "@/app/components/vendorDashboard/shared/VendorSampleNote";
 import StoreThemeLoading from "@/app/components/vendorDashboard/vendor/theme/StoreThemeLoading";
 import StoreThemeScreen, {
   type StoreThemeSearchParams,
@@ -29,8 +30,11 @@ export default async function VendorStoreThemePage({ params, searchParams }: Ven
   if (!hasLocale(locale)) notFound();
 
   return (
-    <Suspense fallback={<StoreThemeLoading locale={locale} />}>
-      <StoreThemeScreen locale={locale} searchParams={searchParams} />
-    </Suspense>
+    <>
+      <VendorSampleNote />
+      <Suspense fallback={<StoreThemeLoading locale={locale} />}>
+        <StoreThemeScreen locale={locale} searchParams={searchParams} />
+      </Suspense>
+    </>
   );
 }

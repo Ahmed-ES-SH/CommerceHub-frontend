@@ -1,9 +1,9 @@
 import { isArabicStoreName } from "@/app/lib/dashboard/createStoreOptions";
-import { STORE_SLUG_MAX } from "@/app/lib/dashboard/createStoreSchema";
+import { STORE_SLUG_MAX, STORE_SLUG_PATTERN } from "@/app/lib/dashboard/createStoreSchema";
 
 /*
-  The web address of a store: the Latin form of its name, and the addresses
-  that are already taken (data model, Store.slug).
+  The web address of a store: the Latin form of its name, and whether what was
+  typed can be an address at all (data model, Store.slug).
 */
 
 /** Arabic letters, written the way a seller would type them in Latin. */
@@ -46,18 +46,6 @@ const ARABIC_LETTERS: Record<string, string> = {
   "ة": "h",
 };
 
-/** The addresses the sample shops already use. */
-const TAKEN_SLUGS = new Set([
-  "northwind-knits",
-  "salt-lane-tea",
-  "copper-kettle",
-  "paper-and-pine",
-  "byte-bazaar",
-  "moss-and-mortar",
-  "rusty-spoke",
-  "petal-and-pumice",
-]);
-
 function transliterate(name: string): string {
   return name.replace(/[\u0600-\u06ff]/g, (letter) => ARABIC_LETTERS[letter] ?? "");
 }
@@ -87,19 +75,7 @@ export function followedStoreSlug(name: string): string {
   return isArabicStoreName(name) ? "" : suggestStoreSlug(name);
 }
 
-export function isTakenSlug(slug: string): boolean {
-  return TAKEN_SLUGS.has(slug);
-}
-
-/** The address to try instead when the typed one is taken. */
-export function nextFreeSlug(slug: string): string {
-  const match = /^(.*)-(\d+)$/.exec(slug);
-  const stem = match ? match[1] : slug;
-  let number = match ? Number(match[2]) + 1 : 2;
-  let candidate = `${stem}-${number}`;
-  while (TAKEN_SLUGS.has(candidate)) {
-    number += 1;
-    candidate = `${stem}-${number}`;
-  }
-  return candidate;
+/** Whether the address is written as one may be: only then is it worth asking about. */
+export function isCheckableSlug(slug: string): boolean {
+  return slug.length <= STORE_SLUG_MAX && STORE_SLUG_PATTERN.test(slug);
 }

@@ -7,6 +7,12 @@
     "resendTitle": "Fix and resend your store",
     "resendLede": "Change what's needed and send it for review again."
   },
+  "failed": {
+    "title": "This page didn't load.",
+    "body": "We couldn't read your store. Check your connection and try again.",
+    "tryAgain": "Try again",
+    "retrying": "Trying again…"
+  },
   "panels": {
     "store": "Your store",
     "look": "Your look",
@@ -20,7 +26,6 @@
   "fields": {
     "name": "Store name",
     "required": "Required",
-    "recommended": "Recommended",
     "optional": "Optional",
     "nameCount": "{count} of {max} characters",
     "nameRequired": "Enter a name for your store.",
@@ -29,6 +34,7 @@
     "addressPattern": "Use lowercase Latin letters, numbers and hyphens.",
     "addressTooLong": "Use an address of {max} characters at most.",
     "addressTaken": "This address is taken. Try {suggestion}.",
+    "addressTakenNoSuggestion": "This address is taken. Choose another one.",
     "addressChecking": "Checking…",
     "addressFree": "This address is free.",
     "addressPermanent": "You can't change it later.",
@@ -46,20 +52,15 @@
     "typeface": "Typeface",
     "typefaceNote": "An Arabic store name uses Readex Pro in every typeface.",
     "arabicSample": "اسم متجرك",
-    "photo": "Store photo",
-    "photoNote": "Shown on your store card and in the street directory. A wide photo of at least 1200 pixels looks best. Up to 4 MB.",
-    "photoAdd": "Add photo",
-    "photoReplace": "Replace photo",
-    "photoRemove": "Remove photo",
-    "photoAlt": "The photo of {store}",
     "logo": "Logo",
-    "logoNote": "Up to 2 MB. We never crop your logo.",
+    "logoNote": "JPEG, PNG or WebP, up to 2 MB. We never crop your logo.",
     "logoAdd": "Add logo",
     "logoReplace": "Replace logo",
     "logoRemove": "Remove logo",
     "logoAlt": "The logo of {store}",
     "imageTooLarge": "{file} is larger than {max} MB. Choose a smaller file.",
-    "imageWrongType": "{file} is not an image. Choose an image file.",
+    "logoWrongType": "{file} can't be used. Choose a JPEG, PNG or WebP image.",
+    "logoRefused": "We couldn't use this image. Choose a JPEG, PNG or WebP of at most 12 megapixels.",
     "copyFailed": "We couldn't copy the link. Copy it from the address bar."
   },
   "preview": {
@@ -82,8 +83,27 @@
     "send": "Send for review",
     "sendAgain": "Send again",
     "sending": "Sending…",
-    "tooMany": "You've sent your store 3 times in 24 hours. You can send it again tomorrow at {time}.",
-    "failed": "We couldn't send your store. Try again."
+    "failed": "We couldn't send your store. Try again.",
+    "offline": "We couldn't reach CommerceHub. Check your connection and try again.",
+    "stale": "This page was out of date, so nothing was sent. This is your store now.",
+    "tooMany": {
+      "one": "You've tried to open a store too many times in an hour. Try again in {count} minute.",
+      "other": "You've tried to open a store too many times in an hour. Try again in {count} minutes."
+    },
+    "resendLimit": "You've sent your store 3 times in 24 hours. You can send it again on {time}.",
+    "resendLimitSaved": "Your changes are saved. You've sent your store 3 times in 24 hours, so you can send it again on {time}.",
+    "notSent": {
+      "texts": "We couldn't save your changes, so your store wasn't sent.",
+      "logo": "We couldn't save your logo, so your store wasn't sent.",
+      "send": "We couldn't send your store. Your changes are saved."
+    },
+    "retry": "Try again.",
+    "retryOffline": "Check your connection and try again.",
+    "retryWait": {
+      "one": "Try again in {count} minute.",
+      "other": "Try again in {count} minutes."
+    },
+    "retryImage": "Choose another image and send again."
   },
   "swatches": {
     "paprika": "Paprika",

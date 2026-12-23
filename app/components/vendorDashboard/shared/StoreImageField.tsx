@@ -17,6 +17,8 @@ export type StoreImageFieldProps = {
   removeLabel: string;
   /** Where the image shows and which files fit. */
   note: string;
+  /** The kinds of file the picker offers. */
+  accept: string;
   /** What saving will do to the image, while that isn't done yet. */
   change?: string | null;
   error?: string;
@@ -29,10 +31,10 @@ export type StoreImageFieldProps = {
 };
 
 /*
-  The image picker of the store's photo and of its logo: the preview with the
-  buttons and the help beside it, or under it where there is no room. The
-  file input lies unseen over its pill, so the pill is pressed, focused and
-  read as one control. The file rules live in the schema.
+  The image picker of the store's logo: the preview with the buttons and the
+  help beside it, or under it where there is no room. The file input lies
+  unseen over its pill, so the pill is pressed, focused and read as one
+  control. The file rules live in the schema.
 */
 export default function StoreImageField({
   id,
@@ -40,6 +42,7 @@ export default function StoreImageField({
   chooseLabel,
   removeLabel,
   note,
+  accept,
   change,
   error,
   canRemove,
@@ -68,7 +71,7 @@ export default function StoreImageField({
                 id={id}
                 ref={inputRef}
                 type="file"
-                accept="image/*"
+                accept={accept}
                 // An empty title keeps the browser's own "No file chosen" away.
                 title=""
                 aria-label={chooseLabel}

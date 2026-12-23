@@ -1,6 +1,7 @@
 import Image from "next/image";
 import PillLink from "@/app/components/global/PillLink";
 import StoreName from "@/app/components/global/StoreName";
+import StorePhoto from "@/app/components/global/StorePhoto";
 import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { formatPlural } from "@/app/helpers/global/formatPlural";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
@@ -18,9 +19,10 @@ type StoreUnavailableStoreCardProps = {
 
 /*
   One store that stands open (build notes 15): its name on its own band, its
-  photo, what it sells and a way in. On a narrow screen the card becomes a
-  strip with the name and the button, like the fronts on the street; only
-  one of the two is on screen at a time.
+  photo, what it sells and a way in. A store without a photo of its own gets
+  the picture StorePhoto picks. On a narrow screen the card becomes a strip
+  with the name and the button, like the fronts on the street; only one of the
+  two is on screen at a time.
 */
 export default function StoreUnavailableStoreCard({ locale, store }: StoreUnavailableStoreCardProps) {
   const common = getTranslations(locale, "common").store;
@@ -51,13 +53,17 @@ export default function StoreUnavailableStoreCard({ locale, store }: StoreUnavai
           <StoreName store={store} role="fascia" className="min-w-0 truncate text-store-on" />
         </div>
         <div className="flex flex-1 flex-col justify-between gap-4 border-x-[10px] border-store bg-store-tint p-5">
-          <Image
-            src={store.hero_image.url}
-            alt={store.hero_image.alt_text}
-            width={600}
-            height={250}
-            className="h-[160px] w-full rounded-xl object-cover"
-          />
+          {store.hero_image.is_stand_in ? (
+            <StorePhoto store={store} size={600} className="h-[160px] w-full rounded-xl" />
+          ) : (
+            <Image
+              src={store.hero_image.url}
+              alt={store.hero_image.alt_text}
+              width={600}
+              height={250}
+              className="h-[160px] w-full rounded-xl object-cover"
+            />
+          )}
           <div className="flex flex-col gap-1">
             <p className="text-[1rem] font-semibold text-night-ink">
               <bdi>{store.description}</bdi>

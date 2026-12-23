@@ -9,7 +9,7 @@ import { formatPlural } from "@/app/helpers/global/formatPlural";
 import type { VendorSettingsFormState } from "@/app/hooks/dashboard/useVendorSettingsForm";
 import { useLocale } from "@/app/hooks/global/useLocale";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
-import type { VendorStoreSettings } from "@/app/lib/dashboard/vendorTypes";
+import type { StoreTheme } from "@/app/lib/global/catalogTypes";
 import { routes } from "@/app/lib/global/routes";
 
 /*
@@ -18,19 +18,22 @@ import { routes } from "@/app/lib/global/routes";
   store's own colors and face are the only thing of the store on the page. A
   store that isn't open yet keeps its shutter down. A phone leaves out the
   bag. The color and the typeface are changed on Store theme, so the link
-  leads there.
+  leads there; a suspended store can't change them and has no link.
 */
 export default function VendorSettingsPreviews({
-  settings,
   state,
+  look,
+  productCount,
 }: {
-  settings: VendorStoreSettings;
   state: VendorSettingsFormState;
+  /** The colors, typeface and bag shoppers get (catalogMappers.mapTheme). */
+  look: StoreTheme;
+  productCount: number;
 }) {
   const t = useTranslation("storeSettings.previews");
   const locale = useLocale();
   const name = state.name.trim() || state.saved.name;
-  const { typeface: face, primary_color: color } = settings.theme;
+  const { face, primary_color: color, bag } = look;
   const label = "text-[0.9rem] font-semibold text-dusk-ink";
   const column = "flex min-w-0 flex-col gap-2.5";
 
@@ -43,12 +46,14 @@ export default function VendorSettingsPreviews({
         <h2 id="settings-previews-heading" className="font-heading text-[1.4rem] leading-tight font-extrabold [font-stretch:120%]">
           {t.title}
         </h2>
-        <Link
-          href={routes.vendor.theme(locale)}
-          className="inline-flex min-h-11 items-center text-[0.95rem] font-semibold text-awning-cobalt hover:underline"
-        >
-          {t.changeLook}
-        </Link>
+        {state.status !== "suspended" && (
+          <Link
+            href={routes.vendor.theme(locale)}
+            className="inline-flex min-h-11 items-center text-[0.95rem] font-semibold text-awning-cobalt hover:underline"
+          >
+            {t.changeLook}
+          </Link>
+        )}
       </div>
       <div
         style={storeLayerStyle(color)}
@@ -60,8 +65,7 @@ export default function VendorSettingsPreviews({
             name={name}
             color={color}
             face={face}
-            openingSoon={settings.status === "active" ? undefined : t.openingSoon}
-            photoUrl={state.photo.url}
+            openingSoon={state.status === "active" ? undefined : t.openingSoon}
             className="h-40 w-full px-2"
           />
         </div>
@@ -73,16 +77,15 @@ export default function VendorSettingsPreviews({
               description={state.description.trim()}
               color={color}
               face={face}
-              photoUrl={state.photo.url}
+              photo={null}
               logoUrl={state.logo.url}
-              category={settings.category}
-              products={formatPlural(t.products, settings.product_count, locale)}
+              products={formatPlural(t.products, productCount, locale)}
             />
           </div>
         </div>
         <div className={`${column} max-md:hidden`}>
           <span className={label}>{t.bags}</span>
-          <VendorStoreBag name={name} color={color} face={face} handle="tote" />
+          <VendorStoreBag name={name} color={color} face={face} handle={bag.handle} />
         </div>
       </div>
     </section>

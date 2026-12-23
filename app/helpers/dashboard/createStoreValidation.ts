@@ -15,7 +15,7 @@ import type { Messages } from "@/app/lib/global/translations";
 
 export type CreateStoreTexts = Messages["createStore"];
 
-export type CreateStoreField = "name" | "slug" | "description" | "color" | "photo" | "logo";
+export type CreateStoreField = "name" | "slug" | "description" | "color" | "logo";
 
 export type CreateStoreFieldErrors = Partial<Record<CreateStoreField, string>>;
 
@@ -34,6 +34,6 @@ export function createStoreSchemaMessages(texts: CreateStoreTexts): CreateStoreS
     colorInvalid: texts.fields.colorInvalid,
     imageTooLarge: (fileName, maxMb) =>
       formatMessage(texts.fields.imageTooLarge, { file: isolate(fileName), max: maxMb }),
-    imageWrongType: (fileName) => formatMessage(texts.fields.imageWrongType, { file: isolate(fileName) }),
+    logoWrongType: (fileName) => formatMessage(texts.fields.logoWrongType, { file: isolate(fileName) }),
   };
 }

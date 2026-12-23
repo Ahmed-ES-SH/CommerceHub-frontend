@@ -5,10 +5,10 @@ import FieldWrapper from "@/app/components/global/form/FieldWrapper";
 import StoreAddressBox from "@/app/components/vendorDashboard/shared/StoreAddressBox";
 import StoreCopyLinkButton from "@/app/components/vendorDashboard/shared/StoreCopyLinkButton";
 import CreateStoreFieldLabel from "@/app/components/vendorDashboard/vendor/create-store/CreateStoreFieldLabel";
-import { storeLink } from "@/app/helpers/dashboard/storeLink";
 import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { isolate } from "@/app/helpers/global/isolate";
 import { richMessage } from "@/app/helpers/global/richMessage";
+import { useStoreLink } from "@/app/hooks/dashboard/useStoreLink";
 import { useLocale } from "@/app/hooks/global/useLocale";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import type { CreateStoreFormState } from "@/app/hooks/dashboard/useCreateStoreForm";
@@ -33,11 +33,14 @@ export default function CreateStoreAddressField({ form }: CreateStoreAddressFiel
   const { arabicName, errors, mode, slug, slugStatus, slugSuggestion, slugRef, changeSlug } = form;
   const locked = mode === "rejected";
   const address = slug.trim();
+  const link = useStoreLink(locale, address);
 
-  const taken = slugSuggestion
-    ? formatMessage(t.fields.addressTaken, { suggestion: isolate(slugSuggestion) })
-    : undefined;
-  const error = errors.slug ?? (slugStatus === "taken" ? taken : undefined);
+  function takenMessage() {
+    if (!slugSuggestion) return t.fields.addressTakenNoSuggestion;
+    return formatMessage(t.fields.addressTaken, { suggestion: isolate(slugSuggestion) });
+  }
+
+  const error = errors.slug ?? (slugStatus === "taken" ? takenMessage() : undefined);
 
   function status() {
     if (locked) return t.fields.addressLocked;
@@ -63,7 +66,7 @@ export default function CreateStoreAddressField({ form }: CreateStoreAddressFiel
       {address && (
         <span>
           <bdi dir="ltr" className="me-2 font-semibold wrap-anywhere text-night-ink">
-            {storeLink(locale, address)}
+            {link}
           </bdi>
           {!locked && t.fields.addressPermanent}
         </span>

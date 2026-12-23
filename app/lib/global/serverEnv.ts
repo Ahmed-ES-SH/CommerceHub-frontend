@@ -6,7 +6,7 @@ import "server-only";
   public pages working and names itself in the server log.
 */
 
-type ServerVariable = "API_INTERNAL_URL" | "APP_ORIGIN" | "BFF_SHARED_SECRET";
+type ServerVariable = "API_INTERNAL_URL" | "APP_ORIGIN" | "BFF_SHARED_SECRET" | "REVALIDATE_SECRET";
 
 /** A deployment mistake: a variable is missing or cannot be used. */
 export class ServerConfigError extends Error {
@@ -53,4 +53,9 @@ export function appOrigin(): string {
 /** Proves to Laravel that a request comes from this server. */
 export function bffSharedSecret(): string {
   return readVariable("BFF_SHARED_SECRET");
+}
+
+/** What Laravel shows when it asks for fresh public pages (POST /api/revalidate). */
+export function revalidateSecret(): string {
+  return readVariable("REVALIDATE_SECRET");
 }

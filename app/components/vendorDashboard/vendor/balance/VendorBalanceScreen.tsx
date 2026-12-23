@@ -8,7 +8,7 @@ import VendorBalanceOwed from "@/app/components/vendorDashboard/vendor/balance/V
 import VendorBalancePayoutsPanel from "@/app/components/vendorDashboard/vendor/balance/VendorBalancePayoutsPanel";
 import VendorBalancePending from "@/app/components/vendorDashboard/vendor/balance/VendorBalancePending";
 import VendorBalanceSumPanel from "@/app/components/vendorDashboard/vendor/balance/VendorBalanceSumPanel";
-import { getVendorStore } from "@/app/helpers/dashboard/getVendorStore";
+import { getSampleStore } from "@/app/helpers/dashboard/getSampleStore";
 import { loadVendorBalancePage } from "@/app/helpers/dashboard/loadVendorBalancePage";
 import { balanceSorts, releaseDays } from "@/app/helpers/dashboard/vendorBalanceView";
 import { filterValue } from "@/app/helpers/dashboard/vendorIndex";
@@ -42,7 +42,7 @@ export default async function VendorBalanceScreen({
   const type = filterValue(firstValue(params.type), vendorLedgerTypes);
   const sort = filterValue(firstValue(params.sort), balanceSorts);
   const page = pageOfAddress(firstValue(params.page));
-  const store = getVendorStore(params);
+  const store = getSampleStore(params);
 
   const outcome = await loadVendorBalancePage(
     { type: type ?? undefined, sort: sort ?? undefined, page },

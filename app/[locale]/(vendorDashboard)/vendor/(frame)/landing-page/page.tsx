@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import VendorSampleNote from "@/app/components/vendorDashboard/shared/VendorSampleNote";
 import LandingPageLoading from "@/app/components/vendorDashboard/vendor/landing-page/LandingPageLoading";
 import LandingPageScreen, {
   type LandingPageSearchParams,
@@ -30,8 +31,11 @@ export default async function VendorLandingPage({ params, searchParams }: Vendor
   if (!hasLocale(locale)) notFound();
 
   return (
-    <Suspense fallback={<LandingPageLoading locale={locale} />}>
-      <LandingPageScreen locale={locale} searchParams={searchParams} />
-    </Suspense>
+    <>
+      <VendorSampleNote />
+      <Suspense fallback={<LandingPageLoading locale={locale} />}>
+        <LandingPageScreen locale={locale} searchParams={searchParams} />
+      </Suspense>
+    </>
   );
 }
