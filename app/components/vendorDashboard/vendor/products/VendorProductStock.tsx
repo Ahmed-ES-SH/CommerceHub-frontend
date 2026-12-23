@@ -44,8 +44,9 @@ export default function VendorProductStock({
   return (
     <div
       className={cn(
-        "flex items-center gap-x-2.5 gap-y-1",
-        display === "labelled" ? "flex-wrap" : "flex-nowrap",
+        "flex gap-x-2.5 gap-y-1",
+        // The table stacks the badges under the number so its columns fit.
+        display === "labelled" ? "flex-wrap items-center" : "min-w-32 flex-col items-start",
       )}
     >
       <span className="tnum text-[0.95rem] font-bold text-night-ink">
@@ -53,19 +54,19 @@ export default function VendorProductStock({
       </span>
       {product.sold_out && (
         <span className={cn(badge, "text-error-brick")}>
-          <CircleAlert className="size-4" aria-hidden="true" focusable="false" />
+          <CircleAlert className="size-4 shrink-0" aria-hidden="true" focusable="false" />
           {t.soldOut}
         </span>
       )}
       {product.low_stock && named.length === 0 && (
         <span className={cn(badge, "text-night-ink")}>
-          <TriangleAlert className="size-4" aria-hidden="true" focusable="false" />
+          <TriangleAlert className="size-4 shrink-0" aria-hidden="true" focusable="false" />
           {t.low}
         </span>
       )}
       {named.map((option) => (
         <span key={option.id} className={cn(badge, "text-night-ink")}>
-          <TriangleAlert className="size-4" aria-hidden="true" focusable="false" />
+          <TriangleAlert className="size-4 shrink-0" aria-hidden="true" focusable="false" />
           <span>
             {richMessage(t.optionLeft, {
               name: <bdi>{option.title}</bdi>,

@@ -9,6 +9,8 @@ import type { Locale } from "@/app/lib/global/locales";
 /*
   One price, or "From $28.00 to $52.00" when the options cost different
   amounts. A product with no option on sale has no price.
+  The translated range holds non-breaking spaces, so a narrow column can
+  only wrap it between its two amounts.
 */
 export default function VendorProductPrice({
   product,

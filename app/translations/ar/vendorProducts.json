@@ -60,7 +60,7 @@
     }
   },
   "price": {
-    "range": "من {from} إلى {to}",
+    "range": "من\u00a0{from} إلى\u00a0{to}",
     "none": "لا سعر، إذ لا خيار معروض للبيع"
   },
   "rowMenu": {
