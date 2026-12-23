@@ -6,24 +6,24 @@ import { MapPin } from "lucide-react";
 import ProductIcon from "@/app/components/global/ProductIcon";
 import { storeThemeStyle } from "@/app/helpers/global/storeThemeStyle";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
-import type { PaymentOrderDetails } from "@/app/helpers/website/getPaymentResult";
+import type { PaymentResult } from "@/app/lib/website/paymentResultTypes";
 
 type Props = {
-  details: PaymentOrderDetails;
+  result: PaymentResult;
 };
 
-export default function PaymentResultItems({ details }: Props) {
+export default function PaymentResultItems({ result }: Props) {
   const t = useTranslation("paymentResult");
 
   return (
-    <section className="flex flex-col" style={storeThemeStyle(details.order.store.theme)}>
+    <section className="flex flex-col" style={storeThemeStyle(result.store.theme)}>
       <div className="flex flex-col gap-5 rounded-t-2xl bg-canvas-white p-5 sm:p-6">
         <div>
           <h2 className="pb-4 text-xl font-semibold text-night-ink">
             {t.itemsHeading}
           </h2>
           <ul className="divide-y divide-kerb-line border-b border-kerb-line">
-            {details.items.map((line) => (
+            {result.items.map((line) => (
               <li key={line.id} className="flex items-center gap-4 py-4 first:pt-0">
                 {line.image ? (
                   <Image
@@ -43,12 +43,14 @@ export default function PaymentResultItems({ details }: Props) {
                   <h3 className="font-semibold text-night-ink">
                     <bdi>{line.name}</bdi>
                   </h3>
-                  <p className="text-sm text-dusk-ink">
-                    <bdi>{line.variantTitle}</bdi>
-                  </p>
+                  {line.variantTitle && (
+                    <p className="text-sm text-dusk-ink">
+                      <bdi>{line.variantTitle}</bdi>
+                    </p>
+                  )}
                   <p className="text-dusk-ink">
                     <bdi dir="ltr">
-                      {line.qty} × {line.unitPrice}
+                      {line.quantity} × {line.unitPrice}
                     </bdi>
                   </p>
                 </div>
@@ -64,10 +66,10 @@ export default function PaymentResultItems({ details }: Props) {
           <div>
             <p className="font-bold text-night-ink">{t.shippingTo}</p>
             <address className="text-dusk-ink not-italic">
-              {details.addressLines.map((line, index) => (
-                <Fragment key={line}>
+              {result.addressParts.map((part, index) => (
+                <Fragment key={`${index}-${part}`}>
                   {index > 0 && " · "}
-                  <bdi>{line}</bdi>
+                  <bdi>{part}</bdi>
                 </Fragment>
               ))}
             </address>

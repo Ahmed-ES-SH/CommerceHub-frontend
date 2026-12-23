@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { useId } from "react";
 import Money from "@/app/components/global/Money";
 import StoreName from "@/app/components/global/StoreName";
 import { formatPlural } from "@/app/helpers/global/formatPlural";
@@ -18,10 +19,11 @@ type Props = {
 /** The bags that are still to be paid for, one slim row for each store. */
 export default function PaymentResultOtherBags({ bags, locale }: Props) {
   const t = useTranslation("paymentResult");
+  const headingId = useId();
 
   return (
-    <section aria-labelledby="payment-result-still-in-cart" className="flex min-w-0 flex-col gap-4">
-      <h2 id="payment-result-still-in-cart" className="text-2xl font-bold text-night-ink">
+    <section aria-labelledby={headingId} className="flex min-w-0 flex-col gap-4">
+      <h2 id={headingId} className="text-2xl font-bold text-night-ink">
         {t.stillInCart}
       </h2>
       <ul className="flex flex-col gap-4">

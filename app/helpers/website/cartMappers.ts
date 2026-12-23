@@ -10,19 +10,19 @@ import type {
 
 /* How Laravel's cart maps onto cartTypes.ts. */
 
-function mapImage(image: ApiCartItem["image"], productName: string): CartItem["image"] {
+export function mapItemImage(image: ApiCartItem["image"], productName: string): CartItem["image"] {
   if (!image) return null;
   const url = cardImageUrl(image.urls);
   return url ? { url, alt_text: productName } : null;
 }
 
-function mapItem(item: ApiCartItem): CartItem {
+export function mapCartItem(item: ApiCartItem): CartItem {
   return {
     variantId: String(item.variant_id),
     productSlug: item.product_slug,
     productName: item.product_name,
     variantTitle: item.variant_label,
-    image: mapImage(item.image, item.product_name),
+    image: mapItemImage(item.image, item.product_name),
     icon: sampleProductIcon(item.product_slug),
     quantity: item.quantity,
     unitPriceCents: item.unit_price_cents,
@@ -35,7 +35,7 @@ function mapStore({ store, items, subtotal_cents }: ApiCartStore): CartStore {
   return {
     store: { slug: store.slug, name: store.name, theme: mapTheme(store.theme) },
     canSell: store.can_sell,
-    items: items.map(mapItem),
+    items: items.map(mapCartItem),
     subtotalCents: subtotal_cents,
   };
 }

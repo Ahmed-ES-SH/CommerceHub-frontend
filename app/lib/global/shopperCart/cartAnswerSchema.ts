@@ -4,7 +4,7 @@ import { productIconSchema, storeThemeSchema } from "@/app/lib/global/catalogTyp
 
 /* The cart that /bff/cart and its neighbours answer with (cartTypes.ts). */
 
-const cartItemSchema = z.object({
+export const cartItemSchema = z.object({
   variantId: z.string(),
   productSlug: z.string(),
   productName: z.string(),

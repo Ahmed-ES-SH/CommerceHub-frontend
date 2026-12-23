@@ -10,17 +10,27 @@ type LoadErrorProps = {
   tryAgain: string;
   busyLabel: string;
   onRetry: () => void | Promise<void>;
+  /** For a retry whose end `onRetry` can't wait for, such as router.refresh() in a transition. */
+  isRetrying?: boolean;
 };
 
-export default function LoadError({ title, body, tryAgain, busyLabel, onRetry }: LoadErrorProps) {
-  const [busy, setBusy] = useState(false);
+export default function LoadError({
+  title,
+  body,
+  tryAgain,
+  busyLabel,
+  onRetry,
+  isRetrying = false,
+}: LoadErrorProps) {
+  const [isWaiting, setIsWaiting] = useState(false);
+  const busy = isWaiting || isRetrying;
 
   const retry = async () => {
-    setBusy(true);
+    setIsWaiting(true);
     try {
       await onRetry();
     } finally {
-      setBusy(false);
+      setIsWaiting(false);
     }
   };
 

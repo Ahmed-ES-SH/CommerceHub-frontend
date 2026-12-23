@@ -35,6 +35,8 @@ const LOADING_CART: ShopperCartSnapshot = Object.freeze({
   count: 0,
   stores: [],
   noLongerSold: [],
+  saving: false,
+  askedAt: 0,
   mergeNotice: [],
   lastAdd: null,
 });

@@ -1,19 +1,10 @@
 "use client";
 
 import PillButton from "@/app/components/global/PillButton";
-import PillLink from "@/app/components/global/PillLink";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
-import type { PaymentResultTotals } from "@/app/helpers/website/getPaymentResult";
-import type { Locale } from "@/app/lib/global/locales";
-import { routes } from "@/app/lib/global/routes";
+import type { PaymentResultTotals as Totals } from "@/app/lib/website/paymentResultTypes";
 
-type Props = {
-  locale: Locale;
-  orderNumber: string;
-  totals: PaymentResultTotals;
-};
-
-export default function PaymentResultTotals({ locale, orderNumber, totals }: Props) {
+export default function PaymentResultTotals({ totals }: { totals: Totals }) {
   const t = useTranslation("paymentResult");
 
   return (
@@ -29,7 +20,7 @@ export default function PaymentResultTotals({ locale, orderNumber, totals }: Pro
               <bdi dir="ltr">{totals.subtotal}</bdi>
             </dd>
           </div>
-          {totals.discountCents > 0 && (
+          {totals.discount !== null && (
             <div className="flex items-baseline justify-between gap-4">
               <dt className="text-dusk-ink">{t.discount}</dt>
               <dd className="font-semibold text-night-ink">
@@ -40,11 +31,7 @@ export default function PaymentResultTotals({ locale, orderNumber, totals }: Pro
           <div className="flex items-baseline justify-between gap-4">
             <dt className="text-dusk-ink">{t.shipping}</dt>
             <dd className="font-semibold text-night-ink">
-              {totals.shippingIsFree ? (
-                t.free
-              ) : (
-                <bdi dir="ltr">{totals.shipping}</bdi>
-              )}
+              {totals.shipping === null ? t.free : <bdi dir="ltr">{totals.shipping}</bdi>}
             </dd>
           </div>
           <div className="flex items-baseline justify-between gap-4">
@@ -61,13 +48,6 @@ export default function PaymentResultTotals({ locale, orderNumber, totals }: Pro
           </div>
         </dl>
         <div className="flex flex-wrap gap-3 print:hidden">
-          <PillLink
-            href={routes.myOrder(locale, orderNumber)}
-            variant="lineSmall"
-            className="pointer-coarse:min-h-11"
-          >
-            {t.viewOrder}
-          </PillLink>
           <PillButton variant="lineSmall" onClick={() => window.print()} className="pointer-coarse:min-h-11">
             {t.printReceipt}
           </PillButton>

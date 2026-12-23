@@ -53,6 +53,11 @@ export function bffUnauthenticated(): NextResponse {
   return bffError(401, "UNAUTHENTICATED", "Sign in first.");
 }
 
+/** What is asked for can't exist: the answer Laravel gives for an unknown record, without asking it. */
+export function bffNotFound(): NextResponse {
+  return bffError(404, "NOT_FOUND", "Not found.");
+}
+
 /** Laravel took the request; whatever it sends arrives later, by email. */
 export function bffAccepted(): NextResponse {
   return bffJson({ data: { status: "accepted" } }, 202);

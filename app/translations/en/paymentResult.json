@@ -1,6 +1,13 @@
 {
   "metaTitle": "Your payment — CommerceHub",
   "metaDescription": "See whether your payment went through.",
+  "failed": {
+    "heading": "Your payment",
+    "title": "Your order didn't load",
+    "body": "We can't tell you yet if your payment went through. Please don't pay again. Check your connection and try again.",
+    "tryAgain": "Try again",
+    "retrying": "Trying again…"
+  },
   "states": {
     "confirmed": {
       "title": "Your order is confirmed",
@@ -16,8 +23,11 @@
     },
     "notPaid": {
       "title": "Your order isn't paid yet",
-      "text": "We're holding your items until {time}. Total: {total}.",
-      "textWithoutHold": "Total: {total}."
+      "text": "We're holding your items until {time}. Total: {total}."
+    },
+    "notPayable": {
+      "title": "This order can't be paid for anymore",
+      "text": "Its payment page is closed. Your items are still in your cart, so you can check out again."
     },
     "expired": {
       "title": "This order has expired",
@@ -29,7 +39,7 @@
     },
     "alreadyPaid": {
       "title": "Your payment already went through",
-      "text": "We couldn't cancel order {order} because it is paid. It is now confirmed."
+      "text": "We couldn't cancel order {order}, because it is already paid."
     },
     "refunding": {
       "title": "We're refunding your payment",
@@ -62,15 +72,18 @@
   "stillInCart": "Still in your cart",
   "goToCart": "Go to cart",
   "keepShopping": "Keep shopping",
-  "limitedSignIn": "Sign in to see this order.",
-  "limitedOther": "Only the person who placed this order can see its details.",
-  "signIn": "Sign in",
   "continuePayment": "Continue payment",
+  "openingPayment": "Opening the payment page…",
+  "continueFailed": "We couldn't open the payment page. Check your connection and try again.",
   "cancelOrder": "Cancel this order",
   "cancelling": "Cancelling…",
   "cancelNote": "If you cancel, the items stay in your cart.",
-  "cancelNotCancellable": "This order can't be cancelled anymore.",
   "cancelFailed": "We couldn't cancel this order. Please try again.",
+  "cancelUnknown": "We don't know yet if this order was cancelled. Check your connection and try again.",
+  "cancelWait": {
+    "one": "We can't cancel this order yet. Wait {count} second, then try again.",
+    "other": "We can't cancel this order yet. Wait {count} seconds, then try again."
+  },
   "checkAgain": "Check again",
   "seeOrder": "See order",
   "checkingPayment": "Checking your payment…",
@@ -83,6 +96,5 @@
     "ship": "{store} packs and ships it"
   },
   "stepDone": "Done",
-  "viewOrder": "View this order",
   "printReceipt": "Print receipt"
 }

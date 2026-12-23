@@ -7,7 +7,7 @@ import { themeSchema, urlsSchema } from "@/app/lib/website/catalogSchemas";
   endpoint answers with this shape; cartMappers.ts turns it into cartTypes.ts.
 */
 
-const cartItemSchema = z.object({
+export const cartItemSchema = z.object({
   variant_id: z.number(),
   product_slug: z.string(),
   product_name: z.string(),

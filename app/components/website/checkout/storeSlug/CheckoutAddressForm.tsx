@@ -9,27 +9,38 @@ import { useTranslation } from "@/app/hooks/global/useTranslations";
 import { cn } from "@/app/lib/global/utils";
 import {
   createShippingAddressSchema,
+  SHIPPING_ADDRESS_MAX_LENGTHS,
   type ShippingAddress,
+  type ShippingAddressField,
+  type ShippingAddressInput,
 } from "@/app/lib/website/shippingAddressSchema";
 
 type Props = {
+  /** Unique in the document: the payment buttons stand outside the form and name it. */
+  formId: string;
   /** The starting values: empty for a shopper, the sample for a review state. */
-  defaults: ShippingAddress;
+  defaults: ShippingAddressInput;
   /** The review state that shows the empty street and city with their errors. */
   missingFields: boolean;
+  /** The fields Laravel refused in the last try, the first one first. */
+  refusedFields: readonly ShippingAddressField[];
   locked: boolean;
+  onPay: (address: ShippingAddress) => void;
   className?: string;
 };
 
 export default function CheckoutAddressForm({
+  formId,
   defaults,
   missingFields,
+  refusedFields,
   locked,
+  onPay,
   className,
 }: Props) {
   const t = useTranslation("checkout");
   const schema = createShippingAddressSchema(t.validation);
-  const form = useForm<ShippingAddress>({
+  const form = useForm<ShippingAddressInput, unknown, ShippingAddress>({
     resolver: zodResolver(schema),
     defaultValues: defaults,
     mode: "onChange",
@@ -48,66 +59,83 @@ export default function CheckoutAddressForm({
     form.setFocus("line1");
   }, [form, missingFields]);
 
+  // After the render that unlocks the fields: a locked one can't take the focus.
+  useEffect(() => {
+    if (refusedFields.length === 0) return;
+    for (const field of refusedFields) {
+      const message = field === "country" ? t.validation.countryInvalid : t.validation.refused;
+      form.setError(field, { type: "server", message });
+    }
+    form.setFocus(refusedFields[0]);
+  }, [form, refusedFields, t]);
+
   return (
     <section aria-labelledby="checkout-shipping-heading" className={cn("min-w-0", className)}>
       <h2 id="checkout-shipping-heading" className="text-xl font-semibold text-night-ink">
         {t.shippingAddress}
       </h2>
-      {/* Paying is off until plan 04: Enter in a field must neither order nor reload the page. */}
       <form
-        id="checkout-address-form"
+        id={formId}
         className="mt-5 flex flex-col gap-5"
         noValidate
-        onSubmit={(event) => event.preventDefault()}
+        onSubmit={form.handleSubmit(onPay)}
       >
         <fieldset disabled={locked} className="flex min-w-0 flex-col gap-5">
           <TextField
-            id="recipient-name"
+            id={`${formId}-recipient-name`}
             label={t.recipientName}
             autoComplete="name"
             error={errors.recipient_name?.message}
+            maxLength={SHIPPING_ADDRESS_MAX_LENGTHS.recipient_name}
             {...form.register("recipient_name")}
           />
           <TextField
-            id="street-address"
+            id={`${formId}-street-address`}
             label={t.address}
             autoComplete="address-line1"
             error={errors.line1?.message}
+            maxLength={SHIPPING_ADDRESS_MAX_LENGTHS.line1}
             {...form.register("line1")}
           />
           <TextField
-            id="address-line2"
+            id={`${formId}-address-line2`}
             label={t.apartment}
             autoComplete="address-line2"
+            error={errors.line2?.message}
+            maxLength={SHIPPING_ADDRESS_MAX_LENGTHS.line2}
             {...form.register("line2")}
           />
           <div className="grid grid-cols-2 gap-4">
             <TextField
-              id="city"
+              id={`${formId}-city`}
               label={t.city}
               autoComplete="address-level2"
               error={errors.city?.message}
+              maxLength={SHIPPING_ADDRESS_MAX_LENGTHS.city}
               {...form.register("city")}
             />
             <TextField
-              id="postal-code"
+              id={`${formId}-postal-code`}
               label={t.postalCode}
               autoComplete="postal-code"
               inputMode="text"
               dir="ltr"
               error={errors.postal_code?.message}
+              maxLength={SHIPPING_ADDRESS_MAX_LENGTHS.postal_code}
               {...form.register("postal_code")}
             />
           </div>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <TextField
-              id="state-region"
+              id={`${formId}-state-region`}
               label={t.state}
               autoComplete="address-level1"
+              error={errors.state?.message}
+              maxLength={SHIPPING_ADDRESS_MAX_LENGTHS.state}
               {...form.register("state")}
             />
             <SelectField
-              id="country"
+              id={`${formId}-country`}
               label={t.country}
               autoComplete="country"
               error={errors.country?.message}
@@ -122,12 +150,14 @@ export default function CheckoutAddressForm({
             </SelectField>
           </div>
           <TextField
-            id="phone"
+            id={`${formId}-phone`}
             type="tel"
             label={t.phone}
             placeholder={t.phonePlaceholder}
             autoComplete="tel"
             dir="ltr"
+            error={errors.phone?.message}
+            maxLength={SHIPPING_ADDRESS_MAX_LENGTHS.phone}
             {...form.register("phone")}
           />
         </fieldset>

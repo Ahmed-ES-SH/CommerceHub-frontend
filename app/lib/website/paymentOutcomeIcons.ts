@@ -11,14 +11,15 @@ import {
   RotateCcw,
   type LucideIcon,
 } from "lucide-react";
-import type { PaymentOutcome } from "@/app/helpers/website/paymentOutcome";
+import type { PaymentView } from "@/app/helpers/website/paymentOutcome";
 
-/* Each outcome has its own sign, so the state never depends on colour alone. */
-export const PAYMENT_OUTCOME_ICONS: Record<PaymentOutcome, LucideIcon> = {
+/* Each state has its own sign, so it never depends on colour alone. */
+export const PAYMENT_VIEW_ICONS: Record<PaymentView, LucideIcon> = {
   confirmed: Check,
   confirming: LoaderCircle,
   takingLonger: Clock,
   notPaid: CreditCard,
+  notPayable: Hourglass,
   expired: Hourglass,
   cancelled: CircleSlash,
   alreadyPaid: CircleCheck,

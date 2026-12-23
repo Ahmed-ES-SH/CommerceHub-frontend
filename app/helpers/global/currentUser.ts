@@ -44,11 +44,14 @@ async function requestedPath(): Promise<string | undefined> {
   return safeReturnPath((await headers()).get(PAGE_PATH_HEADER)) ?? undefined;
 }
 
+/** Sends the visitor to sign in, and back to this address after. */
+export async function redirectToSignIn(locale: Locale): Promise<never> {
+  redirect(routes.login(locale, await requestedPath()));
+}
+
 /** A visitor who is not signed in goes to sign in, and comes back here after. */
 export async function requireSignedIn(locale: Locale): Promise<Me> {
-  const me = await getCurrentUser();
-  if (!me) redirect(routes.login(locale, await requestedPath()));
-  return me;
+  return (await getCurrentUser()) ?? redirectToSignIn(locale);
 }
 
 /** The seller dashboard. Without a store it looks like a page that doesn't exist. */

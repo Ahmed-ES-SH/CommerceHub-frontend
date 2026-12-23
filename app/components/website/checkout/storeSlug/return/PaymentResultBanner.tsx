@@ -6,16 +6,16 @@ import CartBagMark from "@/app/components/website/shared/CartBagMark";
 import { richMessage } from "@/app/helpers/global/richMessage";
 import { storeThemeStyle } from "@/app/helpers/global/storeThemeStyle";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
-import type { PaymentOrderDetails } from "@/app/helpers/website/getPaymentResult";
+import type { PaymentResult } from "@/app/lib/website/paymentResultTypes";
 
 type Props = {
-  details: PaymentOrderDetails;
+  result: PaymentResult;
   headingRef: RefObject<HTMLHeadingElement | null>;
 };
 
-export default function PaymentResultBanner({ details, headingRef }: Props) {
+export default function PaymentResultBanner({ result, headingRef }: Props) {
   const t = useTranslation("paymentResult");
-  const store = details.order.store;
+  const { store } = result;
 
   return (
     <header className="awning-compact focus-on-dark z-2 print:hidden">
@@ -35,7 +35,7 @@ export default function PaymentResultBanner({ details, headingRef }: Props) {
           </div>
         </div>
         <div aria-hidden="true" className="hidden shrink-0 md:block" style={storeThemeStyle(store.theme)}>
-          <CartBagMark store={store} icons={details.items.map((line) => line.icon)} />
+          <CartBagMark store={store} icons={result.items.map((line) => line.icon)} />
         </div>
       </div>
     </header>

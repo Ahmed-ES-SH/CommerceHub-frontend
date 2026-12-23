@@ -108,18 +108,11 @@ export const routes = {
   /** PRD 5.1: checkout handles one store's bag. */
   checkout: (locale: Locale, storeSlug: string) => `/${locale}/checkout/${storeSlug}`,
   /**
-   * The address Stripe sends the shopper back to when the payment goes
-   * through.
+   * Laravel gives this address to Stripe, to send the shopper back to after
+   * paying. It adds canceled=1 when they left the payment page without paying.
    */
   paymentResult: (locale: Locale, storeSlug: string, orderNumber: string) =>
     withQuery(`/${locale}/checkout/${storeSlug}/return`, { order: orderNumber }),
-  /**
-   * The address Stripe sends the shopper back to when they leave the payment
-   * page without paying: it carries canceled=1. Nothing in the app links to
-   * it: the server gives it to Stripe.
-   */
-  paymentResultCanceled: (locale: Locale, storeSlug: string, orderNumber: string) =>
-    withQuery(`/${locale}/checkout/${storeSlug}/return`, { order: orderNumber, canceled: "1" }),
 
   // Auth
   /** `next` is where the shopper lands after signing in (signInDestination checks it). */
