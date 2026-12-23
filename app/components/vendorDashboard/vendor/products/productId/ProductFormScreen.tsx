@@ -4,10 +4,7 @@ import ProductForm from "@/app/components/vendorDashboard/vendor/products/produc
 import ProductFormFailure from "@/app/components/vendorDashboard/vendor/products/productId/ProductFormFailure";
 import { getProductFormData } from "@/app/helpers/dashboard/getProductFormData";
 import { requireStoreOwner } from "@/app/helpers/global/currentUser";
-import { getMockScenario } from "@/app/helpers/global/getMockScenario";
 import type { Locale } from "@/app/lib/global/locales";
-
-type SearchParams = Record<string, string | string[] | undefined>;
 
 /*
   Loads the product form's data, then hands it to the client form. A wrong id,
@@ -17,24 +14,19 @@ type SearchParams = Record<string, string | string[] | undefined>;
 export default async function ProductFormScreen({
   locale,
   productId,
-  searchParams,
 }: {
   locale: Locale;
   productId?: string;
-  searchParams: Promise<SearchParams>;
 }) {
   await requireStoreOwner(locale);
-  const params = await searchParams;
-  const outcome = await getProductFormData({ locale, productId, searchParams: params });
+  const outcome = await getProductFormData(locale, productId);
 
-  if (!outcome.ok) {
-    if (outcome.code === "NOT_FOUND") notFound();
-    return <ProductFormFailure />;
-  }
+  if (outcome.kind === "notFound") notFound();
+  if (outcome.kind === "failed") return <ProductFormFailure />;
 
   return (
     <FreshVisit>
-      <ProductForm data={outcome.data} scenario={getMockScenario(params)} />
+      <ProductForm data={outcome.data} />
     </FreshVisit>
   );
 }

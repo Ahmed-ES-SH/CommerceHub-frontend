@@ -16,16 +16,16 @@ export default function VendorProductRowMenu({
   storeSlug,
   readOnly,
   onArchive,
+  onUnarchive,
   onDelete,
-  onNominate,
 }: {
   locale: Locale;
   product: VendorProductSummary;
   storeSlug: string;
   readOnly: boolean;
   onArchive: (product: VendorProductSummary) => void;
+  onUnarchive: (product: VendorProductSummary) => void;
   onDelete: (product: VendorProductSummary) => void;
-  onNominate: (product: VendorProductSummary) => void;
 }) {
   const t = useTranslation("vendorProducts.rowMenu");
 
@@ -42,8 +42,8 @@ export default function VendorProductRowMenu({
         readOnly,
         texts: t,
         onArchive,
+        onUnarchive,
         onDelete,
-        onNominate,
       })}
       dir={localeDirection(locale)}
     />

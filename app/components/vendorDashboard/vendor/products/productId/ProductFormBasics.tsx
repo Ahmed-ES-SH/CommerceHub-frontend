@@ -7,7 +7,7 @@ import FieldWrapper, {
 import SelectField from "@/app/components/global/form/SelectField";
 import StoreAddressBox from "@/app/components/vendorDashboard/shared/StoreAddressBox";
 import ProductFormStatusNote from "@/app/components/vendorDashboard/vendor/products/productId/ProductFormStatusNote";
-import type { ProductCategoryOption } from "@/app/helpers/dashboard/getProductCategoryOptions";
+import type { ProductCategoryOption } from "@/app/helpers/dashboard/getSellerCategoryOptions";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import type { ProductFormErrors } from "@/app/hooks/dashboard/useProductFormErrors";
 import type { ProductFormState } from "@/app/hooks/dashboard/useProductForm";
@@ -49,6 +49,8 @@ export default function ProductFormBasics({
   const t = useTranslation("productForm");
   const choices = form.mode === "edit" ? productEditStatusChoices : productStatusChoices;
   const categoryGroups = groupCategories(form.categories);
+  // The API names a hidden category, and the public tree the form reads doesn't hold it.
+  const categoryHidden = form.product !== null && form.product.category === null;
 
   return (
     <section className="flex flex-col gap-5 rounded-2xl border border-kerb-line bg-canvas-white p-6 max-sm:p-4">
@@ -110,9 +112,10 @@ export default function ProductFormBasics({
       <SelectField
         id="product-category"
         label={t.fields.category}
+        hint={categoryHidden ? t.fields.categoryHidden : undefined}
         error={errors.errors.category}
         value={form.categoryId}
-        aria-required="true"
+        aria-required={categoryHidden ? undefined : "true"}
         disabled={form.readOnly}
         onChange={(event) => form.changeCategory(event.target.value)}
       >

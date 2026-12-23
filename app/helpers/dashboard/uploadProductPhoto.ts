@@ -1,52 +1,60 @@
-import type { ActionResult } from "@/app/lib/global/actionResult";
-
-export type UploadProductPhotoInput = {
-  /** Missing for a product that was never saved. */
-  productId?: string;
-  file: File;
-  /** "Try again", which the review state below lets through. */
-  retry: boolean;
-  /** From 0 to 100. */
-  onProgress: (percent: number) => void;
-  signal: AbortSignal;
-  /** The development state switch (app/helpers/global/getMockScenario.ts). */
-  scenario: string;
-};
-
-export type UploadProductPhotoResult = ActionResult<{ id: string }, "FAILED">;
-
-const SAMPLE_STEPS = 10;
-const SAMPLE_STEP_MS = 150;
-const SAMPLE_FAILS_AT_STEP = 6;
-let samplePhotos = 0;
+import { productAnswer, type SaveProblem } from "@/app/helpers/dashboard/productRequests";
+import type { VendorProductTarget } from "@/app/helpers/dashboard/vendorWriteProblem";
+import { bffAnswerOf, type BffAnswer } from "@/app/helpers/global/sendToBff";
+import { apiVendorImageAnswerSchema } from "@/app/lib/dashboard/vendorProductSchemas";
 
 /*
-  Uploads one photo of a product (build notes 6, Photos).
-
-  SWAP POINT: POST /api/vendor/products/{id}/images, multipart, with the file as
-  `image`. The API takes photos only for a product that exists, so a new
-  product's photos need an answer from the backend first. So do a saved
-  product's: the API adds a photo at once, but a removed one is only deleted
-  when the form is saved, so replacing one of 8 would be refused as a 9th
-  (specs/001-remaining-screens/contracts/api-gaps.md). fetch() doesn't report
-  how much was sent, so the progress needs XMLHttpRequest. An aborted upload
-  answers FAILED: whoever aborted it no longer reads the answer. The state
-  "?mock=uploadFailed" fails every first try.
+  Sends one photo of a product to /bff. fetch() doesn't say how much was sent,
+  so the progress needs XMLHttpRequest.
 */
-export async function uploadProductPhoto({
-  retry,
-  onProgress,
-  signal,
-  scenario,
-}: UploadProductPhotoInput): Promise<UploadProductPhotoResult> {
-  for (let step = 1; step <= SAMPLE_STEPS; step += 1) {
-    await new Promise((resolve) => setTimeout(resolve, SAMPLE_STEP_MS));
-    if (signal.aborted) return { ok: false, code: "FAILED" };
-    if (scenario === "uploadFailed" && !retry && step === SAMPLE_FAILS_AT_STEP) {
-      return { ok: false, code: "FAILED" };
-    }
-    onProgress((step / SAMPLE_STEPS) * 100);
-  }
-  samplePhotos += 1;
-  return { ok: true, data: { id: `local-photo-${samplePhotos}` } };
+
+/** Longer than the route may run (its maxDuration is 30 seconds). */
+const UPLOAD_TIMEOUT_MS = 35_000;
+
+export type UploadedPhoto = { id: string; sortOrder: number };
+
+type PhotoUploadResult =
+  | { ok: true; photo: UploadedPhoto }
+  | { ok: false; problem: SaveProblem };
+
+type PhotoToUpload = VendorProductTarget & {
+  file: File;
+  /** From 0 to 100. */
+  onProgress: (percent: number) => void;
+};
+
+const NO_ANSWER: BffAnswer = { kind: "failed", failure: { kind: "offline" } };
+
+function postPhoto({ productId, storeId, locale, file, onProgress }: PhotoToUpload): Promise<BffAnswer> {
+  const form = new FormData();
+  form.set("image", file);
+  form.set("store_id", String(storeId));
+
+  return new Promise((resolve) => {
+    const request = new XMLHttpRequest();
+    request.open("POST", `/bff/vendor/products/${productId}/images`);
+    request.setRequestHeader("Accept-Language", locale);
+    request.timeout = UPLOAD_TIMEOUT_MS;
+    request.upload.onprogress = (event) => {
+      if (event.lengthComputable) onProgress(Math.round((event.loaded / event.total) * 100));
+    };
+    request.onload = () => {
+      const retryAfter = request.getResponseHeader("retry-after");
+      resolve(bffAnswerOf(request.status, retryAfter, request.responseText));
+    };
+    request.onerror = () => resolve(NO_ANSWER);
+    request.ontimeout = () => resolve(NO_ANSWER);
+    request.onabort = () => resolve(NO_ANSWER);
+    request.send(form);
+  });
+}
+
+export async function uploadProductPhoto(photo: PhotoToUpload): Promise<PhotoUploadResult> {
+  const answer = productAnswer(await postPhoto(photo));
+  if (!answer.ok) return answer;
+  const saved = apiVendorImageAnswerSchema.safeParse(answer.body);
+  // The API said yes, but which photo it made can't be read here.
+  if (!saved.success) return { ok: false, problem: { kind: "lost" } };
+  const { id, sort_order: sortOrder } = saved.data.data;
+  return { ok: true, photo: { id: String(id), sortOrder } };
 }

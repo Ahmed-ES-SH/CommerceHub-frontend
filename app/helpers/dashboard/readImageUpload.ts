@@ -1,22 +1,21 @@
 import "server-only";
-import { STORE_LOGO_MAX_BYTES } from "@/app/lib/dashboard/storeLogo";
 import { storeIdSchema } from "@/app/lib/dashboard/vendorStoreSchemas";
 
 /*
-  The logo a browser uploads, with the id of the store it is for.
-  Content-Length can be missing or wrong, so the bytes are counted as they
-  arrive and nothing past the limit is read.
+  A picture a browser uploads (a store's logo, a product's photo), with the id
+  of the store it is for. Content-Length can be missing or wrong, so the bytes
+  are counted as they arrive and nothing past the limit is read.
 */
 
 /** What the form may add around the file: boundaries, headers, the file's name, the store's id. */
 const FORM_ALLOWANCE_BYTES = 16 * 1024;
 
-type LogoForm = { logo: File; storeId: number };
+type ImageForm = { file: File; storeId: number };
 
-type LogoUpload =
-  | ({ kind: "ok" } & LogoForm)
+type ImageUpload =
+  | ({ kind: "ok" } & ImageForm)
   | { kind: "tooLarge" }
-  /** Not a form that holds one logo, the store's id and nothing else. */
+  /** Not a form that holds one picture, the store's id and nothing else. */
   | { kind: "unreadable" };
 
 /** The whole body, or null as soon as it is longer than `maxBytes`. */
@@ -43,23 +42,28 @@ function storeIdOf(value: FormDataEntryValue | null): number | null {
 }
 
 /* Two fields, and with both names found that is one of each. */
-function readLogoForm(form: FormData): LogoForm | null {
+function readImageForm(form: FormData, field: string): ImageForm | null {
   if ([...form.keys()].length !== 2) return null;
-  const logo = form.get("logo");
+  const file = form.get(field);
   const storeId = storeIdOf(form.get("store_id"));
-  return logo instanceof File && storeId !== null ? { logo, storeId } : null;
+  return file instanceof File && storeId !== null ? { file, storeId } : null;
 }
 
-export async function readLogoUpload(request: Request): Promise<LogoUpload> {
+/** The picture in `field`, at most `maxBytes` of it, and `store_id`. */
+export async function readImageUpload(
+  request: Request,
+  field: string,
+  maxBytes: number,
+): Promise<ImageUpload> {
   if (!request.body) return { kind: "unreadable" };
   try {
-    const body = await readAtMost(request.body, STORE_LOGO_MAX_BYTES + FORM_ALLOWANCE_BYTES);
+    const body = await readAtMost(request.body, maxBytes + FORM_ALLOWANCE_BYTES);
     if (!body) return { kind: "tooLarge" };
     const contentType = request.headers.get("content-type") ?? "";
     const form = await new Response(body, { headers: { "Content-Type": contentType } }).formData();
-    const upload = readLogoForm(form);
+    const upload = readImageForm(form, field);
     if (!upload) return { kind: "unreadable" };
-    return upload.logo.size > STORE_LOGO_MAX_BYTES ? { kind: "tooLarge" } : { kind: "ok", ...upload };
+    return upload.file.size > maxBytes ? { kind: "tooLarge" } : { kind: "ok", ...upload };
   } catch {
     // Not a form at all, or the upload broke off.
     return { kind: "unreadable" };

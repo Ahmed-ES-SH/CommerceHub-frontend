@@ -35,8 +35,12 @@ export function productFormSchemaMessages(
     categoryRequired: texts.fields.categoryRequired,
     skuRequired: texts.fields.skuRequired,
     skuTooLong: formatMessage(texts.fields.skuTooLong, { max: PRODUCT_SKU_MAX }),
-    skuUsed: (other) =>
-      formatMessage(texts.fields.skuTaken, { product: optionLabel(other, texts, joiner) }),
+    skuUsed: (other, removed) => {
+      const option = optionLabel(other, texts, joiner);
+      return removed
+        ? formatMessage(texts.fields.skuHeld, { option })
+        : formatMessage(texts.fields.skuTaken, { product: option });
+    },
     priceRequired: texts.fields.priceRequired,
     priceTooHigh: formatMessage(texts.fields.priceTooHigh, {
       max: formatMoney(PRODUCT_PRICE_MAX_CENTS, locale),

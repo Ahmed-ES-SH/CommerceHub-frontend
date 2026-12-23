@@ -1,4 +1,4 @@
-import { Archive, ExternalLink, Eye, Pencil, Star, Trash2 } from "lucide-react";
+import { Archive, ArchiveRestore, ExternalLink, Eye, Pencil, Trash2 } from "lucide-react";
 import type { MenuRow } from "@/app/components/ui/Menu";
 import type { VendorProductSummary } from "@/app/lib/dashboard/vendorTypes";
 import type { Locale } from "@/app/lib/global/locales";
@@ -10,8 +10,8 @@ type MenuTexts = {
   edit: string;
   viewDetails: string;
   viewInStore: string;
-  nominate: string;
   archive: string;
+  unarchive: string;
   delete: string;
 };
 
@@ -26,8 +26,8 @@ export function vendorProductMenuRows({
   readOnly,
   texts,
   onArchive,
+  onUnarchive,
   onDelete,
-  onNominate,
 }: {
   locale: Locale;
   product: VendorProductSummary;
@@ -35,8 +35,8 @@ export function vendorProductMenuRows({
   readOnly: boolean;
   texts: MenuTexts;
   onArchive: (product: VendorProductSummary) => void;
+  onUnarchive: (product: VendorProductSummary) => void;
   onDelete: (product: VendorProductSummary) => void;
-  onNominate: (product: VendorProductSummary) => void;
 }): MenuRow[] {
   const editHref = routes.vendor.product(locale, product.id);
 
@@ -54,24 +54,22 @@ export function vendorProductMenuRows({
       icon: <ExternalLink {...ICON} />,
       href: routes.product(locale, storeSlug, product.slug),
     });
-    // A product that was not chosen may be nominated again.
-    if (product.featured_status === "none" || product.featured_status === "rejected") {
-      rows.push({
-        id: "nominate",
-        label: texts.nominate,
-        icon: <Star {...ICON} />,
-        onSelect: () => onNominate(product),
-      });
-    }
   }
-  if (product.status !== "archived") {
-    rows.push({
-      id: "archive",
-      label: texts.archive,
-      icon: <Archive {...ICON} />,
-      onSelect: () => onArchive(product),
-    });
-  }
+  rows.push(
+    product.status === "archived"
+      ? {
+          id: "unarchive",
+          label: texts.unarchive,
+          icon: <ArchiveRestore {...ICON} />,
+          onSelect: () => onUnarchive(product),
+        }
+      : {
+          id: "archive",
+          label: texts.archive,
+          icon: <Archive {...ICON} />,
+          onSelect: () => onArchive(product),
+        },
+  );
   rows.push({
     id: "delete",
     label: texts.delete,

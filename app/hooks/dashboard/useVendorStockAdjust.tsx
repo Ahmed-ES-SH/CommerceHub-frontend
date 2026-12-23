@@ -3,7 +3,9 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect, useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
-import { adjustVendorStock, type StockAdjustment } from "@/app/helpers/dashboard/adjustVendorStock";
+import { adjustVendorStock } from "@/app/helpers/dashboard/adjustVendorStock";
+import { reloadStalePage } from "@/app/helpers/dashboard/reloadStalePage";
+import type { VendorWriteProblem } from "@/app/helpers/dashboard/vendorWriteProblem";
 import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { formatNumber } from "@/app/helpers/global/formatNumber";
 import { formatPlural } from "@/app/helpers/global/formatPlural";
@@ -22,16 +24,7 @@ import type { Locale } from "@/app/lib/global/locales";
 /** `open` is apart from the rest, so the panel keeps its words while it closes. */
 type PanelState = { product: StockPanelProduct; options: VendorStockOption[]; open: boolean };
 
-/** The form as the API takes it: one signed change for each option, and the trimmed note. */
-function adjustmentOf(options: VendorStockOption[], values: StockAdjustValues): StockAdjustment {
-  const deltas = deltasOf(values, options.length);
-  return {
-    changes: options.map((option, index) => ({ variant_id: option.id, delta: deltas[index] })),
-    note: values.note.trim(),
-  };
-}
-
-const blankValues =(optionCount: number): StockAdjustValues => ({
+const blankValues = (optionCount: number): StockAdjustValues => ({
   mode: "add",
   amounts: Array.from({ length: optionCount }, () => 0),
   note: "",
@@ -39,25 +32,30 @@ const blankValues =(optionCount: number): StockAdjustValues => ({
 
 /*
   The Adjust stock panel of the products page and of the product form (build
-  notes 5). The numbers of the rows change only after the helper answered. A
+  notes 5). The numbers of the rows change only after the server answered. A
   failed answer keeps the panel open with what was typed; "the stock changed
   in the meantime" swaps in the new numbers, shows a notice and keeps what was
   typed too. Leaving with typed numbers asks first.
 */
 export function useVendorStockAdjust({
   locale,
-  scenario,
+  storeId,
   onSaved,
+  onNumbersChanged,
 }: {
   locale: Locale;
-  scenario: string;
+  /** The store the page shows. */
+  storeId: number;
+  /** A save went through: the panel's options with their units now. */
   onSaved: (productId: string, options: VendorStockOption[]) => void;
+  /** A save was refused because the units had moved: the options with their units now. */
+  onNumbersChanged?: (productId: string, options: VendorStockOption[]) => void;
 }) {
   const t = useTranslation("stockAdjust");
   const { showToast } = useToast();
   const [panel, setPanel] = useState<PanelState | null>(null);
   const [busy, setBusy] = useState(false);
-  const [failed, setFailed] = useState(false);
+  const [problem, setProblem] = useState<Exclude<VendorWriteProblem, "STALE"> | null>(null);
   const [changed, setChanged] = useState(false);
   const [leaveOpen, setLeaveOpen] = useState(false);
   const options = panel?.options ?? [];
@@ -85,7 +83,9 @@ export function useVendorStockAdjust({
 
   // New numbers can turn a typed amount into one that is too much: check again.
   const optionCount = options.length;
-  const optionsKey = options.map((option) => `${option.id}:${option.reserved}`).join("|");
+  const optionsKey = options
+    .map((option) => `${option.id}:${option.reserved}:${option.available}`)
+    .join("|");
   useEffect(() => {
     if (!changed || !optionsKey) return;
     void form.trigger(
@@ -101,7 +101,7 @@ export function useVendorStockAdjust({
 
   function openPanel(product: StockPanelProduct) {
     form.reset(blankValues(product.options.length));
-    setFailed(false);
+    setProblem(null);
     setChanged(false);
     setPanel({ product, options: product.options, open: true });
   }
@@ -134,17 +134,30 @@ export function useVendorStockAdjust({
   const submit = form.handleSubmit(async (submitted) => {
     if (!panel) return;
     setBusy(true);
-    setFailed(false);
-    const result = await adjustVendorStock(adjustmentOf(panel.options, submitted), panel.options, scenario);
-    setBusy(false);
+    setProblem(null);
+    const result = await adjustVendorStock({
+      productId: panel.product.id,
+      storeId,
+      locale,
+      options: panel.options,
+      deltas: deltasOf(submitted, panel.options.length),
+      note: submitted.note.trim(),
+    });
 
     if (result.ok) {
+      setBusy(false);
       saved(panel.product, result.data.options);
-    } else if (result.code === "STOCK_CHANGED") {
+      return;
+    }
+    // The page is being left, so the panel stays busy.
+    if (result.code === "STALE") return reloadStalePage(t.stale);
+    setBusy(false);
+    if (result.code === "STOCK_CHANGED") {
       setPanel({ ...panel, options: result.options });
       setChanged(true);
+      onNumbersChanged?.(panel.product.id, result.options);
     } else {
-      setFailed(true);
+      setProblem(result.code);
     }
   });
 
@@ -152,7 +165,8 @@ export function useVendorStockAdjust({
     panel,
     form,
     busy,
-    failed,
+    /** Why the last save didn't go through, or null. */
+    problem: problem && t.problems[problem],
     changed,
     typed,
     leaveOpen,

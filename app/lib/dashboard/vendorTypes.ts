@@ -1,4 +1,4 @@
-import type { CategoryRef, ImageResource } from "@/app/lib/global/catalogTypes";
+import type { CategoryRef, ImageResource, Paginated } from "@/app/lib/global/catalogTypes";
 import type {
   FulfillmentStatus,
   OrderStatus,
@@ -37,6 +37,8 @@ export type VendorProductVariant = {
   /** What shoppers can still buy: on hand minus reserved. */
   available: number;
   status: "active" | "archived";
+  /** Its saved place among the product's options: the lowest comes first. */
+  position: number;
 };
 
 export type VendorProduct = {
@@ -50,18 +52,34 @@ export type VendorProduct = {
   images: ImageResource[];
   icon: ProductIconName;
   variants: VendorProductVariant[];
-  price_from_cents: number;
-  price_to_cents: number;
+  /** Null while no option is on sale. */
+  price_from_cents: number | null;
+  price_to_cents: number | null;
 };
 
 /** One option's units, as the list's warnings and the Adjust stock panel read them. */
 export type VendorStockOption = {
+  /** The variant's id: `variant_id` of a stock change, whose `on_hand_seen` is `on_hand`. */
   id: string;
   title: string;
   sku: string;
   on_hand: number;
   reserved: number;
   available: number;
+};
+
+/** One change of an option's stock on hand, as the product's history lists it. */
+export type VendorStockMovement = {
+  id: string;
+  /** The option it changed: VendorProductVariant.id. */
+  variant_id: string;
+  /** A sale, a restock or the seller's own change. */
+  type: "commit" | "restock" | "adjustment";
+  /** Signed: negative when units left. */
+  on_hand_delta: number;
+  on_hand_after: number;
+  note: string | null;
+  created_at: string;
 };
 
 /** One row of the products list (build notes 5). */
@@ -73,8 +91,9 @@ export type VendorProductSummary = {
   category: CategoryRef | null;
   status: VendorProductStatus;
   featured_status: VendorFeaturedStatus;
-  price_from_cents: number;
-  price_to_cents: number;
+  /** Null while no option is on sale. */
+  price_from_cents: number | null;
+  price_to_cents: number | null;
   compare_at_from_cents: number | null;
   on_hand: number;
   reserved: number;
@@ -90,6 +109,22 @@ export type VendorProductSummary = {
   /** The options that are nearly gone, named in the row ("Rust: 2 left"). */
   low_options: VendorStockOption[];
 };
+
+/** How many products each filter of the list holds (`meta.counts`). */
+export type ProductCounts = Record<VendorProductStatus | "all" | "low_stock" | "sold_out", number>;
+
+/** The filters of the products list, as the address holds them. */
+export type VendorProductFilters = {
+  status?: string;
+  q?: string;
+  sort?: string;
+  page?: number;
+};
+
+export type VendorProductList = Paginated<VendorProductSummary> & { counts: ProductCounts };
+
+/** `ok: false` is a list that couldn't be read, never an empty one. */
+export type VendorProductsPageResult = { ok: true; list: VendorProductList } | { ok: false };
 
 /** What the Adjust stock panel reads of a product. The product form passes one option. */
 export type StockPanelProduct = Pick<VendorProductSummary, "id" | "name" | "icon" | "options"> & {

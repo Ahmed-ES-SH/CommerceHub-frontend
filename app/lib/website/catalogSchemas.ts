@@ -58,7 +58,7 @@ const categorySchema = z.object({
   name_ar: z.string(),
 });
 
-const productImageSchema = z.object({
+export const apiProductImageSchema = z.object({
   id: z.number(),
   urls: urlsSchema,
   width: z.number(),
@@ -98,7 +98,7 @@ export const apiProductPageSchema = z.object({
   name: z.string(),
   description: z.nullable(z.string()),
   category: z.nullable(categorySchema),
-  images: z.array(productImageSchema),
+  images: z.array(apiProductImageSchema),
   variants: z.array(variantSchema),
   store: apiStoreCardSchema,
 });
@@ -170,6 +170,6 @@ export type ApiProductCard = z.infer<typeof apiProductCardSchema>;
 export type ApiProductPage = z.infer<typeof apiProductPageSchema>;
 export type ApiVariantAvailability = z.infer<typeof apiVariantAvailabilitySchema>;
 export type ApiCardImage = z.infer<typeof cardImageSchema>;
-export type ApiProductImage = z.infer<typeof productImageSchema>;
+export type ApiProductImage = z.infer<typeof apiProductImageSchema>;
 export type ApiVariant = z.infer<typeof variantSchema>;
 export type ApiTheme = z.infer<typeof themeSchema>;

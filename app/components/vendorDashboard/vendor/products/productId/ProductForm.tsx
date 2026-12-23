@@ -6,9 +6,11 @@ import DashboardPageHeading from "@/app/components/global/DashboardPageHeading";
 import ErrorSummary from "@/app/components/global/form/ErrorSummary";
 import SaveBar from "@/app/components/global/form/SaveBar";
 import ProductFormBasics from "@/app/components/vendorDashboard/vendor/products/productId/ProductFormBasics";
+import ProductFormHistory from "@/app/components/vendorDashboard/vendor/products/productId/ProductFormHistory";
 import ProductFormOptions from "@/app/components/vendorDashboard/vendor/products/productId/ProductFormOptions";
 import ProductFormPhotos from "@/app/components/vendorDashboard/vendor/products/productId/ProductFormPhotos";
 import ProductFormPreview from "@/app/components/vendorDashboard/vendor/products/productId/ProductFormPreview";
+import ProductFormSaveFailure from "@/app/components/vendorDashboard/vendor/products/productId/ProductFormSaveFailure";
 import ProductFormSuspendedNote from "@/app/components/vendorDashboard/vendor/products/productId/ProductFormSuspendedNote";
 import VendorStockDialog from "@/app/components/vendorDashboard/shared/VendorStockDialog";
 import { isPickedPhoto } from "@/app/helpers/dashboard/isPickedPhoto";
@@ -27,33 +29,19 @@ import { routes } from "@/app/lib/global/routes";
 
 /*
   The vendor product form (screen V5, build notes 6): the basics, the status,
-  the photos, one version or several options, the preview, saving and the
-  store states. The dialogs stand outside the form: Adjust stock is a form of
-  its own.
+  the photos, one version or several options, the preview, the stock history
+  of a saved product, saving and the store states. The dialogs stand outside
+  the form: Adjust stock is a form of its own.
 */
-export default function ProductForm({
-  data,
-  scenario,
-}: {
-  data: ProductFormData;
-  scenario: string;
-}) {
+export default function ProductForm({ data }: { data: ProductFormData }) {
   const locale = useLocale();
   const t = useTranslation("productForm");
   const readOnly = data.store.status === "suspended";
-  const editing = data.mode === "edit";
   const formRef = useRef<HTMLFormElement>(null);
-  const form = useProductForm({
-    mode: data.mode,
-    product: data.product,
-    store: data.store,
-    theme: data.theme,
-    categories: data.categories,
-    readOnly,
-    scenario,
-  });
+  const form = useProductForm({ ...data, readOnly });
   const errors = useProductFormErrors(form);
-  const save = useProductFormSave({ productForm: form, errors, scenario });
+  const save = useProductFormSave({ productForm: form, errors });
+  const editing = form.mode === "edit";
 
   const { uploadingCount } = form.photos;
   const typedName = (form.name ?? "").trim();
@@ -62,7 +50,7 @@ export default function ProductForm({
     !readOnly && !save.saving && uploadingCount === 0 && !(editing && !form.dirty);
   useSaveShortcut(formRef, shortcutEnabled);
 
-  const title = editing ? <bdi>{data.product?.name || t.title.edit}</bdi> : t.title.new;
+  const title = editing ? <bdi>{form.product?.name || typedName || t.title.edit}</bdi> : t.title.new;
   const description = editing
     ? t.title.edit
     : formatMessage(t.subtitleNew, { store: isolate(data.store.name) });
@@ -106,14 +94,7 @@ export default function ProductForm({
           title={errors.summaryTitle}
           errors={save.showSummary ? errors.summary : []}
         />
-        {save.failure && (
-          <p
-            role="alert"
-            className="m-0 rounded-[10px] border-2 border-error-brick p-4 font-semibold text-error-brick"
-          >
-            {save.failure}
-          </p>
-        )}
+        {save.failure && <ProductFormSaveFailure failure={save.failure} />}
 
         <fieldset disabled={save.saving} className="m-0 min-w-0 border-0 p-0">
           <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start">
@@ -140,6 +121,14 @@ export default function ProductForm({
             </div>
           </div>
         </fieldset>
+
+        {form.productId && (
+          <ProductFormHistory
+            productId={form.productId}
+            history={form.stockHistory}
+            variants={form.product?.variants ?? []}
+          />
+        )}
 
         {!readOnly && (
           <SaveBar

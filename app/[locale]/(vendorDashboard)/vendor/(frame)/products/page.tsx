@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import VendorSampleNote from "@/app/components/vendorDashboard/shared/VendorSampleNote";
 import VendorProductsLoading from "@/app/components/vendorDashboard/vendor/products/VendorProductsLoading";
 import VendorProductsScreen, {
   type VendorProductsSearchParams,
@@ -23,7 +22,7 @@ export async function generateMetadata({ params }: VendorProductsPageProps): Pro
 
 /*
   V4 Products (build notes 5): the seller's shelf with its filters, search,
-  row menu and the archive and delete dialogs. The address is read inside the
+  row menu and the archive, unarchive and delete dialogs. The address is read inside the
   Suspense boundary, so the frame stands while the page loads.
 */
 export default async function VendorProductsPage({
@@ -34,11 +33,8 @@ export default async function VendorProductsPage({
   if (!hasLocale(locale)) notFound();
 
   return (
-    <>
-      <VendorSampleNote />
-      <Suspense fallback={<VendorProductsLoading locale={locale} />}>
-        <VendorProductsScreen locale={locale} searchParams={searchParams} />
-      </Suspense>
-    </>
+    <Suspense fallback={<VendorProductsLoading locale={locale} />}>
+      <VendorProductsScreen locale={locale} searchParams={searchParams} />
+    </Suspense>
   );
 }

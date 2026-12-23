@@ -1,36 +1,29 @@
 import { LOW_STOCK_MAX } from "@/app/lib/dashboard/vendorConstants";
-import type {
-  VendorProductStatus,
-  VendorProductSummary,
-  VendorStockOption,
-} from "@/app/lib/dashboard/vendorTypes";
+import type { ApiStockRow } from "@/app/lib/dashboard/vendorProductSchemas";
+import type { VendorProductStatus, VendorStockOption } from "@/app/lib/dashboard/vendorTypes";
 
 /*
-  The stock rules of the products list, in one place so the server's list and
-  the page after a stock change cannot disagree. No sample data lives here,
-  so the browser may import it.
+  A product's options as the pages read their units. No sample data lives
+  here, so the browser may import it.
 */
 
-export type StockSummary = Pick<
-  VendorProductSummary,
-  "on_hand" | "reserved" | "available" | "low_stock" | "sold_out" | "low_options"
->;
+/** One of Laravel's stock rows as a page reads it: a product without options goes by its name. */
+export function toStockOption(row: ApiStockRow, productName: string): VendorStockOption {
+  return {
+    id: String(row.variant_id),
+    title: row.variant_label || productName,
+    sku: row.sku,
+    on_hand: row.on_hand,
+    reserved: row.reserved,
+    available: row.available,
+  };
+}
 
-/** The units of a product and the warnings of its row; only a product on sale warns. */
-export function stockSummary(
+/** The nearly gone options a row of the list names; only a product on sale warns. */
+export function lowStockOptions(
   status: VendorProductStatus,
   options: VendorStockOption[],
-): StockSummary {
-  const onSale = status === "active";
-  const lowOptions = onSale
-    ? options.filter((option) => option.available > 0 && option.available <= LOW_STOCK_MAX)
-    : [];
-  return {
-    on_hand: options.reduce((sum, option) => sum + option.on_hand, 0),
-    reserved: options.reduce((sum, option) => sum + option.reserved, 0),
-    available: options.reduce((sum, option) => sum + option.available, 0),
-    low_stock: lowOptions.length > 0,
-    sold_out: onSale && options.every((option) => option.available === 0),
-    low_options: lowOptions,
-  };
+): VendorStockOption[] {
+  if (status !== "active") return [];
+  return options.filter((option) => option.available > 0 && option.available <= LOW_STOCK_MAX);
 }

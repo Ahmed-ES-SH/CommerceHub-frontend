@@ -1,8 +1,9 @@
 "use client";
 
-import { useCallback, useId, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useId, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { useWatch, type UseFormReturn } from "react-hook-form";
 import { photoFieldId } from "@/app/helpers/dashboard/productFormFieldIds";
+import { createPhotoFiles, type PhotoUpload } from "@/app/helpers/dashboard/productPhotoFiles";
 import {
   movePhoto,
   removePhoto,
@@ -10,8 +11,7 @@ import {
   withPhotoId,
   type PhotoPick,
 } from "@/app/helpers/dashboard/productPhotoList";
-import { createPhotoUploads, type PhotoUpload } from "@/app/helpers/dashboard/productPhotoUploads";
-import { uploadProductPhoto } from "@/app/helpers/dashboard/uploadProductPhoto";
+import type { PhotoUploadHost } from "@/app/helpers/dashboard/productSaveRun";
 import {
   PRODUCT_PHOTOS_MAX,
   type ProductFormPhoto,
@@ -25,19 +25,16 @@ const NOTHING_REFUSED: PhotoRefusals = { refused: [], overLimit: 0 };
 
 /*
   The photos of the product form (build notes 6, Photos): the list in the
-  form's values, with the uploads beside it. The rules are in
-  app/helpers/dashboard/productPhotoList.ts, the uploads and the previews in
-  productPhotoUploads.ts.
+  form's values, with the picked files beside it. A picked photo stays on this
+  device until the product is saved. The rules are in
+  app/helpers/dashboard/productPhotoList.ts, the files and the previews in
+  productPhotoFiles.ts.
 */
 export default function useProductFormPhotos({
   form,
-  productId,
-  scenario,
   focus,
 }: {
   form: UseFormReturn<ProductFormValues>;
-  productId: string | undefined;
-  scenario: string;
   focus: (ids: readonly string[]) => void;
 }) {
   // Next.js can keep another product form in the page, hidden, so the ids of
@@ -52,15 +49,26 @@ export default function useProductFormPhotos({
 
   const write = (next: ProductFormPhoto[]) => form.setValue("photos", next, { shouldDirty: true });
 
-  const [uploads] = useState(() =>
-    createPhotoUploads({
-      upload: (input) => uploadProductPhoto({ ...input, productId, scenario }),
-      onUploaded: (key, id) => write(withPhotoId(form.getValues("photos"), key, id)),
-    }),
-  );
-  const uploadOf = useSyncExternalStore(uploads.subscribe, uploads.read, uploads.read);
+  const [files] = useState(createPhotoFiles);
+  const uploadOf = useSyncExternalStore(files.subscribe, files.read, files.read);
 
-  // The preview comes from the uploads: the form's own url stays as it was
+  /** What a save needs of the photos. */
+  const host = useMemo<PhotoUploadHost>(
+    () => ({
+      fileOf: files.fileOf,
+      uploading: files.uploading,
+      failed: files.failed,
+      uploaded: (key, { id }) => {
+        files.uploaded(key);
+        form.setValue("photos", withPhotoId(form.getValues("photos"), key, id), {
+          shouldDirty: true,
+        });
+      },
+    }),
+    [files, form],
+  );
+
+  // The preview comes from the files: the form's own url stays as it was
   // picked, so a page that comes back with new previews has no new changes.
   const list: ProductFormPhotoView[] = photos.map((photo) => ({
     ...photo,
@@ -69,15 +77,15 @@ export default function useProductFormPhotos({
     percent: uploadOf[photo.key]?.percent ?? 100,
   }));
 
-  function add(files: File[]) {
+  function add(picked: File[]) {
     const before = form.getValues("photos");
-    const { accepted, ...notAdded } = sortPickedFiles(files, before.length);
+    const { accepted, ...notAdded } = sortPickedFiles(picked, before.length);
     setRefusals(notAdded);
     if (accepted.length === 0) return;
     const added = accepted.map((file) => {
       photosMade.current += 1;
       const key = `${formId}-photo-${photosMade.current}`;
-      return { key, id: null, url: uploads.add(key, file), fileName: file.name };
+      return { key, id: null, url: files.add(key, file), fileName: file.name };
     });
     write([...before, ...added]);
     // The last free place takes the upload square away, and the focus with it.
@@ -113,26 +121,26 @@ export default function useProductFormPhotos({
 
   function remove(key: string) {
     const next = removePhoto(form.getValues("photos"), key);
-    uploads.remove(key);
+    files.remove(key);
     write(next.photos);
     setMoved(null);
     focus([next.nextKey ? photoFieldId(next.nextKey, "remove") : addId]);
   }
 
-  function retry(key: string) {
-    uploads.retry(key);
-    // "Try again" leaves the tile, so the focus goes to the tile.
-    focus([photoFieldId(key, "tile")]);
+  /** After a read: the upload that got no answer turned out to be there. */
+  function settleLost(read: ProductFormPhoto[]) {
+    const key = files.lostKey();
+    if (key && read.some((photo) => photo.key === key && photo.id)) files.uploaded(key);
   }
 
   /** After a save: what isn't in the form any more is let go, and the messages with it. */
   const startAgain = useCallback(
     (saved: ProductFormPhoto[]) => {
-      uploads.keepOnly(saved.map((photo) => photo.key));
+      files.keepOnly(saved.map((photo) => photo.key));
       setRefusals(NOTHING_REFUSED);
       setMoved(null);
     },
-    [uploads],
+    [files],
   );
 
   return {
@@ -140,15 +148,16 @@ export default function useProductFormPhotos({
     addId,
     full: list.length >= PRODUCT_PHOTOS_MAX,
     uploadingCount: list.filter((photo) => photo.state === "uploading").length,
-    failed: list.filter((photo) => photo.state === "failed"),
     refusals,
     moved,
+    host,
+    lostKey: files.lostKey,
     add,
     move,
     moveBy,
     makeMain,
     remove,
-    retry,
+    settleLost,
     startAgain,
   };
 }

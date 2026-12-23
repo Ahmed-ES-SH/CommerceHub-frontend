@@ -27,15 +27,15 @@ export type VendorProductRowsProps = {
   storeSlug: string;
   /** A suspended store may only look at its products. */
   readOnly: boolean;
-  /** The names of categories in the page's language, by slug. */
+  /** The rows' category names in the page's language, by category id. */
   categoryNames: Record<string, string>;
   onArchive: (product: VendorProductSummary) => void;
+  onUnarchive: (product: VendorProductSummary) => void;
   onDelete: (product: VendorProductSummary) => void;
-  onNominate: (product: VendorProductSummary) => void;
   onAdjust: (product: VendorProductSummary) => void;
 };
 
-const head = "py-2 px-3 text-[0.88rem] font-semibold whitespace-nowrap text-dusk-ink text-start";
+const head = "py-2 px-3 text-[0.88rem] font-semibold text-dusk-ink text-start";
 const cell = "px-3 py-2 align-middle";
 const sortableHead = "py-2";
 const featuredHelpId = "vendor-products-featured-help";
@@ -52,8 +52,8 @@ export default function VendorProductsTable({
   readOnly,
   categoryNames,
   onArchive,
+  onUnarchive,
   onDelete,
-  onNominate,
   onAdjust,
   sort,
   sortHref,
@@ -128,22 +128,15 @@ export default function VendorProductsTable({
                   </div>
                 </div>
               </td>
-              <td
-                className={cn(
-                  cell,
-                  "hidden whitespace-nowrap text-[0.92rem] text-dusk-ink min-[90rem]:table-cell",
-                )}
-              >
-                {product.category
-                  ? (categoryNames[product.category.slug] ?? product.category.name)
-                  : "—"}
+              <td className={cn(cell, "hidden text-[0.92rem] text-dusk-ink min-[90rem]:table-cell")}>
+                {product.category ? categoryNames[product.category.id] : "—"}
               </td>
-              <td className={cn(cell, "whitespace-nowrap text-[0.95rem] font-semibold text-night-ink")}>
+              <td className={cn(cell, "text-[0.95rem] font-semibold text-night-ink")}>
                 <span className="tnum">
                   <VendorProductPrice product={product} locale={locale} />
                 </span>
               </td>
-              <td className={cn(cell, "w-px whitespace-nowrap")}>
+              <td className={cell}>
                 <VendorProductStock product={product} locale={locale} display="count" />
               </td>
               <td className={cn(cell, "whitespace-nowrap")}>
@@ -165,8 +158,8 @@ export default function VendorProductsTable({
                     storeSlug={storeSlug}
                     readOnly={readOnly}
                     onArchive={onArchive}
+                    onUnarchive={onUnarchive}
                     onDelete={onDelete}
-                    onNominate={onNominate}
                   />
                 </div>
               </td>

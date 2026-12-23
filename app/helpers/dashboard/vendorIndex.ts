@@ -1,4 +1,3 @@
-import { stockSummary } from "@/app/helpers/dashboard/vendorStock";
 import { LIST_PER_PAGE } from "@/app/lib/dashboard/vendorConstants";
 import { COPPER_KETTLE_SLUG } from "@/app/lib/dashboard/mockData/copperKettleOrders";
 import type {
@@ -7,9 +6,7 @@ import type {
   VendorOrderSummary,
   VendorPendingDay,
   VendorProduct,
-  VendorProductSummary,
   VendorProductVariant,
-  VendorStockOption,
 } from "@/app/lib/dashboard/vendorTypes";
 import { mockAllStores } from "@/app/lib/global/mockData";
 import type { Paginated, StoreCard } from "@/app/lib/global/catalogTypes";
@@ -53,53 +50,6 @@ export function activeVariants(product: VendorProduct): VendorProductVariant[] {
   return product.variants.filter((variant) => variant.status === "active");
 }
 
-/** The units of each option on the shelf, as the list and the Adjust stock panel read them. */
-function stockOptions(product: VendorProduct): VendorStockOption[] {
-  return activeVariants(product).map((variant) => ({
-    id: variant.id,
-    title: variant.title,
-    sku: variant.sku,
-    on_hand: variant.on_hand,
-    reserved: variant.reserved,
-    available: variant.available,
-  }));
-}
-
-/** One row of the products list (build notes 5). */
-export function toProductSummary(product: VendorProduct): VendorProductSummary {
-  const options = stockOptions(product);
-  const cheapest = product.variants.reduce((low, variant) =>
-    variant.price_cents < low.price_cents ? variant : low,
-  );
-  return {
-    id: product.id,
-    slug: product.slug,
-    name: product.name,
-    description: product.description,
-    category: product.category,
-    status: product.status,
-    featured_status: product.featured_status,
-    price_from_cents: product.price_from_cents,
-    price_to_cents: product.price_to_cents,
-    compare_at_from_cents: cheapest.compare_at_price_cents,
-    ...stockSummary(product.status, options),
-    variants_count: product.variants.length,
-    image: product.images[0] ?? null,
-    icon: product.icon,
-    options,
-  };
-}
-
-/** The table's badge: a variant is nearly sold out (build notes 5). */
-export function isLowStock(product: VendorProduct): boolean {
-  return stockSummary(product.status, stockOptions(product)).low_stock;
-}
-
-/** The table's badge: nothing of the product can be sold any more. */
-export function isSoldOut(product: VendorProduct): boolean {
-  return stockSummary(product.status, stockOptions(product)).sold_out;
-}
-
 /** The page of a list, with the meta the API's paginated answers carry. */
 export function vendorPage<T>(items: T[], page = 1): Paginated<T> {
   const lastPage = Math.max(1, Math.ceil(items.length / LIST_PER_PAGE));
@@ -116,13 +66,6 @@ export function vendorPage<T>(items: T[], page = 1): Paginated<T> {
       total: items.length,
     },
   };
-}
-
-/** The seller's search: the name and the description of the product. */
-export function matchesTerm(product: VendorProduct, term: string): boolean {
-  const needle = term.trim().toLocaleLowerCase();
-  if (!needle) return true;
-  return `${product.name} ${product.description}`.toLocaleLowerCase().includes(needle);
 }
 
 /**

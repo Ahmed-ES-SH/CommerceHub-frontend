@@ -59,6 +59,7 @@ function toVariants(
       reserved: held,
       available: variant.available,
       status,
+      position: variant.position,
     };
   });
 }
@@ -108,6 +109,7 @@ function inventedProducts(): VendorProduct[] {
       reserved: 0,
       available: 0,
       status: "active",
+      position,
     }),
   );
 
@@ -148,6 +150,7 @@ function inventedProducts(): VendorProduct[] {
         reserved: 0,
         available: 4,
         status: "archived",
+        position: 0,
       },
     ],
     price_from_cents: 5800,
