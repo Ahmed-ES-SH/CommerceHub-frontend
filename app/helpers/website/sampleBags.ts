@@ -2,9 +2,9 @@ import { findProduct, storeBySlug, storeRef } from "@/app/helpers/website/catalo
 import type { CartItem, CartStore } from "@/app/lib/global/cartTypes";
 
 /*
-  The sample bags of the checkout's review states (research R6) and of the
-  payment result, in the shape /bff/cart sends, so they go through the same
-  components as a real bag. The shopper's own cart never gets in here.
+  The sample bags of the checkout's review states (research R6), in the shape
+  /bff/cart sends, so they go through the same components as a real bag. The
+  shopper's own cart never gets in here.
 */
 
 type SampleLine = {
@@ -31,10 +31,7 @@ const copperKettleBag: SampleBag = {
   ],
 };
 
-/**
- * The bags of the combined-carts state (build notes 1): five products in three
- * bags. The payment result takes the bags of the other shops from it.
- */
+/** The bags of the combined-carts state (build notes 1): five products in three bags. */
 const mergedBags: SampleBag[] = [
   copperKettleBag,
   {
@@ -126,12 +123,4 @@ function toCartStore({ storeSlug, isClosed, lines }: SampleBag): CartStore {
 /** The sample bags of a scenario, or null when the page shows the shopper's own. */
 export function sampleBagsFor(scenario: string): CartStore[] | null {
   return SCENARIO_BAGS[scenario]?.map(toCartStore) ?? null;
-}
-
-/**
- * The sample bags of the other shops, for the payment result page. The shop
- * that was paid for is never among them: its items are in the order.
- */
-export function sampleBagsWithout(storeSlug: string): CartStore[] {
-  return mergedBags.filter((bag) => bag.storeSlug !== storeSlug).map(toCartStore);
 }

@@ -1,38 +1,35 @@
 "use client";
 
+import type { ReactNode } from "react";
 import PillButton from "@/app/components/global/PillButton";
 import PillLink from "@/app/components/global/PillLink";
-import { useTranslation } from "@/app/hooks/global/useTranslations";
+import { formatPlural } from "@/app/helpers/global/formatPlural";
 import { refundViews, type PaymentStateView } from "@/app/helpers/website/paymentOutcome";
-import type { CancelError } from "@/app/hooks/website/usePaymentResult";
+import { useTranslation } from "@/app/hooks/global/useTranslations";
+import type { OrderActionNotice, UnpaidOrderActions } from "@/app/hooks/website/useUnpaidOrderActions";
 import type { Locale } from "@/app/lib/global/locales";
-import { cn } from "@/app/lib/global/utils";
 import { routes } from "@/app/lib/global/routes";
+import type { Messages } from "@/app/lib/global/translations";
+import { cn } from "@/app/lib/global/utils";
+
+/** The order is over, and the bag is what the shopper goes on with. */
+const BACK_TO_BAG_VIEWS: readonly PaymentStateView[] = ["notPayable", "expired", "cancelled"];
 
 type Props = {
   locale: Locale;
-  storeSlug: string;
   view: PaymentStateView;
-  cancelling: boolean;
-  cancelError: CancelError | null;
-  onCancel: () => void;
+  actions: UnpaidOrderActions;
   onCheckAgain: () => void;
   onSeeOrder: () => void;
 };
 
-export default function PaymentResultStateActions({
-  locale,
-  storeSlug,
-  view,
-  cancelling,
-  cancelError,
-  onCancel,
-  onCheckAgain,
-  onSeeOrder,
-}: Props) {
+function noticeText(notice: OrderActionNotice, t: Messages["paymentResult"], locale: Locale): ReactNode {
+  return notice.kind === "cancelWait" ? formatPlural(t.cancelWait, notice.seconds, locale) : t[notice.kind];
+}
+
+export default function PaymentResultStateActions({ locale, view, actions, onCheckAgain, onSeeOrder }: Props) {
   const t = useTranslation("paymentResult");
-  const errorText =
-    cancelError === "ORDER_NOT_CANCELLABLE" ? t.cancelNotCancellable : t.cancelFailed;
+  const { running, isBusy, mustWait, notice } = actions;
 
   return (
     <div
@@ -48,25 +45,33 @@ export default function PaymentResultStateActions({
       )}
       {view === "notPaid" && (
         <>
-          <PillLink
-            href={routes.checkout(locale, storeSlug)}
+          {/* aria-disabled, not disabled: the pressed button keeps the focus while it is busy. */}
+          <PillButton
             variant="accent"
+            onClick={actions.continuePayment}
+            aria-disabled={isBusy}
+            aria-busy={running === "continue"}
             className="min-h-12"
           >
-            {t.continuePayment}
-          </PillLink>
+            {running === "continue" ? t.openingPayment : t.continuePayment}
+          </PillButton>
           <PillButton
             variant="line"
-            onClick={onCancel}
-            disabled={cancelling}
+            onClick={actions.cancelOrder}
+            aria-disabled={isBusy || mustWait}
+            aria-busy={running === "cancel"}
             className="min-h-12"
           >
-            {cancelling ? t.cancelling : t.cancelOrder}
+            {running === "cancel" ? t.cancelling : t.cancelOrder}
           </PillButton>
           <p className="w-full text-sm text-dusk-ink">{t.cancelNote}</p>
+          {/* On the page from the start, so the message that arrives later is read out. */}
+          <p role="status" className="w-full text-sm font-semibold text-night-ink empty:-mt-3">
+            {notice && noticeText(notice, t, locale)}
+          </p>
         </>
       )}
-      {(view === "expired" || view === "cancelled") && (
+      {BACK_TO_BAG_VIEWS.includes(view) && (
         <PillLink href={routes.cart(locale)} variant="accent" className="min-h-12">
           {t.goToCart}
         </PillLink>
@@ -80,11 +85,6 @@ export default function PaymentResultStateActions({
         <PillLink href={routes.cart(locale)} variant="line" className="min-h-12">
           {t.goToCart}
         </PillLink>
-      )}
-      {cancelError && (
-        <p role="status" className="w-full text-sm font-semibold text-night-ink">
-          {errorText}
-        </p>
       )}
     </div>
   );

@@ -1,30 +1,31 @@
-import type {
-  OrderStatus,
-  PaymentStatus,
-  ShopperOrder,
-} from "@/app/lib/global/orderTypes";
+import type { OrderStatus, PaymentStatus } from "@/app/lib/global/orderTypes";
 
-/*
-  The vocabulary of the payment result page, without any sample data: the
-  client components read the outcome types and refundViews from here, so no
-  sample order travels to the browser.
-*/
-
-/** The states the payment result page can show (build notes 03). */
+/** What the order's own state means to the shopper. */
 export type PaymentOutcome =
   | "confirmed"
   | "confirming"
-  | "takingLonger"
   | "notPaid"
   | "expired"
   | "cancelled"
-  | "alreadyPaid"
   | "refunding"
   | "refunded"
   | "refundFailed";
 
-/** The outcomes beside the confirmed one. */
-export type PaymentStateView = Exclude<PaymentOutcome, "confirmed">;
+/**
+ * The states the payment result page can show (build notes 03): the outcomes,
+ * and what only the page itself finds out while the order waits.
+ */
+export type PaymentView =
+  | PaymentOutcome
+  /** The page stopped asking whether the payment arrived. */
+  | "takingLonger"
+  /** The order waits, but its payment page is closed. */
+  | "notPayable"
+  /** The order couldn't be cancelled, because it was just paid. */
+  | "alreadyPaid";
+
+/** The views beside the confirmed one. */
+export type PaymentStateView = Exclude<PaymentView, "confirmed">;
 
 /** The views where the money is on its way back to the card. */
 export const refundViews: readonly PaymentStateView[] = [
@@ -78,11 +79,13 @@ const OUTCOMES: Record<OrderStatus, Record<PaymentStatus, PaymentOutcome>> = {
   canceled=1 when they left the payment page without paying; it says that and
   nothing else, so a paid order stays confirmed.
 */
-export function outcomeOf(order: ShopperOrder, canceled: boolean): PaymentOutcome {
-  if (canceled && order.status === "pending_payment" && order.payment_status === "unpaid") {
-    return "notPaid";
-  }
-  return OUTCOMES[order.status][order.payment_status];
+export function outcomeOf(
+  status: OrderStatus,
+  paymentStatus: PaymentStatus,
+  canceled: boolean,
+): PaymentOutcome {
+  if (canceled && status === "pending_payment" && paymentStatus === "unpaid") return "notPaid";
+  return OUTCOMES[status][paymentStatus];
 }
 
 /** Only these payment states mean the shopper's card was charged. */

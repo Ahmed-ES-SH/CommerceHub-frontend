@@ -6,47 +6,42 @@ import PaymentResultHoldTime from "@/app/components/website/checkout/storeSlug/r
 import PaymentResultStateActions from "@/app/components/website/checkout/storeSlug/return/PaymentResultStateActions";
 import { richMessage } from "@/app/helpers/global/richMessage";
 import { storeThemeStyle } from "@/app/helpers/global/storeThemeStyle";
-import { useTranslation } from "@/app/hooks/global/useTranslations";
-import { cn } from "@/app/lib/global/utils";
 import { refundViews, type PaymentStateView } from "@/app/helpers/website/paymentOutcome";
-import type { PaymentOrderDetails } from "@/app/helpers/website/getPaymentResult";
-import type { CancelError } from "@/app/hooks/website/usePaymentResult";
+import { useTranslation } from "@/app/hooks/global/useTranslations";
+import type { UnpaidOrderActions } from "@/app/hooks/website/useUnpaidOrderActions";
 import type { Locale } from "@/app/lib/global/locales";
-import { PAYMENT_OUTCOME_ICONS } from "@/app/lib/website/paymentOutcomeIcons";
-
-type PaymentTexts = typeof import("@/app/translations/en/paymentResult.json");
+import type { Messages } from "@/app/lib/global/translations";
+import { cn } from "@/app/lib/global/utils";
+import { PAYMENT_VIEW_ICONS } from "@/app/lib/website/paymentOutcomeIcons";
+import type { PaymentResult } from "@/app/lib/website/paymentResultTypes";
 
 type Props = {
   locale: Locale;
-  details: PaymentOrderDetails;
+  result: PaymentResult;
   view: PaymentStateView;
-  cancelling: boolean;
-  cancelError: CancelError | null;
+  actions: UnpaidOrderActions;
   headingRef: RefObject<HTMLHeadingElement | null>;
-  onCancel: () => void;
   onCheckAgain: () => void;
   onSeeOrder: () => void;
 };
 
 export default function PaymentResultStatePanel({
   locale,
-  details,
+  result,
   view,
-  cancelling,
-  cancelError,
+  actions,
   headingRef,
-  onCancel,
   onCheckAgain,
   onSeeOrder,
 }: Props) {
   const t = useTranslation("paymentResult");
-  const Icon = PAYMENT_OUTCOME_ICONS[view];
+  const Icon = PAYMENT_VIEW_ICONS[view];
 
   return (
     <div className="site-wrap py-12">
       <section className="mx-auto flex max-w-2xl flex-col items-center gap-5 text-center">
-        <div aria-hidden="true" style={storeThemeStyle(details.order.store.theme)}>
-          <CartBagMark store={details.order.store} icons={details.items.map((line) => line.icon)} />
+        <div aria-hidden="true" style={storeThemeStyle(result.store.theme)}>
+          <CartBagMark store={result.store} icons={result.items.map((line) => line.icon)} />
         </div>
         <div className="flex items-center gap-4">
           <span
@@ -65,22 +60,17 @@ export default function PaymentResultStatePanel({
             {t.states[view].title}
           </h1>
         </div>
-        <p className="max-w-[46ch] text-dusk-ink">
-          {stateText(view, t, details, locale)}
-        </p>
+        <p className="max-w-[46ch] text-dusk-ink">{stateText(view, t, result, locale)}</p>
         {view === "confirming" && <p className="text-sm text-dusk-ink">{t.checkingPayment}</p>}
         {refundViews.includes(view) && (
           <p dir="ltr" className="tnum font-semibold text-night-ink">
-            {details.order.number}
+            {result.orderNumber}
           </p>
         )}
         <PaymentResultStateActions
           locale={locale}
-          storeSlug={details.order.store.slug}
           view={view}
-          cancelling={cancelling}
-          cancelError={cancelError}
-          onCancel={onCancel}
+          actions={actions}
           onCheckAgain={onCheckAgain}
           onSeeOrder={onSeeOrder}
         />
@@ -91,40 +81,19 @@ export default function PaymentResultStatePanel({
 
 function stateText(
   view: PaymentStateView,
-  t: PaymentTexts,
-  details: PaymentOrderDetails,
+  t: Messages["paymentResult"],
+  { orderNumber, payment, totals, paymentCameTooLate }: PaymentResult,
   locale: Locale,
 ): ReactNode {
-  switch (view) {
-    case "notPaid":
-      return richMessage(
-        details.holdUntil ? t.states.notPaid.text : t.states.notPaid.textWithoutHold,
-        {
-          time: details.holdUntil ? (
-            <PaymentResultHoldTime iso={details.holdUntil} locale={locale} />
-          ) : null,
-          total: <bdi dir="ltr">{details.totals.total}</bdi>,
-        },
-      );
-    case "alreadyPaid":
-      return richMessage(t.states.alreadyPaid.text, {
-        order: <bdi dir="ltr">{details.order.number}</bdi>,
-      });
-    case "refunding":
-    case "refunded":
-    case "refundFailed":
-      return refundText(view, t, details);
-    default:
-      return t.states[view].text;
+  const { text } = t.states[view];
+  if (view === "notPaid" && payment) {
+    return richMessage(text, {
+      time: <PaymentResultHoldTime iso={payment.holdUntil} locale={locale} />,
+      total: <bdi dir="ltr">{totals.total}</bdi>,
+    });
   }
-}
-
-/* The reason the money is on its way back, when the payment came too late. */
-function refundText(
-  view: PaymentStateView,
-  t: PaymentTexts,
-  details: PaymentOrderDetails,
-): string {
-  const text = t.states[view].text;
-  return details.paymentCameTooLate ? `${t.latePayment} ${text}` : text;
+  if (view === "alreadyPaid") return richMessage(text, { order: <bdi dir="ltr">{orderNumber}</bdi> });
+  // The reason the money is on its way back.
+  if (refundViews.includes(view) && paymentCameTooLate) return `${t.latePayment} ${text}`;
+  return text;
 }

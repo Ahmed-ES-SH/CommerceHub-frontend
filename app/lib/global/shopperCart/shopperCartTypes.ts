@@ -39,6 +39,11 @@ export type CartView = {
   noLongerSold: CartAdjustment[];
   /** A change of this tab still waits for Laravel's answer, so the saved cart may differ from this one. */
   saving: boolean;
+  /**
+   * When these stores were asked for (Date.now()): what changed in the saved
+   * cart before that is in them. 0 for a guest, and before the first answer.
+   */
+  askedAt: number;
 };
 
 /** The latest add in this tab. `seq` grows with each one, so an animation can start again. */

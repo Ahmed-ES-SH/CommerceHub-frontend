@@ -25,7 +25,7 @@ function unitsInStore(group: CartStore): number {
  * once. Only quantities and removed lines change: a subtotal stays Laravel's
  * last one, because the browser never computes money.
  */
-export function overlayCart(cart: Cart, askedQuantity: AskedQuantity): Omit<CartView, "status" | "saving"> {
+export function overlayCart(cart: Cart, askedQuantity: AskedQuantity): Omit<CartView, "status" | "saving" | "askedAt"> {
   const stores = cart.stores.map((group) => overlayStore(group, askedQuantity));
   const addedUnits = stores.reduce(
     (units, group, index) => units + unitsInStore(group) - unitsInStore(cart.stores[index]),

@@ -10,7 +10,7 @@ import type {
 
 /* How Laravel's cart maps onto cartTypes.ts. */
 
-function mapImage(image: ApiCartItem["image"], productName: string): CartItem["image"] {
+export function mapItemImage(image: ApiCartItem["image"], productName: string): CartItem["image"] {
   if (!image) return null;
   const url = cardImageUrl(image.urls);
   return url ? { url, alt_text: productName } : null;
@@ -22,7 +22,7 @@ export function mapCartItem(item: ApiCartItem): CartItem {
     productSlug: item.product_slug,
     productName: item.product_name,
     variantTitle: item.variant_label,
-    image: mapImage(item.image, item.product_name),
+    image: mapItemImage(item.image, item.product_name),
     icon: sampleProductIcon(item.product_slug),
     quantity: item.quantity,
     unitPriceCents: item.unit_price_cents,
