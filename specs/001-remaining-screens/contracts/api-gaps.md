@@ -18,8 +18,7 @@ this feature, because the screens use sample data. Each must be settled before i
 | V10 | A demo flag on the store. The page uses `me.is_demo`, so it offers "Delete store" for a demo store owned by another account, and Laravel refuses it | Plan 05 |
 | V3 | `GET /vendor/stats` has one `from` and `to` for everything. The revenue and best sellers need 30 days, the orders by status need all orders | 04 |
 | V5 | Uploading photos before the form is saved. `POST /vendor/products/{id}/images` needs a product that exists, and adds the photo at once: cancelling the form would leave it there, and replacing one of 8 photos is refused as a 9th | 06 |
-| D2 | Up to three product photos for each waiting store | 11 |
-| D3 | The total paid out | 11 |
+| D2 | The store list sends no product photos, so the review queue and the Overview's waiting stores show none. Store details has them (`window_photos`) | 11, plan 06 |
 | D8 | All balances in one request, and the three totals | 13 |
 | D9 | The joined date and the three counts | 13 |
 | D10 | Finding any product by name with its featured state | 14 |
@@ -35,5 +34,14 @@ Closed by plan 05: the web address check (`GET /api/store-slugs/{slug}`), deleti
 Create store, why a store was suspended (`status_reason`), the refresh of public pages (`/api/revalidate`), and
 darkening a chosen color on the site (`mapTheme()` derives the colors with `storeColors()`), and a tab left open for a
 deleted store changing the next one (`store_id`).
+
+Closed by plan 06: the admin's store list and details (`GET /api/admin/stores` and `/{id}`), suspend and reactivate,
+the total paid out on Store details (`balance.paid_out_cents`) and up to three product photos there (`window_photos`).
+
+Decided in plan 06 (its decisions D2 and D3, not the screens with those numbers):
+
+- **D2:** admin pages that aren't connected say they show sample data. Their store links open the store list searched
+  by web address, and the menu shows no number of open alerts until plan 14.
+- **D3:** on the Overview only "Stores waiting" is real. The rest says it is sample data.
 
 Hand this list, and emails E1 to E4 with build notes 23 and 24, to the backend plan (T076).
