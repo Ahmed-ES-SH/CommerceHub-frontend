@@ -125,8 +125,7 @@
       "address": "Web address",
       "logo": "Logo",
       "logoAlt": "Logo of {store}",
-      "noLogo": "No logo yet. Shoppers see the store's name and photo.",
-      "noLogoNoPhoto": "No logo yet. Shoppers see the store's name.",
+      "noLogo": "No logo yet. Shoppers see the store's name.",
       "owner": "Owner",
       "opensInNewTab": "opens in a new tab"
     },
@@ -134,7 +133,9 @@
       "title": "Status history",
       "waiting": "Waiting for your decision",
       "now": "Now",
+      "system": "CommerceHub",
       "formerAdmin": "A former admin",
+      "formerSeller": "A former seller",
       "submitted": "Sent for review",
       "resubmitted": "Sent again",
       "approved": "Approved",
@@ -152,9 +153,7 @@
       "orders": "Orders",
       "subscribers": "Newsletter subscribers",
       "subscribersHint": "Only the number is shown here, never the emails",
-      "notOpenYet": "Sales start when the store opens.",
-      "seePayouts": "See payouts",
-      "ordersLink": "See orders from {store}"
+      "notOpenYet": "Sales start when the store opens."
     },
     "failed": {
       "title": "This store didn’t load",
@@ -166,8 +165,10 @@
       "cancel": "Cancel",
       "close": "Close",
       "notSaved": "Nothing was saved. Check your connection and try again.",
+      "noAnswer": "We couldn't confirm the change. Reload the page to see the store's status.",
       "storeChanged": "{owner} changed this store while you were reading it. Read it again, then decide.",
       "statusChanged": "This store's status changed while you were looking at it. Check it and try again.",
+      "deleted": "The seller deleted {store}.",
       "tooLong": "Use 1,000 characters or fewer.",
       "approve": {
         "title": "Approve {store}?",
@@ -190,7 +191,7 @@
         "title": "Suspend {store}?",
         "closes": "The storefront closes. Shoppers see a page that says the store is unavailable.",
         "unpaid": "Orders that aren't paid yet expire.",
-        "paid": "Paid orders can still be delivered. You and the customer can still cancel them before processing starts.",
+        "paid": "Paid orders can still be delivered.",
         "readOnly": "The seller can only update delivery. Everything else is read-only.",
         "label": "Why are you suspending this store?",
         "hint": "{owner} sees this text.",

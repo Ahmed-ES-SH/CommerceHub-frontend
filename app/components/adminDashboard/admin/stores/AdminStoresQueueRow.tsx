@@ -1,7 +1,6 @@
 import AdminStoreTile from "@/app/components/adminDashboard/shared/AdminStoreTile";
 import LocalTime from "@/app/components/global/LocalTime";
 import PillLink from "@/app/components/global/PillLink";
-import { withScenario } from "@/app/helpers/dashboard/adminStoresView";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
 import type { AdminStoreRow } from "@/app/lib/dashboard/adminTypes";
 import type { Locale } from "@/app/lib/global/locales";
@@ -11,12 +10,10 @@ import { routes } from "@/app/lib/global/routes";
 export default function AdminStoresQueueRow({
   locale,
   store,
-  scenario,
   first,
 }: {
   locale: Locale;
   store: AdminStoreRow;
-  scenario: string;
   first: boolean;
 }) {
   const t = getTranslations(locale, "adminStores").queue;
@@ -46,7 +43,7 @@ export default function AdminStoresQueueRow({
         </p>
       </div>
       <PillLink
-        href={withScenario(routes.admin.store(locale, store.id), scenario)}
+        href={routes.admin.store(locale, store.id)}
         variant={first ? "accent" : "line"}
         className="min-h-11 max-sm:col-start-2 max-sm:w-full"
       >

@@ -1,11 +1,10 @@
 import Link from "next/link";
 import AdminStoreTile from "@/app/components/adminDashboard/shared/AdminStoreTile";
-import { withScenario } from "@/app/helpers/dashboard/adminStoresView";
+import { sampleStoreHref } from "@/app/helpers/dashboard/sampleStoreHref";
 import type { AdminPayoutStore } from "@/app/lib/dashboard/adminPayoutTypes";
 import type { Locale } from "@/app/lib/global/locales";
-import { routes } from "@/app/lib/global/routes";
 
-/* A store's tile and name, which open its details page. */
+/* A store's tile and name, which search the store list for it. */
 export default function AdminPayoutStoreLink({
   locale,
   store,
@@ -20,7 +19,7 @@ export default function AdminPayoutStoreLink({
 }) {
   return (
     <Link
-      href={withScenario(routes.admin.store(locale, store.id), scenario)}
+      href={sampleStoreHref(locale, store.slug, scenario)}
       className="inline-flex min-h-11 min-w-0 items-center gap-2.5 font-bold text-night-ink hover:text-awning-cobalt"
     >
       <AdminStoreTile

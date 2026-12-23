@@ -7,23 +7,14 @@ import { storesHref } from "@/app/helpers/dashboard/adminStoresView";
 import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { formatNumber } from "@/app/helpers/global/formatNumber";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
-import type { AdminAddress } from "@/app/lib/dashboard/adminTypes";
 import type { Locale } from "@/app/lib/global/locales";
 
 /* The stores waiting for review, the longest wait first, as compact rows. */
-export default async function AdminStoresQueue({
-  locale,
-  address,
-  scenario,
-}: {
-  locale: Locale;
-  address: AdminAddress;
-  scenario: string;
-}) {
+export default async function AdminStoresQueue({ locale }: { locale: Locale }) {
   const t = getTranslations(locale, "adminStores").queue;
   let queue: Awaited<ReturnType<typeof getAdminStoreQueue>>;
   try {
-    queue = await getAdminStoreQueue(address);
+    queue = await getAdminStoreQueue();
   } catch (error) {
     console.error(error);
     return <AdminStoresFailure part="queue" />;
@@ -45,7 +36,7 @@ export default async function AdminStoresQueue({
         </div>
         {total > data.length && (
           <Link
-            href={storesHref(locale, { status: "pending" }, scenario)}
+            href={storesHref(locale, { status: "pending" })}
             className="inline-flex min-h-11 items-center text-[0.92rem] font-semibold text-awning-cobalt underline-offset-4 hover:underline"
           >
             {formatMessage(t.seeAll, { count: formatNumber(total, locale) })}
@@ -55,7 +46,7 @@ export default async function AdminStoresQueue({
       <ul className="divide-y divide-kerb-line border-t border-kerb-line">
         {data.map((store, index) => (
           <li key={store.id}>
-            <AdminStoresQueueRow locale={locale} store={store} scenario={scenario} first={index === 0} />
+            <AdminStoresQueueRow locale={locale} store={store} first={index === 0} />
           </li>
         ))}
       </ul>

@@ -1,4 +1,4 @@
-import { useRef, useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import type { AdminStoreDialogProps } from "@/app/components/adminDashboard/admin/stores/storeId/AdminStoreDialog";
 import AdminStoreSuspendEffects from "@/app/components/adminDashboard/admin/stores/storeId/AdminStoreSuspendEffects";
 import FormDialog from "@/app/components/global/FormDialog";
@@ -11,7 +11,10 @@ import {
 import { firstName } from "@/app/helpers/dashboard/firstName";
 import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { isolate } from "@/app/helpers/global/isolate";
+import useFocusRequest from "@/app/hooks/global/useFocusRequest";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
+
+const FIELD_ID = "store-reason";
 
 /* Reject and suspend: the seller reads the reason, so it is checked before anything is sent. */
 export default function AdminStoreReasonDialog({
@@ -19,24 +22,23 @@ export default function AdminStoreReasonDialog({
   action,
   open,
   busy,
-  failed,
+  error,
   onClose,
   onDecide,
 }: AdminStoreDialogProps<AdminStoreReasonAction>) {
   const t = useTranslation("adminStores.details.dialogs");
   const [reason, setReason] = useState("");
   const [problem, setProblem] = useState<AdminStoreReasonProblem | null>(null);
-  const field = useRef<HTMLTextAreaElement>(null);
+  const requestFocus = useFocusRequest();
   const copy = t[action];
   const problemTexts = { REASON_REQUIRED: copy.required, REASON_TOO_LONG: t.tooLong };
   const names = { owner: isolate(store.owner.name), first: isolate(firstName(store.owner.name)) };
 
-  function submit(event: FormEvent<HTMLFormElement>) {
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const found = storeReasonProblem(reason);
+    const found = storeReasonProblem(reason) ?? (await onDecide({ action, reason }));
     setProblem(found);
-    if (found) field.current?.focus();
-    else onDecide({ action, reason });
+    if (found) requestFocus([FIELD_ID]);
   }
 
   return (
@@ -52,14 +54,13 @@ export default function AdminStoreReasonDialog({
       cancelLabel={t.cancel}
       closeLabel={t.close}
       busy={busy}
-      error={failed ? t.notSaved : null}
+      error={error}
       variant="destructive"
       onSubmit={submit}
     >
       {action === "suspend" && <AdminStoreSuspendEffects />}
       <TextareaField
-        ref={field}
-        id="store-reason"
+        id={FIELD_ID}
         label={copy.label}
         hint={formatMessage(copy.hint, names)}
         error={problem ? problemTexts[problem] : undefined}

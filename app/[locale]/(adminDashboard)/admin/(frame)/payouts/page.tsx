@@ -5,6 +5,7 @@ import AdminPayoutsLoading from "@/app/components/adminDashboard/admin/payouts/A
 import AdminPayoutsScreen, {
   type AdminPayoutsSearchParams,
 } from "@/app/components/adminDashboard/admin/payouts/AdminPayoutsScreen";
+import AdminSampleNote from "@/app/components/adminDashboard/shared/AdminSampleNote";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
 import { hasLocale } from "@/app/lib/global/locales";
 
@@ -30,8 +31,11 @@ export default async function AdminPayoutsPage({ params, searchParams }: AdminPa
   if (!hasLocale(locale)) notFound();
 
   return (
-    <Suspense fallback={<AdminPayoutsLoading locale={locale} />}>
-      <AdminPayoutsScreen locale={locale} searchParams={searchParams} />
-    </Suspense>
+    <>
+      <AdminSampleNote />
+      <Suspense fallback={<AdminPayoutsLoading locale={locale} />}>
+        <AdminPayoutsScreen locale={locale} searchParams={searchParams} />
+      </Suspense>
+    </>
   );
 }

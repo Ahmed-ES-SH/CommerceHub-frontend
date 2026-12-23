@@ -6,6 +6,7 @@ import AdminOrderScreen, {
   type AdminOrderSearchParams,
 } from "@/app/components/adminDashboard/admin/orders/orderNumber/AdminOrderScreen";
 import AdminOrderTitle from "@/app/components/adminDashboard/admin/orders/orderNumber/AdminOrderTitle";
+import AdminSampleNote from "@/app/components/adminDashboard/shared/AdminSampleNote";
 import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
 import { hasLocale } from "@/app/lib/global/locales";
@@ -34,22 +35,25 @@ export async function generateMetadata({ params }: AdminOrderPageProps): Promise
 */
 export default function AdminOrderPage({ params, searchParams }: AdminOrderPageProps) {
   return (
-    <Suspense fallback={<AdminOrderLoading />}>
-      {params.then(({ locale, orderNumber }) => {
-        if (!hasLocale(locale)) notFound();
-        return (
-          <Suspense
-            fallback={
-              <>
-                <AdminOrderTitle locale={locale} orderNumber={orderNumber} />
-                <AdminOrderLoading locale={locale} />
-              </>
-            }
-          >
-            <AdminOrderScreen locale={locale} orderNumber={orderNumber} searchParams={searchParams} />
-          </Suspense>
-        );
-      })}
-    </Suspense>
+    <>
+      <AdminSampleNote />
+      <Suspense fallback={<AdminOrderLoading />}>
+        {params.then(({ locale, orderNumber }) => {
+          if (!hasLocale(locale)) notFound();
+          return (
+            <Suspense
+              fallback={
+                <>
+                  <AdminOrderTitle locale={locale} orderNumber={orderNumber} />
+                  <AdminOrderLoading locale={locale} />
+                </>
+              }
+            >
+              <AdminOrderScreen locale={locale} orderNumber={orderNumber} searchParams={searchParams} />
+            </Suspense>
+          );
+        })}
+      </Suspense>
+    </>
   );
 }

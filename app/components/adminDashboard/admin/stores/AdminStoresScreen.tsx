@@ -5,7 +5,6 @@ import AdminStoresPanel from "@/app/components/adminDashboard/admin/stores/Admin
 import AdminStoresQueue from "@/app/components/adminDashboard/admin/stores/AdminStoresQueue";
 import { requirePlatformAdmin } from "@/app/helpers/global/currentUser";
 import { firstValue } from "@/app/helpers/global/firstValue";
-import { getMockScenario } from "@/app/helpers/global/getMockScenario";
 import type { Locale } from "@/app/lib/global/locales";
 
 export type AdminStoresSearchParams = Promise<Record<string, string | string[] | undefined>>;
@@ -24,17 +23,16 @@ export default async function AdminStoresScreen({
 }) {
   await requirePlatformAdmin(locale);
   const address = await searchParams;
-  const scenario = getMockScenario(address);
   const q = firstValue(address.q).trim();
 
   return (
     <>
       <AdminStoresHeading locale={locale} />
       <Suspense fallback={<AdminStoresLoading locale={locale} part="queue" />}>
-        <AdminStoresQueue locale={locale} address={address} scenario={scenario} />
+        <AdminStoresQueue locale={locale} />
       </Suspense>
       <Suspense fallback={<AdminStoresLoading locale={locale} part="list" />}>
-        <AdminStoresPanel locale={locale} address={address} scenario={scenario} q={q} />
+        <AdminStoresPanel locale={locale} address={address} q={q} />
       </Suspense>
     </>
   );

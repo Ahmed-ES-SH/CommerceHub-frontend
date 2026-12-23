@@ -40,7 +40,6 @@ export default function DashboardNavRows({
             key={item.id}
             href={item.href}
             aria-current={current ? "page" : undefined}
-            aria-label={item.countLabel}
             className={cn(
               "inline-flex min-h-11 items-center gap-3 rounded-full px-4 text-[0.95rem] no-underline transition-colors duration-150",
               current
@@ -57,13 +56,6 @@ export default function DashboardNavRows({
               {item.icon}
             </span>
             <span>{item.label}</span>
-            {item.count !== undefined && (
-              <span
-                className="tnum ms-auto flex h-5 min-w-5 flex-none items-center justify-center rounded-full bg-canvas-white px-1.5 text-[0.72rem] font-bold text-night-ink"
-              >
-                {item.count > 99 ? "99+" : item.count}
-              </span>
-            )}
           </Link>
         );
       })}

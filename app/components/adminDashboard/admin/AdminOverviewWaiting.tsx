@@ -5,7 +5,6 @@ import PillLink from "@/app/components/global/PillLink";
 import { storesHref } from "@/app/helpers/dashboard/adminStoresView";
 import { getAdminStoreQueue } from "@/app/helpers/dashboard/getAdminStores";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
-import type { AdminAddress } from "@/app/lib/dashboard/adminTypes";
 import type { Locale } from "@/app/lib/global/locales";
 
 /*
@@ -14,17 +13,15 @@ import type { Locale } from "@/app/lib/global/locales";
 */
 export default async function AdminOverviewWaiting({
   locale,
-  address,
   scenario,
 }: {
   locale: Locale;
-  address: AdminAddress;
   scenario: string;
 }) {
   const t = getTranslations(locale, "adminOverview").waiting;
   let queue: Awaited<ReturnType<typeof getAdminStoreQueue>>;
   try {
-    queue = await getAdminStoreQueue(address);
+    queue = await getAdminStoreQueue();
   } catch (error) {
     console.error(error);
     return <AdminOverviewFailure part="waiting" />;

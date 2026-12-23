@@ -12,12 +12,8 @@ export type AdminScenario =
   | "negative"
   | "resolve-failed"
   | "save-failed"
-  | "store-changed"
-  | "status-changed"
   | "order-changed"
   | "balance-changed"
-  | "no-waiting"
-  | "many-waiting"
   | "no-failed-refund"
   | "no-sales"
   | "few-sales"
@@ -32,17 +28,14 @@ export type AdminScenario =
   | AdminFailedPart;
 
 /** One part of a page fails, and the others still load. */
-export type AdminFailedPart = "waiting-failed" | "alerts-failed" | "sales-failed" | "top-stores-failed";
+export type AdminFailedPart = "alerts-failed" | "sales-failed" | "top-stores-failed";
 
 export type AdminAddress = Record<string, string | string[] | undefined>;
 
 export type AdminStore = StoreCard & {
   owner: { id: string; name: string; email: string };
-  status_history: AdminStoreHistory[];
-  rejection_reason: string | null;
   balance: AdminStoreBalance;
   ever_approved: boolean;
-  last_submitted_at: string;
 };
 
 export type AdminStoreRecord = Omit<AdminStore, "balance">;
@@ -50,16 +43,20 @@ export type AdminStoreRecord = Omit<AdminStore, "balance">;
 /** What a store's picture needs: its theme, hero photo, logo and category. */
 export type AdminStorePicture = Pick<AdminStore, "theme" | "hero_image" | "logo" | "category">;
 
+/** What the picture of a real store is drawn from: the API keeps no photo and no category. */
+export type AdminStoreLook = Pick<AdminStore, "theme" | "logo">;
+
 /*
   What the Stores list shows of a store. It carries no email and no history
   entry with a person in it, so a client module can receive it as it is.
 */
 export type AdminStoreRow = Pick<
   AdminStore,
-  "id" | "slug" | "name" | "initials" | "status" | "description" | "last_submitted_at"
+  "id" | "slug" | "name" | "initials" | "status" | "description"
 > &
-  AdminStorePicture & {
+  AdminStoreLook & {
     owner_name: string;
+    last_submitted_at: string;
     /** True when the store was rejected before and the seller sent it again. */
     sent_again: boolean;
     /** The newest entry of the status history; null when there is none. */
@@ -70,9 +67,11 @@ export type AdminStoreRow = Pick<
 export type AdminStoreDetails = Pick<
   AdminStore,
   | "id" | "slug" | "name" | "initials" | "status" | "description"
-  | "product_count" | "owner" | "ever_approved"
+  | "product_count" | "ever_approved"
 > &
-  AdminStorePicture & {
+  AdminStoreLook & {
+    /** `is_hidden`: the viewer may not see this person, so the name and email are masked. */
+    owner: AdminStore["owner"] & { is_hidden: boolean };
     /** Newest first. */
     status_history: AdminStoreHistory[];
     balance: Pick<AdminStoreBalance, "available_cents" | "pending_cents" | "paid_out_cents">;
@@ -89,8 +88,8 @@ export type AdminStoreCounts = Record<"all" | AdminStore["status"], number>;
 export type AdminStoreHistory = {
   id: string;
   action: "submitted" | "resubmitted" | "approved" | "rejected" | "suspended" | "reactivated";
-  /** Null when that account no longer exists. */
-  actor: string | null;
+  /** `name` is null for the system, and for an account that no longer exists. */
+  actor: { kind: "vendor" | "admin" | "system"; name: string | null };
   at: string;
   reason: string | null;
 };
@@ -178,12 +177,4 @@ export type AdminCategory = {
   /** Any product uses it, even one that isn't on sale. */
   has_products: boolean;
   children: AdminCategory[];
-};
-
-export type AdminCounts = {
-  stores_total: number;
-  stores_pending: number;
-  alerts_open: number;
-  orders_total: number;
-  users_total: number;
 };

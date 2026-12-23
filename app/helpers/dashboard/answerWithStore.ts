@@ -8,7 +8,8 @@ import { CATALOGUE_TAG } from "@/app/lib/global/cacheTags";
 import { callLaravel, type LaravelRequest } from "@/app/lib/global/laravelApi";
 
 /*
-  What the handlers that open and change the seller's store share.
+  What the handlers that open and change the seller's store share. The admin's
+  decisions (answerWithAdminStore.ts) also use the first two functions.
 */
 
 /** The request for Laravel, with this visitor's language and address. */
