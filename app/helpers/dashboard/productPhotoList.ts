@@ -1,9 +1,9 @@
 import {
-  PRODUCT_PHOTO_MAX_BYTES,
   PRODUCT_PHOTO_TYPES,
   PRODUCT_PHOTOS_MAX,
   type ProductFormPhoto,
 } from "@/app/lib/dashboard/productFormSchema";
+import { PRODUCT_PHOTO_MAX_BYTES } from "@/app/lib/dashboard/productPhoto";
 
 /*
   The rules of the product's photos (build notes 6, Photos): which files can

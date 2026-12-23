@@ -56,7 +56,8 @@
     }
   },
   "price": {
-    "range": "From {from} to {to}"
+    "range": "From {from} to {to}",
+    "none": "No price: no option is on sale"
   },
   "rowMenu": {
     "label": "More actions for {name}",
@@ -64,8 +65,8 @@
     "edit": "Edit",
     "viewDetails": "View details",
     "viewInStore": "View in store",
-    "nominate": "Request featuring",
     "archive": "Archive",
+    "unarchive": "Unarchive",
     "delete": "Delete"
   },
   "pagination": {
@@ -95,13 +96,23 @@
   "dialogs": {
     "cancel": "Cancel",
     "close": "Close",
-    "changed": "This product changed while you were looking at it. Refresh the page and check it.",
+    "problems": {
+      "NO_ANSWER": "We couldn't confirm the change. Try again.",
+      "NO_ACTIVE_OPTION": "This product has no option on sale. Open it, bring back an option, then try again."
+    },
     "archive": {
       "title": "Archive {name}?",
       "text": "Shoppers will no longer see it, and it is removed from carts. Past orders keep it.",
       "confirm": "Archive",
       "busy": "Archiving…",
       "failed": "We couldn't archive this product. Try again."
+    },
+    "unarchive": {
+      "title": "Unarchive {name}?",
+      "text": "It goes back on sale, and shoppers can see it again.",
+      "confirm": "Unarchive",
+      "busy": "Unarchiving…",
+      "failed": "We couldn't unarchive this product. Try again."
     },
     "delete": {
       "title": "Delete {name}?",
@@ -117,19 +128,19 @@
       "busy": "Archiving…",
       "failed": "We couldn't archive this product. Try again."
     },
-    "nominate": {
-      "title": "Request featuring for {name}?",
-      "text": "The CommerceHub team reviews it. If they approve it, it appears on the home page with your store's name.",
-      "confirm": "Request featuring",
-      "busy": "Requesting featuring…",
-      "failed": "We couldn't request featuring for this product. Try again."
+    "keptArchived": {
+      "title": "{name} can't be deleted",
+      "text": "It is part of past orders, so they need to keep it. It is already archived, so shoppers don't see it."
     }
   },
   "toast": {
     "archived": "Archived {name}",
+    "unarchived": "Unarchived {name}",
     "deleted": "Deleted {name}",
-    "nominated": "Requested featuring for {name}. The CommerceHub team will review it."
+    "gone": "{name} is no longer here.",
+    "notWritable": "Your store is suspended, so nothing was saved."
   },
+  "stale": "This page was out of date, so nothing was saved. This is your store now.",
   "failed": {
     "title": "Your products didn't load.",
     "body": "Try again.",

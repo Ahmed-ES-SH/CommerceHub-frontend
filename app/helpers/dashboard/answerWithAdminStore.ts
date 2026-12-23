@@ -1,7 +1,6 @@
 import "server-only";
 import type { NextRequest, NextResponse } from "next/server";
 import type * as z from "zod/mini";
-import { adminStoreId } from "@/app/helpers/dashboard/adminStoreId";
 import { toAdminStoreDetails } from "@/app/helpers/dashboard/adminStoreMappers";
 import { clearCatalogue, fromVisitor } from "@/app/helpers/dashboard/answerWithStore";
 import type { AdminStoreAction } from "@/app/helpers/dashboard/changeAdminStoreStatus";
@@ -13,6 +12,7 @@ import {
   bffWriteToken,
   readBffBody,
 } from "@/app/helpers/global/bffResponse";
+import { recordId } from "@/app/helpers/global/recordId";
 import { apiAdminStoreDetailsAnswerSchema } from "@/app/lib/dashboard/adminStoreSchemas";
 import { callLaravel } from "@/app/lib/global/laravelApi";
 
@@ -37,7 +37,7 @@ export async function answerWithAdminStore(
 ): Promise<NextResponse> {
   const token = bffWriteToken(request);
   if (typeof token !== "string") return token;
-  const storeId = adminStoreId((await params).storeId);
+  const storeId = recordId((await params).storeId);
   if (storeId === null) return bffNotFound();
   const body = bodySchema ? await readBffBody(request, bodySchema) : undefined;
   if (body === null) return bffBadRequest();

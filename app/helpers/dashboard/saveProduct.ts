@@ -1,120 +1,139 @@
-import type { ActionResult } from "@/app/lib/global/actionResult";
-import type { VendorProductStatus } from "@/app/lib/dashboard/vendorTypes";
+import {
+  optionFields,
+  optionsToArchive,
+  optionWrites,
+  sendOptionWrites,
+} from "@/app/helpers/dashboard/productOptionSave";
+import { isActive } from "@/app/helpers/dashboard/productOptionRows";
+import {
+  deleteRemovedPhotos,
+  photoOrderWrites,
+  photosToDelete,
+  saveNewPhotos,
+} from "@/app/helpers/dashboard/productPhotoSave";
+import { sendProductChange, type ProductBody } from "@/app/helpers/dashboard/productRequests";
+import { failureOf, type SaveFailure, type SaveRun } from "@/app/helpers/dashboard/productSaveRun";
+import { apiVendorProductAnswerSchema } from "@/app/lib/dashboard/vendorProductSchemas";
+import type { ProductFormValues } from "@/app/lib/dashboard/productFormSchema";
+import type { VendorProduct } from "@/app/lib/dashboard/vendorTypes";
 
 /*
-  Saves the product form (build notes 6). A new product is created and a
-  saved one updated; the seller's typed values only leave the browser here,
-  so the address and SKU conflicts are the server's answer, never a guess.
+  The order of a save (plan 07, Phase 3). Each step sends only what differs
+  from the product as it was last read, so a save that is tried again after a
+  failure repeats nothing:
+  1. create the product, or change its details,
+  2. add, change and bring back options,
+  3. change the status,
+  4. archive the removed options,
+  5. delete the removed photos,
+  6. upload the new photos,
+  7. save the order of the photos.
 */
 
-export type SaveProductVersionInput = {
-  id?: string;
-  sku: string;
-  priceCents: number | null;
-  compareAtPriceCents: number | null;
-  /** The API's shape: { Size: "Small" }. Empty when the product has one version. */
-  attributes: Record<string, string>;
-  status: "active" | "archived";
-  /** Its place in the list. */
-  position: number;
-  /** Only for a new option: a saved one changes through Adjust stock. */
-  onHand?: number;
-};
-
-export type SaveProductPhotoInput = {
-  id: string;
-  /** Its place in the list: 0 is the main photo. */
-  sortOrder: number;
-  altText: string;
-};
-
-export type SaveProductInput = {
-  mode: "new" | "edit";
-  productId?: string;
-  name: string;
-  slug: string;
-  description: string;
-  categoryId: string;
-  status: VendorProductStatus;
-  photos: SaveProductPhotoInput[];
-  versions: SaveProductVersionInput[];
-  /** The development state switch (app/helpers/global/getMockScenario.ts). */
-  scenario: string;
-};
-
-export type SavedProduct = {
-  id: string;
-  name: string;
-  slug: string;
-  /** The id of every version, in the order they were sent. */
-  versionIds: string[];
-};
-
-export type SaveProductResult =
-  | ActionResult<SavedProduct, "FAILED">
-  | { ok: false; code: "ADDRESS_TAKEN"; suggestion: string }
-  | { ok: false; code: "SKU_TAKEN"; productName: string; sku: string };
-
-const SAVE_LATENCY_MS = 700;
-const SAMPLE_OTHER_PRODUCT = "Ramen bowl";
-
-/** The address to try instead when the typed one is taken. */
-function nextFreeSlug(slug: string): string {
-  const match = /^(.*)-(\d+)$/.exec(slug);
-  const stem = match ? match[1] : slug;
-  const number = match ? Number(match[2]) + 1 : 2;
-  return `${stem}-${number}`;
+/** The details that differ, without the status. */
+function detailChanges(values: ProductFormValues, product: VendorProduct): ProductBody {
+  const description = values.description.trim();
+  const { categoryId } = values;
+  return {
+    ...(values.name !== product.name && { name: values.name }),
+    ...(values.slug !== product.slug && { slug: values.slug }),
+    ...(description !== product.description.trim() && { description }),
+    // A hidden category reads as none: it is changed only when another one is chosen.
+    ...(categoryId !== "" &&
+      categoryId !== product.category?.id && { category_id: Number(categoryId) }),
+  };
 }
 
-/*
-  SWAP POINT for the BFF: a new product is one POST to /api/vendor/products
-  with its versions. A saved one is a PATCH to /api/vendor/products/{id} for
-  the details, then one call for each version in `versions`: a saved version
-  (with an id) is a PATCH to .../variants/{variantId} with its attributes,
-  position and status, and a new one is a POST to .../variants. Send the
-  archived ones first, so their combinations and their places in the limit of
-  50 are free for the others. The API never archives the last active version of
-  a product on sale, so when no saved version stays active, one new version
-  goes before them. When one call fails, answer with its code: saving again
-  repeats the same values, so a half-finished save is completed by the next
-  one. Only a POST can't be repeated, so a failed answer must not lose the ids
-  of the versions it did create.
+async function sendProductPatch(
+  body: ProductBody,
+  { storeId, locale }: SaveRun,
+  product: VendorProduct,
+): Promise<SaveFailure | null> {
+  if (Object.keys(body).length === 0) return null;
+  const answer = await sendProductChange({
+    method: "PATCH",
+    path: `/bff/vendor/products/${product.id}`,
+    body: { ...body, store_id: storeId },
+    locale,
+  });
+  return answer.ok ? null : failureOf(answer.problem);
+}
 
-  The photos are uploaded before this (uploadProductPhoto.ts), so `photos` is
-  the list as it should be: a changed place is a PATCH to .../images/{imageId}
-  with sort_order, a changed altText the same call with alt_text, and a photo no
-  longer in the list is a DELETE to .../images/{imageId}. The states are opened
-  with "?mock=addressTaken", "?mock=skuTaken" and "?mock=saveFailed".
-*/
-export async function saveProduct(input: SaveProductInput): Promise<SaveProductResult> {
-  await new Promise((resolve) => setTimeout(resolve, SAVE_LATENCY_MS));
+const statusChange = (values: ProductFormValues, product: VendorProduct): ProductBody =>
+  values.status === product.status ? {} : { status: values.status };
 
-  if (input.scenario === "saveFailed") return { ok: false, code: "FAILED" };
-  if (input.scenario === "addressTaken") {
-    return {
-      ok: false,
-      code: "ADDRESS_TAKEN",
-      suggestion: nextFreeSlug(input.slug.trim()),
-    };
-  }
-  if (input.scenario === "skuTaken") {
-    return {
-      ok: false,
-      code: "SKU_TAKEN",
-      productName: SAMPLE_OTHER_PRODUCT,
-      sku: input.versions[0]?.sku ?? "",
-    };
-  }
-
+/** A new product is made whole, with its options and their units. */
+function newProductBody({ values, storeId }: SaveRun): ProductBody {
   return {
-    ok: true,
-    data: {
-      id: input.productId ?? "local-new",
-      name: input.name.trim(),
-      slug: input.slug.trim(),
-      versionIds: input.versions.map(
-        (version, index) => version.id ?? `local-${Date.now()}-${index}`,
-      ),
-    },
+    store_id: storeId,
+    name: values.name,
+    slug: values.slug,
+    description: values.description.trim(),
+    category_id: Number(values.categoryId),
+    status: values.status,
+    variants: values.versions.filter(isActive).map((row, position) => ({
+      ...optionFields(row),
+      on_hand: row.onHand,
+      position,
+    })),
   };
+}
+
+/** Step 1 of a new product. */
+export async function createProduct(
+  run: SaveRun,
+): Promise<{ ok: true; productId: string } | { ok: false; failure: SaveFailure }> {
+  const answer = await sendProductChange({
+    method: "POST",
+    path: "/bff/vendor/products",
+    body: newProductBody(run),
+    locale: run.locale,
+  });
+  if (!answer.ok) {
+    const rowKeys = run.values.versions.filter(isActive).map((row) => row.key);
+    return { ok: false, failure: failureOf(answer.problem, undefined, rowKeys) };
+  }
+  const created = apiVendorProductAnswerSchema.safeParse(answer.body);
+  // The API said yes, but which product it made can't be read here.
+  if (!created.success) return { ok: false, failure: { problem: { kind: "lost" } } };
+  return { ok: true, productId: String(created.data.data.id) };
+}
+
+/** Step 1 of a saved product. */
+export function saveDetails(run: SaveRun, product: VendorProduct): Promise<SaveFailure | null> {
+  return sendProductPatch(detailChanges(run.values, product), run, product);
+}
+
+/** Steps 2 to 7. */
+export async function saveAfterDetails(
+  run: SaveRun,
+  product: VendorProduct,
+): Promise<SaveFailure | null> {
+  const { values } = run;
+  return (
+    (await sendOptionWrites(optionWrites(values.versions, product.variants), run, product)) ??
+    (await sendProductPatch(statusChange(values, product), run, product)) ??
+    (await sendOptionWrites(optionsToArchive(values.versions, product.variants), run, product)) ??
+    (await deleteRemovedPhotos(run, product)) ??
+    (await saveNewPhotos(run, product))
+  );
+}
+
+/** Whether the product as read holds everything the form asks for. */
+export function isSaved(
+  values: ProductFormValues,
+  product: VendorProduct,
+  knownPhotos: ReadonlySet<string>,
+): boolean {
+  const sortOrders = new Map(product.images.map(({ id, sort_order }) => [id, sort_order]));
+  const changes = [
+    ...Object.keys(detailChanges(values, product)),
+    ...Object.keys(statusChange(values, product)),
+    ...optionWrites(values.versions, product.variants),
+    ...optionsToArchive(values.versions, product.variants),
+    ...photosToDelete(values.photos, product, knownPhotos),
+    ...values.photos.filter((photo) => !photo.id),
+    ...photoOrderWrites(values.photos, sortOrders),
+  ];
+  return changes.length === 0;
 }

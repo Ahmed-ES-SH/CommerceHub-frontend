@@ -17,34 +17,53 @@ type Units = Pick<VendorStockOption, "on_hand" | "reserved" | "available">;
   saved option changes only through the Adjust stock panel, which saves at
   once. So what the panel answered is kept here by option id, apart from the
   form's values: it is no change to save, and nothing in the form undoes it.
+  A product that was read again holds newer numbers, so these are dropped.
 */
 export default function useProductFormStock({
   product,
   name,
   photoUrl,
-  scenario,
+  storeId,
+  onStockChanged,
 }: {
   product: VendorProduct | null;
   /** The name as typed. */
   name: string;
   photoUrl: string | undefined;
-  scenario: string;
+  /** The store the page shows. */
+  storeId: number;
+  /** The units on the server are not what the page showed. */
+  onStockChanged: () => void;
 }) {
   const t = useTranslation("productForm");
   const joiner = useTranslation("common.listJoiner");
   const locale = useLocale();
-  const [adjusted, setAdjusted] = useState<ReadonlyMap<string, Units>>(new Map());
+  const [adjusted, setAdjusted] = useState<{
+    of: VendorProduct | null;
+    units: ReadonlyMap<string, Units>;
+  }>({ of: product, units: new Map() });
+
+  function keepAnswered(_productId: string, options: VendorStockOption[]) {
+    const answered = options.map((each) => [each.id, each] as const);
+    setAdjusted((current) => {
+      const before = current.of === product ? current.units : [];
+      return { of: product, units: new Map([...before, ...answered]) };
+    });
+    onStockChanged();
+  }
+
   const adjust = useVendorStockAdjust({
     locale,
-    scenario,
-    onSaved: (_, options) =>
-      setAdjusted((current) => new Map([...current, ...options.map((each) => [each.id, each] as const)])),
+    storeId,
+    onSaved: keepAnswered,
+    onNumbersChanged: keepAnswered,
   });
 
   const loadedVariant = (id: string) => product?.variants.find((variant) => variant.id === id);
 
   function unitsOf({ id, onHand }: ProductFormVersionValues): Units {
-    const known = id ? (adjusted.get(id) ?? loadedVariant(id)) : undefined;
+    const answered = id && adjusted.of === product ? adjusted.units.get(id) : undefined;
+    const known = answered ?? (id ? loadedVariant(id) : undefined);
     // A new option, or one this form just saved with the typed number: no
     // order can hold any of it yet.
     return known ?? { on_hand: onHand, reserved: 0, available: onHand };

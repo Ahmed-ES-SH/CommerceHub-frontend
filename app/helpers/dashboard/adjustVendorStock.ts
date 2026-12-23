@@ -1,67 +1,81 @@
-import { mockLatency } from "@/app/helpers/global/mockLatency";
-import { stockAfter } from "@/app/lib/dashboard/stockAdjustSchema";
+import {
+  VENDOR_WRITE_TIMEOUT_MS,
+  vendorWriteProblem,
+  type VendorProductTarget,
+  type VendorWriteProblem,
+} from "@/app/helpers/dashboard/vendorWriteProblem";
+import { sendToBff } from "@/app/helpers/global/sendToBff";
+import {
+  apiStockChangedDetailsSchema,
+  apiStockRowsAnswerSchema,
+} from "@/app/lib/dashboard/vendorProductSchemas";
 import type { VendorStockOption } from "@/app/lib/dashboard/vendorTypes";
-import type { ActionResult } from "@/app/lib/global/actionResult";
 
-export type StockAdjustment = {
-  /** One signed change for each option: the API's StockAdjustment.delta. */
-  changes: { variant_id: string; delta: number }[];
+export type AdjustVendorStockResult =
+  | { ok: true; data: { options: VendorStockOption[] } }
+  /** Nothing was saved: `options` hold the units as they are now. */
+  | { ok: false; code: "STOCK_CHANGED"; options: VendorStockOption[] }
+  | { ok: false; code: VendorWriteProblem };
+
+export type StockAdjustment = VendorProductTarget & {
+  /** The panel's options, with the units the seller is looking at. */
+  options: VendorStockOption[];
+  /** One signed change for each option, in the same order; 0 leaves it alone. */
+  deltas: number[];
   note: string;
 };
 
-/**
-  The failure that carries the units as they are now. A real 409 would hold
-  them or the page would read them again; here the helper hands them over.
-*/
-export type StockChanged = { ok: false; code: "STOCK_CHANGED"; options: VendorStockOption[] };
+type Units = { variant_id: number; on_hand: number; reserved: number; available: number };
 
-export type AdjustVendorStockResult =
-  | ActionResult<{ options: VendorStockOption[] }, "FAILED">
-  | StockChanged;
-
-/** The sample's change in the meantime: another order holds two units of each option. */
-const SAMPLE_RESERVED = 2;
-
-function meanwhile(seen: VendorStockOption[]): VendorStockOption[] {
-  return seen.map((option) => {
-    const reserved = Math.min(Math.max(option.reserved, SAMPLE_RESERVED), option.on_hand);
-    return { ...option, reserved, available: option.on_hand - reserved };
+/** The options with the units the answer names; the others are as they were. */
+function withUnits(options: VendorStockOption[], rows: Units[]): VendorStockOption[] {
+  return options.map((option) => {
+    const row = rows.find((each) => String(each.variant_id) === option.id);
+    if (!row) return option;
+    const { on_hand, reserved, available } = row;
+    return { ...option, on_hand, reserved, available };
   });
 }
 
 /*
-  Adds or removes units of a product's options, with a note only the seller
-  reads. A change that would leave fewer units than are reserved is refused
-  by the server: the page checks it first, the server has the last word.
-
-  SWAP POINT: replace the body with POST /vendor/products/{id}/stock-adjustments
-  sending { changes, note }; the answer holds the options as they are now. A 409
-  for numbers that moved becomes STOCK_CHANGED. `seen` (the units the seller
-  looked at) is for the sample only: the API needs no such thing. Review
-  states: "?mock=stock-failed" and "?mock=stock-changed" (the first save
-  meets a change, the next one goes through).
+  Changes the units of several options of one product, all of them or none
+  (POST /vendor/products/{id}/stock-adjustments). Each row says the units the
+  seller saw, so a change that meets newer numbers is refused and a repeated
+  one doesn't count twice.
 */
-export async function adjustVendorStock(
-  adjustment: StockAdjustment,
-  seen: VendorStockOption[],
-  scenario: string,
-): Promise<AdjustVendorStockResult> {
-  try {
-    await mockLatency();
-    if (scenario === "stock-failed") return { ok: false, code: "FAILED" };
-    if (scenario === "stock-changed") {
-      const now = meanwhile(seen);
-      if (now.some((option, index) => option.reserved !== seen[index].reserved)) {
-        return { ok: false, code: "STOCK_CHANGED", options: now };
-      }
-    }
-    const options = seen.map((option) => {
-      const change = adjustment.changes.find((item) => item.variant_id === option.id);
-      const after = stockAfter(option, change?.delta ?? 0);
-      return { ...option, ...after };
-    });
-    return { ok: true, data: { options } };
-  } catch {
-    return { ok: false, code: "FAILED" };
+export async function adjustVendorStock({
+  productId,
+  storeId,
+  locale,
+  options,
+  deltas,
+  note,
+}: StockAdjustment): Promise<AdjustVendorStockResult> {
+  const changes = options
+    .map((option, index) => ({
+      variant_id: Number(option.id),
+      delta: deltas[index],
+      on_hand_seen: option.on_hand,
+    }))
+    .filter((change) => change.delta !== 0);
+  const answer = await sendToBff({
+    path: `/bff/vendor/products/${productId}/stock-adjustments`,
+    // An empty note is not sent.
+    body: { changes, store_id: storeId, note: note || undefined },
+    locale,
+    timeoutMs: VENDOR_WRITE_TIMEOUT_MS,
+  });
+
+  if (answer.kind === "ok") {
+    const saved = apiStockRowsAnswerSchema.safeParse(answer.body);
+    // The API said yes, so numbers that can't be read here are still a saved change.
+    if (!saved.success) return { ok: false, code: "NO_ANSWER" };
+    return { ok: true, data: { options: withUnits(options, saved.data.data) } };
   }
+  if (answer.kind === "refused" && answer.code === "STOCK_CHANGED") {
+    const now = apiStockChangedDetailsSchema.safeParse(answer.details);
+    if (!now.success) return { ok: false, code: "FAILED" };
+    return { ok: false, code: "STOCK_CHANGED", options: withUnits(options, now.data.variants) };
+  }
+  return { ok: false, code: vendorWriteProblem(answer) };
 }

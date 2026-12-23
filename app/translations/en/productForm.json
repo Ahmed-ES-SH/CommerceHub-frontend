@@ -31,11 +31,16 @@
     "category": "Category",
     "categoryPlaceholder": "Choose a category",
     "categoryRequired": "Choose a category.",
+    "categoryHidden": "This product's category is hidden right now. Keep it, or choose another one.",
+    "categoryGone": "This category can't be used any more. Choose another one.",
+    "refusedValue": "This wasn't accepted. Change it and try again.",
     "status": "Status",
     "sku": "SKU",
     "skuRequired": "Enter a SKU for this option.",
     "skuTooLong": "Use a SKU of {max} characters at most.",
     "skuTaken": "{product} already uses this SKU. Each option needs its own.",
+    "skuHeld": "A removed option ({option}) still holds this SKU. Use another one.",
+    "skuInUse": "Your store already uses this SKU, maybe on a removed option. Use another one.",
     "price": "Price",
     "priceRequired": "Enter a price.",
     "priceTooHigh": "Enter {max} or less.",
@@ -74,7 +79,7 @@
     "main": "Main photo",
     "makeMain": "Make photo {number} the main photo",
     "add": "Add photos",
-    "sizeLimit": "Up to 5 MB each",
+    "sizeLimit": "Up to {max} MB each",
     "full": "8 photos, the most a product can have.",
     "photo": "Photo {number}",
     "photoAlt": "{name}, photo {number}",
@@ -85,10 +90,8 @@
     "uploading": "Uploading, {percent}%",
     "uploadingPhoto": "Uploading photo {number}",
     "failed": "{file} didn't upload.",
-    "tryAgain": "Try again",
-    "tryAgainPhoto": "Try again, photo {number}",
     "refused": {
-      "tooLarge": "{file} is larger than 5 MB. Choose a smaller photo.",
+      "tooLarge": "{file} is larger than {max} MB. Choose a smaller photo.",
       "notImage": "{file} is not a photo. Choose an image file.",
       "otherImage": "{file} can't be used. Choose a JPG, PNG or WebP photo."
     },
@@ -167,7 +170,6 @@
     "save": "Save product",
     "saving": "Saving…",
     "savedToast": "Saved {name}",
-    "failed": "Your changes weren't saved. Check your connection and try again.",
     "uploading": {
       "one": "{count} photo is still uploading.",
       "other": "{count} photos are still uploading."
@@ -183,12 +185,36 @@
     "tryAgain": "Try again",
     "retrying": "Trying again…"
   },
-  "categoryParents": {
-    "clothing": "Clothing",
-    "food-and-drink": "Food and drink",
-    "home-and-kitchen": "Home and kitchen",
-    "stationery": "Stationery",
-    "electronics": "Electronics",
-    "garden": "Garden"
+  "failures": {
+    "lost": "Your changes weren't all saved. Check your connection and try again.",
+    "unchecked": "We couldn't check what was saved. Check your connection and try again.",
+    "tooMany": "Too many changes in a short time. Wait a minute, then try again.",
+    "refused": "Your changes weren't all saved. Check the form and try again.",
+    "optionLimits": "The options weren't all saved. A product can have 3 option names and 50 options at most, counting the ones you are removing. Remove options and save, then add the new ones.",
+    "photoFailed": "These photos didn't upload: {files}. Try again, or remove them.",
+    "photoRefused": "These photos weren't accepted: {files}. Remove them and add JPG, PNG or WebP photos of up to {max} MB. A product can have 8 photos at most.",
+    "partly": "Part of your changes is saved. Fix the marked fields and save again.",
+    "stale": "Your store changed, so this page was loaded again.",
+    "suspended": "Your store is suspended, so nothing more can be saved.",
+    "gone": "This product was deleted, so your changes can't be saved.",
+    "tryAgain": "Try again"
+  },
+  "history": {
+    "title": "Stock history",
+    "note": "Sales, restocks and your own changes to the units in your shop, newest first.",
+    "none": "No stock changes yet.",
+    "failed": "We couldn't load the stock history.",
+    "tryAgain": "Try again",
+    "unknownOption": "Another option",
+    "after": "{count} after",
+    "pages": "Pages of the stock history",
+    "newer": "Newer",
+    "older": "Older",
+    "page": "Page {page} of {pages}",
+    "kinds": {
+      "commit": "Sale",
+      "restock": "Restock",
+      "adjustment": "Your change"
+    }
   }
 }

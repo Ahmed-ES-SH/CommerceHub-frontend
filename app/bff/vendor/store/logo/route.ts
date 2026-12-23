@@ -1,13 +1,13 @@
 import type { NextRequest } from "next/server";
 import { answerWithStore } from "@/app/helpers/dashboard/answerWithStore";
-import { readLogoUpload } from "@/app/helpers/dashboard/readLogoUpload";
+import { readImageUpload } from "@/app/helpers/dashboard/readImageUpload";
 import {
   bffBadRequest,
   bffInvalidField,
   bffWriteToken,
   readBffBody,
 } from "@/app/helpers/global/bffResponse";
-import { STORE_LOGO_MAX_MB } from "@/app/lib/dashboard/storeLogo";
+import { STORE_LOGO_MAX_BYTES, STORE_LOGO_MAX_MB } from "@/app/lib/dashboard/storeLogo";
 import { storeTargetSchema } from "@/app/lib/dashboard/vendorStoreSchemas";
 
 /** Laravel checks the picture and makes its sizes before it answers. */
@@ -19,14 +19,14 @@ export const maxDuration = 30;
 export async function POST(request: NextRequest) {
   const token = bffWriteToken(request);
   if (typeof token !== "string") return token;
-  const upload = await readLogoUpload(request);
+  const upload = await readImageUpload(request, "logo", STORE_LOGO_MAX_BYTES);
   if (upload.kind === "tooLarge") {
     return bffInvalidField("logo", `The logo must not be larger than ${STORE_LOGO_MAX_MB} MB.`);
   }
   if (upload.kind === "unreadable") return bffBadRequest();
 
   const form = new FormData();
-  form.set("logo", upload.logo);
+  form.set("logo", upload.file);
   form.set("store_id", String(upload.storeId));
   return answerWithStore(request, {
     method: "POST",

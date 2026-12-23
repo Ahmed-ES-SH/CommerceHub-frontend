@@ -9,7 +9,7 @@
   "reserved": "Reserved",
   "available": "Available",
   "reservedNote": "Reserved items are held for orders waiting for payment.",
-  "changedNotice": "Someone just ordered this product, so the numbers changed. Check them and save again.",
+  "changedNotice": "The numbers changed since you last saw them, so nothing was saved. Check them and your change before you save again.",
   "modeLabel": "What changed?",
   "add": "Add stock",
   "remove": "Remove stock",
@@ -45,9 +45,15 @@
       "one": "You can remove up to {max}. One is reserved for an order waiting for payment.",
       "other": "You can remove up to {max}. {count} are reserved for orders waiting for payment."
     },
-    "tooManyFree": "You can remove up to {max}.",
-    "failed": "We couldn’t save this change. Try again."
+    "tooManyFree": "You can remove up to {max}."
   },
+  "problems": {
+    "FAILED": "We couldn’t save this change. Try again.",
+    "NO_ANSWER": "We couldn’t confirm that this change was saved. Save again: if it went through, you’ll see the new numbers first.",
+    "GONE": "This product or one of its options is no longer here. Close this panel and reload the page.",
+    "NOT_WRITABLE": "Your store is suspended, so nothing was saved."
+  },
+  "stale": "This page was out of date, so nothing was saved. This is your store now.",
   "toast": "{name}: {count} in stock",
   "optionsCount": {
     "one": "{count} option",

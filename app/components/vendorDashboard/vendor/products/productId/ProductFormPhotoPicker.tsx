@@ -2,8 +2,10 @@
 
 import { ImagePlus } from "lucide-react";
 import { useState, type DragEvent } from "react";
+import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import { PRODUCT_PHOTO_TYPES } from "@/app/lib/dashboard/productFormSchema";
+import { PRODUCT_PHOTO_MAX_MB } from "@/app/lib/dashboard/productPhoto";
 import { cn } from "@/app/lib/global/utils";
 
 const ACCEPT = PRODUCT_PHOTO_TYPES.join(",");
@@ -67,7 +69,9 @@ export default function ProductFormPhotoPicker({
       />
       <ImagePlus className="size-7 flex-none text-night-ink" aria-hidden="true" focusable="false" />
       <span className="text-[0.95rem] font-bold text-night-ink">{t.add}</span>
-      <span className="text-[0.82rem] text-dusk-ink">{t.sizeLimit}</span>
+      <span className="text-[0.82rem] text-dusk-ink">
+        {formatMessage(t.sizeLimit, { max: PRODUCT_PHOTO_MAX_MB })}
+      </span>
     </label>
   );
 }

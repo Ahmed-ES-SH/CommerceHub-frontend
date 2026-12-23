@@ -25,8 +25,10 @@ export default function VendorOverviewBestSellers({
         <ul className="m-0 flex list-none flex-col gap-2 p-0 text-[0.95rem]">
           {products.map((product) => (
             <li key={product.product_id}>
+              {/* The Overview is on sample data, so its ids match no real product.
+                  Plan 14 reads real products and restores the per-product link. */}
               <Link
-                href={routes.vendor.product(locale, product.product_id)}
+                href={routes.vendor.products(locale)}
                 className="group flex min-h-11 items-center gap-3"
               >
                 <VendorOrderThumb image={product.image} icon={product.icon} size="sm" />

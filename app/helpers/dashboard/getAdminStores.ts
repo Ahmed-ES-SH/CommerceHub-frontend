@@ -2,7 +2,7 @@ import "server-only";
 import { adminPageNumber } from "@/app/helpers/dashboard/adminIndex";
 import { toAdminStoreRow } from "@/app/helpers/dashboard/adminStoreMappers";
 import { storeSort } from "@/app/helpers/dashboard/adminStoresView";
-import { readAdminApi } from "@/app/helpers/dashboard/readAdminApi";
+import { readPrivatePage } from "@/app/helpers/dashboard/readPrivateApi";
 import { ADMIN_PAGE_SIZES } from "@/app/lib/dashboard/adminConstants";
 import { apiAdminStoreListSchema } from "@/app/lib/dashboard/adminStoreSchemas";
 import { storeStatuses } from "@/app/lib/global/orderTypes";
@@ -41,20 +41,15 @@ function listQuery(filters: AdminStoreFilters): URLSearchParams {
   return query;
 }
 
+/** A page past the end has no stores, so the last page is read instead. */
 async function readStoreList(query: URLSearchParams) {
-  const answer = await readAdminApi(`/api/admin/stores?${query}`, apiAdminStoreListSchema);
-  if (answer.kind !== "ok") throw new Error("The admin store list did not load.");
-  return answer.data;
+  const list = await readPrivatePage("/api/admin/stores", query, apiAdminStoreListSchema);
+  if (!list) throw new Error("The admin store list did not load.");
+  return list;
 }
 
 export async function getAdminStores(filters: AdminStoreFilters) {
-  const query = listQuery(filters);
-  let list = await readStoreList(query);
-  // A page past the end has no stores, so the last page is shown instead.
-  if (list.meta.current_page > list.meta.last_page) {
-    query.set("page", String(list.meta.last_page));
-    list = await readStoreList(query);
-  }
+  const list = await readStoreList(listQuery(filters));
   const { counts, ...meta } = list.meta;
   return { data: list.data.map(toAdminStoreRow), meta, counts };
 }

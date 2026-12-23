@@ -5,7 +5,6 @@ import {
   basicFieldIds,
   kindFieldId,
   optionsTitleId,
-  photoFieldId,
   versionFieldId,
   type VersionField,
 } from "@/app/helpers/dashboard/productFormFieldIds";
@@ -17,7 +16,6 @@ import { useLocale } from "@/app/hooks/global/useLocale";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import type { ProductFormState } from "@/app/hooks/dashboard/useProductForm";
 import type {
-  ProductFormPhoto,
   ProductFormValues,
   ProductFormVersionValues,
   ProductOptionKind,
@@ -68,7 +66,6 @@ const hasMessage = (messages: object) => Object.values(messages).some(Boolean);
 /** The ids of the fields with a message, in page order, and the rows they are in. */
 function errorTargets(
   errors: Errors,
-  failedPhotos: ProductFormPhoto[],
   kinds: ProductOptionKind[],
   versions: ProductFormVersionValues[],
 ) {
@@ -76,7 +73,6 @@ function errorTargets(
   const ids = BASIC_FIELDS.filter((field) => basics[field]).map(
     (field): string => basicFieldIds[field],
   );
-  ids.push(...failedPhotos.map(({ key }) => photoFieldId(key, "retry")));
   kinds.forEach(({ key }, index) => {
     const messages = kindMessages(errors, index);
     if (messages.name) ids.push(kindFieldId.name(key));
@@ -98,7 +94,7 @@ export default function useProductFormErrors(productForm: ProductFormState) {
   const t = useTranslation("productForm");
   const joiner = useTranslation("common.listJoiner");
   const locale = useLocale();
-  const { form, options, photos, rows } = productForm;
+  const { form, options, rows } = productForm;
   const { kinds, versions } = options;
   const current = form.formState.errors;
 
@@ -110,12 +106,6 @@ export default function useProductFormErrors(productForm: ProductFormState) {
       [basicFieldIds.category, t.fields.category],
       [optionsTitleId, t.panels.options],
     ]);
-    for (const { key, fileName } of photos.failed) {
-      labels.set(
-        photoFieldId(key, "retry"),
-        formatMessage(t.photos.failed, { file: isolate(fileName) }),
-      );
-    }
     kinds.forEach(({ key, name }, index) => {
       const number = index + 1;
       const kind = name.trim() ? isolate(name.trim()) : formatMessage(t.options.kind, { number });
@@ -150,14 +140,13 @@ export default function useProductFormErrors(productForm: ProductFormState) {
     return labels;
   }
 
-  const { ids } = errorTargets(current, photos.failed, kinds, versions);
+  const { ids } = errorTargets(current, kinds, versions);
   const labels = ids.length > 0 ? labelsById() : null;
   const summary = ids.map((id) => ({ id, label: labels?.get(id) ?? "" }));
 
   function focusFirstError(invalid: Errors) {
     const targets = errorTargets(
       invalid,
-      photos.failed,
       form.getValues("optionKinds"),
       form.getValues("versions"),
     );

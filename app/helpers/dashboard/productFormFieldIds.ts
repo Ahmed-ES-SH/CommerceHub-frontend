@@ -12,7 +12,7 @@ export const basicFieldIds = {
 
 export const photoFieldId = (
   key: string,
-  part: "tile" | "earlier" | "later" | "remove" | "retry" | "main",
+  part: "tile" | "earlier" | "later" | "remove" | "main",
 ): string => `${key}-${part}`;
 
 export const optionsTitleId = "product-options-title";

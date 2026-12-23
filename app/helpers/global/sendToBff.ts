@@ -30,15 +30,19 @@ export type BffAnswer =
     }
   | { kind: "failed"; failure: BffFailure };
 
-type BffValue = string | boolean | number | null | undefined;
+/** A JSON value: the body of a new product holds lists of objects that hold objects. */
+type BffValue =
+  | string
+  | boolean
+  | number
+  | null
+  | undefined
+  | readonly BffValue[]
+  | { readonly [key: string]: BffValue };
 
 /** What a request carries: JSON, or a form with a file. Never both. */
 type BffPayload =
-  | {
-      /** Plain values, a flat object such as an address, or a list of them such as the lines of a cart. */
-      body?: Record<string, BffValue | Record<string, BffValue> | readonly Record<string, BffValue>[]>;
-      form?: never;
-    }
+  | { body?: Record<string, BffValue>; form?: never }
   | { form: FormData; body?: never };
 
 export type BffRequest = BffPayload & {
@@ -69,20 +73,29 @@ function secondsToWait(retryAfter: string | null): number {
   return seconds > 0 ? Math.ceil(seconds) : DEFAULT_WAIT_S;
 }
 
-async function readAnswer(response: Response): Promise<BffAnswer> {
-  if (response.status === 429) {
-    return failed({ kind: "tooMany", seconds: secondsToWait(response.headers.get("retry-after")) });
+function readAnswer(status: number, retryAfter: string | null, text: string): BffAnswer {
+  if (status === 429) {
+    return failed({ kind: "tooMany", seconds: secondsToWait(retryAfter) });
   }
-  if (response.status === 503) return failed({ kind: "unavailable" });
+  if (status === 503) return failed({ kind: "unavailable" });
   // The session is over: asking again lets SessionWatch send the person to sign in.
-  if (response.status === 401) refreshSession();
+  if (status === 401) refreshSession();
 
-  const text = await response.text();
   const body: unknown = text ? JSON.parse(text) : null;
-  if (response.ok) return { kind: "ok", body };
+  if (status >= 200 && status < 300) return { kind: "ok", body };
   const { code, errors, details } = refusalSchema.parse(body);
   const fields = Object.keys(errors ?? {});
-  return { kind: "refused", status: response.status, code, fields, details };
+  return { kind: "refused", status, code, fields, details };
+}
+
+/** What a /bff answer says, whichever way the request was sent. */
+export function bffAnswerOf(status: number, retryAfter: string | null, text: string): BffAnswer {
+  try {
+    return readAnswer(status, retryAfter, text);
+  } catch {
+    // Not the JSON that /bff sends, such as an error page of the host.
+    return failed({ kind: "unexpected" });
+  }
 }
 
 export async function sendToBff({
@@ -112,10 +125,11 @@ export async function sendToBff({
   } catch {
     return failed({ kind: "offline" });
   }
+  const retryAfter = response.headers.get("retry-after");
   try {
-    return await readAnswer(response);
+    return bffAnswerOf(response.status, retryAfter, await response.text());
   } catch {
-    // Not the JSON that /bff sends, such as an error page of the host.
+    // The answer broke off on its way.
     return failed({ kind: "unexpected" });
   }
 }

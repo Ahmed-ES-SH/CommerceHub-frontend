@@ -1,154 +1,212 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
+import { readBackProduct } from "@/app/helpers/dashboard/readBackProduct";
+import { reloadStalePage } from "@/app/helpers/dashboard/reloadStalePage";
+import { withServerIds } from "@/app/helpers/dashboard/productRebase";
+import type { SaveFailure, SaveRun } from "@/app/helpers/dashboard/productSaveRun";
+import { saveFailureText } from "@/app/helpers/dashboard/productSaveMessages";
 import {
-  saveProduct,
-  type SaveProductInput,
-  type SaveProductResult,
+  createProduct,
+  isSaved,
+  saveAfterDetails,
+  saveDetails,
 } from "@/app/helpers/dashboard/saveProduct";
 import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { isolate } from "@/app/helpers/global/isolate";
+import useProductFormRefusals from "@/app/hooks/dashboard/useProductFormRefusals";
 import { useLocale } from "@/app/hooks/global/useLocale";
 import { useToast } from "@/app/hooks/global/useToast";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import type { ProductFormState } from "@/app/hooks/dashboard/useProductForm";
 import type { ProductFormErrors } from "@/app/hooks/dashboard/useProductFormErrors";
 import type { ProductFormValues } from "@/app/lib/dashboard/productFormSchema";
+import type { VendorProduct } from "@/app/lib/dashboard/vendorTypes";
 import { routes } from "@/app/lib/global/routes";
 
-type SaveFailure = Extract<SaveProductResult, { ok: false }>;
+/** The product a send works on: none yet, or its id, with what was last read of it. */
+type Target = { productId: string | null; product: VendorProduct | null };
+
+export type SaveNotice = { text: string; retry: boolean };
 
 /*
   The product form's save (build notes 6): the saving lock, the toast and the
-  way back to Products, and the server's three answers. A failed answer never
+  way back to Products, and what happens after a step fails. A failed step is
+  followed by a read of the product before "Try again" is offered, so a change
+  that arrived although no answer did is not sent twice. A failed save never
   clears what the seller typed.
 */
 export default function useProductFormSave({
   productForm,
   errors,
-  scenario,
 }: {
   productForm: ProductFormState;
   errors: ProductFormErrors;
-  scenario: string;
 }) {
   const router = useRouter();
   const locale = useLocale();
   const toast = useToast();
+  const joiner = useTranslation("common.listJoiner");
   const t = useTranslation("productForm");
   const [saving, setSaving] = useState(false);
-  const [failure, setFailure] = useState<string | null>(null);
+  const [failure, setFailure] = useState<SaveNotice | null>(null);
   const [showSummary, setShowSummary] = useState(false);
-  const { form, product, mode, readOnly, photos } = productForm;
+  const markRefused = useProductFormRefusals({ productForm, errors });
+  // The last save may or may not have arrived: read the product before sending again.
+  const unsure = useRef(false);
+  const { form, readOnly, photos, storeId } = productForm;
 
-  function inputFrom(values: ProductFormValues): SaveProductInput {
-    return {
-      mode,
-      productId: product?.id,
-      name: values.name,
-      slug: values.slug,
-      description: values.description,
-      categoryId: values.categoryId,
-      status: values.status,
-      // The database keeps a description for each photo: the product's name (build notes 6).
-      photos: values.photos.flatMap(({ id }, sortOrder) =>
-        id ? [{ id, sortOrder, altText: values.name }] : [],
-      ),
-      versions: values.versions.map((version, position) => ({
-        id: version.id,
-        sku: version.sku,
-        priceCents: version.priceCents,
-        compareAtPriceCents: version.compareAtPriceCents,
-        attributes: Object.fromEntries(version.attributes.map(({ name, value }) => [name, value])),
-        status: version.status,
-        position,
-        ...(!version.id && { onHand: version.onHand }),
-      })),
-      scenario,
-    };
-  }
+  const runFor = (values: ProductFormValues): SaveRun => ({
+    values,
+    storeId,
+    locale,
+    knownPhotos: productForm.knownPhotoIds(),
+    photos: photos.host,
+  });
 
-  function announceSaved(name: string) {
+  function finish(fresh: VendorProduct | null, name: string) {
+    unsure.current = !fresh;
+    setShowSummary(false);
+    productForm.startAgain(fresh);
     toast.showToast(formatMessage(t.bar.savedToast, { name: isolate(name) }), null);
     router.push(routes.vendor.products(locale));
   }
 
-  /*
-    The focus waits for the next render, which also ends the saving lock: a
-    locked field can't take it.
-  */
-  function showFieldConflict(result: SaveFailure): boolean {
-    if (result.code === "ADDRESS_TAKEN") {
-      form.setError("slug", {
-        type: "server",
-        message: formatMessage(t.fields.addressTaken, { suggestion: isolate(result.suggestion) }),
-      });
-      errors.focusField("slug");
-      return true;
+  /** Marks the refused fields, and says above the form what they don't say. */
+  function showFailure(failed: SaveFailure, savedInPart: boolean) {
+    const shownOnFields = markRefused(failed.refused ?? []);
+    if (shownOnFields && !savedInPart) return;
+    setFailure({
+      text: shownOnFields ? t.failures.partly : saveFailureText(failed, t, joiner),
+      retry: !shownOnFields,
+    });
+  }
+
+  /** Reads the product after a failed step, then says what is left to do. */
+  async function checkWhatArrived(failed: SaveFailure, sent: ProductFormValues, target: Target) {
+    const latest = { ...sent, photos: form.getValues("photos") };
+    const read = await readBackProduct(target.productId, latest);
+    if (read.kind === "gone") return setFailure({ text: t.failures.gone, retry: false });
+    // Nothing was created, so the refusal is all there is to say.
+    if (read.kind === "absent" && failed.problem.kind !== "lost") {
+      return showFailure(failed, false);
     }
-    if (result.code === "SKU_TAKEN") {
-      const message = formatMessage(t.fields.skuTaken, {
-        product: isolate(result.productName),
-      });
-      const versions = form.getValues("versions");
-      const index = versions.findIndex(
-        (version) => version.status === "active" && version.sku.trim() === result.sku.trim(),
-      );
-      // An archived option has no SKU field to mark.
-      if (index === -1) {
-        setFailure(message);
-        return true;
+    if (read.kind !== "found") {
+      unsure.current = true;
+      const text = read.kind === "absent" ? t.failures.lost : t.failures.unchecked;
+      return setFailure({ text, retry: true });
+    }
+    if (!target.productId) productForm.created(read.productId);
+    const now = withServerIds(latest, read.product, target.product, photos.lostKey());
+    productForm.adopt(read.product, target.product);
+    unsure.current = false;
+    if (isSaved(now, read.product, productForm.knownPhotoIds())) {
+      return finish(read.product, sent.name);
+    }
+    showFailure(failed, true);
+  }
+
+  async function recover(failed: SaveFailure, sent: ProductFormValues, target: Target) {
+    const { kind } = failed.problem;
+    if (kind === "stale") return reloadStalePage(t.failures.stale);
+    if (kind === "notWritable") return setFailure({ text: t.failures.suspended, retry: false });
+    // A refused create made nothing, unless an earlier one without an answer did.
+    if (!target.productId && kind !== "lost" && !unsure.current) {
+      return showFailure(failed, false);
+    }
+    await checkWhatArrived(failed, sent, target);
+  }
+
+  /**
+   * Creates the product when there is none yet, and reads it. Null when either
+   * failed, which is dealt with here.
+   */
+  async function createAndRead(values: ProductFormValues, target: Target) {
+    let { productId } = target;
+    if (!productId) {
+      const made = await createProduct(runFor(values));
+      if (!made.ok) {
+        await recover(made.failure, values, target);
+        return null;
       }
-      form.setError(`versions.${index}.sku`, { type: "server", message });
-      errors.focusVersion(versions[index].key, "sku");
-      return true;
+      productId = made.productId;
+      productForm.created(productId);
     }
-    return false;
+    const read = await readBackProduct(productId, values);
+    if (read.kind !== "found") {
+      await recover({ problem: { kind: "lost" } }, values, { productId, product: null });
+      return null;
+    }
+    productForm.adopt(read.product, null);
+    return read.product;
   }
 
-  /** New versions have an id now, so saving again updates them instead of adding them twice. */
-  function withSavedIds(values: ProductFormValues, ids: string[]): ProductFormValues {
-    return {
-      ...values,
-      versions: values.versions.map((version, index) => ({
-        ...version,
-        id: version.id ?? ids[index],
-      })),
-    };
-  }
-
-  async function send(values: ProductFormValues) {
+  async function send(values: ProductFormValues, target: Target) {
     setFailure(null);
     setSaving(true);
     try {
-      const result = await saveProduct(inputFrom(values));
-      if (result.ok) {
-        setShowSummary(false);
-        productForm.startAgain(withSavedIds(values, result.data.versionIds));
-        announceSaved(result.data.name);
-        return;
-      }
-      if (!showFieldConflict(result)) setFailure(t.bar.failed);
-    } catch {
-      setFailure(t.bar.failed);
+      const product = target.product ?? (await createAndRead(values, target));
+      if (!product) return;
+      const run = runFor(values);
+      // A product that was just created already has the form's details.
+      const failed =
+        (target.productId ? await saveDetails(run, product) : null) ??
+        (await saveAfterDetails(run, product));
+      if (failed) return await recover(failed, values, { productId: product.id, product });
+      const read = await readBackProduct(product.id, values);
+      finish(read.kind === "found" ? read.product : null, values.name);
+    } catch (error) {
+      console.error(error);
+      unsure.current = true;
+      setFailure({ text: t.failures.lost, retry: true });
     } finally {
       setSaving(false);
     }
   }
 
-  function submit(event?: FormEvent<HTMLFormElement>) {
-    event?.preventDefault();
-    // Enter in a field gets here too, and the photos have no id before they are uploaded.
-    if (saving || readOnly || photos.uploadingCount > 0) return;
+  /** What the server holds after an unsure save. Null when the form can't go on. */
+  async function catchUp(): Promise<Target | null> {
+    const { productId, product } = productForm;
+    const read = await readBackProduct(productId, form.getValues());
+    if (read.kind === "unread" || read.kind === "gone") {
+      const gone = read.kind === "gone";
+      setFailure({ text: gone ? t.failures.gone : t.failures.unchecked, retry: !gone });
+      return null;
+    }
+    // Still unsure: a create without an answer can yet arrive.
+    if (read.kind === "absent") return { productId: null, product: null };
+    unsure.current = false;
+    if (!productId) productForm.created(read.productId);
+    productForm.adopt(read.product, product);
+    return { productId: read.productId, product: read.product };
+  }
+
+  async function checkAndSend() {
+    let target: Target | null = {
+      productId: productForm.productId,
+      product: productForm.product,
+    };
+    if (unsure.current) {
+      setSaving(true);
+      target = await catchUp();
+      setSaving(false);
+      if (!target) return;
+    }
+    const sendTo = target;
     setShowSummary(true);
     // Enter in a kind's name saves without leaving the field.
     productForm.options.settleNames();
-    void form.handleSubmit(
-      // A failed photo is no field the schema knows, but it stops the save like one.
-      (values) => (photos.failed.length > 0 ? errors.focusFirstError({}) : send(values)),
+    await form.handleSubmit(
+      (values) => send(values, sendTo),
       (invalid) => errors.focusFirstError(invalid),
     )();
+  }
+
+  function submit(event?: FormEvent<HTMLFormElement>) {
+    event?.preventDefault();
+    if (saving || readOnly) return;
+    void checkAndSend();
   }
 
   return { saving, failure, showSummary, submit };

@@ -21,7 +21,6 @@ export default function VendorProductsEmpty({
   sort,
   noProducts,
   readOnly,
-  scenario,
 }: {
   locale: Locale;
   status: ProductListStatus | null;
@@ -30,7 +29,6 @@ export default function VendorProductsEmpty({
   /** The store holds no products at all. */
   noProducts: boolean;
   readOnly: boolean;
-  scenario: string;
 }) {
   const t = useTranslation("vendorProducts.empty");
 
@@ -58,7 +56,7 @@ export default function VendorProductsEmpty({
         action={
           <PillLink
             variant="line"
-            href={productsHref(locale, { status, sort }, scenario)}
+            href={productsHref(locale, { status, sort })}
             className="mt-5"
           >
             {t.noResults.clear}
@@ -73,7 +71,7 @@ export default function VendorProductsEmpty({
       title={t.inFilter.title}
       body={t.inFilter.body}
       action={
-        <PillLink variant="line" href={productsHref(locale, {}, scenario)} className="mt-5">
+        <PillLink variant="line" href={productsHref(locale, {})} className="mt-5">
           {t.inFilter.clear}
         </PillLink>
       }

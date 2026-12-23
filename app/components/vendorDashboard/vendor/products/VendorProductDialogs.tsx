@@ -8,33 +8,51 @@ import { useTranslation } from "@/app/hooks/global/useTranslations";
 type Actions = ReturnType<typeof useVendorProductActions>;
 
 /*
-  The dialogs of a product, as one (build notes 5): archive, delete, nominate
-  for the home page, and "can't be deleted, archive instead" once the server
-  said that past orders hold the product. It stays mounted, so closing returns the focus.
+  The dialogs of a product, as one (build notes 5): archive, unarchive, delete
+  and, once the server said that past orders hold the product, "can't be
+  deleted": archive instead, or nothing to do when it is archived already. It
+  stays mounted, so closing returns the focus.
 */
 export default function VendorProductDialogs({ actions }: { actions: Actions }) {
   const t = useTranslation("vendorProducts.dialogs");
   const { dialog, busy, problem, closeDialog, confirm } = actions;
   const kind = dialog?.kind ?? "archive";
+  const name = { name: <bdi>{dialog?.product.name}</bdi> };
+  const shared = {
+    open: dialog?.open ?? false,
+    onOpenChange: (open: boolean) => {
+      if (!open) closeDialog();
+    },
+    closeLabel: t.close,
+    busy,
+  };
+
+  if (kind === "keptArchived") {
+    return (
+      <DialogShell
+        {...shared}
+        mode="choices"
+        title={richMessage(t.keptArchived.title, name)}
+        description={t.keptArchived.text}
+        cancelLabel={t.close}
+      />
+    );
+  }
+
   const copy = t[kind];
-  const problemText = problem === "changed" ? t.changed : copy.failed;
+  const problemText = problem === "FAILED" ? copy.failed : problem && t.problems[problem];
 
   return (
     <DialogShell
+      {...shared}
       mode="confirm"
-      open={dialog?.open ?? false}
-      onOpenChange={(open) => {
-        if (!open) closeDialog();
-      }}
-      title={richMessage(copy.title, { name: <bdi>{dialog?.product.name}</bdi> })}
+      title={richMessage(copy.title, name)}
       description={copy.text}
       primaryLabel={copy.confirm}
       busyLabel={copy.busy}
       cancelLabel={t.cancel}
-      closeLabel={t.close}
       onConfirm={confirm}
-      busy={busy}
-      error={problem ? problemText : null}
+      error={problemText}
       variant={kind === "delete" ? "destructive" : "default"}
     />
   );

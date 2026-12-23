@@ -1,6 +1,6 @@
 import "server-only";
 import * as z from "zod/mini";
-import { readAdminApi } from "@/app/helpers/dashboard/readAdminApi";
+import { readPrivateApi } from "@/app/helpers/dashboard/readPrivateApi";
 import type { AdminCategory } from "@/app/lib/dashboard/adminTypes";
 
 const categoryFields = {
@@ -35,7 +35,7 @@ function toAdminCategory(record: CategoryRecord, children: AdminCategory[]): Adm
 }
 
 export async function getAdminCategories(): Promise<AdminCategory[]> {
-  const answer = await readAdminApi("/api/admin/categories", answerSchema);
+  const answer = await readPrivateApi("/api/admin/categories", answerSchema);
   if (answer.kind !== "ok") throw new Error("The admin categories did not load.");
   return answer.data.data.map((main) =>
     toAdminCategory(

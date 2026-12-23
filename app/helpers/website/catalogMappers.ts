@@ -149,7 +149,7 @@ function mapCardImage(image: ApiCardImage, productId: number, productName: strin
   };
 }
 
-function mapProductImage(image: ApiProductImage, productName: string): ImageResource {
+export function mapProductImage(image: ApiProductImage, productName: string): ImageResource {
   return {
     id: String(image.id),
     url: pickUrl(image.urls, PAGE_IMAGE_SIZE),
@@ -160,17 +160,20 @@ function mapProductImage(image: ApiProductImage, productName: string): ImageReso
   };
 }
 
-function mapVariant(variant: ApiVariant, productName: string): ProductVariant {
-  const attributes: VariantAttribute[] = Object.entries(variant.attributes).map(
+/** A variant's options as the pages list them, and the title that names it. */
+export function mapAttributes(record: Record<string, string | number>, productName: string) {
+  const attributes: VariantAttribute[] = Object.entries(record).map(
     ([name, value]) => ({ name, value: String(value) }),
   );
+  const title = attributes.length ? attributes.map(({ value }) => value).join(" / ") : productName;
+  return { title, attributes };
+}
+
+function mapVariant(variant: ApiVariant, productName: string): ProductVariant {
   return {
     id: String(variant.id),
     sku: variant.sku,
-    title: attributes.length
-      ? attributes.map(({ value }) => value).join(" / ")
-      : productName,
-    attributes,
+    ...mapAttributes(variant.attributes, productName),
     price_cents: variant.price_cents,
     compare_at_price_cents: variant.compare_at_price_cents,
     available: UNKNOWN_AVAILABILITY,

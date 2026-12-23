@@ -2,7 +2,6 @@
 
 import { ArrowLeft, ArrowRight, Trash2 } from "lucide-react";
 import FieldError from "@/app/components/global/form/FieldError";
-import PillButton from "@/app/components/global/PillButton";
 import { photoFieldId } from "@/app/helpers/dashboard/productFormFieldIds";
 import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { richMessage } from "@/app/helpers/global/richMessage";
@@ -16,9 +15,9 @@ const ICON_BUTTON =
   "inline-grid size-11 shrink-0 cursor-pointer place-items-center rounded-full text-night-ink transition-colors duration-150 hover:bg-pavement disabled:pointer-events-none disabled:opacity-50";
 
 /*
-  What can be done with a photo: move it one place, remove it, and upload it
-  again when that failed. Moves follow the reading order, so the arrows flip
-  in Arabic.
+  What can be done with a photo: move it one place or remove it. One that
+  didn't upload says so; saving again sends it again. Moves follow the reading
+  order, so the arrows flip in Arabic.
 */
 export default function ProductFormPhotoActions({
   photo,
@@ -42,16 +41,6 @@ export default function ProductFormPhotoActions({
           <FieldError>{richMessage(t.failed, { file: <bdi>{fileName}</bdi> })}</FieldError>
         )}
       </div>
-      {state === "failed" && (
-        <PillButton
-          id={photoFieldId(key, "retry")}
-          aria-label={formatMessage(t.tryAgainPhoto, { number })}
-          onClick={() => actions.retry(key)}
-          className="h-auto min-h-11 max-w-full self-start py-2 leading-tight whitespace-normal"
-        >
-          {t.tryAgain}
-        </PillButton>
-      )}
       <div className="flex flex-nowrap items-center gap-x-0.5">
         <button
           type="button"

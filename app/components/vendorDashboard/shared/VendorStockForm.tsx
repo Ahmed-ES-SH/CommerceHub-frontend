@@ -16,6 +16,9 @@ import { cn } from "@/app/lib/global/utils";
 
 type Adjust = ReturnType<typeof useVendorStockAdjust>;
 
+/** The longest note the API takes. */
+const NOTE_MAX_LENGTH = 255;
+
 /*
   The form inside the panel: the numbers, what changed, how many, a note
   only the seller reads, the result and the buttons. The body scrolls, the
@@ -31,7 +34,7 @@ export default function VendorStockForm({
   options: VendorStockOption[];
 }) {
   const t = useTranslation("stockAdjust");
-  const { form, busy, failed, changed, rowErrors, nothingError, blocked, submit, requestClose } = adjust;
+  const { form, busy, problem, changed, rowErrors, nothingError, blocked, submit, requestClose } = adjust;
   const values = useWatch({ control: form.control });
   const amounts = options.map((_, index) => values.amounts?.[index] ?? 0);
   const deltas = deltasOf({ mode: values.mode ?? "add", amounts }, options.length);
@@ -81,17 +84,18 @@ export default function VendorStockForm({
           }
           hint={t.noteHint}
           rows={2}
+          maxLength={NOTE_MAX_LENGTH}
           disabled={busy}
           placeholder={t.notePlaceholder}
           className="min-h-20"
           {...form.register("note")}
         />
         <VendorStockResult locale={locale} options={options} deltas={deltas} />
-        <div role="alert" aria-live="assertive" className={failed ? undefined : "sr-only"}>
-          {failed && (
+        <div role="alert" aria-live="assertive" className={problem ? undefined : "sr-only"}>
+          {problem && (
             <p className={cn(notice, "text-error-brick")}>
               <CircleAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" focusable="false" />
-              <span>{t.errors.failed}</span>
+              <span>{problem}</span>
             </p>
           )}
         </div>

@@ -21,7 +21,6 @@ export const PRODUCT_OPTIONS_MAX = 50;
 /** For a kind's name and for a value. */
 export const PRODUCT_OPTION_TEXT_MAX = 50;
 export const PRODUCT_PHOTOS_MAX = 8;
-export const PRODUCT_PHOTO_MAX_BYTES = 5 * 1024 * 1024;
 export const PRODUCT_PHOTO_TYPES = ["image/jpeg", "image/png", "image/webp"] as const;
 
 /** Why a kind's name or a value can't be used. The API keeps ":" and "|" for itself. */
@@ -84,8 +83,8 @@ export type ProductFormSchemaMessages = {
   categoryRequired: string;
   skuRequired: string;
   skuTooLong: string;
-  /** Names the other option of this product that has the same SKU. */
-  skuUsed: (other: Attributes) => string;
+  /** Names the other option of this product that has the same SKU, removed or not. */
+  skuUsed: (other: Attributes, removed: boolean) => string;
   priceRequired: string;
   priceTooHigh: string;
   oldPriceUnreadable: string;
@@ -144,7 +143,8 @@ function skuProblems(
     if (version.status === "archived" || version.sku === "") return [];
     const other = versions.find((each) => each !== version && each.sku === version.sku);
     if (!other) return [];
-    return [{ path: [index, "sku"], message: messages.skuUsed(other.attributes) }];
+    const removed = other.status === "archived";
+    return [{ path: [index, "sku"], message: messages.skuUsed(other.attributes, removed) }];
   });
 }
 
@@ -182,7 +182,10 @@ function kindProblems(
   return problems;
 }
 
-export function productFormSchema(messages: ProductFormSchemaMessages) {
+export function productFormSchema(
+  messages: ProductFormSchemaMessages,
+  { categoryRequired }: { categoryRequired: boolean },
+) {
   return z
     .object({
       name: z
@@ -197,7 +200,7 @@ export function productFormSchema(messages: ProductFormSchemaMessages) {
         .max(PRODUCT_SLUG_MAX, { error: messages.slugTooLong })
         .regex(STORE_SLUG_PATTERN, { error: messages.slugPattern }),
       description: z.string().max(PRODUCT_DESCRIPTION_MAX, { error: messages.descriptionTooLong }),
-      categoryId: z.string().min(1, { error: messages.categoryRequired }),
+      categoryId: z.string().min(categoryRequired ? 1 : 0, { error: messages.categoryRequired }),
       status: z.enum(["active", "draft", "archived"]),
       /** In display order: the first one is the main photo. */
       photos: z.array(photoSchema),
