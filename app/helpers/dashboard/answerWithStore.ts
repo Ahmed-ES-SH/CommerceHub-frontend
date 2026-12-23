@@ -1,0 +1,39 @@
+import "server-only";
+import { revalidateTag } from "next/cache";
+import type { NextRequest, NextResponse } from "next/server";
+import { bffFailure, bffJson, bffLocale } from "@/app/helpers/global/bffResponse";
+import { clientIp } from "@/app/helpers/global/clientIp";
+import { apiVendorStoreAnswerSchema } from "@/app/lib/dashboard/vendorStoreSchemas";
+import { CATALOGUE_TAG } from "@/app/lib/global/cacheTags";
+import { callLaravel, type LaravelRequest } from "@/app/lib/global/laravelApi";
+
+/*
+  What the handlers that open and change the seller's store share.
+*/
+
+/** The request for Laravel, with this visitor's language and address. */
+export function fromVisitor(request: NextRequest, call: LaravelRequest): LaravelRequest {
+  return { ...call, locale: bffLocale(request), clientIp: clientIp(request.headers) };
+}
+
+/** The public pages show the store, so the next visit reads them again. The whole catalogue (plan 05, D6). */
+export function clearCatalogue() {
+  revalidateTag(CATALOGUE_TAG, { expire: 0 });
+}
+
+type StoreAnswerOptions = {
+  status?: number;
+  changesPublicPages?: boolean;
+};
+
+/** Sends one change of the store to Laravel and answers with the store that comes back. */
+export async function answerWithStore(
+  request: NextRequest,
+  call: LaravelRequest,
+  { status = 200, changesPublicPages = true }: StoreAnswerOptions = {},
+): Promise<NextResponse> {
+  const answer = await callLaravel(fromVisitor(request, call), apiVendorStoreAnswerSchema);
+  if (answer.kind !== "ok") return bffFailure(answer);
+  if (changesPublicPages) clearCatalogue();
+  return bffJson(answer.data, status);
+}

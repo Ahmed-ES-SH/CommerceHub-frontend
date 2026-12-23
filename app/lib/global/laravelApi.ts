@@ -14,10 +14,14 @@ const DEFAULT_TIMEOUT_MS = 8000;
 /** The code of an error that Laravel sent without one. */
 const UNKNOWN_CODE = "REQUEST_FAILED";
 
-export type LaravelRequest = {
+/** What a request carries: JSON, or a form with a file. Never both. */
+type LaravelPayload =
+  | { body?: Record<string, unknown>; form?: never }
+  | { form: FormData; body?: never };
+
+export type LaravelRequest = LaravelPayload & {
   method: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
   path: `/api/${string}`;
-  body?: Record<string, unknown>;
   token?: string;
   locale?: Locale;
   /** Only an address that the host guarantees (clientIp.ts). */
@@ -70,6 +74,7 @@ function headersFor(request: LaravelRequest): Headers {
     "Accept-Language": request.locale ?? defaultLocale,
     "X-BFF-Secret": bffSharedSecret(),
   });
+  // A form's type holds its boundary, so fetch writes it.
   if (request.body) headers.set("Content-Type", "application/json");
   if (request.clientIp) headers.set("X-Client-IP", request.clientIp);
   if (request.token) headers.set("Authorization", `Bearer ${request.token}`);
@@ -121,7 +126,7 @@ export async function callLaravel<T>(
     const response = await fetch(`${apiOrigin()}${request.path}`, {
       method: request.method,
       headers: headersFor(request),
-      body: request.body ? JSON.stringify(request.body) : undefined,
+      body: request.form ?? (request.body && JSON.stringify(request.body)),
       cache: "no-store",
       // A redirect could carry the token and the secret to another host.
       redirect: "error",

@@ -1,4 +1,4 @@
-import { storeFaces, type StoreFaceId } from "@/app/lib/global/storeFaces";
+import { isStoreFaceId, type StoreFaceId } from "@/app/lib/global/storeFaces";
 
 /*
   The store a vendor is about to open (spec US2, scenario 1). The Create store
@@ -20,10 +20,6 @@ const STORAGE_KEY = "commercehub.store-draft.v1";
 let cached: StoreDraft | null = null;
 let loaded = false;
 const listeners = new Set<() => void>();
-
-function isStoreFaceId(value: unknown): value is StoreFaceId {
-  return typeof value === "string" && value in storeFaces;
-}
 
 function readFromStorage(): StoreDraft | null {
   try {

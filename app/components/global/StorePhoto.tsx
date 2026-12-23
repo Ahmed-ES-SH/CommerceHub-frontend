@@ -6,7 +6,7 @@ import Image from "next/image";
 import ProductIcon from "@/app/components/global/ProductIcon";
 import { sizedPhotoUrl } from "@/app/helpers/global/sizedPhotoUrl";
 import { storeColors } from "@/app/helpers/global/storeColors";
-import type { CategoryRef, ImageResource, StoreCard, StoreTheme } from "@/app/lib/global/catalogTypes";
+import type { CategoryRef, StoreCard, StoreHeroImage, StoreTheme } from "@/app/lib/global/catalogTypes";
 import { storeCategoryIcon } from "@/app/lib/global/storeCategoryIcons";
 import { cn } from "@/app/lib/global/utils";
 
@@ -14,7 +14,7 @@ import { cn } from "@/app/lib/global/utils";
 type StorePhotoStore = {
   /** A vendor's settings hold only the main color; the light ones are worked out from it. */
   theme: Pick<StoreTheme, "primary_color"> & Partial<Pick<StoreTheme, "text_color" | "tint_color">>;
-  hero_image?: Pick<ImageResource, "url"> | null;
+  hero_image?: Pick<StoreHeroImage, "url" | "is_stand_in"> | null;
   logo?: StoreCard["logo"];
   category?: Pick<CategoryRef, "slug"> | null;
 };
@@ -33,13 +33,15 @@ type StorePhotoProps = {
 /*
   A store's picture on its row, card or tile (DESIGN.md, Store photos): its
   photo, else its logo whole on white, else its category's line icon on its
-  tint. A picture that fails to load gives way to the next. The alt text is
-  empty because the store's name always stands next to it.
+  tint. A stand-in photo is not the store's own, so the logo goes before it. A
+  picture that fails to load gives way to the next. The alt text is empty
+  because the store's name always stands next to it.
 */
 export default function StorePhoto({ store, size, className }: StorePhotoProps) {
   const [failedUrls, setFailedUrls] = useState<string[]>([]);
-  const photoUrl = unlessFailed(store.hero_image?.url);
   const logoUrl = unlessFailed(store.logo?.urls);
+  const logoFirst = store.hero_image?.is_stand_in === true && logoUrl !== null;
+  const photoUrl = logoFirst ? null : unlessFailed(store.hero_image?.url);
   const small = size <= SMALL_TILE;
   const icon = store.category ? storeCategoryIcon(store.category.slug) : null;
 

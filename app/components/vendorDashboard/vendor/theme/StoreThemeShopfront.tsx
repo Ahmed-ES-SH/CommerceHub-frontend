@@ -54,7 +54,7 @@ export default function StoreThemeShopfront({
               description={store.description}
               color={color}
               face={face}
-              photoUrl={store.hero_image.url}
+              photo={store.hero_image}
               logoUrl={store.logo?.urls ?? null}
               category={store.category}
               products={formatPlural(counts, store.product_count, locale)}

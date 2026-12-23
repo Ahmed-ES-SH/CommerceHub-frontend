@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import VendorSampleNote from "@/app/components/vendorDashboard/shared/VendorSampleNote";
 import VendorProductsLoading from "@/app/components/vendorDashboard/vendor/products/VendorProductsLoading";
 import VendorProductsScreen, {
   type VendorProductsSearchParams,
@@ -33,8 +34,11 @@ export default async function VendorProductsPage({
   if (!hasLocale(locale)) notFound();
 
   return (
-    <Suspense fallback={<VendorProductsLoading locale={locale} />}>
-      <VendorProductsScreen locale={locale} searchParams={searchParams} />
-    </Suspense>
+    <>
+      <VendorSampleNote />
+      <Suspense fallback={<VendorProductsLoading locale={locale} />}>
+        <VendorProductsScreen locale={locale} searchParams={searchParams} />
+      </Suspense>
+    </>
   );
 }

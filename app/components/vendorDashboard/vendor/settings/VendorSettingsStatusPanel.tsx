@@ -43,7 +43,7 @@ export default function VendorSettingsStatusPanel({ status, reason }: VendorSett
         {reason && (
           <div className="pt-1 text-[0.95rem]">
             <p className="font-semibold text-ink-haze">{t.reasonLabel}</p>
-            <p dir="auto">{reason}</p>
+            <p dir="auto" className="wrap-anywhere">{reason}</p>
           </div>
         )}
         {status === "rejected" && (

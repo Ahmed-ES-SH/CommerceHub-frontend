@@ -1,6 +1,6 @@
 import { mockAllStores, mockCategories, mockProducts } from "@/app/lib/global/mockData";
 import { heroPhoto } from "@/app/lib/global/mockData/images";
-import type { CategoryRef, ImageResource, StoreStatus } from "@/app/lib/global/catalogTypes";
+import type { CategoryRef, StoreHeroImage, StoreStatus } from "@/app/lib/global/catalogTypes";
 import type { ProductIconName } from "@/app/lib/global/productIcons";
 
 /*
@@ -33,9 +33,9 @@ export function sampleStoreStatus(slug: string): StoreStatus {
   return storesBySlug.get(slug)?.status ?? NEUTRAL_STORE_STATUS;
 }
 
-export function sampleStoreHeroImage(slug: string, name: string): ImageResource {
+export function sampleStoreHeroImage(slug: string, name: string): StoreHeroImage {
   const sample = storesBySlug.get(slug)?.hero_image;
-  return sample ?? heroPhoto("knit", name, `fallback-${slug}`);
+  return sample ?? { ...heroPhoto("knit", name, `fallback-${slug}`), is_stand_in: true };
 }
 
 /*

@@ -15,7 +15,7 @@ import type { CreateStoreFormState } from "@/app/hooks/dashboard/useCreateStoreF
 */
 export default function CreateStorePreviewPanel({ form }: { form: CreateStoreFormState }) {
   const t = useTranslation("createStore");
-  const { name, description, color, face, images } = form;
+  const { name, description, color, face, logo } = form;
   const previewName = name.trim() || t.preview.defaultName;
   const label = "text-[0.9rem] font-semibold text-ink-haze";
   const tile = "flex min-w-0 flex-col gap-3 rounded-xl bg-ink-raised p-4";
@@ -36,7 +36,6 @@ export default function CreateStorePreviewPanel({ form }: { form: CreateStoreFor
         color={color}
         face={face}
         openingSoon={t.preview.openingSoon}
-        photoUrl={images.photo.url}
         className="h-72 w-full px-2"
       />
       <div className="grid gap-4 sm:grid-cols-[auto_minmax(0,1fr)]">
@@ -52,8 +51,8 @@ export default function CreateStorePreviewPanel({ form }: { form: CreateStoreFor
               description={description.trim()}
               color={color}
               face={face}
-              photoUrl={images.photo.url}
-              logoUrl={images.logo.url}
+              photo={null}
+              logoUrl={logo.url}
             />
           </div>
         </div>

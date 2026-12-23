@@ -17,6 +17,7 @@
     "subscribers": "Subscribers",
     "settings": "Store settings"
   },
+  "sampleData": "Sample data. This page isn't connected yet.",
   "topBar": {
     "viewStore": "View store"
   },

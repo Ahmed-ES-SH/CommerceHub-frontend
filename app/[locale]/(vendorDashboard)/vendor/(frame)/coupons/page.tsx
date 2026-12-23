@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import VendorSampleNote from "@/app/components/vendorDashboard/shared/VendorSampleNote";
 import VendorCouponsLoading from "@/app/components/vendorDashboard/vendor/coupons/VendorCouponsLoading";
 import VendorCouponsScreen, {
   type VendorCouponsSearchParams,
@@ -30,8 +31,11 @@ export default async function VendorCouponsPage({ params, searchParams }: Vendor
   if (!hasLocale(locale)) notFound();
 
   return (
-    <Suspense fallback={<VendorCouponsLoading locale={locale} />}>
-      <VendorCouponsScreen locale={locale} searchParams={searchParams} />
-    </Suspense>
+    <>
+      <VendorSampleNote />
+      <Suspense fallback={<VendorCouponsLoading locale={locale} />}>
+        <VendorCouponsScreen locale={locale} searchParams={searchParams} />
+      </Suspense>
+    </>
   );
 }

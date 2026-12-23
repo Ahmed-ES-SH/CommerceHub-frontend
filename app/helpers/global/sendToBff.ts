@@ -32,11 +32,18 @@ export type BffAnswer =
 
 type BffValue = string | boolean | number | null | undefined;
 
-export type BffRequest = {
+/** What a request carries: JSON, or a form with a file. Never both. */
+type BffPayload =
+  | {
+      /** Plain values, a flat object such as an address, or a list of them such as the lines of a cart. */
+      body?: Record<string, BffValue | Record<string, BffValue> | readonly Record<string, BffValue>[]>;
+      form?: never;
+    }
+  | { form: FormData; body?: never };
+
+export type BffRequest = BffPayload & {
   method?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
   path: `/bff/${string}`;
-  /** Plain values, a flat object such as an address, or a list of them such as the lines of a cart. */
-  body?: Record<string, BffValue | Record<string, BffValue> | readonly Record<string, BffValue>[]>;
   /** The language of the page: an email that follows is written in it. */
   locale: Locale;
   /** Gives up after this long and answers "offline". Without it, the browser decides. */
@@ -82,17 +89,19 @@ export async function sendToBff({
   method = "POST",
   path,
   body,
+  form,
   locale,
   timeoutMs,
 }: BffRequest): Promise<BffAnswer> {
   const headers = new Headers({ "Accept-Language": locale });
+  // A form's type holds its boundary, so fetch writes it.
   if (body) headers.set("Content-Type", "application/json");
   let response: Response;
   try {
     response = await fetch(path, {
       method,
       headers,
-      body: body && JSON.stringify(body),
+      body: form ?? (body && JSON.stringify(body)),
       // A GET is never answered from the browser's cache: the answers belong to one person.
       cache: "no-store",
       signal: timeoutMs === undefined ? undefined : AbortSignal.timeout(timeoutMs),

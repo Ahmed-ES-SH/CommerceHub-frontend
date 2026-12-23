@@ -22,9 +22,9 @@ export async function generateMetadata({ params }: VendorSettingsPageProps): Pro
 
 /*
   V10 Store settings (build notes 08): the details a seller may change, the
-  photo and the logo, where shoppers see the store, its status and Delete
-  store. The state switch in the address is read inside the Suspense boundary,
-  so the frame stands while the page loads.
+  logo, where shoppers see the store, its status and history and Delete store.
+  The store and the address are read inside the Suspense boundary, so the
+  frame stands while the page loads.
 */
 export default async function VendorSettingsPage({ params, searchParams }: VendorSettingsPageProps) {
   const { locale } = await params;

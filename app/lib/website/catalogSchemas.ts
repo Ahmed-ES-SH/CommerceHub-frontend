@@ -8,20 +8,30 @@ import * as z from "zod/mini";
 
 export const urlsSchema = z.record(z.string(), z.string());
 
-export const themeSchema = z.object({
-  primary_color: z.optional(z.string()),
-  on_color: z.optional(z.string()),
-  text_color: z.optional(z.string()),
-  tint_color: z.optional(z.string()),
-  face: z.optional(z.string()),
-  bag: z.optional(
-    z.object({
-      handle: z.optional(z.string()),
-      width: z.optional(z.number()),
-      height: z.optional(z.number()),
-    }),
-  ),
-});
+/*
+  A theme only decorates a store, so a value of the wrong type is dropped
+  instead of failing the whole answer. So is a whole theme that isn't an
+  object: PHP writes an empty one as [].
+*/
+const themeText = z.catch(z.optional(z.string()), undefined);
+const themeNumber = z.catch(z.optional(z.number()), undefined);
+
+export const themeSchema = z.catch(
+  z.object({
+    primary_color: themeText,
+    on_color: themeText,
+    text_color: themeText,
+    tint_color: themeText,
+    /** The typeface, as real stores save it; the sample stores say `face`. */
+    font: themeText,
+    face: themeText,
+    bag: z.catch(
+      z.optional(z.object({ handle: themeText, width: themeNumber, height: themeNumber })),
+      undefined,
+    ),
+  }),
+  {},
+);
 
 const cardImageSchema = z.object({
   urls: urlsSchema,

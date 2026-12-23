@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import VendorSampleNote from "@/app/components/vendorDashboard/shared/VendorSampleNote";
 import VendorOrderLoading from "@/app/components/vendorDashboard/vendor/orders/orderNumber/VendorOrderLoading";
 import VendorOrderScreen, {
   type VendorOrderSearchParams,
@@ -32,15 +33,18 @@ export async function generateMetadata({ params }: VendorOrderPageProps): Promis
 */
 export default function VendorOrderPage({ params, searchParams }: VendorOrderPageProps) {
   return (
-    <Suspense fallback={<VendorOrderLoading />}>
-      {params.then(({ locale, orderNumber }) => {
-        if (!hasLocale(locale)) notFound();
-        return (
-          <Suspense fallback={<VendorOrderLoading locale={locale} />}>
-            <VendorOrderScreen locale={locale} orderNumber={orderNumber} searchParams={searchParams} />
-          </Suspense>
-        );
-      })}
-    </Suspense>
+    <>
+      <VendorSampleNote />
+      <Suspense fallback={<VendorOrderLoading />}>
+        {params.then(({ locale, orderNumber }) => {
+          if (!hasLocale(locale)) notFound();
+          return (
+            <Suspense fallback={<VendorOrderLoading locale={locale} />}>
+              <VendorOrderScreen locale={locale} orderNumber={orderNumber} searchParams={searchParams} />
+            </Suspense>
+          );
+        })}
+      </Suspense>
+    </>
   );
 }

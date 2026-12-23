@@ -3,9 +3,7 @@
 import { CircleAlert, Clock, Pause } from "lucide-react";
 import PillLink from "@/app/components/global/PillLink";
 import { useLocale } from "@/app/hooks/global/useLocale";
-import { useMockScenario } from "@/app/hooks/global/useMockScenario";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
-import { storeForScenario } from "@/app/helpers/dashboard/storeForScenario";
 import type { VendorStore } from "@/app/lib/dashboard/vendorStore";
 import { cn } from "@/app/lib/global/utils";
 import { routes } from "@/app/lib/global/routes";
@@ -13,16 +11,12 @@ import { routes } from "@/app/lib/global/routes";
 /*
   The banner of a store that is not open (build notes 04). It sits at the top
   of the content, above the title of the page, and it is on every page of the
-  dashboard. The store comes from the server; only the state switch in the
-  address replaces it, so every state can be reviewed. An open store has no
-  banner.
+  dashboard. An open store has no banner.
 */
 export default function VendorStoreBanner({ store }: { store: VendorStore }) {
-  const scenario = useMockScenario();
   const locale = useLocale();
   const t = useTranslation("vendorFrame.banners");
-  const shown = storeForScenario(store, scenario);
-  const status = shown.status;
+  const { status, reason } = store;
 
   if (status === "active") return null;
 
@@ -64,8 +58,12 @@ export default function VendorStoreBanner({ store }: { store: VendorStore }) {
             <p className="text-[0.95rem] leading-relaxed text-dusk-ink">{t.pending.text}</p>
           ) : (
             <p className="text-[0.95rem] leading-relaxed text-dusk-ink">
-              {t.reasonLabel} <bdi>{shown.reason}</bdi>
-              {status === "suspended" && ` ${t.suspended.text}`}
+              {reason && (
+                <>
+                  {t.reasonLabel} <bdi className="wrap-anywhere">{reason}</bdi>{" "}
+                </>
+              )}
+              {status === "suspended" && t.suspended.text}
             </p>
           )}
         </div>

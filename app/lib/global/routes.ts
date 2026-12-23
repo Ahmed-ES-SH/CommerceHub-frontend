@@ -48,7 +48,9 @@ const vendorRoutes = {
   order: (locale: Locale, orderNumber: string) => `/${locale}/vendor/orders/${orderNumber}`,
   balance: (locale: Locale, filters: { type?: string; sort?: string; page?: number } = {}) =>
     withQuery(`/${locale}/vendor/balance`, filters),
-  settings: (locale: Locale) => `/${locale}/vendor/settings`,
+  /** `logo=failed` after a new store was sent without the logo that was picked. */
+  settings: (locale: Locale, filters: { logo?: "failed" } = {}) =>
+    withQuery(`/${locale}/vendor/settings`, filters),
   /** `section` opens that section; `add` opens one of that type, added if the draft has none. */
   landingPage: (locale: Locale, open: { section?: string; add?: StoreSectionType } = {}) =>
     withQuery(`/${locale}/vendor/landing-page`, open),

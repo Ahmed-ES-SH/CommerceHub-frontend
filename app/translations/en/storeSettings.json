@@ -28,18 +28,17 @@
     "readOnly": "Your store is suspended, so these details can't be changed.",
     "readOnlyRejected": "Your store wasn't approved. Fix it and send it again from Create store."
   },
-  "images": {
-    "title": "Photo and logo",
-    "photo": {
-      "uploading": "Uploading your photo…",
-      "pendingNote": "The new photo is used once you save.",
-      "removedNote": "The photo goes when you save."
-    },
-    "logo": {
-      "uploading": "Uploading your logo…",
-      "pendingNote": "The new logo is used once you save.",
-      "removedNote": "The logo goes when you save."
-    }
+  "logo": {
+    "title": "Logo",
+    "uploading": "Uploading your logo…",
+    "pendingNote": "The new logo is used once you save.",
+    "removedNote": "The logo goes when you save."
+  },
+  "logoMissing": "Your store was sent, but your logo didn't upload. Add it again.",
+  "history": {
+    "title": "Status history",
+    "showAll": "Show all ({count})",
+    "showLess": "Show fewer"
   },
   "previews": {
     "title": "Where shoppers see it",
@@ -75,8 +74,14 @@
     "saving": "Saving…",
     "discard": "Discard",
     "savedToast": "Store settings saved",
-    "failed": "We couldn't save your changes. What you typed is still here. Try again.",
-    "suspended": "Your store was suspended, so nothing was saved."
+    "failed": "We couldn't save your changes. What you typed is still here.",
+    "lost": "We got no answer, so your changes may not have been saved. What you typed is still here. Saving again is safe.",
+    "logoNotSaved": "We couldn't save your logo change. It's still here.",
+    "logoNotSavedAfterTexts": "Your other changes are saved, but your logo change isn't.",
+    "logoLost": "We got no answer, so your logo change may not have been saved. It's still here. Saving again is safe.",
+    "logoLostAfterTexts": "Your other changes are saved. We got no answer about your logo, so it may not have been. Saving again sends only the logo.",
+    "suspended": "Your store is suspended, so your changes weren't saved.",
+    "stale": "This page was out of date, so nothing was saved. This is your store now."
   },
   "delete": {
     "title": "Delete store",
@@ -84,16 +89,24 @@
     "button": "Delete store",
     "hasOrders": "{store} has orders, so it can't be deleted. Customers keep their order history.",
     "demo": "This is a shared demo store, so it can't be deleted.",
+    "suspended": "Your store is suspended, so it can't be deleted.",
+    "stale": "This page was out of date, so nothing was deleted. This is your store now.",
+    "deletedToast": "Your store was deleted",
     "dialog": {
       "title": "Delete {store}?",
-      "text": "Your shopfront, products, photos, coupons and subscribers are deleted for good. This can't be undone.",
+      "text": {
+        "one": "Your shopfront, {count} product, photos, coupons and subscribers are deleted for good. This can't be undone.",
+        "other": "Your shopfront, {count} products, photos, coupons and subscribers are deleted for good. This can't be undone."
+      },
+      "textNoProducts": "Your shopfront, coupons and subscribers are deleted for good. This can't be undone.",
       "label": "Type {slug} to confirm",
       "mismatch": "Type {slug} exactly as shown to confirm.",
       "confirm": "Delete store",
       "busy": "Deleting…",
       "keep": "Keep store",
       "close": "Close",
-      "failed": "We couldn't delete the store. Try again."
+      "failed": "We couldn't delete the store. Try again.",
+      "unknown": "We got no answer, so we don't know whether the store was deleted. Check your connection and try again."
     }
   }
 }

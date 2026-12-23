@@ -6,8 +6,9 @@ import type { VendorStoreDeleteState } from "@/app/hooks/dashboard/useVendorStor
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 
 /*
-  Delete store (build notes 8). A store with orders and the shared demo store
-  can't be deleted: the button is off and the line under the text says why.
+  Delete store (build notes 8). A store with orders or money records and a
+  demo account's store can't be deleted: the button is off and the line under
+  the text says why.
   The line is announced, because the server can also refuse after the dialog.
 */
 export default function VendorSettingsDeletePanel({
@@ -18,11 +19,11 @@ export default function VendorSettingsDeletePanel({
   storeName: string;
 }) {
   const t = useTranslation("storeSettings.delete");
-  const { hasOrders, isDemo, ask } = deletion;
+  const { hasHistory, isDemo, ask } = deletion;
 
   function refusal() {
     if (isDemo) return t.demo;
-    return hasOrders ? richMessage(t.hasOrders, { store: <bdi>{storeName}</bdi> }) : null;
+    return hasHistory ? richMessage(t.hasOrders, { store: <bdi>{storeName}</bdi> }) : null;
   }
 
   return (
@@ -41,7 +42,7 @@ export default function VendorSettingsDeletePanel({
       </div>
       <PillButton
         variant="line"
-        disabled={isDemo || hasOrders}
+        disabled={isDemo || hasHistory}
         aria-describedby="settings-delete-refusal"
         onClick={ask}
         className="min-h-11 border-error-brick text-error-brick hover:bg-error-brick"

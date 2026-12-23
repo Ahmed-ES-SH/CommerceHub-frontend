@@ -1,7 +1,7 @@
 import VendorProductsFailure from "@/app/components/vendorDashboard/vendor/products/VendorProductsFailure";
 import VendorProductsHeading from "@/app/components/vendorDashboard/vendor/products/VendorProductsHeading";
 import VendorProductsPanel from "@/app/components/vendorDashboard/vendor/products/VendorProductsPanel";
-import { getVendorStore } from "@/app/helpers/dashboard/getVendorStore";
+import { getSampleStore } from "@/app/helpers/dashboard/getSampleStore";
 import { loadVendorProductsPage } from "@/app/helpers/dashboard/loadVendorProductsPage";
 import { knownSort } from "@/app/helpers/dashboard/vendorProductSort";
 import { knownStatus, pageOfAddress } from "@/app/helpers/dashboard/vendorProductsView";
@@ -34,7 +34,7 @@ export default async function VendorProductsScreen({
   const sort = knownSort(firstValue(params.sort));
   const page = pageOfAddress(firstValue(params.page));
 
-  const store = getVendorStore(params);
+  const store = getSampleStore(params);
   const outcome = await loadVendorProductsPage(
     { status: status ?? undefined, q, sort: sort ?? undefined, page },
     scenario,

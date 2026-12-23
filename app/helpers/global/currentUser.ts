@@ -6,7 +6,7 @@ import { clientIp } from "@/app/helpers/global/clientIp";
 import { fetchMe } from "@/app/helpers/global/fetchMe";
 import { safeReturnPath } from "@/app/helpers/global/signInDestination";
 import type { Locale } from "@/app/lib/global/locales";
-import type { Me } from "@/app/lib/global/me";
+import type { Me, SessionStore } from "@/app/lib/global/me";
 import { PAGE_PATH_HEADER } from "@/app/lib/global/pagePathHeader";
 import { routes } from "@/app/lib/global/routes";
 import { SESSION_COOKIE } from "@/app/lib/global/sessionCookie";
@@ -55,10 +55,11 @@ export async function requireSignedIn(locale: Locale): Promise<Me> {
 }
 
 /** The seller dashboard. Without a store it looks like a page that doesn't exist. */
-export async function requireStoreOwner(locale: Locale): Promise<Me> {
+export async function requireStoreOwner(locale: Locale): Promise<Me & { store: SessionStore }> {
   const me = await requireSignedIn(locale);
-  if (!me.store) notFound();
-  return me;
+  const { store } = me;
+  if (!store) notFound();
+  return { ...me, store };
 }
 
 /** The admin dashboard. For anyone else it looks like a page that doesn't exist. */

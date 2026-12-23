@@ -1,3 +1,5 @@
+import { isHexColor } from "@/app/helpers/global/colorMath";
+import { storeColors } from "@/app/helpers/global/storeColors";
 import {
   sampleProductIcon,
   sampleStoreCategory,
@@ -17,7 +19,7 @@ import type {
   VariantAttribute,
   VariantAvailability,
 } from "@/app/lib/global/catalogTypes";
-import { storeFaces, type StoreFaceId } from "@/app/lib/global/storeFaces";
+import { isStoreFaceId } from "@/app/lib/global/storeFaces";
 import type {
   ApiCardImage,
   ApiProductCard,
@@ -48,20 +50,20 @@ const LOGO_SIZE = "512";
 */
 export const UNKNOWN_AVAILABILITY = -1;
 
-const NEUTRAL_THEME: StoreTheme = {
+const NEUTRAL_COLORS = {
   primary_color: "#1b1a3a",
   on_color: "#ffffff",
   text_color: "#1b1a3a",
   tint_color: "#eef0f5",
+};
+
+const NEUTRAL_THEME: StoreTheme = {
+  ...NEUTRAL_COLORS,
   face: "courier-prime",
   bag: { handle: "tote", width: 160, height: 190 },
 };
 
 const BAG_HANDLES: readonly BagHandle[] = ["tote", "rope", "twist", "box"];
-
-function isStoreFaceId(value: string | undefined): value is StoreFaceId {
-  return value !== undefined && value in storeFaces;
-}
 
 function isBagHandle(value: string | undefined): value is BagHandle {
   return value !== undefined && (BAG_HANDLES as readonly string[]).includes(value);
@@ -76,14 +78,39 @@ export function cardImageUrl(urls: Record<string, string>): string {
   return pickUrl(urls, CARD_IMAGE_SIZE);
 }
 
+function hexColor(value: string | undefined): string | undefined {
+  return value !== undefined && isHexColor(value) ? value : undefined;
+}
+
+/*
+  A real store saves only its color, and the other three follow from it. The
+  sample stores save all four, which are shown as they are.
+*/
+function mapColors(theme: ApiTheme) {
+  const primary = hexColor(theme.primary_color);
+  if (!primary) return NEUTRAL_COLORS;
+  const on = hexColor(theme.on_color);
+  const text = hexColor(theme.text_color);
+  const tint = hexColor(theme.tint_color);
+  if (on && text && tint) {
+    return { primary_color: primary, on_color: on, text_color: text, tint_color: tint };
+  }
+  // The derived color is darkened where no text could be read on the saved one.
+  const derived = storeColors(primary);
+  return {
+    primary_color: derived.primary_color,
+    on_color: on ?? derived.on_color,
+    text_color: text ?? derived.text_color,
+    tint_color: tint ?? derived.tint_color,
+  };
+}
+
 export function mapTheme(theme: ApiTheme): StoreTheme {
   const handle = theme.bag?.handle;
+  const face = theme.font ?? theme.face;
   return {
-    primary_color: theme.primary_color ?? NEUTRAL_THEME.primary_color,
-    on_color: theme.on_color ?? NEUTRAL_THEME.on_color,
-    text_color: theme.text_color ?? NEUTRAL_THEME.text_color,
-    tint_color: theme.tint_color ?? NEUTRAL_THEME.tint_color,
-    face: isStoreFaceId(theme.face) ? theme.face : NEUTRAL_THEME.face,
+    ...mapColors(theme),
+    face: isStoreFaceId(face) ? face : NEUTRAL_THEME.face,
     bag: {
       handle: isBagHandle(handle) ? handle : NEUTRAL_THEME.bag.handle,
       width: theme.bag?.width ?? NEUTRAL_THEME.bag.width,
@@ -92,9 +119,13 @@ export function mapTheme(theme: ApiTheme): StoreTheme {
   };
 }
 
+/** A store's logo at the size pages show it, or null when it has none. */
+export function storeLogoUrl(logo: ApiStoreCard["logo"]): string | null {
+  return (logo && pickUrl(logo.urls, LOGO_SIZE)) || null;
+}
+
 function mapLogo(logo: ApiStoreCard["logo"]): { urls: string } | null {
-  if (!logo) return null;
-  const url = pickUrl(logo.urls, LOGO_SIZE);
+  const url = storeLogoUrl(logo);
   return url ? { urls: url } : null;
 }
 

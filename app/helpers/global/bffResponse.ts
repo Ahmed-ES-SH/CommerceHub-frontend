@@ -5,7 +5,7 @@ import type { LaravelAnswer } from "@/app/lib/global/laravelApi";
 import { defaultLocale, hasLocale, type Locale } from "@/app/lib/global/locales";
 import { meSchema } from "@/app/lib/global/me";
 import { appOrigin, ServerConfigError } from "@/app/lib/global/serverEnv";
-import { setSessionCookie } from "@/app/lib/global/sessionCookie";
+import { SESSION_COOKIE, setSessionCookie } from "@/app/lib/global/sessionCookie";
 
 /*
   What the /bff route handlers share: who may call them, and the shape of
@@ -51,6 +51,18 @@ export function refuseForeignRequest(request: NextRequest): NextResponse | null 
 /** The answer to a request that needs a signed-in person and has no cookie: the one Laravel would give. */
 export function bffUnauthenticated(): NextResponse {
   return bffError(401, "UNAUTHENTICATED", "Sign in first.");
+}
+
+/** The token of a write that this site sent for a signed-in person, or the answer that turns it away. */
+export function bffWriteToken(request: NextRequest): string | NextResponse {
+  const refused = refuseForeignRequest(request);
+  if (refused) return refused;
+  return request.cookies.get(SESSION_COOKIE)?.value || bffUnauthenticated();
+}
+
+/** Laravel's answer to a value it can't take, for a limit that is checked here. */
+export function bffInvalidField(field: string, message: string): NextResponse {
+  return bffJson({ code: "VALIDATION_FAILED", message, errors: { [field]: [message] } }, 422);
 }
 
 /** What is asked for can't exist: the answer Laravel gives for an unknown record, without asking it. */

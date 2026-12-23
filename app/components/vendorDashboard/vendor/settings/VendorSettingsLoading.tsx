@@ -13,9 +13,9 @@ export default function VendorSettingsLoading({ locale }: { locale: Locale }) {
     <div className="flex flex-col gap-6" role="status" aria-busy="true">
       <span className="sr-only">{t.loading}</span>
       <div className={`${block} h-12 w-56 rounded-xl`} />
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="grid items-start gap-6 lg:grid-cols-3">
         <div className={`${block} h-[520px] lg:col-span-2`} />
-        <div className={`${block} h-[520px]`} />
+        <div className={`${block} h-56`} />
       </div>
       <div className={`${block} h-64`} />
       <div className={`${block} h-14`} />

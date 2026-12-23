@@ -3,7 +3,7 @@ import {
   type ProductCategoryOption,
 } from "@/app/helpers/dashboard/getProductCategoryOptions";
 import { getVendorProduct } from "@/app/helpers/dashboard/getVendorProduct";
-import { getVendorStore } from "@/app/helpers/dashboard/getVendorStore";
+import { getSampleStore } from "@/app/helpers/dashboard/getSampleStore";
 import { vendorStoreCard } from "@/app/helpers/dashboard/vendorIndex";
 import { scenarioFails } from "@/app/helpers/dashboard/vendorScenarioGate";
 import { getMockScenario } from "@/app/helpers/global/getMockScenario";
@@ -46,7 +46,7 @@ export async function getProductFormData({
   searchParams: SearchParams;
 }): Promise<ProductFormLoadResult> {
   const scenario = getMockScenario(searchParams);
-  const store = getVendorStore(searchParams);
+  const store = getSampleStore(searchParams);
   const categories = getProductCategoryOptions(locale);
   const theme = vendorStoreCard().theme;
 

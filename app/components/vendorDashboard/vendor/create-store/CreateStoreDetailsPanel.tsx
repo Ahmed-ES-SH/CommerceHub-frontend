@@ -3,7 +3,7 @@
 import FieldWrapper, { FIELD_CONTROL_CLASS } from "@/app/components/global/form/FieldWrapper";
 import CreateStoreAddressField from "@/app/components/vendorDashboard/vendor/create-store/CreateStoreAddressField";
 import CreateStoreFieldLabel from "@/app/components/vendorDashboard/vendor/create-store/CreateStoreFieldLabel";
-import CreateStoreImages from "@/app/components/vendorDashboard/vendor/create-store/CreateStoreImages";
+import CreateStoreLogo from "@/app/components/vendorDashboard/vendor/create-store/CreateStoreLogo";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import type { CreateStoreFormState } from "@/app/hooks/dashboard/useCreateStoreForm";
 import { STORE_NAME_MAX } from "@/app/lib/dashboard/createStoreSchema";
@@ -15,7 +15,7 @@ type CreateStoreDetailsPanelProps = {
 
 /*
   The first panel of the page: the name, the address, the description and
-  the images of the store (build notes 08).
+  the logo of the store (build notes 08).
 */
 export default function CreateStoreDetailsPanel({ form }: CreateStoreDetailsPanelProps) {
   const t = useTranslation("createStore");
@@ -77,7 +77,7 @@ export default function CreateStoreDetailsPanel({ form }: CreateStoreDetailsPane
           />
         )}
       </FieldWrapper>
-      <CreateStoreImages form={form} />
+      <CreateStoreLogo form={form} />
     </section>
   );
 }

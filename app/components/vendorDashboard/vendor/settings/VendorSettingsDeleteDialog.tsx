@@ -4,22 +4,30 @@ import type { FormEvent } from "react";
 import TextField from "@/app/components/global/form/TextField";
 import FormDialog from "@/app/components/global/FormDialog";
 import { formatMessage } from "@/app/helpers/global/formatMessage";
+import { formatPlural } from "@/app/helpers/global/formatPlural";
 import { isolate } from "@/app/helpers/global/isolate";
 import { richMessage } from "@/app/helpers/global/richMessage";
 import type { VendorStoreDeleteState } from "@/app/hooks/dashboard/useVendorStoreDelete";
+import { useLocale } from "@/app/hooks/global/useLocale";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 
-/* Deleting can't be undone, so the seller types the store's address first (build notes 8). */
+/*
+  Deleting can't be undone, so the dialog says what goes and the seller types
+  the store's address first (build notes 8).
+*/
 export default function VendorSettingsDeleteDialog({
   deletion,
   storeName,
   slug,
+  productCount,
 }: {
   deletion: VendorStoreDeleteState;
   storeName: string;
   slug: string;
+  productCount: number;
 }) {
   const t = useTranslation("storeSettings.delete.dialog");
+  const locale = useLocale();
   const address = { slug: <bdi dir="ltr">{slug}</bdi> };
 
   function submit(event: FormEvent<HTMLFormElement>) {
@@ -32,7 +40,7 @@ export default function VendorSettingsDeleteDialog({
       open={deletion.open}
       onOpenChange={deletion.setOpen}
       title={formatMessage(t.title, { store: isolate(storeName) })}
-      description={t.text}
+      description={productCount > 0 ? formatPlural(t.text, productCount, locale) : t.textNoProducts}
       submitLabel={t.confirm}
       busyLabel={t.busy}
       cancelLabel={t.keep}

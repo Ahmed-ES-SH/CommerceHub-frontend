@@ -69,6 +69,11 @@ export const storeFaces: Record<StoreFaceId, StoreFace> = {
   },
 };
 
+/** Whether a saved or stored value names one of the faces. */
+export function isStoreFaceId(value: unknown): value is StoreFaceId {
+  return typeof value === "string" && Object.hasOwn(storeFaces, value);
+}
+
 /** Size factor per place a store name appears (DESIGN.md, Store faces). */
 export const storeTypeFactors = {
   fascia: 1.05,

@@ -3,10 +3,8 @@ import type {
   FulfillmentStatus,
   OrderStatus,
   PaymentStatus,
-  StoreStatus,
 } from "@/app/lib/global/orderTypes";
 import type { ProductIconName } from "@/app/lib/global/productIcons";
-import type { StoreFaceId } from "@/app/lib/global/storeFaces";
 
 /*
   The vendor dashboard's own types (data-model.md, Product and Money of a
@@ -194,26 +192,4 @@ export type VendorOrderSummary = {
   total_cents: number;
   item_count: number;
   first_item: { name: string; image: ImageResource | null; icon: ProductIconName };
-};
-
-/** The store's settings (build notes 8). */
-export type VendorStoreSettings = {
-  name: string;
-  slug: string;
-  description: string;
-  /** The photo on the store's card and in the street directory. */
-  hero_image: { url: string } | null;
-  logo: { urls: string } | null;
-  category: { slug: string };
-  theme: { primary_color: string; typeface: StoreFaceId };
-  status: StoreStatus;
-  /** Why the store was rejected or suspended, as the frame's banner says it. */
-  reason: string | null;
-  approved_at: string | null;
-  /** The products shoppers can see in the store. */
-  product_count: number;
-  /** A store with orders can never be deleted (build notes 8). */
-  has_orders: boolean;
-  /** The shared demo store can never be deleted. */
-  is_demo: boolean;
 };

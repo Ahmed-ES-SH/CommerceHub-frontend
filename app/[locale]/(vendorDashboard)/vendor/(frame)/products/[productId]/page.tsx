@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import VendorSampleNote from "@/app/components/vendorDashboard/shared/VendorSampleNote";
 import ProductFormLoading from "@/app/components/vendorDashboard/vendor/products/productId/ProductFormLoading";
 import ProductFormScreen from "@/app/components/vendorDashboard/vendor/products/productId/ProductFormScreen";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
@@ -26,15 +27,18 @@ export async function generateMetadata({ params }: EditProductPageProps): Promis
 */
 export default function EditProductPage({ params, searchParams }: EditProductPageProps) {
   return (
-    <Suspense fallback={<ProductFormLoading />}>
-      {params.then(({ locale, productId }) => {
-        if (!hasLocale(locale)) notFound();
-        return (
-          <Suspense fallback={<ProductFormLoading locale={locale} />}>
-            <ProductFormScreen locale={locale} productId={productId} searchParams={searchParams} />
-          </Suspense>
-        );
-      })}
-    </Suspense>
+    <>
+      <VendorSampleNote />
+      <Suspense fallback={<ProductFormLoading />}>
+        {params.then(({ locale, productId }) => {
+          if (!hasLocale(locale)) notFound();
+          return (
+            <Suspense fallback={<ProductFormLoading locale={locale} />}>
+              <ProductFormScreen locale={locale} productId={productId} searchParams={searchParams} />
+            </Suspense>
+          );
+        })}
+      </Suspense>
+    </>
   );
 }
