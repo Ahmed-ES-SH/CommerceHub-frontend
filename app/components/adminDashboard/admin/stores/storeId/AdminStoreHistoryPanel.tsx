@@ -38,7 +38,7 @@ export default function AdminStoreHistoryPanel({
               />
             </div>
             <p className="text-[0.84rem] text-dusk-ink">
-              <AdminStoreActor name={entry.actor} />
+              <AdminStoreActor actor={entry.actor} />
             </p>
             {entry.reason && (
               <p dir="auto" className="mt-1 text-[0.9rem] leading-snug whitespace-pre-line wrap-anywhere text-night-ink">

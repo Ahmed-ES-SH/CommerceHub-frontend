@@ -22,19 +22,17 @@ import type { Locale } from "@/app/lib/global/locales";
 export default function AdminStoreBoard({
   locale,
   store: serverStore,
-  scenario,
-  ownerHidden,
 }: {
   locale: Locale;
   store: AdminStoreDetails;
-  scenario: string;
-  ownerHidden: boolean;
 }) {
-  const { store, question, open, busy, failed, ask, close, decide } = useAdminStoreStatus(serverStore);
+  const { store, question, open, busy, error, ask, close, decide } = useAdminStoreStatus(serverStore);
   const headingTitle = useRef<HTMLSpanElement>(null);
   const shownStatus = useRef(store.status);
   const isWaiting = store.status === "pending";
-  const askedFor = isWaiting ? store.status_history.find((entry) => entry.action === "rejected") : undefined;
+  const rejection = isWaiting ? store.status_history.find((entry) => entry.action === "rejected") : undefined;
+  // A rejection without a reason asked for nothing.
+  const askedFor = rejection?.reason ? rejection : undefined;
 
   // The button that opened the dialog is gone after a decision, so focus goes to the new heading.
   useEffect(() => {
@@ -45,16 +43,16 @@ export default function AdminStoreBoard({
 
   return (
     <>
-      <AdminStoreHeading locale={locale} store={store} scenario={scenario} titleRef={headingTitle} />
+      <AdminStoreHeading locale={locale} store={store} titleRef={headingTitle} />
       <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
         <div className="contents lg:flex lg:min-w-0 lg:flex-col lg:gap-6">
           <AdminStoreFront store={store} />
-          <AdminStoreSays locale={locale} store={store} scenario={scenario} ownerHidden={ownerHidden} askedFor={askedFor} />
+          <AdminStoreSays locale={locale} store={store} askedFor={askedFor} />
         </div>
         <div className="contents lg:flex lg:min-w-0 lg:flex-col lg:gap-6">
           {askedFor && <AdminStoreAsked locale={locale} rejection={askedFor} />}
           <AdminStoreDecisionPanel locale={locale} store={store} onAsk={ask} />
-          <AdminStoreBalancePanel locale={locale} store={store} scenario={scenario} />
+          <AdminStoreBalancePanel locale={locale} store={store} />
           <AdminStoreHistoryPanel locale={locale} store={store} />
         </div>
       </div>
@@ -68,7 +66,7 @@ export default function AdminStoreBoard({
           action={question.action}
           open={open}
           busy={busy}
-          failed={failed}
+          error={error}
           onClose={close}
           onDecide={decide}
         />

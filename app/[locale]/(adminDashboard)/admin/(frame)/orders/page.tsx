@@ -5,6 +5,7 @@ import AdminOrdersLoading from "@/app/components/adminDashboard/admin/orders/Adm
 import AdminOrdersScreen, {
   type AdminOrdersSearchParams,
 } from "@/app/components/adminDashboard/admin/orders/AdminOrdersScreen";
+import AdminSampleNote from "@/app/components/adminDashboard/shared/AdminSampleNote";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
 import { hasLocale } from "@/app/lib/global/locales";
 
@@ -31,8 +32,11 @@ export default async function AdminOrdersPage({ params, searchParams }: AdminOrd
   if (!hasLocale(locale)) notFound();
 
   return (
-    <Suspense fallback={<AdminOrdersLoading locale={locale} />}>
-      <AdminOrdersScreen locale={locale} searchParams={searchParams} />
-    </Suspense>
+    <>
+      <AdminSampleNote />
+      <Suspense fallback={<AdminOrdersLoading locale={locale} />}>
+        <AdminOrdersScreen locale={locale} searchParams={searchParams} />
+      </Suspense>
+    </>
   );
 }

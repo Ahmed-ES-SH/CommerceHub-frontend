@@ -14,19 +14,17 @@ export default function AdminStoresNoMatch({
   status,
   q,
   sort,
-  scenario,
 }: {
   locale: Locale;
   status: StoreStatus | null;
   q: string;
   sort: StoreSort | null;
-  scenario: string;
 }) {
   const t = getTranslations(locale, "adminStores");
   const heading = q ? richMessage(t.noResults.withTerm, { term: <bdi>{q}</bdi> }) : t.noStatus.text;
   const action = q
-    ? { href: storesHref(locale, { status, q: "", sort }, scenario), label: t.noResults.clear }
-    : { href: storesHref(locale, { q, sort }, scenario), label: t.noStatus.showAll };
+    ? { href: storesHref(locale, { status, q: "", sort }), label: t.noResults.clear }
+    : { href: storesHref(locale, { q, sort }), label: t.noStatus.showAll };
 
   return (
     <div className="mt-4 flex flex-col items-start gap-4 rounded-xl border-2 border-dashed border-kerb-line p-9 max-sm:p-6">

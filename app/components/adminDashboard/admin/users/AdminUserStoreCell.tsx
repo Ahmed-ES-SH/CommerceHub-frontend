@@ -1,9 +1,8 @@
 import Link from "next/link";
 import AdminStoreTile from "@/app/components/adminDashboard/shared/AdminStoreTile";
-import { withScenario } from "@/app/helpers/dashboard/adminStoresView";
+import { sampleStoreHref } from "@/app/helpers/dashboard/sampleStoreHref";
 import type { AdminUserStore } from "@/app/helpers/dashboard/adminUsersView";
 import type { Locale } from "@/app/lib/global/locales";
-import { routes } from "@/app/lib/global/routes";
 
 export default function AdminUserStoreCell({
   locale,
@@ -18,7 +17,7 @@ export default function AdminUserStoreCell({
 
   return (
     <Link
-      href={withScenario(routes.admin.store(locale, store.id), scenario)}
+      href={sampleStoreHref(locale, store.slug, scenario)}
       className="group inline-flex min-h-7 items-center gap-1.5 pointer-coarse:min-h-11"
     >
       <AdminStoreTile store={store} size={28} className="size-7 rounded-[6px]" />

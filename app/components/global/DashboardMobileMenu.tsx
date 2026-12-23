@@ -16,8 +16,6 @@ export default function DashboardMobileMenu({
   items,
   labels,
   extra,
-  count,
-  countLabel,
 }: {
   /** The rows of the navigation, in order. */
   items: DashboardNavItem[];
@@ -25,8 +23,6 @@ export default function DashboardMobileMenu({
   labels: DashboardFrameLabels;
   /** What the panel holds under the rows. */
   extra?: ReactNode;
-  count?: number;
-  countLabel?: string;
 }) {
   const [open, setOpen] = useState(false);
 
@@ -42,18 +38,10 @@ export default function DashboardMobileMenu({
       <Dialog.Trigger asChild>
         <button
           type="button"
-          aria-label={count && count > 0 ? countLabel : labels.menu}
-          className="relative inline-flex size-11 flex-none items-center justify-center rounded-full transition-colors duration-150 hover:bg-pavement lg:hidden"
+          aria-label={labels.menu}
+          className="inline-flex size-11 flex-none items-center justify-center rounded-full transition-colors duration-150 hover:bg-pavement lg:hidden"
         >
           <Menu className="size-6" aria-hidden="true" focusable="false" />
-          {count !== undefined && count > 0 && (
-            <span
-              aria-hidden="true"
-              className="tnum absolute end-0 top-0 flex h-5 min-w-5 items-center justify-center rounded-full bg-marigold px-1 text-[0.68rem] font-bold text-night-ink"
-            >
-              {count > 99 ? "99+" : count}
-            </span>
-          )}
         </button>
       </Dialog.Trigger>
       <Dialog.Portal>

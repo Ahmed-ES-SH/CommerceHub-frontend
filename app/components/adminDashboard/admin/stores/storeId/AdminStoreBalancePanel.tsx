@@ -1,34 +1,26 @@
 import { CircleAlert } from "lucide-react";
-import Link from "next/link";
 import AdminStorePanel from "@/app/components/adminDashboard/admin/stores/storeId/AdminStorePanel";
 import Money from "@/app/components/global/Money";
-import PillLink from "@/app/components/global/PillLink";
-import { withScenario } from "@/app/helpers/dashboard/adminStoresView";
-import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { formatNumber } from "@/app/helpers/global/formatNumber";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import type { AdminStoreDetails } from "@/app/lib/dashboard/adminTypes";
 import type { Locale } from "@/app/lib/global/locales";
-import { routes } from "@/app/lib/global/routes";
 
 /*
-  The same amounts as the Payouts page, and three counts. A store that was
-  never approved has no orders or payouts to open, so it gets the sentence
-  in place of the links.
+  The store's balance and three counts. They link nowhere while the Orders,
+  Payouts and Users pages show sample data (plan 06, D5). A store that was
+  never approved also says why it has no sales.
 */
 export default function AdminStoreBalancePanel({
   locale,
   store,
-  scenario,
 }: {
   locale: Locale;
   store: AdminStoreDetails;
-  scenario: string;
 }) {
   const t = useTranslation("adminStores.details.balance");
   const { available_cents, pending_cents, paid_out_cents } = store.balance;
   const isNegative = available_cents < 0;
-  const ordersHref = withScenario(routes.admin.orders(locale, { store: store.slug }), scenario);
 
   return (
     <AdminStorePanel id="store-balance-title" title={t.title} className="order-5 lg:order-none">
@@ -45,13 +37,7 @@ export default function AdminStoreBalancePanel({
       )}
       <dl className="grid auto-rows-fr divide-y divide-kerb-line border-t border-kerb-line">
         <CountRow label={t.products} count={store.product_count} locale={locale} />
-        <CountRow
-          label={t.orders}
-          count={store.order_count}
-          locale={locale}
-          href={store.ever_approved ? ordersHref : undefined}
-          linkLabel={store.ever_approved ? formatMessage(t.ordersLink, { store: store.name }) : undefined}
-        />
+        <CountRow label={t.orders} count={store.order_count} locale={locale} />
         <CountRow
           label={t.subscribers}
           hint={t.subscribersHint}
@@ -59,17 +45,7 @@ export default function AdminStoreBalancePanel({
           locale={locale}
         />
       </dl>
-      {store.ever_approved ? (
-        <PillLink
-          href={withScenario(routes.admin.payouts(locale, { store: store.slug }), scenario)}
-          variant="line"
-          className="min-h-11 self-start"
-        >
-          {t.seePayouts}
-        </PillLink>
-      ) : (
-        <p className="text-[0.88rem] text-dusk-ink">{t.notOpenYet}</p>
-      )}
+      {!store.ever_approved && <p className="text-[0.88rem] text-dusk-ink">{t.notOpenYet}</p>}
     </AdminStorePanel>
   );
 }
@@ -102,18 +78,12 @@ function CountRow({
   hint,
   count,
   locale,
-  href,
-  linkLabel,
 }: {
   label: string;
   hint?: string;
   count: number;
   locale: Locale;
-  href?: string;
-  linkLabel?: string;
 }) {
-  const number = formatNumber(count, locale);
-
   return (
     <div className="flex items-center justify-between gap-4 py-3">
       <dt>
@@ -121,18 +91,7 @@ function CountRow({
         {hint && <span className="block text-[0.8rem] text-dusk-ink">{hint}</span>}
       </dt>
       <dd className="tnum font-heading text-[1.4rem] leading-none font-extrabold text-night-ink">
-        {href ? (
-          <Link
-            href={href}
-            scroll={false}
-            aria-label={linkLabel}
-            className="relative inline-block text-awning-cobalt hover:underline after:absolute after:inset-x-0 after:top-1/2 after:h-11 after:-translate-y-1/2 after:content-['']"
-          >
-            {number}
-          </Link>
-        ) : (
-          number
-        )}
+        {formatNumber(count, locale)}
       </dd>
     </div>
   );

@@ -18,10 +18,10 @@
     "categories": "Categories",
     "featured": "Featured products"
   },
-  "alertsOpen": "Alerts, {count} open",
-  "menuAlertsOpen": "Menu, {count} open alerts",
   "demoStrip": "Demo mode: you can explore all actions but not execute them.",
   "demoReadOnlyMessage": "This isn't allowed in the demo. Nothing was changed.",
+  "sampleData": "Sample data. This page isn't connected yet.",
+  "sampleDataPart": "Sample data. This part isn't connected yet.",
   "alertsPage": {
     "title": "Alerts",
     "subtitle": "Payments that need a person to look at them",

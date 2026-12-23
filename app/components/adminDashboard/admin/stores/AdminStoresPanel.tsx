@@ -25,12 +25,10 @@ const FILTERS: (StoreStatus | null)[] = [null, "pending", "active", "suspended",
 export default async function AdminStoresPanel({
   locale,
   address,
-  scenario,
   q,
 }: {
   locale: Locale;
   address: AdminAddress;
-  scenario: string;
   q: string;
 }) {
   const t = getTranslations(locale, "adminStores");
@@ -39,7 +37,6 @@ export default async function AdminStoresPanel({
   let list: Awaited<ReturnType<typeof getAdminStores>>;
   try {
     list = await getAdminStores({
-      ...address,
       status: status ?? undefined,
       q,
       sort: sort ?? undefined,
@@ -78,7 +75,7 @@ export default async function AdminStoresPanel({
               key: filter ?? "all",
               label: t.filters[filter ?? "all"],
               count: formatNumber(counts[filter ?? "all"], locale),
-              href: storesHref(locale, { status: filter, q, sort }, scenario),
+              href: storesHref(locale, { status: filter, q, sort }),
               current: filter === status,
             }))}
           />
@@ -92,7 +89,7 @@ export default async function AdminStoresPanel({
           <ListPagination
             current={meta.current_page}
             last={meta.last_page}
-            hrefFor={(page) => storesHref(locale, { status, q, sort, page }, scenario)}
+            hrefFor={(page) => storesHref(locale, { status, q, sort, page })}
             labels={{
               variant: "numbered",
               label: t.pagination.label,
@@ -109,18 +106,11 @@ export default async function AdminStoresPanel({
       }
     >
       {stores.length === 0 ? (
-        <AdminStoresNoMatch locale={locale} status={status} q={q} sort={sort} scenario={scenario} />
+        <AdminStoresNoMatch locale={locale} status={status} q={q} sort={sort} />
       ) : (
         <>
-          <AdminStoresTable
-            locale={locale}
-            stores={stores}
-            status={status}
-            q={q}
-            sort={sort}
-            scenario={scenario}
-          />
-          <AdminStoresList locale={locale} stores={stores} scenario={scenario} />
+          <AdminStoresTable locale={locale} stores={stores} status={status} q={q} sort={sort} />
+          <AdminStoresList locale={locale} stores={stores} />
         </>
       )}
     </DashboardListFrame>

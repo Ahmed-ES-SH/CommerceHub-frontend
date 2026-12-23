@@ -15,7 +15,7 @@ export default function AdminStoreChange({
   change: AdminStoreHistory;
 }) {
   return richMessage(template, {
-    name: <AdminStoreActor name={change.actor} />,
+    name: <AdminStoreActor actor={change.actor} />,
     date: <LocalTime iso={change.at} locale={locale} kind="date" />,
     time: <LocalTime iso={change.at} locale={locale} kind="time" />,
   });

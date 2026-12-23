@@ -14,23 +14,15 @@ export type AdminStoreRowsProps = {
   status: StoreStatus | null;
   q: string;
   sort: StoreSort | null;
-  scenario: string;
 };
 
 const head = "px-3 text-start text-[0.88rem] font-semibold whitespace-nowrap text-dusk-ink";
 
 /* The stores as a table, for wide screens. Smaller ones read the same rows as blocks. */
-export default function AdminStoresTable({
-  locale,
-  stores,
-  status,
-  q,
-  sort,
-  scenario,
-}: AdminStoreRowsProps) {
+export default function AdminStoresTable({ locale, stores, status, q, sort }: AdminStoreRowsProps) {
   const t = getTranslations(locale, "adminStores").table;
   const sortHref = (key: "name" | "change") =>
-    storesHref(locale, { status, q, sort: nextStoreSort(sort, key) }, scenario);
+    storesHref(locale, { status, q, sort: nextStoreSort(sort, key) });
 
   return (
     <div className="hidden lg:block">
@@ -69,7 +61,7 @@ export default function AdminStoresTable({
           {stores.map((store) => (
             <tr key={store.id} className="relative h-[72px] transition-colors duration-150 hover:bg-pavement/50">
               <td className="py-2 pe-3 ps-0">
-                <AdminStoreIdentity locale={locale} store={store} scenario={scenario} />
+                <AdminStoreIdentity locale={locale} store={store} />
               </td>
               <td className="px-3 py-2 text-[0.95rem] text-night-ink">
                 <bdi>{store.owner_name}</bdi>

@@ -35,7 +35,6 @@ export default function AdminOverviewWaitingStore({
         color={store.theme.primary_color}
         face={store.theme.face}
         openingSoon={t.openingSoon}
-        photoUrl={store.hero_image?.url}
         className="h-[140px] max-md:hidden"
       />
       <AdminStoreTile store={store} size={64} className="size-16 max-md:rounded-[8px] md:hidden" />

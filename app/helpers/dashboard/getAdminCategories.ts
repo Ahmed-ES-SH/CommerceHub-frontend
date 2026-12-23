@@ -1,10 +1,7 @@
 import "server-only";
-import { cookies, headers } from "next/headers";
 import * as z from "zod/mini";
-import { clientIp } from "@/app/helpers/global/clientIp";
+import { readAdminApi } from "@/app/helpers/dashboard/readAdminApi";
 import type { AdminCategory } from "@/app/lib/dashboard/adminTypes";
-import { callLaravel } from "@/app/lib/global/laravelApi";
-import { SESSION_COOKIE } from "@/app/lib/global/sessionCookie";
 
 const categoryFields = {
   id: z.number(),
@@ -38,11 +35,7 @@ function toAdminCategory(record: CategoryRecord, children: AdminCategory[]): Adm
 }
 
 export async function getAdminCategories(): Promise<AdminCategory[]> {
-  const token = (await cookies()).get(SESSION_COOKIE)?.value;
-  const answer = await callLaravel(
-    { method: "GET", path: "/api/admin/categories", token, clientIp: clientIp(await headers()) },
-    answerSchema,
-  );
+  const answer = await readAdminApi("/api/admin/categories", answerSchema);
   if (answer.kind !== "ok") throw new Error("The admin categories did not load.");
   return answer.data.data.map((main) =>
     toAdminCategory(

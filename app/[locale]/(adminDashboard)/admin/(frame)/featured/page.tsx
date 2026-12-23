@@ -5,6 +5,7 @@ import AdminFeaturedLoading from "@/app/components/adminDashboard/admin/featured
 import AdminFeaturedScreen, {
   type AdminFeaturedSearchParams,
 } from "@/app/components/adminDashboard/admin/featured/AdminFeaturedScreen";
+import AdminSampleNote from "@/app/components/adminDashboard/shared/AdminSampleNote";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
 import { hasLocale } from "@/app/lib/global/locales";
 
@@ -31,8 +32,11 @@ export default async function AdminFeaturedPage({ params, searchParams }: AdminF
   if (!hasLocale(locale)) notFound();
 
   return (
-    <Suspense fallback={<AdminFeaturedLoading />}>
-      <AdminFeaturedScreen locale={locale} searchParams={searchParams} />
-    </Suspense>
+    <>
+      <AdminSampleNote />
+      <Suspense fallback={<AdminFeaturedLoading />}>
+        <AdminFeaturedScreen locale={locale} searchParams={searchParams} />
+      </Suspense>
+    </>
   );
 }

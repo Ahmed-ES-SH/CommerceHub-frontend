@@ -2,7 +2,7 @@ import { adminAlertIcons } from "@/app/helpers/dashboard/adminAlertIcons";
 import { alertOrderHref } from "@/app/helpers/dashboard/adminAlertHref";
 import { adminAlertNeedsAction } from "@/app/helpers/dashboard/adminAlertNeedsAction";
 import { adminAlertText } from "@/app/helpers/dashboard/adminAlertText";
-import { withScenario } from "@/app/helpers/dashboard/adminStoresView";
+import { sampleStoreHref } from "@/app/helpers/dashboard/sampleStoreHref";
 import AdminOrderLink from "@/app/components/adminDashboard/shared/AdminOrderLink";
 import AlertResolution from "@/app/components/adminDashboard/admin/alerts/AlertResolution";
 import LocalTime from "@/app/components/global/LocalTime";
@@ -13,7 +13,6 @@ import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import type { AdminAlert } from "@/app/lib/dashboard/adminTypes";
 import type { Locale } from "@/app/lib/global/locales";
-import { routes } from "@/app/lib/global/routes";
 import { cn } from "@/app/lib/global/utils";
 import Link from "next/link";
 
@@ -69,7 +68,7 @@ export default function AlertCard({ alert, locale, scenario, onResolve }: Props)
         <ul className="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[0.85rem] text-dusk-ink">
           <li>
             <Link
-              href={withScenario(routes.admin.store(locale, alert.store.id), scenario)}
+              href={sampleStoreHref(locale, alert.store.slug, scenario)}
               className="-my-2.5 inline-flex min-h-11 items-center font-semibold text-night-ink hover:underline"
             >
               <bdi>{alert.store.name}</bdi>

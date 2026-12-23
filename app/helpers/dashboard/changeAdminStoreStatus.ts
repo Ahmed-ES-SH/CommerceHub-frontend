@@ -1,6 +1,8 @@
-import { SAMPLE_ADMIN_NAME } from "@/app/lib/dashboard/adminConstants";
+import { sendToBff, type BffAnswer } from "@/app/helpers/global/sendToBff";
+import { adminStoreAnswerSchema } from "@/app/lib/dashboard/adminStoreAnswerSchema";
+import type { AdminStoreDetails } from "@/app/lib/dashboard/adminTypes";
 import type { ActionResult } from "@/app/lib/global/actionResult";
-import type { AdminStoreDetails, AdminStoreHistory } from "@/app/lib/dashboard/adminTypes";
+import type { Locale } from "@/app/lib/global/locales";
 
 export type AdminStoreReasonAction = "reject" | "suspend";
 type AdminStoreConfirmAction = "approve" | "reactivate";
@@ -15,80 +17,72 @@ type ChangeAdminStoreStatusCode =
   | AdminStoreReasonProblem
   | "STORE_CHANGED"
   | "STATUS_CHANGED"
+  | "STORE_GONE"
   | "DEMO_READ_ONLY"
+  /** No usable answer, so the decision may or may not have been saved. */
+  | "NO_ANSWER"
+  /** It was turned away, so nothing was saved. */
   | "FAILED";
 
-type StatusChange = {
-  from: AdminStoreDetails["status"];
-  to: AdminStoreDetails["status"];
-  entry: AdminStoreHistory["action"];
-};
-
 const REASON_MAX_LENGTH = 1000;
-const STATUS_CHANGES: Record<AdminStoreAction, StatusChange> = {
-  approve: { from: "pending", to: "active", entry: "approved" },
-  reject: { from: "pending", to: "rejected", entry: "rejected" },
-  suspend: { from: "active", to: "suspended", entry: "suspended" },
-  reactivate: { from: "suspended", to: "active", entry: "reactivated" },
-};
+/* Longer than /bff gives Laravel, so /bff's own answer arrives first. */
+const TIMEOUT_MS = 15_000;
 
 /** What is wrong with a reason, or null. The dialog asks before it sends; the API asks again. */
 export function storeReasonProblem(reason: string): AdminStoreReasonProblem | null {
-  const length = reason.trim().length;
+  // Counted by characters, as the API counts them.
+  const length = Array.from(reason.trim()).length;
   if (length === 0) return "REASON_REQUIRED";
   return length > REASON_MAX_LENGTH ? "REASON_TOO_LONG" : null;
 }
 
-function refusal(
-  store: AdminStoreDetails,
-  decision: AdminStoreDecision,
-  scenario: string,
-): ChangeAdminStoreStatusCode | null {
-  if (scenario === "demo") return "DEMO_READ_ONLY";
-  const reasonProblem = "reason" in decision ? storeReasonProblem(decision.reason) : null;
-  if (reasonProblem) return reasonProblem;
-  if (scenario === "save-failed") return "FAILED";
-  const { from } = STATUS_CHANGES[decision.action];
-  if (scenario === "status-changed" || store.status !== from) return "STATUS_CHANGED";
-  // Only a store that waits for review can change under the admin's eyes.
-  if (scenario === "store-changed" && from === "pending") return "STORE_CHANGED";
-  return null;
+/** Approve and reject say which version of the store was read, so nobody decides on a text they didn't see. */
+function decisionBody(store: AdminStoreDetails, decision: AdminStoreDecision) {
+  switch (decision.action) {
+    case "approve":
+      return { updated_at: store.updated_at };
+    case "reject":
+      return { reason: decision.reason, updated_at: store.updated_at };
+    case "suspend":
+      return { reason: decision.reason };
+    case "reactivate":
+      return undefined;
+  }
 }
 
-function changedStore(store: AdminStoreDetails, decision: AdminStoreDecision): AdminStoreDetails {
-  const { to, entry } = STATUS_CHANGES[decision.action];
-  const at = new Date().toISOString();
-  return {
-    ...store,
-    status: to,
-    ever_approved: store.ever_approved || to === "active",
-    updated_at: at,
-    status_history: [
-      {
-        id: `${store.id}-${entry}-${at}`,
-        action: entry,
-        actor: SAMPLE_ADMIN_NAME,
-        at,
-        reason: "reason" in decision ? decision.reason.trim() : null,
-      },
-      ...store.status_history,
-    ],
-  };
+function refusalCode(answer: Exclude<BffAnswer, { kind: "ok" }>): ChangeAdminStoreStatusCode {
+  // Only "asked too often" is turned away before anything happens. The site out of reach, or
+  // no usable answer behind it (503), can also follow a save.
+  if (answer.kind === "failed") return answer.failure.kind === "tooMany" ? "FAILED" : "NO_ANSWER";
+  // The seller deleted the store since the page was drawn.
+  if (answer.status === 404) return "STORE_GONE";
+  // The length is checked before sending, so a reason the API refuses is one it read as empty.
+  if (answer.fields.includes("reason")) return "REASON_REQUIRED";
+  switch (answer.code) {
+    case "ILLEGAL_TRANSITION":
+      return "STATUS_CHANGED";
+    case "STORE_CHANGED":
+    case "DEMO_READ_ONLY":
+      return answer.code;
+    default:
+      return "FAILED";
+  }
 }
 
-/*
-  SWAP POINT: POST /admin/stores/{id}/approve, /reject, /suspend and
-  /reactivate. Reject and suspend send the reason. Approve and reject also
-  send the store's `updated_at` as it was read, and the API answers
-  STORE_CHANGED when the seller changed the store since.
-*/
+/** Sends one decision about a store and answers with the store as it now is. It does not throw. */
 export async function changeAdminStoreStatus(
   store: AdminStoreDetails,
   decision: AdminStoreDecision,
-  scenario: string,
+  locale: Locale,
 ): Promise<ActionResult<AdminStoreDetails, ChangeAdminStoreStatusCode>> {
-  await new Promise((resolve) => setTimeout(resolve, 600));
-  const code = refusal(store, decision, scenario);
-  if (code) return { ok: false, code };
-  return { ok: true, data: changedStore(store, decision) };
+  const answer = await sendToBff({
+    path: `/bff/admin/stores/${store.id}/${decision.action}`,
+    body: decisionBody(store, decision),
+    locale,
+    timeoutMs: TIMEOUT_MS,
+  });
+  if (answer.kind !== "ok") return { ok: false, code: refusalCode(answer) };
+  const saved = adminStoreAnswerSchema.safeParse(answer.body);
+  // The API said yes, so a store that can't be read here is still a saved decision.
+  return saved.success ? { ok: true, data: saved.data.data } : { ok: false, code: "NO_ANSWER" };
 }

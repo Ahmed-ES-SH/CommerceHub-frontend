@@ -1,7 +1,10 @@
 import { useTranslation } from "@/app/hooks/global/useTranslations";
+import type { AdminStoreHistory } from "@/app/lib/dashboard/adminTypes";
 
-/* Who made a status change. An account that no longer exists has no name to show. */
-export default function AdminStoreActor({ name }: { name: string | null }) {
-  const formerAdmin = useTranslation("adminStores.details.history.formerAdmin");
-  return name === null ? formerAdmin : <bdi>{name}</bdi>;
+/* Who made a status change: the platform itself, a person, or an account that no longer exists. */
+export default function AdminStoreActor({ actor }: { actor: AdminStoreHistory["actor"] }) {
+  const t = useTranslation("adminStores.details.history");
+  if (actor.kind === "system") return <bdi>{t.system}</bdi>;
+  if (actor.name !== null) return <bdi>{actor.name}</bdi>;
+  return actor.kind === "vendor" ? t.formerSeller : t.formerAdmin;
 }

@@ -16,10 +16,6 @@ export type DashboardNavItem = {
   href: string;
   /** The icon at the start of the row. */
   icon: ReactNode;
-  /** A number beside the row, such as the open alerts. */
-  count?: number;
-  /** Spoken description for a count that has meaning beyond its value. */
-  countLabel?: string;
   /**
     The row is current only on its own address, and not on the pages under
     it. The dashboard's own page uses it.
@@ -46,10 +42,6 @@ export type DashboardFrameProps = {
   nav: DashboardNavItem[];
   /** A band under the top bar: the demo strip of the admin dashboard. */
   strip?: ReactNode;
-  /** Optional count repeated on the mobile menu control. */
-  menuCount?: number;
-  /** Spoken label for the count on the mobile menu control. */
-  menuCountLabel?: string;
   /** Beside the logo: the store's name. */
   brand?: ReactNode;
   /** At the other end of the top bar: the store link, the language, the account. */
@@ -74,8 +66,6 @@ export default function DashboardFrame({
   labels,
   nav,
   strip,
-  menuCount,
-  menuCountLabel,
   brand,
   actions,
   panelExtra,
@@ -96,13 +86,7 @@ export default function DashboardFrame({
         </a>
         <div className="flex w-full items-center justify-between gap-2 sm:gap-4">
           <div className="flex min-w-0 items-center gap-2 sm:gap-4">
-            <DashboardMobileMenu
-              items={nav}
-              labels={labels}
-              extra={panelExtra}
-              count={menuCount}
-              countLabel={menuCountLabel}
-            />
+            <DashboardMobileMenu items={nav} labels={labels} extra={panelExtra} />
             <SiteLogo href={routes.home(locale)} label={common.header.home} />
             {brand}
           </div>
