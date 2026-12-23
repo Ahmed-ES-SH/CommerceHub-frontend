@@ -10,8 +10,8 @@ this feature, because the screens use sample data. Each must be settled before i
 | V12 | The server must darken a color in the middle the same way as `storeColors()`, because the page sends the color as chosen | 19 |
 | W3 | The closed store's color and typeface | 15 |
 | C2 | The reason a coupon is refused. `COUPON_INVALID` covers five cases | 20 |
+| C3 | No gap in the API: "View this order" is hidden until order details (C5) is connected | Plan 08 |
 | C4 | Product names, number of items, photos, the store's look | 18 |
-| C5 | The payment link and when it ends | 18 |
 | C6 | Counts and photos for "Your orders", the saved language | 17 |
 | A1 | The reset link setting is 60 minutes, the page says 30. A link can't be checked before sending | 17 |
 | V2 | A check whether a web address is free | 08 |
@@ -25,7 +25,7 @@ this feature, because the screens use sample data. Each must be settled before i
 | V13, V14 | One coupon by id, the result of deleting, counts, the last order, the example cart's two receipts | 20 |
 | V15 | The two newest sign-ups on every page of the list, for "Latest sign-up" and the file preview | 21 |
 | V15, W6, D11 | See "still missing" and "Needed from the API" in the notes | 21, 22 |
-| Home, /stores, W1, W2 | Store `category`, store hero image, store status and product `icon` (frontend-only fallbacks in `catalogFallback.ts`) | Plan 02 |
+| Home, /stores, W1, W2 | Store `category`, store hero image, store status and product `icon` (frontend-only fallbacks in `catalogFallback.ts`; the cart, checkout and payment result show the stand-in icon too) | Plan 02 |
 | W2, /stores | `GET /stores/{slug}/categories`: the store page asks for each category's products (one API call per category), and `/stores` category filter fetches every store's products | Plan 02 |
 | /search | `store` and `sort` params on `GET /api/search`: `/search` applies `?store=` and `?sort=` to the current API page only (exact for 20 or fewer matches) | Plan 02 |
 | W1, W2 | When the API is down, store and product pages show "not found" for about 5 minutes (open owner decision) | Plan 02 |
