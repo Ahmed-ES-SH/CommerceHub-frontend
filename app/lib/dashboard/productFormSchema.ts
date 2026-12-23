@@ -41,6 +41,8 @@ const attributeSchema = z.object({
 const optionKindSchema = z.object({
   key: z.string(),
   name: z.string().trim(),
+  /** The name its options are saved under; missing for a kind that isn't saved. */
+  savedName: z.string().optional(),
   values: z.array(z.string()),
 });
 

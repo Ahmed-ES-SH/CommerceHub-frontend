@@ -11,6 +11,7 @@ import {
   photosToDelete,
   saveNewPhotos,
 } from "@/app/helpers/dashboard/productPhotoSave";
+import { sendOptionRenames } from "@/app/helpers/dashboard/productRenameSave";
 import { sendProductChange, type ProductBody } from "@/app/helpers/dashboard/productRequests";
 import { failureOf, type SaveFailure, type SaveRun } from "@/app/helpers/dashboard/productSaveRun";
 import { apiVendorProductAnswerSchema } from "@/app/lib/dashboard/vendorProductSchemas";
@@ -22,7 +23,7 @@ import type { VendorProduct } from "@/app/lib/dashboard/vendorTypes";
   from the product as it was last read, so a save that is tried again after a
   failure repeats nothing:
   1. create the product, or change its details,
-  2. add, change and bring back options,
+  2. rename the kinds of options, then add, change and bring back options,
   3. change the status,
   4. archive the removed options,
   5. delete the removed photos,
@@ -109,13 +110,17 @@ export async function saveAfterDetails(
   run: SaveRun,
   product: VendorProduct,
 ): Promise<SaveFailure | null> {
+  const renamed = await sendOptionRenames(run, product);
+  if (!renamed.ok) return renamed.failure;
+  // It holds the new names, so the writes below don't send them again.
+  const current = renamed.product;
   const { values } = run;
   return (
-    (await sendOptionWrites(optionWrites(values.versions, product.variants), run, product)) ??
-    (await sendProductPatch(statusChange(values, product), run, product)) ??
-    (await sendOptionWrites(optionsToArchive(values.versions, product.variants), run, product)) ??
-    (await deleteRemovedPhotos(run, product)) ??
-    (await saveNewPhotos(run, product))
+    (await sendOptionWrites(optionWrites(values.versions, current.variants), run, current)) ??
+    (await sendProductPatch(statusChange(values, current), run, current)) ??
+    (await sendOptionWrites(optionsToArchive(values.versions, current.variants), run, current)) ??
+    (await deleteRemovedPhotos(run, current)) ??
+    (await saveNewPhotos(run, current))
   );
 }
 

@@ -22,6 +22,7 @@ export function saveFailureText(
   }
   if (problem.kind === "lost") return texts.failures.lost;
   if (problem.kind === "tooMany") return texts.failures.tooMany;
+  if (problem.kind === "busy") return texts.failures.busy;
   if (refused.some(({ field }) => OPTION_LIMIT_FIELDS.includes(field))) {
     return texts.failures.optionLimits;
   }

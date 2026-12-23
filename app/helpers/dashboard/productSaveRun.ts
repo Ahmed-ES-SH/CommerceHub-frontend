@@ -31,6 +31,8 @@ export type RefusedField = {
   field: string;
   /** The row of the option it belongs to. */
   rowKey?: string;
+  /** The kind of option whose rename it is. */
+  kindKey?: string;
 };
 
 export type SaveFailure = {

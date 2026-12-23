@@ -125,6 +125,7 @@ export function useProductForm(seed: ProductFormSeed) {
     next.photos.forEach(({ id }) => id && knownPhotos.current.add(id));
     photos.settleLost(next.photos);
     form.reset(saved, { keepValues: true });
+    form.setValue("optionKinds", next.optionKinds, { shouldDirty: true });
     form.setValue("versions", next.versions, { shouldDirty: true });
     form.setValue("photos", next.photos, { shouldDirty: true });
     setBaseline(saved);

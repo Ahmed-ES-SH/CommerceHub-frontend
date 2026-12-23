@@ -40,8 +40,18 @@ export default function useProductFormRefusals({
     return () => errors.focusVersion(rowKey, field.target);
   }
 
+  /** A refused rename: the API's "from" is the saved name, "to" the typed one. */
+  function markKind(api: string, kindKey: string): (() => void) | null {
+    const index = form.getValues("optionKinds").findIndex((kind) => kind.key === kindKey);
+    if (index === -1) return null;
+    const message = api === "from" ? t.optionNameChanged : t.optionNameRefused;
+    form.setError(`optionKinds.${index}.name`, { type: "server", message });
+    return () => errors.focusKind(kindKey);
+  }
+
   /** Marks one refusal and gives back how to focus its field, or null when no field can show it. */
-  function mark({ field, rowKey }: RefusedField): (() => void) | null {
+  function mark({ field, rowKey, kindKey }: RefusedField): (() => void) | null {
+    if (kindKey) return markKind(field, kindKey);
     if (field === "slug") {
       const suggestion = isolate(nextFreeSlug(form.getValues("slug").trim()));
       const message = formatMessage(t.addressTaken, { suggestion });

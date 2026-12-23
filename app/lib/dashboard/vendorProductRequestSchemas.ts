@@ -49,6 +49,11 @@ export const variantChangesSchema = z.object({
   status: z.optional(z.string()),
 });
 
+export const optionRenamesSchema = z.object({
+  store_id: storeIdSchema,
+  renames: z.array(z.object({ from: z.string(), to: z.string() })),
+});
+
 export const imageChangesSchema = z.object({
   store_id: storeIdSchema,
   alt_text: z.optional(z.nullable(z.string())),

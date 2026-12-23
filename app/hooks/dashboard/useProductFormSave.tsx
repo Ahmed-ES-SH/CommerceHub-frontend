@@ -110,7 +110,11 @@ export default function useProductFormSave({
   async function recover(failed: SaveFailure, sent: ProductFormValues, target: Target) {
     const { kind } = failed.problem;
     if (kind === "stale") return reloadStalePage(t.failures.stale);
-    if (kind === "notWritable") return setFailure({ text: t.failures.suspended, retry: false });
+    if (kind === "notWritable") {
+      // Earlier steps may have been saved, so a later send reads the product first.
+      unsure.current = true;
+      return setFailure({ text: t.failures.suspended, retry: false });
+    }
     // A refused create made nothing, unless an earlier one without an answer did.
     if (!target.productId && kind !== "lost" && !unsure.current) {
       return showFailure(failed, false);

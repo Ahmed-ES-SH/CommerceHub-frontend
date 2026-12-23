@@ -20,7 +20,7 @@ function kindsOf(variants: VendorProductVariant[]): ProductOptionKind[] {
     for (const { name, value } of attributes) {
       let kind = kinds.find((known) => sameText(known.name, name));
       if (!kind) {
-        kind = { key: `kind-${kinds.length}`, name, values: [] };
+        kind = { key: `kind-${kinds.length}`, name, savedName: name, values: [] };
         kinds.push(kind);
       }
       if (!kind.values.some((known) => sameText(known, value))) kind.values.push(value);

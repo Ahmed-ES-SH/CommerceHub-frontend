@@ -18,6 +18,8 @@ export type SaveProblem =
   | { kind: "notWritable" }
   /** The product, or a part of it, was deleted meanwhile. */
   | { kind: "gone" }
+  /** Its options are being changed elsewhere; the same request can go through later. */
+  | { kind: "busy" }
   | { kind: "refused" };
 
 type ProductAnswer = { ok: true; body: unknown } | { ok: false; problem: SaveProblem };
@@ -30,6 +32,7 @@ function productProblem(answer: Exclude<BffAnswer, { kind: "ok" }>): SaveProblem
   if (answer.kind === "refused" && answer.status === 422) {
     return { kind: "invalid", fields: answer.fields };
   }
+  if (answer.kind === "refused" && answer.code === "PRODUCT_BUSY") return { kind: "busy" };
   switch (vendorWriteProblem(answer)) {
     case "STALE":
       return { kind: "stale" };

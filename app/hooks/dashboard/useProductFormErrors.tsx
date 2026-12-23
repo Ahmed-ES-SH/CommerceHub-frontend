@@ -169,6 +169,7 @@ export default function useProductFormErrors(productForm: ProductFormState) {
     summary,
     summaryTitle: formatPlural(t.summary, summary.length, locale),
     focusField: (field: ProductFormBasicField) => rows.focus([basicFieldIds[field]]),
+    focusKind: (key: string) => rows.focus([kindFieldId.name(key)]),
     focusVersion,
     focusFirstError,
   };
