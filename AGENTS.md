@@ -133,7 +133,11 @@ The site ships in Arabic (right-to-left) and English. Neither is a second-class 
 
 ## Agent delegation levels
 
-Use this when a task is handed to an external coding agent through the `*-delegate` skills. The orchestrator (Claude Code) picks the level, writes the brief, reviews the diff and lands it. A delegated agent never has the final say.
+**Default implementer (owner's rule, 2026-12-23): a Claude subagent running Sonnet 5.6 at `xhigh` effort, for every implementation task at every level.** Claude Code starts it with the Agent tool (`subagent_type: "general-purpose"`, `model: "sonnet"`, `effort: "xhigh"`), without asking first. This is the owner's standing request to use subagents. If you are that subagent, do the work yourself and don't start another one.
+
+The main session still plans, writes the brief, reviews the diff and lands it. "L0 only", "Brief, review and escalation" and the checks below apply to the subagent too. If it fails review twice on the same task, stop and ask the owner.
+
+The levels, models and task map below apply **only when the owner asks for an external coding agent** (the `*-delegate` skills). The orchestrator (Claude Code) then picks the level. A delegated agent never has the final say.
 
 ### Levels
 
@@ -195,9 +199,9 @@ Rate the task on three questions. The **highest** answer decides the level.
 
 ### Building pages from screen designs (decided 2026-12-11)
 
-The user supplies finished page designs as static HTML in `screens/html_screens/<screen>/code.html` (see "Screen designs" below for the folder map and the build status). They are Tailwind via the CDN, written by a design tool. **These pages are delegated by default.** Claude Code does not build them itself: it writes the brief, follows the agent and reviews the result. This keeps Claude tokens for planning and review.
+The user supplies finished page designs as static HTML in `screens/html_screens/<screen>/code.html` (see "Screen designs" below for the folder map and the build status). They are Tailwind via the CDN, written by a design tool. **These pages go to the default implementer** (the Sonnet 5.6 `xhigh` subagent above). The main session does not build them itself: it writes the brief, follows the agent and reviews the result.
 
-**Level.** One page built from its design is L3 (`opencode-delegate`). Purely static screens with no form or state may go to L4. A page with several forms or complex client state goes to L2. The delegated agent builds the **UI only**: markup, components, translations and client-side form validation. Wiring a form to auth, session, cart or payment APIs is a separate task at the level the task map gives it (auth/session is L1).
+**Level, only if the owner asks for an external agent.** One page built from its design is L3 (`opencode-delegate`). Purely static screens with no form or state may go to L4. A page with several forms or complex client state goes to L2. Whoever builds the page builds the **UI only**: markup, components, translations and client-side form validation. Wiring a form to auth, session, cart or payment APIs is a separate task at the level the task map gives it (auth/session is L1).
 
 **Before writing the brief (L0, cheap):** grep the design instead of reading it in full. Look for hex colours, CDN `<script>` and font `<link>` tags, the icon set and every visible string. Check which components in `app/components/<area>/shared/` the page can reuse. Pick a finished page in the same area as the pattern to copy (for auth, `app/components/auth/login/`). Screen folder names differ from route names (`sign_in` is the `login` route); `screens/SCREENS-STATUS.md` maps them. Put the states, mobile layout and Arabic text from the screen's `build-notes` file in the brief, because the HTML shows only the English desktop page.
 
