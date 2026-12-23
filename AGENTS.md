@@ -42,6 +42,8 @@ All application code lives in `app/`. Routes, page components and shared code si
 
 ```
 app/
+  bff/                         route handlers the browser calls
+  api/                         server-to-server route handlers, never called by the browser
   [locale]/                    routes only (Next.js file conventions)
     layout.tsx                 root layout: <html lang dir>, fonts, globals.css
     (website)/  (auth)/  (userDashboard)/  (vendorDashboard)/  (adminDashboard)/
@@ -60,7 +62,7 @@ proxy.ts                       redirects paths without a locale to /ar or /en
 
 ### Routes: `app/[locale]/`
 
-- The root layout is `app/[locale]/layout.tsx`. Nothing routable sits directly in `app/`, except the route handlers in `app/bff/` (the sign-in endpoints of spec §15.2, without a locale); `proxy.ts` sends a path without a locale to the visitor's language (a saved `locale` cookie, then `Accept-Language`, then `en`). Supported locales come from `app/lib/global/locales.ts`.
+- The root layout is `app/[locale]/layout.tsx`. Nothing routable sits directly in `app/`, except route handlers, without a locale: `app/bff/`, which the browser calls, and `app/api/`, which only other servers call (`api/revalidate`: Laravel's queue, with a shared secret); `proxy.ts` sends a path without a locale to the visitor's language (a saved `locale` cookie, then `Accept-Language`, then `en`). Supported locales come from `app/lib/global/locales.ts`.
 - One route group per area: `(website)` for public pages (home, search, storefronts at `/s/{store-slug}`, product, cart, checkout), `(auth)`, `(userDashboard)`, `(vendorDashboard)` and `(adminDashboard)`. A group may add its own `layout.tsx`.
 - Dashboard pages sit in a `(frame)` route group inside `vendor/` and `admin/`. Its `layout.tsx` draws the dashboard frame (`app/components/global/DashboardFrame.tsx`). `(frame)` appears in neither the address nor the components path. `vendor/create-store` is outside it, because it has no frame.
 - Link addresses come from `app/lib/global/routes.ts`.
@@ -133,9 +135,9 @@ The site ships in Arabic (right-to-left) and English. Neither is a second-class 
 
 ## Agent delegation levels
 
-**Default implementer (owner's rule, 2026-12-23): a Claude subagent running Sonnet 5.6 at `xhigh` effort, for every implementation task at every level.** Claude Code starts it with the Agent tool (`subagent_type: "general-purpose"`, `model: "sonnet"`, `effort: "xhigh"`), without asking first. This is the owner's standing request to use subagents. If you are that subagent, do the work yourself and don't start another one.
+**Default implementer (owner's rule, 2026-12-23): a Claude subagent running Sonnet 5.6, for every implementation task at every level: at `xhigh` effort for complex tasks and `high` for smaller ones.** Opus 5.6 at `high` is only a last option, for very complex tasks. At most 3 subagents run at a time. Claude Code starts one with the Agent tool (`subagent_type: "general-purpose"`, `model: "sonnet"` or `"opus"`, `effort`), without asking first. This is the owner's standing request to use subagents. If you are that subagent, do the work yourself and don't start another one.
 
-The main session still plans, writes the brief, reviews the diff and lands it. "L0 only", "Brief, review and escalation" and the checks below apply to the subagent too. If it fails review twice on the same task, stop and ask the owner.
+The main session still plans, writes the brief, reviews the diff and lands it; it writes no code. "L0 only", "Brief, review and escalation" and the checks below apply to the subagent too. If it fails review twice on the same task, stop and ask the owner.
 
 The levels, models and task map below apply **only when the owner asks for an external coding agent** (the `*-delegate` skills). The orchestrator (Claude Code) then picks the level. A delegated agent never has the final say.
 
@@ -199,7 +201,7 @@ Rate the task on three questions. The **highest** answer decides the level.
 
 ### Building pages from screen designs (decided 2026-12-11)
 
-The user supplies finished page designs as static HTML in `screens/html_screens/<screen>/code.html` (see "Screen designs" below for the folder map and the build status). They are Tailwind via the CDN, written by a design tool. **These pages go to the default implementer** (the Sonnet 5.6 `xhigh` subagent above). The main session does not build them itself: it writes the brief, follows the agent and reviews the result.
+The user supplies finished page designs as static HTML in `screens/html_screens/<screen>/code.html` (see "Screen designs" below for the folder map and the build status). They are Tailwind via the CDN, written by a design tool. **These pages go to the default implementer** (the subagent above). The main session does not build them itself: it writes the brief, follows the agent and reviews the result.
 
 **Level, only if the owner asks for an external agent.** One page built from its design is L3 (`opencode-delegate`). Purely static screens with no form or state may go to L4. A page with several forms or complex client state goes to L2. Whoever builds the page builds the **UI only**: markup, components, translations and client-side form validation. Wiring a form to auth, session, cart or payment APIs is a separate task at the level the task map gives it (auth/session is L1).
 

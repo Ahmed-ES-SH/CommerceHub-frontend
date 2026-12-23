@@ -2,6 +2,19 @@
 
 For the developer, **not for Stitch**. This is the content for the states, mobile layout and Arabic text of these pages. No separate designs are needed.
 
+## Built now (plan 05, 2026-12-23)
+
+The states below are the design. Where the built pages differ:
+
+- **No store photo** on either page: Laravel has nowhere to keep it. It comes back when it does.
+- **A store waiting, active or suspended** goes to Store settings, and so does a store that was just sent. The Overview still shows sample data.
+- **Resend:** the changes are saved first, then the store is sent. The limit message gives the day and time.
+- **Logo:** JPEG, PNG or WebP, 2 MB and 12 megapixels at most. Without a logo the square shows an icon, not the initials.
+- **Store settings** also has a short status history. A rejected store is read-only there and links to "Fix and resend".
+- **A page left open for a deleted store:** saving or resending changes nothing once another store is open. The page loads that one and says "This page was out of date, so nothing was saved." (Create store: "nothing was sent").
+- **Delete:** also off for a store with payouts or balance entries. The dialog says "Your shopfront, {count} products, photos, coupons and subscribers are deleted for good. This can't be undone.", or "Your shopfront, coupons and subscribers are deleted for good. This can't be undone." without products. Its "Delete store" button stays on, and a wrong address shows "Type {slug} exactly as shown to confirm."
+- **Already built,** although "Good to know" below still asks for them: the address check, color and typeface on `POST /api/stores`, the required description, the 20-character name and the delete request.
+
 ## Who sees Create store
 
 | Person | What happens |
