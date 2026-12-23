@@ -81,7 +81,7 @@ pending → active | rejected     rejected → pending (3 times in 24 hours)    
 | `Product.slug` | Same pattern as `Store.slug`, unique in the store |
 | `Product.category_id` | Required, a visible second-level category |
 | `Product.status` | `draft`, `active`, `archived` |
-| `Product.images` | Up to 8, each up to 5 MB |
+| `Product.images` | Up to 8, each up to 4 MB |
 | `Product.featured_status` | `none`, `nominated`, `approved`, `rejected` |
 | `Variant.attributes` | Up to 3 kinds, each combination once |
 | `Product.variants` | 1 to 50 that aren't archived |
