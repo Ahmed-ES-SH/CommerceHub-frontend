@@ -1,4 +1,4 @@
-import { buildStoreLedger, platformFeeCents } from "@/app/helpers/dashboard/storeLedger";
+import { buildStoreLedger } from "@/app/helpers/dashboard/storeLedger";
 import {
   SAMPLE_NOW,
   SAMPLE_NOW_NO_HOLD,
@@ -7,8 +7,6 @@ import {
 import { copperKettleOrders } from "@/app/lib/dashboard/mockData/copperKettleOrders";
 import { vendorState } from "@/app/lib/dashboard/mockData/vendorStates";
 import type { VendorPayout } from "@/app/lib/dashboard/vendorTypes";
-
-export { platformFeeCents };
 
 const recordedPayouts: VendorPayout[] = [
   {

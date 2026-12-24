@@ -23,7 +23,8 @@ export default function AdminPayoutsTotals({ locale, totals }: { locale: Locale;
           <span aria-hidden="true" className="h-0.5 w-2.5 flex-none bg-marigold" />
           {t.ready}
         </h2>
-        <p className="tnum font-heading text-[clamp(2rem,6vw,2.75rem)] leading-none font-extrabold whitespace-nowrap [font-stretch:118%]">
+        {/* Smaller on narrow phones, where "123,456.78 US$" would not fit at 2rem. */}
+        <p className="tnum font-heading text-[clamp(1.625rem,14vw_-_1.6rem,2rem)] min-[26rem]:text-[clamp(2rem,6vw,2.75rem)] leading-none font-extrabold whitespace-nowrap [font-stretch:118%]">
           <Money cents={totals.ready_to_pay_out_cents} locale={locale} />
         </p>
         <p className="text-[0.92rem] leading-snug text-ink-haze">

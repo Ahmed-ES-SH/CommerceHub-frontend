@@ -110,7 +110,7 @@ export default async function AdminOverviewSales({
         </div>
         <p className="text-sm text-dusk-ink">{t.since}</p>
       </section>
-      <AdminOverviewSplit locale={locale} sales={sales} scenario={scenario} />
+      <AdminOverviewSplit locale={locale} sales={sales} />
     </>
   );
 }

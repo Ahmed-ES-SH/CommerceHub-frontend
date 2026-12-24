@@ -2,6 +2,7 @@ import AdminPayoutsBalancesList from "@/app/components/adminDashboard/admin/payo
 import AdminPayoutsBalancesTable from "@/app/components/adminDashboard/admin/payouts/AdminPayoutsBalancesTable";
 import PillButton from "@/app/components/global/PillButton";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
+import { PAYOUTS_BALANCES_TITLE_ID } from "@/app/lib/dashboard/adminConstants";
 import type { AdminPayoutBalance } from "@/app/lib/dashboard/adminPayoutTypes";
 import type { Locale } from "@/app/lib/global/locales";
 
@@ -9,7 +10,6 @@ export type AdminPayoutsBalancesProps = {
   locale: Locale;
   balances: AdminPayoutBalance[];
   chosenStoreId: string | null;
-  scenario: string;
   onPick: (storeId: string) => void;
   onRecord: () => void;
 };
@@ -19,11 +19,12 @@ export default function AdminPayoutsBalances(props: AdminPayoutsBalancesProps) {
   const t = useTranslation("payouts.balances");
 
   return (
-    <section aria-labelledby="payouts-balances-title" className="flex min-w-0 flex-col gap-3">
+    <section aria-labelledby={PAYOUTS_BALANCES_TITLE_ID} className="flex min-w-0 flex-col gap-3">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <h2
-          id="payouts-balances-title"
-          className="font-heading text-[1.35rem] leading-tight font-extrabold text-night-ink [font-stretch:118%]"
+          id={PAYOUTS_BALANCES_TITLE_ID}
+          tabIndex={-1}
+          className="outline-none font-heading text-[1.35rem] leading-tight font-extrabold text-night-ink [font-stretch:118%]"
         >
           {t.title}
         </h2>

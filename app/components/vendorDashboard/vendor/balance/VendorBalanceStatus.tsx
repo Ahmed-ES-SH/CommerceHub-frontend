@@ -1,7 +1,8 @@
 import { Check, CircleCheck, Clock, Undo2, type LucideIcon } from "lucide-react";
-import { formatVendorDate } from "@/app/helpers/dashboard/formatVendorDates";
-import { formatMessage } from "@/app/helpers/global/formatMessage";
+import type { ReactNode } from "react";
+import LocalTime from "@/app/components/global/LocalTime";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
+import { richMessage } from "@/app/helpers/global/richMessage";
 import type { VendorLedgerEntry } from "@/app/lib/dashboard/vendorTypes";
 import type { Locale } from "@/app/lib/global/locales";
 
@@ -19,16 +20,18 @@ export default function VendorBalanceStatus({
 }) {
   const t = getTranslations(locale, "vendorBalance").history.status;
   const onHold = entry.hold_state === "on_hold";
-  const date = entry.available_at ? formatVendorDate(entry.available_at, locale) : "";
 
   let Icon: LucideIcon = Check;
-  let text = t.paidOut;
+  let text: ReactNode = t.paidOut;
   if (entry.type === "refund") {
     Icon = Undo2;
-    text = onHold ? t.takenFromPending : t.takenFromAvailable;
+    text = entry.taken_from === "pending" ? t.takenFromPending : t.takenFromAvailable;
   } else if (entry.type === "sale") {
     Icon = onHold ? Clock : CircleCheck;
-    text = formatMessage(onHold ? t.onHoldUntil : t.availableSince, { date });
+    const date = entry.available_at && (
+      <LocalTime iso={entry.available_at} locale={locale} kind="day" />
+    );
+    text = richMessage(onHold ? t.onHoldUntil : t.availableSince, { date });
   }
 
   return (

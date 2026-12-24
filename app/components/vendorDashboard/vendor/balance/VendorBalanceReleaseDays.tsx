@@ -7,7 +7,8 @@ import type { Locale } from "@/app/lib/global/locales";
 /*
   The days the money on hold comes off the hold (build notes 9). A plain list:
   each day with its date and the amount under it. The list carries its own
-  name for screen readers.
+  name for screen readers. These are UTC days, as the API groups them, so they
+  are formatted as such and not in the seller's time zone.
 */
 export default function VendorBalanceReleaseDays({
   locale,

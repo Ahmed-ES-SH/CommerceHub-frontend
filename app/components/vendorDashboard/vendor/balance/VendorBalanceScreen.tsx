@@ -8,15 +8,9 @@ import VendorBalanceOwed from "@/app/components/vendorDashboard/vendor/balance/V
 import VendorBalancePayoutsPanel from "@/app/components/vendorDashboard/vendor/balance/VendorBalancePayoutsPanel";
 import VendorBalancePending from "@/app/components/vendorDashboard/vendor/balance/VendorBalancePending";
 import VendorBalanceSumPanel from "@/app/components/vendorDashboard/vendor/balance/VendorBalanceSumPanel";
-import { getSampleStore } from "@/app/helpers/dashboard/getSampleStore";
-import { loadVendorBalancePage } from "@/app/helpers/dashboard/loadVendorBalancePage";
-import { balanceSorts, releaseDays } from "@/app/helpers/dashboard/vendorBalanceView";
-import { filterValue } from "@/app/helpers/dashboard/vendorIndex";
-import { pageOfAddress } from "@/app/helpers/dashboard/vendorProductsView";
+import { loadVendorBalance } from "@/app/helpers/dashboard/loadVendorBalance";
+import { balanceAddress, releaseDays } from "@/app/helpers/dashboard/vendorBalanceView";
 import { requireStoreOwner } from "@/app/helpers/global/currentUser";
-import { firstValue } from "@/app/helpers/global/firstValue";
-import { getMockScenario } from "@/app/helpers/global/getMockScenario";
-import { vendorLedgerTypes } from "@/app/lib/dashboard/vendorTypes";
 import type { Locale } from "@/app/lib/global/locales";
 
 export type VendorBalanceSearchParams = Promise<Record<string, string | string[] | undefined>>;
@@ -24,8 +18,7 @@ export type VendorBalanceSearchParams = Promise<Record<string, string | string[]
 /*
   The seller's Balance (build notes 9). The type, sort and page of the history
   come from the address; a type or sort the API does not know is the default,
-  and a page that is not a number is page 1. The state switch (?mock=) picks
-  the sample state. A store with no sales yet, or still waiting for review,
+  and a page that is not a number is page 1. A store with an empty history
   sees the two figures, one panel and the example, because everything else
   would be empty.
 */
@@ -36,18 +29,9 @@ export default async function VendorBalanceScreen({
   locale: Locale;
   searchParams: VendorBalanceSearchParams;
 }) {
-  await requireStoreOwner(locale);
-  const params = await searchParams;
-  const scenario = getMockScenario(params);
-  const type = filterValue(firstValue(params.type), vendorLedgerTypes);
-  const sort = filterValue(firstValue(params.sort), balanceSorts);
-  const page = pageOfAddress(firstValue(params.page));
-  const store = getSampleStore(params);
-
-  const outcome = await loadVendorBalancePage(
-    { type: type ?? undefined, sort: sort ?? undefined, page },
-    scenario,
-  );
+  const { store } = await requireStoreOwner(locale);
+  const address = balanceAddress(await searchParams);
+  const outcome = await loadVendorBalance(address);
 
   if (!outcome.ok) {
     return (
@@ -58,10 +42,12 @@ export default async function VendorBalanceScreen({
     );
   }
 
-  const { summary, history, owed } = outcome;
-  const isNewStore = summary.totals.orders_count === 0 && summary.payouts.length === 0;
+  const { summary, history, payouts } = outcome;
+  const { sale, refund, payout } = history.counts;
+  const hasNoHistory = sale + refund + payout === 0;
+  const hasHold = summary.pending_cents > 0;
   const days = releaseDays(summary);
-  const owing = summary.balance.available_cents < 0;
+  const owing = summary.available_cents < 0;
 
   return (
     <>
@@ -71,32 +57,30 @@ export default async function VendorBalanceScreen({
           <div className="flex flex-col gap-4">
             <VendorBalanceOwed
               locale={locale}
-              availableCents={summary.balance.available_cents}
-              owed={owed}
+              availableCents={summary.available_cents}
+              owed={summary.owed_refunds}
             />
             <VendorBalancePending
               locale={locale}
-              pendingCents={summary.balance.pending_cents}
-              hasHold={summary.has_hold}
+              pendingCents={summary.pending_cents}
+              hasHold={hasHold}
               days={days}
             />
           </div>
         ) : (
           <VendorBalanceMoneyStrip
             locale={locale}
-            availableCents={summary.balance.available_cents}
-            pendingCents={summary.balance.pending_cents}
-            hasHold={summary.has_hold}
+            availableCents={summary.available_cents}
+            pendingCents={summary.pending_cents}
+            hasHold={hasHold}
             days={days}
           />
         )}
 
-        {isNewStore ? (
+        {hasNoHistory ? (
           <>
             <VendorBalanceNewStore locale={locale} />
-            {summary.example_sale && (
-              <VendorBalanceExample locale={locale} sale={summary.example_sale} />
-            )}
+            <VendorBalanceExample locale={locale} />
           </>
         ) : (
           <>
@@ -105,17 +89,15 @@ export default async function VendorBalanceScreen({
               <VendorBalancePayoutsPanel
                 locale={locale}
                 totals={summary.totals}
-                payouts={summary.payouts}
-                scenario={scenario}
+                payouts={payouts}
                 className="border-t border-kerb-line"
               />
             </div>
             <VendorBalanceHistory
               locale={locale}
               history={history}
-              type={type}
-              sort={sort}
-              scenario={scenario}
+              type={address.type}
+              sort={address.sort}
             />
           </>
         )}

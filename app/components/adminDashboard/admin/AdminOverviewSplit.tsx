@@ -1,6 +1,5 @@
 import Money from "@/app/components/global/Money";
 import PillLink from "@/app/components/global/PillLink";
-import { withScenario } from "@/app/helpers/dashboard/adminStoresView";
 import { formatPlural } from "@/app/helpers/global/formatPlural";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
 import type { AdminSales } from "@/app/lib/dashboard/adminOverviewTypes";
@@ -16,11 +15,9 @@ import { cn } from "@/app/lib/global/utils";
 export default function AdminOverviewSplit({
   locale,
   sales,
-  scenario,
 }: {
   locale: Locale;
   sales: AdminSales;
-  scenario: string;
 }) {
   const t = getTranslations(locale, "adminOverview").split;
   const parts = [
@@ -39,7 +36,7 @@ export default function AdminOverviewSplit({
         <h2 id="overview-split-title" className="text-[1.15rem] leading-tight font-bold wrap-anywhere">
           {t.title}
         </h2>
-        <PillLink href={withScenario(routes.admin.payouts(locale), scenario)} variant="line" className="min-h-11">
+        <PillLink href={routes.admin.payouts(locale)} variant="line" className="min-h-11">
           {t.openPayouts}
         </PillLink>
       </div>

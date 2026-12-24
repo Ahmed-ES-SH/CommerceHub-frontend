@@ -3,7 +3,7 @@
 Checked against the code on 2026-12-15. Update this file in the same commit that lands a page.
 
 - **Design** is a folder in `screens/html_screens/`. **Notes** is the number of the file in `screens/docs/build-notes/`.
-- **Finished** means the interface is built in English and Arabic. It runs on mock data: nothing is connected to the API yet.
+- **Finished** means the interface is built in English and Arabic. It was built on mock data; [README.md](../README.md), "Status", says which pages use the API now.
 - **Built, waiting for review** means the same, but the checks and the owner's look in both languages are still open. After them, move the row to Finished. The check on 2026-12-14 looked for the files, not for every state.
 - **Level** is the suggested delegation level for the interface only (see `AGENTS.md`). Connecting auth, cart, checkout or payments is separate L1 work.
 - Routes are below `/[locale]`. Components are in `app/components/`.
@@ -66,7 +66,7 @@ From `screens/docs/DECISIONS.md`. All four are in the code and wait for the owne
 | V6 | Adjust stock | Panel in `/vendor/products` and in the product form | `vendor_dashboard_adjust_stock` | 05 | `vendorDashboard/shared/` |  |
 | V7 | Orders list | `/vendor/orders` | `vendor_dashboard_orders` | 07 | `vendorDashboard/vendor/orders/` |  |
 | V8 | Order details | `/vendor/orders/[orderNumber]` | `vendor_dashboard_order_details` | 07 | `vendorDashboard/vendor/orders/orderNumber/` |  |
-| V9 | Balance | `/vendor/balance` | `vendor_dashboard_balance` | 09 | `vendorDashboard/vendor/balance/` |  |
+| V9 | Balance | `/vendor/balance` | `vendor_dashboard_balance` | 09 | `vendorDashboard/vendor/balance/` | Connected to the API (plan 09) |
 | V10 | Store settings | `/vendor/settings` | `vendor_dashboard_store_settings` | 08 | `vendorDashboard/vendor/settings/` |  |
 | V11 | Landing page builder | `/vendor/landing-page` | `vendor_dashboard_landing_page` | 19 | `vendorDashboard/vendor/landing-page/` | The API must send when the draft was saved (`api-gaps.md`) |
 | V12 | Store theme | `/vendor/theme` | `vendor_dashboard_store_theme` | 19 | `vendorDashboard/vendor/theme/` |  |
@@ -78,7 +78,7 @@ From `screens/docs/DECISIONS.md`. All four are in the code and wait for the owne
 | D3 | Store details and review | `/admin/stores/[storeId]` | `admin_dashboard_store_details` | 11 | `adminDashboard/admin/stores/storeId/` | Not compared with the build notes yet. The sample stores Petal and Pumice and Bolt & Button have no storefront in the sample catalogue, so "View store" shows Page not found for them |
 | D5 | Orders list | `/admin/orders` | `admin_dashboard_orders` | 12 | `adminDashboard/admin/orders/` | Not compared with the build notes yet |
 | D6 | Order details | `/admin/orders/[orderNumber]` | `admin_dashboard_order_details` | 12 | `adminDashboard/admin/orders/orderNumber/` | Not compared with the build notes yet |
-| D8 | Payouts | `/admin/payouts` | `admin_dashboard_payouts` | 13 | `adminDashboard/admin/payouts/` | Not compared with the build notes yet |
+| D8 | Payouts | `/admin/payouts` | `admin_dashboard_payouts` | 13 | `adminDashboard/admin/payouts/` | Connected to the API (plan 09). Not compared with the build notes yet |
 | D9 | Users list | `/admin/users` | `admin_dashboard_users` | 13 | `adminDashboard/admin/users/` | Not compared with the build notes yet |
 | D4 | Categories | `/admin/categories` | `admin_dashboard_categories` | 14 | `adminDashboard/admin/categories/` | Not compared with the build notes yet |
 

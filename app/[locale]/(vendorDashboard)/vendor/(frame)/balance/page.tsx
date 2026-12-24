@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import VendorSampleNote from "@/app/components/vendorDashboard/shared/VendorSampleNote";
 import VendorBalanceLoading from "@/app/components/vendorDashboard/vendor/balance/VendorBalanceLoading";
 import VendorBalanceScreen, {
   type VendorBalanceSearchParams,
@@ -31,11 +30,8 @@ export default async function VendorBalancePage({ params, searchParams }: Vendor
   if (!hasLocale(locale)) notFound();
 
   return (
-    <>
-      <VendorSampleNote />
-      <Suspense fallback={<VendorBalanceLoading locale={locale} />}>
-        <VendorBalanceScreen locale={locale} searchParams={searchParams} />
-      </Suspense>
-    </>
+    <Suspense fallback={<VendorBalanceLoading locale={locale} />}>
+      <VendorBalanceScreen locale={locale} searchParams={searchParams} />
+    </Suspense>
   );
 }

@@ -57,6 +57,7 @@ For the developer, **not for Stitch**. This is the content for the states, mobil
 **Balance and activity**
 
 - Available, Pending and Paid out are the same numbers as on the Payouts page. Copper Kettle: $1,284.60, $533.10, $1,012.25.
+- Available has its own line above Pending and Paid out, because the panel is too narrow for three large amounts side by side.
 - **Negative available balance** (Byte Bazaar): "−$64.10", with a #b42318 icon and "This store owes this amount. New sales cover it first."
 - "See orders" opens Orders with this store selected. "See payouts" opens Payouts with this store selected.
 - "Newsletter subscribers" counts people who haven't unsubscribed. The emails are never loaded.

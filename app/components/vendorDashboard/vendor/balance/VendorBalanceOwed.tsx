@@ -2,7 +2,7 @@ import VendorBalanceAmount from "@/app/components/vendorDashboard/vendor/balance
 import VendorBalanceOwedRefunds from "@/app/components/vendorDashboard/vendor/balance/VendorBalanceOwedRefunds";
 import VendorBalanceSentence from "@/app/components/vendorDashboard/vendor/balance/VendorBalanceSentence";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
-import type { VendorLedgerEntry } from "@/app/lib/dashboard/vendorTypes";
+import type { VendorOwedRefund } from "@/app/lib/dashboard/vendorTypes";
 import type { Locale } from "@/app/lib/global/locales";
 
 /*
@@ -18,7 +18,7 @@ export default function VendorBalanceOwed({
 }: {
   locale: Locale;
   availableCents: number;
-  owed: VendorLedgerEntry[];
+  owed: VendorOwedRefund[];
 }) {
   const t = getTranslations(locale, "vendorBalance");
 
@@ -34,7 +34,7 @@ export default function VendorBalanceOwed({
         <VendorBalanceAmount
           cents={-availableCents}
           locale={locale}
-          className="tnum font-heading text-[2.2rem] leading-none font-extrabold text-error-brick"
+          className="tnum font-heading text-[clamp(1.75rem,8vw,2.2rem)] leading-none font-extrabold text-error-brick"
         />
         <p className="tnum text-[1rem] font-semibold text-night-ink">
           <VendorBalanceSentence template={t.owe.available} cents={availableCents} locale={locale} />
