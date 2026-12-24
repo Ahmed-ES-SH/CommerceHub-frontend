@@ -18,7 +18,14 @@
     "retrying": "Trying again…"
   },
   "alert": {
+    "titles": {
+      "auto_refund_order_not_payable": "Late payment received",
+      "auto_refund_amount_mismatch": "Wrong amount paid"
+    },
     "stillOwed": "{customer} is still owed this money",
+    "refundedSince": "The money has since been refunded to {customer}",
+    "requestFailing": "The refund request keeps failing",
+    "requestFailingDetail": "Stripe may still have made the refund. CommerceHub keeps asking for it until this alert is resolved.",
     "sentBack": "sent back to {customer}",
     "beingSentBack": "being sent back to {customer}",
     "notSentBack": "{customer} hasn’t got this money back yet",
@@ -32,13 +39,16 @@
     "findPayment": "Find this payment in Stripe.",
     "sendAgain": "Send the {amount} again, or pay {customer} another way.",
     "answerDispute": "Answer the dispute there. Don’t send the money again.",
+    "checkBeforeRepay": "Check in Stripe whether the refund was made. If it was, mark this alert as resolved. There is nothing else to do.",
+    "resolveBeforeRepay": "If it wasn’t, don’t pay yet. Mark this alert as resolved first, so CommerceHub stops asking for the refund.",
+    "repayIfMissing": "Then check Stripe once more. If there is still no refund, send the {amount} there, or pay {customer} another way.",
+    "stopsAutomaticRefund": "Resolving stops the automatic refund and sends no money. Then check Stripe once more. If there is still no refund, you still have to pay {customer} the {amount}.",
+    "refundStopped": "The automatic refund was stopped. If Stripe shows no refund, you still have to pay {customer} the {amount}.",
     "comeBack": "Come back and mark the alert as resolved.",
     "checkRefund": "Check that the refund arrived in Stripe, then mark the alert as resolved.",
     "compare": "Compare this order with the payment in Stripe, then mark the alert as resolved.",
     "resolve": "Mark as resolved",
-    "seeAll": "See all alerts",
     "resolvedBy": "Alert resolved by {name} on {date}",
-    "resolvedByYou": "Alert resolved by you on {date}",
     "formerAdmin": "a former admin"
   },
   "refundReasons": {
@@ -48,6 +58,8 @@
     "insufficient_funds": "CommerceHub’s Stripe balance was too low for too long.",
     "charge_for_pending_refund_disputed": "The customer disputed the payment with their bank. Answer the dispute in Stripe instead of sending the money again.",
     "merchant_request": "The refund was stopped in Stripe.",
+    "failed": "The refund failed. Stripe didn’t say why.",
+    "canceled": "The refund was cancelled. Stripe didn’t say why.",
     "unknown": "Stripe didn’t say why."
   },
   "items": {
@@ -85,6 +97,7 @@
     "unavailable": "The state of this money can’t be shown right now.",
     "returning": "Being returned to {customer}",
     "returned": "Returned to {customer}",
+    "refundStopped": "The refund to {customer} isn’t confirmed",
     "stillOwed": "Still owed to the customer",
     "held": "CommerceHub holds it for {customer}",
     "share": "{store} share",
@@ -126,6 +139,10 @@
         "title": "Wrong amount received",
         "why": "{customer} paid {paid}, but the order total is {total}. It is sent back automatically."
       },
+      "paidAfterFailure": {
+        "title": "Payment received after a failure",
+        "why": "{customer} paid {paid} after an earlier try had failed. It is sent back automatically."
+      },
       "paymentFailed": {
         "title": "Payment failed",
         "why": "The payment didn’t go through."
@@ -146,6 +163,10 @@
         "title": "Order expired",
         "why": "The store was suspended before the customer paid."
       },
+      "paymentNotStarted": {
+        "title": "Order expired",
+        "why": "The payment couldn’t be started."
+      },
       "customerCancelled": {
         "title": "Order cancelled",
         "why": "Cancelled by the customer before processing started."
@@ -158,10 +179,6 @@
         "title": "Order cancelled",
         "why": "Cancelled by the CommerceHub team before processing started."
       },
-      "mismatchCancelled": {
-        "title": "Order cancelled",
-        "why": "The amount paid didn’t match the order total."
-      },
       "refundStarted": {
         "title": "Refund started",
         "why": "The money is being sent back to {customer}."
@@ -173,6 +190,10 @@
       "refundFailed": {
         "title": "Refund failed",
         "why": "The refund of {paid} didn’t go through. {reason}"
+      },
+      "refundReturned": {
+        "title": "Refund returned by the bank",
+        "why": "The refund of {paid} was reported as arrived, then the bank sent it back. {reason}"
       },
       "processingStarted": {
         "title": "Processing started",
@@ -208,6 +229,9 @@
     "close": "Close",
     "done": "Order {number} was cancelled. The refund is on its way.",
     "changed": "This order can’t be cancelled anymore. Its status changed while you were looking at it.",
-    "failed": "The order wasn’t cancelled. Try again."
+    "failed": "The order wasn’t cancelled. Try again.",
+    "tooMany": "Too many tries. Nothing was changed. Wait a moment, then try again.",
+    "noAnswer": "We couldn’t confirm the cancellation. Check the order before you try again.",
+    "gone": "We couldn’t find this order any more."
   }
 }

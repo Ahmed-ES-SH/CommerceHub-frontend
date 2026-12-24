@@ -56,6 +56,9 @@ export default function PaymentResultConfirmed({ locale, result, headingRef }: P
             >
               {t.keepShopping}
             </PillLink>
+            <PillLink href={routes.myOrder(locale, result.orderNumber)} variant="line" className="min-h-12">
+              {t.viewOrder}
+            </PillLink>
           </div>
         </div>
       </div>

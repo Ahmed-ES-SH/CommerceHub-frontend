@@ -21,9 +21,8 @@ export async function generateMetadata({ params }: MyOrdersPageProps): Promise<M
 }
 
 /*
-  C4 My orders (build notes 18). `?page=` and the review switch `?mock=` are
-  read inside the Suspense boundary, so the static shell stands while the
-  orders load.
+  C4 My orders (build notes 18). The address's filters are read inside the
+  Suspense boundary, so the static shell stands while the orders load.
 */
 export default async function MyOrdersPage({ params, searchParams }: MyOrdersPageProps) {
   const { locale } = await params;

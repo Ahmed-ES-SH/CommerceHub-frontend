@@ -95,6 +95,8 @@
     "resolveNamedNoOrder": "Mark as resolved: {type}",
     "seeAllResolved": "See all resolved",
     "noOtherOpen": "No other open alerts.",
-    "noMatch": "No alerts match these filters."
+    "noMatch": "No alerts match these filters.",
+    "resolveNoAnswer": "We couldn't confirm that the alert was resolved. Check it before you try again.",
+    "resolveGone": "We couldn't find this alert any more."
   }
 }

@@ -10,15 +10,15 @@ import {
   activeAdminFilterCount,
   adminOrderSortLinks,
   adminOrdersHref,
-  ORDERS_COUNT_ID,
   type AdminOrdersFilters,
 } from "@/app/helpers/dashboard/adminOrdersView";
-import type { AdminOrdersAnswer } from "@/app/helpers/dashboard/getAdminOrders";
+import { ORDERS_COUNT_ID } from "@/app/helpers/dashboard/ordersCount";
 import type { OrderSort } from "@/app/helpers/dashboard/vendorOrdersView";
 import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { formatNumber } from "@/app/helpers/global/formatNumber";
 import { formatPlural } from "@/app/helpers/global/formatPlural";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
+import type { AdminOrdersList as AdminOrdersData } from "@/app/lib/dashboard/orderListTypes";
 import type { Locale } from "@/app/lib/global/locales";
 import { routes } from "@/app/lib/global/routes";
 
@@ -29,14 +29,14 @@ export default function AdminOrdersPanel({
   filters,
   q,
   sort,
-  scenario,
+  now,
 }: {
   locale: Locale;
-  orders: AdminOrdersAnswer;
+  orders: AdminOrdersData;
   filters: AdminOrdersFilters;
   q: string;
   sort: OrderSort | null;
-  scenario: string;
+  now: number;
 }) {
   const t = getTranslations(locale, "adminOrders");
   const { data: rows, meta } = orders;
@@ -46,7 +46,7 @@ export default function AdminOrdersPanel({
           matching: formatNumber(meta.total, locale),
         })
       : formatPlural(t.count.all, orders.all_count, locale);
-  const sortLinks = adminOrderSortLinks(locale, { filters, q, sort, scenario });
+  const sortLinks = adminOrderSortLinks(locale, { filters, q, sort });
 
   return (
     <>
@@ -59,7 +59,7 @@ export default function AdminOrdersPanel({
               action={routes.admin.orders(locale)}
               label={t.filters.searchLabel}
               placeholder={t.filters.searchPlaceholder}
-              className="min-w-0 flex-1 md:max-w-72"
+              className="md:min-w-0 md:flex-1 md:max-w-72"
             />
             <AdminOrdersFilterRow
               locale={locale}
@@ -67,7 +67,6 @@ export default function AdminOrdersPanel({
               stores={orders.filter_stores}
               q={q}
               sort={sort}
-              scenario={scenario}
             />
             <p
               id={ORDERS_COUNT_ID}
@@ -84,9 +83,7 @@ export default function AdminOrdersPanel({
             <ListPagination
               current={meta.current_page}
               last={meta.last_page}
-              hrefFor={(page) =>
-                adminOrdersHref(locale, { filters, q, sort, page, scenario })
-              }
+              hrefFor={(page) => adminOrdersHref(locale, { filters, q, sort, page })}
               labels={{
                 variant: "numbered",
                 label: t.pagination.label,
@@ -105,12 +102,12 @@ export default function AdminOrdersPanel({
         }
       >
         {rows.length === 0 ? (
-          <AdminOrdersNoMatch locale={locale} sort={sort} scenario={scenario} />
+          <AdminOrdersNoMatch locale={locale} sort={sort} />
         ) : (
           <>
             <AdminOrdersStatesHelp />
-            <AdminOrdersTable locale={locale} orders={rows} scenario={scenario} sort={sortLinks} />
-            <AdminOrdersList locale={locale} orders={rows} scenario={scenario} />
+            <AdminOrdersTable locale={locale} orders={rows} now={now} sort={sortLinks} />
+            <AdminOrdersList locale={locale} orders={rows} now={now} />
           </>
         )}
       </DashboardListFrame>

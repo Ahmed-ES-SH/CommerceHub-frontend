@@ -3,14 +3,10 @@ import { getTranslations } from "@/app/helpers/global/getTranslations";
 import { myOrdersHref } from "@/app/helpers/dashboard/myOrdersView";
 import type { Locale } from "@/app/lib/global/locales";
 
-type MyOrdersNoMatchProps = {
-  locale: Locale;
-  /** The review switch, kept when the filters are cleared. */
-  scenario: string;
-};
+type MyOrdersNoMatchProps = { locale: Locale };
 
 /* The filters found nothing: say so plainly, with the way back to every order. */
-export default function MyOrdersNoMatch({ locale, scenario }: MyOrdersNoMatchProps) {
+export default function MyOrdersNoMatch({ locale }: MyOrdersNoMatchProps) {
   const t = getTranslations(locale, "myOrders").noMatch;
 
   return (
@@ -19,7 +15,7 @@ export default function MyOrdersNoMatch({ locale, scenario }: MyOrdersNoMatchPro
         {t.title}
       </h2>
       <p className="text-dusk-ink">{t.body}</p>
-      <PillLink href={myOrdersHref(locale, { scenario })} scroll={false} variant="line" className="min-h-11">
+      <PillLink href={myOrdersHref(locale)} scroll={false} variant="line" className="min-h-11">
         {t.showAll}
       </PillLink>
     </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import AddressLines from "@/app/components/global/AddressLines";
 import LocalTime from "@/app/components/global/LocalTime";
 import { addressLines } from "@/app/helpers/dashboard/vendorOrderAddress";
 import { formatNumber } from "@/app/helpers/global/formatNumber";
@@ -46,12 +47,8 @@ export default function VendorOrderPackingSlip({
       </div>
       <div className="mt-6">
         <h2 className="text-[1rem] font-bold">{t.shipTo}</h2>
-        <address className="mt-2 flex flex-col gap-0.5 text-[1rem] not-italic">
-          {lines.map((line, index) => (
-            <bdi key={`${index}:${line}`} dir="auto" className={index === 0 ? "block text-start font-bold" : "block text-start"}>
-              {line}
-            </bdi>
-          ))}
+        <address className="mt-2 flex flex-col gap-0.5 text-[1rem] not-italic *:first:font-bold">
+          <AddressLines lines={lines} />
         </address>
       </div>
       <table className="mt-8 w-full border-collapse text-start">
@@ -68,7 +65,7 @@ export default function VendorOrderPackingSlip({
               <td className="tnum py-3 pe-3 align-top text-start font-semibold">{formatNumber(item.qty, locale)}</td>
               <td className="py-3 pe-3 align-top text-start">
                 <p className="font-semibold"><bdi>{item.product_name}</bdi></p>
-                <p className="text-sm text-dusk-ink"><bdi>{item.variant_title}</bdi></p>
+                {item.variant_title && <p className="text-sm text-dusk-ink"><bdi>{item.variant_title}</bdi></p>}
               </td>
               <td className="py-3 align-top text-start"><bdi dir="ltr" className="tnum">{item.sku}</bdi></td>
             </tr>

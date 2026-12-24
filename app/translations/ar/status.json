@@ -16,6 +16,7 @@
     "refund_failed": "فشل الاسترداد"
   },
   "deliveryLabel": "التوصيل",
+  "lateDelivery": "ينتظر منذ أكثر من يومين",
   "delivery": {
     "unfulfilled": "لم يبدأ",
     "processing": "قيد التجهيز",

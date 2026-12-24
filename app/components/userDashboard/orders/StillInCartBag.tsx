@@ -54,7 +54,8 @@ export default function StillInCartBag({ bag, locale }: StillInCartBagProps) {
           ))}
         </div>
         <div className="flex min-w-0 flex-col gap-1">
-          <StoreName store={store} role="bag" className="block truncate text-canvas-white" />
+          {/* As wide as the name, so a Latin one stays at the start of an Arabic row. */}
+          <StoreName store={store} role="bag" oneLine className="block max-w-full self-start text-canvas-white" />
           <p className="tnum text-[0.85rem] text-ink-haze">
             {formatPlural(t.items, unitsInBag(items), locale)}
             <span aria-hidden="true"> · </span>

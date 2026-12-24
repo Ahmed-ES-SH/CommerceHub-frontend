@@ -18,7 +18,7 @@ export default function OrderItems({ order, locale }: Props) {
       aria-labelledby="items-heading"
       className="flex flex-col rounded-2xl bg-canvas-white p-6 sm:p-8 print:rounded-none print:p-0"
     >
-      <div className="flex items-baseline justify-between gap-4">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
         <h3 id="items-heading" className="font-heading text-[1.5rem] leading-none font-extrabold text-night-ink">
           {t.items}
         </h3>
@@ -27,8 +27,9 @@ export default function OrderItems({ order, locale }: Props) {
 
       <ul className="mt-4 flex flex-col divide-y divide-kerb-line">
         {order.items.map((orderItem) => (
-          <li key={orderItem.id} className="flex min-w-0 items-center gap-4 py-4">
-            <div className="relative size-24 shrink-0 overflow-hidden rounded-xl bg-store-tint sm:size-28">
+          // On a narrow screen the line total, then the text, drop to a line of their own.
+          <li key={orderItem.id} className="flex flex-wrap items-center gap-x-4 gap-y-2 py-4">
+            <div className="relative size-20 shrink-0 overflow-hidden rounded-xl bg-store-tint sm:size-28">
               {orderItem.image ? (
                 <Image
                   src={orderItem.image.url}
@@ -43,12 +44,12 @@ export default function OrderItems({ order, locale }: Props) {
                 </span>
               )}
             </div>
-            <div className="min-w-0 flex-1">
-              <p className="font-semibold text-night-ink">
+            <div className="flex-1 basis-24">
+              <p className="font-semibold wrap-anywhere text-night-ink">
                 <bdi>{orderItem.product_name}</bdi>
               </p>
               {orderItem.variant_title && (
-                <p className="mt-1 text-sm text-dusk-ink">
+                <p className="mt-1 text-sm wrap-anywhere text-dusk-ink">
                   <bdi dir="auto">{orderItem.variant_title}</bdi>
                 </p>
               )}
@@ -59,7 +60,10 @@ export default function OrderItems({ order, locale }: Props) {
                 })}
               </p>
             </div>
-            <Money cents={orderItem.line_total_cents} locale={locale} className="tnum shrink-0 text-lg font-bold text-night-ink" />
+            {/* The wrapper pushes to the page's end side; <Money> is always left to right. */}
+            <span className="ms-auto">
+              <Money cents={orderItem.line_total_cents} locale={locale} className="tnum text-lg font-bold wrap-anywhere text-night-ink" />
+            </span>
           </li>
         ))}
       </ul>

@@ -1,22 +1,22 @@
-"use client";
-
 import type { ReactNode } from "react";
+import AdminDeliveryBadge from "@/app/components/adminDashboard/shared/AdminDeliveryBadge";
 import StatusBadge from "@/app/components/global/StatusBadge";
-import { adminDeliveryNeedsAction } from "@/app/helpers/dashboard/adminOrderAttention";
-import { useTranslation } from "@/app/hooks/global/useTranslations";
-import type { AdminOrderRow } from "@/app/lib/dashboard/adminTypes";
-import type { AdminOrderProgress } from "@/app/lib/dashboard/adminOrderTypes";
+import { getTranslations } from "@/app/helpers/global/getTranslations";
+import type { Locale } from "@/app/lib/global/locales";
+import type { OrderStanding } from "@/app/lib/global/orderTypes";
 
 /* The three statuses of an order, each with its own small label and never merged into one. */
 export default function AdminOrderBadges({
+  locale,
   order,
+  needsDelivery,
 }: {
-  order: Pick<
-    AdminOrderRow | AdminOrderProgress,
-    "status" | "payment_status" | "fulfillment_status" | "placed_at" | "paid_at"
-  >;
+  locale: Locale;
+  order: OrderStanding;
+  /** The store is late starting on it. */
+  needsDelivery: boolean;
 }) {
-  const labels = useTranslation("status");
+  const labels = getTranslations(locale, "status");
 
   return (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
@@ -27,11 +27,7 @@ export default function AdminOrderBadges({
         <StatusBadge kind="payment" status={order.payment_status} />
       </LabelledBadge>
       <LabelledBadge label={labels.deliveryLabel}>
-        <StatusBadge
-          kind="delivery"
-          status={order.fulfillment_status}
-          needsAction={adminDeliveryNeedsAction(order)}
-        />
+        <AdminDeliveryBadge locale={locale} status={order.fulfillment_status} late={needsDelivery} />
       </LabelledBadge>
     </div>
   );

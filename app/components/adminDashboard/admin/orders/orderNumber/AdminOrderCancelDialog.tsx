@@ -1,10 +1,9 @@
+import type { AdminOrderCancelFacts } from "@/app/components/adminDashboard/admin/orders/orderNumber/AdminOrderCancel";
 import ConfirmDialog from "@/app/components/global/ConfirmDialog";
 import Money from "@/app/components/global/Money";
-import { formatMessage } from "@/app/helpers/global/formatMessage";
-import { isolate } from "@/app/helpers/global/isolate";
+import OrderNumber from "@/app/components/global/OrderNumber";
 import { richMessage } from "@/app/helpers/global/richMessage";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
-import type { AdminOrderProgress } from "@/app/lib/dashboard/adminOrderTypes";
 import type { Locale } from "@/app/lib/global/locales";
 
 /*
@@ -16,15 +15,16 @@ export default function AdminOrderCancelDialog({
   order,
   open,
   busy,
-  failed,
+  error,
   onClose,
   onConfirm,
 }: {
   locale: Locale;
-  order: AdminOrderProgress;
+  order: AdminOrderCancelFacts;
   open: boolean;
   busy: boolean;
-  failed: boolean;
+  /** Why nothing was saved; null without a failed try. */
+  error: string | null;
   onClose: () => void;
   onConfirm: () => void;
 }) {
@@ -36,18 +36,18 @@ export default function AdminOrderCancelDialog({
       onOpenChange={(next) => {
         if (!next) onClose();
       }}
-      title={formatMessage(t.title, { number: isolate(order.number) })}
+      title={richMessage(t.title, { number: <OrderNumber number={order.number} /> })}
       description={
         <>
           {richMessage(t.text, {
-            customer: <bdi>{order.customer_name}</bdi>,
-            store: <bdi>{order.store_name}</bdi>,
-            total: <Money cents={order.total_cents} locale={locale} />,
-            share: <Money cents={order.vendor_share_cents} locale={locale} />,
+            customer: <bdi>{order.customerName}</bdi>,
+            store: <bdi>{order.storeName}</bdi>,
+            total: <Money cents={order.totalCents} locale={locale} />,
+            share: <Money cents={order.shareCents} locale={locale} />,
           })}
-          {order.coupon_code && (
+          {order.couponCode && (
             <span className="mt-2 block">
-              {richMessage(t.coupon, { code: <bdi dir="ltr">{order.coupon_code}</bdi> })}
+              {richMessage(t.coupon, { code: <bdi dir="ltr">{order.couponCode}</bdi> })}
             </span>
           )}
         </>
@@ -57,7 +57,7 @@ export default function AdminOrderCancelDialog({
       cancelLabel={t.keep}
       closeLabel={t.close}
       busy={busy}
-      error={failed ? t.failed : null}
+      error={error}
       variant="destructive"
       onConfirm={onConfirm}
     />

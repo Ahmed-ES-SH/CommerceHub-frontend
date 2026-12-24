@@ -49,11 +49,7 @@ export default function MyOrdersFilters({ locale, address, counts }: MyOrdersFil
           return (
             <Link
               key={filter}
-              href={myOrdersHref(locale, {
-                status: filter,
-                q: address.q,
-                scenario: address.scenario,
-              })}
+              href={myOrdersHref(locale, { status: filter, q: address.q })}
               scroll={false}
               aria-current={active ? "page" : undefined}
               className={cn(

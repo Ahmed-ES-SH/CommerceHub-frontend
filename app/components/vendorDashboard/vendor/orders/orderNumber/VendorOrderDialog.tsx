@@ -1,19 +1,11 @@
 import DialogShell from "@/app/components/global/DialogShell";
 import Money from "@/app/components/global/Money";
-import { VENDOR_CAN_CANCEL, type DeliveryStep } from "@/app/helpers/dashboard/vendorOrderView";
+import OrderNumber from "@/app/components/global/OrderNumber";
+import type { VendorOrderQuestion } from "@/app/helpers/dashboard/changeVendorOrder";
 import { richMessage } from "@/app/helpers/global/richMessage";
-import type { VendorOrderDialog as Question } from "@/app/hooks/dashboard/useVendorOrder";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import type { Locale } from "@/app/lib/global/locales";
 import type { VendorOrder } from "@/app/lib/global/orderTypes";
-
-type Text = ReturnType<typeof useTranslation<"vendorOrders.details.dialog">>;
-
-/** What the seller is told before a step. Starting to pack ends cancelling, when cancelling exists. */
-function stepText(step: DeliveryStep, t: Text): string {
-  if (step === "processing") return VENDOR_CAN_CANCEL ? t.processing.text : t.processing.textNoCancel;
-  return t[step].text;
-}
 
 /*
   The question before a change (build notes 7). Moving delivery forward and
@@ -27,16 +19,16 @@ export default function VendorOrderDialog({
   question,
   open,
   busy,
-  failed,
+  error,
   onClose,
   onConfirm,
 }: {
   locale: Locale;
   order: VendorOrder;
-  question: Question | null;
+  question: VendorOrderQuestion | null;
   open: boolean;
   busy: boolean;
-  failed: boolean;
+  error: "failed" | "tooMany" | null;
   onClose: () => void;
   onConfirm: () => void;
 }) {
@@ -45,7 +37,7 @@ export default function VendorOrderDialog({
   if (!question) return null;
 
   const copy = t[question];
-  const number = <bdi dir="ltr">{order.number}</bdi>;
+  const number = <OrderNumber number={order.number} />;
   const text =
     question === "cancel" ? (
       richMessage(t.cancel.text, {
@@ -54,7 +46,7 @@ export default function VendorOrderDialog({
         share: <Money cents={order.vendor_share_cents} locale={locale} />,
       })
     ) : (
-      stepText(question, t)
+      t[question].text
     );
 
   return (
@@ -71,7 +63,7 @@ export default function VendorOrderDialog({
       cancelLabel={question === "cancel" ? t.cancel.keep : t.notYet}
       closeLabel={t.close}
       busy={busy}
-      error={failed ? t.failed : null}
+      error={error ? t[error] : null}
       variant={question === "cancel" ? "destructive" : "default"}
       onConfirm={onConfirm}
     />

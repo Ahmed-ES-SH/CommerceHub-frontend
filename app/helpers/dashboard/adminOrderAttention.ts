@@ -1,4 +1,3 @@
-import { SAMPLE_NOW } from "@/app/lib/dashboard/vendorConstants";
 import type {
   FulfillmentStatus,
   OrderStatus,
@@ -16,12 +15,12 @@ type AttentionOrder = {
 };
 
 /** A paid order the store has not started two days after payment. */
-export function adminDeliveryNeedsAction(order: AttentionOrder): boolean {
+export function adminDeliveryNeedsAction(order: AttentionOrder, now: number): boolean {
   if (
     order.status !== "confirmed"
     || order.payment_status !== "paid"
     || order.fulfillment_status !== "unfulfilled"
   ) return false;
   const since = Date.parse(order.paid_at ?? order.placed_at);
-  return Number.isFinite(since) && Date.parse(SAMPLE_NOW) - since > DELIVERY_WAIT_MS;
+  return Number.isFinite(since) && now - since > DELIVERY_WAIT_MS;
 }

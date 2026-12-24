@@ -18,7 +18,7 @@ import OrderNotice from "@/app/components/userDashboard/orders/orderNumber/Order
 import OrderStatusMessage from "@/app/components/userDashboard/orders/orderNumber/OrderStatusMessage";
 import type { MyOrderViewText, OrderView } from "@/app/helpers/dashboard/myOrderView";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
-import useCancelMyOrder from "@/app/hooks/dashboard/useCancelMyOrder";
+import type { CancelState } from "@/app/hooks/dashboard/useCancelMyOrder";
 import { cn } from "@/app/lib/global/utils";
 import type { Locale } from "@/app/lib/global/locales";
 import type { ShopperOrder } from "@/app/lib/global/orderTypes";
@@ -27,7 +27,7 @@ type Props = {
   order: ShopperOrder;
   view: OrderView;
   locale: Locale;
-  cancelState: ReturnType<typeof useCancelMyOrder>;
+  cancelState: CancelState;
 };
 
 const STEP_ICONS = [CircleDot, Contrast, Truck, PackageCheck];
@@ -36,6 +36,8 @@ const STEPS = ["unfulfilled", "processing", "shipped", "delivered"] as const;
 /* An order with no track shows one icon; the four-step states never read this. */
 const NO_TRACK_ICONS: Record<MyOrderViewText, LucideIcon> = {
   waitingPayment: Clock,
+  paymentClosed: Hourglass,
+  confirmingPayment: Clock,
   endedUnpaid: Hourglass,
   lateRefunding: RotateCcw,
   lateRefunded: CircleCheck,
@@ -57,7 +59,7 @@ export default function DeliveryTrack({ order, view, locale, cancelState }: Prop
   const NoTrackIcon = NO_TRACK_ICONS[view.text];
   const stateText = <OrderStatusMessage order={order} viewKey={view.text} text={t} locale={locale} />;
 
-  // The dialog's opener can disappear with the refreshed order, so focus lands here.
+  // The dialog's opener can be gone with the new order, so focus lands here.
   useEffect(() => {
     if (cancelState.notice) noticeRef.current?.focus();
   }, [cancelState.notice]);
@@ -66,7 +68,7 @@ export default function DeliveryTrack({ order, view, locale, cancelState }: Prop
     <section aria-labelledby="delivery-heading" className="flex flex-col print:hidden">
       <div className="rounded-t-2xl bg-awning-mist p-4 sm:p-5">
         {cancelState.notice && (
-          <OrderNotice notice={cancelState.notice} storeName={order.store.name} noticeRef={noticeRef} />
+          <OrderNotice notice={cancelState.notice} noticeRef={noticeRef} />
         )}
 
         <h2 id="delivery-heading" className="sr-only">

@@ -3,13 +3,13 @@ import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { formatNumber } from "@/app/helpers/global/formatNumber";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
 import { myOrdersHref, type MyOrdersAddress } from "@/app/helpers/dashboard/myOrdersView";
-import type { MyOrdersList } from "@/app/helpers/dashboard/getMyOrders";
+import type { MyOrdersList } from "@/app/lib/dashboard/orderListTypes";
 import type { Locale } from "@/app/lib/global/locales";
 
 type MyOrdersPaginationProps = {
   locale: Locale;
   meta: MyOrdersList["meta"];
-  /** The filters and the review switch, kept in every page link. */
+  /** The filters, kept in every page link. */
   address: MyOrdersAddress;
 };
 

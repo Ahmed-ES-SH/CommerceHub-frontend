@@ -1,8 +1,8 @@
 import Link from "next/link";
+import LocalTime from "@/app/components/global/LocalTime";
 import Money from "@/app/components/global/Money";
 import VendorOrderBadges from "@/app/components/vendorDashboard/shared/VendorOrderBadges";
 import VendorOrderThumb from "@/app/components/vendorDashboard/shared/VendorOrderThumb";
-import { formatVendorDate } from "@/app/helpers/dashboard/formatVendorDates";
 import type { VendorOrderSummary } from "@/app/lib/dashboard/vendorTypes";
 import type { Locale } from "@/app/lib/global/locales";
 import { routes } from "@/app/lib/global/routes";
@@ -16,9 +16,12 @@ import { routes } from "@/app/lib/global/routes";
 export default function VendorOrderCards({
   locale,
   orders,
+  hrefFor = (orderNumber) => routes.vendor.order(locale, orderNumber),
 }: {
   locale: Locale;
   orders: VendorOrderSummary[];
+  /** Where a card leads, when it isn't the order's own page. */
+  hrefFor?: (orderNumber: string) => string;
 }) {
   return (
     <ul className="m-0 flex list-none flex-col gap-4 p-0 md:hidden">
@@ -28,7 +31,7 @@ export default function VendorOrderCards({
           className="flex flex-col gap-2 border-t border-kerb-line pt-4 first:border-t-0 last:pb-2"
         >
           <Link
-            href={routes.vendor.order(locale, order.number)}
+            href={hrefFor(order.number)}
             className="group flex min-h-11 items-center gap-3"
           >
             <VendorOrderThumb
@@ -44,7 +47,7 @@ export default function VendorOrderCards({
                 {order.number}
               </bdi>
               <span className="text-[0.88rem] text-dusk-ink">
-                {formatVendorDate(order.placed_at, locale)}
+                <LocalTime iso={order.placed_at} locale={locale} kind="day" />
               </span>
             </span>
             <Money

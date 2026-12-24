@@ -5,11 +5,11 @@ import Money from "@/app/components/global/Money";
 import VendorCouponLastUsedItem from "@/app/components/vendorDashboard/vendor/coupons/VendorCouponLastUsedItem";
 import VendorCouponTicket from "@/app/components/vendorDashboard/vendor/coupons/VendorCouponTicket";
 import { formatVendorDate } from "@/app/helpers/dashboard/formatVendorDates";
+import { vendorOrderSearchHref } from "@/app/helpers/dashboard/vendorOrderSearchHref";
 import { richMessage } from "@/app/helpers/global/richMessage";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import type { CouponLastUse } from "@/app/lib/dashboard/couponTypes";
 import type { Locale } from "@/app/lib/global/locales";
-import { routes } from "@/app/lib/global/routes";
 
 const SHOWN_ITEMS = 2;
 
@@ -51,7 +51,7 @@ export default function VendorCouponLastUsed({ locale, use }: { locale: Locale; 
           })}
         </p>
         <Link
-          href={routes.vendor.order(locale, use.order_number)}
+          href={vendorOrderSearchHref(locale, use.order_number)}
           className="tnum inline-flex min-h-11 items-center text-[0.92rem] font-bold text-awning-cobalt hover:underline"
         >
           <span>{richMessage(t.lastUsed.order, { number: <bdi dir="ltr">{use.order_number}</bdi> })}</span>

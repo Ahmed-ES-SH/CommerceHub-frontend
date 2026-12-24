@@ -31,6 +31,8 @@ For the developer, **not for Stitch**. This is the content for the states, mobil
 
 With a coupon, the receipt adds a line under Subtotal: "Discount (KILN10)" −$32.20. The fee is 5% of the subtotal after the discount.
 
+The receipt is headed "Customer paid" only when the payment arrived and matched the total. Otherwise (never paid, failed, or another amount was paid) it is headed "Order total".
+
 ## Dialogs and messages
 
 **Moving delivery forward** asks first, because it can't be undone:

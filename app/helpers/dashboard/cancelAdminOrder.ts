@@ -1,55 +1,42 @@
-import { adminCancelRow } from "@/app/helpers/dashboard/adminOrderView";
-import { SAMPLE_ADMIN_NAME } from "@/app/lib/dashboard/adminConstants";
-import type { AdminOrderProgress } from "@/app/lib/dashboard/adminOrderTypes";
-import type { ActionResult } from "@/app/lib/global/actionResult";
-import type { OrderHistoryEntry } from "@/app/lib/global/orderTypes";
+import type { OrderChangeCode } from "@/app/helpers/dashboard/orderChangeCode";
+import { sendAdminOrderCancel } from "@/app/helpers/dashboard/sendOrderChange";
+import type { AdminOrderOutcome } from "@/app/hooks/dashboard/useAdminOrderQuestion";
+import type { ChangeEnd } from "@/app/hooks/dashboard/useChangeThenRefresh";
+import type { Locale } from "@/app/lib/global/locales";
 
-export type CancelAdminOrderCode = "DEMO_READ_ONLY" | "CHANGED" | "FAILED";
+/** The keys of the dialog's texts that say how "Cancel and refund" ended. */
+export type CancelClosedText = "done" | "changed" | "noAnswer" | "gone";
+export type CancelProblemText = "failed" | "tooMany";
 
-function refusal(order: AdminOrderProgress, scenario: string): CancelAdminOrderCode | null {
-  if (scenario === "demo") return "DEMO_READ_ONLY";
-  if (scenario === "save-failed") return "FAILED";
-  if (scenario === "order-changed" || adminCancelRow(order) !== "offered") return "CHANGED";
-  return null;
+type CancelEnd = ChangeEnd<AdminOrderOutcome<CancelClosedText, CancelProblemText>>;
+
+function failureEnd(code: OrderChangeCode): CancelEnd {
+  const closed = (text: CancelClosedText): CancelEnd => ({ outcome: { kind: "closed", text }, refresh: true });
+  const error = (text: CancelProblemText): CancelEnd => ({ outcome: { kind: "error", text }, refresh: false });
+
+  switch (code) {
+    case "ORDER_NOT_CANCELLABLE":
+    case "ILLEGAL_TRANSITION":
+      return closed("changed");
+    case "NO_ANSWER":
+      return closed("noAnswer");
+    case "GONE":
+      return closed("gone");
+    case "DEMO_READ_ONLY":
+      return { outcome: { kind: "demo" }, refresh: false };
+    case "TOO_MANY":
+      return error("tooMany");
+    // Nothing was saved. The last two are refusals of the shopper's and the seller's cancelling.
+    case "FAILED":
+    case "SIGNED_OUT":
+    case "ORDER_ALREADY_PAID":
+    case "STORE_NOT_WRITABLE":
+      return error("failed");
+  }
 }
 
-/** The share is taken back at once, not when the refund arrives (DECISIONS.md). */
-function cancelledOrder(order: AdminOrderProgress): AdminOrderProgress {
-  const at = new Date().toISOString();
-  const cause = {
-    actor_type: "admin",
-    actor_name: SAMPLE_ADMIN_NAME,
-    reason: "ADMIN_CANCELLED",
-    at,
-  } as const;
-  const entries: OrderHistoryEntry[] = [
-    { axis: "order", from: "confirmed", to: "cancelled", ...cause },
-    { axis: "payment", from: "paid", to: "refund_pending", ...cause },
-  ];
-  return {
-    ...order,
-    status: "cancelled",
-    payment_status: "refund_pending",
-    reversed_share_cents: order.vendor_share_cents,
-    vendor_share_cents: 0,
-    platform_fee_cents: 0,
-    available_at: null,
-    restocked_at: at,
-    history: [...order.history, ...entries],
-  };
-}
-
-/*
-  SWAP POINT: POST /admin/orders/{number}/cancel. The API owns the rules, the
-  refund and the money, and answers CHANGED (409) when the order moved while
-  the admin looked at it.
-*/
-export async function cancelAdminOrder(
-  order: AdminOrderProgress,
-  scenario: string,
-): Promise<ActionResult<AdminOrderProgress, CancelAdminOrderCode>> {
-  await new Promise((resolve) => setTimeout(resolve, 600));
-  const code = refusal(order, scenario);
-  if (code) return { ok: false, code };
-  return { ok: true, data: cancelledOrder(order) };
+/** Cancels a paid order that isn't started, for the admin. It does not throw. */
+export async function cancelAdminOrder(orderNumber: string, locale: Locale): Promise<CancelEnd> {
+  const answer = await sendAdminOrderCancel(orderNumber, locale);
+  return answer.ok ? { outcome: { kind: "closed", text: "done" }, refresh: true } : failureEnd(answer.code);
 }

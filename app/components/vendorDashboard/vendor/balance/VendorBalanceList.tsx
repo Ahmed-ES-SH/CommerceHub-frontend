@@ -5,10 +5,10 @@ import VendorBalanceEntryKind from "@/app/components/vendorDashboard/vendor/bala
 import VendorBalanceSentence from "@/app/components/vendorDashboard/vendor/balance/VendorBalanceSentence";
 import VendorBalanceStatus from "@/app/components/vendorDashboard/vendor/balance/VendorBalanceStatus";
 import { formatVendorDate } from "@/app/helpers/dashboard/formatVendorDates";
+import { vendorOrderSearchHref } from "@/app/helpers/dashboard/vendorOrderSearchHref";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
 import type { VendorLedgerEntry } from "@/app/lib/dashboard/vendorTypes";
 import type { Locale } from "@/app/lib/global/locales";
-import { routes } from "@/app/lib/global/routes";
 
 /*
   The history as a list, for phones and tablets (build notes 9): the icon,
@@ -63,7 +63,7 @@ export default function VendorBalanceList({
                 <div className="flex flex-col gap-1 pb-3 text-sm text-dusk-ink">
                   {entry.order_number && (
                     <Link
-                      href={routes.vendor.order(locale, entry.order_number)}
+                      href={vendorOrderSearchHref(locale, entry.order_number)}
                       className="tnum inline-flex items-center font-semibold text-awning-cobalt hover:underline pointer-coarse:min-h-11"
                     >
                       <bdi>{entry.order_number}</bdi>

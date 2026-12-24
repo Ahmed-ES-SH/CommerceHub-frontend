@@ -1,15 +1,18 @@
 import { CircleAlert } from "lucide-react";
+import Link from "next/link";
 import AdminStorePanel from "@/app/components/adminDashboard/admin/stores/storeId/AdminStorePanel";
 import Money from "@/app/components/global/Money";
+import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { formatNumber } from "@/app/helpers/global/formatNumber";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import type { AdminStoreDetails } from "@/app/lib/dashboard/adminTypes";
 import type { Locale } from "@/app/lib/global/locales";
+import { routes } from "@/app/lib/global/routes";
 
 /*
-  The store's balance and three counts. They link nowhere while the Orders,
-  Payouts and Users pages show sample data (plan 06, D5). A store that was
-  never approved also says why it has no sales.
+  The store's balance and three counts. Only the orders count links to a list:
+  the Payouts and Users pages still show sample data. A store that was never
+  approved also says why it has no sales.
 */
 export default function AdminStoreBalancePanel({
   locale,
@@ -37,7 +40,13 @@ export default function AdminStoreBalancePanel({
       )}
       <dl className="grid auto-rows-fr divide-y divide-kerb-line border-t border-kerb-line">
         <CountRow label={t.products} count={store.product_count} locale={locale} />
-        <CountRow label={t.orders} count={store.order_count} locale={locale} />
+        <CountRow
+          label={t.orders}
+          count={store.order_count}
+          locale={locale}
+          href={store.ever_approved ? routes.admin.orders(locale, { store: store.slug }) : undefined}
+          linkLabel={formatMessage(t.ordersLink, { store: store.name })}
+        />
         <CountRow
           label={t.subscribers}
           hint={t.subscribersHint}
@@ -78,11 +87,15 @@ function CountRow({
   hint,
   count,
   locale,
+  href,
+  linkLabel,
 }: {
   label: string;
   hint?: string;
   count: number;
   locale: Locale;
+  href?: string;
+  linkLabel?: string;
 }) {
   return (
     <div className="flex items-center justify-between gap-4 py-3">
@@ -91,7 +104,17 @@ function CountRow({
         {hint && <span className="block text-[0.8rem] text-dusk-ink">{hint}</span>}
       </dt>
       <dd className="tnum font-heading text-[1.4rem] leading-none font-extrabold text-night-ink">
-        {formatNumber(count, locale)}
+        {href ? (
+          <Link
+            href={href}
+            aria-label={linkLabel}
+            className="relative inline-block text-awning-cobalt hover:underline after:absolute after:inset-x-0 after:top-1/2 after:h-11 after:-translate-y-1/2 after:content-['']"
+          >
+            {formatNumber(count, locale)}
+          </Link>
+        ) : (
+          formatNumber(count, locale)
+        )}
       </dd>
     </div>
   );

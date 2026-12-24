@@ -33,10 +33,11 @@ export default function OrderAddressPanel({ order, locale }: Props) {
           </h2>
         </div>
         <address className="flex flex-col items-start gap-0.5 text-[1.05rem] leading-6 font-semibold not-italic text-night-ink">
-          <span dir="auto">
+          {/* The spans keep the page's direction, so each line starts at its side; <bdi> keeps each part's order. */}
+          <span>
             <bdi>{address.recipient_name}</bdi>
           </span>
-          <span dir="auto">
+          <span>
             {placeParts.map((part, index) => (
               <Fragment key={`${index}-${part}`}>
                 {index > 0 && joiner}
@@ -45,7 +46,7 @@ export default function OrderAddressPanel({ order, locale }: Props) {
             ))}
           </span>
           {address.phone && (
-            <span dir="auto">
+            <span>
               <bdi dir="ltr">{address.phone}</bdi>
             </span>
           )}

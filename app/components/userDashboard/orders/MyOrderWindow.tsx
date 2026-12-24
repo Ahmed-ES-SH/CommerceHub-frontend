@@ -6,7 +6,7 @@ import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
 import { isolate } from "@/app/helpers/global/isolate";
 import { storeThemeStyle } from "@/app/helpers/global/storeThemeStyle";
-import type { MyOrder } from "@/app/helpers/dashboard/getMyOrders";
+import type { MyOrder } from "@/app/lib/dashboard/orderListTypes";
 import type { Locale } from "@/app/lib/global/locales";
 import { routes } from "@/app/lib/global/routes";
 
@@ -32,8 +32,8 @@ export default function MyOrderWindow({ order, locale }: MyOrderWindowProps) {
       />
 
       <div className="pointer-events-none flex h-11 shrink-0 items-center justify-between gap-4 rounded-t-2xl bg-store px-5 text-store-on">
-        <h2 className="min-w-0 truncate">
-          <StoreName store={order.store} role="fascia" className="block" />
+        <h2 className="min-w-0">
+          <StoreName store={order.store} role="fascia" oneLine className="block" />
         </h2>
         <OrderCount items={order.items} className="shrink-0 text-[0.85rem] font-semibold" />
       </div>

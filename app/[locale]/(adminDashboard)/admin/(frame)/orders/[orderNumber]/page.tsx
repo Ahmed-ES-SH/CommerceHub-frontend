@@ -2,18 +2,14 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import AdminOrderLoading from "@/app/components/adminDashboard/admin/orders/orderNumber/AdminOrderLoading";
-import AdminOrderScreen, {
-  type AdminOrderSearchParams,
-} from "@/app/components/adminDashboard/admin/orders/orderNumber/AdminOrderScreen";
+import AdminOrderScreen from "@/app/components/adminDashboard/admin/orders/orderNumber/AdminOrderScreen";
 import AdminOrderTitle from "@/app/components/adminDashboard/admin/orders/orderNumber/AdminOrderTitle";
-import AdminSampleNote from "@/app/components/adminDashboard/shared/AdminSampleNote";
 import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
 import { hasLocale } from "@/app/lib/global/locales";
 
 type AdminOrderPageProps = {
   params: Promise<{ locale: string; orderNumber: string }>;
-  searchParams: AdminOrderSearchParams;
 };
 
 export async function generateMetadata({ params }: AdminOrderPageProps): Promise<Metadata> {
@@ -33,27 +29,24 @@ export async function generateMetadata({ params }: AdminOrderPageProps): Promise
   needs params read inside Suspense. From then on the title stands while the
   order loads.
 */
-export default function AdminOrderPage({ params, searchParams }: AdminOrderPageProps) {
+export default function AdminOrderPage({ params }: AdminOrderPageProps) {
   return (
-    <>
-      <AdminSampleNote />
-      <Suspense fallback={<AdminOrderLoading />}>
-        {params.then(({ locale, orderNumber }) => {
-          if (!hasLocale(locale)) notFound();
-          return (
-            <Suspense
-              fallback={
-                <>
-                  <AdminOrderTitle locale={locale} orderNumber={orderNumber} />
-                  <AdminOrderLoading locale={locale} />
-                </>
-              }
-            >
-              <AdminOrderScreen locale={locale} orderNumber={orderNumber} searchParams={searchParams} />
-            </Suspense>
-          );
-        })}
-      </Suspense>
-    </>
+    <Suspense fallback={<AdminOrderLoading />}>
+      {params.then(({ locale, orderNumber }) => {
+        if (!hasLocale(locale)) notFound();
+        return (
+          <Suspense
+            fallback={
+              <>
+                <AdminOrderTitle locale={locale} orderNumber={orderNumber} />
+                <AdminOrderLoading locale={locale} />
+              </>
+            }
+          >
+            <AdminOrderScreen locale={locale} orderNumber={orderNumber} />
+          </Suspense>
+        );
+      })}
+    </Suspense>
   );
 }

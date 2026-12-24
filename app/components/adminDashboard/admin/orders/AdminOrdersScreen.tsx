@@ -4,9 +4,8 @@ import AdminOrdersHeading from "@/app/components/adminDashboard/admin/orders/Adm
 import AdminOrdersPanel from "@/app/components/adminDashboard/admin/orders/AdminOrdersPanel";
 import AdminOrdersRefundFailed from "@/app/components/adminDashboard/admin/orders/AdminOrdersRefundFailed";
 import { adminOrdersAddress } from "@/app/helpers/dashboard/adminOrdersView";
-import { getAdminOrders, type AdminOrdersAnswer } from "@/app/helpers/dashboard/getAdminOrders";
+import { loadAdminOrders } from "@/app/helpers/dashboard/loadAdminOrders";
 import { requirePlatformAdmin } from "@/app/helpers/global/currentUser";
-import { getMockScenario } from "@/app/helpers/global/getMockScenario";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
 import type { AdminAddress } from "@/app/lib/dashboard/adminTypes";
 import type { Locale } from "@/app/lib/global/locales";
@@ -22,19 +21,10 @@ export default async function AdminOrdersScreen({
   searchParams: AdminOrdersSearchParams;
 }) {
   await requirePlatformAdmin(locale);
-  const address = await searchParams;
-  const scenario = getMockScenario(address);
-  const requested = adminOrdersAddress(address);
-  let orders: AdminOrdersAnswer;
-  try {
-    orders = await getAdminOrders({
-      ...address,
-      q: requested.q || undefined,
-      sort: requested.sort ?? undefined,
-      page: String(requested.page),
-    });
-  } catch (error) {
-    console.error(error);
+  const requested = adminOrdersAddress(await searchParams);
+  const load = await loadAdminOrders(requested);
+
+  if (!load.ok) {
     return (
       <>
         <AdminOrdersHeading locale={locale} />
@@ -43,7 +33,8 @@ export default async function AdminOrdersScreen({
     );
   }
 
-  if (orders.all_count === 0) {
+  const { list } = load;
+  if (list.all_count === 0) {
     const t = getTranslations(locale, "adminOrders").none;
     return (
       <>
@@ -53,28 +44,23 @@ export default async function AdminOrdersScreen({
     );
   }
 
-  const knownStore = orders.filter_stores.some((store) => store.slug === requested.filters.store);
-  const filters = knownStore ? requested.filters : { ...requested.filters, store: null };
-  const refund = orders.oldest_failed_refund;
+  const refund = list.oldest_failed_refund;
+  // Read after the request's data, so it is the time of this visit.
+  const now = new Date().getTime();
 
   return (
     <>
       <AdminOrdersHeading locale={locale} />
       {refund && (
-        <AdminOrdersRefundFailed
-          locale={locale}
-          refund={refund}
-          openCount={orders.open_refund_failed_count}
-          scenario={scenario}
-        />
+        <AdminOrdersRefundFailed locale={locale} refund={refund} openCount={list.open_refund_failed_count} />
       )}
       <AdminOrdersPanel
         locale={locale}
-        orders={orders}
-        filters={filters}
+        orders={list}
+        filters={requested.filters}
         q={requested.q}
         sort={requested.sort}
-        scenario={scenario}
+        now={now}
       />
     </>
   );

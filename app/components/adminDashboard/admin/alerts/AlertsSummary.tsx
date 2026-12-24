@@ -6,18 +6,17 @@ import type { Locale } from "@/app/lib/global/locales";
 
 type Props = {
   locale: Locale;
-  scenario: string;
   openCount: number;
   mostUrgent: AdminAlert | null;
   onResolve: (alert: AdminAlert) => void;
 };
 
 /* Above the open list: "Most urgent", or one calm panel when nothing is open. */
-export default function AlertsSummary({ locale, scenario, openCount, mostUrgent, onResolve }: Props) {
+export default function AlertsSummary({ locale, openCount, mostUrgent, onResolve }: Props) {
   const t = useTranslation("adminFrame.alertsPage");
   if (openCount > 0) {
     return mostUrgent ? (
-      <AlertsUrgentPanel alert={mostUrgent} locale={locale} scenario={scenario} onResolve={onResolve} />
+      <AlertsUrgentPanel alert={mostUrgent} locale={locale} onResolve={onResolve} />
     ) : null;
   }
 

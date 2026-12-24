@@ -5,9 +5,8 @@ import { marketplaceRecentOrders } from "@/app/lib/global/mockData/orders/market
 import { marketplaceArchiveOrders } from "@/app/lib/global/mockData/orders/marketplaceArchive";
 
 /*
-  Single source of sample orders, newest first. Only helpers in app/helpers/
-  import this file; components receive ShopperOrder, VendorOrder or AdminOrder
-  from those helpers.
+  Single source of sample orders, newest first. Only data helpers and sample
+  data import this file; components get what a helper makes of them.
 */
 export type { MockOrderRecord } from "@/app/lib/global/mockData/orders/define";
 

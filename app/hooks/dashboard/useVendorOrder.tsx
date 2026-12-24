@@ -1,73 +1,48 @@
 "use client";
 
-import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useLayoutEffect, useState } from "react";
 import {
-  cancelVendorOrder,
-  changeVendorDelivery,
+  changeVendorOrder,
+  type VendorOrderNotice,
+  type VendorOrderOutcome,
+  type VendorOrderQuestion,
 } from "@/app/helpers/dashboard/changeVendorOrder";
-import { orderMoved } from "@/app/helpers/dashboard/orderMoved";
-import type { DeliveryStep } from "@/app/helpers/dashboard/vendorOrderView";
-import { useMockScenario } from "@/app/hooks/global/useMockScenario";
-import { useToast } from "@/app/hooks/global/useToast";
-import { useTranslation } from "@/app/hooks/global/useTranslations";
-import type { VendorOrder } from "@/app/lib/global/orderTypes";
-
-/** What the seller is asked to confirm: a delivery step or the cancellation. */
-export type VendorOrderDialog = DeliveryStep | "cancel";
+import { useChangeThenRefresh } from "@/app/hooks/dashboard/useChangeThenRefresh";
+import type { Locale } from "@/app/lib/global/locales";
 
 /*
-  The order of the details page and the two things the seller can do to it
-  (build notes 7). An answer replaces the order on the page until the server
-  says something else about its statuses. "Changed by someone else" closes
-  the question, says so and reads the order again; any other failure keeps the
-  question open with "Try again" and nothing is lost. The question stays
-  after it closes, so the dialog keeps its words while it fades out and
-  focus goes back to the button that opened it.
+  The question about one order (a delivery step or the cancellation) and what
+  the page says once it is answered. The question stays after its dialog
+  closes, so the dialog keeps its words while it goes.
 */
-export default function useVendorOrder(initialOrder: VendorOrder) {
-  const t = useTranslation("vendorOrders.details.dialog");
-  const router = useRouter();
-  const scenario = useMockScenario();
-  const toast = useToast();
-  const [saved, setSaved] = useState<{ source: VendorOrder; order: VendorOrder } | null>(null);
-  const [question, setQuestion] = useState<VendorOrderDialog | null>(null);
-  const [open, setOpen] = useState(false);
-  const [busy, setBusy] = useState(false);
-  const [failed, setFailed] = useState(false);
+export default function useVendorOrder(orderNumber: string, locale: Locale) {
+  const { run, busy, outcome, clear } = useChangeThenRefresh<VendorOrderOutcome>();
+  const [question, setQuestion] = useState<VendorOrderQuestion | null>(null);
+  const [asked, setAsked] = useState(false);
+  // The same object as long as the outcome is, so an effect may watch it.
+  const notice: VendorOrderNotice | null =
+    outcome?.kind === "done" || outcome?.kind === "refusal" ? outcome : null;
 
-  // A refresh hands over a new object for the same order, so the answer stays
-  // until the server's statuses differ from the ones the answer was built on.
-  const order = saved && !orderMoved(saved.source, initialOrder) ? saved.order : initialOrder;
+  // Next.js keeps a page that was left, and an open dialog must not come back with it.
+  useLayoutEffect(() => () => setAsked(false), []);
 
-  function ask(next: VendorOrderDialog) {
-    setFailed(false);
+  function ask(next: VendorOrderQuestion) {
+    // A new question replaces the answer to the last one.
+    clear();
     setQuestion(next);
-    setOpen(true);
+    setAsked(true);
   }
 
-  async function confirm() {
-    if (!question) return;
-    setBusy(true);
-    setFailed(false);
-    const answer = await (
-      question === "cancel"
-        ? cancelVendorOrder(order, scenario)
-        : changeVendorDelivery(order, question, scenario)
-    ).finally(() => setBusy(false));
-
-    if (answer.ok) {
-      setSaved({ source: initialOrder, order: answer.data });
-      setOpen(false);
-    } else if (answer.code === "CHANGED") {
-      setSaved(null);
-      setOpen(false);
-      toast.showToast(t.changed, null);
-      router.refresh();
-    } else {
-      setFailed(true);
-    }
-  }
-
-  return { order, question, open, ask, close: () => setOpen(false), busy, failed, confirm };
+  return {
+    question,
+    open: asked && notice === null,
+    ask,
+    close: () => setAsked(false),
+    confirm: () => {
+      if (question) void run(() => changeVendorOrder(question, orderNumber, locale));
+    },
+    busy,
+    error: outcome?.kind === "dialogError" ? outcome.text : null,
+    notice,
+  };
 }

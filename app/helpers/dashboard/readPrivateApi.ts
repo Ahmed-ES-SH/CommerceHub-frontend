@@ -6,11 +6,12 @@ import { callLaravel, type LaravelAnswer } from "@/app/lib/global/laravelApi";
 import { SESSION_COOKIE } from "@/app/lib/global/sessionCookie";
 
 /*
-  Reads of the admin and the seller API as the signed-in person, never cached.
+  Reads of the signed-in person's own data (the admin's, the seller's, the
+  shopper's orders), never cached.
   They read the request, so they belong inside <Suspense>.
 */
 
-type PrivatePath = `/api/admin/${string}` | `/api/vendor/${string}`;
+type PrivatePath = `/api/admin/${string}` | `/api/vendor/${string}` | `/api/orders${string}`;
 
 export async function readPrivateApi<T>(
   path: PrivatePath,

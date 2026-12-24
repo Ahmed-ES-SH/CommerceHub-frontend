@@ -1,75 +1,64 @@
-import type { ActionResult } from "@/app/lib/global/actionResult";
-import type { OrderHistoryReason, ShopperOrder } from "@/app/lib/global/orderTypes";
+import type { OrderChangeCode } from "@/app/helpers/dashboard/orderChangeCode";
+import { sendMyOrderAbandon, sendMyOrderCancel } from "@/app/helpers/dashboard/sendOrderChange";
+import type { ChangeEnd } from "@/app/hooks/dashboard/useChangeThenRefresh";
+import type { Locale } from "@/app/lib/global/locales";
+import { reloadCart } from "@/app/lib/global/shopperCart/shopperCartStore";
 
-export type CancelMyOrderCode = "ORDER_NOT_CANCELLABLE" | "ORDER_ALREADY_PAID" | "FAILED";
+/** "refund": cancel a paid order. "unpaid": give up one that isn't paid. */
+export type CancelQuestion = "refund" | "unpaid";
 
-export const ENABLE_CANCEL_AND_REFUND = true;
+/** Shown in the page, after the dialog has closed. */
+export type CancelNotice =
+  | { kind: "success"; text: "cancelledRefund" | "cancelledUnpaid" }
+  | { kind: "refusal"; text: "notCancellable" | "alreadyPaid" | "noAnswer" | "gone" };
 
-/* SWAP POINT: POST /shopper/orders/{number}/cancel; the API owns eligibility and refund state. */
-export async function cancelMyOrder(
-  order: ShopperOrder,
-  scenario: string,
-): Promise<ActionResult<ShopperOrder, CancelMyOrderCode>> {
-  try {
-    return await requestCancellation(order, scenario);
-  } catch {
-    return { ok: false, code: "FAILED" };
+export type CancelOutcome =
+  | CancelNotice
+  /** Nothing was saved: the dialog stays open and says so. */
+  | { kind: "dialogError"; text: "failed" | "tooMany" }
+  /** The session is over. SessionWatch loads the page again, which asks to sign in. */
+  | { kind: "signedOut" };
+
+function failureEnd(code: OrderChangeCode): ChangeEnd<CancelOutcome> {
+  const refusal = (text: Extract<CancelNotice, { kind: "refusal" }>["text"]) =>
+    ({ outcome: { kind: "refusal", text }, refresh: true }) as const;
+  const dialogError = (text: "failed" | "tooMany") =>
+    ({ outcome: { kind: "dialogError", text }, refresh: false }) as const;
+
+  switch (code) {
+    case "ORDER_NOT_CANCELLABLE":
+    case "ILLEGAL_TRANSITION":
+      return refusal("notCancellable");
+    case "ORDER_ALREADY_PAID":
+      return refusal("alreadyPaid");
+    case "NO_ANSWER":
+      return refusal("noAnswer");
+    case "GONE":
+      return refusal("gone");
+    case "TOO_MANY":
+      return dialogError("tooMany");
+    case "SIGNED_OUT":
+      return { outcome: { kind: "signedOut" }, refresh: false };
+    // The last two are the seller's and the demo admin's refusals.
+    case "FAILED":
+    case "STORE_NOT_WRITABLE":
+    case "DEMO_READ_ONLY":
+      return dialogError("failed");
   }
 }
 
-async function requestCancellation(
-  order: ShopperOrder,
-  scenario: string,
-): Promise<ActionResult<ShopperOrder, CancelMyOrderCode>> {
-  await new Promise((resolve) => setTimeout(resolve, 600));
-  const mockedFailure = mockFailureCode(scenario);
-  if (mockedFailure) return { ok: false, code: mockedFailure };
-  const code = cancellationError(order);
-  if (code) return { ok: false, code };
-  return { ok: true, data: cancelledOrder(order, new Date().toISOString()) };
-}
+/** Sends the shopper's answer to "cancel this order?". It does not throw. */
+export async function cancelMyOrder(
+  question: CancelQuestion,
+  orderNumber: string,
+  locale: Locale,
+): Promise<ChangeEnd<CancelOutcome>> {
+  const send = question === "refund" ? sendMyOrderCancel : sendMyOrderAbandon;
+  const answer = await send(orderNumber, locale);
+  if (!answer.ok) return failureEnd(answer.code);
 
-function mockFailureCode(scenario: string): CancelMyOrderCode | null {
-  const failureScenarios: Record<string, CancelMyOrderCode> = {
-    "cancel-failed": "FAILED",
-    "cancel-too-late": "ORDER_NOT_CANCELLABLE",
-    "cancel-already-paid": "ORDER_ALREADY_PAID",
-  };
-  return Object.hasOwn(failureScenarios, scenario) ? failureScenarios[scenario] : null;
-}
-
-function cancellationError(order: ShopperOrder): CancelMyOrderCode | null {
-  if (order.status === "pending_payment" && order.payment_status === "unpaid") return null;
-  if (order.status === "pending_payment" && order.payment_status === "paid") return "ORDER_ALREADY_PAID";
-  return order.status === "confirmed" && order.payment_status === "paid" && order.fulfillment_status === "unfulfilled"
-    ? null
-    : "ORDER_NOT_CANCELLABLE";
-}
-
-function cancelledOrder(order: ShopperOrder, at: string): ShopperOrder {
-  const unpaid = order.status === "pending_payment";
-  const status = unpaid ? "expired" : "cancelled";
-  const paymentStatus = unpaid ? "unpaid" : "refund_pending";
-  const reason: OrderHistoryReason = unpaid ? "CUSTOMER_ABANDONED" : "CUSTOMER_CANCELLED";
-  return {
-    ...order,
-    status,
-    payment_status: paymentStatus,
-    fulfillment_status: "unfulfilled",
-    refunded_at: null,
-    history: [
-      ...order.history,
-      { axis: "order", from: order.status, to: status, actor_type: "customer", reason, at },
-      ...(!unpaid
-        ? [{
-            axis: "payment" as const,
-            from: "paid" as const,
-            to: "refund_pending" as const,
-            actor_type: "customer" as const,
-            reason,
-            at,
-          }]
-        : []),
-    ],
-  };
+  // The order's stock is free again, so the cart's figures are old.
+  reloadCart();
+  const text = question === "refund" ? "cancelledRefund" : "cancelledUnpaid";
+  return { outcome: { kind: "success", text }, refresh: true };
 }

@@ -3,7 +3,7 @@ import LocalTime from "@/app/components/global/LocalTime";
 import Money from "@/app/components/global/Money";
 import PillButton from "@/app/components/global/PillButton";
 import PillLink from "@/app/components/global/PillLink";
-import { alertOrderHref } from "@/app/helpers/dashboard/adminAlertHref";
+import { sampleOrderHref } from "@/app/helpers/dashboard/sampleOrderHref";
 import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { richMessage } from "@/app/helpers/global/richMessage";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
@@ -13,12 +13,11 @@ import type { Locale } from "@/app/lib/global/locales";
 type Props = {
   alert: AdminAlert;
   locale: Locale;
-  scenario: string;
   onResolve: (alert: AdminAlert) => void;
 };
 
 /* The oldest open refund that failed: who is owed what, and the two things to do about it. */
-export default function AlertsUrgentPanel({ alert, locale, scenario, onResolve }: Props) {
+export default function AlertsUrgentPanel({ alert, locale, onResolve }: Props) {
   const t = useTranslation("adminFrame.alertsPage");
   const since = <LocalTime iso={alert.created_at} locale={locale} kind="dateTime" />;
   const order = alert.order_number;
@@ -64,7 +63,7 @@ export default function AlertsUrgentPanel({ alert, locale, scenario, onResolve }
       </div>
       <div className="flex flex-wrap items-center gap-3 sm:col-span-2 lg:col-span-1 lg:justify-end">
         {order && (
-          <PillLink variant="accent" className="focus-on-dark min-h-11" href={alertOrderHref(locale, order, scenario)}>
+          <PillLink variant="accent" className="focus-on-dark min-h-11" href={sampleOrderHref(locale, order)}>
             {t.openOrder}
             <span className="sr-only"> {order}</span>
           </PillLink>

@@ -12,7 +12,6 @@ export const ADMIN_MOCK_SCENARIO_NAMES = [
   "loading",
   "resolve-failed",
   "save-failed",
-  "order-changed",
   "balance-changed",
   "no-failed-refund",
   "no-sales",

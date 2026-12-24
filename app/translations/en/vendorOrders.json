@@ -116,6 +116,7 @@
     },
     "receipt": {
       "title": "Customer paid",
+        "orderTotal": "Order total",
       "subtotal": "Subtotal",
       "discount": "Discount ({code})",
       "shipping": "Shipping",
@@ -151,6 +152,7 @@
         "orderEnded": "Order ended",
         "refundStarted": "Refund started",
         "refundFailed": "Refund failed",
+        "refundReturned": "The customer's bank sent the refund back",
         "statusChanged": "Order updated"
       },
       "actors": {
@@ -184,7 +186,6 @@
       "processing": {
         "title": "Start processing {number}?",
         "text": "After this, the order can't be cancelled.",
-        "textNoCancel": "You can't change it back.",
         "confirm": "Start processing"
       },
       "shipped": {
@@ -204,7 +205,17 @@
         "keep": "Keep order"
       },
       "failed": "We couldn't save that. Try again.",
-      "changed": "This order changed while you were looking at it. Check it and try again."
+      "changed": "This order changed while you were looking at it. Check it and try again.",
+      "noAnswer": "We couldn't confirm the change. Check the order before you try again.",
+      "suspended": "Your store is suspended, so you can't cancel orders.",
+      "gone": "We couldn't find this order any more.",
+      "tooMany": "Too many tries. Nothing was saved. Wait a minute, then try again.",
+      "done": {
+        "processing": "Processing started.",
+        "shipped": "Marked as shipped.",
+        "delivered": "Marked as delivered.",
+        "cancel": "Order cancelled. The customer's refund has started."
+      }
     }
   }
 }

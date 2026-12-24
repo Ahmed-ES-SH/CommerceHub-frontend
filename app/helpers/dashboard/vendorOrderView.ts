@@ -13,13 +13,6 @@ import type {
   checked by reading it here and nowhere else.
 */
 
-/**
-  The one switch of "Cancel and refund" (priority P1, build notes 7). With
-  false the row, its dialog and the sentences that mention cancelling are gone
-  from the page.
-*/
-export const VENDOR_CAN_CANCEL = true;
-
 /** The step a delivery button moves the order to. */
 export type DeliveryStep = Exclude<FulfillmentStatus, "unfulfilled">;
 
@@ -127,14 +120,6 @@ const SAFEST_VIEW: VendorOrderView = {
   earn: "nothingYet",
 };
 
-/** The notes' sentences about cancelling go with the cancel row. */
-function withoutCancel(view: VendorOrderView): VendorOrderView {
-  if (view.note === "forwardOnlyCancel" || view.note === "processingStarted") {
-    return { ...view, note: "forwardOnly", cancel: "hidden" };
-  }
-  return { ...view, cancel: "hidden" };
-}
-
 /**
   The panels of an order. A suspended store keeps its delivery steps but
   cannot cancel (DECISIONS.md: the customer or the team still can).
@@ -146,8 +131,9 @@ export function getVendorOrderView(order: VendorOrder, storeStatus: StoreStatus)
       candidate.payment.includes(order.payment_status) &&
       (!candidate.delivery || candidate.delivery === order.fulfillment_status),
   );
-  const view: VendorOrderView = row?.view ?? SAFEST_VIEW;
-  if (!VENDOR_CAN_CANCEL) return withoutCancel(view);
+  let view: VendorOrderView = row?.view ?? SAFEST_VIEW;
+  // A cancelled order whose payment was refused was never credited, so nothing is taken back.
+  if (view.earn === "takenBack" && order.reversed_share_cents === null) view = { ...view, earn: "nothingAdded" };
   if (view.cancel === "offered" && storeStatus === "suspended") return { ...view, cancel: "suspended" };
   return view;
 }
@@ -155,5 +141,5 @@ export function getVendorOrderView(order: VendorOrder, storeStatus: StoreStatus)
 /** "On hold until a day" or "available since a day": null when the share is not earned. */
 export function shareAvailability(order: VendorOrder, now: string): "onHold" | "available" | null {
   if (!order.available_at) return null;
-  return order.available_at > now ? "onHold" : "available";
+  return Date.parse(order.available_at) > Date.parse(now) ? "onHold" : "available";
 }

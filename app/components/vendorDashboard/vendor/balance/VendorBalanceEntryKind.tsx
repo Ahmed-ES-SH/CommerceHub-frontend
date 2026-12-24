@@ -2,9 +2,9 @@ import { Landmark, ShoppingBag, Undo2, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import VendorBalanceReference from "@/app/components/vendorDashboard/vendor/balance/VendorBalanceReference";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
+import { vendorOrderSearchHref } from "@/app/helpers/dashboard/vendorOrderSearchHref";
 import type { VendorLedgerEntry, VendorLedgerType } from "@/app/lib/dashboard/vendorTypes";
 import type { Locale } from "@/app/lib/global/locales";
-import { routes } from "@/app/lib/global/routes";
 
 const KIND_ICONS: Record<VendorLedgerType, LucideIcon> = {
   sale: ShoppingBag,
@@ -14,7 +14,7 @@ const KIND_ICONS: Record<VendorLedgerType, LucideIcon> = {
 
 /*
   Which entry a row is (build notes 9): a small inline icon, the kind in
-  words and what it belongs to. A sale or a refund opens its order; a payout
+  words and what it belongs to. A sale or a refund looks its order up; a payout
   has no page, so it shows its reference and the note the admin wrote.
 */
 export default function VendorBalanceEntryKind({
@@ -41,7 +41,7 @@ export default function VendorBalanceEntryKind({
       )}
       {entry.order_number && linkOrder && (
         <Link
-          href={routes.vendor.order(locale, entry.order_number)}
+          href={vendorOrderSearchHref(locale, entry.order_number)}
           className="tnum inline-flex items-center text-sm font-semibold text-awning-cobalt hover:underline pointer-coarse:min-h-11"
         >
           <bdi>{entry.order_number}</bdi>

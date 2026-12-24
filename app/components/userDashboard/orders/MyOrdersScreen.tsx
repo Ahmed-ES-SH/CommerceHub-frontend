@@ -8,11 +8,11 @@ import MyOrdersList from "@/app/components/userDashboard/orders/MyOrdersList";
 import MyOrdersNoMatch from "@/app/components/userDashboard/orders/MyOrdersNoMatch";
 import MyOrdersPagination from "@/app/components/userDashboard/orders/MyOrdersPagination";
 import StillInCart from "@/app/components/userDashboard/orders/StillInCart";
-import { getMyOrders, type MyOrdersList as MyOrdersListData } from "@/app/helpers/dashboard/getMyOrders";
+import { loadMyOrders } from "@/app/helpers/dashboard/loadMyOrders";
 import { readMyOrdersAddress, type MyOrdersAddress } from "@/app/helpers/dashboard/myOrdersView";
 import { requireSignedIn } from "@/app/helpers/global/currentUser";
 import { firstValue } from "@/app/helpers/global/firstValue";
-import { getMockScenario } from "@/app/helpers/global/getMockScenario";
+import type { MyOrdersList as MyOrdersListData } from "@/app/lib/dashboard/orderListTypes";
 import type { Locale } from "@/app/lib/global/locales";
 
 export type MyOrdersSearchParams = Promise<Record<string, string | string[] | undefined>>;
@@ -30,7 +30,7 @@ function ordersSection(
   if (!orderPage) return <MyOrdersFailure />;
   if (orderPage.orderCount === 0) return <MyOrdersEmpty locale={locale} />;
   if (orderPage.data.length === 0) {
-    return <MyOrdersNoMatch locale={locale} scenario={address.scenario} />;
+    return <MyOrdersNoMatch locale={locale} />;
   }
   return (
     <div className="flex flex-col gap-6">
@@ -41,28 +41,20 @@ function ordersSection(
 }
 
 /*
-  Reads `?status=`, `?q=`, `?page=` and the review switch `?mock=`, then lays
-  out one of the states from build notes 18: the filter row and windows, an
-  empty list, a search with no matches, or a load error.
+  Reads `?status=`, `?q=` and `?page=`, then lays out one of the states from
+  build notes 18: the filter row and windows, an empty list (only for someone
+  with no order at all), a search with no matches, or a load error.
 */
 export default async function MyOrdersScreen({ locale, searchParams }: MyOrdersScreenProps) {
   const me = await requireSignedIn(locale);
   const searchValues = await searchParams;
-  const scenario = getMockScenario(searchValues);
-  const requestedPage = Number.parseInt(firstValue(searchValues.page), 10) || 1;
   const address = readMyOrdersAddress({
     status: firstValue(searchValues.status),
     q: firstValue(searchValues.q),
-    page: requestedPage,
-    scenario,
+    page: Number.parseInt(firstValue(searchValues.page), 10) || 1,
   });
-  const ordersAnswer = await getMyOrders({
-    page: address.page,
-    scenario,
-    status: address.status,
-    q: address.q,
-  });
-  const orderPage = ordersAnswer.ok ? ordersAnswer.list : null;
+  const answer = await loadMyOrders(address);
+  const orderPage = answer.ok ? answer.list : null;
   const summary =
     orderPage && orderPage.orderCount > 0
       ? { orders: orderPage.orderCount, stores: orderPage.storeCount }

@@ -1,6 +1,7 @@
 "use client";
 
 import { Copy } from "lucide-react";
+import AddressLines from "@/app/components/global/AddressLines";
 import PillButton from "@/app/components/global/PillButton";
 import { addressLines } from "@/app/helpers/dashboard/vendorOrderAddress";
 import { useLocale } from "@/app/hooks/global/useLocale";
@@ -10,8 +11,7 @@ import type { ShippingAddress } from "@/app/lib/global/orderTypes";
 
 /*
   Where the order goes (build notes 7), with one button that copies the
-  address for a shipping label. The address keeps its own script, so every
-  line is isolated from the page's direction.
+  address for a shipping label.
 */
 export default function VendorOrderAddress({ address }: { address: ShippingAddress }) {
   const t = useTranslation("vendorOrders.details.address");
@@ -36,12 +36,8 @@ export default function VendorOrderAddress({ address }: { address: ShippingAddre
       <h2 id="order-address-heading" className="text-[1.25rem] font-bold text-night-ink">
         {t.title}
       </h2>
-      <address className="flex flex-col gap-0.5 text-[1rem] leading-relaxed text-night-ink not-italic">
-        {lines.map((line, index) => (
-          <bdi key={`${index}:${line}`} dir="auto" className={index === 0 ? "block text-start font-bold" : "block text-start"}>
-            {line}
-          </bdi>
-        ))}
+      <address className="flex flex-col gap-0.5 text-[1rem] leading-relaxed text-night-ink not-italic *:first:font-bold">
+        <AddressLines lines={lines} />
       </address>
       <PillButton variant="line" className="min-h-11 self-start" onClick={copy}>
         <Copy aria-hidden="true" className="size-4" />

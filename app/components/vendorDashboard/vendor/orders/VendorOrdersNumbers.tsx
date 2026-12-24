@@ -1,9 +1,9 @@
 import Link from "next/link";
-import type { VendorOrderList } from "@/app/helpers/dashboard/getVendorOrders";
 import { ordersHref, type OrderFilters, type OrderSort } from "@/app/helpers/dashboard/vendorOrdersView";
 import { formatNumber } from "@/app/helpers/global/formatNumber";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
 import { deliveryStepIcons } from "@/app/lib/dashboard/deliveryStepIcons";
+import type { VendorOrderList } from "@/app/lib/dashboard/orderListTypes";
 import type { Locale } from "@/app/lib/global/locales";
 import { fulfillmentStatuses } from "@/app/lib/global/orderTypes";
 import { cn } from "@/app/lib/global/utils";
@@ -20,14 +20,12 @@ export default function VendorOrdersNumbers({
   filters,
   q,
   sort,
-  scenario,
 }: {
   locale: Locale;
   numbers: VendorOrderList["confirmed_by_delivery"];
   filters: OrderFilters;
   q: string;
   sort: OrderSort | null;
-  scenario: string;
 }) {
   const t = getTranslations(locale, "vendorOrders").numbers;
   const status = getTranslations(locale, "status").delivery;
@@ -50,7 +48,6 @@ export default function VendorOrdersNumbers({
                   filters: { status: "confirmed", payment: null, delivery: step },
                   q,
                   sort,
-                  scenario,
                 })}
                 scroll={false}
                 aria-current={current ? "true" : undefined}

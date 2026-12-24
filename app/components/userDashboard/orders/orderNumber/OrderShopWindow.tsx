@@ -19,7 +19,7 @@ type Props = { order: ShopperOrder; locale: Locale };
 */
 export default function OrderShopWindow({ order, locale }: Props) {
   const t = useTranslation("myOrders.details");
-  const active = order.store.status === "active";
+  const active = order.store.is_available;
 
   return (
     <section
@@ -29,7 +29,7 @@ export default function OrderShopWindow({ order, locale }: Props) {
     >
       <div className="flex min-h-[72px] flex-wrap items-center justify-between gap-3 rounded-t-2xl bg-store px-6 py-3 text-store-on sm:px-8 print:min-h-0 print:rounded-none print:border-b-2 print:border-night-ink print:bg-transparent print:px-0 print:py-0 print:text-night-ink">
         <h2 id="store-window-heading" className="min-w-0">
-          <StoreName store={order.store} role="fascia" className="block truncate print:whitespace-normal" />
+          <StoreName store={order.store} role="fascia" oneLine className="block" />
         </h2>
         {active && (
           <PillLink
@@ -54,9 +54,12 @@ export default function OrderShopWindow({ order, locale }: Props) {
         {!active && (
           <p className="mb-5 rounded-xl border-2 border-store bg-canvas-white p-4 font-semibold text-store-tx print:hidden">
             {richMessage(t.storeUnavailable, { store: <bdi>{order.store.name}</bdi> })}
+            {/* An order that ended, or was never paid, has nothing left to be valid for. */}
+            {order.status === "confirmed" && <> {t.orderStillValid}</>}
           </p>
         )}
-        <div className="grid items-stretch gap-5 lg:grid-cols-[2fr_1fr] print:grid-cols-1">
+        {/* Every column may shrink: the panels wrap their own rows rather than widen the window. */}
+        <div className="grid grid-cols-1 items-stretch gap-5 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] print:grid-cols-1">
           <OrderItems order={order} locale={locale} />
           <OrderReceipt order={order} locale={locale} />
         </div>

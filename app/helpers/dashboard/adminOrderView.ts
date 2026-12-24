@@ -1,12 +1,14 @@
-import type { AdminOrderProgress } from "@/app/lib/dashboard/adminOrderTypes";
-import type { AdminAlert } from "@/app/lib/dashboard/adminTypes";
-import type { FulfillmentStatus, OrderStatus, PaymentStatus } from "@/app/lib/global/orderTypes";
+import type {
+  AdminOrder,
+  FulfillmentStatus,
+  OrderAlert,
+  OrderStanding,
+  OrderStatus,
+  PaymentStatus,
+} from "@/app/lib/global/orderTypes";
 
-/**
-  The one switch of "Cancel and refund" (priority P1, build notes 12). With
-  false the row, its dialog and the sentence about cancelling are gone.
-*/
-export const ADMIN_CAN_CANCEL = true;
+/** The order number in the heading takes the focus when "Cancel and refund" has worked. */
+export const ADMIN_ORDER_TITLE_ID = "admin-order-title";
 
 /** What "Where the money is now" says; "held" and "stillOwed" are the two kinds of a failed refund. */
 export type AdminMoneyState =
@@ -16,6 +18,7 @@ export type AdminMoneyState =
   | "paymentFailed"
   | "returning"
   | "returned"
+  | "refundStopped"
   | "stillOwed"
   | "held"
   | "unavailable";
@@ -47,7 +50,7 @@ const ROWS: readonly OrderRow[] = [
   { order: "cancelled", payment: "refund_failed", money: "held", cancel: "hidden" },
 ];
 
-function rowOf(order: AdminOrderProgress): OrderRow | undefined {
+function rowOf(order: OrderStanding): OrderRow | undefined {
   return ROWS.find(
     (row) =>
       row.order === order.status &&
@@ -57,8 +60,7 @@ function rowOf(order: AdminOrderProgress): OrderRow | undefined {
 }
 
 /** A mix of statuses the table does not know offers no cancelling. */
-export function adminCancelRow(order: AdminOrderProgress): AdminCancelRow {
-  if (!ADMIN_CAN_CANCEL) return "hidden";
+export function adminCancelRow(order: OrderStanding): AdminCancelRow {
   return rowOf(order)?.cancel ?? "hidden";
 }
 
@@ -68,45 +70,71 @@ export type AdminOrderMoney = {
   customerCents: number | null;
   /** What has reached the customer so far, while the refund has not arrived. */
   returnedCents: number | null;
+  /** The seller's share and the platform's fee as they stand now. */
+  shareCents: number;
+  feeCents: number;
   /** When the seller's share becomes or became available. */
   share: { onHold: boolean; at: string } | null;
-  /** When the share and the fee were taken back; null for an order that was never confirmed. */
-  takenBackAt: string | null;
+  /** What was taken back from the seller; null when the sale was never credited or still stands. */
+  takenBack: { cents: number; at: string } | null;
 };
+
+/**
+ * Resolving a failed refund ends the automatic requests for it. A payment that
+ * is still `refund_pending` then isn't on its way: somebody has to check.
+ */
+export function refundWasStopped({ payment_status, alerts }: Pick<AdminOrder, "payment_status" | "alerts">): boolean {
+  return (
+    payment_status === "refund_pending" &&
+    alerts.some((alert) => alert.type === "refund_failed" && alert.state === "resolved")
+  );
+}
 
 const REFUND_NOT_ARRIVED: readonly AdminMoneyState[] = ["returning", "stillOwed", "held"];
 
 /** Every amount is the server's. `now` decides only between "On hold until" and "Available since". */
-export function adminOrderMoney(order: AdminOrderProgress, now: string): AdminOrderMoney {
-  const state = rowOf(order)?.money ?? "unavailable";
+export function adminOrderMoney(order: AdminOrder, now: number): AdminOrderMoney {
+  const stopped = refundWasStopped(order);
+  const state = stopped ? "refundStopped" : (rowOf(order)?.money ?? "unavailable");
+  // A stopped refund may have reached the customer, so no "returned so far" is claimed for it.
   const notArrived = REFUND_NOT_ARRIVED.includes(state);
+  // The API names a fee and a share for every order, but money moved only if the sale was credited.
+  const credited = order.available_at !== null;
+  const { reversed_share_cents: reversedCents, reversed_at: reversedAt } = order;
+  const takenBack = reversedCents === null || !reversedAt ? null : { cents: reversedCents, at: reversedAt };
+
   return {
     state,
-    customerCents: notArrived || state === "returned" ? order.paid_cents : null,
+    customerCents: notArrived || stopped || state === "returned" ? order.paid_amount_cents : null,
     returnedCents: notArrived ? 0 : null,
+    shareCents: credited ? order.vendor_share_cents - (reversedCents ?? 0) : 0,
+    feeCents: credited && !takenBack ? order.platform_fee_cents : 0,
     share:
       state === "share" && order.available_at
-        ? { onHold: order.available_at > now, at: order.available_at }
+        ? { onHold: Date.parse(order.available_at) > now, at: order.available_at }
         : null,
-    takenBackAt: order.reversed_share_cents === null ? null : cancelledAt(order),
+    takenBack,
   };
 }
 
-function cancelledAt(order: AdminOrderProgress): string | null {
-  return order.history.find((entry) => entry.axis === "order" && entry.to === "cancelled")?.at ?? null;
-}
-
 /** Only a cancelled order that had been confirmed brought its items back to the shelf. */
-export function restockedAt(order: AdminOrderProgress): string | null {
+export function restockedAt(order: AdminOrder): string | null {
   return order.status === "cancelled" && order.reversed_share_cents !== null ? order.restocked_at : null;
 }
 
-function alertRank(alert: AdminAlert): number {
+/** How long after the order expired its payment arrived; null unless the payment came late. */
+export function lateByMinutes({ expired_at, paid_at }: AdminOrder): number | null {
+  if (!expired_at || !paid_at) return null;
+  const late = Date.parse(paid_at) - Date.parse(expired_at);
+  return late < 0 ? null : Math.max(1, Math.round(late / 60_000));
+}
+
+function alertRank(alert: OrderAlert): number {
   if (alert.state === "resolved") return 2;
   return alert.type === "refund_failed" ? 0 : 1;
 }
 
 /** Open alerts first, and among them the failed refund: somebody is still owed money. */
-export function sortOrderAlerts(alerts: AdminAlert[]): AdminAlert[] {
+export function sortOrderAlerts(alerts: OrderAlert[]): OrderAlert[] {
   return [...alerts].sort((first, second) => alertRank(first) - alertRank(second));
 }

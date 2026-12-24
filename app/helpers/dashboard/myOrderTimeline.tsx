@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import type { OrderTimelineEntry } from "@/app/components/global/OrderTimeline";
 import { richMessage } from "@/app/helpers/global/richMessage";
 import type { Messages } from "@/app/lib/global/translations";
-import type { OrderHistoryEntry, OrderHistoryReason, ShopperOrder } from "@/app/lib/global/orderTypes";
+import type { ShopperHistoryEntry, ShopperHistoryReason, ShopperOrder } from "@/app/lib/global/orderTypes";
 import {
   Ban,
   CircleAlert,
@@ -28,9 +28,11 @@ const EVENT_KEYS: Record<string, keyof TimelineText["events"]> = {
   "order:pending_payment:expired": "orderEnded",
   "payment:unpaid:paid": "paymentReceived",
   "payment:unpaid:failed": "paymentFailed",
+  "payment:failed:paid": "paymentReceived",
   "payment:paid:refund_pending": "refundStarted",
   "payment:refund_pending:refunded": "paymentRefunded",
   "payment:refund_pending:refund_failed": "refundFailed",
+  "payment:refunded:refund_failed": "refundReturned",
   "delivery:unfulfilled:processing": "processingStarted",
   "delivery:processing:shipped": "orderShipped",
   "delivery:shipped:delivered": "orderDelivered",
@@ -49,6 +51,7 @@ const EVENT_ICONS: Record<keyof TimelineText["events"], LucideIcon> = {
   orderEnded: Clock,
   refundStarted: RotateCcw,
   refundFailed: XCircle,
+  refundReturned: XCircle,
   statusChanged: CircleDot,
 };
 
@@ -56,12 +59,11 @@ export function getMyOrderTimeline(
   order: ShopperOrder,
   text: TimelineText,
 ): OrderTimelineEntry[] {
-  // The history is oldest first; reversed, events of the same moment stay newest first.
+  // A later change has a higher id. The changes of one save can share their time.
   return [...order.history]
-    .reverse()
-    .sort((first, second) => second.at.localeCompare(first.at))
-    .map((entry, index) => ({
-      id: `${entry.axis}-${entry.at}-${index}`,
+    .sort((first, second) => second.id - first.id)
+    .map((entry) => ({
+      id: String(entry.id),
       title: text.events[eventKey(entry)],
       icon: eventIcon(entry),
       by: actorLabel(entry, order.store.name, text.actors),
@@ -70,14 +72,14 @@ export function getMyOrderTimeline(
     }));
 }
 
-function eventKey(entry: OrderHistoryEntry): keyof TimelineText["events"] {
+function eventKey(entry: ShopperHistoryEntry): keyof TimelineText["events"] {
   const key = `${entry.axis}:${entry.from ?? "null"}:${entry.to}`;
   return Object.hasOwn(EVENT_KEYS, key) ? EVENT_KEYS[key] : "statusChanged";
 }
 
 /** A store's own cancellation names the store (build notes 18, Timeline). */
 function reasonText(
-  reason: OrderHistoryReason,
+  reason: ShopperHistoryReason,
   storeName: string,
   reasons: TimelineText["reasons"],
 ): ReactNode {
@@ -86,13 +88,13 @@ function reasonText(
     : reasons[reason];
 }
 
-function eventIcon(entry: OrderHistoryEntry) {
+function eventIcon(entry: ShopperHistoryEntry) {
   const Icon = EVENT_ICONS[eventKey(entry)];
   return <Icon aria-hidden="true" className="size-5" />;
 }
 
 function actorLabel(
-  entry: OrderHistoryEntry,
+  entry: ShopperHistoryEntry,
   storeName: string,
   actors: TimelineText["actors"],
 ): string {

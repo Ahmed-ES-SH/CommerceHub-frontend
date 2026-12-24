@@ -1,10 +1,9 @@
 import { Undo2 } from "lucide-react";
 import Money from "@/app/components/global/Money";
 import PillButton from "@/app/components/global/PillButton";
-import { ENABLE_CANCEL_AND_REFUND } from "@/app/helpers/dashboard/cancelMyOrder";
 import { richMessage } from "@/app/helpers/global/richMessage";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
-import useCancelMyOrder from "@/app/hooks/dashboard/useCancelMyOrder";
+import type { CancelState } from "@/app/hooks/dashboard/useCancelMyOrder";
 import type { OrderView } from "@/app/helpers/dashboard/myOrderView";
 import type { Locale } from "@/app/lib/global/locales";
 import type { ShopperOrder } from "@/app/lib/global/orderTypes";
@@ -13,14 +12,13 @@ type Props = {
   order: ShopperOrder;
   view: OrderView;
   locale: Locale;
-  cancelState: ReturnType<typeof useCancelMyOrder>;
+  cancelState: CancelState;
 };
 
-/* "Need to cancel?" (build notes 18): the last panel, only while cancelling works. */
+/* "Need to cancel?" (build notes 18): the last panel, and why it is too late once it is. */
 export default function OrderCancelPanel({ order, view, locale, cancelState }: Props) {
   const t = useTranslation("myOrders.details");
   if (view.panel === "hidden") return null;
-  if (view.panel === "cancel" && !ENABLE_CANCEL_AND_REFUND) return null;
 
   return (
     <section
@@ -47,7 +45,7 @@ export default function OrderCancelPanel({ order, view, locale, cancelState }: P
             <PillButton
               variant="line"
               className="min-h-11 self-start border-error-brick text-error-brick hover:bg-error-brick hover:text-canvas-white"
-              onClick={() => cancelState.setDialog("refund")}
+              onClick={() => cancelState.ask("refund")}
             >
               {t.buttons.cancelRefund}
             </PillButton>

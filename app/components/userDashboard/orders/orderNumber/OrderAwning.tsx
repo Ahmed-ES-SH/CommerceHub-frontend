@@ -19,7 +19,7 @@ type Props = {
 export default function OrderAwning({ order, locale, showDelivery }: Props) {
   const t = useTranslation("myOrders.details");
   const statusText = useTranslation("status");
-  const unavailable = order.store.status !== "active";
+  const unavailable = !order.store.is_available;
 
   return (
     <header className="awning-compact focus-on-dark print:hidden">

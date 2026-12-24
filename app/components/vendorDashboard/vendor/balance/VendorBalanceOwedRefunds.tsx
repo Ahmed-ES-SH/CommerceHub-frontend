@@ -1,10 +1,10 @@
 import Link from "next/link";
 import VendorBalanceAmount from "@/app/components/vendorDashboard/vendor/balance/VendorBalanceAmount";
 import { formatVendorDate } from "@/app/helpers/dashboard/formatVendorDates";
+import { vendorOrderSearchHref } from "@/app/helpers/dashboard/vendorOrderSearchHref";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
 import type { VendorLedgerEntry } from "@/app/lib/dashboard/vendorTypes";
 import type { Locale } from "@/app/lib/global/locales";
-import { routes } from "@/app/lib/global/routes";
 
 /*
   The refunds that took the balance below zero (build notes 9): each says
@@ -29,7 +29,7 @@ export default function VendorBalanceOwedRefunds({
             <span>{t.history.kinds.refund}</span>
             {refund.order_number && (
               <Link
-                href={routes.vendor.order(locale, refund.order_number)}
+                href={vendorOrderSearchHref(locale, refund.order_number)}
                 className="tnum inline-flex min-h-11 items-center font-semibold text-awning-cobalt hover:underline"
               >
                 <bdi>{refund.order_number}</bdi>

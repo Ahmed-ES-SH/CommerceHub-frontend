@@ -6,7 +6,7 @@ import DialogShell, { type DialogVariant } from "@/app/components/global/DialogS
 type ConfirmDialogProps = {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  title: string;
+  title: ReactNode;
   description?: ReactNode;
   children?: ReactNode;
   confirmLabel: string;

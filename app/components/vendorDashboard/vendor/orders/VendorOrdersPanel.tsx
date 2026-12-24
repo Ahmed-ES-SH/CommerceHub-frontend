@@ -5,7 +5,6 @@ import VendorOrderCards from "@/app/components/vendorDashboard/shared/VendorOrde
 import VendorOrderTable from "@/app/components/vendorDashboard/shared/VendorOrderTable";
 import VendorOrdersFilters from "@/app/components/vendorDashboard/vendor/orders/VendorOrdersFilters";
 import VendorOrdersNoResults from "@/app/components/vendorDashboard/vendor/orders/VendorOrdersNoResults";
-import type { VendorOrderList } from "@/app/helpers/dashboard/getVendorOrders";
 import {
   NO_FILTERS,
   orderSortLinks,
@@ -13,10 +12,12 @@ import {
   type OrderFilters,
   type OrderSort,
 } from "@/app/helpers/dashboard/vendorOrdersView";
+import { ORDERS_COUNT_ID } from "@/app/helpers/dashboard/ordersCount";
 import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { formatNumber } from "@/app/helpers/global/formatNumber";
 import { formatPlural } from "@/app/helpers/global/formatPlural";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
+import type { VendorOrderList } from "@/app/lib/dashboard/orderListTypes";
 import type { Locale } from "@/app/lib/global/locales";
 import { routes } from "@/app/lib/global/routes";
 
@@ -32,23 +33,16 @@ export default function VendorOrdersPanel({
   filters,
   q,
   sort,
-  scenario,
 }: {
   locale: Locale;
   list: VendorOrderList;
   filters: OrderFilters;
   q: string;
   sort: OrderSort | null;
-  scenario: string;
 }) {
   const t = getTranslations(locale, "vendorOrders");
   const { meta } = list;
-  const { order: orderSort, total: totalSort } = orderSortLinks(locale, {
-    filters,
-    q,
-    sort,
-    scenario,
-  });
+  const { order: orderSort, total: totalSort } = orderSortLinks(locale, { filters, q, sort });
 
   return (
     <DashboardListFrame
@@ -59,16 +53,15 @@ export default function VendorOrdersPanel({
             action={routes.vendor.orders(locale)}
             label={t.filters.searchLabel}
             placeholder={t.filters.searchPlaceholder}
-            className="min-w-0 flex-1 md:max-w-72"
+            className="md:min-w-0 md:flex-1 md:max-w-72"
           />
-          <VendorOrdersFilters
-            locale={locale}
-            filters={filters}
-            q={q}
-            sort={sort}
-            scenario={scenario}
-          />
-          <p aria-live="polite" className="tnum ms-auto text-sm text-dusk-ink max-md:w-full max-md:text-end">
+          <VendorOrdersFilters locale={locale} filters={filters} q={q} sort={sort} />
+          <p
+            id={ORDERS_COUNT_ID}
+            tabIndex={-1}
+            aria-live="polite"
+            className="tnum ms-auto text-sm text-dusk-ink outline-none max-md:w-full max-md:text-end"
+          >
             {formatPlural(t.filters.total, meta.total, locale)}
           </p>
         </>
@@ -78,9 +71,7 @@ export default function VendorOrdersPanel({
           <ListPagination
             current={meta.current_page}
             last={meta.last_page}
-            hrefFor={(page) =>
-              ordersHref(locale, { filters, q, sort, page, scenario })
-            }
+            hrefFor={(page) => ordersHref(locale, { filters, q, sort, page })}
             labels={{
               variant: "numbered",
               label: t.pagination.label,
@@ -100,14 +91,8 @@ export default function VendorOrdersPanel({
     >
       {list.data.length === 0 ? (
         <VendorOrdersNoResults
-          locale={locale}
           term={q}
-          clearHref={ordersHref(locale, {
-            filters: NO_FILTERS,
-            q: "",
-            sort,
-            scenario,
-          })}
+          clearHref={ordersHref(locale, { filters: NO_FILTERS, q: "", sort })}
         />
       ) : (
         <>

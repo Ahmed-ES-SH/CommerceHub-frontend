@@ -16,6 +16,7 @@
     "refund_failed": "Refund failed"
   },
   "deliveryLabel": "Delivery",
+  "lateDelivery": "Waiting for over two days",
   "delivery": {
     "unfulfilled": "Not started",
     "processing": "Processing",

@@ -1,5 +1,4 @@
-import { orderCounts } from "@/app/helpers/dashboard/getVendorOrders";
-import { activeVariants } from "@/app/helpers/dashboard/vendorIndex";
+import { activeVariants, orderCounts } from "@/app/helpers/dashboard/vendorIndex";
 import { copperKettleClock } from "@/app/lib/dashboard/mockData/copperKettleLedger";
 import { copperKettleOrders } from "@/app/lib/dashboard/mockData/copperKettleOrders";
 import { copperKettleProducts } from "@/app/lib/dashboard/mockData/copperKettleProducts";

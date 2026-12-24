@@ -9,9 +9,7 @@ this feature, because the screens use sample data. Each must be settled before i
 | V11 | When the draft was saved, whether it differs from the published page, and the names of chosen products and categories that shoppers can't see | 19 |
 | W3 | The closed store's color and typeface | 15 |
 | C2 | The reason a coupon is refused. `COUPON_INVALID` covers five cases | 20 |
-| C3 | No gap in the API: "View this order" is hidden until order details (C5) is connected | Plan 08 |
-| C4 | Product names, number of items, photos, the store's look | 18 |
-| C6 | Counts and photos for "Your orders", the saved language | 17 |
+| C6 | The saved language | 17 |
 | A1 | The reset link setting is 60 minutes, the page says 30. A link can't be checked before sending | 17 |
 | V2, V10 | A store photo. Laravel has no column, endpoint or public field, so both pages hide it | Plan 05, D1 |
 | V10 | `product_count` of the seller's store counts products of every status, so the directory preview can show more than shoppers see | Plan 05 |
@@ -24,7 +22,7 @@ this feature, because the screens use sample data. Each must be settled before i
 | V13, V14 | One coupon by id, the result of deleting, counts, the last order, the example cart's two receipts | 20 |
 | V15 | The two newest sign-ups on every page of the list, for "Latest sign-up" and the file preview | 21 |
 | V15, W6, D11 | See "still missing" and "Needed from the API" in the notes | 21, 22 |
-| Home, /stores, W1, W2 | Store `category`, store hero image, store status and product `icon` (frontend-only fallbacks in `catalogFallback.ts`; the cart, checkout and payment result show the stand-in icon too) | Plan 02 |
+| Home, /stores, W1, W2 | Store `category`, store hero image, store status and product `icon` (frontend-only fallbacks in `catalogFallback.ts`; the cart, checkout, payment result and order pages show a stand-in icon too) | Plan 02 |
 | W2, /stores | `GET /stores/{slug}/categories`: the store page asks for each category's products (one API call per category), and `/stores` category filter fetches every store's products | Plan 02 |
 | /search | `store` and `sort` params on `GET /api/search`: `/search` applies `?store=` and `?sort=` to the current API page only (exact for 20 or fewer matches) | Plan 02 |
 | Home, /stores, W1, W2 | When the API is down, the home page and `/stores` show no stores, and store and product pages show "not found", for about 5 minutes (open owner decision) | Plan 02 |
@@ -43,6 +41,10 @@ stock change for several options (`POST /api/vendor/products/{id}/stock-adjustme
 (`product_id`, `on_hand_changed`), the refusal to delete an ordered product (`PRODUCT_IN_ORDERS`), a tab left open
 for a deleted store changing the next one's products (`store_id`), and renaming an option kind on a product with 3
 option names (V5: closed by the option-renames endpoint, `POST /api/vendor/products/{id}/option-renames`).
+
+Closed by plan 08: "View this order" (C3), the order list's product names, item counts, photos and store look (C4), the
+counts and photos of "Your orders" (C6), the search, sorts, counts and neighbours of the order pages, the seller's share,
+and the reason of a failed refund and the alerts on the admin's order.
 
 Decided in plan 06 (its decisions D2 and D3, not the screens with those numbers):
 

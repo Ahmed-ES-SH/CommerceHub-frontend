@@ -1,4 +1,3 @@
-import { withScenario } from "@/app/helpers/dashboard/adminStoresView";
 import {
   ordersAddress,
   type OrderFilters,
@@ -19,9 +18,6 @@ export const NO_ORDER_FILTERS: AdminOrdersFilters = {
   delivery: null,
 };
 
-/** The number of orders takes the focus when "Clear filters" goes away with its message. */
-export const ORDERS_COUNT_ID = "admin-orders-count";
-
 export type AdminOrdersAddress = {
   filters: AdminOrdersFilters;
   q: string;
@@ -34,7 +30,6 @@ export type AdminOrdersHrefOptions = {
   q?: string;
   sort?: OrderSort | null;
   page?: number;
-  scenario?: string;
 };
 
 /** The filters the address names. A status the API does not know is no filter. */
@@ -53,7 +48,7 @@ export function adminOrdersHref(
   locale: Locale,
   options: AdminOrdersHrefOptions,
 ): string {
-  const path = routes.admin.orders(locale, {
+  return routes.admin.orders(locale, {
     store: options.filters.store ?? undefined,
     status: options.filters.status ?? undefined,
     payment: options.filters.payment ?? undefined,
@@ -62,7 +57,6 @@ export function adminOrdersHref(
     sort: options.sort ?? undefined,
     page: options.page && options.page > 1 ? options.page : undefined,
   });
-  return withScenario(path, options.scenario ?? "normal");
 }
 
 type OrderSortLink = {
