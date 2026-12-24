@@ -16,7 +16,6 @@ this feature, because the screens use sample data. Each must be settled before i
 | V10 | A demo flag on the store. The page uses `me.is_demo`, so it offers "Delete store" for a demo store owned by another account, and Laravel refuses it | Plan 05 |
 | V3 | `GET /vendor/stats` has one `from` and `to` for everything. The revenue and best sellers need 30 days, the orders by status need all orders | 04 |
 | D2 | The store list sends no product photos, so the review queue and the Overview's waiting stores show none. Store details has them (`window_photos`) | 11, plan 06 |
-| D8 | All balances in one request, and the three totals | 13 |
 | D9 | The joined date and the three counts | 13 |
 | D10 | Finding any product by name with its featured state | 14 |
 | V13, V14 | One coupon by id, the result of deleting, counts, the last order, the example cart's two receipts | 20 |
@@ -45,6 +44,11 @@ option names (V5: closed by the option-renames endpoint, `POST /api/vendor/produ
 Closed by plan 08: "View this order" (C3), the order list's product names, item counts, photos and store look (C4), the
 counts and photos of "Your orders" (C6), the search, sorts, counts and neighbours of the order pages, the seller's share,
 and the reason of a failed refund and the alerts on the admin's order.
+
+Closed by plan 09: all store balances in one request with the three totals (D8, `GET /api/admin/store-balances`), the
+payout list filtered by the store's web address (`GET /api/admin/payouts`), recording a payout, and on Balance (V9) the
+four numbers of "How it adds up", the release days, the refunds behind a debt, the order total and fee of a sale, the
+reference and note of a payout, the sorts and the count per filter.
 
 Decided in plan 06 (its decisions D2 and D3, not the screens with those numbers):
 
