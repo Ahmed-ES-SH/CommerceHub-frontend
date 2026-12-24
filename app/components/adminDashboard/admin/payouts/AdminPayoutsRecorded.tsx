@@ -4,32 +4,25 @@ import AdminPayoutsRecordedList from "@/app/components/adminDashboard/admin/payo
 import AdminPayoutsRecordedTable from "@/app/components/adminDashboard/admin/payouts/AdminPayoutsRecordedTable";
 import DashboardListFrame from "@/app/components/global/DashboardListFrame";
 import ListPagination from "@/app/components/global/ListPagination";
-import { payoutsHref, payoutsOnPage } from "@/app/helpers/dashboard/adminPayoutsView";
-import type { AdminPayoutsAnswer } from "@/app/helpers/dashboard/getAdminPayouts";
 import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { formatNumber } from "@/app/helpers/global/formatNumber";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
-import type { AdminPayoutRow, AdminPayoutStore } from "@/app/lib/dashboard/adminPayoutTypes";
+import type { AdminPayoutsAnswer } from "@/app/lib/dashboard/adminPayoutTypes";
 import type { Locale } from "@/app/lib/global/locales";
+import { routes } from "@/app/lib/global/routes";
 
 /* "Recorded payouts", newest first, of every store or of the one in the address. */
 export default function AdminPayoutsRecorded({
   locale,
   answer,
-  recorded,
-  stores,
-  scenario,
+  storeAddress,
 }: {
   locale: Locale;
   answer: AdminPayoutsAnswer;
-  /** The payouts recorded since the page was loaded. */
-  recorded: AdminPayoutRow[];
-  stores: AdminPayoutStore[];
-  scenario: string;
+  storeAddress: string | null;
 }) {
   const t = useTranslation("payouts");
-  const { meta, filter_store: filterStore } = answer;
-  const { rows } = payoutsOnPage(answer, recorded);
+  const { data: rows, meta, filter_store: filterStore } = answer;
 
   return (
     <section aria-labelledby="payouts-recorded-title" className="flex min-w-0 flex-col gap-3">
@@ -38,7 +31,12 @@ export default function AdminPayoutsRecorded({
           {t.list.title}
         </h2>
         <div className="max-sm:w-full sm:shrink-0">
-          <AdminPayoutsFilter locale={locale} stores={stores} chosenStore={filterStore} scenario={scenario} />
+          <AdminPayoutsFilter
+            locale={locale}
+            stores={answer.balances.map((balance) => balance.store)}
+            chosenStore={filterStore}
+            storeAddress={storeAddress}
+          />
         </div>
       </div>
       <DashboardListFrame
@@ -49,7 +47,7 @@ export default function AdminPayoutsRecorded({
               className="mt-0"
               current={meta.current_page}
               last={meta.last_page}
-              hrefFor={(page) => payoutsHref(locale, filterStore?.slug ?? null, scenario, page)}
+              hrefFor={(page) => routes.admin.payouts(locale, { store: filterStore?.slug, page })}
               labels={{
                 variant: "numbered",
                 label: t.pagination.label,
@@ -65,11 +63,11 @@ export default function AdminPayoutsRecorded({
         }
       >
         {rows.length === 0 ? (
-          <AdminPayoutsNone locale={locale} filterStore={filterStore} scenario={scenario} />
+          <AdminPayoutsNone locale={locale} filterStore={filterStore} storeAddress={storeAddress} />
         ) : (
           <>
-            <AdminPayoutsRecordedTable locale={locale} payouts={rows} scenario={scenario} />
-            <AdminPayoutsRecordedList locale={locale} payouts={rows} scenario={scenario} />
+            <AdminPayoutsRecordedTable locale={locale} payouts={rows} />
+            <AdminPayoutsRecordedList locale={locale} payouts={rows} />
           </>
         )}
       </DashboardListFrame>

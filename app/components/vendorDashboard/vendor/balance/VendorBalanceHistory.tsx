@@ -3,7 +3,6 @@ import ListFilterPills from "@/app/components/global/ListFilterPills";
 import ListPagination from "@/app/components/global/ListPagination";
 import VendorBalanceList from "@/app/components/vendorDashboard/vendor/balance/VendorBalanceList";
 import VendorBalanceTable from "@/app/components/vendorDashboard/vendor/balance/VendorBalanceTable";
-import type { VendorLedgerList } from "@/app/helpers/dashboard/getVendorLedger";
 import {
   balanceHref,
   balanceSortLinks,
@@ -12,7 +11,11 @@ import {
 import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { formatNumber } from "@/app/helpers/global/formatNumber";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
-import { vendorLedgerTypes, type VendorLedgerType } from "@/app/lib/dashboard/vendorTypes";
+import {
+  vendorLedgerTypes,
+  type VendorLedgerList,
+  type VendorLedgerType,
+} from "@/app/lib/dashboard/vendorTypes";
 import type { Locale } from "@/app/lib/global/locales";
 
 const FILTERS: (VendorLedgerType | null)[] = [null, ...vendorLedgerTypes];
@@ -28,24 +31,22 @@ export default function VendorBalanceHistory({
   history,
   type,
   sort,
-  scenario,
 }: {
   locale: Locale;
   history: VendorLedgerList;
   type: VendorLedgerType | null;
   sort: BalanceSort | null;
-  scenario: string;
 }) {
   const t = getTranslations(locale, "vendorBalance").history;
   const { data, meta, counts } = history;
   const allCount = counts.sale + counts.refund + counts.payout;
-  const sortLinks = balanceSortLinks(locale, { type, sort, scenario });
+  const sortLinks = balanceSortLinks(locale, { type, sort });
 
   const pills = FILTERS.map((filter) => ({
     key: filter ?? "all",
     label: t.filters[filter ?? "all"],
     count: formatNumber(filter === null ? allCount : counts[filter], locale),
-    href: balanceHref(locale, { type: filter, sort }, scenario),
+    href: balanceHref(locale, { type: filter, sort }),
     current: filter === type,
   }));
 
@@ -62,7 +63,7 @@ export default function VendorBalanceHistory({
             <ListPagination
               current={meta.current_page}
               last={meta.last_page}
-              hrefFor={(page) => balanceHref(locale, { type, sort, page }, scenario)}
+              hrefFor={(page) => balanceHref(locale, { type, sort, page })}
               labels={{
                 variant: "numbered",
                 label: t.pagination.label,

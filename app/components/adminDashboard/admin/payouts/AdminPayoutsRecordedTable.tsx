@@ -11,14 +11,13 @@ import { cn } from "@/app/lib/global/utils";
 export type AdminPayoutsRecordedRowsProps = {
   locale: Locale;
   payouts: AdminPayoutRow[];
-  scenario: string;
 };
 
 const head = "px-2 py-2.5 text-start text-[0.88rem] font-semibold whitespace-nowrap text-dusk-ink";
 const cell = "px-2 py-2.5 text-start text-[0.92rem]";
 
 /* The payouts as a table, for wide frames. Narrow ones read the same rows as rows of details. */
-export default function AdminPayoutsRecordedTable({ locale, payouts, scenario }: AdminPayoutsRecordedRowsProps) {
+export default function AdminPayoutsRecordedTable({ locale, payouts }: AdminPayoutsRecordedRowsProps) {
   const t = useTranslation("payouts.list");
 
   return (
@@ -42,13 +41,13 @@ export default function AdminPayoutsRecordedTable({ locale, payouts, scenario }:
                 <LocalTime iso={payout.created_at} locale={locale} kind="date" />
               </td>
               <td className={cell}>
-                <AdminPayoutStoreLink locale={locale} store={payout.store} scenario={scenario} size={32} />
+                <AdminPayoutStoreLink locale={locale} store={payout.store} size={32} />
               </td>
               <td className={cn(cell, "min-w-24")}>
-                <AdminPayoutReference reference={payout.reference} />
+                <AdminPayoutReference reference={payout.reference} isHidden={payout.is_hidden} />
               </td>
               <td className={cn(cell, "min-w-32 text-dusk-ink")}>
-                <AdminPayoutNote note={payout.note} />
+                <AdminPayoutNote note={payout.note} isHidden={payout.is_hidden} />
               </td>
               <td className={cell} dir="auto">
                 {payout.recorded_by ? <bdi>{payout.recorded_by}</bdi> : t.formerAdmin}

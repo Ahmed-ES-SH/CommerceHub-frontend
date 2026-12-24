@@ -1,14 +1,14 @@
 import { ChevronDown } from "lucide-react";
 import Link from "next/link";
+import LocalTime from "@/app/components/global/LocalTime";
 import VendorBalanceAmount from "@/app/components/vendorDashboard/vendor/balance/VendorBalanceAmount";
 import VendorBalanceEntryKind from "@/app/components/vendorDashboard/vendor/balance/VendorBalanceEntryKind";
 import VendorBalanceSentence from "@/app/components/vendorDashboard/vendor/balance/VendorBalanceSentence";
 import VendorBalanceStatus from "@/app/components/vendorDashboard/vendor/balance/VendorBalanceStatus";
-import { formatVendorDate } from "@/app/helpers/dashboard/formatVendorDates";
-import { vendorOrderSearchHref } from "@/app/helpers/dashboard/vendorOrderSearchHref";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
 import type { VendorLedgerEntry } from "@/app/lib/dashboard/vendorTypes";
 import type { Locale } from "@/app/lib/global/locales";
+import { routes } from "@/app/lib/global/routes";
 
 /*
   The history as a list, for phones and tablets (build notes 9): the icon,
@@ -43,7 +43,7 @@ export default function VendorBalanceList({
               />
             </div>
             <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-sm text-dusk-ink">
-              <span className="tnum">{formatVendorDate(entry.created_at, locale)}</span>
+              <LocalTime iso={entry.created_at} locale={locale} kind="day" />
               <VendorBalanceStatus locale={locale} entry={entry} />
             </div>
           </div>
@@ -63,7 +63,7 @@ export default function VendorBalanceList({
                 <div className="flex flex-col gap-1 pb-3 text-sm text-dusk-ink">
                   {entry.order_number && (
                     <Link
-                      href={vendorOrderSearchHref(locale, entry.order_number)}
+                      href={routes.vendor.order(locale, entry.order_number)}
                       className="tnum inline-flex items-center font-semibold text-awning-cobalt hover:underline pointer-coarse:min-h-11"
                     >
                       <bdi>{entry.order_number}</bdi>

@@ -152,6 +152,7 @@
       "products": "Products",
       "orders": "Orders",
       "ordersLink": "See orders from {store}",
+      "seePayouts": "See payouts",
       "subscribers": "Newsletter subscribers",
       "subscribersHint": "Only the number is shown here, never the emails",
       "notOpenYet": "Sales start when the store opens."
