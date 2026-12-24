@@ -33,10 +33,11 @@ Both pages need sign in. A visitor goes to sign in first, then comes back to the
 | Expired or Cancelled, Refund failed | No track. "Your refund of {amount} didn't go through. Our team has been alerted and is working on it. You don't need to do anything." | Hidden |
 
 - "No track" means the #dfe3ff panel stays and shows a large icon with this text instead of the four steps.
+- The receipt is headed "What you paid" only when the payment arrived and matched the total, otherwise "Order summary".
 - The receipt says "Not paid" instead of the payment date when nothing was paid. After a refund, it adds a line under the total: "Refunded on Dec 9, 2026".
 - **With a coupon**, the receipt adds a line under Subtotal: "Discount (KILN10)" −$32.20.
 - **Free shipping:** the shipping line says "Free".
-- **Store unavailable:** hide "Visit store" and add under the name band: "{store} is unavailable right now. Your order is still valid." Cancelling still works while the order is paid and not started.
+- **Store unavailable:** hide "Visit store" and add under the name band: "{store} is unavailable right now. Your order is still valid." for a confirmed order; every other status gets only the first sentence. Cancelling still works while the order is paid and not started.
 - **Another person's order, or a wrong number:** the normal Page not found page.
 - The page checks the status again when the shopper returns to the tab.
 

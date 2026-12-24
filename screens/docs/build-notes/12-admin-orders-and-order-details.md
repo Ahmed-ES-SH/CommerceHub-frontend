@@ -46,11 +46,12 @@ For the developer, **not for Stitch**. This is the content for the states, mobil
 | Alert | Large text | Text | What to do |
 |---|---|---|---|
 | Refund failed | $87.96, Adam Reed is still owed this money | The reason and time of the failed refund | The three steps from the design |
-| Late payment refunded | $58.32, sent back to Rami Aziz | "It arrived 4 minutes after the order expired." | "Check that the refund arrived in Stripe, then mark the alert as resolved." |
-| Wrong amount refunded | $72.26, sent back to Julia Stone | "The order total was $82.26." | Same |
+| Late payment received | $58.32, sent back to Rami Aziz | "It arrived 4 minutes after the order expired." | "Check that the refund arrived in Stripe, then mark the alert as resolved." |
+| Wrong amount paid | $72.26, sent back to Julia Stone | "The order total was $82.26." | Same |
 | Payment message failed | Payment message failed | "A message from Stripe couldn't be processed after several tries." | "Compare this order with the payment in Stripe, then mark the alert as resolved." |
 
 - For the late payment and the wrong amount, say "being sent back" while the payment status is Refund in progress.
+- These two titles say only what arrived, because the refund can still be on its way, stopped or failed. The resolve dialog opened here uses them too. The Alerts page keeps its own titles (brief 10).
 - With two open alerts, "Refund failed" comes first and the other one is under it.
 - "Mark as resolved" opens the same dialog as on the Alerts page (brief 10). After it, the dark panel is replaced by a white one: "Alert resolved by Sara Nabil on Dec 12", with the note. The payment badge still says "Refund failed".
 
