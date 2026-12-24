@@ -1,10 +1,10 @@
+import LocalTime from "@/app/components/global/LocalTime";
 import Money from "@/app/components/global/Money";
 import PillLink from "@/app/components/global/PillLink";
 import VendorOrderThumb from "@/app/components/vendorDashboard/shared/VendorOrderThumb";
-import { formatVendorDate } from "@/app/helpers/dashboard/formatVendorDates";
-import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { formatPlural } from "@/app/helpers/global/formatPlural";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
+import { richMessage } from "@/app/helpers/global/richMessage";
 import type { VendorOrderSummary } from "@/app/lib/dashboard/vendorTypes";
 import type { Locale } from "@/app/lib/global/locales";
 import { routes } from "@/app/lib/global/routes";
@@ -43,28 +43,20 @@ export default function VendorOrdersNext({
             <p className="tnum text-[1.15rem] font-bold text-night-ink">
               <bdi dir="ltr">{order.number}</bdi>
             </p>
-            <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.95rem] text-dusk-ink">
+            <p className="text-[0.95rem] leading-relaxed text-dusk-ink">
               <bdi>{order.customer.name}</bdi>
-              <span className="inline-flex items-center gap-x-2 whitespace-nowrap">
-                <span aria-hidden="true">·</span>
-                <bdi>{order.ship_city}</bdi>
-              </span>
-              <span className="inline-flex items-center gap-x-2 whitespace-nowrap">
-                <span aria-hidden="true">·</span>
-                <bdi>{formatPlural(t.items, order.item_count, locale)}</bdi>
-              </span>
-              <span className="inline-flex items-center gap-x-2 whitespace-nowrap">
-                <span aria-hidden="true">·</span>
-                <Money cents={order.total_cents} locale={locale} />
-              </span>
-              <span className="inline-flex items-center gap-x-2">
-                <span aria-hidden="true">·</span>
-                <bdi>
-                  {formatMessage(t.placed, {
-                    date: formatVendorDate(order.placed_at, locale),
-                  })}
-                </bdi>
-              </span>
+              <Dot />
+              <bdi className="whitespace-nowrap">{order.ship_city}</bdi>
+              <Dot />
+              <bdi className="whitespace-nowrap">{formatPlural(t.items, order.item_count, locale)}</bdi>
+              <Dot />
+              <Money cents={order.total_cents} locale={locale} />
+              <Dot />
+              <bdi>
+                {richMessage(t.placed, {
+                  date: <LocalTime iso={order.placed_at} locale={locale} kind="day" />,
+                })}
+              </bdi>
             </p>
           </div>
           <PillLink
@@ -84,5 +76,14 @@ export default function VendorOrdersNext({
         </div>
       )}
     </section>
+  );
+}
+
+/* The space before the dot doesn't break, so a wrapped line never starts with one. */
+function Dot() {
+  return (
+    <>
+      <span aria-hidden="true" className="px-1">{"\u00A0·"}</span>{" "}
+    </>
   );
 }

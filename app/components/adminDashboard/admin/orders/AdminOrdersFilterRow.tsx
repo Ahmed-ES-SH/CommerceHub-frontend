@@ -12,6 +12,7 @@ import {
   NO_ORDER_FILTERS,
   type AdminOrdersFilters,
 } from "@/app/helpers/dashboard/adminOrdersView";
+import { focusOrdersCount } from "@/app/helpers/dashboard/ordersCount";
 import {
   filterOptions,
   type FilterName,
@@ -32,14 +33,12 @@ export default function AdminOrdersFilterRow({
   stores,
   q,
   sort,
-  scenario,
 }: {
   locale: Locale;
   filters: AdminOrdersFilters;
   stores: Pick<AdminOrderStoreTile, "slug" | "name">[];
   q: string;
   sort: OrderSort | null;
-  scenario: string;
 }) {
   const t = useTranslation("adminOrders.filters");
   const status = useTranslation("status");
@@ -48,6 +47,12 @@ export default function AdminOrdersFilterRow({
   const [open, setOpen] = useState(false);
   const active = activeAdminFilterCount(filters);
 
+  const storeOptions = stores.map((store) => ({ value: store.slug, label: store.name }));
+  // An address can name a store that has no name here; the select still has to show what is filtered.
+  if (filters.store && !stores.some((store) => store.slug === filters.store)) {
+    storeOptions.push({ value: filters.store, label: filters.store });
+  }
+
   const names: Record<FilterName, Record<string, string>> = {
     status: status.order,
     payment: status.payment,
@@ -55,7 +60,7 @@ export default function AdminOrdersFilterRow({
   };
 
   function push(next: AdminOrdersFilters) {
-    router.push(adminOrdersHref(locale, { filters: next, q, sort, scenario }), { scroll: false });
+    router.push(adminOrdersHref(locale, { filters: next, q, sort }), { scroll: false });
   }
 
   function change(name: FilterName, value: string) {
@@ -88,10 +93,7 @@ export default function AdminOrdersFilterRow({
           label={t.store}
           value={filters.store ?? ""}
           onChange={(value) => push({ ...filters, store: value || null })}
-          options={[
-            { value: "", label: t.all },
-            ...stores.map((store) => ({ value: store.slug, label: store.name })),
-          ]}
+          options={[{ value: "", label: t.all }, ...storeOptions]}
         />
         {FILTER_NAMES.map((name) => (
           <ListFilterSelect
@@ -111,8 +113,9 @@ export default function AdminOrdersFilterRow({
       </div>
       {active > 0 && (
         <Link
-          href={adminOrdersHref(locale, { filters: NO_ORDER_FILTERS, q, sort, scenario })}
+          href={adminOrdersHref(locale, { filters: NO_ORDER_FILTERS, q, sort })}
           scroll={false}
+          onClick={focusOrdersCount}
           className="inline-flex min-h-11 items-center px-1 text-[0.9rem] font-semibold text-awning-cobalt hover:underline"
         >
           {t.clear}

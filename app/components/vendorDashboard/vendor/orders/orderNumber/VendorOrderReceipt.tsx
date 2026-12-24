@@ -1,4 +1,5 @@
 import Money from "@/app/components/global/Money";
+import { paidTheTotal } from "@/app/helpers/dashboard/orderPayment";
 import { formatMoney } from "@/app/helpers/global/formatMoney";
 import { richMessage } from "@/app/helpers/global/richMessage";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
@@ -8,6 +9,7 @@ import type { VendorOrder } from "@/app/lib/global/orderTypes";
 /*
   What the customer paid (build notes 7): every line comes ready from the
   order's totals. With a coupon, a discount line sits under the subtotal.
+  Without a payment of that total, the heading only says what the order costs.
 */
 export default function VendorOrderReceipt({ locale, order }: { locale: Locale; order: VendorOrder }) {
   const t = useTranslation("vendorOrders.details.receipt");
@@ -20,7 +22,7 @@ export default function VendorOrderReceipt({ locale, order }: { locale: Locale; 
       className="flex flex-col gap-5 bg-canvas-white p-6"
     >
       <h2 id="order-receipt-heading" className="text-[1.25rem] font-bold text-night-ink">
-        {t.title}
+        {paidTheTotal(order) ? t.title : t.orderTotal}
       </h2>
       <dl className="m-0 flex flex-col gap-3">
         <div className={line}>

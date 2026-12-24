@@ -33,9 +33,11 @@ const EVENT_KEYS: Record<string, EventKey> = {
   "order:pending_payment:expired": "orderEnded",
   "payment:unpaid:paid": "paymentReceived",
   "payment:unpaid:failed": "paymentFailed",
+  "payment:failed:paid": "paymentReceived",
   "payment:paid:refund_pending": "refundStarted",
   "payment:refund_pending:refunded": "paymentRefunded",
   "payment:refund_pending:refund_failed": "refundFailed",
+  "payment:refunded:refund_failed": "refundReturned",
   "delivery:unfulfilled:processing": "processingStarted",
   "delivery:processing:shipped": "orderShipped",
   "delivery:shipped:delivered": "orderDelivered",
@@ -54,6 +56,7 @@ const EVENT_ICONS: Record<EventKey, LucideIcon> = {
   orderEnded: Clock,
   refundStarted: RotateCcw,
   refundFailed: XCircle,
+  refundReturned: XCircle,
   statusChanged: CircleDot,
 };
 
@@ -73,12 +76,12 @@ export function getVendorOrderTimeline(
   text: TimelineText,
 ): OrderTimelineEntry[] {
   return [...order.history]
-    .sort((first, second) => second.at.localeCompare(first.at))
-    .map((entry, index) => {
+    .sort((first, second) => second.id - first.id)
+    .map((entry) => {
       const key = eventKey(entry);
       const Icon = EVENT_ICONS[key];
       return {
-        id: `${entry.axis}-${entry.at}-${index}`,
+        id: String(entry.id),
         title: text.events[key],
         icon: <Icon className="size-5" />,
         by: actorLabel(entry, order.customer.name, text.actors),

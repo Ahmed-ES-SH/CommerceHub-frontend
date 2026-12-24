@@ -4,6 +4,7 @@ import AccountAddressPanel from "@/app/components/userDashboard/account/AccountA
 import AccountDetailsPanel from "@/app/components/userDashboard/account/AccountDetailsPanel";
 import AccountHelpPanel from "@/app/components/userDashboard/account/AccountHelpPanel";
 import AccountLanguagePanel from "@/app/components/userDashboard/account/AccountLanguagePanel";
+import AccountOrdersFailure from "@/app/components/userDashboard/account/AccountOrdersFailure";
 import AccountOrdersPanel from "@/app/components/userDashboard/account/AccountOrdersPanel";
 import AccountPasswordPanel from "@/app/components/userDashboard/account/AccountPasswordPanel";
 import AccountStorePanel from "@/app/components/userDashboard/account/AccountStorePanel";
@@ -56,7 +57,7 @@ export default function AccountForms({
         <AccountLanguagePanel language={language} />
       </div>
       <div className="lg:col-span-2 lg:col-start-5 lg:row-start-1">
-        <AccountOrdersPanel orders={data.orders} />
+        {data.orders ? <AccountOrdersPanel orders={data.orders} /> : <AccountOrdersFailure />}
       </div>
       <div className="lg:col-span-4 lg:col-start-1 lg:row-start-3">
         <AccountAddressPanel recipientName={me.name} />

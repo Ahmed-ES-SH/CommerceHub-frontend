@@ -3,6 +3,7 @@ import type {
   FulfillmentStatus,
   OrderStatus,
   PaymentStatus,
+  OrderImage,
 } from "@/app/lib/global/orderTypes";
 import type { ProductIconName } from "@/app/lib/global/productIcons";
 
@@ -221,10 +222,10 @@ export type VendorOrderSummary = {
   status: OrderStatus;
   payment_status: PaymentStatus;
   fulfillment_status: FulfillmentStatus;
-  customer: { id: string; name: string };
+  customer: { name: string };
   /** Where the order goes, so "Next to prepare" reads "Name, City". */
   ship_city: string;
   total_cents: number;
   item_count: number;
-  first_item: { name: string; image: ImageResource | null; icon: ProductIconName };
+  first_item: { name: string; image: OrderImage | null; icon: ProductIconName };
 };

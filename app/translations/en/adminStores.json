@@ -151,6 +151,7 @@
       "negative": "This store owes this amount. New sales cover it first.",
       "products": "Products",
       "orders": "Orders",
+      "ordersLink": "See orders from {store}",
       "subscribers": "Newsletter subscribers",
       "subscribersHint": "Only the number is shown here, never the emails",
       "notOpenYet": "Sales start when the store opens."
@@ -191,7 +192,7 @@
         "title": "Suspend {store}?",
         "closes": "The storefront closes. Shoppers see a page that says the store is unavailable.",
         "unpaid": "Orders that aren't paid yet expire.",
-        "paid": "Paid orders can still be delivered.",
+        "paid": "Paid orders can still be delivered. You and the customer can still cancel them before processing starts.",
         "readOnly": "The seller can only update delivery. Everything else is read-only.",
         "label": "Why are you suspending this store?",
         "hint": "{owner} sees this text.",

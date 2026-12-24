@@ -1,4 +1,5 @@
 import { firstValue } from "@/app/helpers/global/firstValue";
+import { ORDER_SEARCH_MAX_LENGTH, searchText } from "@/app/helpers/global/searchText";
 import type { Locale } from "@/app/lib/global/locales";
 import {
   fulfillmentStatuses,
@@ -48,7 +49,6 @@ export type OrdersHrefOptions = {
   q?: string;
   sort?: OrderSort | null;
   page?: number;
-  scenario?: string;
 };
 
 type Params = Record<string, string | string[] | undefined>;
@@ -69,16 +69,25 @@ export function ordersAddress(params: Params): OrdersAddress {
     },
     q: firstValue(params.q).trim(),
     sort: known(firstValue(params.sort), orderSorts),
-    page: Number.isFinite(page) && page > 0 ? page : 1,
+    page: Number.isSafeInteger(page) && page > 0 ? page : 1,
   };
 }
 
-/*
-  The address of a list state. Filters that are off and the default sort stay
-  out; the development state switch survives the click.
-*/
+/** An address as the query of the seller's and the admin's order list. */
+export function orderListQuery({ filters, q, sort, page }: OrdersAddress, perPage: number): URLSearchParams {
+  const query = new URLSearchParams({ page: String(page), per_page: String(perPage) });
+  if (filters.status) query.set("status", filters.status);
+  if (filters.payment) query.set("payment_status", filters.payment);
+  if (filters.delivery) query.set("fulfillment_status", filters.delivery);
+  if (sort) query.set("sort", sort);
+  const search = searchText(q, ORDER_SEARCH_MAX_LENGTH);
+  if (search) query.set("q", search);
+  return query;
+}
+
+/** The address of a list state. Filters that are off and the default sort stay out. */
 export function ordersHref(locale: Locale, options: OrdersHrefOptions): string {
-  const path = routes.vendor.orders(locale, {
+  return routes.vendor.orders(locale, {
     status: options.filters.status ?? undefined,
     payment: options.filters.payment ?? undefined,
     delivery: options.filters.delivery ?? undefined,
@@ -86,8 +95,6 @@ export function ordersHref(locale: Locale, options: OrdersHrefOptions): string {
     sort: options.sort ?? undefined,
     page: options.page,
   });
-  if (!options.scenario || options.scenario === "normal") return path;
-  return `${path}${path.includes("?") ? "&" : "?"}mock=${encodeURIComponent(options.scenario)}`;
 }
 
 type OrderSortLink = {
@@ -104,12 +111,7 @@ export function orderSortLinks(
   options: OrdersHrefOptions,
 ): OrderSortLinks {
   const hrefFor = (sort: OrderSort | null) =>
-    ordersHref(locale, {
-      filters: options.filters,
-      q: options.q,
-      sort,
-      scenario: options.scenario,
-    });
+    ordersHref(locale, { filters: options.filters, q: options.q, sort });
 
   if (options.sort === "oldest") {
     return {

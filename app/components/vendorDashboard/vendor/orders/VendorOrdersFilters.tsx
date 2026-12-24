@@ -15,6 +15,7 @@ import {
   type OrderFilters,
   type OrderSort,
 } from "@/app/helpers/dashboard/vendorOrdersView";
+import { focusOrdersCount } from "@/app/helpers/dashboard/ordersCount";
 import { formatNumber } from "@/app/helpers/global/formatNumber";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import type { Locale } from "@/app/lib/global/locales";
@@ -33,13 +34,11 @@ export default function VendorOrdersFilters({
   filters,
   q,
   sort,
-  scenario,
 }: {
   locale: Locale;
   filters: OrderFilters;
   q: string;
   sort: OrderSort | null;
-  scenario: string;
 }) {
   const t = useTranslation("vendorOrders.filters");
   const status = useTranslation("status");
@@ -57,12 +56,7 @@ export default function VendorOrdersFilters({
   function change(name: FilterName, value: string) {
     // "All" is an empty value: the address then names no filter of that kind.
     router.push(
-      ordersHref(locale, {
-        filters: { ...filters, [name]: value || null },
-        q,
-        sort,
-        scenario,
-      }),
+      ordersHref(locale, { filters: { ...filters, [name]: value || null }, q, sort }),
       { scroll: false },
     );
   }
@@ -107,8 +101,9 @@ export default function VendorOrdersFilters({
       </div>
       {active > 0 && (
         <Link
-          href={ordersHref(locale, { filters: NO_FILTERS, q, sort, scenario })}
+          href={ordersHref(locale, { filters: NO_FILTERS, q, sort })}
           scroll={false}
+          onClick={focusOrdersCount}
           className="inline-flex min-h-11 items-center px-1 text-[0.9rem] font-semibold text-awning-cobalt hover:underline"
         >
           {t.clear}

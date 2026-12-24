@@ -1,4 +1,5 @@
 import AdminOrderIdentity from "@/app/components/adminDashboard/admin/orders/AdminOrderIdentity";
+import AdminDeliveryBadge from "@/app/components/adminDashboard/shared/AdminDeliveryBadge";
 import AdminOrderStoreLabel from "@/app/components/adminDashboard/shared/AdminOrderStoreLabel";
 import Money from "@/app/components/global/Money";
 import SortableColumnHeader, {
@@ -26,7 +27,8 @@ export type AdminOrderTableSort = {
 export type AdminOrderRowsProps = {
   locale: Locale;
   orders: AdminOrderRow[];
-  scenario: string;
+  /** The time of this visit, to tell which orders the store is late on. */
+  now: number;
 };
 
 const head = "px-2 py-2 text-start text-[0.88rem] font-semibold whitespace-nowrap text-dusk-ink";
@@ -36,7 +38,7 @@ const cell = "px-2 py-2.5";
 export default function AdminOrdersTable({
   locale,
   orders,
-  scenario,
+  now,
   sort,
 }: AdminOrderRowsProps & { sort: AdminOrderTableSort }) {
   const t = getTranslations(locale, "adminOrders").table;
@@ -71,9 +73,9 @@ export default function AdminOrdersTable({
         </thead>
         <tbody className="divide-y divide-kerb-line text-night-ink">
           {orders.map((order) => (
-            <tr key={order.id} className="transition-colors duration-150 hover:bg-pavement/60">
+            <tr key={order.id} className="relative transition-colors duration-150 hover:bg-pavement/60">
               <td className={cn(cell, "ps-0")}>
-                <AdminOrderIdentity locale={locale} order={order} scenario={scenario} />
+                <AdminOrderIdentity locale={locale} order={order} />
               </td>
               <td className={cell}>
                 <AdminOrderStoreLabel store={order.store} size={24} />
@@ -94,10 +96,10 @@ export default function AdminOrdersTable({
                 <StatusBadge kind="payment" status={order.payment_status} />
               </td>
               <td className={cn(cell, "pe-0")}>
-                <StatusBadge
-                  kind="delivery"
+                <AdminDeliveryBadge
+                  locale={locale}
                   status={order.fulfillment_status}
-                  needsAction={adminDeliveryNeedsAction(order)}
+                  late={adminDeliveryNeedsAction(order, now)}
                 />
               </td>
             </tr>

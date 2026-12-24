@@ -7,14 +7,14 @@ import { restockedAt } from "@/app/helpers/dashboard/adminOrderView";
 import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { formatNumber } from "@/app/helpers/global/formatNumber";
 import { formatPlural } from "@/app/helpers/global/formatPlural";
+import { getTranslations } from "@/app/helpers/global/getTranslations";
 import { richMessage } from "@/app/helpers/global/richMessage";
-import { useTranslation } from "@/app/hooks/global/useTranslations";
-import type { AdminOrderProgress } from "@/app/lib/dashboard/adminOrderTypes";
 import type { Locale } from "@/app/lib/global/locales";
+import type { AdminOrder } from "@/app/lib/global/orderTypes";
 
 /* The bought products, one compact row per product with quantity, unit price and line total. */
-export default function AdminOrderItems({ locale, order }: { locale: Locale; order: AdminOrderProgress }) {
-  const t = useTranslation("adminOrderDetails.items");
+export default function AdminOrderItems({ locale, order }: { locale: Locale; order: AdminOrder }) {
+  const t = getTranslations(locale, "adminOrderDetails").items;
   const count = order.items.reduce((sum, item) => sum + item.qty, 0);
   const backInStockAt = restockedAt(order);
 

@@ -1,7 +1,7 @@
 import { adminAlertIcons } from "@/app/helpers/dashboard/adminAlertIcons";
-import { alertOrderHref } from "@/app/helpers/dashboard/adminAlertHref";
 import { adminAlertNeedsAction } from "@/app/helpers/dashboard/adminAlertNeedsAction";
 import { adminAlertText } from "@/app/helpers/dashboard/adminAlertText";
+import { sampleOrderHref } from "@/app/helpers/dashboard/sampleOrderHref";
 import { sampleStoreHref } from "@/app/helpers/dashboard/sampleStoreHref";
 import AdminOrderLink from "@/app/components/adminDashboard/shared/AdminOrderLink";
 import AlertResolution from "@/app/components/adminDashboard/admin/alerts/AlertResolution";
@@ -77,9 +77,8 @@ export default function AlertCard({ alert, locale, scenario, onResolve }: Props)
           <li>
             {order ? (
               <AdminOrderLink
-                locale={locale}
+                href={sampleOrderHref(locale, order)}
                 number={order}
-                scenario={scenario}
                 className="-my-2.5 text-[0.85rem] whitespace-nowrap"
               />
             ) : (
@@ -100,7 +99,7 @@ export default function AlertCard({ alert, locale, scenario, onResolve }: Props)
             <PillLink
               variant="lineSmall"
               className="min-h-11"
-              href={alertOrderHref(locale, order, scenario)}
+              href={sampleOrderHref(locale, order)}
             >
               {t.openOrder}
               <span className="sr-only"> {order}</span>

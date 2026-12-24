@@ -22,8 +22,3 @@ export function alertsHref(
     scenario,
   );
 }
-
-/** An alert's order, with the development state switch (?mock=) kept. */
-export function alertOrderHref(locale: Locale, orderNumber: string, scenario: string): string {
-  return withScenario(routes.admin.order(locale, orderNumber), scenario);
-}

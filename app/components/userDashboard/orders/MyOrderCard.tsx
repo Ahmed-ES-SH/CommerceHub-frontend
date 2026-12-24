@@ -2,13 +2,14 @@ import { Fragment } from "react";
 import { ArrowRight } from "lucide-react";
 import LocalTime from "@/app/components/global/LocalTime";
 import Money from "@/app/components/global/Money";
+import OrderNumber from "@/app/components/global/OrderNumber";
 import MyOrderAction from "@/app/components/userDashboard/orders/MyOrderAction";
 import MyOrderPhotos from "@/app/components/userDashboard/orders/MyOrderPhotos";
 import MyOrderStatusRows from "@/app/components/userDashboard/orders/MyOrderStatusRows";
 import BuyAgainButton from "@/app/components/userDashboard/shared/BuyAgainButton";
 import { formatPlural } from "@/app/helpers/global/formatPlural";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
-import type { MyOrder } from "@/app/helpers/dashboard/getMyOrders";
+import type { MyOrder } from "@/app/lib/dashboard/orderListTypes";
 import type { Locale } from "@/app/lib/global/locales";
 
 type MyOrderCardProps = { order: MyOrder; locale: Locale };
@@ -40,7 +41,7 @@ export default function MyOrderCard({ order, locale }: MyOrderCardProps) {
         <div className="flex min-w-0 flex-col gap-1">
           <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
             <span className="tnum font-heading text-[1.15rem] leading-none font-extrabold">
-              <bdi>{order.number}</bdi>
+              <OrderNumber number={order.number} />
             </span>
             <LocalTime
               iso={order.placed_at}

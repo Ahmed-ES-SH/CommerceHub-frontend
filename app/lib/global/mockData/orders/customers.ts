@@ -1,19 +1,24 @@
 import type { AdminOrderCustomer, ShippingAddress } from "@/app/lib/global/orderTypes";
 
+export type MockCustomer = Omit<AdminOrderCustomer, "is_hidden">;
+
 export type MockCustomerProfile = {
-  customer: AdminOrderCustomer;
+  customer: MockCustomer;
   address: ShippingAddress;
 };
+
+type OptionalAddressPart = "line2" | "state" | "phone";
 
 function profile(
   id: string,
   name: string,
   email: string,
-  address: Omit<ShippingAddress, "recipient_name">,
+  address: Omit<ShippingAddress, "recipient_name" | OptionalAddressPart> &
+    Partial<Pick<ShippingAddress, OptionalAddressPart>>,
 ): MockCustomerProfile {
   return {
     customer: { id, name, email },
-    address: { recipient_name: name, ...address },
+    address: { recipient_name: name, line2: null, state: null, phone: null, ...address },
   };
 }
 

@@ -42,10 +42,25 @@
   "seeOrderLabel": "See order {number} from {store}",
   "payBefore": "Pay before {time}",
   "continuePayment": "Continue payment",
+  "paymentClosed": "This order can't be paid for any more.",
   "goToCart": "Go to cart",
   "buyAgain": "Buy again",
   "buyAgainLabel": "Buy again: order {number}",
-  "buyAgainNotConnected": "Buy again isn't connected yet.",
+  "buyAgainBusy": "Adding…",
+  "buyAgainResult": {
+    "added": "Added to your cart",
+    "stockFailed": "We couldn't check the stock, so nothing was added. Try again.",
+    "partTitle": "Not everything was added",
+    "noneTitle": "Nothing was added",
+    "addedList": "Added to your cart",
+    "fewerList": "Fewer than you bought",
+    "onlyAdded": "{product}: only {quantity} added",
+    "cartHolds": "{product}: your cart has {quantity}, the most you can buy right now",
+    "unavailableList": "Left out: sold out or no longer sold",
+    "cartFullList": "Left out: your cart is full (50 different items)",
+    "unconfirmedList": "We couldn't confirm these. Check your cart before you add them again.",
+    "close": "Close"
+  },
   "andMore": {
     "one": "and {count} more",
     "other": "and {count} more"
@@ -83,6 +98,8 @@
     "order": "Order",
     "items": "What you bought",
     "receipt": "What you paid",
+    "orderSummary": "Order summary",
+    "paidAnotherAmount": "The amount you paid didn't match this total.",
     "subtotal": "Subtotal",
     "discount": "Discount",
     "shipping": "Shipping",
@@ -101,7 +118,8 @@
     "delivery": "Where your order is",
     "placedOn": "From {store}, placed on {date}",
     "visitStore": "Visit store",
-    "storeUnavailable": "{store} is unavailable right now. Your order is still valid.",
+    "storeUnavailable": "{store} is unavailable right now.",
+    "orderStillValid": "Your order is still valid.",
     "qtyPrice": "{count} × {price}",
     "waitingPayment": "Your order isn't paid yet. We're holding your items until {time}.",
     "waitingNoDeadline": "Your order isn't paid yet.",
@@ -115,7 +133,18 @@
     "cancelledRefunding": "This order was cancelled. The full {amount} is on its way back to you.",
     "cancelledRefunded": "This order was cancelled. We sent the full {amount} back.",
     "refundFailed": "Your refund of {amount} didn't go through. Our team has been alerted and is working on it. You don't need to do anything.",
+    "mismatchRefunding": "The amount paid didn't match the order, so it was cancelled. What you paid is on its way back to you.",
+    "mismatchRefunded": "The amount paid didn't match the order, so it was cancelled. We sent back what you paid.",
+    "mismatchRefundFailed": "The amount paid didn't match the order, and your refund didn't go through. Our team has been alerted and is working on it. You don't need to do anything.",
     "statusUnavailable": "We can't show delivery details for this order yet.",
+    "paymentClosed": "This order can't be paid for any more, because its payment page is closed. Your items are still in your cart, so you can check out again.",
+    "confirmingPayment": "Your payment went through. We're confirming your order.",
+    "loadFailed": {
+      "title": "Your order didn't load.",
+      "body": "Try again.",
+      "tryAgain": "Try again",
+      "retrying": "Trying again…"
+    },
     "panel": {
       "cancelTitle": "Need to cancel?",
       "cancelText": "You can cancel until {store} starts processing the order. You get the full {amount} back.",
@@ -139,9 +168,12 @@
       "busy": "Cancelling…",
       "cancelledRefund": "Order cancelled. Your refund is on its way.",
       "cancelledUnpaid": "Order cancelled. You weren't charged.",
-      "tooLate": "{store} just started on this order, so it can't be cancelled any more.",
-      "alreadyPaid": "Your payment already went through, so the order is confirmed. You can still cancel it and get your money back.",
-      "failed": "Your order wasn't cancelled. Check your connection and try again."
+      "notCancellable": "This order can't be cancelled any more. Its latest status is shown on this page.",
+      "alreadyPaid": "Your payment already went through, so the order wasn't cancelled. Once it is confirmed, you can still cancel it and get your money back.",
+      "failed": "Your order wasn't cancelled. Try again.",
+      "tooMany": "Too many tries. Your order wasn't cancelled. Wait a minute, then try again.",
+      "noAnswer": "We couldn't confirm the cancellation. Check the order before you try again.",
+      "gone": "We couldn't find this order any more."
     },
     "events": {
       "orderPlaced": "Order placed",
@@ -156,6 +188,7 @@
       "orderEnded": "Order ended",
       "refundStarted": "Refund started",
       "refundFailed": "Refund failed",
+      "refundReturned": "Your bank sent the refund back",
       "statusChanged": "Order updated"
     },
     "actors": {
@@ -168,7 +201,7 @@
       "SESSION_EXPIRED": "The time to pay ran out",
       "ASYNC_PAYMENT_FAILED": "The payment failed",
       "CUSTOMER_ABANDONED": "You cancelled before paying, or changed your cart and checked out again",
-      "STORE_SUSPENDED": "The store became unavailable",
+      "STORE_UNAVAILABLE": "The store became unavailable",
       "CUSTOMER_CANCELLED": "You cancelled the order",
       "VENDOR_CANCELLED": "{store} cancelled the order",
       "ADMIN_CANCELLED": "The CommerceHub team cancelled the order",

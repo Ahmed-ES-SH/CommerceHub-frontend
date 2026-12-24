@@ -7,6 +7,7 @@ import AlertsSummary from "@/app/components/adminDashboard/admin/alerts/AlertsSu
 import AlertsToolbar from "@/app/components/adminDashboard/admin/alerts/AlertsToolbar";
 import ResolvedAlertsPreview from "@/app/components/adminDashboard/admin/alerts/ResolvedAlertsPreview";
 import AdminAlertResolveDialog from "@/app/components/adminDashboard/shared/AdminAlertResolveDialog";
+import AdminRefundCaution from "@/app/components/adminDashboard/shared/AdminRefundCaution";
 import DashboardListFrame from "@/app/components/global/DashboardListFrame";
 import { adminAlertsView, type AdminAlertsData } from "@/app/helpers/dashboard/adminAlertsView";
 import { useResolveAdminAlert } from "@/app/hooks/dashboard/useResolveAdminAlert";
@@ -58,7 +59,6 @@ export default function AlertsList({ locale, scenario, currentPage, lastPage, ..
       {data.state === "open" && (
         <AlertsSummary
           locale={locale}
-          scenario={scenario}
           openCount={view.openCount}
           mostUrgent={filtered ? null : view.mostUrgent}
           onResolve={resolve.open}
@@ -111,13 +111,25 @@ export default function AlertsList({ locale, scenario, currentPage, lastPage, ..
       )}
       {resolve.alert && (
         <AdminAlertResolveDialog
-          alert={resolve.alert}
-          locale={locale}
+          typeTitle={t.titles[resolve.alert.type]}
+          orderNumber={resolve.alert.order_number}
+          storeName={resolve.alert.store.name}
           busy={resolve.busy}
-          error={resolve.error}
+          noteTooLong={resolve.error === "NOTE_TOO_LONG"}
+          error={resolve.error === "FAILED" ? t.resolveFailed : null}
           onCancel={resolve.close}
           onConfirm={resolve.confirm}
-        />
+        >
+          {resolve.alert.type === "refund_failed" && resolve.alert.amount_cents !== null && (
+            <p className="text-dusk-ink">
+              <AdminRefundCaution
+                locale={locale}
+                customerName={resolve.alert.customer.name}
+                cents={resolve.alert.amount_cents}
+              />
+            </p>
+          )}
+        </AdminAlertResolveDialog>
       )}
     </>
   );

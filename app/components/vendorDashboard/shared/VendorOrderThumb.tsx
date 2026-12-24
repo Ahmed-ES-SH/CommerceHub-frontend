@@ -1,6 +1,6 @@
 import Image from "next/image";
 import ProductIcon from "@/app/components/global/ProductIcon";
-import type { ImageResource } from "@/app/lib/global/catalogTypes";
+import type { OrderImage } from "@/app/lib/global/orderTypes";
 import type { ProductIconName } from "@/app/lib/global/productIcons";
 
 const SIZES = {
@@ -22,7 +22,7 @@ export default function VendorOrderThumb({
   name,
   size,
 }: {
-  image: ImageResource | null;
+  image: OrderImage | null;
   icon: ProductIconName;
   name?: string;
   size: keyof typeof SIZES;

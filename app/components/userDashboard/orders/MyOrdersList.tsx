@@ -1,6 +1,6 @@
 import MyOrderWindow from "@/app/components/userDashboard/orders/MyOrderWindow";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
-import type { MyOrder } from "@/app/helpers/dashboard/getMyOrders";
+import type { MyOrder } from "@/app/lib/dashboard/orderListTypes";
 import type { Locale } from "@/app/lib/global/locales";
 
 type MyOrdersListProps = { locale: Locale; orders: MyOrder[] };

@@ -1,33 +1,40 @@
 import { CircleAlert } from "lucide-react";
-import Link from "next/link";
 import AdminOrderLink from "@/app/components/adminDashboard/shared/AdminOrderLink";
 import AdminOrderPhoto from "@/app/components/adminDashboard/shared/AdminOrderPhoto";
 import AdminOrderStoreLabel from "@/app/components/adminDashboard/shared/AdminOrderStoreLabel";
 import LocalTime from "@/app/components/global/LocalTime";
 import Money from "@/app/components/global/Money";
 import PillLink from "@/app/components/global/PillLink";
-import { withScenario } from "@/app/helpers/dashboard/adminStoresView";
-import { formatMessage } from "@/app/helpers/global/formatMessage";
-import { formatNumber } from "@/app/helpers/global/formatNumber";
+import { formatPlural } from "@/app/helpers/global/formatPlural";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
 import { richMessage } from "@/app/helpers/global/richMessage";
 import type { AdminFailedRefund } from "@/app/lib/dashboard/adminTypes";
 import type { Locale } from "@/app/lib/global/locales";
+import type { PaymentStatus } from "@/app/lib/global/orderTypes";
 import { routes } from "@/app/lib/global/routes";
+import type { Messages } from "@/app/lib/global/translations";
+
+/*
+  The alert stays open while the request to Stripe keeps failing (the refund may
+  still have been made) and after a later request worked.
+*/
+function refundSentence(status: PaymentStatus, t: Messages["adminOrders"]["refundFailed"]): string {
+  if (status === "refund_failed") return t.stillOwed;
+  return status === "refunded" ? t.refundedSince : t.requestFailing;
+}
 
 /* The refund that has waited longest and still needs a person, kept to one dense row above the list. */
 export default function AdminOrdersRefundFailed({
   locale,
   refund,
   openCount,
-  scenario,
 }: {
   locale: Locale;
   refund: AdminFailedRefund;
   openCount: number;
-  scenario: string;
 }) {
   const t = getTranslations(locale, "adminOrders").refundFailed;
+  const href = routes.admin.order(locale, refund.order_number);
 
   return (
     <section
@@ -42,13 +49,7 @@ export default function AdminOrdersRefundFailed({
             {t.title}
           </h2>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 sm:contents">
-            <AdminOrderLink
-              locale={locale}
-              number={refund.order_number}
-              scenario={scenario}
-              onDark
-              className="min-h-0 text-[0.95rem]"
-            />
+            <AdminOrderLink href={href} number={refund.order_number} onDark className="min-h-0 text-[0.95rem]" />
             {refund.amount_cents !== null && (
               <Money
                 cents={refund.amount_cents}
@@ -59,22 +60,17 @@ export default function AdminOrdersRefundFailed({
           </div>
         </div>
         <p className="min-w-0 text-[0.9rem] text-ink-light max-sm:col-span-2">
-          {richMessage(t.stillOwed, { customer: <bdi>{refund.customer_name}</bdi> })}
+          {richMessage(refundSentence(refund.payment_status, t), { customer: <bdi>{refund.customer_name}</bdi> })}
         </p>
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.84rem] max-sm:col-span-2 max-sm:w-full">
           <AdminOrderStoreLabel store={refund.store} size={24} />
           <LocalTime iso={refund.alerted_at} locale={locale} kind="dateTime" className="text-ink-haze" />
           {openCount > 1 && (
-            <Link
-              href={withScenario(routes.admin.alerts(locale), scenario)}
-              className="ms-auto inline-flex min-h-11 items-center font-semibold text-canvas-white underline underline-offset-4 hover:text-marigold"
-            >
-              {formatMessage(t.seeAll, { count: formatNumber(openCount, locale) })}
-            </Link>
+            <span className="tnum font-semibold">{formatPlural(t.openCount, openCount, locale)}</span>
           )}
         </div>
         <PillLink
-          href={withScenario(routes.admin.order(locale, refund.order_number), scenario)}
+          href={href}
           variant="accent"
           className="ms-auto shrink-0 max-sm:col-span-2 max-sm:w-full max-sm:justify-center"
         >

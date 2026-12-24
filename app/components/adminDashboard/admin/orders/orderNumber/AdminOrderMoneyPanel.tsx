@@ -4,11 +4,11 @@ import LocalTime from "@/app/components/global/LocalTime";
 import Money from "@/app/components/global/Money";
 import type { AdminMoneyState, AdminOrderMoney } from "@/app/helpers/dashboard/adminOrderView";
 import { firstName } from "@/app/helpers/dashboard/firstName";
+import { getTranslations } from "@/app/helpers/global/getTranslations";
 import { possessive } from "@/app/helpers/global/possessive";
 import { richMessage } from "@/app/helpers/global/richMessage";
-import { useTranslation } from "@/app/hooks/global/useTranslations";
-import type { AdminOrderProgress } from "@/app/lib/dashboard/adminOrderTypes";
 import type { Locale } from "@/app/lib/global/locales";
+import type { AdminOrder } from "@/app/lib/global/orderTypes";
 import { cn } from "@/app/lib/global/utils";
 
 /* Who has the money of this order. Every amount comes from the server; the state chooses the sentence. */
@@ -18,29 +18,30 @@ export default function AdminOrderMoneyPanel({
   money,
 }: {
   locale: Locale;
-  order: AdminOrderProgress;
+  order: AdminOrder;
   money: AdminOrderMoney;
 }) {
-  const t = useTranslation("adminOrderDetails.money");
+  const t = getTranslations(locale, "adminOrderDetails").money;
+  const customerName = order.customer.name;
   const hasAmounts = money.state === "share" || money.customerCents !== null;
 
   return (
     <AdminOrderPanel id="order-money-title" title={t.title}>
       {money.state === "share" ? (
-        <SplitBar shareCents={order.vendor_share_cents} feeCents={order.platform_fee_cents} />
+        <SplitBar shareCents={money.shareCents} feeCents={money.feeCents} />
       ) : (
         <CustomerMoney
           locale={locale}
-          customerName={order.customer_name}
+          customerName={customerName}
           state={money.state}
           cents={money.customerCents}
         />
       )}
-      {hasAmounts && <ShareAndFee locale={locale} order={order} money={money} />}
+      {hasAmounts && <ShareAndFee locale={locale} storeName={order.store.name} money={money} />}
       {money.returnedCents !== null && (
         <dl className="mt-auto border-t-2 border-night-ink pt-3">
           <MoneyLine
-            label={richMessage(t.returnedSoFar, { customer: <bdi>{firstName(order.customer_name)}</bdi> })}
+            label={richMessage(t.returnedSoFar, { customer: <bdi>{firstName(customerName)}</bdi> })}
           >
             <Money cents={money.returnedCents} locale={locale} className="text-[1.3rem] leading-none" />
           </MoneyLine>
@@ -71,7 +72,7 @@ function CustomerMoney({
   state: Exclude<AdminMoneyState, "share">;
   cents: number | null;
 }) {
-  const t = useTranslation("adminOrderDetails.money");
+  const t = getTranslations(locale, "adminOrderDetails").money;
 
   return (
     <div className="flex flex-col gap-2">
@@ -89,16 +90,16 @@ function CustomerMoney({
 
 function ShareAndFee({
   locale,
-  order,
+  storeName,
   money,
 }: {
   locale: Locale;
-  order: AdminOrderProgress;
+  storeName: string;
   money: AdminOrderMoney;
 }) {
-  const t = useTranslation("adminOrderDetails.money");
-  const store = <bdi>{possessive(order.store_name, locale)}</bdi>;
-  const takenBackOn = money.takenBackAt && <LocalTime iso={money.takenBackAt} locale={locale} kind="date" />;
+  const t = getTranslations(locale, "adminOrderDetails").money;
+  const store = <bdi>{possessive(storeName, locale)}</bdi>;
+  const takenBackOn = money.takenBack && <LocalTime iso={money.takenBack.at} locale={locale} kind="date" />;
 
   return (
     <dl className="flex flex-col gap-3">
@@ -106,7 +107,13 @@ function ShareAndFee({
         swatch="share"
         label={
           <>
-            {takenBackOn ? richMessage(t.shareTakenBack, { store, date: takenBackOn }) : richMessage(t.share, { store })}
+            {money.takenBack
+              ? richMessage(t.shareTakenBack, {
+                  store,
+                  amount: <Money cents={money.takenBack.cents} locale={locale} className="tnum" />,
+                  date: takenBackOn,
+                })
+              : richMessage(t.share, { store })}
             {money.share && (
               <span className="block text-[0.9rem] text-dusk-ink">
                 {richMessage(money.share.onHold ? t.onHold : t.available, {
@@ -117,10 +124,10 @@ function ShareAndFee({
           </>
         }
       >
-        <Money cents={order.vendor_share_cents} locale={locale} />
+        <Money cents={money.shareCents} locale={locale} />
       </MoneyLine>
       <MoneyLine swatch="fee" label={takenBackOn ? richMessage(t.feeGivenBack, { date: takenBackOn }) : t.fee}>
-        <Money cents={order.platform_fee_cents} locale={locale} />
+        <Money cents={money.feeCents} locale={locale} />
       </MoneyLine>
     </dl>
   );

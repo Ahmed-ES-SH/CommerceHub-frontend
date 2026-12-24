@@ -1,15 +1,15 @@
 import { Package } from "lucide-react";
 import PillLink from "@/app/components/global/PillLink";
+import { vendorOrderSearchHref } from "@/app/helpers/dashboard/vendorOrderSearchHref";
 import { formatPlural } from "@/app/helpers/global/formatPlural";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
 import type { VendorOrderSummary } from "@/app/lib/dashboard/vendorTypes";
 import type { Locale } from "@/app/lib/global/locales";
-import { routes } from "@/app/lib/global/routes";
 
 /*
   The line of what the seller has to do (build notes 04): an order that waits
-  to be packed. The link opens that order. A store with nothing to pack has
-  no line.
+  to be packed. The link looks that order up in the list. A store with nothing
+  to pack has no line.
 */
 export default function VendorOverviewAttention({
   locale,
@@ -32,7 +32,7 @@ export default function VendorOverviewAttention({
         {formatPlural(t.ordersToPrepare, count, locale)}
       </p>
       <PillLink
-        href={routes.vendor.order(locale, order.number)}
+        href={vendorOrderSearchHref(locale, order.number)}
         variant="lineSmall"
         className="max-md:ms-auto"
       >

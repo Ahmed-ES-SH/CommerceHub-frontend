@@ -12,7 +12,6 @@ export type AdminScenario =
   | "negative"
   | "resolve-failed"
   | "save-failed"
-  | "order-changed"
   | "balance-changed"
   | "no-failed-refund"
   | "no-sales"
@@ -117,7 +116,9 @@ export type AdminAlert = {
 };
 
 /** What a store's tile and name need, without its owner. */
-export type AdminOrderStoreTile = Pick<AdminOrder["store"], "slug" | "name"> & AdminStorePicture;
+export type AdminOrderStoreTile = Pick<AdminOrder["store"], "slug" | "name"> &
+  AdminStoreLook &
+  Partial<AdminStorePicture>;
 
 /** The product whose photo stands for the whole order. */
 export type AdminOrderFirstItem = Pick<AdminOrder["items"][number], "product_name" | "icon" | "image">;
@@ -143,6 +144,8 @@ export type AdminOrderRow = Pick<
 /** The order of an open "Refund failed" alert, as the panel above the Orders list shows it. */
 export type AdminFailedRefund = {
   order_number: string;
+  /** `refund_pending` while the request to Stripe keeps failing; `refunded` once a later one worked. */
+  payment_status: PaymentStatus;
   customer_name: string;
   amount_cents: number | null;
   alerted_at: string;

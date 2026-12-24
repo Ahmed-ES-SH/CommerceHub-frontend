@@ -1,11 +1,11 @@
 import Link from "next/link";
+import LocalTime from "@/app/components/global/LocalTime";
 import Money from "@/app/components/global/Money";
 import SortableColumnHeader, {
   type SortDirection,
 } from "@/app/components/global/SortableColumnHeader";
 import StatusBadge from "@/app/components/global/StatusBadge";
 import VendorOrderThumb from "@/app/components/vendorDashboard/shared/VendorOrderThumb";
-import { formatVendorDate } from "@/app/helpers/dashboard/formatVendorDates";
 import { needsDeliveryAction } from "@/app/helpers/dashboard/needsDeliveryAction";
 import { formatPlural } from "@/app/helpers/global/formatPlural";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
@@ -35,11 +35,14 @@ export default function VendorOrderTable({
   locale,
   orders,
   sort,
+  hrefFor = (orderNumber) => routes.vendor.order(locale, orderNumber),
 }: {
   locale: Locale;
   orders: VendorOrderSummary[];
   /** When present, the Order and Total headers sort the list. */
   sort?: VendorOrderTableSort;
+  /** Where a row leads, when it isn't the order's own page. */
+  hrefFor?: (orderNumber: string) => string;
 }) {
   const t = getTranslations(locale, "vendorOrders");
   const columns = t.columns;
@@ -102,7 +105,7 @@ export default function VendorOrderTable({
             >
               <td className="py-2.5 ps-0 pe-3">
                 <Link
-                  href={routes.vendor.order(locale, order.number)}
+                  href={hrefFor(order.number)}
                   className="group flex min-h-11 items-center gap-3.5"
                 >
                   <VendorOrderThumb
@@ -118,7 +121,7 @@ export default function VendorOrderTable({
                       {order.number}
                     </bdi>
                     <span className="text-[0.84rem] whitespace-nowrap text-dusk-ink">
-                      {formatVendorDate(order.placed_at, locale)}
+                      <LocalTime iso={order.placed_at} locale={locale} kind="day" />
                     </span>
                   </span>
                 </Link>

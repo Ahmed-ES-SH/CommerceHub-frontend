@@ -19,11 +19,10 @@ import {
   type AdminOrderEvent,
   type AdminOrderEventKey,
 } from "@/app/helpers/dashboard/adminOrderTimeline";
+import { getTranslations } from "@/app/helpers/global/getTranslations";
 import { richMessage } from "@/app/helpers/global/richMessage";
-import { useTranslation } from "@/app/hooks/global/useTranslations";
-import type { AdminOrderProgress } from "@/app/lib/dashboard/adminOrderTypes";
 import type { Locale } from "@/app/lib/global/locales";
-import type { OrderHistoryEntry } from "@/app/lib/global/orderTypes";
+import type { AdminOrder, AdminOrderHistoryEntry } from "@/app/lib/global/orderTypes";
 import { cn } from "@/app/lib/global/utils";
 
 const ICONS: Record<AdminOrderEventKey, LucideIcon> = {
@@ -31,36 +30,40 @@ const ICONS: Record<AdminOrderEventKey, LucideIcon> = {
   paymentReceived: CreditCard,
   latePayment: CreditCard,
   wrongAmount: CreditCard,
+  paidAfterFailure: CreditCard,
   paymentFailed: CircleAlert,
   timeRanOut: Clock,
   expiredPaymentFailed: Clock,
   abandoned: Clock,
   storeSuspended: Clock,
+  paymentNotStarted: Clock,
   customerCancelled: Ban,
   vendorCancelled: Ban,
   adminCancelled: Ban,
-  mismatchCancelled: Ban,
   refundStarted: RotateCcw,
   refundArrived: RotateCcw,
   refundFailed: CircleAlert,
+  refundReturned: CircleAlert,
   processingStarted: Settings,
   shipped: Truck,
   delivered: PackageCheck,
   statusChanged: CircleDot,
 };
 
-const FAILED_EVENTS: readonly AdminOrderEventKey[] = ["paymentFailed", "refundFailed"];
+const FAILED_EVENTS: readonly AdminOrderEventKey[] = ["paymentFailed", "refundFailed", "refundReturned"];
+
+type EventProps = { locale: Locale; order: AdminOrder; event: AdminOrderEvent };
 
 /* "What happened", newest first: what changed on the start side, why on the end side. */
-export default function AdminOrderTimeline({ locale, order }: { locale: Locale; order: AdminOrderProgress }) {
-  const t = useTranslation("adminOrderDetails.timeline");
+export default function AdminOrderTimeline({ locale, order }: { locale: Locale; order: AdminOrder }) {
+  const t = getTranslations(locale, "adminOrderDetails").timeline;
 
   return (
     <AdminOrderPanel id="order-timeline-title" title={t.title}>
       <ol aria-label={t.label} className="flex flex-col divide-y divide-kerb-line">
-        {adminOrderEvents(order).map((event) => (
+        {adminOrderEvents(order.history).map((event) => (
           <li
-            key={event.at}
+            key={event.id}
             className="grid grid-cols-1 items-start gap-4 py-4 first:pt-0 last:pb-0 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] md:gap-6"
           >
             <div className="flex min-w-0 items-start gap-3">
@@ -70,7 +73,7 @@ export default function AdminOrderTimeline({ locale, order }: { locale: Locale; 
                 <div className="flex min-w-0 flex-col gap-1">
                   <p className="text-[0.84rem] font-semibold text-dusk-ink">{t.changed}</p>
                   {event.changes.map((change) => (
-                    <StatusChange key={`${change.axis}-${change.to}`} change={change} />
+                    <StatusChange key={change.id} locale={locale} change={change} />
                   ))}
                 </div>
               </div>
@@ -85,10 +88,6 @@ export default function AdminOrderTimeline({ locale, order }: { locale: Locale; 
     </AdminOrderPanel>
   );
 }
-
-type ActorNames = { admin: string; system: string; stripe: string };
-
-type EventProps = { locale: Locale; order: AdminOrderProgress; event: AdminOrderEvent };
 
 function EventIcon({ event }: { event: AdminOrderEvent }) {
   const Icon = ICONS[event.key];
@@ -107,7 +106,7 @@ function EventIcon({ event }: { event: AdminOrderEvent }) {
 }
 
 function EventHeading({ locale, order, event }: EventProps) {
-  const t = useTranslation("adminOrderDetails.timeline");
+  const t = getTranslations(locale, "adminOrderDetails").timeline;
 
   return (
     <div className="flex min-w-0 flex-col gap-0.5">
@@ -121,12 +120,15 @@ function EventHeading({ locale, order, event }: EventProps) {
   );
 }
 
-function actorName(actor: AdminOrderEvent["actor"], order: AdminOrderProgress, names: ActorNames): string {
+type ActorNames = { admin: string; system: string; stripe: string };
+
+function actorName(actor: AdminOrderEvent["actor"], order: AdminOrder, names: ActorNames): string {
   switch (actor.actor_type) {
     case "customer":
-      return actor.actor_name ?? order.customer_name;
+      return actor.actor_name ?? order.customer.name;
+    // A seller acts for the store, so the store is named.
     case "vendor":
-      return order.store_name;
+      return order.store.name;
     case "admin":
       return actor.actor_name ?? names.admin;
     case "system":
@@ -136,9 +138,9 @@ function actorName(actor: AdminOrderEvent["actor"], order: AdminOrderProgress, n
   }
 }
 
-function StatusChange({ change }: { change: OrderHistoryEntry }) {
-  const t = useTranslation("adminOrderDetails.timeline");
-  const status = useTranslation("status");
+function StatusChange({ locale, change }: { locale: Locale; change: AdminOrderHistoryEntry }) {
+  const t = getTranslations(locale, "adminOrderDetails").timeline;
+  const status = getTranslations(locale, "status");
   const parts = { order: status.orderLabel, payment: status.paymentLabel, delivery: status.deliveryLabel };
   const names: Record<string, string> = status[change.axis];
   const part = parts[change.axis];
@@ -154,14 +156,16 @@ function StatusChange({ change }: { change: OrderHistoryEntry }) {
 }
 
 function EventReason({ locale, order, event }: EventProps) {
-  const t = useTranslation("adminOrderDetails.timeline");
-  const reasons = useTranslation("adminOrderDetails.refundReasons");
-  const text = richMessage(t.events[event.key].why, {
-    customer: <bdi>{order.customer_name}</bdi>,
-    paid: order.paid_cents !== null && <Money cents={order.paid_cents} locale={locale} className="tnum" />,
-    total: <Money cents={order.total_cents} locale={locale} className="tnum" />,
-    reason: reasons[order.refund_failure_reason ?? "unknown"],
+  const t = getTranslations(locale, "adminOrderDetails");
+  // The amount of the message itself; without one, what the customer paid.
+  const cents = event.payment?.amount_cents ?? order.paid_amount_cents ?? order.totals.grand_total_cents;
+  const text = richMessage(t.timeline.events[event.key].why, {
+    customer: <bdi>{order.customer.name}</bdi>,
+    paid: <Money cents={cents} locale={locale} className="tnum" />,
+    total: <Money cents={order.totals.grand_total_cents} locale={locale} className="tnum" />,
+    reason: t.refundReasons[order.refund_failure_reason ?? "unknown"],
   });
+  const sentence = event.payment ? t.timeline.fromStripe : t.timeline.notFromStripe;
 
-  return <p className="text-[0.94rem]">{richMessage(event.fromStripe ? t.fromStripe : t.notFromStripe, { text })}</p>;
+  return <p className="text-[0.94rem]">{richMessage(sentence, { text })}</p>;
 }

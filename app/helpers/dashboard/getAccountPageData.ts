@@ -1,10 +1,11 @@
-import { getMyOrders, type MyOrder } from "@/app/helpers/dashboard/getMyOrders";
+import { loadMyOrders } from "@/app/helpers/dashboard/loadMyOrders";
 import type {
+  AccountOrdersSummary,
   AccountPageData,
-  AccountPageResult,
   AccountRecentOrder,
   AccountStoreFront,
 } from "@/app/lib/dashboard/accountTypes";
+import type { MyOrder } from "@/app/lib/dashboard/orderListTypes";
 import { mockStores, type MockStore } from "@/app/lib/global/mockData/stores";
 
 /** The latest orders shown in "Your orders" (build notes 17). */
@@ -40,46 +41,27 @@ function storeFrontOf(store: MockStore): AccountStoreFront {
   };
 }
 
-/*
-  The review state "no-orders" is My orders' "empty"; "one-order" keeps only
-  the newest order. Every other state reads the shopper's six sample orders.
-*/
-function ordersScenario(scenario: string): string {
-  return scenario === "no-orders" ? "empty" : scenario;
+async function loadOrdersSummary(): Promise<AccountOrdersSummary | null> {
+  const answer = await loadMyOrders();
+  if (!answer.ok) return null;
+
+  const { data, orderCount, storeCount } = answer.list;
+  const recent = data
+    .slice(0, RECENT_COUNT)
+    .map(recentOf)
+    .filter((order): order is AccountRecentOrder => order !== null);
+  return { orderCount, storeCount, recent };
 }
 
 /*
   What the Account settings page shows around the forms (build notes 17): the
-  shopper's order summary from GET /shopper/orders, and sample shopfronts.
-
-  SWAP POINT: replace the sample records with the API responses. A failed
-  call is { ok: false }; the page then shows its load-error panel, never an
-  empty account. The review states are opened with `?mock=` (loading,
-  failed, no-orders, one-order).
+  shopper's order summary, and sample shopfronts. The shop fronts and the store
+  of the review states stay samples until the API has them.
 */
-export async function getAccountPageData(scenario: string): Promise<AccountPageResult> {
-  const answer = await getMyOrders({ scenario: ordersScenario(scenario) });
-  if (!answer.ok) return { ok: false };
-
-  const newestFirst = scenario === "one-order" ? answer.list.data.slice(0, 1) : answer.list.data;
-  const recent = newestFirst
-    .slice(0, RECENT_COUNT)
-    .map(recentOf)
-    .filter((order): order is AccountRecentOrder => order !== null);
-
-  const counts =
-    scenario === "one-order"
-      ? {
-          orderCount: newestFirst.length,
-          storeCount: new Set(newestFirst.map((order) => order.store.slug)).size,
-        }
-      : { orderCount: answer.list.orderCount, storeCount: answer.list.storeCount };
-
-  const sampleStore = mockStores.find((store) => store.slug === SAMPLE_STORE_SLUG);
-  if (!sampleStore) return { ok: false };
-
-  const data: AccountPageData = {
-    orders: { ...counts, recent },
+export async function getAccountPageData(): Promise<AccountPageData> {
+  const sampleStore = mockStores.find((store) => store.slug === SAMPLE_STORE_SLUG) ?? mockStores[0];
+  return {
+    orders: await loadOrdersSummary(),
     streetStores: STREET_STORE_SLUGS.flatMap(
       (slug) => mockStores.find((store) => store.slug === slug) ?? [],
     ),
@@ -93,5 +75,4 @@ export async function getAccountPageData(scenario: string): Promise<AccountPageR
       rejection_reason: null,
     },
   };
-  return { ok: true, data };
 }

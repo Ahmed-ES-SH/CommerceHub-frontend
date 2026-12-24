@@ -6,8 +6,13 @@
   "loading": "Loading orders…",
   "refundFailed": {
     "title": "Refund failed",
-    "seeAll": "See all {count}",
     "stillOwed": "{customer} is still owed this money",
+    "requestFailing": "The refund request keeps failing. Check Stripe, and resolve the alert before you repay {customer}.",
+    "refundedSince": "The money has since been refunded to {customer}. Check Stripe, then mark the alert as resolved.",
+    "openCount": {
+      "one": "{count} refund needs a person",
+      "other": "Oldest of {count} refunds that need a person"
+    },
     "open": "Open order"
   },
   "filters": {

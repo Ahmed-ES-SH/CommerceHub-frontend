@@ -4,10 +4,9 @@ import VendorOrdersHeading from "@/app/components/vendorDashboard/vendor/orders/
 import VendorOrdersNext from "@/app/components/vendorDashboard/vendor/orders/VendorOrdersNext";
 import VendorOrdersNumbers from "@/app/components/vendorDashboard/vendor/orders/VendorOrdersNumbers";
 import VendorOrdersPanel from "@/app/components/vendorDashboard/vendor/orders/VendorOrdersPanel";
-import { loadVendorOrdersPage } from "@/app/helpers/dashboard/loadVendorOrdersPage";
+import { loadVendorOrders } from "@/app/helpers/dashboard/loadVendorOrders";
 import { ordersAddress } from "@/app/helpers/dashboard/vendorOrdersView";
 import { requireStoreOwner } from "@/app/helpers/global/currentUser";
-import { getMockScenario } from "@/app/helpers/global/getMockScenario";
 import type { Locale } from "@/app/lib/global/locales";
 
 export type VendorOrdersSearchParams = Promise<Record<string, string | string[] | undefined>>;
@@ -27,21 +26,8 @@ export default async function VendorOrdersScreen({
   searchParams: VendorOrdersSearchParams;
 }) {
   await requireStoreOwner(locale);
-  const params = await searchParams;
-  const scenario = getMockScenario(params);
-  const { filters, q, sort, page } = ordersAddress(params);
-
-  const outcome = await loadVendorOrdersPage(
-    {
-      status: filters.status ?? undefined,
-      payment: filters.payment ?? undefined,
-      delivery: filters.delivery ?? undefined,
-      q: q || undefined,
-      sort: sort ?? undefined,
-      page,
-    },
-    scenario,
-  );
+  const address = ordersAddress(await searchParams);
+  const outcome = await loadVendorOrders(address);
 
   if (!outcome.ok) {
     return (
@@ -53,12 +39,12 @@ export default async function VendorOrdersScreen({
   }
 
   const { list } = outcome;
-  const hasOrders = Object.values(list.counts).some((count) => count > 0);
+  const { filters, q, sort } = address;
 
   return (
     <>
       <VendorOrdersHeading locale={locale} />
-      {hasOrders ? (
+      {list.counts.all > 0 ? (
         <>
           <VendorOrdersNext locale={locale} order={list.next_to_prepare} />
           <VendorOrdersNumbers
@@ -67,16 +53,8 @@ export default async function VendorOrdersScreen({
             filters={filters}
             q={q}
             sort={sort}
-            scenario={scenario}
           />
-          <VendorOrdersPanel
-            locale={locale}
-            list={list}
-            filters={filters}
-            q={q}
-            sort={sort}
-            scenario={scenario}
-          />
+          <VendorOrdersPanel locale={locale} list={list} filters={filters} q={q} sort={sort} />
         </>
       ) : (
         <VendorOrdersEmpty locale={locale} />

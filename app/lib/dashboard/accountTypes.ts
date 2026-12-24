@@ -32,15 +32,14 @@ export type AccountStoreFront = {
 
 /** What the server hands the Account settings page (research R5, R6). */
 export type AccountPageData = {
-  orders: AccountOrdersSummary;
+  /** Null when the orders didn't load: that is not the same as having none. */
+  orders: AccountOrdersSummary | null;
   streetStores: AccountStreetStore[];
   /** In street order. A store opened a moment ago is not among them yet. */
   storeFronts: AccountStoreFront[];
   /** The store of the review states that need one (`?mock=with-store`). */
   sampleStore: SessionStore;
 };
-
-export type AccountPageResult = { ok: true; data: AccountPageData } | { ok: false };
 
 /** The words a save can fail with (contracts/ui-data.md). */
 export type AccountFailureCode = "WRONG_PASSWORD" | "DEMO_RESTRICTED" | "FAILED";

@@ -3,15 +3,15 @@ import ProductIcon from "@/app/components/global/ProductIcon";
 import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { formatNumber } from "@/app/helpers/global/formatNumber";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
-import type { MyOrder } from "@/app/helpers/dashboard/getMyOrders";
+import type { MyOrder } from "@/app/lib/dashboard/orderListTypes";
 import type { Locale } from "@/app/lib/global/locales";
 
 type MyOrderPhotosProps = { items: MyOrder["items"]; locale: Locale };
 
-/* Up to three 64px product tiles, with the quantity on any that carry more than one. */
+/* One or two 64px product tiles (build notes 18), with the quantity on any that carry more than one. */
 export default function MyOrderPhotos({ items, locale }: MyOrderPhotosProps) {
   const t = getTranslations(locale, "myOrders");
-  const photos = items.slice(0, 3);
+  const photos = items.slice(0, 2);
 
   return (
     <div className="flex shrink-0 items-start gap-2">

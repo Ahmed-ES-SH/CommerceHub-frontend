@@ -1,30 +1,13 @@
 import { notFound } from "next/navigation";
+import DashboardPageHeading from "@/app/components/global/DashboardPageHeading";
 import VendorOrderDetails from "@/app/components/vendorDashboard/vendor/orders/orderNumber/VendorOrderDetails";
 import VendorOrderFailure from "@/app/components/vendorDashboard/vendor/orders/orderNumber/VendorOrderFailure";
-import {
-  getVendorOrder,
-  getVendorOrderNeighbours,
-  vendorOrderNow,
-} from "@/app/helpers/dashboard/getVendorOrder";
-import { getSampleStore } from "@/app/helpers/dashboard/getSampleStore";
+import { loadVendorOrder } from "@/app/helpers/dashboard/loadVendorOrders";
 import { requireStoreOwner } from "@/app/helpers/global/currentUser";
-import { getMockScenario } from "@/app/helpers/global/getMockScenario";
+import { getTranslations } from "@/app/helpers/global/getTranslations";
+import { richMessage } from "@/app/helpers/global/richMessage";
 import type { Locale } from "@/app/lib/global/locales";
-import type { VendorOrder } from "@/app/lib/global/orderTypes";
-
-export type VendorOrderSearchParams = Promise<Record<string, string | string[] | undefined>>;
-
-type Loaded = { ok: true; order: VendorOrder | null } | { ok: false };
-
-/* A failed load is the contract's normal error: the panel, not "page not found". */
-async function loadOrder(orderNumber: string, scenario: string): Promise<Loaded> {
-  try {
-    return { ok: true, order: await getVendorOrder(orderNumber, scenario) };
-  } catch (error) {
-    console.error(error);
-    return { ok: false };
-  }
-}
+import { routes } from "@/app/lib/global/routes";
 
 /*
   One order of the seller (build notes 7). A wrong number and another
@@ -34,33 +17,37 @@ async function loadOrder(orderNumber: string, scenario: string): Promise<Loaded>
 export default async function VendorOrderScreen({
   locale,
   orderNumber,
-  searchParams,
 }: {
   locale: Locale;
   orderNumber: string;
-  searchParams: VendorOrderSearchParams;
 }) {
-  await requireStoreOwner(locale);
-  const params = await searchParams;
-  const scenario = getMockScenario(params);
-  const outcome = await loadOrder(orderNumber, scenario);
+  const { store } = await requireStoreOwner(locale);
+  const answer = await loadVendorOrder(orderNumber);
 
-  if (!outcome.ok) return <VendorOrderFailure />;
-  if (!outcome.order) notFound();
-
-  const store = getSampleStore(params);
+  if (!answer.ok) {
+    const t = getTranslations(locale, "vendorOrders").details;
+    return (
+      <>
+        <DashboardPageHeading
+          title={richMessage(t.title, { number: <bdi dir="ltr" className="tnum">{orderNumber}</bdi> })}
+          back={{ href: routes.vendor.orders(locale), label: t.back }}
+        />
+        <VendorOrderFailure />
+      </>
+    );
+  }
+  if (!answer.order) notFound();
 
   return (
     <VendorOrderDetails
-      // A new order number starts from the server's order, not from the last answer.
-      key={outcome.order.id}
+      // Another order starts without the last one's question and message.
+      key={answer.order.number}
       locale={locale}
-      order={outcome.order}
+      order={answer.order}
       storeStatus={store.status}
       storeName={store.name}
-      scenario={scenario}
-      neighbours={getVendorOrderNeighbours(outcome.order.number)}
-      now={vendorOrderNow(scenario)}
+      // The time of this request, to say whether the share is still on hold.
+      now={new Date().toISOString()}
     />
   );
 }

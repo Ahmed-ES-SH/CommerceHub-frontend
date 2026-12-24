@@ -15,6 +15,8 @@ type StoreNameProps = {
   before?: ReactNode;
   className?: string;
   style?: CSSProperties;
+  /** Keeps the name on one line, cut at its own end with an ellipsis, in its own direction. */
+  oneLine?: boolean;
 };
 
 /*
@@ -23,25 +25,27 @@ type StoreNameProps = {
   The name is vendor text, so it sits in <bdi>. The element itself keeps the
   page direction, so start/end placement set by the caller still mirrors.
 */
-export default function StoreName({ store, role, href, id, tabIndex, before, className, style }: StoreNameProps) {
+export default function StoreName({ store, role, href, id, tabIndex, before, className, style, oneLine }: StoreNameProps) {
   const props = {
     id,
     tabIndex,
     className,
     style: { ...storeNameStyle(store.theme.face, role), ...style },
   };
+  // The <bdi> has the name's direction, so the cut has to be on it.
+  const name = <bdi className={oneLine ? "block truncate print:whitespace-normal" : undefined}>{store.name}</bdi>;
   if (href) {
     return (
       <Link href={href} {...props}>
         {before}
-        <bdi>{store.name}</bdi>
+        {name}
       </Link>
     );
   }
   return (
     <span {...props}>
       {before}
-      <bdi>{store.name}</bdi>
+      {name}
     </span>
   );
 }

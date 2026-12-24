@@ -5,12 +5,6 @@
   "sections": "Account pages",
   "lede": "One account for every store on the street.",
   "loading": "Loading your account…",
-  "failed": {
-    "title": "Your account didn't load",
-    "body": "Check your connection and try again.",
-    "tryAgain": "Try again",
-    "retrying": "Trying again…"
-  },
   "errors": {
     "wrongPassword": "This password is wrong. Try again."
   },
@@ -98,6 +92,12 @@
     },
     "see": "See all orders",
     "viewOrder": "View order {number}",
+    "failed": {
+      "title": "Your orders didn't load",
+      "body": "The rest of your account still works.",
+      "tryAgain": "Try again",
+      "retrying": "Trying again…"
+    },
     "empty": {
       "title": "No orders yet",
       "body": "Your orders from every store appear here.",

@@ -1,49 +1,49 @@
 import type { ReactNode } from "react";
 import DialogShell from "@/app/components/global/DialogShell";
 import Money from "@/app/components/global/Money";
-import { ENABLE_CANCEL_AND_REFUND } from "@/app/helpers/dashboard/cancelMyOrder";
+import OrderNumber from "@/app/components/global/OrderNumber";
+import type { CancelQuestion } from "@/app/helpers/dashboard/cancelMyOrder";
 import { richMessage } from "@/app/helpers/global/richMessage";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
-import useCancelMyOrder from "@/app/hooks/dashboard/useCancelMyOrder";
+import type { CancelState } from "@/app/hooks/dashboard/useCancelMyOrder";
 import type { Locale } from "@/app/lib/global/locales";
 import type { ShopperOrder } from "@/app/lib/global/orderTypes";
 
 type Props = {
   order: ShopperOrder;
   locale: Locale;
-  cancelState: ReturnType<typeof useCancelMyOrder>;
+  cancelState: CancelState;
 };
 type Text = ReturnType<typeof useTranslation<"myOrders.details">>;
 
 export default function OrderCancelDialog({ order, locale, cancelState }: Props) {
   const t = useTranslation("myOrders.details");
-  const dialog = cancelState.dialog;
-  if (dialog === "refund" && !ENABLE_CANCEL_AND_REFUND) return null;
+  const { question, error } = cancelState;
   const amount = <Money cents={order.totals.grand_total_cents} locale={locale} />;
-  const title = richMessage(dialog === "refund" ? t.dialog.refundTitle : t.dialog.unpaidTitle, {
-    number: <bdi dir="ltr">{order.number}</bdi>,
+  const title = richMessage(question === "refund" ? t.dialog.refundTitle : t.dialog.unpaidTitle, {
+    number: <OrderNumber number={order.number} />,
   });
   return (
     <DialogShell
       mode="confirm"
-      open={dialog !== null}
-      onOpenChange={(open) => { if (!open) cancelState.setDialog(null); }}
+      open={cancelState.isOpen}
+      onOpenChange={(open) => { if (!open) cancelState.close(); }}
       title={title}
-      description={description(dialog, order, t, amount)}
-      primaryLabel={dialog === "refund" ? t.buttons.cancelRefund : t.buttons.cancel}
+      description={description(question, order, t, amount)}
+      primaryLabel={question === "refund" ? t.buttons.cancelRefund : t.buttons.cancel}
       busyLabel={t.dialog.busy}
       cancelLabel={t.buttons.keepOrder}
       closeLabel={t.buttons.keepOrder}
       busy={cancelState.busy}
-      error={errorMessage(cancelState.error, t)}
+      error={error ? t.dialog[error] : null}
       variant="destructive"
-      onConfirm={cancelState.confirmCancel}
+      onConfirm={cancelState.confirm}
     />
   );
 }
 
-function description(dialog: "unpaid" | "refund" | null, order: ShopperOrder, text: Text, amount: ReactNode) {
-  if (dialog !== "refund") return text.dialog.unpaidText;
+function description(question: CancelQuestion | null, order: ShopperOrder, text: Text, amount: ReactNode) {
+  if (question !== "refund") return text.dialog.unpaidText;
   return (
     <>
       {richMessage(text.dialog.refundText, { amount })}
@@ -56,9 +56,4 @@ function description(dialog: "unpaid" | "refund" | null, order: ShopperOrder, te
       )}
     </>
   );
-}
-
-/* Only a broken connection keeps the dialog open; a refusal is explained in the page. */
-function errorMessage(code: ReturnType<typeof useCancelMyOrder>["error"], text: Text): ReactNode {
-  return code === "FAILED" ? text.dialog.failed : null;
 }

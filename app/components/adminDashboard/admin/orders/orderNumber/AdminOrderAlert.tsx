@@ -1,34 +1,29 @@
 import { CircleAlert } from "lucide-react";
-import Link from "next/link";
 import LocalTime from "@/app/components/global/LocalTime";
 import PillButton from "@/app/components/global/PillButton";
-import { adminOrderAlertMessage } from "@/app/helpers/dashboard/adminOrderAlertMessage";
-import { withScenario } from "@/app/helpers/dashboard/adminStoresView";
-import { useMockScenario } from "@/app/hooks/global/useMockScenario";
+import { adminOrderAlertMessage, type AdminOrderAlertFacts } from "@/app/helpers/dashboard/adminOrderAlertMessage";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
-import type { AdminOrderProgress } from "@/app/lib/dashboard/adminOrderTypes";
-import type { AdminAlert } from "@/app/lib/dashboard/adminTypes";
 import type { Locale } from "@/app/lib/global/locales";
-import { routes } from "@/app/lib/global/routes";
+import type { OrderAlert } from "@/app/lib/global/orderTypes";
 
 /* An open alert: what went wrong at the start, then what to do about it beside a start rule. */
 export default function AdminOrderAlert({
   locale,
   order,
   alert,
+  title,
   onResolve,
 }: {
   locale: Locale;
-  order: AdminOrderProgress;
-  alert: AdminAlert;
+  order: AdminOrderAlertFacts;
+  alert: OrderAlert;
+  title: string;
   onResolve: () => void;
 }) {
   const text = useTranslation("adminOrderDetails");
-  const titles = useTranslation("adminFrame.alertsPage.titles");
-  const scenario = useMockScenario();
   const t = text.alert;
-  const { amount, headline, detail, steps } = adminOrderAlertMessage({ alert, order, text, locale });
-  const titleId = `order-alert-${alert.id}`;
+  const { amount, headline, detail, steps } = adminOrderAlertMessage(alert.type, { facts: order, text, locale });
+  const titleId = `order-alert-title-${alert.id}`;
 
   return (
     <section
@@ -39,7 +34,7 @@ export default function AdminOrderAlert({
         <div className="flex items-center gap-2.5">
           <CircleAlert className="size-5 flex-none text-marigold" aria-hidden="true" focusable="false" />
           <h2 id={titleId} className="text-[1.15rem] leading-tight font-bold text-canvas-white">
-            {titles[alert.type]}
+            {title}
           </h2>
         </div>
         {amount && <p className="tnum font-heading text-[1.8rem] leading-none font-extrabold">{amount}</p>}
@@ -64,12 +59,6 @@ export default function AdminOrderAlert({
         )}
         <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
           <PillButton variant="accent" onClick={onResolve}>{t.resolve}</PillButton>
-          <Link
-            href={withScenario(routes.admin.alerts(locale), scenario)}
-            className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4 hover:text-marigold"
-          >
-            {t.seeAll}
-          </Link>
         </div>
       </div>
     </section>

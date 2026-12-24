@@ -1,31 +1,45 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import FormDialog from "@/app/components/global/FormDialog";
-import Money from "@/app/components/global/Money";
+import OrderNumber from "@/app/components/global/OrderNumber";
 import TextareaField from "@/app/components/global/form/TextareaField";
 import { adminAlertNoteTooLong } from "@/app/helpers/dashboard/adminAlertNote";
 import { richMessage } from "@/app/helpers/global/richMessage";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
-import type { AdminAlert } from "@/app/lib/dashboard/adminTypes";
-import type { Locale } from "@/app/lib/global/locales";
 
 type Props = {
-  alert: AdminAlert;
-  locale: Locale;
+  /** The alert's title, as the page the dialog opens on words it. */
+  typeTitle: string;
+  orderNumber: string | null;
+  storeName: string;
   busy: boolean;
+  /** The API refused the note as too long. */
+  noteTooLong: boolean;
+  /** Why nothing was saved; null without a failed try. */
   error: string | null;
   onCancel: () => void;
   onConfirm: (note: string) => void;
+  /** What resolving does and doesn't do, when money is involved. */
+  children?: ReactNode;
 };
 
 /*
-  Marks an alert as resolved (build notes 10). It only closes the alert, so
-  a failed refund says to check the customer got the money first. The
-  dialog is mounted for one alert; when it goes, the focus returns to the
-  button that opened it, if that button is still there.
+  Marks an alert as resolved (build notes 10). The dialog is mounted for one
+  alert; when it goes, the focus returns to the button that opened it, if that
+  button is still there.
 */
-export default function AdminAlertResolveDialog({ alert, locale, busy, error, onCancel, onConfirm }: Props) {
+export default function AdminAlertResolveDialog({
+  typeTitle,
+  orderNumber,
+  storeName,
+  busy,
+  noteTooLong,
+  error,
+  onCancel,
+  onConfirm,
+  children,
+}: Props) {
   const t = useTranslation("adminFrame.alertsPage");
   const [note, setNote] = useState("");
   const [tooLong, setTooLong] = useState(false);
@@ -50,11 +64,10 @@ export default function AdminAlertResolveDialog({ alert, locale, busy, error, on
   }
 
   const prompt = richMessage(t.resolvePrompt, {
-    type: t.titles[alert.type],
-    order: alert.order_number ? <bdi dir="ltr">{alert.order_number}</bdi> : t.noOrder,
-    store: <bdi>{alert.store.name}</bdi>,
+    type: typeTitle,
+    order: orderNumber ? <OrderNumber number={orderNumber} /> : t.noOrder,
+    store: <bdi>{storeName}</bdi>,
   });
-  const noteError = tooLong || error === "NOTE_TOO_LONG" ? t.tooLong : null;
 
   return (
     <FormDialog
@@ -69,23 +82,16 @@ export default function AdminAlertResolveDialog({ alert, locale, busy, error, on
       cancelLabel={t.cancel}
       closeLabel={t.closeDialog}
       busy={busy}
-      error={error === "FAILED" ? t.resolveFailed : null}
+      error={error}
       onSubmit={submit}
     >
-      {alert.type === "refund_failed" && alert.amount_cents !== null && (
-        <p className="text-dusk-ink">
-          {richMessage(t.refundCaution, {
-            customer: <bdi>{alert.customer.name}</bdi>,
-            amount: <Money cents={alert.amount_cents} locale={locale} />,
-          })}
-        </p>
-      )}
+      {children}
       <TextareaField
         ref={field}
         id="alert-resolution-note"
         label={t.noteLabel}
         hint={t.noteHint}
-        error={noteError}
+        error={tooLong || noteTooLong ? t.tooLong : null}
         dir="auto"
         rows={4}
         disabled={busy}

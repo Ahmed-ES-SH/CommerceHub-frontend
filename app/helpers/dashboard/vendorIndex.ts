@@ -11,6 +11,7 @@ import type {
 import { mockAllStores } from "@/app/lib/global/mockData";
 import type { Paginated, StoreCard } from "@/app/lib/global/catalogTypes";
 import type { MockOrderRecord } from "@/app/lib/global/mockData/orders";
+import type { OrderStatus } from "@/app/lib/global/orderTypes";
 
 /*
   Lookups over the vendor's sample data, shared by the data helpers in this
@@ -37,7 +38,7 @@ export function toOrderSummary(order: MockOrderRecord): VendorOrderSummary {
     status: order.status,
     payment_status: order.payment_status,
     fulfillment_status: order.fulfillment_status,
-    customer: { id: order.customer.id, name: order.customer.name },
+    customer: { name: order.customer.name },
     ship_city: order.shipping_address.city,
     total_cents: order.totals.grand_total_cents,
     item_count: order.items.reduce((sum, item) => sum + item.qty, 0),
@@ -78,6 +79,16 @@ export function filterValue<T extends string>(
   allowed: readonly T[],
 ): T | null {
   return allowed.find((item) => item === requested) ?? null;
+}
+
+/** How many orders each status holds, for the numbers above the list. */
+export function orderCounts(orders: MockOrderRecord[]): Record<OrderStatus, number> {
+  return {
+    pending_payment: orders.filter((order) => order.status === "pending_payment").length,
+    confirmed: orders.filter((order) => order.status === "confirmed").length,
+    expired: orders.filter((order) => order.status === "expired").length,
+    cancelled: orders.filter((order) => order.status === "cancelled").length,
+  };
 }
 
 /** The orders that are confirmed, paid and waiting to be packed. */

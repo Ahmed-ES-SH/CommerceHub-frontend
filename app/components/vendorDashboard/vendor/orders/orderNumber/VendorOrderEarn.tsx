@@ -29,7 +29,8 @@ export default function VendorOrderEarn({
   // Only a share that is still the seller's has a day it becomes available.
   const availability = view.earn === "share" ? shareAvailability(order, now) : null;
   const showsShare = view.earn === "share" || view.earn === "takenBack";
-  const takenBack = view.earn === "takenBack";
+  const takenBackCents = view.earn === "takenBack" ? order.reversed_share_cents : null;
+  const takenBack = takenBackCents !== null;
   const date = order.available_at ? (
     <LocalTime iso={order.available_at} locale={locale} kind="date" />
   ) : null;
@@ -64,7 +65,7 @@ export default function VendorOrderEarn({
           <div className="border-s-[3px] border-marigold ps-3">
             <p className="text-[0.95rem] text-ink-haze">{t.share}</p>
             <Money
-              cents={takenBack ? (order.reversed_share_cents ?? order.vendor_share_cents) : order.vendor_share_cents}
+              cents={takenBackCents ?? order.vendor_share_cents}
               locale={locale}
               className={cn(
                 "tnum block font-heading text-[1.9rem] leading-tight font-bold whitespace-nowrap text-canvas-white",

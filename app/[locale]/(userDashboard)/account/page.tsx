@@ -2,16 +2,11 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import AccountLoading from "@/app/components/userDashboard/account/AccountLoading";
-import AccountScreen, {
-  type AccountSearchParams,
-} from "@/app/components/userDashboard/account/AccountScreen";
+import AccountScreen from "@/app/components/userDashboard/account/AccountScreen";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
 import { hasLocale } from "@/app/lib/global/locales";
 
-type AccountPageProps = {
-  params: Promise<{ locale: string }>;
-  searchParams: AccountSearchParams;
-};
+type AccountPageProps = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: AccountPageProps): Promise<Metadata> {
   const { locale } = await params;
@@ -21,17 +16,16 @@ export async function generateMetadata({ params }: AccountPageProps): Promise<Me
 }
 
 /*
-  C6 Account settings (build notes 17). The review switch `?mock=` is read
-  inside the Suspense boundary, so the static shell stands while the account
-  loads.
+  C6 Account settings (build notes 17). The account loads inside the Suspense
+  boundary, so the static shell stands meanwhile.
 */
-export default async function AccountPage({ params, searchParams }: AccountPageProps) {
+export default async function AccountPage({ params }: AccountPageProps) {
   const { locale } = await params;
   if (!hasLocale(locale)) notFound();
 
   return (
     <Suspense fallback={<AccountLoading locale={locale} />}>
-      <AccountScreen locale={locale} searchParams={searchParams} />
+      <AccountScreen locale={locale} />
     </Suspense>
   );
 }

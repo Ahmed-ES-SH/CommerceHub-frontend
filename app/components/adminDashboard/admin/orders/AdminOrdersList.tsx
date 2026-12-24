@@ -3,11 +3,12 @@ import type { AdminOrderRowsProps } from "@/app/components/adminDashboard/admin/
 import AdminOrderBadges from "@/app/components/adminDashboard/shared/AdminOrderBadges";
 import AdminOrderStoreLabel from "@/app/components/adminDashboard/shared/AdminOrderStoreLabel";
 import Money from "@/app/components/global/Money";
+import { adminDeliveryNeedsAction } from "@/app/helpers/dashboard/adminOrderAttention";
 import { formatPlural } from "@/app/helpers/global/formatPlural";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
 
 /* The orders as compact blocks on phones, with the three labelled status pills. */
-export default function AdminOrdersList({ locale, orders, scenario }: AdminOrderRowsProps) {
+export default function AdminOrdersList({ locale, orders, now }: AdminOrderRowsProps) {
   const t = getTranslations(locale, "adminOrders").table;
 
   return (
@@ -16,9 +17,9 @@ export default function AdminOrdersList({ locale, orders, scenario }: AdminOrder
       className="divide-y divide-kerb-line text-night-ink @[56rem]:hidden"
     >
       {orders.map((order) => (
-        <li key={order.id} className="flex flex-col gap-2.5 py-3.5">
+        <li key={order.id} className="relative flex flex-col gap-2.5 py-3.5">
           <div className="flex items-center justify-between gap-3">
-            <AdminOrderIdentity locale={locale} order={order} scenario={scenario} />
+            <AdminOrderIdentity locale={locale} order={order} />
             <Money
               cents={order.total_cents}
               locale={locale}
@@ -35,7 +36,7 @@ export default function AdminOrdersList({ locale, orders, scenario }: AdminOrder
               </span>
             </p>
           </div>
-          <AdminOrderBadges order={order} />
+          <AdminOrderBadges locale={locale} order={order} needsDelivery={adminDeliveryNeedsAction(order, now)} />
         </li>
       ))}
     </ul>

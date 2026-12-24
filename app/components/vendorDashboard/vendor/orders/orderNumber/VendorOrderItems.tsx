@@ -56,9 +56,10 @@ export default function VendorOrderItems({
                   <bdi>{item.product_name}</bdi>
                 </h3>
                 <p className="flex flex-col gap-y-1 text-[0.95rem] text-dusk-ink sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-2 sm:gap-y-0">
-                  <span><bdi>{item.variant_title}</bdi></span>
+                  {/* A product without options has no version to name. */}
+                  {item.variant_title && <span><bdi>{item.variant_title}</bdi></span>}
                   <span className="inline-flex items-center gap-x-2 whitespace-nowrap">
-                    <span aria-hidden="true" className="hidden sm:inline">·</span>
+                    {item.variant_title && <span aria-hidden="true" className="hidden sm:inline">·</span>}
                     <span>{richMessage(t.sku, { sku: <bdi dir="ltr">{item.sku}</bdi> })}</span>
                   </span>
                 </p>
