@@ -1,8 +1,8 @@
+import LocalTime from "@/app/components/global/LocalTime";
 import SortableColumnHeader from "@/app/components/global/SortableColumnHeader";
 import VendorBalanceAmount from "@/app/components/vendorDashboard/vendor/balance/VendorBalanceAmount";
 import VendorBalanceEntryKind from "@/app/components/vendorDashboard/vendor/balance/VendorBalanceEntryKind";
 import VendorBalanceStatus from "@/app/components/vendorDashboard/vendor/balance/VendorBalanceStatus";
-import { formatVendorDate } from "@/app/helpers/dashboard/formatVendorDates";
 import type { BalanceSortLinks } from "@/app/helpers/dashboard/vendorBalanceView";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
 import type { VendorLedgerEntry } from "@/app/lib/dashboard/vendorTypes";
@@ -58,7 +58,7 @@ export default function VendorBalanceTable({
           {entries.map((entry) => (
             <tr key={entry.id}>
               <td className="tnum align-middle py-3.5 pe-3 text-sm whitespace-nowrap text-night-ink">
-                {formatVendorDate(entry.created_at, locale)}
+                <LocalTime iso={entry.created_at} locale={locale} kind="day" />
               </td>
               <td className="align-middle px-3 py-3.5">
                 <VendorBalanceEntryKind locale={locale} entry={entry} />

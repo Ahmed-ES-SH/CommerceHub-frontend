@@ -106,7 +106,7 @@ export function nextToPrepare(orders: MockOrderRecord[]): VendorOrderSummary | n
 }
 
 /** The money still on hold, grouped by the day it becomes available (build notes 9). */
-export function pendingDays(entries: VendorLedgerEntry[]): VendorPendingDay[] {
+function pendingDays(entries: VendorLedgerEntry[]): VendorPendingDay[] {
   const totals = new Map<string, number>();
   for (const entry of entries) {
     if (entry.hold_state !== "on_hold" || !entry.available_at) continue;

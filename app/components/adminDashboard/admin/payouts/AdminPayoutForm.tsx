@@ -34,7 +34,7 @@ export default function AdminPayoutForm({
   onOpenChange: (open: boolean) => void;
 }) {
   const t = useTranslation("payouts");
-  const { form, ledger, chosen } = payout;
+  const { form, balances, chosen } = payout;
   const { errors } = form.formState;
   const amountError = errors.amount?.message;
   const isBlocked = chosen !== null && !canBePaid(chosen);
@@ -58,8 +58,10 @@ export default function AdminPayoutForm({
       cancelLabel={t.form.closeForm}
       closeLabel={t.dialog.close}
       primaryDisabled={isBlocked}
+      // Also off behind the question, in case the visitor left and came back while it was being sent.
+      busy={payout.question.busy}
       onSubmit={payout.ask}
-      error={payout.notSaved ? t.errors.notSaved : null}
+      error={payout.notice}
     >
       <div className="grid gap-5 sm:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] sm:items-stretch">
         <div className="flex flex-col gap-4">
@@ -68,10 +70,12 @@ export default function AdminPayoutForm({
             label={t.form.store}
             error={errors.storeId?.message}
             required
-            {...form.register("storeId", { onChange: payout.recheckAmount })}
+            // A disabled amount can't take the focus, so the select reads out why the balance is too low.
+            aria-describedby={isBlocked && amountError ? `${AMOUNT_ID}-error` : undefined}
+            {...form.register("storeId", { onChange: payout.changeStore })}
           >
             <option value="">{t.form.chooseStore}</option>
-            {ledger.balances.map(({ store }) => (
+            {balances.map(({ store }) => (
               <option key={store.id} value={store.id}>
                 {isolate(store.name)}
               </option>

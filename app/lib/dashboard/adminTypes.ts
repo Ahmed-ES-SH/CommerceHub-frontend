@@ -12,7 +12,6 @@ export type AdminScenario =
   | "negative"
   | "resolve-failed"
   | "save-failed"
-  | "balance-changed"
   | "no-failed-refund"
   | "no-sales"
   | "few-sales"

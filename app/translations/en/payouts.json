@@ -41,7 +41,12 @@
     "balanceChanged": "The balance changed while you were filling this in. {store} now has {amount} available.",
     "referenceTooLong": "Use at most 100 characters.",
     "noteTooLong": "Use at most 2,000 characters.",
-    "notSaved": "The payout wasn't recorded. Check the list below, then try again."
+    "notSaved": "The payout wasn't recorded. Try again.",
+    "tooMany": "Too many tries. Nothing was recorded. Wait a moment, then try again.",
+    "noAnswer": "We couldn't confirm the payout. Check what {store} was paid under Store balances.",
+    "payoutsChanged": "A payout of {amount} to {store} was recorded after you opened this form. Record another one only if you paid the store again.",
+    "totalChanged": "The total paid to {store} changed after you opened this form. Check it under Store balances before you record a payout.",
+    "storeGone": "The seller deleted {store}. The payout wasn't recorded."
   },
   "dialog": {
     "title": "Record {amount} paid to {store}?",
@@ -90,8 +95,10 @@
     "noReference": "No reference",
     "noNote": "No note",
     "formerAdmin": "A former admin",
+    "hidden": "Hidden in the demo",
     "none": "No payouts recorded yet.",
     "noneForStore": "No payouts recorded for {store}.",
+    "unknownStore": "No store has the address {store}.",
     "showAll": "Show all stores"
   },
   "pagination": {

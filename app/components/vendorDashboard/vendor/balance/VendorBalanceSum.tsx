@@ -1,7 +1,7 @@
 import VendorBalanceTerm from "@/app/components/vendorDashboard/vendor/balance/VendorBalanceTerm";
 import { formatPlural } from "@/app/helpers/global/formatPlural";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
-import type { VendorBalanceSummary } from "@/app/lib/dashboard/vendorTypes";
+import type { VendorBalanceTotals } from "@/app/lib/dashboard/vendorTypes";
 import type { Locale } from "@/app/lib/global/locales";
 
 /*
@@ -14,7 +14,7 @@ export default function VendorBalanceSum({
   totals,
 }: {
   locale: Locale;
-  totals: VendorBalanceSummary["totals"];
+  totals: VendorBalanceTotals;
 }) {
   const t = getTranslations(locale, "vendorBalance").sum;
   const operator =

@@ -15,7 +15,6 @@ export default function AdminPayoutsBalancesTable({
   locale,
   balances,
   chosenStoreId,
-  scenario,
   onPick,
 }: AdminPayoutsBalancesProps) {
   const t = useTranslation("payouts.balances");
@@ -51,7 +50,7 @@ export default function AdminPayoutsBalancesTable({
                     <span aria-hidden="true" className="absolute inset-y-0 start-0 w-1 bg-awning-cobalt" />
                   )}
                   <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-                    <AdminPayoutStoreLink locale={locale} store={store} scenario={scenario} size={44} />
+                    <AdminPayoutStoreLink locale={locale} store={store} size={44} />
                     {store.status === "suspended" && <StatusBadge kind="store" status="suspended" />}
                   </div>
                 </td>

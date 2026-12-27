@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { readPayoutAmount, type PayoutAmountProblem } from "@/app/helpers/dashboard/adminPayoutAmount";
-import { PAYOUT_NOTE_MAX_LENGTH, PAYOUT_REFERENCE_MAX_LENGTH } from "@/app/helpers/dashboard/recordAdminPayout";
+import { PAYOUT_NOTE_MAX_LENGTH, PAYOUT_REFERENCE_MAX_LENGTH } from "@/app/lib/dashboard/adminConstants";
 import type { AdminPayoutBalance, AdminPayoutDraft } from "@/app/lib/dashboard/adminPayoutTypes";
 
 /*

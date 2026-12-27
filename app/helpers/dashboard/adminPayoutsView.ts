@@ -1,27 +1,18 @@
-import { withScenario } from "@/app/helpers/dashboard/adminStoresView";
-import type { AdminPayoutsAnswer } from "@/app/helpers/dashboard/getAdminPayouts";
-import type { AdminPayoutRow } from "@/app/lib/dashboard/adminPayoutTypes";
-import type { Locale } from "@/app/lib/global/locales";
-import { routes } from "@/app/lib/global/routes";
+import { adminPageNumber } from "@/app/helpers/dashboard/adminIndex";
+import { firstValue } from "@/app/helpers/global/firstValue";
+import { searchText } from "@/app/helpers/global/searchText";
+import { STORE_ADDRESS_MAX_LENGTH } from "@/app/lib/dashboard/adminConstants";
+import type { AdminAddress } from "@/app/lib/dashboard/adminTypes";
 
 /** The Store filter takes the focus when "Show all stores" goes away with its message. */
 export const PAYOUTS_FILTER_ID = "admin-payouts-filter";
 
-/** The address of a Store filter and page. A new filter is page 1. */
-export function payoutsHref(locale: Locale, store: string | null, scenario: string, page?: number): string {
-  return withScenario(routes.admin.payouts(locale, { store: store ?? undefined, page }), scenario);
-}
+export type AdminPayoutsAddress = { store: string | null; page: number };
 
-/**
-  One page of payouts with the ones recorded since the page was loaded on
-  top. They make the first page longer and move the numbers of the next
-  ones, so no payout is missing or shown twice.
-*/
-export function payoutsOnPage(answer: AdminPayoutsAnswer, recorded: AdminPayoutRow[]) {
-  const { data, meta, filter_store: filterStore } = answer;
-  const added = recorded.filter((payout) => !filterStore || payout.store.id === filterStore.id);
-  const isFirstPage = meta.current_page === 1;
-  const rows = isFirstPage ? [...added, ...data] : data;
-  const from = isFirstPage ? 1 : (meta.current_page - 1) * meta.per_page + added.length + 1;
-  return { rows, from, to: from + rows.length - 1, total: meta.total + added.length };
+/** The store's web address and the page the address names. */
+export function adminPayoutsAddress(params: AdminAddress): AdminPayoutsAddress {
+  return {
+    store: searchText(firstValue(params.store), STORE_ADDRESS_MAX_LENGTH) || null,
+    page: adminPageNumber(params.page),
+  };
 }

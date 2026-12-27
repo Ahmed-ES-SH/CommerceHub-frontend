@@ -2,6 +2,7 @@ import { CircleAlert } from "lucide-react";
 import Link from "next/link";
 import AdminStorePanel from "@/app/components/adminDashboard/admin/stores/storeId/AdminStorePanel";
 import Money from "@/app/components/global/Money";
+import PillLink from "@/app/components/global/PillLink";
 import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { formatNumber } from "@/app/helpers/global/formatNumber";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
@@ -10,9 +11,9 @@ import type { Locale } from "@/app/lib/global/locales";
 import { routes } from "@/app/lib/global/routes";
 
 /*
-  The store's balance and three counts. Only the orders count links to a list:
-  the Payouts and Users pages still show sample data. A store that was never
-  approved also says why it has no sales.
+  The store's balance and three counts. The orders count and "See payouts" open
+  this store's rows of those lists; the other counts have no list to open. A
+  store that was never approved has neither, and says why it has no sales.
 */
 export default function AdminStoreBalancePanel({
   locale,
@@ -27,9 +28,20 @@ export default function AdminStoreBalancePanel({
 
   return (
     <AdminStorePanel id="store-balance-title" title={t.title} className="order-5 lg:order-none">
-      <dl className="grid grid-cols-3 divide-x divide-kerb-line rtl:divide-x-reverse">
-        <MoneyCell label={t.available} cents={available_cents} locale={locale} className="pe-3" />
-        <MoneyCell label={t.pending} cents={pending_cents} locale={locale} className="px-3" />
+      {/* Available has its own line: the panel is too narrow for three large amounts side by side. */}
+      <dl className="grid grid-cols-2 gap-y-3">
+        <MoneyCell
+          label={t.available}
+          cents={available_cents}
+          locale={locale}
+          className="col-span-2 border-b border-kerb-line pb-3"
+        />
+        <MoneyCell
+          label={t.pending}
+          cents={pending_cents}
+          locale={locale}
+          className="border-e border-kerb-line pe-3"
+        />
         <MoneyCell label={t.paidOut} cents={paid_out_cents} locale={locale} className="ps-3" />
       </dl>
       {isNegative && (
@@ -54,7 +66,17 @@ export default function AdminStoreBalancePanel({
           locale={locale}
         />
       </dl>
-      {!store.ever_approved && <p className="text-[0.88rem] text-dusk-ink">{t.notOpenYet}</p>}
+      {store.ever_approved ? (
+        <PillLink
+          href={routes.admin.payouts(locale, { store: store.slug })}
+          variant="line"
+          className="min-h-11 self-start"
+        >
+          {t.seePayouts}
+        </PillLink>
+      ) : (
+        <p className="text-[0.88rem] text-dusk-ink">{t.notOpenYet}</p>
+      )}
     </AdminStorePanel>
   );
 }

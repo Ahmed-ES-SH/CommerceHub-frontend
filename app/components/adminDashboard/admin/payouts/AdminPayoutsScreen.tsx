@@ -1,17 +1,16 @@
 import EmptyPanel from "@/app/components/global/EmptyPanel";
 import AdminPayoutsBoard from "@/app/components/adminDashboard/admin/payouts/AdminPayoutsBoard";
-import AdminPayoutsFailure from "@/app/components/adminDashboard/admin/payouts/AdminPayoutsFailure";
 import AdminPayoutsHeading from "@/app/components/adminDashboard/admin/payouts/AdminPayoutsHeading";
-import { getAdminPayouts, type AdminPayoutsAnswer } from "@/app/helpers/dashboard/getAdminPayouts";
+import { adminPayoutsAddress } from "@/app/helpers/dashboard/adminPayoutsView";
+import { loadAdminPayouts } from "@/app/helpers/dashboard/loadAdminPayouts";
 import { requirePlatformAdmin } from "@/app/helpers/global/currentUser";
-import { getMockScenario } from "@/app/helpers/global/getMockScenario";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
 import type { AdminAddress } from "@/app/lib/dashboard/adminTypes";
 import type { Locale } from "@/app/lib/global/locales";
 
 export type AdminPayoutsSearchParams = Promise<AdminAddress>;
 
-/* Before the first sale, and after a failed load, only the title, the strip and one message are left. */
+/* The title and the strip stand in every state. Before the first sale, one message follows them. */
 export default async function AdminPayoutsScreen({
   locale,
   searchParams,
@@ -20,28 +19,21 @@ export default async function AdminPayoutsScreen({
   searchParams: AdminPayoutsSearchParams;
 }) {
   await requirePlatformAdmin(locale);
-  const address = await searchParams;
-  let answer: AdminPayoutsAnswer;
-  try {
-    answer = await getAdminPayouts(address);
-  } catch (error) {
-    console.error(error);
-    return (
-      <>
-        <AdminPayoutsHeading locale={locale} />
-        <AdminPayoutsFailure />
-      </>
-    );
-  }
-
+  const address = adminPayoutsAddress(await searchParams);
+  const load = await loadAdminPayouts(address);
   const t = getTranslations(locale, "payouts").none;
+
   return (
     <>
       <AdminPayoutsHeading locale={locale} />
-      {answer.balances.length === 0 ? (
+      {load.ok && load.answer.balances.length === 0 ? (
         <EmptyPanel title={t.title} body={t.text} />
       ) : (
-        <AdminPayoutsBoard locale={locale} answer={answer} scenario={getMockScenario(address)} />
+        <AdminPayoutsBoard
+          locale={locale}
+          answer={load.ok ? load.answer : null}
+          storeAddress={address.store}
+        />
       )}
     </>
   );

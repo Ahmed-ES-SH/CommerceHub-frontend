@@ -19,6 +19,8 @@ Every number comes from the API. The page never adds up money itself.
 - "Store balances" lists every store that has had at least one sale, highest available balance first. A suspended store stays in the list, with its badge.
 - "Recorded payouts" is newest first, 20 per page. Its "Store" filter keeps its value in the page address, so a store's page can link to its own payouts.
 - A store's name opens its details page.
+- Dates use the admin's time zone.
+- The page has no `?mock=` states.
 - If the admin's account no longer exists, "Recorded by" says "A former admin".
 
 ## Recording a payout
@@ -35,7 +37,9 @@ Dialog:
 - For a suspended store, add: "Rusty Spoke is suspended. Make sure nothing about its orders is still open before you pay it."
 - Buttons: "Record payout", "Go back"
 
-After it: empty the form, update the balances and add the payout to the top of the list. Message: "Payout recorded". Disable the button while saving, so one payment isn't recorded twice.
+After it: empty the form and read the page again, with the new balances and the payout at the top of the list. The dialog stays busy until then. Message: "Payout recorded".
+
+The payout carries the store's paid out total as the admin saw it when choosing the store (`paid_out_cents_seen`), so one payment isn't recorded twice: after a lost answer, in a second tab or by a second admin, the API saves nothing and answers `PAYOUTS_CHANGED`.
 
 ## Form errors
 
@@ -50,7 +54,9 @@ Next to the field, and the typed values stay.
 | The balance changed meanwhile (`INSUFFICIENT_BALANCE`) | The balance changed while you were filling this in. Copper Kettle now has $284.60 available. |
 | Reference longer than 100 characters | Use at most 100 characters. |
 | Note longer than 2,000 characters | Use at most 2,000 characters. |
-| Not saved | The payout wasn't recorded. Check the list below, then try again. |
+| A payout was recorded meanwhile (`PAYOUTS_CHANGED`) | A payout of $1,000.00 to Copper Kettle was recorded after you opened this form. Record another one only if you paid the store again. |
+| No usable answer, so it may be saved | We couldn't confirm the payout. Check what Copper Kettle was paid under Store balances. |
+| Not saved | The payout wasn't recorded. Try again. |
 
 The browser checks the amount first, but the API decides.
 
@@ -68,7 +74,7 @@ The browser checks the amount first, but the API decides.
 - **No payouts for the chosen store:** "No payouts recorded for Rusty Spoke." Button: "Show all stores"
 - **Nothing available anywhere:** "$0.00" and "No store has money available right now."
 - **Could not load:** "Payouts didn't load. Try again." Button: "Try again". Never show $0.00 while loading or after an error.
-- **Demo:** the form and the dialog work until the last step. Then the message from build notes 10 appears and nothing changes.
+- **Demo:** the form and the dialog work until the last step. Then the message from build notes 10 appears and nothing changes. In "Recorded payouts", the reference and the note of every payout say "Hidden in the demo": the free text can hold a bank reference or a name.
 
 ## Users
 
@@ -82,7 +88,7 @@ The browser checks the amount first, but the API decides.
 
 ## Mobile
 
-- **Payouts:** one column: the strip, the form with its receipt, ready to pay out, balances, recorded payouts. "Record payout" is the last thing in the receipt, not fixed to the screen. Each store becomes a block: tile and name, the three amounts with labels, then its button or reason. Each payout becomes two lines: store and amount, then date and reference, with the note below.
+- **Payouts:** one column: the strip, the form with its receipt, ready to pay out, balances, recorded payouts. "Record payout" is the last thing in the receipt, not fixed to the screen. Each store becomes a block: tile and name, the three amounts with labels (Available on its own line above the other two), then its button or reason. Each payout becomes two lines: store and amount, then date and reference, with the note below.
 - **Users:** the dark panel first, then the search and the list, then the owners in two columns. Each person is a block: name, email, badges, store, joined date. Long emails break onto a second line.
 - Nothing scrolls sideways, and everything that can be tapped is at least 44px tall
 
@@ -145,15 +151,15 @@ Mirror the whole layout. Names, emails and references keep their own script, and
 
 - **A suspended store can be paid.** The PRD blocks a payout only when the available balance is zero or below (US-STORE-07). The money was already earned.
 - **The same reference can be used twice.** One bank transfer can cover more than one record.
-- **The seller can read the note.** The API already sends it to them, so the field says "Note for the store". Small text under it: "Karim Mansour can read this."
+- **The seller can read the note** (the demo admin can't, nor the reference). The API already sends it to them, so the field says "Note for the store". Small text under it: "Karim Mansour can read this."
 - **The demo admin never sees real people's details.** See "Real people in the demo" in build notes 10. On this page, a hidden person shows as "O••• K•••" and "o•••@•••", and one line under the title says: "Real people's names and emails are hidden in the demo." (Arabic: «أسماء الأشخاص الحقيقيين وبريدهم مخفية في النسخة التجريبية.») The search finds only sample people.
 
 **Users isn't in the PRD.** It comes from the project spec, which gives admins read access to all users. See question 4 in SCREENS-BRIEF.md.
 
+**Sent by the API:** the balances of all stores in one request, with the total ready to pay out, on hold and paid out (`GET /api/admin/store-balances`).
+
 **Needed from the API:**
 
-- The balances of all stores in one request. The planned API returns one store at a time.
-- The total ready to pay out, on hold and paid out
 - The joined date and the total number of people, store owners and admins. The planned users list doesn't include the date.
 
 **Suggestions that aren't in the PRD:** the receipt beside the form, "Ready to pay out", the "Paid out" and "Last payout" columns, the question before recording, the three numbers on Users and "Who owns which store".

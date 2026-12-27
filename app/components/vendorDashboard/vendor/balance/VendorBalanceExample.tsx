@@ -1,10 +1,8 @@
 import VendorBalanceAmount from "@/app/components/vendorDashboard/vendor/balance/VendorBalanceAmount";
 import VendorBalanceSentence from "@/app/components/vendorDashboard/vendor/balance/VendorBalanceSentence";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
-import type { VendorBalanceSummary } from "@/app/lib/dashboard/vendorTypes";
+import { EXAMPLE_SALE } from "@/app/lib/dashboard/vendorConstants";
 import type { Locale } from "@/app/lib/global/locales";
-
-type ExampleSale = NonNullable<VendorBalanceSummary["example_sale"]>;
 
 /*
   "How one sale becomes your share" (build notes 9): a compact worked example
@@ -12,13 +10,7 @@ type ExampleSale = NonNullable<VendorBalanceSummary["example_sale"]>;
   to open, so it shows only the order total, the fee with its note, and the
   seller's share.
 */
-export default function VendorBalanceExample({
-  locale,
-  sale,
-}: {
-  locale: Locale;
-  sale: ExampleSale;
-}) {
+export default function VendorBalanceExample({ locale }: { locale: Locale }) {
   const t = getTranslations(locale, "vendorBalance").example;
   const row = "flex items-start justify-between gap-4 text-[1rem]";
 
@@ -40,7 +32,7 @@ export default function VendorBalanceExample({
         <p className={row}>
           <span className="text-dusk-ink">{t.orderTotal}</span>
           <VendorBalanceAmount
-            cents={sale.order_total_cents}
+            cents={EXAMPLE_SALE.order_total_cents}
             locale={locale}
             className="tnum font-semibold text-night-ink"
           />
@@ -49,11 +41,11 @@ export default function VendorBalanceExample({
           <div>
             <p className="text-dusk-ink">{t.fee}</p>
             <p className="text-[0.84rem] text-dusk-ink">
-              <VendorBalanceSentence template={t.feeNote} cents={sale.fee_base_cents} locale={locale} />
+              <VendorBalanceSentence template={t.feeNote} cents={EXAMPLE_SALE.fee_base_cents} locale={locale} />
             </p>
           </div>
           <VendorBalanceAmount
-            cents={-sale.platform_fee_cents}
+            cents={-EXAMPLE_SALE.platform_fee_cents}
             locale={locale}
             className="tnum shrink-0 font-semibold text-night-ink"
           />
@@ -61,7 +53,7 @@ export default function VendorBalanceExample({
         <p className="flex items-center justify-between gap-3 border-t-2 border-night-ink pt-3">
           <span className="text-[1.05rem] font-bold text-night-ink">{t.share}</span>
           <VendorBalanceAmount
-            cents={sale.share_cents}
+            cents={EXAMPLE_SALE.share_cents}
             locale={locale}
             className="tnum font-heading text-[1.7rem] leading-none font-extrabold text-night-ink sm:text-[2rem]"
           />

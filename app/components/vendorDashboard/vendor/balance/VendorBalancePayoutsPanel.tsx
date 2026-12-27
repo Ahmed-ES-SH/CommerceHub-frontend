@@ -2,7 +2,7 @@ import VendorBalanceAmount from "@/app/components/vendorDashboard/vendor/balance
 import VendorBalanceFold from "@/app/components/vendorDashboard/vendor/balance/VendorBalanceFold";
 import VendorBalancePayouts from "@/app/components/vendorDashboard/vendor/balance/VendorBalancePayouts";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
-import type { VendorBalanceSummary } from "@/app/lib/dashboard/vendorTypes";
+import type { VendorBalanceTotals, VendorPayout } from "@/app/lib/dashboard/vendorTypes";
 import type { Locale } from "@/app/lib/global/locales";
 
 /*
@@ -14,13 +14,11 @@ export default function VendorBalancePayoutsPanel({
   locale,
   totals,
   payouts,
-  scenario,
   className,
 }: {
   locale: Locale;
-  totals: VendorBalanceSummary["totals"];
-  payouts: VendorBalanceSummary["payouts"];
-  scenario: string;
+  totals: VendorBalanceTotals;
+  payouts: VendorPayout[];
   className?: string;
 }) {
   const t = getTranslations(locale, "vendorBalance");
@@ -50,7 +48,11 @@ export default function VendorBalancePayoutsPanel({
         />
       }
     >
-      <VendorBalancePayouts locale={locale} payouts={payouts} scenario={scenario} />
+      <VendorBalancePayouts
+        locale={locale}
+        payouts={payouts}
+        payoutsCount={totals.payouts_count}
+      />
     </VendorBalanceFold>
   );
 }

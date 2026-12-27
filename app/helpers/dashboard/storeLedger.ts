@@ -25,7 +25,7 @@ function holdState(availableAt: string | null, now: string): VendorLedgerEntry["
   return !availableAt || new Date(availableAt) <= new Date(now) ? "available" : "on_hold";
 }
 
-export function platformFeeCents(order: MockOrderRecord): number {
+function platformFeeCents(order: MockOrderRecord): number {
   return Math.round((order.totals.subtotal_cents - order.totals.discount_cents) * PLATFORM_FEE_RATE);
 }
 
@@ -41,6 +41,7 @@ function saleEntry(order: PaidOrder, now: string): VendorLedgerEntry {
     platform_fee_cents: fee,
     available_at: availableAt,
     hold_state: holdState(availableAt, now),
+    taken_from: null,
     created_at: order.placed_at,
     reference: null,
     note: null,
@@ -49,7 +50,8 @@ function saleEntry(order: PaidOrder, now: string): VendorLedgerEntry {
 
 function refundEntry(order: PaidOrder, refundedAt: string, now: string): VendorLedgerEntry {
   const holdEnd = holdEndsAt(order.paid_at);
-  const availableAt = new Date(refundedAt) <= new Date(holdEnd) ? holdEnd : refundedAt;
+  const duringHold = new Date(refundedAt) <= new Date(holdEnd);
+  const availableAt = duringHold ? holdEnd : refundedAt;
   return {
     id: `led-refund-${order.number}`,
     type: "refund",
@@ -59,6 +61,7 @@ function refundEntry(order: PaidOrder, refundedAt: string, now: string): VendorL
     platform_fee_cents: null,
     available_at: availableAt,
     hold_state: holdState(availableAt, now),
+    taken_from: duringHold ? "pending" : "available",
     created_at: refundedAt,
     reference: null,
     note: null,
@@ -75,6 +78,7 @@ function payoutEntry(payout: VendorPayout): VendorLedgerEntry {
     platform_fee_cents: null,
     available_at: null,
     hold_state: "available",
+    taken_from: null,
     created_at: payout.created_at,
     reference: payout.reference,
     note: payout.note,

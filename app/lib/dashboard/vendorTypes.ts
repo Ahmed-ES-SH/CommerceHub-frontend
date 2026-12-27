@@ -168,6 +168,8 @@ export type VendorLedgerEntry = {
   available_at: string | null;
   /** "on_hold" while the money waits for the hold to end, "available" after it. */
   hold_state: "on_hold" | "available";
+  /** A refund only: where it was taken from. It doesn't change when the hold ends. */
+  taken_from: "pending" | "available" | null;
   created_at: string;
   reference: string | null;
   note: string | null;
@@ -188,31 +190,47 @@ export type VendorPayout = {
   created_at: string;
 };
 
-/** The balance page: the two figures, the bar and the four numbers (build notes 9). */
-export type VendorBalanceSummary = {
-  balance: VendorBalance;
-  totals: {
-    customers_paid_cents: number;
-    orders_count: number;
-    platform_fee_cents: number;
-    paid_out_cents: number;
-    payouts_count: number;
-    balance_cents: number;
-  };
-  pending_days: VendorPendingDay[];
-  /** The money on hold beyond the next three days. */
-  later_cents: number;
-  /** The worked example of one sale, for a store with no sales yet (build notes 9). */
-  example_sale: {
-    order_total_cents: number;
-    /** What the fee was taken from: the items after discounts, without tax and shipping. */
-    fee_base_cents: number;
-    platform_fee_cents: number;
-    share_cents: number;
-  } | null;
-  payouts: VendorPayout[];
-  has_hold: boolean;
+/** How the balance adds up: paid by customers, less the fee and the payouts. */
+export type VendorBalanceTotals = {
+  customers_paid_cents: number;
+  orders_count: number;
+  platform_fee_cents: number;
+  paid_out_cents: number;
+  payouts_count: number;
+  balance_cents: number;
 };
+
+/** A refund behind a debt. `amount_cents` is negative, as in the history. */
+export type VendorOwedRefund = Pick<VendorLedgerEntry, "id" | "amount_cents" | "created_at"> & {
+  order_number: string;
+};
+
+/** The store's money as GET /vendor/balance adds it up. */
+export type VendorBalanceReport = Pick<VendorBalance, "available_cents" | "pending_cents"> & {
+  totals: VendorBalanceTotals;
+  /** The next three UTC days, at most, on which money on hold is released (`release_days`). */
+  pending_days: VendorPendingDay[];
+  /** The money on hold after those days. */
+  later_cents: number;
+  /** Empty unless the balance is below zero. Newest first. */
+  owed_refunds: VendorOwedRefund[];
+};
+
+/** One page of the history. The counts are of every entry, whatever the filter. */
+export type VendorLedgerList = Paginated<VendorLedgerEntry> & {
+  counts: Record<VendorLedgerType, number>;
+};
+
+/** `ok: false` when any read failed, so the page never shows a balance it doesn't know. */
+export type VendorBalanceLoad =
+  | {
+      ok: true;
+      summary: VendorBalanceReport;
+      history: VendorLedgerList;
+      /** The newest few; `summary.totals.payouts_count` counts them all. */
+      payouts: VendorPayout[];
+    }
+  | { ok: false };
 
 /** One row of the orders list, in the seller's view (build notes 7). */
 export type VendorOrderSummary = {
