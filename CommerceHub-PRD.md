@@ -438,7 +438,7 @@ Format: **ID — As a … I want … so that …**, then acceptance criteria (AC
 - AC3: Dates are chosen in the time zone of the vendor's browser and stored in UTC. The whole end date counts. There is no maximum discount setting; a discount never exceeds the subtotal (OQ-30).
 
 **US-CPN-02 [P1] — As a shopper, I want to use a coupon once.**
-- AC1: A second paid or pending use by the same customer is rejected.
+- AC1: A second use by the same customer is rejected: a paid or cancelled order counts. My own unpaid order in that store doesn't count when I check out there again.
 - AC2: If my order expires unpaid, I can use the coupon again; `used_count` goes back down.
 - AC3: `used_count` never exceeds `usage_limit`, even under concurrency.
 

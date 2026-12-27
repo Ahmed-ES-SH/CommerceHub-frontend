@@ -7,7 +7,6 @@ this feature, because the screens use sample data. Each must be settled before i
 |---|---|---|
 | W2 | Nothing now. `product_grid` and the field names are already in the backend plan | 16 |
 | W3 | The closed store's color and typeface | 15 |
-| C2 | The reason a coupon is refused. `COUPON_INVALID` covers five cases | 20 |
 | C6 | The saved language | 17 |
 | A1 | The reset link setting is 60 minutes, the page says 30. A link can't be checked before sending | 17 |
 | V2, V10 | A store photo. Laravel has no column, endpoint or public field, so both pages hide it | Plan 05, D1 |
@@ -17,7 +16,6 @@ this feature, because the screens use sample data. Each must be settled before i
 | D2 | The store list sends no product photos, so the review queue and the Overview's waiting stores show none. Store details has them (`window_photos`) | 11, plan 06 |
 | D9 | The joined date and the three counts | 13 |
 | D10 | Finding any product by name with its featured state | 14 |
-| V13, V14 | One coupon by id, the result of deleting, counts, the last order, the example cart's two receipts | 20 |
 | V15 | The two newest sign-ups on every page of the list, for "Latest sign-up" and the file preview | 21 |
 | V15, W6, D11 | See "still missing" and "Needed from the API" in the notes | 21, 22 |
 | Home, /stores, W1, W2 | Store `category`, store hero image, store status and product `icon` (frontend-only fallbacks in `catalogFallback.ts`; the cart, checkout, payment result and order pages show a stand-in icon too) | Plan 02 |
@@ -53,6 +51,11 @@ Closed by plan 10: when the landing page's draft was saved (`draft_saved_at`; th
 published sections itself), the chosen products and categories that shoppers can't see (`hidden_products`,
 `unused_categories` of `GET /api/vendor/page`), and on the store page its categories and product photos
 (`GET /api/stores/{slug}/page-data`).
+
+Closed by plan 11: why a coupon code is refused at checkout (C2: `details.reason`, and `coupon.reason` in the quote), and
+for the coupon pages (V13, V14) one coupon by its id, the result of deleting (`204`, or `200` with the coupon), the count
+per status, the last order with a coupon, the checkout preview and the example cart's two receipts
+(`GET /api/vendor/coupons/example`).
 
 Decided in plan 06 (its decisions D2 and D3, not the screens with those numbers):
 
