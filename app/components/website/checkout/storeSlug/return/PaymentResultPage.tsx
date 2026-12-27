@@ -26,7 +26,7 @@ export default function PaymentResultPage({ locale, result, buyerId }: Props) {
   return (
     <main id="main" className="flex-1">
       <SessionWatch userId={buyerId} />
-      {!isSomeoneElse && <PaymentResultOwned locale={locale} result={result} />}
+      {!isSomeoneElse && <PaymentResultOwned locale={locale} result={result} buyerId={buyerId} />}
     </main>
   );
 }

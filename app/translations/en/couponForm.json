@@ -65,10 +65,13 @@
     "codeTaken": "You already have a coupon with the code {code}. Choose another code.",
     "percent": "Enter a percentage from 0.01 to 100.",
     "amount": "Enter an amount above {zero}.",
+    "amountMax": "Enter an amount of {max} or less.",
     "minimum": "Enter an amount, or leave it empty.",
     "day": "Enter a full date, or leave it empty.",
+    "refused": "This wasn't accepted. Change it and try again.",
     "endBeforeStart": "Choose an end date after the start date.",
     "limit": "Enter a whole number from 1, or leave it empty.",
+    "limitMax": "Enter a limit of {max} or less, or leave it empty.",
     "limitTooLow": {
       "one": "This coupon was already used {count} time. Enter {count} or more.",
       "other": "This coupon was already used {count} times. Enter {count} or more."
@@ -79,6 +82,7 @@
     "titleNoCode": "What this coupon does to a real cart",
     "fromOrder": "The items from order {number}",
     "prompt": "Enter a percentage or an amount to see an example.",
+    "failed": "We couldn't load the example.",
     "without": "Without the coupon",
     "with": "With {code}",
     "withNoCode": "With the coupon",
@@ -125,6 +129,7 @@
     "cancel": "Cancel",
     "saving": "Saving…",
     "failed": "Your coupon wasn't saved. Try again.",
+    "suspended": "Your store is suspended, so nothing more can be saved.",
     "savedToast": "{code} saved",
     "addedToast": "{code} added"
   },

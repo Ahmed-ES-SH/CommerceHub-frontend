@@ -1,6 +1,7 @@
 import { dayOfMoment, firstMomentOf, isDay, lastMomentOf } from "@/app/helpers/dashboard/couponDays";
 import {
   isAmountAboveZero,
+  MAX_COUPON_CENTS,
   MAX_PERCENT_BPS,
   readPercentBps,
   readUsageLimit,
@@ -53,7 +54,7 @@ export const NEW_COUPON_RULES = {
 /** The discount as the fields stand, or null while the value isn't valid. */
 export function couponDiscountOf({ type, percent, amountCents }: RuleValues): CouponDiscount | null {
   if (type === "fixed") {
-    return isAmountAboveZero(amountCents)
+    return isAmountAboveZero(amountCents) && amountCents <= MAX_COUPON_CENTS
       ? { type, amount_cents: amountCents, percent_bps: null }
       : null;
   }
@@ -64,8 +65,9 @@ export function couponDiscountOf({ type, percent, amountCents }: RuleValues): Co
 /** What the example cart needs, or null while the value or the minimum isn't valid. */
 export function couponRulesOf(values: RuleValues): CouponRules | null {
   const discount = couponDiscountOf(values);
-  if (!discount || Number.isNaN(values.minSubtotalCents)) return null;
-  return { ...discount, min_subtotal_cents: values.minSubtotalCents };
+  const minimum = values.minSubtotalCents;
+  if (!discount || Number.isNaN(minimum) || (minimum ?? 0) > MAX_COUPON_CENTS) return null;
+  return { ...discount, min_subtotal_cents: minimum };
 }
 
 /** True while the value field is empty (not merely invalid). */
@@ -95,6 +97,34 @@ export function couponTimingOf(values: CouponFormValues, coupon: Coupon | null) 
     ...couponMomentsOf(values, coupon),
     usage_limit: Number.isNaN(limit) ? null : limit,
     is_active: values.isActive,
+  };
+}
+
+/**
+  What the API is sent: every field of a new coupon, and of a saved one only
+  what the seller changed, never its code or type. A date nobody touched is
+  never sent again: its day was read in this browser's time zone, so sending it
+  could move it. Null while the value or the minimum isn't valid.
+*/
+export function couponRequestBody(values: CouponFormValues, coupon: Coupon | null) {
+  const rules = couponRulesOf(values);
+  if (!rules) return null;
+  const { starts_at, expires_at, ...settings } = couponTimingOf(values, coupon);
+  if (!coupon) return { code: values.code, ...rules, starts_at, expires_at, ...settings };
+
+  const comparable = {
+    amount_cents: rules.amount_cents,
+    percent_bps: rules.percent_bps,
+    min_subtotal_cents: rules.min_subtotal_cents,
+    ...settings,
+  };
+  const changed = Object.entries(comparable).filter(
+    ([name, value]) => coupon[name as keyof typeof comparable] !== value,
+  );
+  return {
+    ...Object.fromEntries(changed),
+    ...(values.startDay !== null && { starts_at }),
+    ...(values.endDay !== null && { expires_at }),
   };
 }
 

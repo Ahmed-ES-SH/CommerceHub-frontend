@@ -7,6 +7,7 @@ import { usePageRestored } from "@/app/hooks/global/usePageRestored";
 import type { Locale } from "@/app/lib/global/locales";
 import { reloadCart } from "@/app/lib/global/shopperCart/shopperCartStore";
 import { startCheckout } from "@/app/lib/website/checkoutRequests";
+import type { CouponRefusal } from "@/app/lib/website/checkoutTypes";
 import type { ShippingAddress } from "@/app/lib/website/shippingAddressSchema";
 
 type FailedPayment = { failure: PaymentFailure; bagKey: string | null };
@@ -30,11 +31,17 @@ export function useCheckoutPayment({
   storeSlug,
   locale,
   currentKey,
+  onCouponRefused,
+  onPaid,
 }: {
   storeSlug: string;
   locale: Locale;
   /** The bagKey() of the bag that can be paid for, or null. */
   currentKey: string | null;
+  /** The code was refused, so no order was made. */
+  onCouponRefused: (code: string, refusal: CouponRefusal) => void;
+  /** An earlier order of this store turns out to be paid. */
+  onPaid: () => void;
 }) {
   const [isOpening, setIsOpening] = useState(false);
   const [failed, setFailed] = useState<FailedPayment | null>(null);
@@ -54,14 +61,14 @@ export function useCheckoutPayment({
   useLayoutEffect(() => release, [release]);
   usePageRestored(release);
 
-  async function pay(address: ShippingAddress) {
+  async function pay(address: ShippingAddress, couponCode: string | null) {
     if (underway.current) return;
     const attempt = Symbol("payment");
     underway.current = attempt;
     setIsOpening(true);
     setFailed(null);
 
-    const answer = await startCheckout(storeSlug, address, locale);
+    const answer = await startCheckout(storeSlug, address, locale, couponCode);
     if (underway.current !== attempt) return;
     if (answer.kind === "ok") {
       window.location.assign(answer.data.checkoutUrl);
@@ -70,6 +77,12 @@ export function useCheckoutPayment({
     const failure = paymentFailureOf(answer);
     underway.current = null;
     setIsOpening(false);
+    // The coupon says why itself: the message has to outlive the next total.
+    if (failure.kind === "coupon" && couponCode !== null) {
+      onCouponRefused(couponCode, failure);
+      return;
+    }
+    if (failure.kind === "alreadyPaid") onPaid();
     setFailed({ failure, bagKey: currentKey });
     if (failure.kind === "tooMany") startWait(failure.seconds);
     if (CART_CHANGED.has(failure.kind)) reloadCart();

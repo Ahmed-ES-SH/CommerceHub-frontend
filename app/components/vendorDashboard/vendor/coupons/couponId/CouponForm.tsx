@@ -19,17 +19,9 @@ import type { Locale } from "@/app/lib/global/locales";
   V14 Add or edit coupon (build notes 20): the discount and the rules beside
   the example cart. Phones read one column in the same order.
 */
-export default function CouponForm({
-  locale,
-  data,
-  scenario,
-}: {
-  locale: Locale;
-  data: CouponFormData;
-  scenario: string;
-}) {
+export default function CouponForm({ locale, data }: { locale: Locale; data: CouponFormData }) {
   const t = useTranslation("couponForm.deleted");
-  const form = useCouponForm({ locale, data, scenario });
+  const form = useCouponForm({ locale, data });
 
   // "Extend dates" and "Raise limit" arrive with a hash: put the focus on that field.
   useEffect(() => {
@@ -56,6 +48,7 @@ export default function CouponForm({
               locale={locale}
               code={form.previewCode}
               example={form.example}
+              failed={form.exampleFailed}
               isDefaultExample={form.exampleIsDefault}
             />
             <CouponFormGoodToKnow />

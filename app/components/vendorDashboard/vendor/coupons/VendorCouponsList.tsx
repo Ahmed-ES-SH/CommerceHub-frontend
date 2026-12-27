@@ -19,7 +19,7 @@ export default function VendorCouponsList({
   clock,
   items,
   readOnly,
-  switching,
+  busy,
   onToggle,
   onToggleFromMenu,
   onDelete,
@@ -71,7 +71,7 @@ export default function VendorCouponsList({
             now={now}
             layout="stack"
             readOnly={readOnly}
-            busy={switching.includes(coupon.id)}
+            busy={busy}
             onToggle={onToggle}
             onToggleFromMenu={onToggleFromMenu}
             onDelete={onDelete}

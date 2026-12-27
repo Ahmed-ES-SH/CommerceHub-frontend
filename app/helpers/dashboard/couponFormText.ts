@@ -1,7 +1,9 @@
+import { MAX_COUPON_CENTS, MAX_USAGE_LIMIT } from "@/app/helpers/dashboard/couponFormInput";
 import { couponStatus } from "@/app/helpers/dashboard/couponStatus";
 import { couponDay, type CouponClock } from "@/app/helpers/dashboard/couponText";
 import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { formatMoney } from "@/app/helpers/global/formatMoney";
+import { formatNumber } from "@/app/helpers/global/formatNumber";
 import { formatPlural } from "@/app/helpers/global/formatPlural";
 import { isolate } from "@/app/helpers/global/isolate";
 import type { CouponFormMessages } from "@/app/lib/dashboard/couponFormSchema";
@@ -21,10 +23,12 @@ export function couponFormMessages(t: FormTexts["errors"], locale: Locale): Coup
     code: t.code,
     percent: t.percent,
     amount: formatMessage(t.amount, { zero: isolate(formatMoney(0, locale)) }),
+    amountMax: formatMessage(t.amountMax, { max: isolate(formatMoney(MAX_COUPON_CENTS, locale)) }),
     minimum: t.minimum,
     day: t.day,
     endBeforeStart: t.endBeforeStart,
     limit: t.limit,
+    limitMax: formatMessage(t.limitMax, { max: formatNumber(MAX_USAGE_LIMIT, locale) }),
     limitTooLow: (usedCount) => formatPlural(t.limitTooLow, usedCount, locale),
   };
 }
@@ -46,7 +50,6 @@ export function couponSwitchHint(
   }
   return t.now;
 }
-
 
 /** The date fields' hint in the seller's time zone. */
 export function couponDateHint(clock: CouponClock, t: FormTexts["rules"]): string {

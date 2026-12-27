@@ -4,7 +4,7 @@ import type { OrderTotals, ShopperOrderItem, StoreStatus } from "@/app/lib/globa
 /*
   The coupons of a store (specs/001-remaining-screens/data-model.md, Coupon;
   build notes 20). The status is never part of the record: couponStatus()
-  works it out.
+  works it out from the server's `now`, as the API does for its own `status`.
 */
 
 export type CouponDiscount =
@@ -37,7 +37,7 @@ export type CouponSettings = CouponRules &
 export const couponStatuses = ["active", "scheduled", "limit_reached", "expired", "off"] as const;
 export type CouponStatus = (typeof couponStatuses)[number];
 
-/** The newest order with any coupon, whatever its status now. */
+/** The newest order with any coupon that didn't expire. */
 export type CouponLastUse = {
   coupon: Coupon;
   order_number: string;
@@ -104,6 +104,8 @@ export type CouponFormData = {
   last_used_at: string | null;
   /** The moment the status is worked out for. */
   now: string;
+  /** The store the page shows: its changes name it. */
+  store_id: number;
   store_status: StoreStatus;
   /** The example cart; for a new coupon, the default 10% one. */
   example: CouponExample | null;

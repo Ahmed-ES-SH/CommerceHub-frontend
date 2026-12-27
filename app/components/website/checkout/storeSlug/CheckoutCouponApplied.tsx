@@ -20,7 +20,7 @@ export default function CheckoutCouponApplied({
 
   return (
     <div className="flex flex-wrap items-center justify-between gap-3">
-      <p className="font-semibold text-night-ink">{text}</p>
+      <p className="min-w-0 font-semibold wrap-anywhere text-night-ink">{text}</p>
       <button
         type="button"
         id={removeId}

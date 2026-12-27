@@ -1,16 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import VendorSampleNote from "@/app/components/vendorDashboard/shared/VendorSampleNote";
 import CouponFormLoading from "@/app/components/vendorDashboard/vendor/coupons/couponId/CouponFormLoading";
 import CouponFormScreen from "@/app/components/vendorDashboard/vendor/coupons/couponId/CouponFormScreen";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
 import { hasLocale } from "@/app/lib/global/locales";
 
-type EditCouponPageProps = {
-  params: Promise<{ locale: string; couponId: string }>;
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
-};
+type EditCouponPageProps = { params: Promise<{ locale: string; couponId: string }> };
 
 export async function generateMetadata({ params }: EditCouponPageProps): Promise<Metadata> {
   const { locale } = await params;
@@ -25,20 +21,17 @@ export async function generateMetadata({ params }: EditCouponPageProps): Promise
   The id is only known when the page is asked for, so Next.js needs params
   read inside Suspense; the frame stands while the page loads.
 */
-export default function EditCouponPage({ params, searchParams }: EditCouponPageProps) {
+export default function EditCouponPage({ params }: EditCouponPageProps) {
   return (
-    <>
-      <VendorSampleNote />
-      <Suspense fallback={<CouponFormLoading />}>
-        {params.then(({ locale, couponId }) => {
-          if (!hasLocale(locale)) notFound();
-          return (
-            <Suspense fallback={<CouponFormLoading locale={locale} />}>
-              <CouponFormScreen locale={locale} couponId={couponId} searchParams={searchParams} />
-            </Suspense>
-          );
-        })}
-      </Suspense>
-    </>
+    <Suspense fallback={<CouponFormLoading />}>
+      {params.then(({ locale, couponId }) => {
+        if (!hasLocale(locale)) notFound();
+        return (
+          <Suspense fallback={<CouponFormLoading locale={locale} />}>
+            <CouponFormScreen locale={locale} couponId={couponId} />
+          </Suspense>
+        );
+      })}
+    </Suspense>
   );
 }

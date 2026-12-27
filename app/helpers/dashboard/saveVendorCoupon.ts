@@ -1,61 +1,51 @@
-import { couponsOfScenario } from "@/app/helpers/dashboard/couponSamples";
-import { mockLatency } from "@/app/helpers/global/mockLatency";
-import type { Coupon, CouponSettings } from "@/app/lib/dashboard/couponTypes";
+import { couponAnswer, type CouponTarget } from "@/app/helpers/dashboard/couponRequests";
+import {
+  VENDOR_WRITE_TIMEOUT_MS,
+  type VendorWriteProblem,
+} from "@/app/helpers/dashboard/vendorWriteProblem";
+import { sendToBff, type BffRequest } from "@/app/helpers/global/sendToBff";
+import type { Coupon } from "@/app/lib/dashboard/couponTypes";
+import { apiCouponLimitDetailsSchema } from "@/app/lib/dashboard/vendorCouponSchemas";
 import type { ActionResult } from "@/app/lib/global/actionResult";
 
-export type SaveCouponInput = {
-  /** The saved coupon, or null to add a new one. */
-  coupon: Coupon | null;
-  code: string;
-  settings: CouponSettings;
-  scenario: string;
+export type SaveCouponInput = CouponTarget & {
+  /** The saved coupon's id, or null to add a new one. */
+  couponId: string | null;
+  /** The API's own field names (couponRequestBody). */
+  body: NonNullable<BffRequest["body"]>;
 };
 
 export type SaveCouponResult =
-  | ActionResult<Coupon, "CODE_TAKEN" | "NOT_FOUND" | "FAILED">
+  | ActionResult<Coupon, VendorWriteProblem | "CODE_TAKEN">
   /** An order used the coupon while the seller was typing. */
-  | { ok: false; code: "LIMIT_TOO_LOW"; used_count: number };
+  | { ok: false; code: "LIMIT_TOO_LOW"; used_count: number }
+  /** The API names the fields it can't take. */
+  | { ok: false; code: "INVALID"; fields: string[] };
 
-const USES_MEANWHILE = 2;
-
-/** Counted from the sample and not from the form, so saving again finds the same number. */
-function usesNow(coupon: Coupon, scenario: string): number {
-  const sample = couponsOfScenario(scenario).find((other) => other.id === coupon.id);
-  return sample && scenario === "save-used" ? sample.used_count + USES_MEANWHILE : coupon.used_count;
-}
-
-/*
-  Adds a coupon or saves the changes to one (build notes 20).
-
-  SWAP POINT: a new coupon is a POST to /vendor/coupons; a saved one is a PATCH
-  to /vendor/coupons/{id} with every setting except `type`, which can't change.
-  A 404 becomes NOT_FOUND. A code the store already has is refused in every
-  state, so KILN10 shows that message. Review states: "?mock=code-taken" (any
-  code), "?mock=save-used" (two more orders used it: a limit below the new
-  number is refused), "?mock=save-gone" (deleted in another window) and
-  "?mock=save-failed".
-*/
+/* Adds a coupon (POST /vendor/coupons) or saves the changes to one (PATCH /vendor/coupons/{id}). */
 export async function saveVendorCoupon({
-  coupon,
-  code,
-  settings,
-  scenario,
+  couponId,
+  body,
+  storeId,
+  locale,
 }: SaveCouponInput): Promise<SaveCouponResult> {
-  try {
-    await mockLatency();
-    if (scenario === "save-failed") return { ok: false, code: "FAILED" };
-    if (!coupon) {
-      const taken = couponsOfScenario(scenario).some((other) => other.code === code);
-      if (taken || scenario === "code-taken") return { ok: false, code: "CODE_TAKEN" };
-      return { ok: true, data: { ...settings, id: `local-${code}`, code, used_count: 0 } };
+  const answer = await sendToBff({
+    method: couponId === null ? "POST" : "PATCH",
+    path: couponId === null ? "/bff/vendor/coupons" : `/bff/vendor/coupons/${couponId}`,
+    body: { ...body, store_id: storeId },
+    locale,
+    timeoutMs: VENDOR_WRITE_TIMEOUT_MS,
+  });
+
+  if (answer.kind === "refused") {
+    if (answer.code === "COUPON_CODE_TAKEN") return { ok: false, code: "CODE_TAKEN" };
+    if (answer.code === "VALIDATION_FAILED") {
+      return { ok: false, code: "INVALID", fields: answer.fields };
     }
-    if (scenario === "save-gone") return { ok: false, code: "NOT_FOUND" };
-    const usedCount = usesNow(coupon, scenario);
-    if (settings.usage_limit !== null && settings.usage_limit < usedCount) {
-      return { ok: false, code: "LIMIT_TOO_LOW", used_count: usedCount };
+    if (answer.code === "COUPON_LIMIT_TOO_LOW") {
+      const details = apiCouponLimitDetailsSchema.safeParse(answer.details);
+      if (details.success) return { ok: false, code: "LIMIT_TOO_LOW", ...details.data };
     }
-    return { ok: true, data: { ...coupon, ...settings, used_count: usedCount } };
-  } catch {
-    return { ok: false, code: "FAILED" };
   }
+  return couponAnswer(answer);
 }

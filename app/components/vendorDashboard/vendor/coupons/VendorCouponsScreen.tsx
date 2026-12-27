@@ -3,7 +3,6 @@ import VendorCouponsBoard from "@/app/components/vendorDashboard/vendor/coupons/
 import VendorCouponsFailure from "@/app/components/vendorDashboard/vendor/coupons/VendorCouponsFailure";
 import VendorCouponsHeading from "@/app/components/vendorDashboard/vendor/coupons/VendorCouponsHeading";
 import { getVendorCoupons } from "@/app/helpers/dashboard/getVendorCoupons";
-import { getSampleStore } from "@/app/helpers/dashboard/getSampleStore";
 import { pageOfAddress } from "@/app/helpers/dashboard/vendorProductsView";
 import {
   knownCouponSort,
@@ -11,7 +10,6 @@ import {
 } from "@/app/helpers/dashboard/vendorCouponsView";
 import { requireStoreOwner } from "@/app/helpers/global/currentUser";
 import { firstValue } from "@/app/helpers/global/firstValue";
-import { getMockScenario } from "@/app/helpers/global/getMockScenario";
 import type { Locale } from "@/app/lib/global/locales";
 
 export type VendorCouponsSearchParams = Promise<
@@ -21,7 +19,7 @@ export type VendorCouponsSearchParams = Promise<
 /*
   The seller's coupons (build notes 20). The filter, search word, sort and
   page come from the address; unknown values fall back to all, newest first
-  and page 1. The state switch (?mock=) picks the sample state.
+  and page 1.
 */
 export default async function VendorCouponsScreen({
   locale,
@@ -30,17 +28,15 @@ export default async function VendorCouponsScreen({
   locale: Locale;
   searchParams: VendorCouponsSearchParams;
 }) {
-  await requireStoreOwner(locale);
+  const { store } = await requireStoreOwner(locale);
   const params = await searchParams;
-  const scenario = getMockScenario(params);
   const status = knownCouponStatus(firstValue(params.status));
   const q = firstValue(params.q).trim();
   const sort = knownCouponSort(firstValue(params.sort));
   const page = pageOfAddress(firstValue(params.page));
-  const store = getSampleStore(params);
   const outcome = await getVendorCoupons(
     { status: status ?? undefined, q, sort: sort ?? undefined, page },
-    scenario,
+    locale,
   );
 
   return (
@@ -58,8 +54,8 @@ export default async function VendorCouponsScreen({
             status={status}
             q={q}
             sort={sort}
+            storeId={store.id}
             storeStatus={store.status}
-            scenario={scenario}
           />
         </FreshVisit>
       ) : (

@@ -11,9 +11,8 @@ import { sampleTotals } from "@/app/helpers/website/sampleTotals";
 import { useMockScenario } from "@/app/hooks/global/useMockScenario";
 import { useSession } from "@/app/hooks/global/useSession";
 import { useShopperCartBags } from "@/app/hooks/global/useShopperCartBags";
-import { useCheckoutCoupon } from "@/app/hooks/website/useCheckoutCoupon";
 import { useCheckoutPayment } from "@/app/hooks/website/useCheckoutPayment";
-import { useCheckoutQuote } from "@/app/hooks/website/useCheckoutQuote";
+import { useCheckoutPricing } from "@/app/hooks/website/useCheckoutPricing";
 import type { CartStore } from "@/app/lib/global/cartTypes";
 import type { StoreCard } from "@/app/lib/global/catalogTypes";
 import type { Locale } from "@/app/lib/global/locales";
@@ -34,11 +33,6 @@ const SAMPLE_FAILURES: Partial<Record<string, PaymentFailure>> = {
 };
 
 const NO_FIELDS: readonly ShippingAddressField[] = [];
-
-/** Coupons come later (plan 11): only their review states show the field. */
-function isCouponScenario(scenario: string): boolean {
-  return scenario === "coupon" || scenario.startsWith("coupon-");
-}
 
 /** The bagKey() of a bag Laravel can price as it is on screen: saved, open and in stock. Null for any other. */
 function payableKey(cart: ShopperCartSnapshot, bag: CartStore | undefined): string | null {
@@ -81,26 +75,29 @@ export function useCheckoutPage(locale: Locale, store: StoreCard) {
   const bag = bags.find((group) => group.store.slug === store.slug);
 
   const currentKey = isSample ? null : payableKey(cart, bag);
-  const quote = useCheckoutQuote({ storeSlug: store.slug, locale, currentKey });
-  const payment = useCheckoutPayment({ storeSlug: store.slug, locale, currentKey });
+  const pricing = useCheckoutPricing({
+    storeSlug: store.slug,
+    locale,
+    userId: !isSample && session.status === "signedIn" ? session.me.id : null,
+    currentKey,
+    isSaving: !isSample && cart.saving,
+  });
+  const { quote, updating, totals: quotedTotals, lostFreeShipping } = pricing;
+  const payment = useCheckoutPayment({
+    storeSlug: store.slug,
+    locale,
+    currentKey,
+    onCouponRefused: pricing.refusedAtPayment,
+    onPaid: pricing.forgetCoupon,
+  });
   const paymentFailure = SAMPLE_FAILURES[scenario] ?? payment.failure;
 
-  const coupon = useCheckoutCoupon({
-    storeSlug: store.slug,
-    scenario,
-    subtotalCents: bag?.subtotalCents ?? 0,
-  });
-
-  /** Newer totals are on their way: the last ones stay on screen until then. */
-  const updating = !isSample && (cart.saving || quote.isAsking);
-  const quotedTotals = quote.isReady || updating ? quote.lastTotals : null;
   const checkout = useMemo(() => {
-    const hasCoupon = coupon.applied !== null;
-    if (!isSample) return getCheckoutData({ store, bag, locale, totals: quotedTotals, hasCoupon });
+    if (!isSample) return getCheckoutData({ store, bag, locale, totals: quotedTotals, lostFreeShipping });
     // Without enough stock a bag has no totals, as a shopper's own (plan 04, D5).
-    const totals = bag && hasEnoughStock(bag.items) ? sampleTotals(bag.subtotalCents, coupon.applied) : null;
-    return getCheckoutData({ store, bag, locale, totals, hasCoupon });
-  }, [bag, coupon.applied, isSample, locale, quotedTotals, store]);
+    const totals = bag && hasEnoughStock(bag.items) ? sampleTotals(bag.subtotalCents) : null;
+    return getCheckoutData({ store, bag, locale, totals, lostFreeShipping });
+  }, [bag, isSample, locale, lostFreeShipping, quotedTotals, store]);
 
   const recipientName = session.status === "signedIn" ? session.me.name : "";
   const addressDefaults = useMemo(
@@ -110,7 +107,7 @@ export function useCheckoutPage(locale: Locale, store: StoreCard) {
 
   const canPay = !isPreview && quote.isReady && !payment.isOpening && !payment.mustWait;
   function pay(address: ShippingAddress) {
-    if (canPay) void payment.pay(address);
+    if (canPay) void payment.pay(address, pricing.payCode);
   }
 
   const answeredView = answeredViewOf(bag, paymentFailure, quote.failure);
@@ -135,13 +132,12 @@ export function useCheckoutPage(locale: Locale, store: StoreCard) {
     paidOrderHref: paidOrder && routes.paymentResult(locale, store.slug, paidOrder),
     retryTotal: quote.retry,
     retryBlocked: quote.mustWait,
-    showsCoupon: isCouponScenario(scenario),
     // A shopper who signed out meanwhile signs in first; the review states keep the form.
     signInRequired: session.status === "signedOut" && !isSample,
     signInHref,
     missingFields: scenario === "missing",
     addressDefaults,
-    coupon,
+    coupon: pricing.coupon,
     reloadCart: cart.reload,
     editCartHref: routes.cart(locale),
     backToCartHref: routes.cart(locale),

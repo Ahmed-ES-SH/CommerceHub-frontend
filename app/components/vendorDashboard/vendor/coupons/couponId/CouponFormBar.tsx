@@ -14,7 +14,7 @@ import { useTranslation } from "@/app/hooks/global/useTranslations";
 */
 export default function CouponFormBar({ form }: { form: CouponFormState }) {
   const t = useTranslation("couponForm.bar");
-  const { coupon, dirty, savedOnce, saving, failed, timing, clock, storeWaiting } = form;
+  const { coupon, dirty, savedOnce, saving, failure, timing, clock, storeWaiting } = form;
   const barState = saveBarState(dirty, savedOnce);
   const saveDisabled = coupon !== null && barState !== "unsaved";
   const discardLabel = coupon ? t.discard : t.cancel;
@@ -22,11 +22,11 @@ export default function CouponFormBar({ form }: { form: CouponFormState }) {
 
   function status() {
     if (saving) return t.saving;
-    if (failed) {
+    if (failure) {
       return (
         <span className="flex items-start gap-2 font-semibold text-error-brick">
           <CircleAlert className="mt-0.5 size-4 flex-none" aria-hidden="true" focusable="false" />
-          <span>{t.failed}</span>
+          <span>{failure}</span>
         </span>
       );
     }
@@ -35,7 +35,7 @@ export default function CouponFormBar({ form }: { form: CouponFormState }) {
 
   const message = status();
   const barProps = coupon
-    ? { state: barState, status: saving || failed || dirty ? message : undefined }
+    ? { state: barState, status: saving || failure || dirty ? message : undefined }
     : { status: message };
 
   return (

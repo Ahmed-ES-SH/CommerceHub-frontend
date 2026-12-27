@@ -1,6 +1,8 @@
 import * as z from "zod/mini";
+import { couponDiscountSchema } from "@/app/lib/global/couponDiscountSchema";
 import { fulfillmentStatuses, orderStatuses, paymentStatuses } from "@/app/lib/global/orderTypes";
 import { cartItemSchema } from "@/app/lib/website/cartSchemas";
+import { couponTermsReasons } from "@/app/lib/website/checkoutTypes";
 import { checkoutUrlSchema } from "@/app/lib/website/checkoutUrl";
 
 /*
@@ -8,7 +10,30 @@ import { checkoutUrlSchema } from "@/app/lib/website/checkoutUrl";
   orders); checkoutMappers.ts turns it into checkoutTypes.ts.
 */
 
+const couponTermsFields = {
+  code: z.string(),
+  min_subtotal_cents: z.nullable(z.int()),
+  below_free_shipping_notice: z.boolean(),
+};
+
+const quoteCouponSchema = z.union([
+  z.intersection(
+    couponDiscountSchema,
+    z.discriminatedUnion("applied", [
+      z.object({ ...couponTermsFields, applied: z.literal(true), reason: z.null() }),
+      z.object({
+        ...couponTermsFields,
+        applied: z.literal(false),
+        reason: z.enum(couponTermsReasons),
+      }),
+    ]),
+  ),
+  z.object({ code: z.string(), applied: z.literal(false), reason: z.literal("not_valid") }),
+]);
+
 const quoteSchema = z.object({
+  // Optional: an older API has no coupons and leaves it out.
+  coupon: z.optional(z.nullable(quoteCouponSchema)),
   store: z.object({ slug: z.string(), name: z.string() }),
   items: z.array(cartItemSchema),
   totals: z.object({
@@ -45,6 +70,7 @@ export const apiOrderStateAnswerSchema = z.object({ data: orderStateSchema });
   dropped.
 */
 export const payBodySchema = z.object({
+  coupon_code: z.optional(z.string()),
   shipping_address: z.object({
     recipient_name: z.string(),
     line1: z.string(),
@@ -58,5 +84,6 @@ export const payBodySchema = z.object({
 });
 
 export type ApiQuote = z.infer<typeof quoteSchema>;
+export type ApiQuoteCoupon = z.infer<typeof quoteCouponSchema>;
 export type ApiStartedCheckout = z.infer<typeof startedCheckoutSchema>;
 export type ApiOrderState = z.infer<typeof orderStateSchema>;

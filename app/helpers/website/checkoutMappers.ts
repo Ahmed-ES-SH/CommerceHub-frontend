@@ -1,11 +1,40 @@
 import { mapCartItem } from "@/app/helpers/website/cartMappers";
-import type { ApiOrderState, ApiQuote, ApiStartedCheckout } from "@/app/lib/website/checkoutSchemas";
-import type { CheckoutQuote, OrderState, StartedCheckout } from "@/app/lib/website/checkoutTypes";
+import type {
+  ApiOrderState,
+  ApiQuote,
+  ApiQuoteCoupon,
+  ApiStartedCheckout,
+} from "@/app/lib/website/checkoutSchemas";
+import type {
+  CheckoutQuote,
+  OrderState,
+  QuoteCoupon,
+  StartedCheckout,
+} from "@/app/lib/website/checkoutTypes";
 
 /* How Laravel's checkout answers map onto checkoutTypes.ts. */
 
-export function toCheckoutQuote({ store, items, totals }: ApiQuote): CheckoutQuote {
+function toQuoteCoupon(coupon: ApiQuoteCoupon): QuoteCoupon {
+  // Only "not_valid" comes without the coupon's terms.
+  if (!("type" in coupon)) return coupon;
+  const discount =
+    coupon.type === "percentage"
+      ? { type: coupon.type, percentBps: coupon.percent_bps, amountCents: null }
+      : { type: coupon.type, amountCents: coupon.amount_cents, percentBps: null };
+  const terms = {
+    ...discount,
+    code: coupon.code,
+    minSubtotalCents: coupon.min_subtotal_cents,
+    belowFreeShippingNotice: coupon.below_free_shipping_notice,
+  };
+  return coupon.applied
+    ? { ...terms, applied: true, reason: null }
+    : { ...terms, applied: false, reason: coupon.reason };
+}
+
+export function toCheckoutQuote({ store, items, totals, coupon }: ApiQuote): CheckoutQuote {
   return {
+    coupon: coupon ? toQuoteCoupon(coupon) : null,
     store: { slug: store.slug, name: store.name },
     items: items.map(mapCartItem),
     totals: {

@@ -1,4 +1,9 @@
-import { mockLatency } from "@/app/helpers/global/mockLatency";
+import { couponAnswer, type CouponTarget } from "@/app/helpers/dashboard/couponRequests";
+import {
+  VENDOR_WRITE_TIMEOUT_MS,
+  type VendorWriteProblem,
+} from "@/app/helpers/dashboard/vendorWriteProblem";
+import { sendToBff } from "@/app/helpers/global/sendToBff";
 import type { Coupon } from "@/app/lib/dashboard/couponTypes";
 import type { ActionResult } from "@/app/lib/global/actionResult";
 
@@ -7,38 +12,25 @@ export type DeletedVendorCoupon =
   | { outcome: "deleted" }
   | { outcome: "turned_off"; coupon: Coupon };
 
-export type DeleteVendorCouponResult = ActionResult<DeletedVendorCoupon, "NOT_FOUND" | "FAILED">;
+export type DeleteVendorCouponResult = ActionResult<DeletedVendorCoupon, VendorWriteProblem>;
 
 /*
-  Deletes a coupon that no order refers to; the server turns any other one
-  off instead (build notes 20).
-
-  SWAP POINT: replace the body with DELETE /vendor/coupons/{id}; a 404 becomes
-  NOT_FOUND. The plan does not say yet how the API tells the two outcomes apart.
-  Review states: "?mock=delete-used" (an order used it meanwhile),
-  "?mock=delete-held" (an expired order still refers to it, so it has no uses),
-  "?mock=delete-gone" (deleted in another window) and "?mock=delete-failed".
+  Deletes a coupon that no order refers to; the server turns any other one off
+  instead (DELETE /vendor/coupons/{id}: an answer without a body means deleted).
 */
 export async function deleteVendorCoupon(
   coupon: Coupon,
-  scenario: string,
+  { storeId, locale }: CouponTarget,
 ): Promise<DeleteVendorCouponResult> {
-  try {
-    await mockLatency();
-    if (scenario === "delete-failed") return { ok: false, code: "FAILED" };
-    if (scenario === "delete-gone") return { ok: false, code: "NOT_FOUND" };
-    if (scenario === "delete-used" || scenario === "delete-held") {
-      const usedCount = scenario === "delete-used" ? 1 : 0;
-      return {
-        ok: true,
-        data: {
-          outcome: "turned_off",
-          coupon: { ...coupon, is_active: false, used_count: usedCount },
-        },
-      };
-    }
-    return { ok: true, data: { outcome: "deleted" } };
-  } catch {
-    return { ok: false, code: "FAILED" };
-  }
+  const answer = await sendToBff({
+    method: "DELETE",
+    path: `/bff/vendor/coupons/${coupon.id}`,
+    body: { store_id: storeId },
+    locale,
+    timeoutMs: VENDOR_WRITE_TIMEOUT_MS,
+  });
+  if (answer.kind === "ok" && answer.body === null) return { ok: true, data: { outcome: "deleted" } };
+  const turnedOff = couponAnswer(answer);
+  if (!turnedOff.ok) return turnedOff;
+  return { ok: true, data: { outcome: "turned_off", coupon: turnedOff.data } };
 }

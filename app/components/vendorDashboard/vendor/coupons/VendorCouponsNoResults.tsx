@@ -12,12 +12,10 @@ export default function VendorCouponsNoResults({
   locale,
   q,
   sort,
-  scenario,
 }: {
   locale: Locale;
   q: string;
   sort: CouponSort | null;
-  scenario: string;
 }) {
   const t = useTranslation("coupons.noResults");
   const title = q ? richMessage(t.withTerm, { term: <bdi>{q}</bdi> }) : t.title;
@@ -29,7 +27,7 @@ export default function VendorCouponsNoResults({
       action={
         <PillLink
           variant="line"
-          href={couponsHref(locale, { sort }, scenario)}
+          href={couponsHref(locale, { sort })}
           className="mt-5 min-h-11"
         >
           {t.clear}

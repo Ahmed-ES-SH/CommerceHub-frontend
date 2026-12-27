@@ -10,17 +10,29 @@ type Deletion = ReturnType<typeof useVendorCouponActions>["deletion"];
 /* Asks before a coupon goes for good (build notes 20). A failed delete keeps the dialog open with its message. */
 export default function VendorCouponDeleteDialog({ deletion }: { deletion: Deletion }) {
   const t = useTranslation("coupons.delete");
-  const { dialog, busy, failed, close, confirm } = deletion;
-  const code = <bdi dir="ltr">{dialog?.coupon.code}</bdi>;
+  const toast = useTranslation("coupons.toast");
+  const { coupon, open, busy, problem, close, confirm } = deletion;
+  const code = <bdi dir="ltr">{coupon?.code}</bdi>;
+  // At the title's full size only about 8 characters share a line.
+  const titleCode = (
+    <bdi dir="ltr" className={(coupon?.code.length ?? 0) > 8 ? "text-[0.6em]" : undefined}>
+      {coupon?.code}
+    </bdi>
+  );
+
+  function errorText() {
+    if (problem === "NO_ANSWER") return toast.noAnswer;
+    return problem === "FAILED" ? richMessage(t.failed, { code }) : null;
+  }
 
   return (
     <DialogShell
       mode="confirm"
-      open={dialog?.open ?? false}
-      onOpenChange={(open) => {
-        if (!open) close();
+      open={open}
+      onOpenChange={(next) => {
+        if (!next) close();
       }}
-      title={richMessage(t.title, { code })}
+      title={richMessage(t.title, { code: titleCode })}
       description={t.text}
       primaryLabel={t.confirm}
       busyLabel={t.busy}
@@ -28,7 +40,7 @@ export default function VendorCouponDeleteDialog({ deletion }: { deletion: Delet
       closeLabel={t.close}
       onConfirm={confirm}
       busy={busy}
-      error={failed ? richMessage(t.failed, { code }) : null}
+      error={errorText()}
       variant="destructive"
     />
   );

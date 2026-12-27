@@ -66,7 +66,9 @@ export function createGuestCart(audience: CartAudience, onChange: () => void): O
 
   function view(): CartView {
     const count = unitsIn(lines);
-    if (count === 0) return { status: "ready", stores: [], count, noLongerSold: [], saving: false, askedAt: 0 };
+    // A guest's lines are in this browser: nothing of theirs is saved or read back.
+    const atRest = { saving: false, reading: false, askedAt: 0 };
+    if (count === 0) return { status: "ready", stores: [], count, noLongerSold: [], ...atRest };
     const quantities = new Map(lines.map((line) => [String(line.variant_id), line.quantity]));
     const { stores, noLongerSold } = preview
       ? overlayCart(preview, (variantId) => quantities.get(variantId) ?? 0)
@@ -75,7 +77,7 @@ export function createGuestCart(audience: CartAudience, onChange: () => void): O
     const hasBags = stores.length > 0 || noLongerSold.length > 0;
     const withoutBags = previewFailed ? "failed" : "loading";
     const status = hasBags ? "ready" : withoutBags;
-    return { status, stores, count, noLongerSold, saving: false, askedAt: 0 };
+    return { status, stores, count, noLongerSold, ...atRest };
   }
 
   // Bags may already be on screen: they mounted first, or the last person's session just ended.

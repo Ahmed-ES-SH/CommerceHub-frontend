@@ -5,7 +5,6 @@ import CouponFormFailure from "@/app/components/vendorDashboard/vendor/coupons/c
 import CouponFormNotice from "@/app/components/vendorDashboard/vendor/coupons/couponId/CouponFormNotice";
 import { getCouponForm } from "@/app/helpers/dashboard/getCouponForm";
 import { requireStoreOwner } from "@/app/helpers/global/currentUser";
-import { getMockScenario } from "@/app/helpers/global/getMockScenario";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
 import type { Locale } from "@/app/lib/global/locales";
 
@@ -17,16 +16,13 @@ import type { Locale } from "@/app/lib/global/locales";
 export default async function CouponFormScreen({
   locale,
   couponId = null,
-  searchParams,
 }: {
   locale: Locale;
   /** Left out for a new coupon. */
   couponId?: string | null;
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   await requireStoreOwner(locale);
-  const scenario = getMockScenario(await searchParams);
-  const outcome = await getCouponForm(couponId, scenario);
+  const outcome = await getCouponForm(couponId, locale);
 
   if (!outcome.ok) {
     if (outcome.code === "NOT_FOUND") notFound();
@@ -39,7 +35,7 @@ export default async function CouponFormScreen({
 
   return (
     <FreshVisit>
-      <CouponForm locale={locale} data={outcome.data} scenario={scenario} />
+      <CouponForm locale={locale} data={outcome.data} />
     </FreshVisit>
   );
 }
