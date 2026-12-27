@@ -124,7 +124,7 @@ export default function DialogShell(props: DialogShellProps) {
         {error && (
           <p className="m-0 flex items-start gap-2 text-[0.9rem] font-semibold text-error-brick">
             <CircleAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" focusable="false" />
-            <span>{error}</span>
+            <span className="min-w-0 wrap-anywhere">{error}</span>
           </p>
         )}
       </div>
@@ -184,7 +184,8 @@ export default function DialogShell(props: DialogShellProps) {
     >
       <div className="grid gap-5 p-6 sm:p-8">
         <div className="flex items-start justify-between gap-4">
-          <div>
+          {/* A long word without spaces, such as a coupon code, breaks instead of widening the dialog. */}
+          <div className="min-w-0 wrap-anywhere">
             <h2 id={titleId} className="text-headline">
               {title}
             </h2>

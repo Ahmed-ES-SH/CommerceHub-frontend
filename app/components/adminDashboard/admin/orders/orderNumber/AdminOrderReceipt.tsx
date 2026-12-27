@@ -67,8 +67,8 @@ export default function AdminOrderReceipt({ locale, order }: { locale: Locale; o
 function ReceiptLine({ label, children }: { label: ReactNode; children: ReactNode }) {
   return (
     <div className="flex items-center justify-between gap-4 text-[0.96rem]">
-      <dt className="text-dusk-ink">{label}</dt>
-      <dd className="tnum font-semibold">{children}</dd>
+      <dt className="min-w-0 wrap-anywhere text-dusk-ink">{label}</dt>
+      <dd className="tnum font-semibold whitespace-nowrap">{children}</dd>
     </div>
   );
 }
