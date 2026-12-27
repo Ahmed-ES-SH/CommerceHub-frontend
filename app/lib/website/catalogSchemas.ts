@@ -33,7 +33,7 @@ export const themeSchema = z.catch(
   {},
 );
 
-const cardImageSchema = z.object({
+export const cardImageSchema = z.object({
   urls: urlsSchema,
   width: z.number(),
   height: z.number(),
@@ -51,7 +51,7 @@ export const apiStoreCardSchema = z.object({
   product_count: z.optional(z.number()),
 });
 
-const categorySchema = z.object({
+export const categorySchema = z.object({
   id: z.number(),
   slug: z.string(),
   name: z.string(),
@@ -117,6 +117,29 @@ export const apiStorefrontSchema = z.object({
   }),
 });
 
+/** A photo of one of the store's products, which a section names by `image_key`. */
+const pagePhotoSchema = z.object({
+  image_key: z.string(),
+  urls: urlsSchema,
+  width: z.number(),
+  height: z.number(),
+  alt_text: z.nullable(z.string()),
+  product_id: z.number(),
+  /** Null when the product isn't active. */
+  product_name: z.nullable(z.string()),
+});
+
+/** The store's goods that its landing page sections show (contracts/public.md, page-data). */
+export const apiPageGoodsSchema = z.object({
+  products: z.array(apiProductCardSchema),
+  categories: z.array(z.extend(categorySchema, { product_ids: z.array(z.number()) })),
+  photos: z.array(pagePhotoSchema),
+});
+
+export const apiPageDataAnswerSchema = z.object({
+  data: apiPageGoodsSchema,
+});
+
 export const apiStoreUnavailableSchema = z.object({
   store: z.object({
     slug: z.string(),
@@ -170,6 +193,8 @@ export type ApiProductCard = z.infer<typeof apiProductCardSchema>;
 export type ApiProductPage = z.infer<typeof apiProductPageSchema>;
 export type ApiVariantAvailability = z.infer<typeof apiVariantAvailabilitySchema>;
 export type ApiCardImage = z.infer<typeof cardImageSchema>;
+export type ApiPagePhoto = z.infer<typeof pagePhotoSchema>;
+export type ApiPageGoods = z.infer<typeof apiPageGoodsSchema>;
 export type ApiProductImage = z.infer<typeof apiProductImageSchema>;
 export type ApiVariant = z.infer<typeof variantSchema>;
 export type ApiTheme = z.infer<typeof themeSchema>;

@@ -95,7 +95,7 @@ export default function LandingPageProductsField({
       </PillButton>
       <LandingPageAnnouncement announcement={list.announcement} />
       <LandingPageProductsDialog
-        open={choosing}
+        open={choosing && !form.disabled}
         products={products}
         currentIds={productIds}
         onClose={() => setChoosing(false)}

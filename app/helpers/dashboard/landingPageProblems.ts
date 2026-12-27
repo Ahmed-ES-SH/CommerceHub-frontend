@@ -1,3 +1,4 @@
+import { countCharacters } from "@/app/helpers/global/countCharacters";
 import { formatPlural } from "@/app/helpers/global/formatPlural";
 import type { DraftSection } from "@/app/lib/dashboard/landingPage";
 import type { Locale } from "@/app/lib/global/locales";
@@ -22,11 +23,6 @@ export type LandingPageProblem =
 
 type ButtonProps = { cta_label: string | null; cta_href: string | null };
 
-/** Characters as every limit counts them: without the spaces at both ends. */
-export function countCharacters(text: string | null): number {
-  return text?.trim().length ?? 0;
-}
-
 /** `missing` is left out for an optional text. */
 function textProblems(
   field: string,
@@ -40,7 +36,10 @@ function textProblems(
 }
 
 /** The button of a hero or a banner; an empty pair is no button, and fine. */
-export function buttonProblems(button: ButtonProps, labelLimit: number): LandingPageProblem[] {
+export function buttonProblems(
+  button: ButtonProps,
+  { cta_label: labelLimit, cta_href: linkLimit }: { cta_label: number; cta_href: number },
+): LandingPageProblem[] {
   const hasLabel = countCharacters(button.cta_label) > 0;
   const link = button.cta_href?.trim() ?? "";
   const problems = textProblems(
@@ -51,6 +50,7 @@ export function buttonProblems(button: ButtonProps, labelLimit: number): Landing
   );
   if (!link && hasLabel) problems.push({ field: "cta_href", message: "linkMissing" });
   if (link && !isInternalLink(link)) problems.push({ field: "cta_href", message: "linkOutside" });
+  problems.push(...textProblems("cta_href", link, linkLimit));
   return problems;
 }
 
@@ -64,7 +64,7 @@ export function landingPageProblems({ type, props }: DraftSection): LandingPageP
       return [
         ...textProblems("heading", props.heading, limits.hero.heading, "headline"),
         ...textProblems("subheading", props.subheading, limits.hero.subheading, "shortText"),
-        ...buttonProblems(props, limits.hero.cta_label),
+        ...buttonProblems(props, limits.hero),
       ];
     case "featured_products":
       return [
@@ -84,7 +84,7 @@ export function landingPageProblems({ type, props }: DraftSection): LandingPageP
     case "banner":
       return [
         ...textProblems("text", props.text, limits.banner.text, "text"),
-        ...buttonProblems(props, limits.banner.cta_label),
+        ...buttonProblems(props, limits.banner),
       ];
     case "text_image":
       return [

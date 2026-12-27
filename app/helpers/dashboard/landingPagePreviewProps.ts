@@ -9,7 +9,6 @@ import { storeSectionLimits } from "@/app/lib/global/storeSections/storeSectionL
 */
 export function landingPagePreviewProps(section: DraftSection): DraftSection["props"] {
   if (section.type !== "hero" && section.type !== "banner") return section.props;
-  const { cta_label: labelLimit } = storeSectionLimits[section.type];
-  if (buttonProblems(section.props, labelLimit).length === 0) return section.props;
+  if (buttonProblems(section.props, storeSectionLimits[section.type]).length === 0) return section.props;
   return { ...section.props, cta_label: null, cta_href: null };
 }

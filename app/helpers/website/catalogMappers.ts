@@ -1,4 +1,5 @@
 import { isHexColor } from "@/app/helpers/global/colorMath";
+import { pickImageUrl } from "@/app/helpers/global/pickImageUrl";
 import { storeColors } from "@/app/helpers/global/storeColors";
 import {
   sampleProductIcon,
@@ -69,13 +70,9 @@ function isBagHandle(value: string | undefined): value is BagHandle {
   return value !== undefined && (BAG_HANDLES as readonly string[]).includes(value);
 }
 
-function pickUrl(urls: Record<string, string>, size: string): string {
-  return urls[size] ?? Object.values(urls)[0] ?? "";
-}
-
 /** The size for a small picture of a product; empty when the image has no URL. */
 export function cardImageUrl(urls: Record<string, string>): string {
-  return pickUrl(urls, CARD_IMAGE_SIZE);
+  return pickImageUrl(urls, CARD_IMAGE_SIZE);
 }
 
 function hexColor(value: string | undefined): string | undefined {
@@ -121,7 +118,7 @@ export function mapTheme(theme: ApiTheme): StoreTheme {
 
 /** A store's logo at the size pages show it, or null when it has none. */
 export function storeLogoUrl(logo: ApiStoreCard["logo"]): string | null {
-  return (logo && pickUrl(logo.urls, LOGO_SIZE)) || null;
+  return (logo && pickImageUrl(logo.urls, LOGO_SIZE)) || null;
 }
 
 function mapLogo(logo: ApiStoreCard["logo"]): { urls: string } | null {
@@ -138,7 +135,7 @@ function mapCategory(category: NonNullable<ApiProductPage["category"]>): Categor
   };
 }
 
-function mapCardImage(image: ApiCardImage, productId: number, productName: string): ImageResource {
+export function mapCardImage(image: ApiCardImage, productId: number, productName: string): ImageResource {
   return {
     id: `${productId}-image`,
     url: cardImageUrl(image.urls),
@@ -152,7 +149,7 @@ function mapCardImage(image: ApiCardImage, productId: number, productName: strin
 export function mapProductImage(image: ApiProductImage, productName: string): ImageResource {
   return {
     id: String(image.id),
-    url: pickUrl(image.urls, PAGE_IMAGE_SIZE),
+    url: pickImageUrl(image.urls, PAGE_IMAGE_SIZE),
     alt_text: image.alt_text ?? productName,
     width: image.width,
     height: image.height,

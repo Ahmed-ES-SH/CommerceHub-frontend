@@ -1,5 +1,6 @@
 "use client";
 
+import { useTransition } from "react";
 import { useRouter } from "next/navigation";
 import LoadError from "@/app/components/global/LoadError";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
@@ -8,6 +9,7 @@ import { useTranslation } from "@/app/hooks/global/useTranslations";
 export default function StoreThemeFailure() {
   const t = useTranslation("storeTheme.failed");
   const router = useRouter();
+  const [isRetrying, startRetry] = useTransition();
 
   return (
     <LoadError
@@ -15,7 +17,8 @@ export default function StoreThemeFailure() {
       body={t.body}
       tryAgain={t.tryAgain}
       busyLabel={t.retrying}
-      onRetry={() => router.refresh()}
+      isRetrying={isRetrying}
+      onRetry={() => startRetry(() => router.refresh())}
     />
   );
 }

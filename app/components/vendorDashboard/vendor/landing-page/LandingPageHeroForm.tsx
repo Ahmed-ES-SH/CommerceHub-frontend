@@ -17,7 +17,7 @@ export default function LandingPageHeroForm({
   photos,
   heroPhoto,
   onChange,
-}: SectionFormProps<"hero"> & { photos: ImageResource[]; heroPhoto: ImageResource }) {
+}: SectionFormProps<"hero"> & { photos: ImageResource[]; heroPhoto: ImageResource | null }) {
   const t = useTranslation("landingPage.fields");
 
   return (

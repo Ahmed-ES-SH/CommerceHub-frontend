@@ -7,10 +7,10 @@ import {
 } from "@/app/helpers/dashboard/vendorIndex";
 import { copperKettleClock, copperKettleLedger } from "@/app/lib/dashboard/mockData/copperKettleLedger";
 import { copperKettleOrders } from "@/app/lib/dashboard/mockData/copperKettleOrders";
+import { copperKettlePage } from "@/app/lib/dashboard/mockData/copperKettlePage";
 import { copperKettleProducts } from "@/app/lib/dashboard/mockData/copperKettleProducts";
 import { vendorState } from "@/app/lib/dashboard/mockData/vendorStates";
 import type { VendorBalance, VendorOrderSummary, VendorProduct } from "@/app/lib/dashboard/vendorTypes";
-import { storePages } from "@/app/lib/global/mockData/storePages";
 import type { StoreStatus } from "@/app/lib/global/orderTypes";
 import type { StoreCard } from "@/app/lib/global/catalogTypes";
 
@@ -62,7 +62,7 @@ function setupBlock(scenario: string, products: VendorProduct[]): VendorOverview
     // a brand new store already has one (build notes 04: the step is done).
     has_logo: isNew || card.logo !== null,
     has_products: products.length > 0,
-    has_landing_page: (storePages[card.slug]?.published_at ?? null) !== null && !isNew,
+    has_landing_page: copperKettlePage.published_at !== null && !isNew,
   };
 }
 

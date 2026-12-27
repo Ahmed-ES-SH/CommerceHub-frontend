@@ -7,6 +7,7 @@ import LandingPageUnusedCategory from "@/app/components/vendorDashboard/vendor/l
 import { itemActionId, itemGroupId } from "@/app/helpers/dashboard/landingPageFocus";
 import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { formatNumber } from "@/app/helpers/global/formatNumber";
+import { localizedCategoryName } from "@/app/helpers/global/localizedCategoryName";
 import { useSectionItems } from "@/app/hooks/dashboard/useSectionItems";
 import { useLocale } from "@/app/hooks/global/useLocale";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
@@ -40,7 +41,6 @@ export default function LandingPageCategoriesField({
 }) {
   const t = useTranslation("landingPage.categories");
   const items = useTranslation("landingPage.items");
-  const names: Record<string, string> = useTranslation("storefront.categories");
   const locale = useLocale();
   const list = useSectionItems(form.sectionId, FIELD, categoryIds.length);
   const full = categoryIds.length >= limit;
@@ -52,7 +52,7 @@ export default function LandingPageCategoriesField({
 
   function unusedName(id: string): string {
     const category = unusedCategories.find((candidate) => candidate.id === id);
-    return category ? (names[category.slug] ?? category.name) : t.deleted;
+    return category ? localizedCategoryName(locale, category) : t.deleted;
   }
 
   function removeUnused(id: string, index: number) {
@@ -83,7 +83,7 @@ export default function LandingPageCategoriesField({
             return (
               <LandingPageCategoryOption
                 key={category.id}
-                name={names[category.slug] ?? category.name}
+                name={localizedCategoryName(locale, category)}
                 checked={checked}
                 disabled={form.disabled || (full && !checked)}
                 onToggle={() =>

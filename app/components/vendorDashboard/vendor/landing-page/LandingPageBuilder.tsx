@@ -2,22 +2,25 @@
 
 import { useRef, useState } from "react";
 import LandingPageBar from "@/app/components/vendorDashboard/vendor/landing-page/LandingPageBar";
+import LandingPageNotice from "@/app/components/vendorDashboard/vendor/landing-page/LandingPageNotice";
 import LandingPagePreview from "@/app/components/vendorDashboard/vendor/landing-page/LandingPagePreview";
 import LandingPageRemoveDialog from "@/app/components/vendorDashboard/vendor/landing-page/LandingPageRemoveDialog";
 import LandingPageSectionList from "@/app/components/vendorDashboard/vendor/landing-page/LandingPageSectionList";
 import LandingPageSectionPanel from "@/app/components/vendorDashboard/vendor/landing-page/LandingPageSectionPanel";
 import LandingPageSectionPicker from "@/app/components/vendorDashboard/vendor/landing-page/LandingPageSectionPicker";
 import LandingPageViewPills from "@/app/components/vendorDashboard/vendor/landing-page/LandingPageViewPills";
+import { canPublish, draftProblems, landingPageBarState } from "@/app/helpers/dashboard/landingPageBar";
 import { focusLandingPageTarget, publishButtonId } from "@/app/helpers/dashboard/landingPageFocus";
+import { ownHeroPhoto } from "@/app/helpers/global/ownHeroPhoto";
 import { useAnnouncement } from "@/app/hooks/dashboard/useAnnouncement";
 import { useFocusRequest } from "@/app/hooks/dashboard/useFocusRequest";
 import { useLandingPageDraft } from "@/app/hooks/dashboard/useLandingPageDraft";
 import { useLandingPageHeight } from "@/app/hooks/dashboard/useLandingPageHeight";
 import { useLandingPageLeave } from "@/app/hooks/dashboard/useLandingPageLeave";
 import { useLandingPagePanes } from "@/app/hooks/dashboard/useLandingPagePanes";
-import { useLandingPagePublishing } from "@/app/hooks/dashboard/useLandingPagePublishing";
 import { useLandingPageRemoval } from "@/app/hooks/dashboard/useLandingPageRemoval";
 import { useLandingPageStart } from "@/app/hooks/dashboard/useLandingPageStart";
+import { useLandingPageSync } from "@/app/hooks/dashboard/useLandingPageSync";
 import { useToast } from "@/app/hooks/global/useToast";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import type { LandingPage } from "@/app/lib/dashboard/landingPage";
@@ -34,7 +37,8 @@ import { cn } from "@/app/lib/global/utils";
   1440px the three stand side by side; from 1280px the list and the form
   share one pane and the preview keeps the other; below that the Edit and
   Preview pills show one at a time. The bar above publishes the draft, which
-  saves itself. A suspended store is read-only and has no bar.
+  saves itself. A suspended store is read-only and has no bar, and so is a
+  page that can't be saved any more, which says why in the bar's place.
 */
 export default function LandingPageBuilder({
   locale,
@@ -48,7 +52,12 @@ export default function LandingPageBuilder({
   status: StoreStatus;
 }) {
   const t = useTranslation("landingPage");
-  const draft = useLandingPageDraft(page.sections);
+  const suspended = status === "suspended";
+  const storeOpen = status === "active";
+  const { view, change, publish } = useLandingPageSync(page, { locale, writable: !suspended });
+  const { sections, halted, published } = view;
+  const readOnly = suspended || halted !== null;
+  const draft = useLandingPageDraft(sections, change);
   const panes = useLandingPagePanes();
   const requestFocus = useFocusRequest(focusLandingPageTarget);
   const [pickerOpen, setPickerOpen] = useState(false);
@@ -57,10 +66,8 @@ export default function LandingPageBuilder({
   const toast = useToast();
   useLandingPageHeight(gridRef);
 
-  const suspended = status === "suspended";
-  const storeOpen = status === "active";
   const removal = useLandingPageRemoval({
-    sections: draft.sections,
+    sections,
     remove: draft.remove,
     insert: draft.insert,
     announce,
@@ -68,19 +75,18 @@ export default function LandingPageBuilder({
     showSection: panes.showSection,
     showList: () => panes.setPane("list"),
   });
-  const publishing = useLandingPagePublishing({
-    page,
-    sections: draft.sections,
-    onPublished: announcePublished,
-  });
-  const leaveDialog = useLandingPageLeave(publishing);
+  const problems = draftProblems(sections);
+  const bar = landingPageBarState(view, problems);
+  // Nothing on a read-only page can be saved, so leaving it loses nothing more.
+  const leaveDialog = useLandingPageLeave(view.unsaved && !readOnly, bar);
+  const heroPhoto = ownHeroPhoto(page.store);
 
-  const selected = draft.sections.find((section) => section.id === draft.selectedId) ?? null;
-  const removing = removal.removing;
+  const selected = sections.find((section) => section.id === draft.selectedId) ?? null;
+  const refusedFields = (id: string) =>
+    view.refused.filter((place) => place.sectionId === id).map((place) => place.field);
+  const removing = readOnly ? null : removal.removing;
   const removingPublished =
-    storeOpen &&
-    removing !== null &&
-    !!publishing.published?.sections.some((section) => section.id === removing.id);
+    storeOpen && removing !== null && !!published?.sections.some((section) => section.id === removing.id);
 
   useLandingPageStart({
     onSection: openAtStart,
@@ -113,7 +119,7 @@ export default function LandingPageBuilder({
 
   /** The section that the address asked for; answers whether the draft has it. */
   function openAtStart(id: string | undefined): boolean {
-    if (!id || !draft.sections.some((section) => section.id === id)) return false;
+    if (!id || !sections.some((section) => section.id === id)) return false;
     selectSection(id);
     return true;
   }
@@ -134,9 +140,9 @@ export default function LandingPageBuilder({
 
   /** A section of this type that the draft already has is opened, not doubled. */
   function addAtStart(type: StoreSectionType): boolean {
-    const existing = draft.sections.find((section) => section.type === type);
+    const existing = sections.find((section) => section.type === type);
     if (existing) return openAtStart(existing.id);
-    if (suspended) return false;
+    if (readOnly) return false;
     const id = createSection(type);
     if (!id) return false;
     selectSection(id);
@@ -144,9 +150,9 @@ export default function LandingPageBuilder({
   }
 
   function discardChanges() {
-    if (!publishing.published) return;
-    const [first] = publishing.published.sections;
-    draft.reset(publishing.published.sections);
+    if (!published) return;
+    const [first] = published.sections;
+    draft.reset(published.sections);
     removal.clear();
     panes.setPane("list");
     if (first) panes.showSection(first.id);
@@ -164,17 +170,19 @@ export default function LandingPageBuilder({
 
   return (
     <div className="flex flex-1 flex-col gap-4 xl:min-h-0">
-      {!suspended && (
+      {(halted === "conflict" || halted === "notWritable") && <LandingPageNotice halt={halted} />}
+      {!readOnly && (
         <LandingPageBar
-          state={publishing.bar}
+          state={bar}
           facts={{
-            saving: publishing.unsaved,
-            savedAt: publishing.savedAt,
-            publishedAt: publishing.published?.at ?? null,
+            saving: view.unsaved,
+            savedAt: view.savedAt,
+            publishedAt: published?.at ?? null,
             storeOpen,
           }}
-          discardable={publishing.discardable}
-          onPublish={publishing.publish}
+          // Offered for a published page that differs, and disabled while publishing.
+          discardable={published !== null && (view.publishing || view.changed)}
+          onPublish={() => canPublish(bar) && publish(announcePublished)}
           onDiscard={discardChanges}
         />
       )}
@@ -191,13 +199,13 @@ export default function LandingPageBuilder({
           )}
         >
           <LandingPageSectionList
-            sections={draft.sections}
+            sections={sections}
             selectedId={draft.selectedId}
-            isWrong={(section) => draft.problemsShown(section).length > 0}
-            disabled={suspended}
+            isWrong={(section) => draft.problemsShown(section).length > 0 || refusedFields(section.id).length > 0}
+            disabled={readOnly}
             photos={pageData.photos}
-            heroPhoto={page.store.hero_image}
-            removedName={removal.removedName}
+            heroPhoto={heroPhoto}
+            removedName={readOnly ? null : removal.removedName}
             announcement={announcement}
             onAnnounce={announce}
             onSelect={(id) => openSection(id)}
@@ -219,9 +227,10 @@ export default function LandingPageBuilder({
             <LandingPageSectionPanel
               section={selected}
               problems={draft.problemsShown(selected)}
+              refusedFields={refusedFields(selected.id)}
               page={page}
               pageData={pageData}
-              disabled={suspended}
+              disabled={readOnly}
               onPropsChange={(props) => draft.updateProps(selected.id, props)}
               onQuestionsArrange={(places) => draft.arrangeQuestions(selected.id, places)}
               onLeaveField={(field) => draft.leaveField(selected.id, field)}
@@ -246,7 +255,7 @@ export default function LandingPageBuilder({
             store={page.store}
             locale={locale}
             pageData={pageData}
-            sections={draft.sections}
+            sections={sections}
             selectedId={draft.selectedId}
             scrollTo={panes.scrollTo}
             onSelect={(id) => openSection(id)}
@@ -255,12 +264,12 @@ export default function LandingPageBuilder({
       </div>
 
       <LandingPageSectionPicker
-        open={pickerOpen}
+        open={pickerOpen && !readOnly}
         onOpenChange={setPickerOpen}
         onAdd={addSection}
       />
       <LandingPageRemoveDialog
-        section={removal.removing}
+        section={removing}
         published={removingPublished}
         onClose={removal.cancel}
         onConfirm={removal.confirm}

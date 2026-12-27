@@ -8,10 +8,7 @@ import type { SectionFormProps } from "@/app/lib/dashboard/landingPageForm";
 import type { ProductCard } from "@/app/lib/global/catalogTypes";
 import { storeSectionLimits } from "@/app/lib/global/storeSections/storeSectionLimits";
 
-/*
-  The fields of Featured products (build notes 19). A `lede` from before the
-  builder has no field here and stays as it is ("Decided").
-*/
+/* The fields of Featured products (build notes 19). */
 export default function LandingPageFeaturedForm({
   form,
   data,

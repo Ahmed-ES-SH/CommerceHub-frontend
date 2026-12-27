@@ -16,7 +16,7 @@ export function newSection(type: StoreSectionType): DraftSection {
         props: { heading: "", subheading: "", cta_label: null, cta_href: null, image_key: null },
       };
     case "featured_products":
-      return { id, type, props: { heading: "", lede: null, product_ids: [] } };
+      return { id, type, props: { heading: "", product_ids: [] } };
     case "product_grid":
       return { id, type, props: { heading: "", lede: null, show_filter: true } };
     case "categories_grid":

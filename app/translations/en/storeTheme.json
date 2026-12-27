@@ -76,7 +76,10 @@
     "saving": "Saving…",
     "discard": "Discard",
     "savedToast": "Store theme saved",
-    "failed": "Your theme wasn't saved. Try again.",
+    "failed": "Your theme wasn't saved.",
+    "lost": "We got no answer, so your theme may not have been saved. Your choices are still here. Saving again is safe.",
+    "refused": "We couldn't use this color or typeface, so your theme wasn't saved. Choose another one.",
+    "stale": "This page was out of date, so nothing was saved. This is your store now.",
     "suspended": "Your store was suspended, so nothing was saved."
   },
   "leave": "Your new color and typeface will be lost."

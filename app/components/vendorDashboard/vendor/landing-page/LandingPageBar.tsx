@@ -20,6 +20,7 @@ import { cn } from "@/app/lib/global/utils";
 const barIcons: Record<LandingPageBarState["kind"], LucideIcon> = {
   publishing: LoaderCircle,
   problems: CircleAlert,
+  refused: CircleAlert,
   draftNotSaved: CircleAlert,
   publishFailed: CircleAlert,
   empty: PencilLine,
@@ -96,7 +97,7 @@ export default function LandingPageBar({
             <PillButton
               variant="line"
               aria-disabled={publishing}
-              onClick={() => setAsking(true)}
+              onClick={() => !publishing && setAsking(true)}
               className="max-xl:h-11! max-xl:flex-1 border-canvas-white text-canvas-white hover:bg-canvas-white hover:text-night-ink"
             >
               {t.discard.confirm}

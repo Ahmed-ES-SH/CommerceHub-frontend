@@ -13,10 +13,10 @@ type StoreCategoriesGridSectionProps = SectionContext & {
 /*
   Categories grid (build notes 16): the vendor's chosen categories, in their
   order, as tiles. A category with nothing in this store is dropped; with
-  none left the section is skipped. The first product supplies the photo or
-  line icon. Each tile carries the category's own name; the tiles are a
-  client component and translate it there. A heading is optional, and without
-  one the section carries none.
+  none left the section is skipped. One product of each supplies the photo or
+  line icon. Each tile carries the category's two names; the tiles are a
+  client component and pick the page's language there. A heading is optional,
+  and without one the section carries none.
 */
 export default function StoreCategoriesGridSection({
   store,
@@ -36,9 +36,10 @@ export default function StoreCategoriesGridSection({
       {
         slug: category.slug,
         name: category.name,
+        name_ar: category.name_ar,
         count: category.count,
-        image: category.firstProduct.image,
-        icon: category.firstProduct.icon,
+        image: category.tileProduct.image,
+        icon: category.tileProduct.icon,
       },
     ];
   });

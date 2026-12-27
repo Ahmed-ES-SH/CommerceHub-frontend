@@ -41,7 +41,9 @@
     "failedWaiting": "Your draft is safe. Try again.",
     "toast": "Store page published. Shoppers see it within a minute.",
     "toastWaiting": "Store page published. Shoppers will see it once your store is approved.",
-    "viewStore": "View store"
+    "viewStore": "View store",
+    "refusedSection": "{section} wasn't accepted. Change it, then your latest changes are saved.",
+    "refusedPage": "Your page couldn't be saved. Change something to try again."
   },
   "discard": {
     "title": "Discard your changes?",
@@ -53,7 +55,8 @@
     "title": "Leave with unsaved changes?",
     "problem": "{section} has an error, so your latest changes aren't saved.",
     "failed": "Your latest changes aren't saved. Check your connection.",
-    "saving": "Your latest changes are still being saved. If you leave now, you may lose them."
+    "saving": "Your latest changes are still being saved. If you leave now, you may lose them.",
+    "refused": "Your latest changes couldn't be saved."
   },
   "sections": {
     "title": "Sections",
@@ -248,5 +251,18 @@
     "edit": "Edit",
     "preview": "Preview",
     "back": "Back to sections"
+  },
+  "notices": {
+    "conflict": "This page was changed in another tab or on another device. Changes you made here since then aren't saved.",
+    "loadNewest": "Load the newest version",
+    "readOnly": "Your store is suspended, so your latest changes weren't saved. You can look at your page, but you can't change it.",
+    "stale": "This page was out of date, so nothing was saved. This is your store now."
+  },
+  "refused": {
+    "section": "This section wasn't accepted, so your latest changes aren't saved. Change it to try again.",
+    "field": "This wasn't accepted. Change it to save your changes.",
+    "products": "One of these products can't be used. Change your choice to save your changes.",
+    "categories": "One of these categories can't be used. Change your choice to save your changes.",
+    "photo": "This photo can't be used. Choose another one or remove it."
   }
 }

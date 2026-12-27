@@ -12,17 +12,18 @@ export type StoreCategory = {
   id: string;
   slug: string;
   name: string;
+  name_ar: string;
   productIds: string[];
   count: number;
-  /** The first product in the store's display order, for the tile's photo or icon. */
-  firstProduct: ProductCard;
+  /** The product whose photo, or line icon without any photo, the category's tile shows. */
+  tileProduct: ProductCard;
 };
 
 /** The store's goods for its landing page; empty for a store that is not open. */
 export type StorePageData = {
   products: ProductCard[];
   categories: StoreCategory[];
-  /** Every photo of every product of the store, for the hero and text photos. */
+  /** The product photos that a hero or a text section can name, by `id`. */
   photos: ImageResource[];
 };
 

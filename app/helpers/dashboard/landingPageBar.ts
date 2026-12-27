@@ -1,4 +1,5 @@
 import { landingPageProblems, type LandingPageProblem } from "@/app/helpers/dashboard/landingPageProblems";
+import type { DraftView } from "@/app/lib/dashboard/landingDraft";
 import type { DraftSection } from "@/app/lib/dashboard/landingPage";
 
 /*
@@ -11,6 +12,8 @@ export type DraftProblems = { count: number; section: DraftSection; problem: Lan
 
 export type LandingPageBarState =
   | ({ kind: "problems" } & DraftProblems)
+  /** Laravel refused the draft as it is; `section` is the one it named, if any. */
+  | { kind: "refused"; section: DraftSection | null }
   | {
       kind:
         | "publishing"
@@ -31,23 +34,18 @@ export function draftProblems(sections: DraftSection[]): DraftProblems | null {
   return wrong.length > 0 ? { count: wrong.length, ...wrong[0] } : null;
 }
 
-export function landingPageBarState(page: {
-  problems: DraftProblems | null;
-  empty: boolean;
-  publishing: boolean;
-  saveFailed: boolean;
-  publishFailed: boolean;
-  everPublished: boolean;
-  /** Whether the draft differs from what was published last. */
-  changed: boolean;
-}): LandingPageBarState {
-  if (page.publishing) return { kind: "publishing" };
-  if (page.problems) return { kind: "problems", ...page.problems };
-  if (page.saveFailed) return { kind: "draftNotSaved" };
-  if (page.empty) return { kind: "empty" };
-  if (page.publishFailed) return { kind: "publishFailed" };
-  if (!page.everPublished) return { kind: "neverPublished" };
-  return { kind: page.changed ? "changed" : "published" };
+export function landingPageBarState(view: DraftView, problems: DraftProblems | null): LandingPageBarState {
+  if (view.publishing) return { kind: "publishing" };
+  if (problems) return { kind: "problems", ...problems };
+  if (view.blocked) {
+    const named = view.sections.find(({ id }) => view.refused.some((place) => place.sectionId === id));
+    return { kind: "refused", section: named ?? null };
+  }
+  if (view.saveFailed) return { kind: "draftNotSaved" };
+  if (view.sections.length === 0) return { kind: "empty" };
+  if (view.publishFailed) return { kind: "publishFailed" };
+  if (!view.published) return { kind: "neverPublished" };
+  return { kind: view.changed ? "changed" : "published" };
 }
 
 export function canPublish({ kind }: LandingPageBarState): boolean {

@@ -23,6 +23,7 @@ import type { StorePageData } from "@/app/lib/global/storeSections/storePageData
 export default function LandingPageSectionPanel({
   section,
   problems,
+  refusedFields,
   page,
   pageData,
   disabled,
@@ -35,10 +36,12 @@ export default function LandingPageSectionPanel({
   section: DraftSection;
   /** The problems the form may show now. */
   problems: LandingPageProblem[];
+  /** What Laravel refused of this section; null stands for the section itself. */
+  refusedFields: (string | null)[];
   page: LandingPage;
   /** The store's goods, which the forms let the seller choose from. */
   pageData: StorePageData;
-  /** A suspended store is read-only. */
+  /** The page is read-only. */
   disabled: boolean;
   onPropsChange: (props: DraftSection["props"]) => void;
   onQuestionsArrange: (places: ItemPlaces) => void;
@@ -70,10 +73,20 @@ export default function LandingPageSectionPanel({
         {t.types[section.type].edit}
       </h2>
 
+      {refusedFields.length > 0 && (
+        <p
+          role="alert"
+          className="m-0 rounded-2xl border-[1.5px] border-error-brick p-4 text-[0.95rem] font-semibold"
+        >
+          {t.refused.section}
+        </p>
+      )}
+
       <LandingPageSectionForm
         key={section.id}
         section={section}
         problems={problems}
+        refusedFields={refusedFields}
         page={page}
         pageData={pageData}
         disabled={disabled}

@@ -1,6 +1,7 @@
 import { revalidateTag } from "next/cache";
 import type { NextRequest } from "next/server";
 import * as z from "zod/mini";
+import { clearCatalogue } from "@/app/helpers/dashboard/answerWithStore";
 import {
   bffBadRequest,
   bffEmpty,
@@ -58,6 +59,8 @@ export async function PATCH(request: NextRequest, { params }: CategoryRouteConte
   );
   if (answer.kind !== "ok") return bffFailure(answer);
   revalidateTag(CATEGORIES_TAG, { expire: 0 });
+  // Store pages carry the categories' names too.
+  clearCatalogue();
   return bffJson(answer.data);
 }
 
@@ -78,5 +81,7 @@ export async function DELETE(request: NextRequest, { params }: CategoryRouteCont
   });
   if (answer.kind !== "ok") return bffFailure(answer);
   revalidateTag(CATEGORIES_TAG, { expire: 0 });
+  // Store pages carry the categories' names too.
+  clearCatalogue();
   return bffEmpty();
 }

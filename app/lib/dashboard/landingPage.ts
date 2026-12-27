@@ -59,8 +59,12 @@ export type HiddenProduct = {
 
 /** The seller's page: the draft, and the version shoppers see, if any. */
 export type LandingPage = {
+  /** The number the writes name the store by. */
+  storeId: number;
   store: StoreCard;
   sections: DraftSection[];
+  /** Names this draft to the next save, which fails if it was saved elsewhere since. */
+  draft_version: number;
   /** When the server last saved the draft; null before the first save. */
   draft_saved_at: string | null;
   /** The version shoppers see, with its sections so a draft can go back to it. */

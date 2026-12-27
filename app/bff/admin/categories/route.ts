@@ -1,6 +1,7 @@
 import { revalidateTag } from "next/cache";
 import type { NextRequest } from "next/server";
 import * as z from "zod/mini";
+import { clearCatalogue } from "@/app/helpers/dashboard/answerWithStore";
 import {
   bffBadRequest,
   bffFailure,
@@ -51,5 +52,7 @@ export async function POST(request: NextRequest) {
   );
   if (answer.kind !== "ok") return bffFailure(answer);
   revalidateTag(CATEGORIES_TAG, { expire: 0 });
+  // Store pages carry the categories' names too.
+  clearCatalogue();
   return bffJson(answer.data, 201);
 }
