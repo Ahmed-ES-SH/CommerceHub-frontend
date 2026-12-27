@@ -25,8 +25,8 @@ For the developer, **not for Stitch**. This is the content for the sections, sta
 
 - Every type can be used more than once. A page has at most 20 sections.
 - With 20 sections, "Add a section" is disabled, with: "Your page has 20 sections, the most it can have. Remove one to add another."
-- **All products exists only in the app today** (`product_grid`). The backend must accept it as an eighth type. Until then, it rejects a draft that contains it, and Copper Kettle's page can't be saved.
-- **The built `text` section becomes "Text and image" without a photo.** Convert the demo page: join its paragraphs with line breaks in `body`.
+- **All products** is `product_grid`, the eighth type.
+- **"Text and image" without a photo** stands for the former `text` section.
 
 ## Forms for each section
 
@@ -37,7 +37,7 @@ Every field is plain text, and nothing is read as HTML. Count characters after r
 | Hero | Headline | `heading` | Required, up to 80 | Enter a headline. |
 | Hero | Short text | `subheading` | Required, up to 240 | Enter a short text. |
 | Hero | Button label (optional) | `cta_label` | Up to 40 | See "Buttons and links" |
-| Hero | Button link (optional) | `cta_href` | A page inside CommerceHub | See "Buttons and links" |
+| Hero | Button link (optional) | `cta_href` | A page inside CommerceHub, up to 500 | See "Buttons and links" |
 | Hero | Photo (optional) | `image_key` | One of the store's product photos | No message |
 | Featured products | Heading | `heading` | Required, up to 60 | Enter a heading. |
 | Featured products | Products | `product_ids` | 1 to 8 active products, in the seller's order | Choose at least one product. |
@@ -45,7 +45,7 @@ Every field is plain text, and nothing is read as HTML. Count characters after r
 | Categories grid | Categories | `category_ids` | 1 to 12 categories | Choose at least one category. |
 | Banner | Text | `text` | Required, up to 200 | Enter a text. |
 | Banner | Button label (optional) | `cta_label` | Up to 40 | See "Buttons and links" |
-| Banner | Button link (optional) | `cta_href` | A page inside CommerceHub | See "Buttons and links" |
+| Banner | Button link (optional) | `cta_href` | A page inside CommerceHub, up to 500 | See "Buttons and links" |
 | Text and image | Heading (optional) | `heading` | Up to 120 | Use 120 characters or fewer. |
 | Text and image | Text | `body` | Required, up to 2,000. A line break starts a new paragraph | Enter a text. |
 | Text and image | Photo (optional) | `image_key` | One of the store's product photos | No message |
@@ -57,7 +57,7 @@ Every field is plain text, and nothing is read as HTML. Count characters after r
 | Newsletter | Text | `body` | Required, up to 240 | Enter a short text. |
 | Newsletter | Button label | `button_label` | Required, up to 30 | Enter a label for the button. |
 
-The type that only the app has today, with the rules from `storeSectionSchemas.ts`:
+All products, with the rules from `storeSectionSchemas.ts`:
 
 | Section | Field | Rule | Message |
 |---|---|---|---|
@@ -65,7 +65,9 @@ The type that only the app has today, with the rules from `storeSectionSchemas.t
 | All products | Short text (optional) | Up to 200 | Use 200 characters or fewer. |
 | All products | Show the category filter | On or off, on by default | No message |
 
-- **Which limit counts:** Hero, Featured products and Newsletter are already built, and the storefront skips a section that breaks its own check. The form uses the app's stricter limits for them, so a saved section is always shown. The other four use the backend's limits. The differences are listed once, under "Decided".
+- **One set of limits:** the form, Laravel and the storefront refuse the same things. Characters are counted by code point, so most emoji count as one.
+- **Featured products has no short text.**
+- **A Hero without a photo** shows the store's own photo, if it has one (only the sample stores do). Otherwise it shows no photo, only a band of the store's color above its texts, also in the previews.
 - The text for too many characters is the same in every field: "Use 60 characters or fewer.", with that field's limit.
 - **Categories** offers only the categories in which this store has active products. A category without products is hidden on the public page (build notes 16).
 - **Photo side:** the API calls the sides `left` and `right`. Save Start as `left` and End as `right`, and treat them as start and end everywhere, so the layout mirrors in Arabic. The default is Start.
@@ -79,7 +81,7 @@ Hero and Banner have the same two fields. The button shows only when both are fi
 
 - The link is a path, saved without the language: `/s/copper-kettle/products/seconds-mug`. The page adds `/en` or `/ar` when it opens. Remove the site's address and the language when someone pastes a whole CommerceHub link.
 - Small text under the field: "A page on CommerceHub, such as /s/copper-kettle/products/seconds-mug."
-- Refuse other websites, also addresses that start with `//` or `/\`, because browsers open those as other websites.
+- Refuse other websites, also addresses that start with `//` or `/\`, because browsers open those as other websites. A link has at most 500 characters.
 
 | Case | Message |
 |---|---|
@@ -106,6 +108,7 @@ The dialog shows the store's active products, a search field, photos and checkbo
 | Section with errors | Fix 1 section before you publish | Newsletter: Enter a label for the button. Your latest changes are saved after that. | Publish, disabled |
 | Publishing | Publishing… | | Publish, disabled with a spinner |
 | Draft not saved | Your last changes aren't saved | Check your connection. We keep trying. | Publish, disabled |
+| Draft refused | Your last changes aren't saved | Banner wasn't accepted. Change it, then your latest changes are saved. | Publish, disabled |
 
 - **A section with errors** has a #b42318 outline and an icon in the list, and the message next to its field. The whole draft is sent at once, so the server refuses all of it when one section has an error, and keeps the last correct version. A new section with empty required fields counts as an error too, but show its messages only after the seller leaves a field or selects another section. Leaving the page then asks: title "Leave with unsaved changes?", text "Newsletter has an error, so your latest changes aren't saved.", buttons "Leave", "Keep editing".
 - **Published:** the message "Landing page published. Shoppers see it within a minute.", with a link "View store"
@@ -115,7 +118,14 @@ The dialog shows the store's active products, a search field, photos and checkbo
 - **A featured product was archived or deleted:** its row says "Shoppers can't see this product" with a warning icon. The public page skips it. A Featured products section with nothing left to show is skipped too.
 - **A photo was deleted from its product:** the form says "This photo was deleted. Choose another one." The public page shows the section without a photo.
 - **Store waiting for review:** building and publishing work. The message is "Landing page published. Shoppers will see it once your store is approved."
-- **Store suspended:** everything is read-only. The forms, arrows, "Add a section" and "Publish" are disabled, and the store status banner explains why.
+- **Store suspended:** everything is read-only. The forms and arrows and "Add a section" are disabled, there is no bar, and the store status banner explains why.
+
+**When a save is refused:**
+
+- **A section or field:** the section is marked in the list, its form says "This section wasn't accepted, so your latest changes aren't saved. Change it to try again.", and a named field has its own message. A refused pick says to change the products, categories or photo. The draft is sent again after a change.
+- **Changed in another tab or on another device:** the bar gives way to "This page was changed in another tab or on another device. Changes you made here since then aren't saved.", with the button "Load the newest version". The page is read-only, and loading asks no question.
+- **Suspended while the page is open:** "Your store is suspended, so your latest changes weren't saved. You can look at your page, but you can't change it."
+- **The page shows a store that is gone:** it loads again with "This page was out of date, so nothing was saved. This is your store now." With no store left, it goes to Create store.
 
 **Remove section** asks first:
 
@@ -128,8 +138,10 @@ If the section was never published, leave out the sentence "Shoppers still see i
 ## Store theme
 
 - Every choice changes all previews at once. Nothing is public before "Save changes".
+- The previews use the store's products on sale, and the texts of the "Text and image" and Newsletter sections in its draft. The shopfront shows products, else the store's own photo, else only its color.
+- The form shows the color the seller chose, not the darkened one.
 - **Color:** a code such as #C8461E, with or without the # sign. The small square opens the browser's color picker. When the code matches one of the seven circles, that circle is selected. Error: "Enter a color code, like #C8461E."
-- **Typeface:** Condensed (Big Shoulders Display), Serif (Young Serif), Slab (Zilla Slab), Typewriter (Courier Prime), Rounded (Fredoka), Pixel (Silkscreen). The API accepts only the fonts on its own list, which is empty until `COMMERCE_FONTS` is set. Fill it with the six keys from `storeFaces.ts`.
+- **Typeface:** Condensed (Big Shoulders Display), Serif (Young Serif), Slab (Zilla Slab), Typewriter (Courier Prime), Rounded (Fredoka), Pixel (Silkscreen). The API accepts only the fonts on its list (`COMMERCE_FONTS`, by default the six keys from `storeFaces.ts`).
 - **Calculated colors** (DESIGN.md, Store colors): text on the color is white when it reaches 4.5:1, otherwise #1b1a3a. Text on light areas is the color, darkened until it reaches 4.5:1 on the window glass and on #eef0f5. The window glass is 18% of the color in white. Only the chosen color and the typeface are sent to the API.
 
 | Case | Text under "Text on your color" |
@@ -140,7 +152,10 @@ If the section was never published, leave out the sentence "Shoppers still see i
 - **Text on light areas:** when the color is already dark enough, such as Navy, the line says "The same as your color".
 - **Colors in the middle:** on a few colors, neither white nor #1b1a3a reaches 4.5:1. An example is a medium grey such as #7C7C7C. Make the color slightly darker until white reaches 4.5:1, and say under the field: "We made this color slightly darker, so your name stays readable."
 - **Nothing changed:** the last bar says "All changes saved", without buttons
-- **Saving, saved, failed:** "Saving…", then the message "Store theme saved", or "Your theme wasn't saved. Try again."
+- **Saving, saved, failed:** "Saving…", then the message "Store theme saved", or "Your theme wasn't saved." with what to do. Both choices stay.
+- **No answer:** "We got no answer, so your theme may not have been saved. Your choices are still here. Saving again is safe."
+- **Color or typeface refused:** "We couldn't use this color or typeface, so your theme wasn't saved. Choose another one."
+- **Suspended while the page is open:** "Your store was suspended, so nothing was saved." The page turns read-only and shows the saved look. The sentence stands at the top of the form and takes the focus.
 - **Leaving with changes:** title "Leave without saving?", text "Your new color and typeface will be lost.", buttons "Leave", "Keep editing"
 - **Store waiting for review:** the bar says "Shoppers see this look once your store is approved"
 - **Store suspended:** read-only, without the last bar
@@ -215,21 +230,12 @@ The color and typeface names already exist in `app/translations/ar/home.json`, u
 
 ## Good to know
 
-**Sample data:** the sections, texts, products and the date of the last publish come from the demo data of Copper Kettle (`storePages.ts`). The time of the draft is invented. The theme page shows the saved look together with "Save changes", so that the button is designed too. The text "Two potters, one kiln" names Maren and Jo as the potters, while the sample owner is Karim Mansour. Change one of them before the demo is public.
+**Data:** both pages show the seller's real store (`GET /api/vendor/store` and `GET /api/vendor/page`), and a failed read shows the error panel. `CatalogueSeeder` gives the sample stores their pages. The text "Two potters, one kiln" names Maren and Jo as the potters, while the sample owner is Karim Mansour. Change one of them before the demo is public.
 
 **Decided** (see [DECISIONS.md](../DECISIONS.md)):
 
 - **Eight section types:** the seven of the PRD and `product_grid`. Shoppers need the whole shelf, and the Categories grid filters it. The built `text` type is dropped, because "Text and image" without a photo does the same.
-- **Names and limits of the three built types.** Use the backend's field names and the stricter limit in the form, the API and the storefront. Long headings don't fit the large lettering:
-
-| Type | Backend | App today | The form |
-|---|---|---|---|
-| Hero | `heading` up to 120, required. `subheading` up to 240, optional | `headline` up to 80, `subtext` up to 240, both required | 80 and 240, both required |
-| Hero | `cta_label`, `cta_href`, `image_key` | None of them. The photo is fixed in the demo data | Offers all three. Build them in the storefront first |
-| Featured products | `heading` up to 120, 1 to 12 `product_ids` | `heading` up to 60, required. 1 to 8 `product_slugs` | 60, required, and 8 products |
-| Featured products | No short text | `lede` up to 200 | No short text, so the built one ("This week's firing…") is lost unless the backend adds it |
-| Newsletter | `newsletter_cta`: 120, 500 and 40 characters | `newsletter`: 60, 240 and 30, all required | 60, 240 and 30, all required |
-
+- **Names and limits** are the ones under "Forms for each section", the same in the form, the API and the storefront. Long headings don't fit the large lettering.
 - **Section photos come from the store's own product photos.** Hero and Text and image save the key of one of them. There is no extra upload.
 - **Required fields** are the ones in the tables above. The API must refuse the same ones.
 - **The draft saves itself** one second after a change. The PRD says only that edits save to the draft.

@@ -68,8 +68,8 @@ From `screens/docs/DECISIONS.md`. All four are in the code and wait for the owne
 | V8 | Order details | `/vendor/orders/[orderNumber]` | `vendor_dashboard_order_details` | 07 | `vendorDashboard/vendor/orders/orderNumber/` |  |
 | V9 | Balance | `/vendor/balance` | `vendor_dashboard_balance` | 09 | `vendorDashboard/vendor/balance/` | Connected to the API (plan 09) |
 | V10 | Store settings | `/vendor/settings` | `vendor_dashboard_store_settings` | 08 | `vendorDashboard/vendor/settings/` |  |
-| V11 | Landing page builder | `/vendor/landing-page` | `vendor_dashboard_landing_page` | 19 | `vendorDashboard/vendor/landing-page/` | The API must send when the draft was saved (`api-gaps.md`) |
-| V12 | Store theme | `/vendor/theme` | `vendor_dashboard_store_theme` | 19 | `vendorDashboard/vendor/theme/` |  |
+| V11 | Landing page builder | `/vendor/landing-page` | `vendor_dashboard_landing_page` | 19 | `vendorDashboard/vendor/landing-page/` | Connected to the API (plan 10) |
+| V12 | Store theme | `/vendor/theme` | `vendor_dashboard_store_theme` | 19 | `vendorDashboard/vendor/theme/` | Connected to the API (plan 10) |
 | V13 | Coupons list | `/vendor/coupons` | `vendor_dashboard_coupons` | 20 | `vendorDashboard/vendor/coupons/` |  |
 | V14 | Add or edit coupon | `/vendor/coupons/new`, `/vendor/coupons/[couponId]` | `vendor_dashboard_add_coupon` | 20 | `vendorDashboard/vendor/coupons/couponId/` |  |
 | V15 | Newsletter subscribers | `/vendor/subscribers` | `vendor_dashboard_subscribers` | 21 | `vendorDashboard/vendor/subscribers/` |  |

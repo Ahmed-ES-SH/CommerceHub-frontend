@@ -6,7 +6,6 @@ this feature, because the screens use sample data. Each must be settled before i
 | Screen | Missing | Notes |
 |---|---|---|
 | W2 | Nothing now. `product_grid` and the field names are already in the backend plan | 16 |
-| V11 | When the draft was saved, whether it differs from the published page, and the names of chosen products and categories that shoppers can't see | 19 |
 | W3 | The closed store's color and typeface | 15 |
 | C2 | The reason a coupon is refused. `COUPON_INVALID` covers five cases | 20 |
 | C6 | The saved language | 17 |
@@ -22,7 +21,7 @@ this feature, because the screens use sample data. Each must be settled before i
 | V15 | The two newest sign-ups on every page of the list, for "Latest sign-up" and the file preview | 21 |
 | V15, W6, D11 | See "still missing" and "Needed from the API" in the notes | 21, 22 |
 | Home, /stores, W1, W2 | Store `category`, store hero image, store status and product `icon` (frontend-only fallbacks in `catalogFallback.ts`; the cart, checkout, payment result and order pages show a stand-in icon too) | Plan 02 |
-| W2, /stores | `GET /stores/{slug}/categories`: the store page asks for each category's products (one API call per category), and `/stores` category filter fetches every store's products | Plan 02 |
+| /stores | `GET /stores/{slug}/categories`: the category filter fetches every store's products | Plan 02 |
 | /search | `store` and `sort` params on `GET /api/search`: `/search` applies `?store=` and `?sort=` to the current API page only (exact for 20 or fewer matches) | Plan 02 |
 | Home, /stores, W1, W2 | When the API is down, the home page and `/stores` show no stores, and store and product pages show "not found", for about 5 minutes (open owner decision) | Plan 02 |
 
@@ -49,6 +48,11 @@ Closed by plan 09: all store balances in one request with the three totals (D8, 
 payout list filtered by the store's web address (`GET /api/admin/payouts`), recording a payout, and on Balance (V9) the
 four numbers of "How it adds up", the release days, the refunds behind a debt, the order total and fee of a sale, the
 reference and note of a payout, the sorts and the count per filter.
+
+Closed by plan 10: when the landing page's draft was saved (`draft_saved_at`; the builder compares the draft with the
+published sections itself), the chosen products and categories that shoppers can't see (`hidden_products`,
+`unused_categories` of `GET /api/vendor/page`), and on the store page its categories and product photos
+(`GET /api/stores/{slug}/page-data`).
 
 Decided in plan 06 (its decisions D2 and D3, not the screens with those numbers):
 
