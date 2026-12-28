@@ -48,6 +48,28 @@ type ChoicesModeProps = BaseDialogShellProps & {
 export type DialogShellProps = ConfirmModeProps | FormModeProps | ChoicesModeProps;
 
 /*
+  What takes the focus back after the dialog. A menu's row goes away with its
+  menu, so the menu's trigger stands in for it. It is found while the menu is
+  still open: only then does it name its menu in aria-controls.
+*/
+function openerFor(focused: Element | null): HTMLElement | null {
+  const menu = focused?.closest('[role="menu"]');
+  const trigger = menu && document.querySelector<HTMLElement>(`[aria-controls="${menu.id}"]`);
+  if (trigger) return trigger;
+  return focused instanceof HTMLElement ? focused : null;
+}
+
+/*
+  Gives the focus back when the closed dialog would lose it. The browser does it
+  itself for an opener that is still there. Otherwise the focus can stay for a
+  moment on a control of the closed dialog, and only then fall to <body>.
+*/
+function returnFocus(dialog: HTMLDialogElement, opener: HTMLElement | null) {
+  const focused = document.activeElement;
+  if (focused === document.body || dialog.contains(focused)) opener?.focus();
+}
+
+/*
   Shared native <dialog> shell for ConfirmDialog and FormDialog (following
   LoginDemoDialog). Native showModal() traps focus and renders the top-layer
   backdrop; Escape, backdrop clicks and close buttons are blocked while busy.
@@ -82,12 +104,11 @@ export default function DialogShell(props: DialogShellProps) {
     if (!dialog) return;
 
     if (open && !dialog.open) {
-      openerRef.current =
-        document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      openerRef.current = openerFor(document.activeElement);
       dialog.showModal();
     } else if (!open && dialog.open) {
       dialog.close();
-      if (document.activeElement === document.body) openerRef.current?.focus();
+      returnFocus(dialog, openerRef.current);
     }
   }, [open]);
 
@@ -166,13 +187,13 @@ export default function DialogShell(props: DialogShellProps) {
       onCancel={(event) => {
         if (busy) event.preventDefault();
       }}
-      onClose={() => {
+      onClose={(event) => {
         if (busy && open) {
           dialogRef.current?.showModal();
           return;
         }
         onOpenChange(false);
-        if (document.activeElement === document.body) openerRef.current?.focus();
+        returnFocus(event.currentTarget, openerRef.current);
       }}
       onClick={(event) => {
         if (!busy && event.target === dialogRef.current) onOpenChange(false);
