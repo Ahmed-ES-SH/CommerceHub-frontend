@@ -1,42 +1,24 @@
-import { exampleCouponPreview } from "@/app/helpers/dashboard/couponPreview";
-import {
-  couponsOfScenario,
-  isUnused,
-  newestCouponOrder,
-  productsOfScenario,
-} from "@/app/helpers/dashboard/couponSamples";
-import { couponStatus } from "@/app/helpers/dashboard/couponStatus";
-import {
-  sortedCoupons,
-  type CouponSort,
-} from "@/app/helpers/dashboard/vendorCouponsView";
-import { vendorPage, vendorStoreCard } from "@/app/helpers/dashboard/vendorIndex";
-import { scenarioFails } from "@/app/helpers/dashboard/vendorScenarioGate";
-import type {
-  Coupon,
-  CouponLastUse,
-  CouponPreview,
-  CouponStatus,
-  VendorCouponList,
-} from "@/app/lib/dashboard/couponTypes";
-import { copperKettleClock } from "@/app/lib/dashboard/mockData/copperKettleLedger";
-import type { MockOrderRecord } from "@/app/lib/global/mockData/orders";
+import "server-only";
+import { getSellerStore } from "@/app/helpers/dashboard/getSellerStore";
+import { readPrivatePage } from "@/app/helpers/dashboard/readPrivateApi";
+import { toVendorCouponList } from "@/app/helpers/dashboard/vendorCouponMappers";
+import type { CouponSort } from "@/app/helpers/dashboard/vendorCouponsView";
+import { mapTheme } from "@/app/helpers/website/catalogMappers";
+import type { CouponStatus, VendorCouponList } from "@/app/lib/dashboard/couponTypes";
+import { apiVendorCouponListSchema } from "@/app/lib/dashboard/vendorCouponSchemas";
+import { LIST_PER_PAGE } from "@/app/lib/dashboard/vendorConstants";
+import type { Locale } from "@/app/lib/global/locales";
 
 /*
-  The seller's coupons (build notes 20): one page of the list, the number of
-  coupons per status, the last order with a coupon and the checkout preview.
-
-  SWAP POINT: GET /vendor/coupons?status=&q=&sort=&page=. The plan has the
-  list only; the numbers, the last order and the preview still need an answer
-  from the API.
-
-  Review states: "?mock=failed", "?mock=loading", "?mock=empty" (no coupons),
-  "?mock=many" (14 coupons, two pages), "?mock=unused" (nobody used one yet),
-  "?mock=unused-none-active" (and no code to share), "?mock=unused-no-products"
-  and "?mock=unused-high-minimum" (no example cart), and the store's own
-  "?mock=pending", "new", "rejected" and "suspended". The answers to a change
-  are in setVendorCouponActive.ts and deleteVendorCoupon.ts.
+  The seller's coupons (contracts/vendor.md, Coupon list): one page of the
+  list, the number of coupons per status, the last order with a coupon and the
+  checkout preview. A list that can't be read answers { ok: false }, so it is
+  never shown as "no coupons". The reads need the seller, so the page calls
+  requireStoreOwner() before this.
 */
+
+/** The longest search the API takes. */
+const SEARCH_MAX_LENGTH = 100;
 
 export type VendorCouponsQuery = {
   status?: CouponStatus;
@@ -47,73 +29,31 @@ export type VendorCouponsQuery = {
 
 export type VendorCouponsResult = { ok: true; list: VendorCouponList } | { ok: false };
 
-function countByStatus(coupons: Coupon[], now: string): Record<CouponStatus, number> {
-  const counts = { active: 0, scheduled: 0, limit_reached: 0, expired: 0, off: 0 };
-  for (const coupon of coupons) counts[couponStatus(coupon, now)] += 1;
-  return counts;
+function listQuery({ status, q, sort, page = 1 }: VendorCouponsQuery): URLSearchParams {
+  const query = new URLSearchParams({ page: String(page), per_page: String(LIST_PER_PAGE) });
+  if (status) query.set("status", status);
+  if (sort) query.set("sort", sort);
+  // Cut by characters, as the API counts them, so no character is split in two.
+  const search = Array.from(q?.trim() ?? "").slice(0, SEARCH_MAX_LENGTH).join("");
+  if (search) query.set("q", search);
+  return query;
 }
 
-function toLastUse(order: MockOrderRecord, coupon: Coupon): CouponLastUse {
-  return {
-    coupon,
-    order_number: order.number,
-    placed_at: order.placed_at,
-    customer_name: order.customer.name,
-    discount_cents: order.totals.discount_cents,
-    items: order.items.map(({ id, product_name, image, icon }) => ({ id, product_name, image, icon })),
-  };
-}
-
-/** The last order and the preview, which shows that order or else an example cart. */
-function couponUse(
-  coupons: Coupon[],
-  newestActive: Coupon | null,
-  scenario: string,
-): { last_use: CouponLastUse | null; preview: CouponPreview | null } {
-  const order = isUnused(scenario) ? null : newestCouponOrder();
-  const used = coupons.find((coupon) => coupon.code === order?.coupon_code);
-  if (order && used) {
-    return {
-      last_use: toLastUse(order, used),
-      preview: { coupon: used, kind: "order", totals: order.totals },
-    };
-  }
-  const shown = newestActive ?? coupons[0];
-  if (!shown) return { last_use: null, preview: null };
-  return { last_use: null, preview: exampleCouponPreview(shown, productsOfScenario(scenario)) };
-}
-
+/** GET /vendor/coupons. A page past the end shows the last one. */
 export async function getVendorCoupons(
   query: VendorCouponsQuery,
-  scenario: string,
+  locale: Locale,
 ): Promise<VendorCouponsResult> {
-  if (await scenarioFails(scenario)) return { ok: false };
-  try {
-    const now = copperKettleClock(scenario);
-    const coupons = couponsOfScenario(scenario);
-    const newestActive = coupons.find((coupon) => couponStatus(coupon, now) === "active") ?? null;
-    const word = query.q?.trim().toLowerCase();
-    const filtered = coupons.filter(
-      (coupon) =>
-        (!query.status || couponStatus(coupon, now) === query.status) &&
-        (!word || coupon.code.toLowerCase().includes(word)),
-    );
-    const ordered = sortedCoupons(filtered, query.sort ?? null);
-    const { slug, name, theme } = vendorStoreCard();
-    return {
-      ok: true,
-      list: {
-        ...vendorPage(ordered, query.page ?? 1),
-        now,
-        store: { slug, name, theme },
-        counts: countByStatus(coupons, now),
-        total_all: coupons.length,
-        newest_active: newestActive,
-        ...couponUse(coupons, newestActive, scenario),
-      },
-    };
-  } catch (error) {
-    console.error(error);
+  const [list, answer] = await Promise.all([
+    readPrivatePage("/api/vendor/coupons", listQuery(query), apiVendorCouponListSchema),
+    // The checkout preview is drawn in the store's colors.
+    getSellerStore(locale),
+  ]);
+  if (!list || answer.kind !== "ok") {
+    console.error("[coupons] the list could not be read");
     return { ok: false };
   }
+
+  const { slug, name, theme } = answer.store;
+  return { ok: true, list: toVendorCouponList(list, { slug, name, theme: mapTheme(theme) }) };
 }

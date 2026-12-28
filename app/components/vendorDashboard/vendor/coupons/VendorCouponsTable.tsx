@@ -22,8 +22,8 @@ export type VendorCouponRowsProps = {
   items: Coupon[];
   /** A suspended store may look at its coupons and change nothing. */
   readOnly: boolean;
-  /** The coupons whose action waits for its answer. */
-  switching: string[];
+  /** A change waits for its answer, so no other can start. */
+  busy: boolean;
   onToggle: (coupon: Coupon) => void;
   onToggleFromMenu: (coupon: Coupon) => void;
   onDelete: (coupon: Coupon) => void;
@@ -33,13 +33,14 @@ export type VendorCouponRowsProps = {
   The coupons as a compact table, for the wide screens (build notes 20).
   Narrower screens read them as a list. Every cell is centred on one line, and
   the code and the actions are only as wide as they need, so the columns
-  between them share the rest.
+  between them share the rest. Below 2xl the cells are closer, so the actions
+  stay in view beside long codes and Arabic texts.
 */
 export default function VendorCouponsTable({
   clock,
   items,
   readOnly,
-  switching,
+  busy,
   onToggle,
   onToggleFromMenu,
   onDelete,
@@ -51,7 +52,8 @@ export default function VendorCouponsTable({
 }) {
   const t = useTranslation("coupons");
   const { locale, now } = clock;
-  const head = "px-3 py-2 text-start text-[0.88rem] font-semibold whitespace-nowrap text-dusk-ink";
+  const cell = "px-2 2xl:px-3";
+  const head = cn(cell, "py-2 text-start text-[0.88rem] font-semibold whitespace-nowrap text-dusk-ink");
 
   return (
     <div className="hidden xl:block">
@@ -65,13 +67,13 @@ export default function VendorCouponsTable({
               label={t.columns.dates}
               href={sortHref("ends")}
               direction={couponSortDirection(sort, "ends")}
-              className="py-2"
+              className={cn(cell, "py-2")}
             />
             <SortableColumnHeader
               label={t.columns.used}
               href={sortHref("used")}
               direction={couponSortDirection(sort, "used")}
-              className="py-2"
+              className={cn(cell, "py-2")}
             />
             <th scope="col" className={head}>{t.columns.status}</th>
             <th scope="col" className={cn(head, "w-px")}>{t.columns.actions}</th>
@@ -80,7 +82,7 @@ export default function VendorCouponsTable({
         <tbody className="divide-y divide-kerb-line">
           {items.map((coupon) => (
             <tr key={coupon.id} className="h-16">
-              <th scope="row" aria-label={coupon.code} className="px-3 py-2 text-start font-normal">
+              <th scope="row" aria-label={coupon.code} className={cn(cell, "py-2 text-start font-normal")}>
                 <div className="grid">
                   <VendorCouponCode
                     code={coupon.code}
@@ -88,34 +90,34 @@ export default function VendorCouponsTable({
                   />
                 </div>
               </th>
-              <td className="tnum px-3 font-heading text-[1.05rem] font-extrabold whitespace-nowrap text-night-ink">
+              <td className={cn(cell, "tnum font-heading text-[1.05rem] font-extrabold whitespace-nowrap text-night-ink")}>
                 {/* The same 0.1em as the code: see VendorCouponCode. */}
                 <span className="relative top-[0.1em]">
                   <VendorCouponDiscount locale={locale} coupon={coupon} />
                 </span>
               </td>
-              <td className="tnum px-3 text-[0.9rem] text-night-ink">
+              <td className={cn(cell, "tnum text-[0.9rem] text-night-ink")}>
                 {coupon.min_subtotal_cents ? (
                   <Money cents={coupon.min_subtotal_cents} locale={locale} />
                 ) : (
                   t.noMinimum
                 )}
               </td>
-              <td className="tnum px-3 text-[0.9rem] text-night-ink">{couponDates(coupon, clock, t.dates)}</td>
-              <td className="px-3">
+              <td className={cn(cell, "tnum text-[0.9rem] text-night-ink")}>{couponDates(coupon, clock, t.dates)}</td>
+              <td className={cell}>
                 <VendorCouponUses locale={locale} coupon={coupon} />
               </td>
-              <td className="px-3">
+              <td className={cell}>
                 <VendorCouponStatus coupon={coupon} now={now} />
               </td>
-              <td className="px-3 py-2">
+              <td className={cn(cell, "py-2")}>
                 <VendorCouponActions
                   locale={locale}
                   coupon={coupon}
                   now={now}
                   layout="row"
                   readOnly={readOnly}
-                  busy={switching.includes(coupon.id)}
+                  busy={busy}
                   onToggle={onToggle}
                   onToggleFromMenu={onToggleFromMenu}
                   onDelete={onDelete}

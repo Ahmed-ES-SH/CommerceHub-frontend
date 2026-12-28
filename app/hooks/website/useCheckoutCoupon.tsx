@@ -1,76 +1,96 @@
 "use client";
 
-import { useState } from "react";
-import {
-  couponErrorForScenario,
-  mockApplyCoupon,
-  sampleCoupon,
-  type AppliedCoupon,
-  type CouponErrorCode,
-} from "@/app/helpers/website/mockApplyCoupon";
+import { useState, useSyncExternalStore } from "react";
+import { keepCoupon, readKeptCoupon } from "@/app/lib/global/keptCoupons";
+import type { CouponRefusal, QuoteCoupon } from "@/app/lib/website/checkoutTypes";
 
-export type CheckoutCoupon = ReturnType<typeof useCheckoutCoupon>;
+/** The code of the last Apply until a quote has taken it, or a refused code with why. */
+type Typed = {
+  code: string;
+  /** `bagKey` is the bag whose quote refused it, and null when paying did. */
+  refusal: (CouponRefusal & { bagKey: string | null }) | null;
+};
 
-/** The coupon the bag carries: the applied one, or the one of the review state. */
-function couponFor(
-  scenario: string,
-  applied: AppliedCoupon | null,
-  removed: boolean,
-): AppliedCoupon | null {
-  if (removed) return null;
-  if (applied) return applied;
-  return scenario === "coupon-applied" ? sampleCoupon : null;
+/** What came of the shopper's own Apply, Remove or payment. Never of a code that came back. */
+type Outcome = { kind: "applied" | "refused" | "removed" };
+
+/** Storage tells nobody: every change that this page makes comes with new state. */
+function subscribe(): () => void {
+  return () => {};
 }
 
-/** The coupon of the bag: what is applied, why it was refused, and the way out. */
-export function useCheckoutCoupon(request: {
+/**
+ * The code of the bag: the one to ask the quote with, and what became of it. A
+ * code is kept once a quote applies it, until it is removed, refused or used.
+ */
+export function useCheckoutCoupon({
+  userId,
+  storeSlug,
+  currentKey,
+}: {
+  /** The signed-in shopper, or null: nothing is kept or brought back then. */
+  userId: number | null;
   storeSlug: string;
-  scenario: string;
-  subtotalCents: number;
+  currentKey: string | null;
 }) {
-  const [applied, setApplied] = useState<AppliedCoupon | null>(null);
-  const [refusal, setRefusal] = useState<CouponErrorCode | null>(null);
-  const [removed, setRemoved] = useState(false);
-  const [applying, setApplying] = useState(false);
-  // The shopper has had their say: the error of the review state is over.
-  const [touched, setTouched] = useState(false);
+  // Nothing while the server renders, so the first render in the browser matches it.
+  const kept = useSyncExternalStore(
+    subscribe,
+    () => (userId === null ? null : readKeptCoupon(userId, storeSlug)),
+    () => null,
+  );
+  const [typed, setTyped] = useState<Typed | null>(null);
+  /** A new object each time, so that the field reacts to it once. */
+  const [outcome, setOutcome] = useState<Outcome | null>(null);
 
-  /** Resolves to whether the code was accepted. */
-  async function apply(code: string): Promise<boolean> {
-    setTouched(true);
-    setApplying(true);
-    const result = await mockApplyCoupon({
-      storeSlug: request.storeSlug,
-      code,
-      subtotalCents: request.subtotalCents,
-      scenario: request.scenario,
-    });
-    setApplying(false);
-    if (!result.ok) {
-      setApplied(null);
-      setRefusal(result.code);
-      return false;
-    }
-    setRefusal(null);
-    setRemoved(false);
-    setApplied(result.data);
-    return true;
+  // The refused bag still asks with its code, so its totals stand. Any other goes without.
+  const isDropped = typed?.refusal && typed.refusal.bagKey !== currentKey;
+  const code = typed ? (isDropped ? null : typed.code) : kept;
+
+  function keep(next: string | null) {
+    if (userId !== null) keepCoupon(userId, storeSlug, next);
   }
 
-  function remove() {
-    setTouched(true);
-    setApplied(null);
-    setRefusal(null);
-    setRemoved(true);
+  function dropKept(next: Typed | null, came: Outcome | null = null) {
+    keep(null);
+    setTyped(next);
+    setOutcome(came);
+  }
+
+  /** What a quote said about the code it was asked with. */
+  function onQuoted(asked: string, quoted: QuoteCoupon | null, bagKey: string) {
+    const answersApply = typed !== null && typed.refusal === null;
+    if (quoted?.applied) {
+      keep(quoted.code);
+      setTyped(null);
+      if (answersApply) setOutcome({ kind: "applied" });
+      return;
+    }
+    // An API that reads no codes sends no coupon: not applied either.
+    const reason = quoted?.reason ?? "not_valid";
+    const minSubtotalCents = quoted && "minSubtotalCents" in quoted ? quoted.minSubtotalCents : null;
+    dropKept(
+      { code: asked, refusal: { reason, minSubtotalCents, bagKey } },
+      answersApply ? { kind: "refused" } : null,
+    );
   }
 
   return {
-    applied: couponFor(request.scenario, applied, removed),
-    error: refusal ?? (touched ? null : couponErrorForScenario(request.scenario)),
-    applying,
-    /** The shopper applied or removed a code here and the answer is in; never for a page that opens with a coupon. */
-    answered: touched && !applying,
-    apply,
-    remove,
+    /** What to ask the quote with. */
+    code,
+    /** The kept code, priced or being priced again. */
+    inUse: typed ? null : kept,
+    typedCode: typed?.code ?? null,
+    refusal: typed?.refusal ?? null,
+    isPending: typed !== null && typed.refusal === null,
+    outcome,
+    apply: (next: string) => dropKept({ code: next, refusal: null }),
+    remove: () => dropKept(null, { kind: "removed" }),
+    /** An order of the store is paid, so the code is done with. */
+    forget: () => dropKept(null),
+    onQuoted,
+    refusedAtPayment(paid: string, { reason, minSubtotalCents }: CouponRefusal) {
+      dropKept({ code: paid, refusal: { reason, minSubtotalCents, bagKey: null } }, { kind: "refused" });
+    },
   };
 }

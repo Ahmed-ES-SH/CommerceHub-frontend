@@ -33,10 +33,10 @@ export default function VendorOrderReceipt({ locale, order }: { locale: Locale; 
         </div>
         {order.coupon_code && totals.discount_cents > 0 && (
           <div className={line}>
-            <dt className="text-dusk-ink">
+            <dt className="min-w-0 wrap-anywhere text-dusk-ink">
               {richMessage(t.discount, { code: <bdi dir="ltr">{order.coupon_code}</bdi> })}
             </dt>
-            <dd className="tnum m-0 font-semibold text-night-ink">
+            <dd className="tnum m-0 font-semibold whitespace-nowrap text-night-ink">
               <bdi dir="ltr">−{formatMoney(totals.discount_cents, locale)}</bdi>
             </dd>
           </div>

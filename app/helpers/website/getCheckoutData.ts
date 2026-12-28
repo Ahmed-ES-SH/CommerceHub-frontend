@@ -13,7 +13,8 @@ export type CheckoutRequest = {
   locale: Locale;
   /** Laravel's quote, or a review state's sample. Null while there is none to show. */
   totals: QuoteTotals | null;
-  hasCoupon: boolean;
+  /** The quote says that the coupon's discount cost the bag its free shipping. */
+  lostFreeShipping: boolean;
 };
 
 /** What the coupon does to the shipping, in the words of the page. */
@@ -56,7 +57,8 @@ export type CheckoutData = {
 };
 
 /** The bag and its totals, as the page writes them. Nothing is calculated here. */
-export function getCheckoutData({ store, bag, locale, totals, hasCoupon }: CheckoutRequest): CheckoutData {
+export function getCheckoutData(request: CheckoutRequest): CheckoutData {
+  const { store, bag, locale, totals, lostFreeShipping } = request;
   const lines = (bag?.items ?? []).map((item) => toLine(item, locale));
   const subtotalCents = totals?.subtotalCents ?? bag?.subtotalCents ?? 0;
 
@@ -65,7 +67,7 @@ export function getCheckoutData({ store, bag, locale, totals, hasCoupon }: Check
     lines,
     itemCount: unitsInBag(lines),
     subtotal: formatMoney(subtotalCents, locale),
-    totals: totals && formatTotals({ totals, locale, hasCoupon }),
+    totals: totals && formatTotals({ totals, locale, lostFreeShipping }),
   };
 }
 
@@ -89,11 +91,10 @@ function toLine(item: CartItem, locale: Locale): CheckoutLine {
 function formatTotals(request: {
   totals: QuoteTotals;
   locale: Locale;
-  hasCoupon: boolean;
+  lostFreeShipping: boolean;
 }): CheckoutTotals {
-  const { totals, locale, hasCoupon } = request;
+  const { totals, locale, lostFreeShipping } = request;
   const { subtotalCents, discountCents } = totals;
-  const discountedSubtotal = subtotalCents - discountCents;
   return {
     discount: formatMoney(discountCents, locale),
     shipping: formatMoney(totals.shippingCents, locale),
@@ -102,26 +103,11 @@ function formatTotals(request: {
     freeShippingThreshold: formatMoney(FREE_SHIPPING_MIN_CENTS, locale),
     isShippingFree: totals.shippingCents === 0 && subtotalCents > 0,
     discountCents,
-    couponNote: couponShippingNote({ hasCoupon, subtotalCents, discountedSubtotal, locale }),
-  };
-}
-
-/**
- * The note under the shipping line: the discount took the items below the
- * free shipping threshold, so the shipping is charged now.
- */
-function couponShippingNote(request: {
-  hasCoupon: boolean;
-  subtotalCents: number;
-  discountedSubtotal: number;
-  locale: Locale;
-}): CouponShippingNote | null {
-  const crossedFreeShipping =
-    request.subtotalCents >= FREE_SHIPPING_MIN_CENTS &&
-    request.discountedSubtotal < FREE_SHIPPING_MIN_CENTS;
-  if (!request.hasCoupon || !crossedFreeShipping) return null;
-  return {
-    discountedSubtotal: formatMoney(request.discountedSubtotal, request.locale),
-    threshold: formatMoney(FREE_SHIPPING_MIN_CENTS, request.locale),
+    couponNote: lostFreeShipping
+      ? {
+          discountedSubtotal: formatMoney(subtotalCents - discountCents, locale),
+          threshold: formatMoney(FREE_SHIPPING_MIN_CENTS, locale),
+        }
+      : null,
   };
 }

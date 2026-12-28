@@ -3,18 +3,13 @@ import type { AdminPayoutBalance } from "@/app/lib/dashboard/adminPayoutTypes";
 
 export type PayoutAmountProblem = "notAboveZero" | "unreadable";
 
-/** Commas may only group thousands, so "0,500" is no amount either. */
-const GROUPED_DOLLARS = /^[1-9]\d{0,2}(?:,\d{3})+(?:\.\d{1,2})?$/;
-
 /**
   The typed amount in whole cents, read from the text without fractions, or
-  what is wrong with it. "250,50" is refused, because dropping its comma
-  would record $25,050.00.
+  what is wrong with it. A leading "$" is allowed.
 */
 export function readPayoutAmount(typed: string): number | PayoutAmountProblem {
   const text = typed.trim().replace(/^\$/, "");
   if (!/\d/.test(text) || /^[-−]/.test(text)) return "notAboveZero";
-  if (text.includes(",") && !GROUPED_DOLLARS.test(text)) return "unreadable";
   const cents = parseMoneyCents(text);
   if (cents === null) return "unreadable";
   return cents > 0 ? cents : "notAboveZero";

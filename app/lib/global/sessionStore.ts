@@ -1,3 +1,4 @@
+import { forgetCouponsExcept } from "@/app/lib/global/keptCoupons";
 import { sessionAnswerSchema, type Me } from "@/app/lib/global/me";
 
 /*
@@ -57,6 +58,8 @@ async function refresh() {
     const answer = await askWhoIsSignedIn();
     if (request !== lastRequest) return;
     failures = 0;
+    // Also after signing out in another tab: nobody else's codes stay in this one.
+    forgetCouponsExcept(answer.status === "signedIn" ? answer.me.id : null);
     show(answer);
   } catch {
     if (request !== lastRequest) return;

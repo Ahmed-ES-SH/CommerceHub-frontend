@@ -2,6 +2,8 @@ import { z } from "zod";
 import { isDay } from "@/app/helpers/dashboard/couponDays";
 import {
   isAmountAboveZero,
+  MAX_COUPON_CENTS,
+  MAX_USAGE_LIMIT,
   readPercentBps,
   readUsageLimit,
 } from "@/app/helpers/dashboard/couponFormInput";
@@ -44,10 +46,12 @@ export type CouponFormMessages = {
   code: string;
   percent: string;
   amount: string;
+  amountMax: string;
   minimum: string;
   day: string;
   endBeforeStart: string;
   limit: string;
+  limitMax: string;
   limitTooLow: (usedCount: number) => string;
 };
 
@@ -74,10 +78,16 @@ function dayProblems(values: CouponFormValues, messages: CouponFormMessages, sav
   return problems;
 }
 
+function amountProblem(cents: number | null, messages: CouponFormMessages): string | null {
+  if (!isAmountAboveZero(cents)) return messages.amount;
+  return cents > MAX_COUPON_CENTS ? messages.amountMax : null;
+}
+
 function limitProblem(text: string, messages: CouponFormMessages, saved: CouponFormSaved): string | null {
   const limit = readUsageLimit(text);
   if (limit === null) return null;
   if (Number.isNaN(limit)) return messages.limit;
+  if (limit > MAX_USAGE_LIMIT) return messages.limitMax;
   return limit < saved.usedCount ? messages.limitTooLow(saved.usedCount) : null;
 }
 
@@ -89,10 +99,13 @@ export function couponFormSchema(messages: CouponFormMessages, saved: CouponForm
     if (values.type === "percentage" && readPercentBps(values.percent) === null) {
       problems.push(["percent", messages.percent]);
     }
-    if (values.type === "fixed" && !isAmountAboveZero(values.amountCents)) {
-      problems.push(["amountCents", messages.amount]);
+    const amount = values.type === "fixed" ? amountProblem(values.amountCents, messages) : null;
+    if (amount) problems.push(["amountCents", amount]);
+    if (Number.isNaN(values.minSubtotalCents)) {
+      problems.push(["minSubtotalCents", messages.minimum]);
+    } else if ((values.minSubtotalCents ?? 0) > MAX_COUPON_CENTS) {
+      problems.push(["minSubtotalCents", messages.amountMax]);
     }
-    if (Number.isNaN(values.minSubtotalCents)) problems.push(["minSubtotalCents", messages.minimum]);
     problems.push(...dayProblems(values, messages, saved));
     const limit = limitProblem(values.usageLimit, messages, saved);
     if (limit) problems.push(["usageLimit", limit]);

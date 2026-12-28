@@ -24,7 +24,7 @@ export default function VendorCouponReceipt({
   return (
     <div className="flex w-full max-w-md flex-col gap-3 rounded-xl border border-kerb-line bg-canvas-white p-5">
       <p className="flex items-center justify-between gap-3 rounded-md border border-night-ink bg-pavement-deep px-3.5 py-2 text-[0.95rem] font-bold text-night-ink">
-        <span>
+        <span className="min-w-0 wrap-anywhere">
           {richMessage(t.applied, {
             code: <bdi dir="ltr">{coupon.code}</bdi>,
             discount: <VendorCouponDiscount locale={locale} coupon={coupon} />,

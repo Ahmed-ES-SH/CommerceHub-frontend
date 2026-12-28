@@ -2,6 +2,8 @@
 
 For the developer, **not for Stitch**. This is the content for the rules, states, mobile layout and Arabic text of these pages. No separate designs are needed.
 
+Both pages are connected to the API (plan 11). Their `?mock=` review states are gone.
+
 ## Coupon status
 
 The status is worked out, not stored. Use the first line that fits:
@@ -29,7 +31,7 @@ The status is worked out, not stored. Use the first line that fits:
 - **No coupons yet:** hide the panels above the table. Title: "No coupons yet". Text: "Give shoppers a code with a fixed amount or a percentage off." Button: "Add coupon". "How coupons work" stays.
 - **Could not load:** "Your coupons didn't load. Try again." Button: "Try again"
 
-**Turn off and turn on** work at once, without a dialog, because they are easy to undo. Messages: "KILN10 is off. Shoppers can't use it." and "KILN10 is on. Shoppers can use it now." For a scheduled coupon: "NEWYEAR15 is on. Shoppers can use it from Jan 1, 2027." Orders that already use the coupon keep their discount. If it fails, the old status comes back with: "KILN10 wasn't changed. Try again."
+**Turn off and turn on** have no dialog, because they are easy to undo. The page waits for the server's answer, then reads the list again, and one change runs at a time. A coupon that no longer fits the filter leaves the list. Messages: "KILN10 is off. Shoppers can't use it." and "KILN10 is on. Shoppers can use it now." For a scheduled coupon: "NEWYEAR15 is on. Shoppers can use it from Jan 1, 2027." Orders that already use the coupon keep their discount. If it fails, the old status stays, with: "KILN10 wasn't changed. Try again." Without a usable answer: "We couldn't confirm it. Check your coupons."
 
 **Turning on a coupon that still can't be used:** "OPENING15 is on, but it has expired. Change its end date to use it again." or "SECONDS5 is on, but it has reached its limit. Raise the limit to use it again."
 
@@ -39,10 +41,10 @@ The status is worked out, not stored. Use the first line that fits:
 - Text: "Nobody has used this coupon. It is deleted for good, and this can't be undone."
 - Buttons: "Delete coupon" (#b42318 fill, white text), "Keep coupon"
 - **Deleted:** the row disappears, with the message "NEWYEAR15 deleted". The code can be used for a new coupon.
-- **Used meanwhile:** the API turns the coupon off instead of deleting it. Reload the row, which is now Off and has no "Delete", and show: "An order already used NEWYEAR15, so it can't be deleted. We turned it off instead."
-- **An order used it and then expired:** the number of uses is 0 again and "Delete" is offered, but the order still refers to the coupon, so the database doesn't allow deleting it. The API should turn it off here too, with the same message.
+- **Used meanwhile:** the API turns the coupon off instead of deleting it. The row is read again, now Off and without "Delete", with: "An order already used NEWYEAR15, so it can't be deleted. We turned it off instead."
+- **An order used it and then expired:** the number of uses is 0 again and "Delete" is offered, but the order still refers to the coupon, so the database doesn't allow deleting it. The API turns it off here too, with the same message.
 - **Already deleted in another window:** the row disappears, with "This coupon was already deleted."
-- **Failed:** "NEWYEAR15 wasn't deleted. Try again."
+- **Failed:** "NEWYEAR15 wasn't deleted. Try again." Without a usable answer: "We couldn't confirm it. Check your coupons."
 
 ## The form
 
@@ -113,12 +115,13 @@ Money rules, in cents and rounded once per order (spec 8.2):
 
 - **Nothing changed:** the last bar says "All changes saved", without buttons
 - **Saving:** "Saving…", with all fields locked. **Saved:** back to the list with the message "KILN10 saved" or "KILN10 added"
-- **Not saved:** "Your coupon wasn't saved. Try again." The fields keep their values.
+- **Not saved:** "Your coupon wasn't saved. Try again." The fields keep their values. Without a usable answer: "We couldn't confirm it. Check your coupons." If the store was suspended meanwhile: "Your store is suspended, so nothing more can be saved."
+- **The example can't be loaded:** "We couldn't load the example." The next change asks again.
 - **Leaving with changes:** title "Leave without saving?", text "Your changes to KILN10 will be lost.", buttons "Leave", "Keep editing"
 - **Used while editing:** when the server refuses a limit that is now too low, show the limit message with the new number
 - **Deleted in another window while editing:** "This coupon was deleted. Go back to your coupons." Button: "Back to coupons"
 - **Coupon from another store, or a wrong address:** the normal "Page not found" page
-- **Store waiting for review:** coupons can be added. Under the title: "Shoppers can use your coupons once your store is approved."
+- **Store waiting for review or not approved:** coupons can be added. Under the title: "Shoppers can use your coupons once your store is approved."
 - **Store suspended:** read-only. "Add coupon", "Turn on", "Turn off", "Delete" and the last bar are hidden, and "Edit" becomes "View".
 
 The messages that shoppers see at checkout are in build notes 3.
@@ -189,27 +192,9 @@ Mirror the whole layout. Coupon codes always read left to right and keep their c
 
 ## Good to know
 
-**Sample data:** KILN10, its 10% and order CH-000120 are shared with the other briefs. Its minimum of $50.00 follows the error text in build notes 3. Its dates, limit and number of uses are invented, and so are the other five coupons.
+**Examples:** KILN10, order CH-000120 and the amounts in these notes are examples. The pages show the store's own coupons.
 
-**What the backend plan defines** (`backend/specs/001-commercehub-platform/contracts/vendor.md`). None of it is in `docs/APIs/api_v1.json` yet:
-
-| Action | Endpoint |
-|---|---|
-| List, with the number of uses | `GET /api/vendor/coupons?page=` |
-| Add | `POST /api/vendor/coupons` |
-| Edit, turn on, turn off | `PATCH /api/vendor/coupons/{id}`, every field except `code` and `type` |
-| Delete | `DELETE /api/vendor/coupons/{id}`: deletes a coupon that was never used, otherwise turns it off |
-
-Percentages are sent in hundredths (10% is 1000), money in cents, and times in UTC.
-
-**What is still missing for these pages:**
-
-- **One coupon by its id,** for opening the Edit page directly. The plan has only the list.
-- **The result of deleting.** The plan gives `204` for a deleted coupon, but not the answer when the coupon was turned off instead. The page needs it to show the right message.
-- **The number of coupons per status,** for "Your 6 coupons". The list comes in pages, so the page can't count them itself.
-- **The last order with a coupon,** for "Last used", for the date on the Edit page and for the example cart. The order list has no coupon code and no filter for it.
-- **Both receipts for the example cart,** worked out with the server's money rules, so the rules aren't written twice. The checkout quote can't be used, because it reads the customer's own cart.
-- **The reason a code is refused at checkout.** The API has one code, `COUPON_INVALID`, for an unknown, inactive, expired or full coupon and for a subtotal that is too low. The separate messages in build notes 3 need the reason.
+**The API** is in `backend/specs/001-commercehub-platform/contracts/vendor.md`, "Coupons". It has the list with its counts, last order and checkout preview, one coupon by id, add, change, delete (`204`, or `200` with the coupon when it was turned off instead) and the example cart with both receipts. Percentages are sent in hundredths (10% is 1000), money in cents, and times in UTC. Laravel also gives the reason a code is refused at checkout.
 
 **Decided** (see [DECISIONS.md](../DECISIONS.md)):
 

@@ -7,6 +7,9 @@ import type { CouponRules } from "@/app/lib/dashboard/couponTypes";
 */
 
 export const MAX_PERCENT_BPS = 10000;
+/* The most the API takes (contracts/vendor.md, Adding a coupon). */
+export const MAX_COUPON_CENTS = 10_000_000_000;
+export const MAX_USAGE_LIMIT = 1_000_000;
 
 /** Capitals and no spaces, also for a pasted code (build notes 20). */
 export function cleanCouponCode(text: string): string {

@@ -207,16 +207,22 @@ export function createAccountCart({ userId, audience, onChange, announceChange }
     return jobs.some(({ kind }) => kind === "add" || kind === "set");
   }
 
+  function isLoadUnderway(): boolean {
+    return running?.kind === "load" || waiting.some((job) => job.kind === "load");
+  }
+
   function view(): CartView {
     const saving = isSaving();
+    const reading = isLoadUnderway();
     if (!saved) {
       // The guest lines are about to be merged: the header keeps counting them.
       const count = unitsIn(readGuestLines());
       const status = loadFailed ? "failed" : "loading";
-      return { status, stores: [], count, noLongerSold: [], saving, askedAt: 0 };
+      return { status, stores: [], count, noLongerSold: [], saving, reading, askedAt: 0 };
     }
     const asked = askedQuantities();
-    return { status: "ready", saving, askedAt: savedAskedAt, ...overlayCart(saved, (variantId) => asked.get(variantId)) };
+    const shown = overlayCart(saved, (variantId) => asked.get(variantId));
+    return { status: "ready", saving, reading, askedAt: savedAskedAt, ...shown };
   }
 
   function reload() {
@@ -229,10 +235,6 @@ export function createAccountCart({ userId, audience, onChange, announceChange }
     askToMerge();
     push({ kind: "load" });
     onChange();
-  }
-
-  function isLoadUnderway(): boolean {
-    return running?.kind === "load" || waiting.some((job) => job.kind === "load");
   }
 
   // Loads the cart too, when there is nothing to merge or the merge fails.

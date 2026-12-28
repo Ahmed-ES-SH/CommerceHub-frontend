@@ -29,7 +29,7 @@ export default function CouponFormHeading({
   const t = useTranslation("couponForm");
   const waiting = useTranslation("coupons.heading.waiting");
   const actions = useTranslation("coupons.actions");
-  const { coupon, clock, readOnly } = form;
+  const { coupon, clock, readOnly, storeWaiting } = form;
 
   function usesOf({ used_count: count }: Coupon): string {
     const used = formatPlural(t.used, count, clock.locale);
@@ -44,17 +44,15 @@ export default function CouponFormHeading({
   const status = coupon ? couponStatus(coupon, clock.now) : null;
   const canTurnOff = coupon !== null && !readOnly && (status === "active" || status === "scheduled");
   const description =
-    coupon || data.store_status === "pending" ? (
+    coupon || storeWaiting ? (
       <>
         {coupon && <span className="tnum">{usesOf(coupon)}</span>}
-        {coupon && data.store_status === "pending" && (
+        {coupon && storeWaiting && (
           <span aria-hidden="true" className="mx-2 text-dusk-ink">
             ·
           </span>
         )}
-        {data.store_status === "pending" && (
-          <span className="font-semibold text-night-ink">{waiting}</span>
-        )}
+        {storeWaiting && <span className="font-semibold text-night-ink">{waiting}</span>}
       </>
     ) : undefined;
   const title = coupon
@@ -89,7 +87,7 @@ export default function CouponFormHeading({
             className="min-h-11"
             aria-label={`${actions.turnOff} ${coupon.code}`}
             aria-disabled={form.turningOff}
-            onClick={() => void form.turnOff()}
+            onClick={(event) => void form.turnOff(event.currentTarget)}
           >
             {actions.turnOff}
           </PillButton>

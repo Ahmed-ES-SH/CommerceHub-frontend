@@ -29,7 +29,6 @@ export default function VendorCouponsPanel({
   status,
   q,
   sort,
-  scenario,
   ...rows
 }: VendorCouponRowsProps & {
   meta: VendorCouponList["meta"];
@@ -39,7 +38,6 @@ export default function VendorCouponsPanel({
   status: CouponStatus | null;
   q: string;
   sort: CouponSort | null;
-  scenario: string;
 }) {
   const t = useTranslation("coupons");
   const filterTexts = useTranslation("coupons.filters");
@@ -48,7 +46,7 @@ export default function VendorCouponsPanel({
   const { clock, items } = rows;
   const { locale } = clock;
   const sortHref = (key: "used" | "ends") =>
-    couponsHref(locale, { status, q, sort: nextCouponSort(sort, key) }, scenario);
+    couponsHref(locale, { status, q, sort: nextCouponSort(sort, key) });
   const base = { status, q, sort };
 
   return (
@@ -65,7 +63,7 @@ export default function VendorCouponsPanel({
                 key: filter ?? "all",
                 label: filter ? t.status[filter] : filterTexts.all,
                 count: formatNumber(filter ? counts[filter] : totalAll, locale),
-                href: couponsHref(locale, { ...base, status: filter }, scenario),
+                href: couponsHref(locale, { ...base, status: filter }),
                 current: filter === status,
                 alert: filter === "limit_reached" && counts.limit_reached > 0,
               }))}
@@ -83,7 +81,7 @@ export default function VendorCouponsPanel({
             <ListPagination
               current={meta.current_page}
               last={meta.last_page}
-              hrefFor={(page) => couponsHref(locale, { ...base, page }, scenario)}
+              hrefFor={(page) => couponsHref(locale, { ...base, page })}
               labels={{
                 variant: "numbered",
                 label: paginationTexts.label,
@@ -102,7 +100,7 @@ export default function VendorCouponsPanel({
         }
       >
         {items.length === 0 ? (
-          <VendorCouponsNoResults locale={locale} q={q} sort={sort} scenario={scenario} />
+          <VendorCouponsNoResults locale={locale} q={q} sort={sort} />
         ) : (
           <>
             <VendorCouponsTable {...rows} sort={sort} sortHref={sortHref} />

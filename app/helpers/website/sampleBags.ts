@@ -56,15 +56,6 @@ const stockBag: SampleBag = {
   ],
 };
 
-/** The bag of the coupon states: $322.00, so a discount crosses free shipping. */
-const couponBag: SampleBag = {
-  storeSlug: "copper-kettle",
-  lines: [
-    { productSlug: "dinner-plates-set-of-4", variantId: "3031", quantity: 4 },
-    { productSlug: "ramen-bowl", variantId: "3021", quantity: 1 },
-  ],
-};
-
 const SCENARIO_BAGS: Partial<Record<string, SampleBag[]>> = {
   filled: [copperKettleBag],
   missing: [copperKettleBag],
@@ -74,13 +65,6 @@ const SCENARIO_BAGS: Partial<Record<string, SampleBag[]>> = {
   unavailable: [{ ...copperKettleBag, isClosed: true }],
   empty: [],
   merged: mergedBags,
-  coupon: [couponBag],
-  "coupon-applied": [couponBag],
-  "coupon-invalid": [couponBag],
-  "coupon-expired": [couponBag],
-  "coupon-minimum": [couponBag],
-  "coupon-used": [couponBag],
-  "coupon-limit": [couponBag],
 };
 
 /** What the combined-carts state says that the merge changed. */

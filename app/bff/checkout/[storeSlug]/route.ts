@@ -29,8 +29,9 @@ type PayRouteContext = { params: Promise<{ storeSlug: string }> };
 
 /*
   POST /bff/checkout/{storeSlug}: makes the order, or finds the unpaid one of
-  the same bag, and answers with its payment page. The address is passed on
-  and never logged. The language decides where Stripe sends the shopper back.
+  the same bag and code, and answers with its payment page. A refused code makes
+  no order. The address is passed on and never logged. The language decides
+  where Stripe sends the shopper back.
 */
 export async function POST(request: NextRequest, { params }: PayRouteContext) {
   const refused = refuseForeignRequest(request);

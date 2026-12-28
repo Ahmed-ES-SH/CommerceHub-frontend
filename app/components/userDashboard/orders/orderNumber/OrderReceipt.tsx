@@ -35,7 +35,7 @@ export default function OrderReceipt({ order, locale }: Props) {
         </div>
         {order.coupon_code && (
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-            <dt className="text-dusk-ink">
+            <dt className="min-w-0 wrap-anywhere text-dusk-ink">
               {t.discount} (<bdi dir="ltr">{order.coupon_code}</bdi>)
             </dt>
             <dd className="ms-auto font-semibold wrap-anywhere text-night-ink">

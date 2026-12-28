@@ -1,4 +1,5 @@
 import { couponStatus } from "@/app/helpers/dashboard/couponStatus";
+import type { VendorWriteProblem } from "@/app/helpers/dashboard/vendorWriteProblem";
 import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { formatMoney } from "@/app/helpers/global/formatMoney";
 import { formatNumber } from "@/app/helpers/global/formatNumber";
@@ -13,6 +14,11 @@ import type { Messages } from "@/app/lib/global/translations";
 */
 
 export type CouponClock = { locale: Locale; now: string; timeZone: string };
+
+/** Too long for one line in the list and on the ticket; a usual code has up to about 12 characters. */
+export function isLongCouponCode(code: string): boolean {
+  return code.length > 13;
+}
 
 /** "10%" or "$20.00". */
 export function couponValue(coupon: CouponDiscount, locale: Locale): string {
@@ -58,6 +64,22 @@ export function couponDates(
   if (start) return formatMessage(t.from, { date: couponDay(start, clock) });
   if (end) return formatMessage(t.until, { date: couponDay(end, clock) });
   return t.any;
+}
+
+/** Why a coupon could not be turned on or off. */
+export function couponNotChangedMessage(
+  code: string,
+  problem: VendorWriteProblem,
+  t: Messages["coupons"]["toast"],
+): string {
+  const texts = {
+    STALE: t.stale,
+    GONE: t.alreadyDeleted,
+    NOT_WRITABLE: t.notWritable,
+    NO_ANSWER: t.noAnswer,
+    FAILED: t.notChanged,
+  };
+  return formatMessage(texts[problem], { code: isolate(code) });
 }
 
 /** What turning the coupon on did: a coupon can be on and still not work. */

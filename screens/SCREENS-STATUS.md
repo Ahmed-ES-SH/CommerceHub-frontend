@@ -70,8 +70,8 @@ From `screens/docs/DECISIONS.md`. All four are in the code and wait for the owne
 | V10 | Store settings | `/vendor/settings` | `vendor_dashboard_store_settings` | 08 | `vendorDashboard/vendor/settings/` |  |
 | V11 | Landing page builder | `/vendor/landing-page` | `vendor_dashboard_landing_page` | 19 | `vendorDashboard/vendor/landing-page/` | Connected to the API (plan 10) |
 | V12 | Store theme | `/vendor/theme` | `vendor_dashboard_store_theme` | 19 | `vendorDashboard/vendor/theme/` | Connected to the API (plan 10) |
-| V13 | Coupons list | `/vendor/coupons` | `vendor_dashboard_coupons` | 20 | `vendorDashboard/vendor/coupons/` |  |
-| V14 | Add or edit coupon | `/vendor/coupons/new`, `/vendor/coupons/[couponId]` | `vendor_dashboard_add_coupon` | 20 | `vendorDashboard/vendor/coupons/couponId/` |  |
+| V13 | Coupons list | `/vendor/coupons` | `vendor_dashboard_coupons` | 20 | `vendorDashboard/vendor/coupons/` | Connected to the API (plan 11) |
+| V14 | Add or edit coupon | `/vendor/coupons/new`, `/vendor/coupons/[couponId]` | `vendor_dashboard_add_coupon` | 20 | `vendorDashboard/vendor/coupons/couponId/` | Connected to the API (plan 11) |
 | V15 | Newsletter subscribers | `/vendor/subscribers` | `vendor_dashboard_subscribers` | 21 | `vendorDashboard/vendor/subscribers/` |  |
 | D1, D7 | **Dashboard frame**, demo mode and Alerts | `/admin/alerts` | `admin_dashboard_alerts` | 10 | `adminDashboard/admin/alerts/`, frame in `global/DashboardFrame.tsx` and `adminDashboard/shared/` |  |
 | D2 | Stores and review queue | `/admin/stores` | `admin_dashboard_stores` | 11 | `adminDashboard/admin/stores/` |  |

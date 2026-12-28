@@ -105,7 +105,7 @@ export default function CheckoutPage({
               editCartHref={page.editCartHref}
               className="lg:col-start-2 lg:row-start-1 lg:row-span-3"
             >
-              {page.showsCoupon && (
+              {!page.signInRequired && (
                 <CheckoutCouponField
                   coupon={page.coupon}
                   locked={page.locked}

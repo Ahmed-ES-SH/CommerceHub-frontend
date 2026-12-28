@@ -1,10 +1,12 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { couponFieldIds, couponFormHeadingId, focusCouponField } from "@/app/helpers/dashboard/couponFormFocus";
 import { couponFormMessages } from "@/app/helpers/dashboard/couponFormText";
+import { storeAwaitsApproval } from "@/app/helpers/dashboard/couponStatus";
 import {
   couponDiscountOf,
   couponFormDefaults,
@@ -13,6 +15,8 @@ import {
   couponTimingOf,
   couponValueEmpty,
 } from "@/app/helpers/dashboard/couponFormValues";
+import { couponNotChangedMessage } from "@/app/helpers/dashboard/couponText";
+import { reloadStalePage } from "@/app/helpers/dashboard/reloadStalePage";
 import { setVendorCouponActive } from "@/app/helpers/dashboard/setVendorCouponActive";
 import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { isolate } from "@/app/helpers/global/isolate";
@@ -42,19 +46,12 @@ function previewCodeOf(coupon: CouponFormData["coupon"], code: string): string {
   A message appears when a field is left or the form is sent, and goes as
   soon as it is no longer true.
 */
-export function useCouponForm({
-  locale,
-  data,
-  scenario,
-}: {
-  locale: Locale;
-  data: CouponFormData;
-  scenario: string;
-}) {
+export function useCouponForm({ locale, data }: { locale: Locale; data: CouponFormData }) {
   const t = useTranslation("couponForm");
   const tToast = useTranslation("coupons.toast");
   const requestFocus = useFocusRequest(focusCouponField);
   const { showToast } = useToast();
+  const router = useRouter();
   const timeZone = useBrowserTimeZone();
   const [coupon, setCoupon] = useState(data.coupon);
   const [turningOff, setTurningOff] = useState(false);
@@ -81,22 +78,25 @@ export function useCouponForm({
   );
   const valueEmpty = couponValueEmpty(values);
   const hasValue = couponDiscountOf(values) !== null;
-  const { example, isDefault: exampleIsDefault } = useCouponExample({
+  const {
+    example,
+    failed: exampleFailed,
+    isDefault: exampleIsDefault,
+  } = useCouponExample({
     initial: data.example,
     rules,
     couponId: coupon?.id ?? null,
     empty: valueEmpty,
-    scenario,
   });
 
   const save = useCouponFormSave({
     locale,
+    storeId: data.store_id,
     form,
     coupon,
     onCouponChange: setCoupon,
     requestFocus,
     canSave: !readOnly && (coupon === null || isDirty),
-    scenario,
   });
 
   const { dialog: unsavedDialog, requestLeave } = useUnsavedChanges(isDirty && !save.deleted, {
@@ -138,19 +138,27 @@ export function useCouponForm({
   }
 
   /** Turns a saved coupon off from the header; its other unsaved edits stay. */
-  async function turnOff() {
+  async function turnOff(button: HTMLElement) {
     if (!coupon || turningOff || readOnly) return;
     setTurningOff(true);
-    const result = await setVendorCouponActive(coupon, false, scenario);
+    const result = await setVendorCouponActive(coupon, false, { storeId: data.store_id, locale });
+    if (!result.ok && result.code === "STALE") return reloadStalePage(tToast.stale);
     setTurningOff(false);
-    const code = isolate(coupon.code);
-    if (!result.ok) {
-      showToast(formatMessage(tToast.notChanged, { code }), null);
-      return;
+    if (result.ok) {
+      setCoupon(result.data);
+      form.resetField("isActive", { defaultValue: result.data.is_active });
+      showToast(formatMessage(tToast.off, { code: isolate(coupon.code) }), null);
+    } else {
+      showToast(couponNotChangedMessage(coupon.code, result.code, tToast), null);
+      if (result.code === "GONE") save.markDeleted();
     }
-    setCoupon(result.data);
-    form.resetField("isActive", { defaultValue: result.data.is_active });
-    showToast(formatMessage(tToast.off, { code }), null);
+    // Reads the page again, also for the list behind the Back button. Not after
+    // a lost answer: a failed read would take away what the seller typed.
+    if (result.ok || result.code === "NOT_WRITABLE") {
+      // Either way the button goes, so the focus it holds moves to the heading.
+      if (document.activeElement === button) requestFocus(couponFormHeadingId);
+      router.refresh();
+    }
   }
 
   return {
@@ -161,8 +169,9 @@ export function useCouponForm({
     rules,
     timing: { ...couponTimingOf(values, coupon), used_count: saved.usedCount },
     clock: { locale, now: data.now, timeZone },
-    storeWaiting: data.store_status === "pending" || data.store_status === "rejected",
+    storeWaiting: storeAwaitsApproval(data.store_status),
     example,
+    exampleFailed,
     exampleIsDefault,
     hasValue,
     isActiveField,
@@ -171,7 +180,7 @@ export function useCouponForm({
     dirty: isDirty,
     saving: save.saving,
     savedOnce: save.savedOnce,
-    failed: save.failed,
+    failure: save.failure,
     deleted: save.deleted,
     unsavedDialog,
     errorOf: (name: keyof typeof couponFieldIds) => errors[name]?.message,

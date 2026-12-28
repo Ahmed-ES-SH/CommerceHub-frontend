@@ -76,9 +76,12 @@
     "onExpired": "{code} is on, but it has expired. Change its end date to use it again.",
     "onLimitReached": "{code} is on, but it has reached its limit. Raise the limit to use it again.",
     "notChanged": "{code} wasn't changed. Try again.",
+    "noAnswer": "We couldn't confirm it. Check your coupons.",
     "deleted": "{code} deleted",
     "usedMeanwhile": "An order already used {code}, so it can't be deleted. We turned it off instead.",
-    "alreadyDeleted": "This coupon was already deleted."
+    "alreadyDeleted": "This coupon was already deleted.",
+    "notWritable": "Your store is suspended, so nothing was saved.",
+    "stale": "This page was out of date, so nothing was saved. This is your store now."
   },
   "delete": {
     "title": "Delete {code}?",

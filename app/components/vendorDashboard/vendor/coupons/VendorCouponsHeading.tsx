@@ -1,10 +1,11 @@
 import DashboardPageHeading from "@/app/components/global/DashboardPageHeading";
 import PillLink from "@/app/components/global/PillLink";
+import { storeAwaitsApproval } from "@/app/helpers/dashboard/couponStatus";
 import { couponsHeadingId } from "@/app/helpers/dashboard/couponsFocus";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
 import { richMessage } from "@/app/helpers/global/richMessage";
-import type { VendorStore } from "@/app/lib/dashboard/vendorStore";
 import type { Locale } from "@/app/lib/global/locales";
+import type { SessionStore } from "@/app/lib/global/me";
 import { routes } from "@/app/lib/global/routes";
 
 /*
@@ -19,7 +20,7 @@ export default function VendorCouponsHeading({
   noCoupons,
 }: {
   locale: Locale;
-  store: VendorStore;
+  store: Pick<SessionStore, "name" | "status">;
   noCoupons: boolean;
 }) {
   const t = getTranslations(locale, "coupons").heading;
@@ -34,7 +35,7 @@ export default function VendorCouponsHeading({
       description={
         <>
           <span className="block">{richMessage(t.subtitle, { store: <bdi>{store.name}</bdi> })}</span>
-          {store.status === "pending" && (
+          {storeAwaitsApproval(store.status) && (
             <span className="block font-semibold text-night-ink">{t.waiting}</span>
           )}
         </>

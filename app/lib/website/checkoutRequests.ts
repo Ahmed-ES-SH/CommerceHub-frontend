@@ -31,25 +31,29 @@ async function askCheckout<T>(
     : { kind: "failed", failure: { kind: "unexpected" } };
 }
 
+/** `couponCode` is priced with the bag; the answer says whether it applies. */
 export function fetchCheckoutQuote(
   storeSlug: string,
   locale: Locale,
+  couponCode: string | null,
 ): Promise<CheckoutAnswer<CheckoutQuote>> {
-  const path = `/bff/checkout/${encodeURIComponent(storeSlug)}/quote` as const;
+  const query = couponCode === null ? "" : `?${new URLSearchParams({ coupon: couponCode })}`;
+  const path = `/bff/checkout/${encodeURIComponent(storeSlug)}/quote${query}` as const;
   return askCheckout({ method: "GET", path, locale }, quoteAnswerSchema);
 }
 
 /**
  * Makes the order and names its payment page. Sending it again soon, with the
- * same bag and total, gives the same unpaid order instead of a second one.
+ * same bag, code and total, gives the same unpaid order instead of a second one.
  */
 export function startCheckout(
   storeSlug: string,
   shippingAddress: ShippingAddress,
   locale: Locale,
+  couponCode: string | null,
 ): Promise<CheckoutAnswer<StartedCheckout>> {
   const path = `/bff/checkout/${encodeURIComponent(storeSlug)}` as const;
-  const body = { shipping_address: shippingAddress };
+  const body = { shipping_address: shippingAddress, coupon_code: couponCode ?? undefined };
   return askCheckout({ path, body, locale, timeoutMs: PAY_TIMEOUT_MS }, startedCheckoutAnswerSchema);
 }
 

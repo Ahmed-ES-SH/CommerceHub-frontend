@@ -1,9 +1,36 @@
 import * as z from "zod/mini";
 import { fulfillmentStatuses, orderStatuses, paymentStatuses } from "@/app/lib/global/orderTypes";
 import { cartItemSchema } from "@/app/lib/global/shopperCart/cartAnswerSchema";
+import { couponTermsReasons } from "@/app/lib/website/checkoutTypes";
 import { checkoutUrlSchema } from "@/app/lib/website/checkoutUrl";
 
 /* What /bff/checkout and /bff/orders answer with (checkoutTypes.ts), as the browser checks it. */
+
+const couponDiscountSchema = z.discriminatedUnion("type", [
+  z.object({ type: z.literal("percentage"), percentBps: z.int(), amountCents: z.null() }),
+  z.object({ type: z.literal("fixed"), amountCents: z.int(), percentBps: z.null() }),
+]);
+
+const couponTermsFields = {
+  code: z.string(),
+  minSubtotalCents: z.nullable(z.int()),
+  belowFreeShippingNotice: z.boolean(),
+};
+
+const quoteCouponSchema = z.union([
+  z.intersection(
+    couponDiscountSchema,
+    z.discriminatedUnion("applied", [
+      z.object({ ...couponTermsFields, applied: z.literal(true), reason: z.null() }),
+      z.object({
+        ...couponTermsFields,
+        applied: z.literal(false),
+        reason: z.enum(couponTermsReasons),
+      }),
+    ]),
+  ),
+  z.object({ code: z.string(), applied: z.literal(false), reason: z.literal("not_valid") }),
+]);
 
 export const quoteAnswerSchema = z.object({
   data: z.object({
@@ -16,6 +43,7 @@ export const quoteAnswerSchema = z.object({
       taxCents: z.number(),
       grandTotalCents: z.number(),
     }),
+    coupon: z.nullable(quoteCouponSchema),
   }),
 });
 

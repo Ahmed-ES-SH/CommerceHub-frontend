@@ -20,12 +20,15 @@ export default function CouponFormExample({
   locale,
   code,
   example,
+  failed,
   isDefaultExample,
 }: {
   locale: Locale;
   /** Empty until the seller typed a valid code. */
   code: string;
   example: CouponExample | null;
+  /** The example could not be loaded. */
+  failed: boolean;
   /** The 10% example a new coupon shows before the seller types a value. */
   isDefaultExample: boolean;
 }) {
@@ -63,7 +66,7 @@ export default function CouponFormExample({
       {example?.kind === "cart" && <CouponFormFacts locale={locale} example={example} />}
       {example?.kind === "cart" && <CouponFormReceipts locale={locale} code={code} example={example} />}
       <div role="status" className="text-[1rem] text-ink-mist empty:hidden">
-        {!example && t.prompt}
+        {!example && (failed ? t.failed : t.prompt)}
         {example?.kind === "no_products" && list.noProducts}
         {example?.kind === "below_minimum" &&
           richMessage(list.belowMinimum, { amount: money(example.min_subtotal_cents) })}

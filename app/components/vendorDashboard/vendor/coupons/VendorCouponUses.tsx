@@ -11,7 +11,8 @@ import { cn } from "@/app/lib/global/utils";
 /*
   "4 of 50" with a bar that shows the same, or "1 used" with "No limit". In the
   table the second part hangs under the count without taking height, so the
-  count stays on the line of the row's other cells.
+  count stays on the line of the row's other cells. The count wraps when the
+  table has no room for it on one line.
 */
 export default function VendorCouponUses({
   locale,
@@ -30,7 +31,7 @@ export default function VendorCouponUses({
   return (
     <span
       className={
-        showBar ? "relative block w-max min-w-24" : "flex flex-wrap items-baseline gap-x-1.5"
+        showBar ? "relative block w-fit min-w-24" : "flex flex-wrap items-baseline gap-x-1.5"
       }
     >
       <span className="tnum block text-[0.9rem] font-semibold text-night-ink">

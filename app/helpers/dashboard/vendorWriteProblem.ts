@@ -2,14 +2,14 @@ import type { BffAnswer } from "@/app/helpers/global/sendToBff";
 import type { Locale } from "@/app/lib/global/locales";
 
 /*
-  Why a change of the seller's products did not go through, as the list's
-  dialogs and the Adjust stock panel tell it apart.
+  Why a change of the seller's products or coupons did not go through, as the
+  lists, their dialogs and the Adjust stock panel tell it apart.
 */
 
 export type VendorWriteProblem =
   /** The store this page shows is no longer the seller's. */
   | "STALE"
-  /** The product or one of its options was deleted meanwhile. */
+  /** The product, one of its options or the coupon was deleted meanwhile. */
   | "GONE"
   /** The store was suspended since the page was drawn. */
   | "NOT_WRITABLE"

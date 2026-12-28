@@ -15,7 +15,16 @@ import { apiQuoteAnswerSchema } from "@/app/lib/website/checkoutSchemas";
 
 type QuoteRouteContext = { params: Promise<{ storeSlug: string }> };
 
-/** GET /bff/checkout/{storeSlug}/quote: what the saved bag of one store costs now. */
+/** The code as Laravel's query, or nothing: a code of spaces only is no code. */
+function couponQuery(request: NextRequest): string {
+  const coupon = request.nextUrl.searchParams.get("coupon")?.trim();
+  return coupon ? `?${new URLSearchParams({ coupon })}` : "";
+}
+
+/*
+  GET /bff/checkout/{storeSlug}/quote?coupon=: what the saved bag of one store
+  costs now, with the code if it applies.
+*/
 export async function GET(request: NextRequest, { params }: QuoteRouteContext) {
   // Never prepared at build time: the answer belongs to one visitor.
   await connection();
@@ -28,7 +37,7 @@ export async function GET(request: NextRequest, { params }: QuoteRouteContext) {
   const answer = await callLaravel(
     {
       method: "GET",
-      path: `${path}/quote`,
+      path: `${path}/quote${couponQuery(request)}`,
       token,
       locale: bffLocale(request),
       clientIp: clientIp(request.headers),

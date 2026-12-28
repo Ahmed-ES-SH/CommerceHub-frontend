@@ -111,7 +111,7 @@ function accepted<T>(request: LaravelRequest, body: unknown, schema: z.ZodMiniTy
 
 /**
  * Sends one request and checks the answer with `schema`. Without a schema the
- * answer's body is not read (a 204).
+ * answer's body is not read.
  */
 export async function callLaravel(request: LaravelRequest): Promise<LaravelAnswer<undefined>>;
 export async function callLaravel<T>(
@@ -138,7 +138,9 @@ export async function callLaravel<T>(
     }
     if (!response.ok) return refusal(request, response, await response.json());
     if (!schema) return { kind: "ok", data: undefined };
-    return accepted(request, await response.json(), schema);
+    // A 204 has no body: only a schema that takes undefined accepts it.
+    const body = response.status === 204 ? undefined : await response.json();
+    return accepted(request, body, schema);
   } catch (error) {
     logUnavailable(request, failureReason(error));
     return UNAVAILABLE;

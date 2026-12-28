@@ -11,11 +11,48 @@ export type QuoteTotals = {
   grandTotalCents: number;
 };
 
+/** The refusals that come with the coupon's terms, in the order the API checks them. */
+export const couponTermsReasons = ["expired", "used", "limit", "minimum"] as const;
+/** Why a code is refused (contracts/customer.md, Coupons at checkout). */
+export const couponRefusalReasons = ["not_valid", ...couponTermsReasons] as const;
+export type CouponRefusalReason = (typeof couponRefusalReasons)[number];
+
+/** A refused code. The minimum is what the bag has to come to, when that is the reason. */
+export type CouponRefusal = { reason: CouponRefusalReason; minSubtotalCents: number | null };
+
+/** What the coupon takes off: the value of its type. What came off the bag is totals.discountCents. */
+type QuoteCouponDiscount =
+  /** In hundredths of a percent: 1000 is 10%. */
+  | { type: "percentage"; percentBps: number; amountCents: null }
+  | { type: "fixed"; amountCents: number; percentBps: null };
+
+type QuoteCouponTerms = QuoteCouponDiscount & {
+  /** As the API read it: trimmed, in capitals. */
+  code: string;
+  minSubtotalCents: number | null;
+  /** The discount takes the items below the free shipping limit. */
+  belowFreeShippingNotice: boolean;
+};
+
+/** What the quote says about the code that was sent. */
+export type QuoteCoupon =
+  | (QuoteCouponTerms & { applied: true; reason: null })
+  | (QuoteCouponTerms & { applied: false; reason: (typeof couponTermsReasons)[number] })
+  /** Nothing else is told about a coupon that may be hidden or not started. */
+  | { code: string; applied: false; reason: "not_valid" };
+
+export type AppliedCoupon = Extract<QuoteCoupon, { applied: true }>;
+
 /** What the saved bag of one store costs now. It prices the whole saved quantity of each line. */
 export type CheckoutQuote = {
   store: { slug: string; name: string };
   items: CartItem[];
   totals: QuoteTotals;
+  /**
+   * Null when nothing was applied: no code was sent, or the API is an older one
+   * that doesn't read codes. A page that sent a code takes null as "not applied".
+   */
+  coupon: QuoteCoupon | null;
 };
 
 export type StartedCheckout = {

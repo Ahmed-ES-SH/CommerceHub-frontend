@@ -56,7 +56,7 @@
   "couponShippingNote": "The coupon brings your items to {amount}. Free shipping starts at {threshold}, so shipping is now charged.",
   "applyingCoupon": "Applying…",
   "couponErrors": {
-    "invalid": "This code isn't valid for {store}.",
+    "not_valid": "This code isn't valid for {store}.",
     "expired": "This coupon has expired.",
     "minimum": "This coupon needs a subtotal of {amount} or more.",
     "used": "You've already used this coupon.",

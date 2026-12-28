@@ -1,5 +1,6 @@
 import * as z from "zod/mini";
 import type { CheckoutAnswer } from "@/app/lib/website/checkoutRequests";
+import { couponRefusalReasons, type CouponRefusal } from "@/app/lib/website/checkoutTypes";
 import { ORDER_NUMBER_PATTERN } from "@/app/lib/website/orderNumber";
 import {
   SHIPPING_ADDRESS_FIELDS,
@@ -25,6 +26,8 @@ export type PaymentFailure =
   /** An earlier order of this store was paid. Null when its number can't be real. */
   | { kind: "alreadyPaid"; orderNumber: string | null }
   | { kind: "address"; fields: ShippingAddressField[]; hasUnknownField: boolean }
+  /** The code was refused, so no order was made. */
+  | ({ kind: "coupon" } & CouponRefusal)
   /** The payment page couldn't be opened, whatever the reason. */
   | { kind: "payment" };
 
@@ -32,6 +35,11 @@ const ADDRESS_PREFIX = "shipping_address.";
 
 const stockDetailsSchema = z.object({ variant_ids: z.array(z.number()) });
 const paidDetailsSchema = z.object({ order_number: z.string().check(z.regex(ORDER_NUMBER_PATTERN)) });
+const couponDetailsSchema = z.object({
+  // A reason this page doesn't know says no more than "not valid".
+  reason: z.catch(z.enum(couponRefusalReasons), "not_valid"),
+  min_subtotal_cents: z.optional(z.int()),
+});
 
 function bagRefusal(code: string): BagRefusal | null {
   if (code === "CART_EMPTY") return { kind: "empty" };
@@ -47,6 +55,13 @@ function stockFailure(details: unknown): PaymentFailure {
 function alreadyPaidFailure(details: unknown): PaymentFailure {
   const parsed = paidDetailsSchema.safeParse(details);
   return { kind: "alreadyPaid", orderNumber: parsed.success ? parsed.data.order_number : null };
+}
+
+function invalidCouponFailure(details: unknown): PaymentFailure {
+  const parsed = couponDetailsSchema.safeParse(details);
+  if (!parsed.success) return { kind: "coupon", reason: "not_valid", minSubtotalCents: null };
+  const { reason, min_subtotal_cents = null } = parsed.data;
+  return { kind: "coupon", reason, minSubtotalCents: min_subtotal_cents };
 }
 
 function addressFailure(refused: string[]): PaymentFailure {
@@ -74,6 +89,10 @@ export function paymentFailureOf(answer: FailedAnswer): PaymentFailure {
       return alreadyPaidFailure(answer.details);
     case "VALIDATION_FAILED":
       return addressFailure(answer.fields);
+    case "COUPON_INVALID":
+      return invalidCouponFailure(answer.details);
+    case "COUPON_ALREADY_USED":
+      return { kind: "coupon", reason: "used", minSubtotalCents: null };
     default:
       return bagRefusal(answer.code) ?? { kind: "payment" };
   }
