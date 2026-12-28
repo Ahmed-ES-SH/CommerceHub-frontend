@@ -14,6 +14,6 @@ export async function POST(request: NextRequest) {
     request,
     { method: "POST", path: "/api/vendor/products", body, token },
     apiVendorProductAnswerSchema,
-    201,
+    { status: 201 },
   );
 }

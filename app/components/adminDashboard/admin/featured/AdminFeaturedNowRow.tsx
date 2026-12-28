@@ -4,7 +4,7 @@ import AdminFeaturedPhoto from "@/app/components/adminDashboard/admin/featured/A
 import AdminFeaturedPrice from "@/app/components/adminDashboard/admin/featured/AdminFeaturedPrice";
 import AdminOrderStoreLabel from "@/app/components/adminDashboard/shared/AdminOrderStoreLabel";
 import type { FeaturedVisibility } from "@/app/helpers/dashboard/adminFeaturedView";
-import type { AdminFeaturedState } from "@/app/hooks/dashboard/useAdminFeatured";
+import type { AdminFeaturedState } from "@/app/hooks/dashboard/useAdminFeaturedDecisions";
 import type { AdminFeaturedProduct } from "@/app/lib/dashboard/adminFeaturedTypes";
 import type { Locale } from "@/app/lib/global/locales";
 

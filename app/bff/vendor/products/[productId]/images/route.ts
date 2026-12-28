@@ -45,6 +45,6 @@ export async function POST(request: NextRequest, { params }: ImagesRouteContext)
       timeoutMs: UPLOAD_TIMEOUT_MS,
     },
     apiVendorImageAnswerSchema,
-    201,
+    { status: 201 },
   );
 }

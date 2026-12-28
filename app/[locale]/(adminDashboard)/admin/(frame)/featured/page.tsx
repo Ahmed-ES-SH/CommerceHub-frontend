@@ -2,16 +2,12 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import AdminFeaturedLoading from "@/app/components/adminDashboard/admin/featured/AdminFeaturedLoading";
-import AdminFeaturedScreen, {
-  type AdminFeaturedSearchParams,
-} from "@/app/components/adminDashboard/admin/featured/AdminFeaturedScreen";
-import AdminSampleNote from "@/app/components/adminDashboard/shared/AdminSampleNote";
+import AdminFeaturedScreen from "@/app/components/adminDashboard/admin/featured/AdminFeaturedScreen";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
 import { hasLocale } from "@/app/lib/global/locales";
 
 type AdminFeaturedPageProps = {
   params: Promise<{ locale: string }>;
-  searchParams: AdminFeaturedSearchParams;
 };
 
 export async function generateMetadata({ params }: AdminFeaturedPageProps): Promise<Metadata> {
@@ -23,20 +19,16 @@ export async function generateMetadata({ params }: AdminFeaturedPageProps): Prom
 
 /*
   D10 Featured products (build notes 14): the sellers' nominations, what the
-  home page features now, and the search to feature any product. The address
-  is read inside the screen's Suspense boundary, so the frame stands while
-  the page loads.
+  home page features now, and the search to feature any product. The lists
+  are read inside Suspense, so the frame stands while they load.
 */
-export default async function AdminFeaturedPage({ params, searchParams }: AdminFeaturedPageProps) {
+export default async function AdminFeaturedPage({ params }: AdminFeaturedPageProps) {
   const { locale } = await params;
   if (!hasLocale(locale)) notFound();
 
   return (
-    <>
-      <AdminSampleNote />
-      <Suspense fallback={<AdminFeaturedLoading />}>
-        <AdminFeaturedScreen locale={locale} searchParams={searchParams} />
-      </Suspense>
-    </>
+    <Suspense fallback={<AdminFeaturedLoading />}>
+      <AdminFeaturedScreen locale={locale} />
+    </Suspense>
   );
 }

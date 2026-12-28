@@ -7,6 +7,7 @@ import {
   unarchiveVendorProduct,
 } from "@/app/helpers/dashboard/archiveVendorProduct";
 import { deleteVendorProduct } from "@/app/helpers/dashboard/deleteVendorProduct";
+import { nominateVendorProduct } from "@/app/helpers/dashboard/nominateVendorProduct";
 import { reloadStalePage } from "@/app/helpers/dashboard/reloadStalePage";
 import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { isolate } from "@/app/helpers/global/isolate";
@@ -15,7 +16,13 @@ import { useToast } from "@/app/hooks/global/useToast";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import type { VendorProductSummary } from "@/app/lib/dashboard/vendorTypes";
 
-export type ProductDialogKind = "archive" | "unarchive" | "delete" | "inOrders" | "keptArchived";
+export type ProductDialogKind =
+  | "archive"
+  | "unarchive"
+  | "delete"
+  | "inOrders"
+  | "keptArchived"
+  | "nominate";
 
 /** `open` is apart from the rest, so the dialog keeps its words while it closes. */
 type DialogState = { kind: ProductDialogKind; product: VendorProductSummary; open: boolean };
@@ -31,13 +38,15 @@ const ACTIONS = {
   inOrders: archive,
   unarchive: { run: unarchiveVendorProduct, toast: "unarchived" },
   delete: { run: deleteVendorProduct, toast: "deleted" },
+  nominate: { run: nominateVendorProduct, toast: "nominated" },
 } as const;
 
 /*
-  The archive, unarchive and delete dialogs of the products page. A failed
-  answer keeps the dialog open with its message, a product that past orders
-  hold turns the delete dialog into the "archive instead" one (build notes 5),
-  and after a change the page asks the server for the list again.
+  The archive, unarchive, delete and request-featuring dialogs of the products
+  page. A failed answer keeps the dialog open with its message, a product that
+  past orders hold turns the delete dialog into the "archive instead" one
+  (build notes 5), and after a change, or news of one, the page asks the server
+  for the list again.
 */
 export function useVendorProductActions({ storeId }: { storeId: number }) {
   const t = useTranslation("vendorProducts");
@@ -86,6 +95,8 @@ export function useVendorProductActions({ storeId }: { storeId: number }) {
     if (result.code === "PRODUCT_IN_ORDERS") {
       const next = product.status === "archived" ? "keptArchived" : "inOrders";
       setDialog({ kind: next, product, open: true });
+    } else if (result.code === "ILLEGAL_TRANSITION") {
+      finish(t.toast.changed, product);
     } else if (result.code === "GONE") {
       finish(t.toast.gone, product);
     } else if (result.code === "NOT_WRITABLE") {

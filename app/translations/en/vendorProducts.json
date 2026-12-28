@@ -65,6 +65,7 @@
     "edit": "Edit",
     "viewDetails": "View details",
     "viewInStore": "View in store",
+    "nominate": "Request featuring",
     "archive": "Archive",
     "unarchive": "Unarchive",
     "delete": "Delete"
@@ -128,6 +129,13 @@
       "busy": "Archiving…",
       "failed": "We couldn't archive this product. Try again."
     },
+    "nominate": {
+      "title": "Request featuring for {name}?",
+      "text": "The CommerceHub team reviews it. If they approve it, it appears on the home page with your store's name.",
+      "confirm": "Request featuring",
+      "busy": "Requesting featuring…",
+      "failed": "We couldn't request featuring for this product. Try again."
+    },
     "keptArchived": {
       "title": "{name} can't be deleted",
       "text": "It is part of past orders, so they need to keep it. It is already archived, so shoppers don't see it."
@@ -137,6 +145,8 @@
     "archived": "Archived {name}",
     "unarchived": "Unarchived {name}",
     "deleted": "Deleted {name}",
+    "nominated": "Requested featuring for {name}. The CommerceHub team will review it.",
+    "changed": "{name} changed meanwhile. The list now shows it as it is.",
     "gone": "{name} is no longer here.",
     "notWritable": "Your store is suspended, so nothing was saved."
   },

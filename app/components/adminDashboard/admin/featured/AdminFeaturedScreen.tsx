@@ -3,26 +3,14 @@ import AdminFeaturedFailure from "@/app/components/adminDashboard/admin/featured
 import AdminFeaturedHeading from "@/app/components/adminDashboard/admin/featured/AdminFeaturedHeading";
 import { getAdminFeatured } from "@/app/helpers/dashboard/getAdminFeatured";
 import { requirePlatformAdmin } from "@/app/helpers/global/currentUser";
-import { firstValue } from "@/app/helpers/global/firstValue";
-import type { AdminFeaturedData } from "@/app/lib/dashboard/adminFeaturedTypes";
-import type { AdminAddress } from "@/app/lib/dashboard/adminTypes";
+import type { AdminFeaturedLists } from "@/app/lib/dashboard/adminFeaturedTypes";
 import type { Locale } from "@/app/lib/global/locales";
 
-export type AdminFeaturedSearchParams = Promise<AdminAddress>;
-
-export default async function AdminFeaturedScreen({
-  locale,
-  searchParams,
-}: {
-  locale: Locale;
-  searchParams: AdminFeaturedSearchParams;
-}) {
+export default async function AdminFeaturedScreen({ locale }: { locale: Locale }) {
   await requirePlatformAdmin(locale);
-  const address = await searchParams;
-  const q = firstValue(address.q).trim();
-  let data: AdminFeaturedData;
+  let lists: AdminFeaturedLists;
   try {
-    data = await getAdminFeatured({ ...address, q }, locale);
+    lists = await getAdminFeatured(locale);
   } catch (error) {
     console.error(error);
     return (
@@ -32,5 +20,5 @@ export default async function AdminFeaturedScreen({
       </>
     );
   }
-  return <AdminFeaturedBoard locale={locale} server={data} q={q} />;
+  return <AdminFeaturedBoard locale={locale} lists={lists} />;
 }

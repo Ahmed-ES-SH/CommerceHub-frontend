@@ -5,7 +5,10 @@ import type { AdminFeaturedProduct } from "@/app/lib/dashboard/adminFeaturedType
 import type { Locale } from "@/app/lib/global/locales";
 import { cn } from "@/app/lib/global/utils";
 
-/* One price, or "from" and the lowest of several. A reduced price stands alone (build notes 14). */
+/*
+  One price, or "from" and the lowest of several. A reduced price stands alone
+  (build notes 14). A product without a price shows none.
+*/
 export default function AdminFeaturedPrice({
   locale,
   product,
@@ -16,6 +19,7 @@ export default function AdminFeaturedPrice({
   className?: string;
 }) {
   const from = useTranslation("featured.priceFrom");
+  if (product.price_from_cents === null) return null;
   const price = <Money cents={product.price_from_cents} locale={locale} />;
 
   return (

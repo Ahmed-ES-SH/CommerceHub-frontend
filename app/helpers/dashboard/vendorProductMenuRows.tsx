@@ -1,4 +1,4 @@
-import { Archive, ArchiveRestore, ExternalLink, Eye, Pencil, Trash2 } from "lucide-react";
+import { Archive, ArchiveRestore, ExternalLink, Eye, Pencil, Star, Trash2 } from "lucide-react";
 import type { MenuRow } from "@/app/components/ui/Menu";
 import type { VendorProductSummary } from "@/app/lib/dashboard/vendorTypes";
 import type { Locale } from "@/app/lib/global/locales";
@@ -10,6 +10,7 @@ type MenuTexts = {
   edit: string;
   viewDetails: string;
   viewInStore: string;
+  nominate: string;
   archive: string;
   unarchive: string;
   delete: string;
@@ -24,19 +25,24 @@ export function vendorProductMenuRows({
   product,
   storeSlug,
   readOnly,
+  storeOpen,
   texts,
   onArchive,
   onUnarchive,
   onDelete,
+  onNominate,
 }: {
   locale: Locale;
   product: VendorProductSummary;
   storeSlug: string;
   readOnly: boolean;
+  /** Only an open store may ask for a product to be featured. */
+  storeOpen: boolean;
   texts: MenuTexts;
   onArchive: (product: VendorProductSummary) => void;
   onUnarchive: (product: VendorProductSummary) => void;
   onDelete: (product: VendorProductSummary) => void;
+  onNominate: (product: VendorProductSummary) => void;
 }): MenuRow[] {
   const editHref = routes.vendor.product(locale, product.id);
 
@@ -54,6 +60,17 @@ export function vendorProductMenuRows({
       icon: <ExternalLink {...ICON} />,
       href: routes.product(locale, storeSlug, product.slug),
     });
+    // A product that was not chosen may be requested again.
+    const requestable =
+      product.featured_status === "none" || product.featured_status === "rejected";
+    if (storeOpen && requestable) {
+      rows.push({
+        id: "nominate",
+        label: texts.nominate,
+        icon: <Star {...ICON} />,
+        onSelect: () => onNominate(product),
+      });
+    }
   }
   rows.push(
     product.status === "archived"
