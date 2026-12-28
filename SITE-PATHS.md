@@ -7,7 +7,7 @@ Checked against the code and the live site on 2026-12-15.
 - Every page exists in English (`/en`) and Arabic (`/ar`). `{locale}` in a path is one of these two.
 - A path without a language redirects to the visitor's language: `/login` opens `/en/login` or `/ar/login`.
 - Other parts in braces, such as `{storeSlug}`, change with the item. Their links open a sample item.
-- The site runs on sample data. The shopper pages, checkout and both dashboards ask you to sign in first; the sign-in page lists a demo account for each role.
+- Pages that aren't connected to the API yet run on sample data ([README.md](README.md), "Status"). The shopper pages, checkout and both dashboards ask you to sign in first; the sign-in page lists a demo account for each role.
 
 | Area | Starts at | Pages |
 |---|---|---|

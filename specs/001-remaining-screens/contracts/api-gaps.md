@@ -15,7 +15,6 @@ this feature, because the screens use sample data. Each must be settled before i
 | V3 | `GET /vendor/stats` has one `from` and `to` for everything. The revenue and best sellers need 30 days, the orders by status need all orders | 04 |
 | D2 | The store list sends no product photos, so the review queue and the Overview's waiting stores show none. Store details has them (`window_photos`) | 11, plan 06 |
 | D9 | The joined date and the three counts | 13 |
-| D10 | Finding any product by name with its featured state | 14 |
 | V15 | The two newest sign-ups on every page of the list, for "Latest sign-up" and the file preview | 21 |
 | V15, W6, D11 | See "still missing" and "Needed from the API" in the notes | 21, 22 |
 | Home, /stores, W1, W2 | Store `category`, store hero image, store status and product `icon` (frontend-only fallbacks in `catalogFallback.ts`; the cart, checkout, payment result and order pages show a stand-in icon too) | Plan 02 |
@@ -56,6 +55,10 @@ Closed by plan 11: why a coupon code is refused at checkout (C2: `details.reason
 for the coupon pages (V13, V14) one coupon by its id, the result of deleting (`204`, or `200` with the coupon), the count
 per status, the last order with a coupon, the checkout preview and the example cart's two receipts
 (`GET /api/vendor/coupons/example`).
+
+Closed by plan 12 (not merged yet): finding a product on sale by name with its featured state (D10,
+`GET /api/admin/products`), the admin's two lists with the queue's total (`GET /api/admin/featured`), the decisions
+(`POST /api/admin/products/{id}/featured`) and the seller's request (`POST /api/vendor/products/{id}/featured-nomination`).
 
 Decided in plan 06 (its decisions D2 and D3, not the screens with those numbers):
 

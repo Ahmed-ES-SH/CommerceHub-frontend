@@ -4,6 +4,8 @@ For the developer, **not for Stitch**. This is the content for the states, mobil
 
 Both pages use the admin frame and the demo mode rules from build notes 10.
 
+Both are connected to the API. Featured products was connected by plan 12 (built, not merged yet), and its `?mock=` review states are gone.
+
 ## Categories: the rules
 
 - There are two levels: a main category, and the categories inside it. Sellers can only put products in the second level.
@@ -59,17 +61,19 @@ Next to the field, and the typed values stay.
 
 | In the database | Seller sees | On this page |
 |---|---|---|
-| `none` | Not nominated | Only in the search, with "Feature" |
-| `nominated` | Waiting for approval | "Nominated by sellers", oldest first. In the search: "Approve" |
+| `none` | Not featured | Only in the search, with "Feature" |
+| `nominated` | Requested | "Nominated by sellers", oldest first. In the search: "Approve" |
 | `approved` | Featured | "Featured now", newest first. In the search: the badge "Featured" |
-| `rejected` | Not chosen | Only in the search, with "Feature" |
+| `rejected` | Not featured | Only in the search, with "Feature" |
 
-- "Next to decide" shows the oldest nomination, and the panel beside it the next three. With more than four, add the link "See all 9" under them, which opens the full list in the same row style.
+- "Next to decide" shows the oldest nomination, and the panel beside it the next three. With more than four, add the link "See all 9" under them, which opens the full list in the same row style. The counts are the server's. It sends the 20 oldest requests, so above 20 the open list says "Showing the 20 oldest."
 - The order on the home page is the order in which products were featured, newest first. There is no manual order.
 - The home page shows 12 products at most. Above 12, say under the title "Featured now": "The home page shows the newest 12." Mark the others "Not shown right now".
-- The search looks in the names of products that are on sale in active stores. It starts after 2 letters. Show six results, then "Show more".
+- The search looks in the names of products that are on sale in active stores. It starts after 2 letters. It is in a dialog, and the word isn't kept in the page address. It shows the server's pages of 20 with the server's count, then "Show more".
+- Only a product on sale can be requested, approved or featured. A request whose product goes off sale leaves the nominations and comes back when the product is on sale again.
+- A product without a price (an archived one with no active option) shows none.
 - A product with several prices shows "from" and its lowest price. A reduced price is shown alone, without the old price.
-- When a store is suspended or a product is archived, the product leaves the home page. Keep it under "Featured now" with the reason instead of the date: "Hidden, the store is suspended" or "Hidden, the product is archived".
+- When a store is suspended or a product is archived, the product leaves the home page. Keep it under "Featured now" with the reason instead of the date: "Hidden, the store is suspended", "Hidden, the store isn't open", "Hidden, the product is a draft" or "Hidden, the product is archived".
 
 ## Featured products: actions
 
@@ -82,8 +86,8 @@ Next to the field, and the typed values stay.
 
 **Reject:**
 
-- Title: "Reject the Bud vase nomination?"
-- Text: "It won't appear on the home page. Copper Kettle sees “Not chosen” beside it and can nominate it again."
+- Title: "Reject Bud vase?"
+- Text: "It won't appear on the home page. Copper Kettle sees “Not featured” beside it and can nominate it again."
 - Buttons: "Reject", "Go back"
 
 **Remove:**
@@ -92,7 +96,12 @@ Next to the field, and the typed values stay.
 - Text: "It stays on sale in Northwind Knits. You can feature it again at any time."
 - Buttons: "Remove", "Go back"
 
-**Already decided by someone else:** "Another admin already decided on this product." Then reload the list.
+**Waiting for the answer:** the button or dialog stays busy until the server's new lists are there. Then the message shows.
+
+**The product changed meanwhile** (another admin decided, it went off sale, or an earlier answer was lost): "This product changed meanwhile. The page now shows it as it is." The lists are read again.
+
+- **Deleted by the seller:** "The seller deleted this product."
+- **No usable answer:** "We couldn't confirm the change. Check the lists."
 
 ## Featured products: other states
 
@@ -102,6 +111,7 @@ Next to the field, and the typed values stay.
 - **Before a search:** only the search field, with "Search by product name" inside it
 - **No results:** "No product on sale matches “lamp”. Check the spelling, or try a shorter word."
 - **Could not load:** "Featured products didn't load. Try again." Button: "Try again"
+- **The search fails:** "The search didn't work." Button: "Try again". The page stays.
 
 ## Mobile
 
@@ -161,7 +171,7 @@ The second-level names below are the ones already in `app/translations/ar/storef
 
 ## Good to know
 
-**Sample data:** the category tree, the products and their prices come from the demo stores. The numbers of products are counted from the six active stores, 73 in total. "Pots and planters" is only an example in the form. The nomination and featured dates are invented. The Bud vase is the product Karim nominated in build notes 5.
+**Examples:** the category tree, the products and their prices in these notes come from the demo stores. The numbers of products are counted from the six active stores, 73 in total. "Pots and planters" is only an example in the form. The Bud vase is the product Karim nominated in build notes 5. The pages show the real records.
 
 **Decided** (see [DECISIONS.md](../DECISIONS.md)):
 
@@ -174,7 +184,7 @@ The second-level names below are the ones already in `app/translations/ar/storef
 - The Arabic name. The backend still has one name per category, and the PRD asks for two.
 - The web address of a category, which the API requires. Make it from the English name (`pots-and-planters`) and don't show it. When the name changes later, keep the old address, so shared links keep working.
 - The number of products in each category
-- A way to find any product by name for "Feature any product". The admin API has no list of products yet, and the public search leaves out the featured state.
+- A way to find any product by name for "Feature any product". Plan 12 added it (`GET /api/admin/products`).
 
 **Suggestions that aren't in the PRD:**
 

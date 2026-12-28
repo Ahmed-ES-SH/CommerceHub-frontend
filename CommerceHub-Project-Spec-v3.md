@@ -222,7 +222,7 @@ Open point for P2: orders reference stores and users with `ON DELETE RESTRICT`, 
 
 - Status flow: `none → nominated → approved | rejected`.
 - A **vendor nominates** their own products.
-- A **platform admin approves or rejects** nominations, or **features any product directly**.
+- A **platform admin approves or rejects** nominations, or **features any product on sale directly**.
 - The platform home shows `approved` products only, ordered by `featured_at`.
 - Reason for the approval step: if vendor nominations appeared directly, every vendor would feature everything.
 - **Separate concept:** the "Featured Products" section on a store's own landing page is chosen freely by the vendor in that section's settings. It does not use `featured_status`.

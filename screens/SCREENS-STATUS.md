@@ -33,7 +33,7 @@ Checked against the code on 2026-12-15. Update this file in the same commit that
 | My orders | `/orders` | `my_orders_mona_hassan` | `userDashboard/orders/` | |
 | Order details | `/orders/[orderNumber]` | `order_details_copper_kettle` | `userDashboard/orders/orderNumber/` | |
 | Account settings | `/account` | `account_settings_mona_hassan` | `userDashboard/account/` | |
-| Featured products | `/admin/featured` | `admin_dashboard_featured_products` | `adminDashboard/admin/featured/` | The API can't find a product by name with its featured state (`api-gaps.md`) |
+| Featured products | `/admin/featured` | `admin_dashboard_featured_products` | `adminDashboard/admin/featured/` | Connected to the API (plan 12, built, not merged yet) |
 | Admin overview | `/admin` | `admin_dashboard_overview` | `adminDashboard/admin/` | The API must send the paid out total and the store balances (notes 22) |
 
 ### Fixes in finished pages
@@ -61,7 +61,7 @@ From `screens/docs/DECISIONS.md`. All four are in the code and wait for the owne
 | A1 | Set a new password | `/reset-password` | `auth_set_a_new_password` | 17 | `auth/reset-password/` |  |
 | V1, V3 | **Dashboard frame** and Overview | `/vendor` | `vendor_dashboard_overview_full` | 04 | `vendorDashboard/vendor/`, frame in `global/DashboardFrame.tsx` and `vendorDashboard/shared/` |  |
 | V2 | Create store, fix and resend | `/vendor/create-store` | `vendor_create_store` | 08 | `vendorDashboard/vendor/create-store/` |  |
-| V4 | Products list | `/vendor/products` | `vendor_dashboard_products` | 05 | `vendorDashboard/vendor/products/` |  |
+| V4 | Products list | `/vendor/products` | `vendor_dashboard_products` | 05 | `vendorDashboard/vendor/products/` | "Request featuring" uses the API (plan 12, built, not merged yet) |
 | V5 | Add or edit product | `/vendor/products/new`, `/vendor/products/[productId]` | `vendor_dashboard_add_product` | 06 | `vendorDashboard/vendor/products/productId/` | The API can't take photos before the form is saved (`api-gaps.md`) |
 | V6 | Adjust stock | Panel in `/vendor/products` and in the product form | `vendor_dashboard_adjust_stock` | 05 | `vendorDashboard/shared/` |  |
 | V7 | Orders list | `/vendor/orders` | `vendor_dashboard_orders` | 07 | `vendorDashboard/vendor/orders/` |  |
