@@ -14,6 +14,7 @@
     },
     "seeAll": "See all {count}",
     "seeLess": "Show fewer",
+    "oldestShown": "Showing the {count} oldest.",
     "emptyTitle": "No nominations waiting",
     "emptyText": "Sellers nominate products from their Products page. You can still feature any product using the button above."
   },
@@ -28,6 +29,8 @@
     "overLimit": "Not shown right now",
     "storeSuspended": "Hidden, the store is suspended",
     "productArchived": "Hidden, the product is archived",
+    "productDraft": "Hidden, the product is a draft",
+    "storeNotOpen": "Hidden, the store isn't open",
     "empty": "Nothing is featured yet. Approve a nomination, or use the button above to feature a product."
   },
   "search": {
@@ -40,7 +43,10 @@
     },
     "none": "No product on sale matches “{term}”. Check the spelling, or try a shorter word.",
     "featured": "Featured",
-    "more": "Show more"
+    "more": "Show more",
+    "moreBusy": "Loading…",
+    "moreFailed": "More products didn't load. Try again.",
+    "failed": "The search didn't work."
   },
   "actions": {
     "approve": {
@@ -68,8 +74,8 @@
     "cancel": "Go back",
     "close": "Close",
     "reject": {
-      "title": "Reject the {name} nomination?",
-      "text": "It won't appear on the home page. {store} sees “Not chosen” beside it and can nominate it again."
+      "title": "Reject {name}?",
+      "text": "It won't appear on the home page. {store} sees “Not featured” beside it and can nominate it again."
     },
     "unfeature": {
       "title": "Remove {name} from the home page?",
@@ -81,7 +87,9 @@
     "feature": "{name} is now featured",
     "reject": "Nomination rejected",
     "unfeature": "{name} is no longer featured",
-    "alreadyDecided": "Another admin already decided on this product."
+    "changed": "This product changed meanwhile. The page now shows it as it is.",
+    "gone": "The seller deleted this product.",
+    "unconfirmed": "We couldn't confirm the change. Check the lists."
   },
   "failed": {
     "title": "Featured products didn't load.",

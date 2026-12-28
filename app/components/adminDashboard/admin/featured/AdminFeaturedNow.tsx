@@ -5,7 +5,7 @@ import { featuredVisibility } from "@/app/helpers/dashboard/adminFeaturedView";
 import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { formatNumber } from "@/app/helpers/global/formatNumber";
 import { formatPlural } from "@/app/helpers/global/formatPlural";
-import type { AdminFeaturedState } from "@/app/hooks/dashboard/useAdminFeatured";
+import type { AdminFeaturedState } from "@/app/hooks/dashboard/useAdminFeaturedDecisions";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import { ADMIN_FEATURED_IDS } from "@/app/lib/dashboard/adminFeaturedIds";
 import type { AdminFeaturedProduct } from "@/app/lib/dashboard/adminFeaturedTypes";

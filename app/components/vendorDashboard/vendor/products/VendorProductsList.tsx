@@ -23,9 +23,11 @@ export default function VendorProductsList({
   items,
   storeSlug,
   readOnly,
+  storeOpen,
   onArchive,
   onUnarchive,
   onDelete,
+  onNominate,
   onAdjust,
 }: Omit<VendorProductRowsProps, "categoryNames">) {
   const t = useTranslation("vendorProducts");
@@ -74,9 +76,11 @@ export default function VendorProductsList({
               product={product}
               storeSlug={storeSlug}
               readOnly={readOnly}
+              storeOpen={storeOpen}
               onArchive={onArchive}
               onUnarchive={onUnarchive}
               onDelete={onDelete}
+              onNominate={onNominate}
             />
           </li>
         );

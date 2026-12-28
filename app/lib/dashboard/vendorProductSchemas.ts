@@ -8,7 +8,7 @@ import { apiProductImageSchema } from "@/app/lib/website/catalogSchemas";
   answer on in the same shape, so the browser checks it with them too.
 */
 
-const featuredStatuses = ["none", "nominated", "approved", "rejected"] as const;
+export const featuredStatuses = ["none", "nominated", "approved", "rejected"] as const;
 /** The movements that change the stock on hand (`on_hand_changed=1`). */
 const onHandMovementTypes = ["commit", "restock", "adjustment"] as const;
 

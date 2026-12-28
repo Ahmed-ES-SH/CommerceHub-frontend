@@ -26,6 +26,6 @@ export async function POST(request: NextRequest, { params }: VariantsRouteContex
     request,
     { method: "POST", path: `/api/vendor/products/${ids.productId}/variants`, body, token },
     apiVendorVariantAnswerSchema,
-    201,
+    { status: 201 },
   );
 }

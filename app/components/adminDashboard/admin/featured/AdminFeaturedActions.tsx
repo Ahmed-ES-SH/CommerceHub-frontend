@@ -1,7 +1,7 @@
 import { CircleAlert } from "lucide-react";
 import PillButton from "@/app/components/global/PillButton";
 import { featuredActionFailure } from "@/app/helpers/dashboard/adminFeaturedView";
-import type { AdminFeaturedState } from "@/app/hooks/dashboard/useAdminFeatured";
+import type { AdminFeaturedState } from "@/app/hooks/dashboard/useAdminFeaturedDecisions";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import type {
   AdminFeaturedDecision,
@@ -28,7 +28,7 @@ export default function AdminFeaturedActions({
   board: AdminFeaturedState;
 }) {
   const t = useTranslation("featured.actions");
-  const { pending, failed, open, press } = board;
+  const { busy: locked, pending, failed, open, press } = board;
   const onDark = place === "next";
   const isHere = (other: AdminFeaturedPress | null) => other?.product.id === product.id && other.place === place;
   const showFailure = isHere(failed) && !open && failed?.place !== "search";
@@ -41,7 +41,7 @@ export default function AdminFeaturedActions({
           <PillButton
             key={decision}
             variant={onDark && decision === "approve" ? "accent" : "line"}
-            aria-disabled={pending !== null}
+            aria-disabled={locked}
             aria-busy={busy}
             onClick={() => press({ product, decision, place })}
             className={cn(

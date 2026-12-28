@@ -3,7 +3,7 @@ import AdminFeaturedActions from "@/app/components/adminDashboard/admin/featured
 import AdminFeaturedPhoto from "@/app/components/adminDashboard/admin/featured/AdminFeaturedPhoto";
 import AdminFeaturedPrice from "@/app/components/adminDashboard/admin/featured/AdminFeaturedPrice";
 import AdminOrderStoreLabel from "@/app/components/adminDashboard/shared/AdminOrderStoreLabel";
-import type { AdminFeaturedState } from "@/app/hooks/dashboard/useAdminFeatured";
+import type { AdminFeaturedState } from "@/app/hooks/dashboard/useAdminFeaturedDecisions";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import { ADMIN_FEATURED_IDS } from "@/app/lib/dashboard/adminFeaturedIds";
 import type { AdminFeaturedProduct } from "@/app/lib/dashboard/adminFeaturedTypes";

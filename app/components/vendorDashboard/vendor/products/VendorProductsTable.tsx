@@ -27,11 +27,14 @@ export type VendorProductRowsProps = {
   storeSlug: string;
   /** A suspended store may only look at its products. */
   readOnly: boolean;
+  /** The store is open: not waiting for approval, rejected or suspended. */
+  storeOpen: boolean;
   /** The rows' category names in the page's language, by category id. */
   categoryNames: Record<string, string>;
   onArchive: (product: VendorProductSummary) => void;
   onUnarchive: (product: VendorProductSummary) => void;
   onDelete: (product: VendorProductSummary) => void;
+  onNominate: (product: VendorProductSummary) => void;
   onAdjust: (product: VendorProductSummary) => void;
 };
 
@@ -50,10 +53,12 @@ export default function VendorProductsTable({
   items,
   storeSlug,
   readOnly,
+  storeOpen,
   categoryNames,
   onArchive,
   onUnarchive,
   onDelete,
+  onNominate,
   onAdjust,
   sort,
   sortHref,
@@ -157,9 +162,11 @@ export default function VendorProductsTable({
                     product={product}
                     storeSlug={storeSlug}
                     readOnly={readOnly}
+                    storeOpen={storeOpen}
                     onArchive={onArchive}
                     onUnarchive={onUnarchive}
                     onDelete={onDelete}
+                    onNominate={onNominate}
                   />
                 </div>
               </td>

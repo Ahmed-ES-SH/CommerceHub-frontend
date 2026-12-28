@@ -43,6 +43,7 @@ export default function VendorProductsPanel({
   storeId,
   storeSlug,
   readOnly,
+  storeOpen,
   noProducts,
   categoryNames,
 }: {
@@ -54,6 +55,7 @@ export default function VendorProductsPanel({
   storeId: number;
   storeSlug: string;
   readOnly: boolean;
+  storeOpen: boolean;
   /** The store holds no products at all. */
   noProducts: boolean;
   categoryNames: Record<string, string>;
@@ -79,9 +81,11 @@ export default function VendorProductsPanel({
     items,
     storeSlug,
     readOnly,
+    storeOpen,
     onArchive: (product: VendorProductSummary) => actions.openDialog("archive", product),
     onUnarchive: (product: VendorProductSummary) => actions.openDialog("unarchive", product),
     onDelete: (product: VendorProductSummary) => actions.openDialog("delete", product),
+    onNominate: (product: VendorProductSummary) => actions.openDialog("nominate", product),
     onAdjust: stock.openPanel,
   };
   const sortHref = (key: ProductSortKey) =>

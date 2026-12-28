@@ -16,13 +16,6 @@ export const ADMIN_MOCK_SCENARIO_NAMES = [
   "no-sales",
   "few-sales",
   "negative-total",
-  "no-nominations",
-  "one-nomination",
-  "many-nominations",
-  "nothing-featured",
-  "many-featured",
-  "hidden-featured",
-  "already-decided",
   "alerts-failed",
   "sales-failed",
   "top-stores-failed",
@@ -50,6 +43,9 @@ export const ADMIN_PAGE_SIZES = {
 
 /** The longest web address of a store that the API takes, as a list's Store filter. */
 export const STORE_ADDRESS_MAX_LENGTH = 100;
+
+/** The longest product name that the admin's product search takes. */
+export const PRODUCT_SEARCH_MAX_LENGTH = 100;
 
 /** The longest reference and note of a payout that the API takes. */
 export const PAYOUT_REFERENCE_MAX_LENGTH = 100;

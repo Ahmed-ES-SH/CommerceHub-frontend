@@ -2,7 +2,7 @@ import AdminFeaturedNext from "@/app/components/adminDashboard/admin/featured/Ad
 import AdminFeaturedNoNominations from "@/app/components/adminDashboard/admin/featured/AdminFeaturedNoNominations";
 import AdminFeaturedTitle from "@/app/components/adminDashboard/admin/featured/AdminFeaturedTitle";
 import AdminFeaturedWaiting from "@/app/components/adminDashboard/admin/featured/AdminFeaturedWaiting";
-import type { AdminFeaturedState } from "@/app/hooks/dashboard/useAdminFeatured";
+import type { AdminFeaturedState } from "@/app/hooks/dashboard/useAdminFeaturedDecisions";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import type { AdminFeaturedProduct } from "@/app/lib/dashboard/adminFeaturedTypes";
 import type { Locale } from "@/app/lib/global/locales";

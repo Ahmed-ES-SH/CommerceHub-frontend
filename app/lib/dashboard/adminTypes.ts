@@ -16,13 +16,6 @@ export type AdminScenario =
   | "no-sales"
   | "few-sales"
   | "negative-total"
-  | "no-nominations"
-  | "one-nomination"
-  | "many-nominations"
-  | "nothing-featured"
-  | "many-featured"
-  | "hidden-featured"
-  | "already-decided"
   | AdminFailedPart;
 
 /** One part of a page fails, and the others still load. */

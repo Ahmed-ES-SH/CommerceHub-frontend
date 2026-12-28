@@ -6,7 +6,7 @@ import AdminFeaturedStoreCount from "@/app/components/adminDashboard/admin/featu
 import AdminFeaturedTitle from "@/app/components/adminDashboard/admin/featured/AdminFeaturedTitle";
 import AdminOrderStoreLabel from "@/app/components/adminDashboard/shared/AdminOrderStoreLabel";
 import { storeFeaturedCount } from "@/app/helpers/dashboard/adminFeaturedView";
-import type { AdminFeaturedState } from "@/app/hooks/dashboard/useAdminFeatured";
+import type { AdminFeaturedState } from "@/app/hooks/dashboard/useAdminFeaturedDecisions";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import { ADMIN_FEATURED_IDS } from "@/app/lib/dashboard/adminFeaturedIds";
 import type { AdminFeaturedProduct } from "@/app/lib/dashboard/adminFeaturedTypes";
@@ -32,15 +32,17 @@ export default function AdminFeaturedNext({
       </AdminFeaturedTitle>
       <div className="flex flex-wrap items-start gap-6">
         <AdminFeaturedPhoto product={product} size="panel" />
-        <div className="flex min-w-0 flex-1 basis-56 flex-col gap-2.5">
+        <div className="flex min-w-0 flex-1 basis-56 flex-col gap-2.5 wrap-anywhere">
           <p className="font-heading text-[1.25rem] leading-tight font-extrabold [font-stretch:118%]">
             <bdi>{product.name}</bdi>
           </p>
           <AdminFeaturedPrice locale={locale} product={product} className="text-[1.35rem] text-ink-light" />
           <AdminOrderStoreLabel store={product.store} />
-          <p className="text-[0.93rem] leading-snug text-ink-light">
-            <bdi>{product.description}</bdi>
-          </p>
+          {product.description && (
+            <p className="text-[0.93rem] leading-snug text-ink-light">
+              <bdi>{product.description}</bdi>
+            </p>
+          )}
           <AdminFeaturedFacts locale={locale} product={product} className="flex flex-col gap-1 text-[0.88rem] leading-snug text-ink-light" />
           <AdminFeaturedStoreCount
             locale={locale}

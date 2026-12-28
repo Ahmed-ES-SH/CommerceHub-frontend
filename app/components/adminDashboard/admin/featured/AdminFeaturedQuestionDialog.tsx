@@ -2,7 +2,7 @@ import ConfirmDialog from "@/app/components/global/ConfirmDialog";
 import { featuredActionFailure } from "@/app/helpers/dashboard/adminFeaturedView";
 import { isolate } from "@/app/helpers/global/isolate";
 import { formatMessage } from "@/app/helpers/global/formatMessage";
-import type { AdminFeaturedState } from "@/app/hooks/dashboard/useAdminFeatured";
+import type { AdminFeaturedState } from "@/app/hooks/dashboard/useAdminFeaturedDecisions";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import type { AdminFeaturedPress } from "@/app/lib/dashboard/adminFeaturedTypes";
 
@@ -30,7 +30,7 @@ export default function AdminFeaturedQuestionDialog({
       busyLabel={action.busy}
       cancelLabel={t.dialogs.cancel}
       closeLabel={t.dialogs.close}
-      busy={board.pending !== null}
+      busy={board.busy}
       error={board.failed ? featuredActionFailure(action.failed, question.product) : null}
       onConfirm={() => board.send(question)}
     />

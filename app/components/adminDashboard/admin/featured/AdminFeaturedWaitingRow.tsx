@@ -5,7 +5,7 @@ import AdminFeaturedPrice from "@/app/components/adminDashboard/admin/featured/A
 import AdminFeaturedStoreCount from "@/app/components/adminDashboard/admin/featured/AdminFeaturedStoreCount";
 import AdminOrderStoreLabel from "@/app/components/adminDashboard/shared/AdminOrderStoreLabel";
 import { storeFeaturedCount } from "@/app/helpers/dashboard/adminFeaturedView";
-import type { AdminFeaturedState } from "@/app/hooks/dashboard/useAdminFeatured";
+import type { AdminFeaturedState } from "@/app/hooks/dashboard/useAdminFeaturedDecisions";
 import type { AdminFeaturedProduct } from "@/app/lib/dashboard/adminFeaturedTypes";
 import type { Locale } from "@/app/lib/global/locales";
 
@@ -25,7 +25,7 @@ export default function AdminFeaturedWaitingRow({
     <li className="flex flex-wrap items-center gap-x-4 gap-y-3 py-4">
       <div className="flex min-w-0 flex-1 basis-64 items-start gap-4">
         <AdminFeaturedPhoto product={product} size="detail" />
-        <div className="flex min-w-0 flex-col gap-1">
+        <div className="flex min-w-0 flex-col gap-1 wrap-anywhere">
           <h4 className="text-[1rem] leading-tight font-bold">
             <bdi>{product.name}</bdi>
           </h4>

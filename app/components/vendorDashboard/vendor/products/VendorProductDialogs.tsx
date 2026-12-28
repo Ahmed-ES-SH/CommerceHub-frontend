@@ -8,10 +8,10 @@ import { useTranslation } from "@/app/hooks/global/useTranslations";
 type Actions = ReturnType<typeof useVendorProductActions>;
 
 /*
-  The dialogs of a product, as one (build notes 5): archive, unarchive, delete
-  and, once the server said that past orders hold the product, "can't be
-  deleted": archive instead, or nothing to do when it is archived already. It
-  stays mounted, so closing returns the focus.
+  The dialogs of a product, as one (build notes 5): archive, unarchive, delete,
+  request featuring and, once the server said that past orders hold the
+  product, "can't be deleted": archive instead, or nothing to do when it is
+  archived already. It stays mounted, so closing returns the focus.
 */
 export default function VendorProductDialogs({ actions }: { actions: Actions }) {
   const t = useTranslation("vendorProducts.dialogs");

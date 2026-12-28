@@ -2,55 +2,61 @@
 
 import { useEffect, useRef } from "react";
 import AdminFeaturedResults from "@/app/components/adminDashboard/admin/featured/AdminFeaturedResults";
+import AdminFeaturedSearchStatus from "@/app/components/adminDashboard/admin/featured/AdminFeaturedSearchStatus";
 import DialogShell from "@/app/components/global/DialogShell";
+import SearchInput from "@/app/components/global/SearchInput";
 import { featuredActionFailure } from "@/app/helpers/dashboard/adminFeaturedView";
-import ListSearchField from "@/app/components/global/ListSearchField";
-import { formatPlural } from "@/app/helpers/global/formatPlural";
-import { richMessage } from "@/app/helpers/global/richMessage";
-import type { AdminFeaturedState } from "@/app/hooks/dashboard/useAdminFeatured";
+import type { AdminFeaturedState } from "@/app/hooks/dashboard/useAdminFeaturedDecisions";
+import type { AdminFeaturedSearch } from "@/app/hooks/dashboard/useAdminFeaturedSearch";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
-import type { AdminFeaturedProduct } from "@/app/lib/dashboard/adminFeaturedTypes";
+import { PRODUCT_SEARCH_MAX_LENGTH } from "@/app/lib/dashboard/adminConstants";
 import type { Locale } from "@/app/lib/global/locales";
-import { routes } from "@/app/lib/global/routes";
 
-/* "Feature any product" in a dialog: live search, outcomes and rows. The search lives only while the dialog is open, so a late keystroke can't open it again. */
+/* "Feature any product" in a dialog: live search, outcomes and rows. The search lives only while the dialog is open. */
 export default function AdminFeaturedSearchDialog({
   locale,
-  q,
-  results,
+  search,
   board,
 }: {
   locale: Locale;
-  q: string;
-  results: AdminFeaturedProduct[] | null;
+  search: AdminFeaturedSearch;
   board: AdminFeaturedState;
 }) {
   const t = useTranslation("featured.search");
   const actions = useTranslation("featured.actions");
   const dialogs = useTranslation("featured.dialogs");
-  const fieldRef = useRef<HTMLDivElement>(null);
+  const fieldRef = useRef<HTMLInputElement>(null);
   const failed = board.failed?.place === "search" ? board.failed : null;
-  const action = failed ? actions[failed.decision] : null;
 
   useEffect(() => {
-    if (!board.searchOpen) return;
-    const frame = requestAnimationFrame(() => {
-      fieldRef.current?.querySelector<HTMLInputElement>('input[type="search"]')?.focus();
-    });
+    if (!search.isOpen) return;
+    const frame = requestAnimationFrame(() => fieldRef.current?.focus());
     return () => cancelAnimationFrame(frame);
-  }, [board.searchOpen]);
+  }, [search.isOpen]);
 
-  function outcome() {
-    if (!results) return q ? t.tooShort : "";
-    if (results.length === 0) return richMessage(t.none, { term: <bdi>{q}</bdi> });
-    return formatPlural(t.matches, results.length, locale);
+  function close() {
+    // The dialog also reports the close that the page itself asked for.
+    if (!search.isOpen) return;
+    board.dismiss();
+    search.close();
+  }
+
+  function type(text: string) {
+    board.dismiss();
+    search.type(text);
+  }
+
+  function retry() {
+    // "Try again" goes away, so the focus moves first.
+    fieldRef.current?.focus();
+    search.retry();
   }
 
   return (
     <DialogShell
-      open={board.searchOpen}
+      open={search.isOpen}
       onOpenChange={(next) => {
-        if (!next) board.closeSearch();
+        if (!next) close();
       }}
       mode="choices"
       size="wide"
@@ -58,28 +64,28 @@ export default function AdminFeaturedSearchDialog({
       cancelLabel={dialogs.close}
       closeLabel={dialogs.close}
       busy={board.pending?.place === "search"}
-      error={failed && action ? featuredActionFailure(action.failed, failed.product) : null}
+      error={failed ? featuredActionFailure(actions[failed.decision].failed, failed.product) : null}
     >
-      {board.searchOpen && (
+      {search.isOpen && (
         <div className="flex min-w-0 flex-col gap-4">
-          <div ref={fieldRef} className="min-w-0">
-            <ListSearchField
-              action={routes.admin.featured(locale)}
+          <div role="search" className="min-w-0">
+            <SearchInput
+              ref={fieldRef}
               label={t.label}
-              placeholder={t.label}
-              className="w-full"
+              autoComplete="off"
+              maxLength={PRODUCT_SEARCH_MAX_LENGTH}
+              value={search.text}
+              onChange={(event) => type(event.target.value)}
             />
           </div>
-          <div
-            role="status"
-            aria-live="polite"
-            className="tnum flex flex-col gap-0.5 text-[0.95rem] font-semibold wrap-anywhere"
-          >
-            {board.searchDone && <p>{board.searchDone}</p>}
-            <p>{outcome()}</p>
-          </div>
-          {results && results.length > 0 && (
-            <AdminFeaturedResults key={q} locale={locale} results={results} board={board} />
+          <AdminFeaturedSearchStatus
+            locale={locale}
+            search={search}
+            done={board.searchDone}
+            onRetry={retry}
+          />
+          {search.found && search.found.data.length > 0 && (
+            <AdminFeaturedResults locale={locale} results={search.found.data} search={search} board={board} />
           )}
         </div>
       )}

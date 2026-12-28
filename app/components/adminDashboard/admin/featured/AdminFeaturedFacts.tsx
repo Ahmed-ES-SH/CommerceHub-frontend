@@ -23,7 +23,7 @@ export default function AdminFeaturedFacts({
     <dl className={className}>
       <div className="flex flex-wrap gap-x-2">
         <dt className="font-semibold">{t.stock}</dt>
-        <dd className="tnum">{formatNumber(product.stock, locale)}</dd>
+        <dd className="tnum">{formatNumber(product.available, locale)}</dd>
       </div>
       {category && (
         <div className="flex flex-wrap gap-x-2">

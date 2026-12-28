@@ -65,7 +65,7 @@ One row per screen. An agent creates exactly these and nothing else. Addresses a
 | D8 | `/admin/payouts` | `adminDashboard/admin/payouts/` | `payouts` | `store`, `page` |
 | D9 | `/admin/users` | `adminDashboard/admin/users/` | `users` | `q`, `page` |
 | D4 | `/admin/categories` | `adminDashboard/admin/categories/` | `categories` | |
-| D10 | `/admin/featured` | `adminDashboard/admin/featured/` | `featured` | `q` |
+| D10 | `/admin/featured` | `adminDashboard/admin/featured/` | `featured` | |
 
 ## Clash to avoid
 

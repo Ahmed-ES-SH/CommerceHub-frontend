@@ -445,8 +445,8 @@ Format: **ID — As a … I want … so that …**, then acceptance criteria (AC
 ### 6.9 Featured products
 
 **US-FEAT-01 [P1] — As a vendor, I want to nominate products for the home page; as an admin, I want to approve, reject or feature directly.**
-- AC1: Flow `none → nominated → approved | rejected`; only `approved` appears on the home page.
-- AC2: Moderation revalidates the `featured` tag.
+- AC1: Flow `none → nominated → approved | rejected`; only `approved` appears on the home page. A rejected product can be nominated again. The admin can feature directly a product that isn't featured yet, and remove a featured one (back to `none`). Only a product on sale (active, in an active store) can be nominated, approved or featured.
+- AC2: Approving, featuring and removing revalidate the `featured` tag. A rejection changes no public page.
 - AC3: A store's own "Featured Products" landing section is chosen freely by the vendor and is unrelated to this flow.
 
 ### 6.10 Admin alerts

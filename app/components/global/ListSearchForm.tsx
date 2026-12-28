@@ -1,9 +1,9 @@
 "use client";
 
-import { Search } from "lucide-react";
 import Form from "next/form";
-import { useId, type SubmitEvent } from "react";
+import type { SubmitEvent } from "react";
 import type { ListSearchFieldProps } from "@/app/components/global/ListSearchField";
+import SearchInput from "@/app/components/global/SearchInput";
 import { useListSearch } from "@/app/hooks/dashboard/useListSearch";
 import { cn } from "@/app/lib/global/utils";
 
@@ -15,14 +15,13 @@ import { cn } from "@/app/lib/global/utils";
 export default function ListSearchForm({
   action,
   label,
-  placeholder = label,
+  placeholder,
   className,
   query,
 }: ListSearchFieldProps & {
   /** The address's query, without its "?". */
   query: string;
 }) {
-  const inputId = useId();
   const search = useListSearch(action, query);
 
   function submitNow(event: SubmitEvent<HTMLFormElement>) {
@@ -38,34 +37,18 @@ export default function ListSearchForm({
       role="search"
       autoComplete="off"
       onSubmit={submitNow}
-      className={cn("relative w-full", className)}
+      className={cn("w-full", className)}
     >
       {search.keptParams.map(([name, value], index) => (
         <input key={`${name}-${index}`} type="hidden" name={name} value={value} />
       ))}
-      <Search
-        className="pointer-events-none absolute start-3.5 top-1/2 size-5 -translate-y-1/2 text-dusk-ink"
-        aria-hidden="true"
-        focusable="false"
-      />
-      <label htmlFor={inputId} className="sr-only">
-        {label}
-      </label>
-      {/*
-        The same padding at both ends: dir="auto" turns the field's own start
-        with what is typed, and the icon stays at the page's start.
-      */}
-      <input
-        id={inputId}
+      <SearchInput
+        label={label}
+        placeholder={placeholder}
         name="q"
-        type="search"
-        dir="auto"
-        enterKeyHint="search"
         maxLength={200}
         value={search.text}
         onChange={(event) => search.type(event.target.value)}
-        placeholder={placeholder}
-        className="h-11 w-full rounded-full border-[1.5px] border-dusk-ink bg-canvas-white px-11 text-[0.95rem] text-night-ink placeholder:text-dusk-ink"
       />
     </Form>
   );

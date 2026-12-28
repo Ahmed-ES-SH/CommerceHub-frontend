@@ -72,6 +72,7 @@ export default async function VendorProductsScreen({
         storeId={store.id}
         storeSlug={store.slug}
         readOnly={suspended}
+        storeOpen={store.status === "active"}
         noProducts={noProducts}
         categoryNames={categoryNamesOf(outcome.list.data, locale)}
       />
