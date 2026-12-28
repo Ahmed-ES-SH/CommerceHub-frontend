@@ -35,7 +35,7 @@ Create a new screen: a sheet showing the content area of the approved Products p
 
 ## Featured on the home page (P1)
 
-Connected to the API (plan 12, built, not merged yet). Where the brief below differs, the page does this:
+Connected to the API (plan 12). Where the brief below differs, the page does this:
 
 - The column says "Featured", "Requested" or "Not featured", also after a rejection. A draft or archived product has a dash.
 - The menu item and the dialog's button say "Request featuring". It shows for an active product that isn't featured or requested, in an open store.
