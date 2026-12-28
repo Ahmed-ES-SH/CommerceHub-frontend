@@ -52,8 +52,20 @@ export type LaravelAnswer<T> =
 
 const UNAVAILABLE = { kind: "unavailable" } as const;
 
+/** A file that Laravel sends, passed on as it arrives. */
+export type LaravelFile = {
+  /** Fails if Laravel's answer breaks off or the request's time runs out. */
+  body: ReadableStream<Uint8Array>;
+  contentType: string;
+  /** The size of `body`, or null when Laravel's header doesn't give it. */
+  contentLength: string | null;
+  headers: Headers;
+};
+
 function logUnavailable(request: LaravelRequest, reason: string) {
-  console.error(`[laravel] ${request.method} ${request.path}: ${reason}`);
+  // What follows "?" can hold an email, a link's signature or search words.
+  const [path] = request.path.split("?", 1);
+  console.error(`[laravel] ${request.method} ${path}: ${reason}`);
 }
 
 /*
@@ -110,18 +122,13 @@ function accepted<T>(request: LaravelRequest, body: unknown, schema: z.ZodMiniTy
 }
 
 /**
- * Sends one request and checks the answer with `schema`. Without a schema the
- * answer's body is not read.
+ * Sends one request and hands a successful response to `read`. The request's
+ * time still runs while `read` takes the body.
  */
-export async function callLaravel(request: LaravelRequest): Promise<LaravelAnswer<undefined>>;
-export async function callLaravel<T>(
+async function sendToLaravel<T>(
   request: LaravelRequest,
-  schema: z.ZodMiniType<T>,
-): Promise<LaravelAnswer<T>>;
-export async function callLaravel<T>(
-  request: LaravelRequest,
-  schema?: z.ZodMiniType<T>,
-): Promise<LaravelAnswer<T | undefined>> {
+  read: (response: Response) => Promise<LaravelAnswer<T>>,
+): Promise<LaravelAnswer<T>> {
   try {
     const response = await fetch(`${apiOrigin()}${request.path}`, {
       method: request.method,
@@ -137,12 +144,46 @@ export async function callLaravel<T>(
       return UNAVAILABLE;
     }
     if (!response.ok) return refusal(request, response, await response.json());
-    if (!schema) return { kind: "ok", data: undefined };
-    // A 204 has no body: only a schema that takes undefined accepts it.
-    const body = response.status === 204 ? undefined : await response.json();
-    return accepted(request, body, schema);
+    return await read(response);
   } catch (error) {
     logUnavailable(request, failureReason(error));
     return UNAVAILABLE;
   }
+}
+
+/**
+ * Sends one request and checks the answer with `schema`. Without a schema the
+ * answer's body is not read.
+ */
+export async function callLaravel(request: LaravelRequest): Promise<LaravelAnswer<undefined>>;
+export async function callLaravel<T>(
+  request: LaravelRequest,
+  schema: z.ZodMiniType<T>,
+): Promise<LaravelAnswer<T>>;
+export async function callLaravel<T>(
+  request: LaravelRequest,
+  schema?: z.ZodMiniType<T>,
+): Promise<LaravelAnswer<T | undefined>> {
+  return sendToLaravel<T | undefined>(request, async (response) => {
+    if (!schema) return { kind: "ok", data: undefined };
+    // A 204 has no body: only a schema that takes undefined accepts it.
+    const body = response.status === 204 ? undefined : await response.json();
+    return accepted(request, body, schema);
+  });
+}
+
+/** Sends one request for a CSV file. The body is not read here. */
+export async function callLaravelForCsv(request: LaravelRequest): Promise<LaravelAnswer<LaravelFile>> {
+  return sendToLaravel<LaravelFile>(request, async (response) => {
+    const { body, headers } = response;
+    const contentType = headers.get("content-type") ?? "";
+    if (!body || !contentType.toLowerCase().startsWith("text/csv")) {
+      logUnavailable(request, `answered ${response.status} without a CSV file`);
+      await body?.cancel();
+      return UNAVAILABLE;
+    }
+    // fetch decodes an encoded body, so the header then gives another body's size.
+    const contentLength = headers.has("content-encoding") ? null : headers.get("content-length");
+    return { kind: "ok", data: { body, contentType, contentLength, headers } };
+  });
 }

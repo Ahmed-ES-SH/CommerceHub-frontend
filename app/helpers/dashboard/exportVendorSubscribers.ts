@@ -1,42 +1,46 @@
-import { hiddenPerson } from "@/app/helpers/dashboard/hidePeople";
-import { subscribersOfScenario } from "@/app/helpers/dashboard/subscriberSamples";
-import { mockLatency } from "@/app/helpers/global/mockLatency";
-import type { SubscriberFileRow } from "@/app/lib/dashboard/subscriberTypes";
 import type { ActionResult } from "@/app/lib/global/actionResult";
-
-export type ExportVendorSubscribersResult = ActionResult<SubscriberFileRow[], "FAILED">;
-
-/** The one signature that the sample unsubscribe page accepts (verifyUnsubscribeLink.ts). */
-const SAMPLE_SIGNATURE = "sample-signature";
-
-/** The link has no language of its own: proxy.ts opens the visitor's. */
-function unsubscribeUrl(storeSlug: string, email: string): string {
-  const query = new URLSearchParams({ store: storeSlug, email, signature: SAMPLE_SIGNATURE });
-  return `${window.location.origin}/unsubscribe?${query}`;
-}
+import { refreshSession } from "@/app/lib/global/sessionStore";
 
 /*
-  Every current subscriber for the CSV file, not only the page on screen
-  (build notes 21).
-
-  SWAP POINT: replace the body with GET /vendor/newsletter-subscribers/export.
-  The server signs each link. A masked person has no link, because the link
-  holds the email. Review state: "?mock=export-failed".
+  The CSV file of everyone who is subscribed, as Laravel wrote it (build notes
+  21). It is not read as text, which would drop the mark Excel needs, so this
+  asks /bff itself instead of going through sendToBff.
 */
-export async function exportVendorSubscribers(
-  storeSlug: string,
-  scenario: string,
-): Promise<ExportVendorSubscribersResult> {
+
+/** Longer than the route's own limit, so its answer arrives first. It covers the file too. */
+const EXPORT_TIMEOUT_MS = 35_000;
+
+type SubscribersExport = {
+  /** Byte for byte what the server sent. */
+  file: Blob;
+  /** The people in the file, or null when the answer doesn't say. */
+  count: number | null;
+};
+
+export type ExportVendorSubscribersResult = ActionResult<SubscribersExport, "FAILED">;
+
+const FAILED = { ok: false, code: "FAILED" } as const;
+
+function subscriberCount(headers: Headers): number | null {
+  const sent = headers.get("x-subscriber-count") ?? "";
+  return /^\d+$/.test(sent) ? Number(sent) : null;
+}
+
+/** GET /bff/vendor/newsletter-subscribers/export. */
+export async function exportVendorSubscribers(): Promise<ExportVendorSubscribersResult> {
   try {
-    await mockLatency();
-    if (scenario === "export-failed") return { ok: false, code: "FAILED" };
-    const rows = subscribersOfScenario(scenario).map(({ email, subscribed_at }) => ({
-      email,
-      subscribed_at,
-      unsubscribe_url: email === hiddenPerson.email ? "" : unsubscribeUrl(storeSlug, email),
-    }));
-    return { ok: true, data: rows };
+    const response = await fetch("/bff/vendor/newsletter-subscribers/export", {
+      cache: "no-store",
+      signal: AbortSignal.timeout(EXPORT_TIMEOUT_MS),
+    });
+    // The session is over: asking again lets SessionWatch send the person to sign in.
+    if (response.status === 401) refreshSession();
+    const type = response.headers.get("content-type")?.toLowerCase() ?? "";
+    if (!response.ok || !type.startsWith("text/csv")) return FAILED;
+    // Fails when the file breaks off, so half a file is never saved.
+    const file = await response.blob();
+    return { ok: true, data: { file, count: subscriberCount(response.headers) } };
   } catch {
-    return { ok: false, code: "FAILED" };
+    return FAILED;
   }
 }

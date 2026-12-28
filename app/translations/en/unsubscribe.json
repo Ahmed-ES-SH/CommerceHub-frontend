@@ -7,7 +7,8 @@
     "doneTitle": "You’re unsubscribed",
     "doneLede": "{store}’s newsletter stops here.",
     "invalidTitle": "This unsubscribe link doesn’t work",
-    "invalidLede": "Part of the link may be missing."
+    "invalidLede": "It may be incomplete or no longer valid.",
+    "uncheckedTitle": "Unsubscribe from a newsletter"
   },
   "shop": {
     "visit": "Visit store"
@@ -18,8 +19,11 @@
     "unsubscribe": "Unsubscribe",
     "unsubscribing": "Unsubscribing…",
     "keep": "Keep my subscription and visit {store}",
-    "failed": "Nothing was changed. Something went wrong on our side. Try again.",
-    "tooMany": "Wait a minute, then press Unsubscribe again."
+    "unconfirmed": "We couldn’t confirm it. Press Unsubscribe again.",
+    "tooMany": {
+      "one": "Too many tries. Wait a minute, then press Unsubscribe again.",
+      "other": "Too many tries. Wait {count} minutes, then press Unsubscribe again."
+    }
   },
   "done": {
     "emailOffList": "{email} is off the list",
@@ -29,9 +33,20 @@
     "goHome": "Go to the home page"
   },
   "invalid": {
-    "text": "Nothing was changed. Open the link again from the email, or copy the whole link into your browser.",
+    "text": "Open the link again from the email, or copy the whole link into your browser.",
     "hint": "If it still doesn’t work, use the link in a newer email from the same store.",
     "goHome": "Go to the home page"
+  },
+  "unchecked": {
+    "title": "We couldn’t check this link",
+    "body": "Try again in a minute.",
+    "tooManyTitle": "Too many tries",
+    "tooManyBody": {
+      "one": "Wait a minute, then try again.",
+      "other": "Wait {count} minutes, then try again."
+    },
+    "tryAgain": "Try again",
+    "retrying": "Trying again…"
   },
   "changes": {
     "title": "What changes, and what doesn’t",

@@ -1,14 +1,15 @@
 "use client";
 
-import { useId, useRef, useState, type FormEvent } from "react";
+import { useId } from "react";
+import { CircleAlert, CircleCheck, LoaderCircle } from "lucide-react";
 import type { SectionContext } from "@/app/components/global/storeSections/storeSectionRegistry";
 import PillButton from "@/app/components/global/PillButton";
 import StoreHeading from "@/app/components/global/StoreHeading";
-import { isEmailShaped } from "@/app/helpers/global/isEmailShaped";
+import { formatPlural } from "@/app/helpers/global/formatPlural";
 import { richMessage } from "@/app/helpers/global/richMessage";
 import { storeThemeStyle } from "@/app/helpers/global/storeThemeStyle";
+import { NEWSLETTER_EMAIL_MAX_LENGTH, useNewsletterSignUp } from "@/app/hooks/global/useNewsletterSignUp";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
-import { useToast } from "@/app/hooks/global/useToast";
 import { cn } from "@/app/lib/global/utils";
 import type { NewsletterCtaSectionProps } from "@/app/lib/global/storeSections/storeSectionSchemas";
 
@@ -18,45 +19,36 @@ type StoreNewsletterSectionProps = SectionContext & {
   narrow?: boolean;
 };
 
-// The API's limit for a newsletter email (spec 5.4).
-const EMAIL_MAX_LENGTH = 255;
-
 /*
   Newsletter signup (spec 5.4) in a panel the store owns: its tint with a
   10px band of its color. The vendor writes the heading, body and button
-  label; the email field, consent line and errors are platform text. Sign-up
-  isn't open yet: a valid form sends nothing, keeps what was typed, and a
-  toast says that the address wasn't saved.
+  label; the email field, consent line, errors and answers are platform text.
+  A preview draws it inert, so nobody signs up from a dashboard.
 */
 export default function StoreNewsletterSection({
   store,
+  locale,
   sectionId,
   data,
   narrow = false,
 }: StoreNewsletterSectionProps) {
   const t = useTranslation("storefront.newsletter");
-  const { showToast } = useToast();
   const formId = useId();
-  const emailRef = useRef<HTMLInputElement>(null);
-  const consentRef = useRef<HTMLInputElement>(null);
-  const [errors, setErrors] = useState({ email: false, consent: false });
+  const { emailRef, consentRef, sending, errors, answer, submit, fieldChanged } = useNewsletterSignUp(
+    store.slug,
+    locale,
+  );
 
   const headingId = `${sectionId}-heading`;
   const storeName = <bdi>{store.name}</bdi>;
+  const joined = answer?.kind === "joined";
 
-  function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const form = event.currentTarget;
-    const email = String(new FormData(form).get("email") ?? "").trim();
-    const next = {
-      email: !isEmailShaped(email) || email.length > EMAIL_MAX_LENGTH,
-      consent: !consentRef.current?.checked,
-    };
-    setErrors(next);
-    if (next.email) return emailRef.current?.focus();
-    if (next.consent) return consentRef.current?.focus();
-    showToast(t.notOpen, null);
+  function problemText() {
+    if (!answer || answer.kind === "joined") return null;
+    if (answer.kind === "tooMany") return formatPlural(t.tooMany, Math.ceil(answer.seconds / 60), locale);
+    return richMessage(t[answer.kind], { store: storeName });
   }
+  const problem = problemText();
 
   return (
     <section
@@ -96,19 +88,31 @@ export default function StoreNewsletterSection({
                 type="email"
                 inputMode="email"
                 autoComplete="email"
-                maxLength={EMAIL_MAX_LENGTH}
+                maxLength={NEWSLETTER_EMAIL_MAX_LENGTH}
                 dir="ltr"
                 placeholder={t.emailPlaceholder}
+                // What is on screen stays what was sent.
+                readOnly={sending}
                 aria-invalid={errors.email}
                 aria-describedby={errors.email ? `${formId}-email-error` : undefined}
-                onChange={() => errors.email && setErrors((current) => ({ ...current, email: false }))}
+                onChange={() => fieldChanged("email")}
                 className={cn(
                   "h-[46px] min-w-0 flex-1 rounded-full border-2 border-night-ink bg-canvas-white px-[18px] text-[1rem] text-night-ink placeholder:text-dusk-ink max-sm:flex-none",
                   narrow && "flex-none",
                   errors.email && "border-error-brick",
                 )}
               />
-              <PillButton type="submit" variant="line" className="h-[46px] px-[22px] text-[0.98rem]">
+              {/* aria-disabled, not disabled: the pressed button keeps the focus while it sends. */}
+              <PillButton
+                type="submit"
+                variant="line"
+                aria-disabled={sending}
+                aria-busy={sending}
+                className="h-[46px] px-[22px] text-[0.98rem]"
+              >
+                {sending && (
+                  <LoaderCircle className="size-4 motion-safe:animate-spin" aria-hidden="true" focusable="false" />
+                )}
                 <bdi>{data.button_label}</bdi>
               </PillButton>
             </div>
@@ -124,7 +128,7 @@ export default function StoreNewsletterSection({
                 type="checkbox"
                 aria-invalid={errors.consent}
                 aria-describedby={errors.consent ? `${formId}-consent-error` : undefined}
-                onChange={() => errors.consent && setErrors((current) => ({ ...current, consent: false }))}
+                onChange={() => fieldChanged("consent")}
                 className="mt-[3px] size-[18px] shrink-0 cursor-pointer"
               />
               <span>{richMessage(t.consent, { store: storeName })}</span>
@@ -134,6 +138,51 @@ export default function StoreNewsletterSection({
                 {richMessage(t.errorConsent, { store: storeName })}
               </p>
             )}
+            {/* Both lines are always here, so that a message arriving later is read out. */}
+            <p
+              role="status"
+              className={cn("flex items-start gap-2 text-[0.92rem] font-semibold", !joined && "sr-only")}
+            >
+              {sending && t.sending}
+              {joined && (
+                <>
+                  <CircleCheck className="mt-0.5 size-[18px] shrink-0" aria-hidden="true" focusable="false" />
+                  <span>{richMessage(t.joined, { store: storeName })}</span>
+                </>
+              )}
+            </p>
+            <p
+              role="alert"
+              className={cn(
+                "flex items-start gap-2 text-[0.92rem] font-semibold text-error-brick",
+                !problem && "sr-only",
+              )}
+            >
+              {problem && (
+                <>
+                  <CircleAlert className="mt-0.5 size-[18px] shrink-0" aria-hidden="true" focusable="false" />
+                  <span>{problem}</span>
+                </>
+              )}
+            </p>
+            {/*
+              A trap for bots, which fill in every field: a sign-up that holds it
+              saves nothing. No person, browser or password manager may fill it in.
+              "off" doesn't stop them all, so each manager also gets its own
+              attribute (1Password, LastPass, Bitwarden, Dashlane).
+            */}
+            <div aria-hidden="true" className="sr-only">
+              <input
+                type="text"
+                name="website"
+                tabIndex={-1}
+                autoComplete="off"
+                data-1p-ignore
+                data-lpignore="true"
+                data-bwignore
+                data-form-type="other"
+              />
+            </div>
           </form>
         </div>
       </div>

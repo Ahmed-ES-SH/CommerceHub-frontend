@@ -35,11 +35,9 @@ export default function VendorSubscribersTable({
         {items.map(({ id, email, subscribed_at }) => (
           <tr key={id}>
             <th scope="row" className="py-3 pe-4 text-start font-normal">
-              <span
-                dir="ltr"
-                className="block text-[0.98rem] font-semibold [overflow-wrap:anywhere] text-night-ink"
-              >
-                {email}
+              <span className="block text-[0.98rem] font-semibold wrap-anywhere text-night-ink">
+                {/* Isolated, so the address reads left to right and still starts where its column does. */}
+                <bdi dir="ltr">{email}</bdi>
               </span>
               <span className="text-sm text-dusk-ink sm:hidden">
                 <VendorSubscriberDate iso={subscribed_at} locale={locale} />

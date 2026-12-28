@@ -6,7 +6,8 @@ import StoreNewsletterSection from "@/app/components/global/storeSections/StoreN
 import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { isolate } from "@/app/helpers/global/isolate";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
-import type { VendorSubscriberList } from "@/app/lib/dashboard/subscriberTypes";
+import type { PublishedNewsletter } from "@/app/lib/dashboard/subscriberTypes";
+import type { StoreCard } from "@/app/lib/global/catalogTypes";
 import type { Locale } from "@/app/lib/global/locales";
 import { routes } from "@/app/lib/global/routes";
 
@@ -23,8 +24,8 @@ export default function VendorSubscribersSignUp({
   suspended,
 }: {
   locale: Locale;
-  store: VendorSubscriberList["store"];
-  newsletter: VendorSubscriberList["newsletter"];
+  store: StoreCard;
+  newsletter: PublishedNewsletter | null;
   suspended: boolean;
 }) {
   const t = useTranslation("subscribers.signUp");

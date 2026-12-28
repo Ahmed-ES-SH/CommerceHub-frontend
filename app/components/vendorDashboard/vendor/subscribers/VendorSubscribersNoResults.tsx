@@ -20,7 +20,7 @@ export default function VendorSubscribersNoResults({
 
   return (
     <div className="mt-4 flex flex-col items-start gap-4 rounded-xl border-2 border-dashed border-kerb-line p-9 max-sm:p-6">
-      <h2 className="text-[1.25rem] font-bold text-night-ink">
+      <h2 className="text-[1.25rem] font-bold wrap-anywhere text-night-ink">
         {term ? richMessage(t.withTerm, { term: <bdi>{term}</bdi> }) : t.title}
       </h2>
       <PillLink href={clearHref} scroll={false} variant="line" className="min-h-11">

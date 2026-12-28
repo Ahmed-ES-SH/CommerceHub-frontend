@@ -16,16 +16,7 @@ export function subscribersAddress(
   return { q: firstValue(params.q).trim(), page: pageOfAddress(firstValue(params.page)) };
 }
 
-/** The address of a search or page. The development state switch survives the click. */
-export function subscribersHref(
-  locale: Locale,
-  options: { q?: string; page?: number },
-  scenario: string,
-): string {
-  const path = routes.vendor.subscribers(locale, {
-    q: options.q?.trim() || undefined,
-    page: options.page,
-  });
-  if (scenario === "normal") return path;
-  return `${path}${path.includes("?") ? "&" : "?"}mock=${encodeURIComponent(scenario)}`;
+/** The address of a search or page. */
+export function subscribersHref(locale: Locale, options: { q?: string; page?: number }): string {
+  return routes.vendor.subscribers(locale, { q: options.q?.trim() || undefined, page: options.page });
 }

@@ -23,12 +23,10 @@ export default function VendorSubscribersPanel({
   locale,
   list,
   q,
-  scenario,
 }: {
   locale: Locale;
   list: VendorSubscriberList;
   q: string;
-  scenario: string;
 }) {
   const t = useTranslation("subscribers");
   const { data, meta } = list;
@@ -58,7 +56,7 @@ export default function VendorSubscribersPanel({
             <ListPagination
               current={meta.current_page}
               last={meta.last_page}
-              hrefFor={(page) => subscribersHref(locale, { q, page }, scenario)}
+              hrefFor={(page) => subscribersHref(locale, { q, page })}
               labels={{
                 variant: "numbered",
                 label: t.pagination.label,
@@ -80,7 +78,7 @@ export default function VendorSubscribersPanel({
           <VendorSubscribersNoResults
             locale={locale}
             term={q}
-            clearHref={subscribersHref(locale, { q: "" }, scenario)}
+            clearHref={subscribersHref(locale, { q: "" })}
           />
         ) : (
           <>

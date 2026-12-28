@@ -2,6 +2,7 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 import PillLink from "@/app/components/global/PillLink";
 import StoreName from "@/app/components/global/StoreName";
+import { ownHeroPhoto } from "@/app/helpers/global/ownHeroPhoto";
 import { storeNameSizes } from "@/app/helpers/global/storeNameSizes";
 import { storeThemeStyle } from "@/app/helpers/global/storeThemeStyle";
 import type { StoreCard } from "@/app/lib/global/catalogTypes";
@@ -20,10 +21,13 @@ type UnsubscribeShopWindowProps = {
   The open shop the unsubscribe link belongs to (build notes 21): its fascia
   with its name and description, its photo in the window's tint, and the
   white panel beside it. On a phone the panel comes before the photo, so the
-  buttons are seen without scrolling. Store colour stays on the shop only.
+  buttons are seen without scrolling. A store without a photo of its own shows
+  none, and the panel stands in the middle of the window. Store colour stays on
+  the shop only.
 */
 export default function UnsubscribeShopWindow({ store, locale, children }: UnsubscribeShopWindowProps) {
   const t = useTranslation("unsubscribe.shop");
+  const photo = ownHeroPhoto(store);
 
   return (
     <section aria-labelledby="unsubscribe-store" style={storeThemeStyle(store.theme)}>
@@ -53,18 +57,22 @@ export default function UnsubscribeShopWindow({ store, locale, children }: Unsub
       </div>
 
       <div className="border-x-[12px] border-store bg-store-tint p-6 max-sm:border-x-8 max-sm:p-3">
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:items-start">
-          <div className="relative order-2 aspect-[4/3] max-h-72 w-full overflow-hidden rounded-xl lg:order-1">
-            <Image
-              src={store.hero_image.url}
-              alt={store.hero_image.alt_text}
-              fill
-              sizes="(min-width: 1024px) 440px, 100vw"
-              className="object-cover"
-            />
+        {photo ? (
+          <div className="grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:items-start">
+            <div className="relative order-2 aspect-[4/3] max-h-72 w-full overflow-hidden rounded-xl lg:order-1">
+              <Image
+                src={photo.url}
+                alt={photo.alt_text}
+                fill
+                sizes="(min-width: 1024px) 440px, 100vw"
+                className="object-cover"
+              />
+            </div>
+            <div className="order-1 lg:order-2">{children}</div>
           </div>
-          <div className="order-1 lg:order-2">{children}</div>
-        </div>
+        ) : (
+          <div className="mx-auto w-full max-w-3xl">{children}</div>
+        )}
       </div>
       <div aria-hidden="true" className="kerb" />
     </section>

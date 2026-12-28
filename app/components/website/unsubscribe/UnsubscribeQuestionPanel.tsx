@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { CircleAlert, Clock, LoaderCircle, Mail } from "lucide-react";
 import PillButton from "@/app/components/global/PillButton";
+import { formatPlural } from "@/app/helpers/global/formatPlural";
 import { richMessage } from "@/app/helpers/global/richMessage";
+import { useLocale } from "@/app/hooks/global/useLocale";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import type { UnsubscribeProblem } from "@/app/hooks/website/useUnsubscribePage";
 import { cn } from "@/app/lib/global/utils";
@@ -9,7 +11,7 @@ import { cn } from "@/app/lib/global/utils";
 type UnsubscribeQuestionPanelProps = {
   email: string;
   storeName: string;
-  problem: UnsubscribeProblem;
+  problem: UnsubscribeProblem | null;
   /** A request is on its way: both buttons wait. */
   locked: boolean;
   /** The store's page while it is open; null when the store is closed or gone. */
@@ -31,7 +33,11 @@ export default function UnsubscribeQuestionPanel({
   onUnsubscribe,
 }: UnsubscribeQuestionPanelProps) {
   const t = useTranslation("unsubscribe");
-  const keepSentence = richMessage(t.question.keep, { store: <bdi>{storeName}</bdi> });
+  const locale = useLocale();
+  // After a try that didn't succeed, the link can't promise that the subscription is still there.
+  const keepSentence = richMessage(problem ? t.done.visit : t.question.keep, {
+    store: <bdi>{storeName}</bdi>,
+  });
 
   return (
     <div className="flex flex-col gap-6 rounded-2xl bg-canvas-white p-6 max-sm:p-4">
@@ -56,22 +62,28 @@ export default function UnsubscribeQuestionPanel({
             role="alert"
             className={cn(
               "flex items-start gap-2",
-              problem === "failed" ? "text-error-brick" : "text-dusk-ink",
+              problem.kind === "unconfirmed" ? "text-error-brick" : "text-dusk-ink",
             )}
           >
-            {problem === "failed" ? (
+            {problem.kind === "unconfirmed" ? (
               <CircleAlert aria-hidden="true" className="mt-1 size-4 shrink-0" />
             ) : (
               <Clock aria-hidden="true" className="mt-1 size-4 shrink-0" />
             )}
-            <span>{problem === "failed" ? t.question.failed : t.question.tooMany}</span>
+            <span>
+              {problem.kind === "unconfirmed"
+                ? t.question.unconfirmed
+                : formatPlural(t.question.tooMany, Math.ceil(problem.seconds / 60), locale)}
+            </span>
           </p>
         )}
 
+        {/* aria-disabled, not disabled: the pressed button keeps the focus while it sends. */}
         <PillButton
           variant="accent"
           className="min-h-12 w-full"
-          disabled={locked}
+          aria-disabled={locked}
+          aria-busy={locked}
           onClick={onUnsubscribe}
         >
           {locked ? (

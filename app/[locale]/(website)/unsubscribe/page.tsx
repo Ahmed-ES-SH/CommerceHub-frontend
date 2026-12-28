@@ -4,11 +4,10 @@ import StoreUnavailableShop from "@/app/components/website/shared/StoreUnavailab
 import UnsubscribeMoreStores from "@/app/components/website/unsubscribe/UnsubscribeMoreStores";
 import UnsubscribePage from "@/app/components/website/unsubscribe/UnsubscribePage";
 import { firstValue } from "@/app/helpers/global/firstValue";
-import { getMockScenario } from "@/app/helpers/global/getMockScenario";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
 import { shelfProducts } from "@/app/helpers/website/getStoreProducts";
 import { getStores } from "@/app/helpers/website/getStores";
-import { verifyUnsubscribeLink, type UnsubscribeLink } from "@/app/helpers/website/verifyUnsubscribeLink";
+import { verifyUnsubscribeLink } from "@/app/helpers/website/verifyUnsubscribeLink";
 import { defaultLocale, hasLocale } from "@/app/lib/global/locales";
 
 /** The link's values travel in the address, so a navigation may wait for the request. */
@@ -20,14 +19,6 @@ type UnsubscribeRouteProps = {
   params: Promise<{ locale: string }>;
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 };
-
-/** The name of a store that still has a shopfront to show: a deleted store has none. */
-function storeNameOf(link: UnsubscribeLink): string | null {
-  if (!link.valid) return null;
-  if (link.store.state === "active") return link.store.store.name;
-  if (link.store.state === "suspended") return link.store.name;
-  return null;
-}
 
 export async function generateMetadata({ params }: UnsubscribeRouteProps): Promise<Metadata> {
   const { locale } = await params;
@@ -44,37 +35,32 @@ export async function generateMetadata({ params }: UnsubscribeRouteProps): Promi
 
 // Unsubscribe (build notes 21, W6). The link is read here and its address is
 // handed to the page for display only: nothing logs it and nothing stores it.
-// UI only: a sample helper stands in for POST /api/newsletter/unsubscribe.
 export default async function UnsubscribeRoute({ params, searchParams }: UnsubscribeRouteProps) {
   const { locale } = await params;
   if (!hasLocale(locale)) notFound();
   const query = await searchParams;
-  const link = verifyUnsubscribeLink({
-    store: firstValue(query.store),
-    email: firstValue(query.email),
-    signature: firstValue(query.signature),
-  });
 
-  const openStore = link.valid && link.store.state === "active" ? link.store.store : null;
-  const [products, stores] = await Promise.all([
-    openStore ? shelfProducts(openStore.slug) : Promise.resolve([]),
+  // The stores are read for every link, because the button can still lead to
+  // the wrong-link page. A failed read of them, or of the products, gives none.
+  const [link, stores] = await Promise.all([
+    verifyUnsubscribeLink({
+      store: firstValue(query.store),
+      email: firstValue(query.email),
+      signature: firstValue(query.signature),
+    }),
     getStores(),
   ]);
-  const closedName = storeNameOf(link);
-  const showMoreStores = !link.valid || getMockScenario(query) === "invalid";
+  const store = link.kind === "valid" ? link.store : null;
+  const products = store?.state === "open" ? await shelfProducts(store.store.slug) : [];
 
   return (
     <UnsubscribePage
       locale={locale}
       link={link}
       products={products}
-      moreStores={
-        showMoreStores ? (
-          <UnsubscribeMoreStores locale={locale} stores={stores.data.slice(0, OTHER_STORES)} />
-        ) : null
-      }
+      moreStores={<UnsubscribeMoreStores locale={locale} stores={stores.data.slice(0, OTHER_STORES)} />}
       closedShop={
-        closedName ? <StoreUnavailableShop locale={locale} name={closedName} /> : null
+        store?.state === "closed" ? <StoreUnavailableShop locale={locale} name={store.name} /> : null
       }
     />
   );

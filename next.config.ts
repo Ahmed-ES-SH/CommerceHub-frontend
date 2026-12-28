@@ -11,14 +11,16 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "images.unsplash.com", pathname: "/**" },
     ],
   },
-  // The address of the reset page holds a one-time token. The page's own referrer
-  // tag can arrive late, because metadata is streamed, so the header says it first.
-  headers: () => [
-    {
-      source: "/:locale/reset-password",
-      headers: [{ key: "Referrer-Policy", value: "no-referrer" }],
-    },
-  ],
+  // The address of the reset page holds a one-time token, and that of the
+  // unsubscribe page an email. A page's own referrer tag can arrive late, because
+  // metadata is streamed, so the header says it first.
+  headers: () =>
+    [
+      "/:locale/reset-password",
+      "/:locale/unsubscribe",
+      // An email's link names no language: it lands here before proxy.ts redirects it.
+      "/unsubscribe",
+    ].map((source) => ({ source, headers: [{ key: "Referrer-Policy", value: "no-referrer" }] })),
   turbopack: {
     rules: {
       "*.css": {
