@@ -2,15 +2,16 @@ import StoreProductGrid from "@/app/components/global/storeSections/StoreProduct
 import StoreSectionHead from "@/app/components/global/storeSections/StoreSectionHead";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
 import { storeThemeStyle } from "@/app/helpers/global/storeThemeStyle";
-import { categoryFromQuery, getStoreCategories } from "@/app/helpers/website/getStoreCategories";
-import { getStoreProducts } from "@/app/helpers/website/getStoreProducts";
+import { categoryFromQuery } from "@/app/helpers/website/categoryFromQuery";
 import type { StoreCard } from "@/app/lib/global/catalogTypes";
 import type { Locale } from "@/app/lib/global/locales";
+import type { StorePageData } from "@/app/lib/global/storeSections/storePageData";
 import type { StorefrontSearchParams } from "@/app/lib/global/storeSections/storefrontSearchParams";
 
 type StoreFallbackProductGridProps = {
   store: StoreCard;
   locale: Locale;
+  pageData: StorePageData;
   searchParams: StorefrontSearchParams;
 };
 
@@ -24,15 +25,14 @@ type StoreFallbackProductGridProps = {
 export default async function StoreFallbackProductGrid({
   store,
   locale,
+  pageData: { products, categories },
   searchParams,
 }: StoreFallbackProductGridProps) {
   const query = await searchParams;
   if (typeof query.category !== "string") return null;
 
-  const [all, categories] = await Promise.all([getStoreProducts(store.slug), getStoreCategories(store.slug)]);
-  const category = categoryFromQuery(categories, query.category);
-  const products = all?.data ?? [];
   if (!products.length) return null;
+  const category = categoryFromQuery(categories, query.category);
 
   const headingId = "store-products-fallback-heading";
   return (

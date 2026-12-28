@@ -1,55 +1,47 @@
+import { redirect } from "next/navigation";
 import FreshVisit from "@/app/components/global/FreshVisit";
 import LandingPageBuilder from "@/app/components/vendorDashboard/vendor/landing-page/LandingPageBuilder";
 import LandingPageFailure from "@/app/components/vendorDashboard/vendor/landing-page/LandingPageFailure";
 import LandingPageHeading from "@/app/components/vendorDashboard/vendor/landing-page/LandingPageHeading";
 import { getLandingPage } from "@/app/helpers/dashboard/getLandingPage";
-import { getSampleStore } from "@/app/helpers/dashboard/getSampleStore";
-import { requireStoreOwner } from "@/app/helpers/global/currentUser";
-import { getMockScenario } from "@/app/helpers/global/getMockScenario";
+import { redirectToSignIn, requireStoreOwner } from "@/app/helpers/global/currentUser";
 import type { Locale } from "@/app/lib/global/locales";
+import { routes } from "@/app/lib/global/routes";
 
-export type LandingPageSearchParams = Promise<Record<string, string | string[] | undefined>>;
+/* The seller's landing page (build notes 19). */
+export default async function LandingPageScreen({ locale }: { locale: Locale }) {
+  const me = await requireStoreOwner(locale);
+  const result = await getLandingPage(locale);
+  if (result.kind === "signedOut") return redirectToSignIn(locale);
+  // Deleted since the sign-in data above was read.
+  if (result.kind === "noStore") redirect(routes.vendor.createStore(locale));
 
-/*
-  The seller's landing page (build notes 19). The state switch (?mock=) picks
-  the sample state. The store is the sample store, like the page's content.
-*/
-export default async function LandingPageScreen({
-  locale,
-  searchParams,
-}: {
-  locale: Locale;
-  searchParams: LandingPageSearchParams;
-}) {
-  await requireStoreOwner(locale);
-  const params = await searchParams;
-  const scenario = getMockScenario(params);
-  const store = getSampleStore(params);
-  const outcome = await getLandingPage(scenario);
-
-  if (!outcome.ok) {
+  if (result.kind === "unavailable") {
     return (
       <>
-        <LandingPageHeading locale={locale} slug={store.slug} published={false} storeOpen={false} />
+        <LandingPageHeading locale={locale} slug={me.store.slug} published={false} storeOpen={false} />
         <LandingPageFailure />
       </>
     );
   }
 
+  const { page, pageData } = result;
   return (
     <>
       <LandingPageHeading
         locale={locale}
-        slug={outcome.page.store.slug}
-        published={outcome.page.published !== null}
-        storeOpen={outcome.page.store.status === "active"}
+        slug={page.store.slug}
+        published={page.published !== null}
+        storeOpen={page.store.status === "active"}
       />
       <FreshVisit>
         <LandingPageBuilder
+          // Another store, opened from another tab, starts with a builder of its own.
+          key={page.storeId}
           locale={locale}
-          page={outcome.page}
-          pageData={outcome.pageData}
-          status={store.status}
+          page={page}
+          pageData={pageData}
+          status={page.store.status}
         />
       </FreshVisit>
     </>

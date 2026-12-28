@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import ConfirmDialog from "@/app/components/global/ConfirmDialog";
+import { isLeavingOnPurpose } from "@/app/helpers/global/skipLeaveWarning";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 
 type UnsavedChangesCopy = {
@@ -19,6 +20,7 @@ export default function useUnsavedChanges(dirty: boolean, copyOverrides?: Unsave
     if (!dirty) return;
 
     const warnBeforeUnload = (event: BeforeUnloadEvent) => {
+      if (isLeavingOnPurpose()) return;
       event.preventDefault();
       event.returnValue = "";
     };

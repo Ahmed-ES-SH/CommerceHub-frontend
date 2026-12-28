@@ -46,11 +46,11 @@ export default function LandingPageSectionList({
   selectedId: string | null;
   /** Whether a section shows a problem now. */
   isWrong: (section: DraftSection) => boolean;
-  /** A suspended store is read-only. */
+  /** The page is read-only. */
   disabled: boolean;
-  /** The store's product photos and its own photo, for the row thumbnails. */
+  /** The store's product photos and its own photo, if it has one, for the row thumbnails. */
   photos: ImageResource[];
-  heroPhoto: ImageResource;
+  heroPhoto: ImageResource | null;
   /** The name of the section that was just removed, while Undo is possible. */
   removedName: string | null;
   announcement: Announcement | null;

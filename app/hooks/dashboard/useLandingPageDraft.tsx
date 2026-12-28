@@ -22,136 +22,115 @@ import type { ItemPlaces } from "@/app/lib/dashboard/landingPageForm";
 import type { StoreSectionType } from "@/app/lib/global/storeSections/storeSectionSchemas";
 
 /*
-  The draft of the landing page builder: the sections, the one being
-  edited, and the changes a seller makes to them. The list changes live in
-  app/helpers/dashboard/landingPageSections.ts, so the rules of adding,
-  removing and moving are readable on their own. It also remembers which
-  fields the seller has left (landingPageTouched.ts), because selecting or
-  adding a section is what leaves the one before it.
+  The builder's work on the draft: the section being edited, and the changes a
+  seller makes to the list. The sections themselves live outside React, where
+  they are saved (useLandingPageSync), and each change is handed there. The
+  list changes live in app/helpers/dashboard/landingPageSections.ts, so the
+  rules of adding, removing and moving are readable on their own. It also
+  remembers which fields the seller has left (landingPageTouched.ts), because
+  selecting or adding a section is what leaves the one before it.
 */
 
 type DraftState = {
-  sections: DraftSection[];
   selectedId: string | null;
   touched: TouchedFields;
 };
 
 type DraftAction =
   | { type: "select"; id: string }
-  | { type: "selectFirst" }
-  | { type: "add"; section: DraftSection }
-  | { type: "insert"; section: DraftSection; place: number }
-  | { type: "remove"; id: string }
-  | { type: "reset"; sections: DraftSection[] }
-  | { type: "move"; id: string; place: number }
+  | { type: "selectFirst"; id: string | undefined }
+  | { type: "add"; id: string }
+  | { type: "show"; selectedId: string | null }
+  | { type: "reset"; selectedId: string | null }
   | { type: "leaveField"; id: string; field: string }
   | { type: "leaveSection"; id: string }
-  | { type: "updateProps"; id: string; props: DraftSection["props"] }
   | { type: "arrangeQuestions"; id: string; places: ItemPlaces };
 
 function reducer(state: DraftState, action: DraftAction): DraftState {
   switch (action.type) {
     case "select":
       if (state.selectedId === action.id) return state;
-      return {
-        ...state,
-        selectedId: action.id,
-        touched: touchSection(state.touched, state.selectedId),
-      };
+      return { selectedId: action.id, touched: touchSection(state.touched, state.selectedId) };
     case "selectFirst":
-      if (state.selectedId !== null || state.sections.length === 0) return state;
-      return { ...state, selectedId: state.sections[0].id };
+      if (state.selectedId !== null || action.id === undefined) return state;
+      return { ...state, selectedId: action.id };
     case "add":
-      return {
-        ...addSection(state.sections, action.section, state.selectedId),
-        touched: touchSection(state.touched, state.selectedId),
-      };
-    case "insert":
-      return { ...state, ...insertSection(state.sections, action.section, action.place) };
-    case "remove":
-      return { ...state, ...removeSection(state.sections, action.id) };
+      return { selectedId: action.id, touched: touchSection(state.touched, state.selectedId) };
+    case "show":
+      return { ...state, selectedId: action.selectedId };
     case "reset":
       // A discarded draft is the published page: nothing is left or wrong.
-      return {
-        sections: action.sections,
-        selectedId: action.sections[0]?.id ?? null,
-        touched: {},
-      };
-    case "move":
-      return { ...state, sections: moveSection(state.sections, action.id, action.place) };
+      return { selectedId: action.selectedId, touched: {} };
     case "leaveField":
       return { ...state, touched: touchField(state.touched, action.id, action.field) };
     case "leaveSection":
       return { ...state, touched: touchSection(state.touched, action.id) };
-    case "updateProps":
-      return {
-        ...state,
-        sections: state.sections.map((section) =>
-          section.id === action.id ? ({ ...section, props: action.props } as DraftSection) : section,
-        ),
-      };
     case "arrangeQuestions":
-      return {
-        ...state,
-        sections: state.sections.map((section) =>
-          section.id === action.id ? arrangeQuestions(section, action.places) : section,
-        ),
-        touched: arrangeTouchedQuestions(state.touched, action.id, action.places),
-      };
+      return { ...state, touched: arrangeTouchedQuestions(state.touched, action.id, action.places) };
   }
 }
 
-export function useLandingPageDraft(initialSections: DraftSection[]) {
-  const [state, dispatch] = useReducer(reducer, initialSections, (sections) => ({
-    sections,
+export function useLandingPageDraft(
+  sections: DraftSection[],
+  change: (update: (current: DraftSection[]) => DraftSection[]) => void,
+) {
+  const [state, dispatch] = useReducer(reducer, sections, (atStart) => ({
     selectedId: null,
-    touched: touchedAtStart(sections),
+    touched: touchedAtStart(atStart),
   }));
+
+  const changeOne = (id: string, update: (section: DraftSection) => DraftSection) =>
+    change((current) => current.map((section) => (section.id === id ? update(section) : section)));
 
   /** A new section below the selected one, or null when the page is full. */
   function add(type: StoreSectionType): string | null {
-    if (state.sections.length >= MAX_LANDING_SECTIONS) return null;
+    if (sections.length >= MAX_LANDING_SECTIONS) return null;
     const section = newSection(type);
-    dispatch({ type: "add", section });
+    change((current) => addSection(current, section, state.selectedId).sections);
+    dispatch({ type: "add", id: section.id });
     return section.id;
   }
 
   /** Removes a section and gives the id of the one selected after it, if any. */
   function remove(id: string): string | null {
-    const change = removeSection(state.sections, id);
-    dispatch({ type: "remove", id });
-    return change.selectedId;
+    const { selectedId } = removeSection(sections, id);
+    change((current) => removeSection(current, id).sections);
+    dispatch({ type: "show", selectedId });
+    return selectedId;
   }
 
   /** Puts a removed section back where it stood; answers its id. */
   function insert(section: DraftSection, place: number): string {
-    dispatch({ type: "insert", section, place });
+    change((current) => insertSection(current, section, place).sections);
+    dispatch({ type: "show", selectedId: section.id });
     return section.id;
   }
 
   /** Makes the published sections the draft again, selecting the first. */
-  function reset(sections: DraftSection[]): void {
-    dispatch({ type: "reset", sections });
+  function reset(published: DraftSection[]): void {
+    change(() => published);
+    dispatch({ type: "reset", selectedId: published[0]?.id ?? null });
   }
 
   return {
-    sections: state.sections,
     selectedId: state.selectedId,
     add,
     remove,
     insert,
     reset,
-    move: (id: string, place: number) => dispatch({ type: "move", id, place }),
-    selectFirst: () => dispatch({ type: "selectFirst" }),
+    move: (id: string, place: number) => change((current) => moveSection(current, id, place)),
+    selectFirst: () => dispatch({ type: "selectFirst", id: sections[0]?.id }),
     select: (id: string) => dispatch({ type: "select", id }),
     /** The problems a section shows now: those in the places the seller has left. */
     problemsShown: (section: DraftSection) => shownProblems(section, state.touched),
     leaveField: (id: string, field: string) => dispatch({ type: "leaveField", id, field }),
     leaveSection: (id: string) => dispatch({ type: "leaveSection", id }),
     updateProps: (id: string, props: DraftSection["props"]) =>
-      dispatch({ type: "updateProps", id, props }),
+      changeOne(id, (section) => ({ ...section, props }) as DraftSection),
     /** Adds, moves or removes questions of an FAQ, and their "left" marks with them. */
-    arrangeQuestions: (id: string, places: ItemPlaces) =>
-      dispatch({ type: "arrangeQuestions", id, places }),
+    arrangeQuestions: (id: string, places: ItemPlaces) => {
+      changeOne(id, (section) => arrangeQuestions(section, places));
+      dispatch({ type: "arrangeQuestions", id, places });
+    },
   };
 }

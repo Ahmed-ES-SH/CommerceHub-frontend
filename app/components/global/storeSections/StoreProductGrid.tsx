@@ -5,6 +5,7 @@ import PillButton from "@/app/components/global/PillButton";
 import ProductCard from "@/app/components/global/ProductCard";
 import { formatNumber } from "@/app/helpers/global/formatNumber";
 import { formatPlural } from "@/app/helpers/global/formatPlural";
+import { localizedCategoryName } from "@/app/helpers/global/localizedCategoryName";
 import {
   clearStoreCategoryReveal,
   revealStoreProductGrid,
@@ -53,12 +54,11 @@ export default function StoreProductGrid({
   const visibleProducts = selectedCategory
     ? products.filter((product) => selectedCategory.productIds.includes(product.id))
     : products;
-  const categoryNames: Record<string, string> = t.categories;
   const categoryFilters = [
     { slug: null, label: t.grid.all, count: products.length },
     ...categories.map((category) => ({
       slug: category.slug,
-      label: categoryNames[category.slug] ?? category.name,
+      label: localizedCategoryName(locale, category),
       count: category.count,
     })),
   ];

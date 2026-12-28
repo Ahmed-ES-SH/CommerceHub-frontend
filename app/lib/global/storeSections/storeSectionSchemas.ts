@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { countCharacters } from "@/app/helpers/global/countCharacters";
 import { storeSectionLimits as limits } from "@/app/lib/global/storeSections/storeSectionLimits";
 
 /*
@@ -14,15 +15,19 @@ import { storeSectionLimits as limits } from "@/app/lib/global/storeSections/sto
   them (T058).
 */
 
-/** Trimmed text of 1 to `max` characters. */
-const requiredText = (max: number) => z.string().trim().min(1).max(max);
-
-/** Text up to `max` characters; absent, null, empty or blank becomes null. */
-const optionalText = (max: number) =>
+/** A trimmed text of at most `max` characters. Zod's own `max` counts an emoji as two. */
+const textUpTo = (max: number) =>
   z
     .string()
     .trim()
-    .max(max)
+    .refine((text) => countCharacters(text) <= max, `At most ${max} characters.`);
+
+/** Trimmed text of 1 to `max` characters. */
+const requiredText = (max: number) => textUpTo(max).refine((text) => text !== "", "Required.");
+
+/** Text up to `max` characters; absent, null, empty or blank becomes null. */
+const optionalText = (max: number) =>
+  textUpTo(max)
     .nullish()
     .transform((text) => text || null);
 
@@ -41,13 +46,9 @@ export function isInternalLink(link: string): boolean {
   return /^\/(?!\/)/.test(link) && !unsafeLinkCharacters.test(link);
 }
 
-/** An internal link, or null when it is absent or blank. */
-const internalLink = z
-  .string()
-  .trim()
-  .nullish()
-  .transform((link) => link || null)
-  .refine(
+/** An internal link of at most `max` characters, or null when it is absent or blank. */
+const internalLink = (max: number) =>
+  optionalText(max).refine(
     (link) => link === null || isInternalLink(link),
     "The link starts with one slash and carries no backslashes or control characters.",
   );
@@ -75,7 +76,7 @@ export const heroSectionSchema = z
     heading: requiredText(limits.hero.heading),
     subheading: requiredText(limits.hero.subheading),
     cta_label: optionalText(limits.hero.cta_label),
-    cta_href: internalLink,
+    cta_href: internalLink(limits.hero.cta_href),
     image_key: optionalPhotoKey,
   })
   .superRefine((props, ctx) => {
@@ -94,7 +95,6 @@ export const heroSectionSchema = z
 */
 export const featuredSectionSchema = z.object({
   heading: requiredText(limits.featured_products.heading),
-  lede: optionalText(limits.featured_products.lede),
   product_ids: z
     .array(z.string().trim().min(1).max(64))
     .min(1)
@@ -124,7 +124,7 @@ export const categoriesGridSectionSchema = z.object({
 export const bannerSectionSchema = z.object({
   text: requiredText(limits.banner.text),
   cta_label: optionalText(limits.banner.cta_label),
-  cta_href: internalLink,
+  cta_href: internalLink(limits.banner.cta_href),
 });
 
 export const textImageSectionSchema = z.object({
@@ -182,7 +182,6 @@ export function isSectionType(type: string): type is StoreSectionType {
 export type StoreSectionPropsByType = {
   [K in StoreSectionType]: z.infer<(typeof storeSectionPropsSchemas)[K]>;
 };
-export type StoreSectionInput = z.infer<typeof storeSectionInputSchema>;
 export type HeroSectionProps = z.infer<typeof heroSectionSchema>;
 export type FeaturedSectionProps = z.infer<typeof featuredSectionSchema>;
 export type ProductGridSectionProps = z.infer<typeof productGridSectionSchema>;

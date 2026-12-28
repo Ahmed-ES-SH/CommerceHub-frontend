@@ -1,5 +1,5 @@
 import StoreProductGrid from "@/app/components/global/storeSections/StoreProductGrid";
-import { categoryFromQuery } from "@/app/helpers/website/getStoreCategories";
+import { categoryFromQuery } from "@/app/helpers/website/categoryFromQuery";
 import type { StoreGridProps } from "@/app/lib/global/storeSections/storePageData";
 import type { StorefrontSearchParams } from "@/app/lib/global/storeSections/storefrontSearchParams";
 

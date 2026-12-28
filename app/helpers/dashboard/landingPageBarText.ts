@@ -83,6 +83,13 @@ export function landingPageBarText(
           problem: landingPageProblemText(messages.problems, state.problem, clock.locale),
         }),
       );
+    case "refused":
+      return same(
+        t.notSaved,
+        state.section
+          ? formatMessage(t.refusedSection, { section: messages.types[state.section.type].name })
+          : t.refusedPage,
+      );
     case "draftNotSaved":
       return same(t.notSaved, t.notSavedBody);
     case "empty":

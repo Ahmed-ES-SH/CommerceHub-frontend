@@ -1,10 +1,10 @@
 "use client";
 
-import { Lock } from "lucide-react";
 import VendorTypefaceCards from "@/app/components/vendorDashboard/shared/VendorTypefaceCards";
 import StoreThemeBar from "@/app/components/vendorDashboard/vendor/theme/StoreThemeBar";
 import StoreThemeColorPanel from "@/app/components/vendorDashboard/vendor/theme/StoreThemeColorPanel";
 import StoreThemeColors from "@/app/components/vendorDashboard/vendor/theme/StoreThemeColors";
+import StoreThemeLead from "@/app/components/vendorDashboard/vendor/theme/StoreThemeLead";
 import StoreThemeOnPage from "@/app/components/vendorDashboard/vendor/theme/StoreThemeOnPage";
 import StoreThemeShopfront from "@/app/components/vendorDashboard/vendor/theme/StoreThemeShopfront";
 import type { StoreThemePage } from "@/app/helpers/dashboard/getStoreTheme";
@@ -24,32 +24,21 @@ import type { Locale } from "@/app/lib/global/locales";
 export default function StoreThemeForm({
   locale,
   page,
-  scenario,
 }: {
   locale: Locale;
   page: StoreThemePage;
-  scenario: string;
 }) {
   const t = useTranslation("storeTheme");
   const faces = useTranslation("createStore.faces");
   const { arabicSample } = useTranslation("createStore.fields");
-  const form = useStoreThemeForm(page, scenario);
+  const form = useStoreThemeForm(page);
   const { store, look, suspended } = form;
   const arabicName = isArabicStoreName(store.name);
 
   return (
     <>
       <form noValidate onSubmit={form.submit} className="flex min-w-0 flex-col gap-6">
-        {suspended ? (
-          <p className="flex items-start gap-2.5 text-[0.95rem] font-semibold text-night-ink">
-            <Lock className="mt-0.5 size-5 flex-none" aria-hidden="true" focusable="false" />
-            <span>{t.readOnly}</span>
-          </p>
-        ) : (
-          <p className="text-[0.95rem] text-dusk-ink">
-            {store.status === "active" ? t.whoSees.active : t.whoSees.waiting}
-          </p>
-        )}
+        <StoreThemeLead form={form} />
         <div
           style={storeThemeStyle(store.theme)}
           className="flex flex-col gap-6 xl:grid xl:grid-cols-[460px_minmax(0,1fr)]"
@@ -77,7 +66,7 @@ export default function StoreThemeForm({
           <StoreThemeColors theme={store.theme} />
           <StoreThemeOnPage locale={locale} page={page} store={store} />
         </div>
-        <StoreThemeBar form={form} />
+        {!suspended && <StoreThemeBar form={form} />}
       </form>
       {form.unsavedDialog}
     </>

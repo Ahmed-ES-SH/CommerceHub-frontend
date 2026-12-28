@@ -20,13 +20,13 @@ Each one is a new type in `storeSectionRegistry.tsx`, with its own component in 
 
 ### Categories grid
 
-- A tile shows the category name in the page's language, the number of products the store has in it, and the photo of its first product.
+- A tile shows the category name in the page's language, the number of products the store has in it, and the photo of its newest product that has one.
 - Pressing a tile scrolls to the store's product grid and turns on that category in its filter. Focus moves to the grid's heading. A message for screen readers says "Showing 5 products".
 - The page address keeps the category, so the link can be shared and the back button works.
 - **The page has no product grid:** show one after the last section when a tile is pressed.
 - A category without products in this store is hidden. With no categories left, the section is hidden.
 - With one or two categories, the tiles share the full width. With four or more, they wrap in rows of three.
-- **No photo:** the tile shows the product's line icon in the store's text color on the tint.
+- **No photo in the category:** the tile shows its newest product's line icon in the store's text color on the tint.
 
 ### Banner
 
@@ -56,6 +56,12 @@ Each one is a new type in `storeSectionRegistry.tsx`, with its own component in 
 | Why does my mug look a little different from the photo? | We throw every piece by hand, so no two come out of the kiln quite alike. |
 | When do new pieces arrive? | We fire the kiln every Thursday. New pieces go on the shelf after that. |
 | How much is shipping? | $15.00 per order. It is free when your items come to $300.00 or more after discounts. |
+
+## Built sections
+
+- **Hero without a photo:** no picture, only a band of the store's color above the texts. The sample stores show their own photo.
+- **Featured products** has a heading and products, no short text.
+- **Newsletter:** sign-up isn't open yet. A valid form sends nothing, keeps what was typed, and says "Sign-up isn't open yet. Your address wasn't saved."
 
 ## Account menu
 
@@ -129,15 +135,11 @@ Mirror the whole layout. The menu opens under "حسابي" and lines up with the
 
 ## Good to know
 
-**Sample data:** Copper Kettle's categories and counts come from the demo data, and so do the facts in its texts: two potters, one gas kiln, a firing every Thursday, seconds at a lower price. The new headings, the banner text and the questions are invented. Karim's email and his cart of 3 items are invented too.
+**Data:** every store page shows its published sections from the API. `CatalogueSeeder` writes the sample stores' pages. Copper Kettle's facts there are invented: two potters, one gas kiln, a firing every Thursday, seconds at a lower price. Karim's email and his cart of 3 items are invented too.
 
 **The home page itself doesn't change.** It shows product icons today. If the Stitch result shows photos there, keep the built page and take only the header and the menu.
 
-**The PRD and the code don't match yet:**
-
-- The PRD lists seven sections. The app has two that aren't on that list. The plain text section becomes "Text and image" without a photo. The product grid stays, so the backend must accept `product_grid` as an eighth type. Without it, shoppers can't see everything a store sells, and the category tiles have nothing to filter.
-- Some field names differ too. Use the backend's names: for the hero, `heading` and `subheading` instead of `headline` and `subtext`.
-- The length limits of the built sections (hero, featured products, newsletter) are shorter in the app than in the backend. Build notes 19 list every difference. The four new sections use the backend's limits in both briefs.
+**The PRD and the code differ:** the PRD lists seven sections. The app has an eighth, `product_grid`, so shoppers can see everything a store sells and the category tiles have something to filter. The plain text section is "Text and image" without a photo. Field names and length limits are the same in the app and the API.
 
 **Decided** (see [DECISIONS.md](../DECISIONS.md)):
 

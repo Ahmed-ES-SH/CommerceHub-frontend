@@ -12,6 +12,7 @@ import {
   landingPageProblemText,
   type LandingPageProblem,
 } from "@/app/helpers/dashboard/landingPageProblems";
+import { ownHeroPhoto } from "@/app/helpers/global/ownHeroPhoto";
 import { useLocale } from "@/app/hooks/global/useLocale";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import type { DraftSection, LandingPage } from "@/app/lib/dashboard/landingPage";
@@ -22,9 +23,11 @@ type LandingPageSectionFormProps = {
   section: DraftSection;
   /** The problems the form may show now. */
   problems: LandingPageProblem[];
+  /** What Laravel refused of this section. */
+  refusedFields: (string | null)[];
   page: LandingPage;
   pageData: StorePageData;
-  /** A suspended store is read-only. */
+  /** The page is read-only. */
   disabled: boolean;
   onPropsChange: (props: DraftSection["props"]) => void;
   onQuestionsArrange: (places: ItemPlaces) => void;
@@ -38,6 +41,7 @@ type LandingPageSectionFormProps = {
 export default function LandingPageSectionForm({
   section,
   problems,
+  refusedFields,
   page,
   pageData,
   disabled,
@@ -46,14 +50,23 @@ export default function LandingPageSectionForm({
   onLeaveField,
 }: LandingPageSectionFormProps) {
   const messages = useTranslation("landingPage.problems");
+  const refused = useTranslation("landingPage.refused");
   const locale = useLocale();
+
+  /* A pick that was refused says which kind of thing to change. */
+  function refusedText(field: string): string {
+    if (field === "product_ids") return refused.products;
+    if (field === "category_ids") return refused.categories;
+    return field === "image_key" ? refused.photo : refused.field;
+  }
 
   const form: SectionFormFields = {
     sectionId: section.id,
     disabled,
     errorOf: (field) => {
       const problem = problems.find((candidate) => candidate.field === field);
-      return problem && landingPageProblemText(messages, problem, locale);
+      if (problem) return landingPageProblemText(messages, problem, locale);
+      return refusedFields.includes(field) ? refusedText(field) : undefined;
     },
     onLeave: onLeaveField,
   };
@@ -65,7 +78,7 @@ export default function LandingPageSectionForm({
           form={form}
           data={section.props}
           photos={pageData.photos}
-          heroPhoto={page.store.hero_image}
+          heroPhoto={ownHeroPhoto(page.store)}
           onChange={(change) => onPropsChange({ ...section.props, ...change })}
         />
       );

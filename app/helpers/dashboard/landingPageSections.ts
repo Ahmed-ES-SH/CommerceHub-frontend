@@ -53,20 +53,6 @@ export function insertSection(
   };
 }
 
-/** Whether two lists hold the same sections in the same order with the same texts. */
-export function sectionsEqual(a: DraftSection[], b: DraftSection[]): boolean {
-  if (a.length !== b.length) return false;
-  return a.every((section, index) => {
-    const other = b[index];
-    return (
-      other !== undefined &&
-      section.id === other.id &&
-      section.type === other.type &&
-      JSON.stringify(section.props) === JSON.stringify(other.props)
-    );
-  });
-}
-
 /** A section takes the place it was moved to; the rest keep their order. */
 export function moveSection(sections: DraftSection[], id: string, place: number): DraftSection[] {
   const at = indexOf(sections, id);

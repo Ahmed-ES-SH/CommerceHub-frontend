@@ -1,5 +1,8 @@
+import { savedStoreOf } from "@/app/helpers/dashboard/savedStore";
 import { contrastRatio, parseHexColor } from "@/app/helpers/global/colorMath";
 import { storeColors } from "@/app/helpers/global/storeColors";
+import { mapTheme } from "@/app/helpers/website/catalogMappers";
+import type { ApiVendorStore } from "@/app/lib/dashboard/vendorStoreSchemas";
 import type { StoreCard } from "@/app/lib/global/catalogTypes";
 import type { StoreFaceId } from "@/app/lib/global/storeFaces";
 
@@ -9,6 +12,16 @@ export type StoreLook = {
   color: string;
   face: StoreFaceId;
 };
+
+/**
+ * The look of the saved store: the color as the seller chose it, not the
+ * darkened one that pages show. Where none is saved, or the typeface is one
+ * the app doesn't have, it is what shoppers see instead.
+ */
+export function storeLookOf(store: ApiVendorStore): StoreLook {
+  const shown = mapTheme(store.theme);
+  return { color: savedStoreOf(store).color ?? shown.primary_color, face: shown.face };
+}
 
 /** The typed code as #rrggbb, with or without its # sign, or null when it isn't a color. */
 export function parseStoreColor(typed: string): string | null {

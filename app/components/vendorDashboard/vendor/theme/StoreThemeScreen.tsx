@@ -1,36 +1,31 @@
+import { redirect } from "next/navigation";
 import FreshVisit from "@/app/components/global/FreshVisit";
 import StoreThemeFailure from "@/app/components/vendorDashboard/vendor/theme/StoreThemeFailure";
 import StoreThemeForm from "@/app/components/vendorDashboard/vendor/theme/StoreThemeForm";
 import StoreThemeHeading from "@/app/components/vendorDashboard/vendor/theme/StoreThemeHeading";
 import { getStoreTheme } from "@/app/helpers/dashboard/getStoreTheme";
-import { requireStoreOwner } from "@/app/helpers/global/currentUser";
-import { getMockScenario } from "@/app/helpers/global/getMockScenario";
+import { redirectToSignIn, requireStoreOwner } from "@/app/helpers/global/currentUser";
 import type { Locale } from "@/app/lib/global/locales";
-
-export type StoreThemeSearchParams = Promise<Record<string, string | string[] | undefined>>;
+import { routes } from "@/app/lib/global/routes";
 
 /*
-  The seller's Store theme (build notes 19). The state switch (?mock=) picks
-  the sample state. A failed load never shows a form that could be saved over
-  the real look.
+  The seller's Store theme (build notes 19). A failed load never shows a form
+  that could be saved over the real look.
 */
-export default async function StoreThemeScreen({
-  locale,
-  searchParams,
-}: {
-  locale: Locale;
-  searchParams: StoreThemeSearchParams;
-}) {
+export default async function StoreThemeScreen({ locale }: { locale: Locale }) {
   await requireStoreOwner(locale);
-  const scenario = getMockScenario(await searchParams);
-  const outcome = await getStoreTheme(scenario);
+  const result = await getStoreTheme(locale);
+  if (result.kind === "signedOut") return redirectToSignIn(locale);
+  // Deleted since the sign-in data above was read.
+  if (result.kind === "noStore") redirect(routes.vendor.createStore(locale));
 
   return (
     <>
       <StoreThemeHeading locale={locale} />
-      {outcome.ok ? (
+      {result.kind === "ok" ? (
         <FreshVisit>
-          <StoreThemeForm locale={locale} page={outcome.page} scenario={scenario} />
+          {/* Another store, opened from another tab, starts with a form of its own. */}
+          <StoreThemeForm key={result.page.storeId} locale={locale} page={result.page} />
         </FreshVisit>
       ) : (
         <StoreThemeFailure />

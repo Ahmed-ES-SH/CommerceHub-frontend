@@ -23,7 +23,7 @@
     "consent": "I agree to receive emails from {store}. Unsubscribe any time.",
     "errorEmail": "Enter an email address like name@example.com.",
     "errorConsent": "Tick the box to agree to emails from {store}.",
-    "success": "You're on the {store} list. This demo keeps no address."
+    "notOpen": "Sign-up isn't open yet. Your address wasn't saved."
   },
   "categories": {
     "knitwear": "Knitwear",

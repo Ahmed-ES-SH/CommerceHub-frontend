@@ -1,23 +1,34 @@
-import { productsOf } from "@/app/helpers/website/catalogIndex";
-import { getStoreCategories } from "@/app/helpers/website/getStoreCategories";
-import { getStoreProducts } from "@/app/helpers/website/getStoreProducts";
+import { cacheTag } from "next/cache";
+import { cacheCatalogue, cacheCatalogueFailure } from "@/app/helpers/website/catalogCache";
+import { classifyRefusal } from "@/app/helpers/website/catalogRefusal";
+import { toStorePageData } from "@/app/helpers/website/toStorePageData";
+import { CATALOGUE_TAG } from "@/app/lib/global/cacheTags";
+import { callLaravel } from "@/app/lib/global/laravelApi";
 import type { StorePageData } from "@/app/lib/global/storeSections/storePageData";
+import { apiPageDataAnswerSchema } from "@/app/lib/website/catalogSchemas";
 
-/*
-  Everything the store's landing page sections read: its products, its
-  categories and every photo of its goods. A store that cannot sell shows
-  none of them (build notes 15), so each list is empty.
-  SWAP POINT: one GET /stores/{slug}/page call can return the three lists
-  together; today the page asks for the products and the categories
-  separately.
-*/
+const NOTHING: StorePageData = { products: [], categories: [], photos: [] };
+
+/**
+ * GET /stores/{slug}/page-data: everything the store's landing page sections
+ * read. A store that cannot sell shows none of its goods (build notes 15), so
+ * each list is empty, as after a failed read.
+ */
 export async function getStorePageData(slug: string): Promise<StorePageData> {
-  const [page, categories] = await Promise.all([getStoreProducts(slug), getStoreCategories(slug)]);
-  if (!page) return { products: [], categories: [], photos: [] };
-
-  return {
-    products: page.data,
-    categories,
-    photos: productsOf(slug).flatMap((product) => product.images),
-  };
+  "use cache";
+  cacheTag(CATALOGUE_TAG);
+  const answer = await callLaravel(
+    { method: "GET", path: `/api/stores/${encodeURIComponent(slug)}/page-data` },
+    apiPageDataAnswerSchema,
+  );
+  if (answer.kind === "ok") {
+    cacheCatalogue();
+    return toStorePageData(answer.data.data);
+  }
+  if (answer.kind === "refused" && classifyRefusal(answer.status, answer.error).kind !== "failure") {
+    cacheCatalogue();
+    return NOTHING;
+  }
+  cacheCatalogueFailure();
+  return NOTHING;
 }

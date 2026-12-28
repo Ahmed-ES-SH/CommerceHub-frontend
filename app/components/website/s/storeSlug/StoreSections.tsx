@@ -17,7 +17,7 @@ import { getStorePageData } from "@/app/helpers/website/getStorePageData";
 type StoreSectionsProps = {
   store: StoreCard;
   locale: Locale;
-  /** The published sections as the API sent them, unchecked. */
+  /** The published sections; each one is checked again here and by the registry. */
   sections: unknown[];
   /** The page's search params, handed only to the grid inside its boundary. */
   searchParams: StorefrontSearchParams;
@@ -65,7 +65,12 @@ export default async function StoreSections({ store, locale, sections, searchPar
       )}
       {hasCategoryGrid && !hasProductGrid && (
         <Suspense fallback={null}>
-          <StoreFallbackProductGrid store={store} locale={locale} searchParams={searchParams} />
+          <StoreFallbackProductGrid
+            store={store}
+            locale={locale}
+            pageData={pageData}
+            searchParams={searchParams}
+          />
         </Suspense>
       )}
     </div>

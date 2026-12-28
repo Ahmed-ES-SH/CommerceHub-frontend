@@ -4,7 +4,7 @@ import type { ChangeEvent, ReactNode } from "react";
 import TextareaField from "@/app/components/global/form/TextareaField";
 import TextField from "@/app/components/global/form/TextField";
 import { sectionFieldId } from "@/app/helpers/dashboard/landingPageFocus";
-import { countCharacters } from "@/app/helpers/dashboard/landingPageProblems";
+import { countCharacters } from "@/app/helpers/global/countCharacters";
 import { formatNumber } from "@/app/helpers/global/formatNumber";
 import { formatPlural } from "@/app/helpers/global/formatPlural";
 import { useLocale } from "@/app/hooks/global/useLocale";
@@ -36,7 +36,7 @@ export default function LandingPageTextField({
   field: string;
   label: string;
   value: string | null;
-  /** The most characters; a link has no limit and no counter. */
+  /** The most characters, shown by the counter; a link has no counter. */
   limit?: number;
   hint?: ReactNode;
   multiline?: boolean;

@@ -129,7 +129,7 @@ A page has up to 20 sections: `{ id, type, props }`, once as a draft and once as
 | `faq` | `heading` ≤120, `items` 1 to 20 of `question` ≤200 and `answer` ≤1,000 |
 | `newsletter_cta` | `heading` ≤60, `body` ≤240 and `button_label` ≤30, all required |
 
-- `Section.cta_label` and `Section.cta_href` come together or not at all. The link starts with one `/`.
+- `Section.cta_label` and `Section.cta_href` come together or not at all. The link starts with one `/` and has at most 500 characters.
 - `Section.image_side` is `left` or `right` in the data, and start or end on screen.
 - **To change in the built code**: the hero uses `headline` and `subtext`, and a `text` type exists. Both follow this table after T028.
 

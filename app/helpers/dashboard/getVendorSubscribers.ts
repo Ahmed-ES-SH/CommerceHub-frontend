@@ -1,10 +1,9 @@
 import { hidesPeople, subscribersOfScenario } from "@/app/helpers/dashboard/subscriberSamples";
 import { vendorPage, vendorStoreCard } from "@/app/helpers/dashboard/vendorIndex";
 import { scenarioFails } from "@/app/helpers/dashboard/vendorScenarioGate";
+import { copperKettlePage } from "@/app/lib/dashboard/mockData/copperKettlePage";
 import { vendorState } from "@/app/lib/dashboard/mockData/vendorStates";
 import type { VendorSubscriberList } from "@/app/lib/dashboard/subscriberTypes";
-import { storePages } from "@/app/lib/global/mockData/storePages";
-import { storeSectionPropsSchemas } from "@/app/lib/global/storeSections/storeSectionSchemas";
 
 /*
   The people who are subscribed now (build notes 21): one page of the list,
@@ -26,14 +25,12 @@ export type VendorSubscribersResult = { ok: true; list: VendorSubscriberList } |
 
 const NO_SECTION_SCENARIOS = ["no-section", "empty-no-section"];
 
-function publishedNewsletter(slug: string, scenario: string): VendorSubscriberList["newsletter"] {
-  // A store that was never approved has not published a page (getLandingPage.ts).
+function publishedNewsletter(scenario: string): VendorSubscriberList["newsletter"] {
+  // A store that was never approved has not published a page.
   const { status } = vendorState(scenario);
   const neverPublished = status === "pending" || status === "rejected";
   if (neverPublished || NO_SECTION_SCENARIOS.includes(scenario)) return null;
-  const section = storePages[slug]?.sections.find(({ type }) => type === "newsletter_cta");
-  const props = storeSectionPropsSchemas.newsletter_cta.safeParse(section?.props);
-  return section && props.success ? { id: section.id, props: props.data } : null;
+  return copperKettlePage.newsletter;
 }
 
 export async function getVendorSubscribers(
@@ -57,7 +54,7 @@ export async function getVendorSubscribers(
         total: subscribers.length,
         latest_at: subscribers[0]?.subscribed_at ?? null,
         hides_people: hidesPeople(scenario),
-        newsletter: publishedNewsletter(store.slug, scenario),
+        newsletter: publishedNewsletter(scenario),
       },
     };
   } catch (error) {
