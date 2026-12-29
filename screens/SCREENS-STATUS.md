@@ -29,11 +29,11 @@ Checked against the code on 2026-12-15. Update this file in the same commit that
 | Sign in | `/login` | `sign_in` | `auth/login/` | |
 | Forgot password | `/forgot-password` | `forgot_password` | `auth/forgot-password/` | |
 | Verify email | `/verify-email` | `verify_email` | `auth/verify-email/` | |
-| Newsletter unsubscribe | `/unsubscribe` | `newsletter_unsubscribe_copper_kettle` | `website/unsubscribe/` | |
+| Newsletter unsubscribe | `/unsubscribe` | `newsletter_unsubscribe_copper_kettle` | `website/unsubscribe/` | Connected to the API (plan 13, built, not merged yet) |
 | My orders | `/orders` | `my_orders_mona_hassan` | `userDashboard/orders/` | |
 | Order details | `/orders/[orderNumber]` | `order_details_copper_kettle` | `userDashboard/orders/orderNumber/` | |
 | Account settings | `/account` | `account_settings_mona_hassan` | `userDashboard/account/` | |
-| Featured products | `/admin/featured` | `admin_dashboard_featured_products` | `adminDashboard/admin/featured/` | Connected to the API (plan 12, built, not merged yet) |
+| Featured products | `/admin/featured` | `admin_dashboard_featured_products` | `adminDashboard/admin/featured/` | Connected to the API (plan 12) |
 | Admin overview | `/admin` | `admin_dashboard_overview` | `adminDashboard/admin/` | The API must send the paid out total and the store balances (notes 22) |
 
 ### Fixes in finished pages
@@ -61,7 +61,7 @@ From `screens/docs/DECISIONS.md`. All four are in the code and wait for the owne
 | A1 | Set a new password | `/reset-password` | `auth_set_a_new_password` | 17 | `auth/reset-password/` |  |
 | V1, V3 | **Dashboard frame** and Overview | `/vendor` | `vendor_dashboard_overview_full` | 04 | `vendorDashboard/vendor/`, frame in `global/DashboardFrame.tsx` and `vendorDashboard/shared/` |  |
 | V2 | Create store, fix and resend | `/vendor/create-store` | `vendor_create_store` | 08 | `vendorDashboard/vendor/create-store/` |  |
-| V4 | Products list | `/vendor/products` | `vendor_dashboard_products` | 05 | `vendorDashboard/vendor/products/` | "Request featuring" uses the API (plan 12, built, not merged yet) |
+| V4 | Products list | `/vendor/products` | `vendor_dashboard_products` | 05 | `vendorDashboard/vendor/products/` | "Request featuring" uses the API (plan 12) |
 | V5 | Add or edit product | `/vendor/products/new`, `/vendor/products/[productId]` | `vendor_dashboard_add_product` | 06 | `vendorDashboard/vendor/products/productId/` | The API can't take photos before the form is saved (`api-gaps.md`) |
 | V6 | Adjust stock | Panel in `/vendor/products` and in the product form | `vendor_dashboard_adjust_stock` | 05 | `vendorDashboard/shared/` |  |
 | V7 | Orders list | `/vendor/orders` | `vendor_dashboard_orders` | 07 | `vendorDashboard/vendor/orders/` |  |
@@ -72,7 +72,7 @@ From `screens/docs/DECISIONS.md`. All four are in the code and wait for the owne
 | V12 | Store theme | `/vendor/theme` | `vendor_dashboard_store_theme` | 19 | `vendorDashboard/vendor/theme/` | Connected to the API (plan 10) |
 | V13 | Coupons list | `/vendor/coupons` | `vendor_dashboard_coupons` | 20 | `vendorDashboard/vendor/coupons/` | Connected to the API (plan 11) |
 | V14 | Add or edit coupon | `/vendor/coupons/new`, `/vendor/coupons/[couponId]` | `vendor_dashboard_add_coupon` | 20 | `vendorDashboard/vendor/coupons/couponId/` | Connected to the API (plan 11) |
-| V15 | Newsletter subscribers | `/vendor/subscribers` | `vendor_dashboard_subscribers` | 21 | `vendorDashboard/vendor/subscribers/` |  |
+| V15 | Newsletter subscribers | `/vendor/subscribers` | `vendor_dashboard_subscribers` | 21 | `vendorDashboard/vendor/subscribers/` | Connected to the API (plan 13, built, not merged yet) |
 | D1, D7 | **Dashboard frame**, demo mode and Alerts | `/admin/alerts` | `admin_dashboard_alerts` | 10 | `adminDashboard/admin/alerts/`, frame in `global/DashboardFrame.tsx` and `adminDashboard/shared/` |  |
 | D2 | Stores and review queue | `/admin/stores` | `admin_dashboard_stores` | 11 | `adminDashboard/admin/stores/` |  |
 | D3 | Store details and review | `/admin/stores/[storeId]` | `admin_dashboard_store_details` | 11 | `adminDashboard/admin/stores/storeId/` | Not compared with the build notes yet. The sample stores Petal and Pumice and Bolt & Button have no storefront in the sample catalogue, so "View store" shows Page not found for them |

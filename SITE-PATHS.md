@@ -30,7 +30,9 @@ Checked against the code and the live site on 2026-12-15.
 | **Cart** | `/{locale}/cart` | The shopper's cart, with one bag for each store | [EN](https://commerce-hub-frontend-smoky.vercel.app/en/cart) · [AR](https://commerce-hub-frontend-smoky.vercel.app/ar/cart) |
 | **Checkout** | `/{locale}/checkout/{storeSlug}` | Address and payment for one store's bag | [EN](https://commerce-hub-frontend-smoky.vercel.app/en/checkout/copper-kettle) · [AR](https://commerce-hub-frontend-smoky.vercel.app/ar/checkout/copper-kettle) |
 | **Payment result** | `/{locale}/checkout/{storeSlug}/return` | Where Stripe sends the shopper after payment. Needs `?order=` | [EN](https://commerce-hub-frontend-smoky.vercel.app/en/checkout/copper-kettle/return?order=CH-000123) · [AR](https://commerce-hub-frontend-smoky.vercel.app/ar/checkout/copper-kettle/return?order=CH-000123) |
-| **Unsubscribe** | `/{locale}/unsubscribe` | Stops a store's newsletter. Opened from an email, with `store`, `email` and `signature` | [EN](https://commerce-hub-frontend-smoky.vercel.app/en/unsubscribe?store=copper-kettle&email=mona.hassan@example.com&signature=sample-signature) · [AR](https://commerce-hub-frontend-smoky.vercel.app/ar/unsubscribe?store=copper-kettle&email=mona.hassan@example.com&signature=sample-signature) |
+| **Unsubscribe** | `/{locale}/unsubscribe` | Stops a store's newsletter. Opened from an email, with `store`, `email` and `signature` | No sample link, because Laravel signs each one. See below |
+
+**A real unsubscribe link:** sign in as a seller whose store has subscribers, open Subscribers, press "Export CSV" and copy an `unsubscribe_url` from the file. It names no language. Locally the demo seller's store has sample subscribers after `db:seed --class=DemoAccountsSeeder`.
 
 ## Sign in and account access
 

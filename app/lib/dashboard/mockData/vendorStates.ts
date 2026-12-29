@@ -1,7 +1,3 @@
-import {
-  copperKettleRejectionReason,
-  copperKettleSuspensionReason,
-} from "@/app/lib/dashboard/mockData/copperKettleStore";
 import type { StoreStatus } from "@/app/lib/global/orderTypes";
 
 /*
@@ -13,8 +9,6 @@ import type { StoreStatus } from "@/app/lib/global/orderTypes";
 export type VendorState = {
   /** Where the store stands. */
   status: StoreStatus;
-  /** Why the store is closed, in the words the admin wrote. */
-  reason: string | null;
   /** A store that cannot sell has no orders and no sales. */
   has_orders: boolean;
   /** A waiting store may have added products; a brand new or a rejected one has none. */
@@ -36,13 +30,6 @@ function statusOfScenario(scenario: string): StoreStatus {
   }
 }
 
-/** The reason the admin gave for closing the store, if it is closed. */
-function reasonOfStatus(status: StoreStatus): string | null {
-  if (status === "rejected") return copperKettleRejectionReason;
-  if (status === "suspended") return copperKettleSuspensionReason;
-  return null;
-}
-
 /*
   What the store holds in each state. A store that cannot sell has no orders
   and no sales, so a waiting or a rejected store reads like a new one
@@ -52,7 +39,6 @@ export function vendorState(scenario: string): VendorState {
   const status = statusOfScenario(scenario);
   return {
     status,
-    reason: reasonOfStatus(status),
     has_orders: status === "active" || status === "suspended",
     // A brand new store was created a moment ago and a rejected one was
     // turned down before it held anything; a waiting store may add products

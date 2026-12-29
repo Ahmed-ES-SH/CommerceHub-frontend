@@ -1,4 +1,3 @@
-import { LIST_PER_PAGE } from "@/app/lib/dashboard/vendorConstants";
 import { COPPER_KETTLE_SLUG } from "@/app/lib/dashboard/mockData/copperKettleOrders";
 import type {
   VendorBalance,
@@ -9,7 +8,7 @@ import type {
   VendorProductVariant,
 } from "@/app/lib/dashboard/vendorTypes";
 import { mockAllStores } from "@/app/lib/global/mockData";
-import type { Paginated, StoreCard } from "@/app/lib/global/catalogTypes";
+import type { StoreCard } from "@/app/lib/global/catalogTypes";
 import type { MockOrderRecord } from "@/app/lib/global/mockData/orders";
 import type { OrderStatus } from "@/app/lib/global/orderTypes";
 
@@ -49,24 +48,6 @@ export function toOrderSummary(order: MockOrderRecord): VendorOrderSummary {
 /** The versions of a product that are on the shelf; an archived one is not. */
 export function activeVariants(product: VendorProduct): VendorProductVariant[] {
   return product.variants.filter((variant) => variant.status === "active");
-}
-
-/** The page of a list, with the meta the API's paginated answers carry. */
-export function vendorPage<T>(items: T[], page = 1): Paginated<T> {
-  const lastPage = Math.max(1, Math.ceil(items.length / LIST_PER_PAGE));
-  // An address that names no page, or one that is not a number, opens the
-  // first page, the way the search page reads its page.
-  const wanted = Number.parseInt(String(page), 10) || 1;
-  const current = Math.min(Math.max(1, wanted), lastPage);
-  return {
-    data: items.slice((current - 1) * LIST_PER_PAGE, current * LIST_PER_PAGE),
-    meta: {
-      current_page: current,
-      last_page: lastPage,
-      per_page: LIST_PER_PAGE,
-      total: items.length,
-    },
-  };
 }
 
 /**

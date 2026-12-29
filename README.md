@@ -12,14 +12,14 @@ This repository is the Next.js app. The API is a separate Laravel project. Comme
 |---|---|
 | Pages | All built, in English and Arabic: website, sign-in, shopper, vendor dashboard and admin dashboard |
 | UI/UX audit | Fix waves 1 to 10 are done. Wave 11, the final check, was closed without being run |
-| API | **Partly connected.** Accounts, categories, stores, products, featured products on home, search, live stock, the cart, checkout, payment and its result, Create store, Store settings, the seller dashboard's frame, the seller's Products page and product form, the admin's Stores, Store details and Categories pages, and the shopper's, seller's and admin's order pages use the API. So do the seller's Balance and the admin's Payouts (in review), and the landing page builder, Store theme and the sections of the store page (in review), as do the seller's Coupons and coupon form and the coupon code at checkout. The admin's Featured products page and the seller's "Request featuring" use it too (built, not merged yet). The other dashboard pages (on the admin Overview only "Stores waiting" is real) and the rest still run on sample data |
+| API | **Partly connected.** Accounts, categories, stores, products, featured products on home, search, live stock, the cart, checkout, payment and its result, Create store, Store settings, the seller dashboard's frame, the seller's Products page and product form, the admin's Stores, Store details and Categories pages, and the shopper's, seller's and admin's order pages use the API. So do the seller's Balance and the admin's Payouts (in review), and the landing page builder, Store theme and the sections of the store page (in review), as do the seller's Coupons and coupon form and the coupon code at checkout. The admin's Featured products page and the seller's "Request featuring" use it too. So do the newsletter sign-up, Unsubscribe and the seller's Subscribers page (built, not merged yet). The other dashboard pages (on the admin Overview only "Stores waiting" is real) and the rest still run on sample data |
 | Sign-in | Connected: sign in, register, sign out, password reset, the email code, name, email and password changes, and server checks on the pages that need an account. The language setting is not saved to the account yet |
 | Emails | The backend sends the password reset link and the email code. The other designed templates are not built |
 | Automated tests | None yet |
 
 [screens/SCREENS-STATUS.md](screens/SCREENS-STATUS.md) tracks each page and what is still open. Many pages there still wait for the owner's final review.
 
-**Next:** the newsletter, then the rest as the API gets the endpoints. [api-gaps.md](specs/001-remaining-screens/contracts/api-gaps.md) lists the data that the pages need and the API doesn't send yet.
+**Next:** the rest, as the API gets the endpoints. [api-gaps.md](specs/001-remaining-screens/contracts/api-gaps.md) lists the data that the pages need and the API doesn't send yet.
 
 ## Run it
 

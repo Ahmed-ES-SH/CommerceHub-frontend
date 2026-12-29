@@ -61,7 +61,16 @@ Each one is a new type in `storeSectionRegistry.tsx`, with its own component in 
 
 - **Hero without a photo:** no picture, only a band of the store's color above the texts. The sample stores show their own photo.
 - **Featured products** has a heading and products, no short text.
-- **Newsletter:** sign-up isn't open yet. A valid form sends nothing, keeps what was typed, and says "Sign-up isn't open yet. Your address wasn't saved."
+- **Newsletter:** the form signs the shopper up, signed in or not (plan 13, built, not merged yet). The button shows a spinner while it sends. After success the form is empty again.
+
+| Answer | On the form |
+|---|---|
+| Saved, also for an address already on the list | "You're on {store}'s list." |
+| Not an email address | "Enter an email address like name@example.com." |
+| Not ticked | "Tick the box to agree to emails from {store}." |
+| The store can't sell | "{store} isn't taking sign-ups right now. Your address wasn't saved." |
+| Too many tries | "Too many tries. Wait a minute, then try again.", or the number of minutes |
+| No usable answer | "We couldn't confirm it. Try again." |
 
 ## Account menu
 

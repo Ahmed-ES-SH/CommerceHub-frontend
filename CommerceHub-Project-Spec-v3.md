@@ -319,7 +319,7 @@ Open point for P2: orders reference stores and users with `ON DELETE RESTRICT`, 
 |---|---|---|
 | `POST /api/stores/{slug}/newsletter` | Public (via BFF), rate-limited | Subscribe. Body `{ "email": "...", "consent": true }` |
 | `GET /api/newsletter/unsubscribe?store=…&email=…&signature=…` | Signed URL | Show the unsubscribe confirmation |
-| `POST /api/newsletter/unsubscribe` (same signed params) | Signed URL | Unsubscribe (POST, so link scanners in mail clients cannot unsubscribe people by prefetching a GET) |
+| `POST /api/newsletter/unsubscribe` (`store`, `email` and `signature` in the body) | Signed URL | Unsubscribe (POST, so link scanners in mail clients cannot unsubscribe people by prefetching a GET) |
 | `GET /api/vendor/newsletter-subscribers` | Vendor | Paginated list of active subscribers for the vendor's own store |
 | `GET /api/vendor/newsletter-subscribers/export` | Vendor | CSV export of active subscribers |
 
@@ -333,13 +333,13 @@ Open point for P2: orders reference stores and users with `ON DELETE RESTRICT`, 
 - Rate limit (guess): 5 per minute per IP, and 20 per hour per IP across all stores. A hidden honeypot field is rejected silently (still `202`).
 
 **Unsubscribe:**
-- Unsubscribe links are Laravel **signed URLs** (`URL::signedRoute`) without expiry, so no token column is needed. The CSV export includes an `unsubscribe_url` column per subscriber, so a vendor who emails their list from an outside tool can include it. Any email CommerceHub itself sends in future would include it too.
-- Unsubscribing sets `unsubscribed_at`; the row is kept so a re-subscribe is an update and the history is visible to the vendor. Unsubscribing an unknown or already-unsubscribed address also returns success.
+- Unsubscribe links are **signed** without expiry, so no token column is needed: they open the site's `/unsubscribe` page with the store's id, the email and an HMAC over both made with the app key. The CSV export includes an `unsubscribe_url` column per subscriber, so a vendor who emails their list from an outside tool can include it. Any email CommerceHub itself sends in future would include it too.
+- Unsubscribing sets `unsubscribed_at`; the row is kept so a re-subscribe is an update. The vendor's list and export show only active subscribers. Unsubscribing an unknown or already-unsubscribed address also returns success.
 
 **Privacy and tenancy:**
 - A vendor sees and exports **only their own store's** subscribers (store resolved from the authenticated user, §14.3). Cross-store access returns `404`.
 - Subscribers are not visible to other vendors or on any public page. Admins can see counts per store, not the lists (guess).
-- The demo store's subscriber list is reset nightly (§3.2). The demo vendor's export works on seed data only.
+- The demo store's subscriber list is reset nightly (§3.2). The demo vendor sees only `@example.com` addresses, which the seeded people have; every other one is hidden, also in the export, where it has no unsubscribe link.
 - Deleting a store cascades to its subscribers.
 
 ---

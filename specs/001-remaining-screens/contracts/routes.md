@@ -47,7 +47,7 @@ One row per screen. An agent creates exactly these and nothing else. Addresses a
 | V12 | `/vendor/theme` | `vendorDashboard/vendor/theme/` | `storeTheme` | |
 | V13 | `/vendor/coupons` | `vendorDashboard/vendor/coupons/` | `coupons` | `page` |
 | V14 | `/vendor/coupons/new`, `/vendor/coupons/[couponId]` | `vendorDashboard/vendor/coupons/couponId/` | `couponForm`, `coupons` | |
-| V15 | `/vendor/subscribers` | `vendorDashboard/vendor/subscribers/` | `subscribers` | `page` |
+| V15 | `/vendor/subscribers` | `vendorDashboard/vendor/subscribers/` | `subscribers` | `q`, `page` |
 
 `new` and `[id]` share one form. It lives in the `[id]` folder, and `new` passes it an empty record.
 

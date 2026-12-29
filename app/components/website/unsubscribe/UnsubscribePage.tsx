@@ -8,77 +8,65 @@ import UnsubscribeInvalidPanel from "@/app/components/website/unsubscribe/Unsubs
 import UnsubscribeProducts from "@/app/components/website/unsubscribe/UnsubscribeProducts";
 import UnsubscribeQuestionPanel from "@/app/components/website/unsubscribe/UnsubscribeQuestionPanel";
 import UnsubscribeShopWindow from "@/app/components/website/unsubscribe/UnsubscribeShopWindow";
-import { useUnsubscribePage } from "@/app/hooks/website/useUnsubscribePage";
+import UnsubscribeUncheckedPanel from "@/app/components/website/unsubscribe/UnsubscribeUncheckedPanel";
+import {
+  useUnsubscribePage,
+  type ListedStore,
+  type UnsubscribeView,
+} from "@/app/hooks/website/useUnsubscribePage";
 import { routes } from "@/app/lib/global/routes";
 import type { ProductCard, StoreCard } from "@/app/lib/global/catalogTypes";
 import type { Locale } from "@/app/lib/global/locales";
-import type {
-  UnsubscribeLink,
-  UnsubscribeStore,
-} from "@/app/helpers/website/verifyUnsubscribeLink";
-
-/** A store the page may name: an active one has its page, a suspended one only its name. */
-type NamedStore = { name: string; store: StoreCard | null };
+import type { UnsubscribeLink } from "@/app/lib/website/unsubscribe";
 
 type UnsubscribePageProps = {
   locale: Locale;
   link: UnsubscribeLink;
   /** The first four products that can be bought, when the store still sells. */
   products: ProductCard[];
-  /** The street rows the invalid page fills itself with, drawn on the server. */
+  /** The street rows the wrong-link page fills itself with, drawn on the server. */
   moreStores: ReactNode;
-  /** The closed shop for a suspended store, drawn on the server (build notes 15). */
+  /** The closed shop of a store that can't sell, drawn on the server (build notes 15). */
   closedShop: ReactNode;
 };
 
-function namedStoreOf(
-  link: UnsubscribeLink,
-  state: UnsubscribeStore["state"] | null,
-): NamedStore | null {
-  if (
-    !link.valid ||
-    state === null ||
-    state === "deleted" ||
-    link.store.state === "deleted"
-  )
-    return null;
-  return link.store.state === "active"
-    ? { name: link.store.store.name, store: link.store.store }
-    : { name: link.store.name, store: null };
+function nameOf(store: ListedStore): string {
+  return store.state === "open" ? store.store.name : store.name;
 }
 
-type UnsubscribePanelInput = {
-  view: ReturnType<typeof useUnsubscribePage>["view"];
-  problem: ReturnType<typeof useUnsubscribePage>["problem"];
-  locked: boolean;
-  unsubscribe: () => void;
-  email: string;
-  named: NamedStore | null;
-  storeHref: string | null;
+type PanelLinks = {
   homeHref: string;
+  /** The store's page while it is open; null when the store is closed or gone. */
+  storeHref: string | null;
 };
 
-function unsubscribePanel(input: UnsubscribePanelInput): ReactNode {
-  if (input.view === "invalid")
-    return <UnsubscribeInvalidPanel homeHref={input.homeHref} />;
-  if (input.view === "done" || !input.named) {
+function unsubscribePanel(
+  view: UnsubscribeView,
+  { homeHref, storeHref }: PanelLinks,
+  unsubscribe: () => void,
+): ReactNode {
+  if (view.kind === "wrongLink") return <UnsubscribeInvalidPanel homeHref={homeHref} />;
+  if (view.kind === "unchecked" || view.kind === "tooMany") {
+    return <UnsubscribeUncheckedPanel answer={view} />;
+  }
+  if (view.kind === "done") {
     return (
       <UnsubscribeDonePanel
-        email={input.email}
-        storeName={input.named?.name ?? null}
-        storeHref={input.storeHref}
-        homeHref={input.homeHref}
+        email={view.email}
+        storeName={view.store.state === "deleted" ? null : nameOf(view.store)}
+        storeHref={storeHref}
+        homeHref={homeHref}
       />
     );
   }
   return (
     <UnsubscribeQuestionPanel
-      email={input.email}
-      storeName={input.named.name}
-      problem={input.problem}
-      locked={input.locked}
-      keepHref={input.storeHref}
-      onUnsubscribe={input.unsubscribe}
+      email={view.email}
+      storeName={nameOf(view.store)}
+      problem={view.problem}
+      locked={view.sending}
+      keepHref={storeHref}
+      onUnsubscribe={unsubscribe}
     />
   );
 }
@@ -86,7 +74,6 @@ function unsubscribePanel(input: UnsubscribePanelInput): ReactNode {
 function unsubscribeMain(options: {
   openStore: StoreCard | null;
   closedShop: ReactNode;
-  showClosedShop: boolean;
   locale: Locale;
   panel: ReactNode;
 }): ReactNode {
@@ -97,7 +84,7 @@ function unsubscribeMain(options: {
       </UnsubscribeShopWindow>
     );
   }
-  if (options.showClosedShop) {
+  if (options.closedShop) {
     return (
       <div className="flex flex-col gap-6">
         {options.closedShop}
@@ -115,8 +102,8 @@ function unsubscribeMain(options: {
 /*
   Unsubscribe (build notes 21, W6): one public page behind a link that carries
   the store, the address and a signature. Opening it changes nothing. Every
-  answer that could say who is on the list reads the same, and an incomplete
-  link names no store and no address.
+  answer that could say who is on the list reads the same, and a link that is
+  wrong or couldn't be checked names no store and no address.
 */
 export default function UnsubscribePage({
   locale,
@@ -125,51 +112,38 @@ export default function UnsubscribePage({
   moreStores,
   closedShop,
 }: UnsubscribePageProps) {
-  const page = useUnsubscribePage(link);
-  const named = namedStoreOf(link, page.storeState);
-  const email = link.valid ? link.email : "";
-  const homeHref = routes.home(locale);
-  const storeHref =
-    page.storeState === "active" && named?.store
-      ? routes.store(locale, named.store.slug)
-      : null;
-  const isInvalid = page.view === "invalid";
-  const openStore =
-    !isInvalid && page.storeState === "active" ? (named?.store ?? null) : null;
-  const showClosedShop =
-    !isInvalid && page.storeState === "suspended" && Boolean(closedShop);
-  const panel = unsubscribePanel({
-    view: page.view,
-    problem: page.problem,
-    locked: page.locked,
-    unsubscribe: page.unsubscribe,
-    email,
-    named,
-    storeHref,
-    homeHref,
-  });
+  const { view, headingRef, unsubscribe } = useUnsubscribePage(link);
+  const store = view.kind === "question" || view.kind === "done" ? view.store : null;
+  const openStore = store?.state === "open" ? store.store : null;
+  const panelLinks = {
+    homeHref: routes.home(locale),
+    storeHref: openStore ? routes.store(locale, openStore.slug) : null,
+  };
 
   return (
     <main id="main" className="flex-1">
       <UnsubscribeAwning
-        view={page.view}
-        storeName={named?.name ?? null}
-        headingRef={page.headingRef}
+        kind={view.kind}
+        storeName={store && store.state !== "deleted" ? nameOf(store) : null}
+        headingRef={headingRef}
       />
 
       <div className="site-wrap flex flex-col gap-12 pt-12 pb-section">
-        {unsubscribeMain({ openStore, closedShop, showClosedShop, locale, panel })}
+        {unsubscribeMain({
+          openStore,
+          closedShop: store?.state === "closed" ? closedShop : null,
+          locale,
+          panel: unsubscribePanel(view, panelLinks, unsubscribe),
+        })}
 
-        {openStore && named && <UnsubscribeChanges storeName={named.name} />}
         {openStore && (
-          <UnsubscribeProducts
-            products={products}
-            store={openStore}
-            locale={locale}
-          />
+          <>
+            <UnsubscribeChanges storeName={openStore.name} />
+            <UnsubscribeProducts products={products} store={openStore} locale={locale} />
+          </>
         )}
 
-        {isInvalid && moreStores}
+        {view.kind === "wrongLink" && moreStores}
       </div>
     </main>
   );

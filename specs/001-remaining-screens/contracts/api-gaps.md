@@ -15,8 +15,7 @@ this feature, because the screens use sample data. Each must be settled before i
 | V3 | `GET /vendor/stats` has one `from` and `to` for everything. The revenue and best sellers need 30 days, the orders by status need all orders | 04 |
 | D2 | The store list sends no product photos, so the review queue and the Overview's waiting stores show none. Store details has them (`window_photos`) | 11, plan 06 |
 | D9 | The joined date and the three counts | 13 |
-| V15 | The two newest sign-ups on every page of the list, for "Latest sign-up" and the file preview | 21 |
-| V15, W6, D11 | See "still missing" and "Needed from the API" in the notes | 21, 22 |
+| D11 | See "Needed from the API" in the notes | 22 |
 | Home, /stores, W1, W2 | Store `category`, store hero image, store status and product `icon` (frontend-only fallbacks in `catalogFallback.ts`; the cart, checkout, payment result and order pages show a stand-in icon too) | Plan 02 |
 | /stores | `GET /stores/{slug}/categories`: the category filter fetches every store's products | Plan 02 |
 | /search | `store` and `sort` params on `GET /api/search`: `/search` applies `?store=` and `?sort=` to the current API page only (exact for 20 or fewer matches) | Plan 02 |
@@ -56,9 +55,13 @@ for the coupon pages (V13, V14) one coupon by its id, the result of deleting (`2
 per status, the last order with a coupon, the checkout preview and the example cart's two receipts
 (`GET /api/vendor/coupons/example`).
 
-Closed by plan 12 (not merged yet): finding a product on sale by name with its featured state (D10,
+Closed by plan 12: finding a product on sale by name with its featured state (D10,
 `GET /api/admin/products`), the admin's two lists with the queue's total (`GET /api/admin/featured`), the decisions
 (`POST /api/admin/products/{id}/featured`) and the seller's request (`POST /api/vendor/products/{id}/featured-nomination`).
+
+Closed by plan 13 (not merged yet): the latest sign-up on every page of the subscriber list (V15, `meta.latest_at`), the
+search by email, and on Unsubscribe (W6) the store's look (its public card comes with the link's answer) and the
+website page behind the link in the file.
 
 Decided in plan 06 (its decisions D2 and D3, not the screens with those numbers):
 

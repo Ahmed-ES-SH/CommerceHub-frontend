@@ -1,64 +1,86 @@
-import { hidesPeople, subscribersOfScenario } from "@/app/helpers/dashboard/subscriberSamples";
-import { vendorPage, vendorStoreCard } from "@/app/helpers/dashboard/vendorIndex";
-import { scenarioFails } from "@/app/helpers/dashboard/vendorScenarioGate";
-import { copperKettlePage } from "@/app/lib/dashboard/mockData/copperKettlePage";
-import { vendorState } from "@/app/lib/dashboard/mockData/vendorStates";
-import type { VendorSubscriberList } from "@/app/lib/dashboard/subscriberTypes";
+import "server-only";
+import type { SellerStoreFailure } from "@/app/helpers/dashboard/getSellerStore";
+import { getSellerStorePage } from "@/app/helpers/dashboard/getSellerStorePage";
+import { readPrivatePage } from "@/app/helpers/dashboard/readPrivateApi";
+import { searchText } from "@/app/helpers/global/searchText";
+import { toDraftSections } from "@/app/helpers/global/storePageMappers";
+import type { PublishedNewsletter, VendorSubscriberList } from "@/app/lib/dashboard/subscriberTypes";
+import { LIST_PER_PAGE } from "@/app/lib/dashboard/vendorConstants";
+import {
+  apiVendorSubscriberListSchema,
+  type ApiVendorSubscriberList,
+} from "@/app/lib/dashboard/vendorSubscriberSchemas";
+import type { StoreCard, StoreStatus } from "@/app/lib/global/catalogTypes";
+import type { Locale } from "@/app/lib/global/locales";
 
 /*
-  The people who are subscribed now (build notes 21): one page of the list,
-  the total and the newest sign-up, and the Newsletter section of the
-  published page.
-
-  SWAP POINT: GET /vendor/newsletter-subscribers?page=&q= for the list, and the
-  published sections of GET /vendor/page for the Newsletter section.
-
-  Review states: "?mock=failed", "?mock=loading", "?mock=empty" (no
-  subscribers), "?mock=empty-no-section" (and no Newsletter section),
-  "?mock=no-section" (subscribers, but the section was removed), "?mock=one"
-  (one subscriber), "?mock=real-people" (two visitors of the demo, with their
-  emails masked), and the store's own "?mock=pending", "new", "rejected" and
-  "suspended". The file's own state is in exportVendorSubscribers.ts.
+  The people who are subscribed now (build notes 21): one page of the list, and
+  from the seller's store its card, its status and the Newsletter section of the
+  published page. A list that can't be read is never shown as empty. The reads
+  need the seller, so they belong inside <Suspense>.
 */
 
-export type VendorSubscribersResult = { ok: true; list: VendorSubscriberList } | { ok: false };
+/** The longest search the API takes. */
+const SEARCH_MAX_LENGTH = 100;
 
-const NO_SECTION_SCENARIOS = ["no-section", "empty-no-section"];
+export type VendorSubscribersQuery = { q?: string; page?: number };
 
-function publishedNewsletter(scenario: string): VendorSubscriberList["newsletter"] {
-  // A store that was never approved has not published a page.
-  const { status } = vendorState(scenario);
-  const neverPublished = status === "pending" || status === "rejected";
-  if (neverPublished || NO_SECTION_SCENARIOS.includes(scenario)) return null;
-  return copperKettlePage.newsletter;
+export type VendorSubscribersResult =
+  | {
+      kind: "ok";
+      list: VendorSubscriberList;
+      store: StoreCard;
+      status: StoreStatus;
+      /** Null when the published page has no Newsletter section, or there is no published page. */
+      newsletter: PublishedNewsletter | null;
+    }
+  | SellerStoreFailure;
+
+function listQuery({ q, page = 1 }: VendorSubscribersQuery): URLSearchParams {
+  const query = new URLSearchParams({ page: String(page), per_page: String(LIST_PER_PAGE) });
+  const search = searchText(q, SEARCH_MAX_LENGTH);
+  if (search) query.set("q", search);
+  return query;
 }
 
+function toSubscriberList({ data, meta }: ApiVendorSubscriberList): VendorSubscriberList {
+  const { total_all, latest_at, hides_people, ...page } = meta;
+  return {
+    data: data.map((subscriber) => ({ ...subscriber, id: String(subscriber.id) })),
+    meta: page,
+    total: total_all,
+    latest_at,
+    hides_people,
+  };
+}
+
+/** The first Newsletter section of the page shoppers see, not of the draft. */
+function publishedNewsletter(sections: unknown[]): PublishedNewsletter | null {
+  const found = toDraftSections(sections).find((section) => section.type === "newsletter_cta");
+  return found ? { id: found.id, props: found.props } : null;
+}
+
+/** GET /vendor/newsletter-subscribers with the store's page. A page past the end shows the last one. */
 export async function getVendorSubscribers(
-  filters: { q?: string; page?: number },
-  scenario: string,
+  query: VendorSubscribersQuery,
+  locale: Locale,
 ): Promise<VendorSubscribersResult> {
-  if (await scenarioFails(scenario)) return { ok: false };
-  try {
-    // The list shows masked emails, so the search can only match what it shows.
-    const subscribers = subscribersOfScenario(scenario);
-    const needle = filters.q?.trim().toLocaleLowerCase() ?? "";
-    const matched = needle
-      ? subscribers.filter((person) => person.email.toLocaleLowerCase().includes(needle))
-      : subscribers;
-    const store = vendorStoreCard();
-    return {
-      ok: true,
-      list: {
-        ...vendorPage(matched, filters.page),
-        store,
-        total: subscribers.length,
-        latest_at: subscribers[0]?.subscribed_at ?? null,
-        hides_people: hidesPeople(scenario),
-        newsletter: publishedNewsletter(scenario),
-      },
-    };
-  } catch (error) {
-    console.error(error);
-    return { ok: false };
+  const [list, read] = await Promise.all([
+    readPrivatePage("/api/vendor/newsletter-subscribers", listQuery(query), apiVendorSubscriberListSchema),
+    getSellerStorePage(locale),
+  ]);
+  // The store's read says whether the person is signed out or has no store.
+  if (read.kind !== "ok") return read;
+  if (!list) {
+    console.error("[subscribers] the list could not be read");
+    return { kind: "unavailable" };
   }
+
+  return {
+    kind: "ok",
+    list: toSubscriberList(list),
+    store: read.card,
+    status: read.store.status,
+    newsletter: publishedNewsletter(read.saved.published_sections),
+  };
 }

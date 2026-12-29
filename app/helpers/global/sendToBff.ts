@@ -1,4 +1,5 @@
 import * as z from "zod/mini";
+import { secondsToWait } from "@/app/helpers/global/secondsToWait";
 import type { Locale } from "@/app/lib/global/locales";
 import { refreshSession } from "@/app/lib/global/sessionStore";
 
@@ -54,9 +55,6 @@ export type BffRequest = BffPayload & {
   timeoutMs?: number;
 };
 
-/** What a 429 without Retry-After stands for. */
-const DEFAULT_WAIT_S = 60;
-
 const refusalSchema = z.object({
   code: z.string(),
   errors: z.nullable(z.record(z.string(), z.unknown())),
@@ -66,11 +64,6 @@ const refusalSchema = z.object({
 
 function failed(failure: BffFailure): BffAnswer {
   return { kind: "failed", failure };
-}
-
-function secondsToWait(retryAfter: string | null): number {
-  const seconds = Number(retryAfter);
-  return seconds > 0 ? Math.ceil(seconds) : DEFAULT_WAIT_S;
 }
 
 function readAnswer(status: number, retryAfter: string | null, text: string): BffAnswer {

@@ -23,7 +23,14 @@
     "consent": "I agree to receive emails from {store}. Unsubscribe any time.",
     "errorEmail": "Enter an email address like name@example.com.",
     "errorConsent": "Tick the box to agree to emails from {store}.",
-    "notOpen": "Sign-up isn't open yet. Your address wasn't saved."
+    "joined": "You're on {store}'s list.",
+    "closed": "{store} isn't taking sign-ups right now. Your address wasn't saved.",
+    "tooMany": {
+      "one": "Too many tries. Wait a minute, then try again.",
+      "other": "Too many tries. Wait {count} minutes, then try again."
+    },
+    "unconfirmed": "We couldn't confirm it. Try again.",
+    "sending": "Sending your address…"
   },
   "categories": {
     "knitwear": "Knitwear",

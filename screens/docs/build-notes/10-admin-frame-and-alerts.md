@@ -26,7 +26,7 @@ Anyone can sign in with the demo accounts, so the API hides the details of every
 
 - A hidden name is "O••• K•••", and a hidden email is "o•••@•••". Of an address, only the city and country are shown.
 - The API must do this. Hiding it only on the page still sends the data to the browser.
-- Sample people are users with `is_demo` and no `demo_role`. A subscriber without an account counts as one only with an `@example.com` address. The rules are in the backend's `data-model.md`, "Hidden personal data for demo viewers".
+- Sample people are users with `is_demo` and no `demo_role`. A subscriber is judged by the address alone, with or without an account: only an `@example.com` one is visible. The rules are in the backend's `data-model.md`, "Hidden personal data for demo viewers".
 - An order placed with one of the three demo logins also shows only the city and country, because a visitor may have typed a real address.
 - Real admins and real sellers see everything, as designed.
 

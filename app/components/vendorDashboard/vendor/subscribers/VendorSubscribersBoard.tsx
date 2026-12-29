@@ -8,7 +8,8 @@ import VendorSubscribersPanel from "@/app/components/vendorDashboard/vendor/subs
 import VendorSubscribersSignUp from "@/app/components/vendorDashboard/vendor/subscribers/VendorSubscribersSignUp";
 import VendorSubscribersSteps from "@/app/components/vendorDashboard/vendor/subscribers/VendorSubscribersSteps";
 import { useSubscribersExport } from "@/app/hooks/dashboard/useSubscribersExport";
-import type { VendorSubscriberList } from "@/app/lib/dashboard/subscriberTypes";
+import type { PublishedNewsletter, VendorSubscriberList } from "@/app/lib/dashboard/subscriberTypes";
+import type { StoreCard } from "@/app/lib/global/catalogTypes";
 import type { Locale } from "@/app/lib/global/locales";
 import type { StoreStatus } from "@/app/lib/global/orderTypes";
 
@@ -22,21 +23,19 @@ export default function VendorSubscribersBoard({
   locale,
   list,
   q,
+  store,
   storeStatus,
-  scenario,
+  newsletter,
 }: {
   locale: Locale;
   list: VendorSubscriberList;
   q: string;
+  store: StoreCard;
   storeStatus: StoreStatus;
-  scenario: string;
+  newsletter: PublishedNewsletter | null;
 }) {
-  const { store, newsletter, total, latest_at } = list;
-  const { status, exportFile, hasExported } = useSubscribersExport({
-    locale,
-    storeSlug: store.slug,
-    scenario,
-  });
+  const { total, latest_at } = list;
+  const { status, exportFile, hasExported } = useSubscribersExport({ locale, storeSlug: store.slug });
   const signUp = (
     <VendorSubscribersSignUp
       locale={locale}
@@ -73,7 +72,7 @@ export default function VendorSubscribersBoard({
       />
       <div className="grid grid-cols-1 items-start gap-x-6 gap-y-6 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <div className="flex min-w-0 flex-col gap-6">
-          <VendorSubscribersPanel locale={locale} list={list} q={q} scenario={scenario} />
+          <VendorSubscribersPanel locale={locale} list={list} q={q} />
           <VendorSubscribersFile hasExported={hasExported} />
         </div>
         <div className="flex min-w-0 flex-col gap-6">

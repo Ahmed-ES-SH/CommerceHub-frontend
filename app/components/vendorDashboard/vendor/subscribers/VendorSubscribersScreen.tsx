@@ -1,20 +1,19 @@
+import { redirect } from "next/navigation";
 import FreshVisit from "@/app/components/global/FreshVisit";
 import VendorSubscribersBoard from "@/app/components/vendorDashboard/vendor/subscribers/VendorSubscribersBoard";
 import VendorSubscribersFailure from "@/app/components/vendorDashboard/vendor/subscribers/VendorSubscribersFailure";
 import VendorSubscribersHeading from "@/app/components/vendorDashboard/vendor/subscribers/VendorSubscribersHeading";
-import { getSampleStore } from "@/app/helpers/dashboard/getSampleStore";
 import { getVendorSubscribers } from "@/app/helpers/dashboard/getVendorSubscribers";
 import { subscribersAddress } from "@/app/helpers/dashboard/vendorSubscribersView";
-import { requireStoreOwner } from "@/app/helpers/global/currentUser";
-import { getMockScenario } from "@/app/helpers/global/getMockScenario";
+import { redirectToSignIn, requireStoreOwner } from "@/app/helpers/global/currentUser";
 import type { Locale } from "@/app/lib/global/locales";
+import { routes } from "@/app/lib/global/routes";
 
 export type VendorSubscribersSearchParams = Promise<Record<string, string | string[] | undefined>>;
 
 /*
   The seller's newsletter subscribers (build notes 21). The search word and
-  the page come from the address, and the state switch (?mock=) picks the
-  sample state.
+  the page come from the address.
 */
 export default async function VendorSubscribersScreen({
   locale,
@@ -23,17 +22,17 @@ export default async function VendorSubscribersScreen({
   locale: Locale;
   searchParams: VendorSubscribersSearchParams;
 }) {
-  await requireStoreOwner(locale);
-  const params = await searchParams;
-  const scenario = getMockScenario(params);
-  const { q, page } = subscribersAddress(params);
-  const store = getSampleStore(params);
-  const outcome = await getVendorSubscribers({ q: q || undefined, page }, scenario);
+  const me = await requireStoreOwner(locale);
+  const { q, page } = subscribersAddress(await searchParams);
+  const result = await getVendorSubscribers({ q, page }, locale);
+  if (result.kind === "signedOut") return redirectToSignIn(locale);
+  // Deleted since the sign-in data above was read.
+  if (result.kind === "noStore") redirect(routes.vendor.createStore(locale));
 
-  if (!outcome.ok) {
+  if (result.kind === "unavailable") {
     return (
       <>
-        <VendorSubscribersHeading locale={locale} storeName={store.name} latestAt={null} />
+        <VendorSubscribersHeading locale={locale} storeName={me.store.name} latestAt={null} />
         <VendorSubscribersFailure />
       </>
     );
@@ -43,10 +42,11 @@ export default async function VendorSubscribersScreen({
     <FreshVisit>
       <VendorSubscribersBoard
         locale={locale}
-        list={outcome.list}
+        list={result.list}
         q={q}
-        storeStatus={store.status}
-        scenario={scenario}
+        store={result.store}
+        storeStatus={result.status}
+        newsletter={result.newsletter}
       />
     </FreshVisit>
   );

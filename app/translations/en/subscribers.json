@@ -16,6 +16,7 @@
       "one": "File with {count} subscriber downloaded",
       "other": "File with {count} subscribers downloaded"
     },
+    "doneUncounted": "File downloaded",
     "failed": "The file wasn't created. Try again."
   },
   "steps": {
@@ -37,7 +38,7 @@
   "list": {
     "title": "Your list",
     "order": "Newest first",
-    "hidden": "Real people's emails are hidden in the demo, also in the file."
+    "hidden": "Real people's emails are hidden in the demo, also in the file, where they have no unsubscribe link."
   },
   "search": {
     "label": "Search emails",
@@ -75,7 +76,7 @@
     "text": "Only people who are subscribed now. Anyone who unsubscribed is left out.",
     "columns": {
       "email": { "term": "Email", "detail": "One address per row" },
-      "signedUp": { "term": "Signed up", "detail": "The date they joined" },
+      "signedUp": { "term": "Signed up", "detail": "Date and time of their latest sign-up, in UTC" },
       "unsubscribeLink": { "term": "Unsubscribe link", "detail": "Each person has their own link" }
     },
     "again": "Export a new file before each newsletter, so people who unsubscribed are left out."

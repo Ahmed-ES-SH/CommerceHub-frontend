@@ -4,7 +4,7 @@ import { useTranslation } from "@/app/hooks/global/useTranslations";
 import type { UnsubscribeView } from "@/app/hooks/website/useUnsubscribePage";
 
 type UnsubscribeAwningProps = {
-  view: UnsubscribeView;
+  kind: UnsubscribeView["kind"];
   /** The store's name, when the link can be trusted and the store still exists. */
   storeName: string | null;
   headingRef: RefObject<HTMLHeadingElement | null>;
@@ -13,30 +13,32 @@ type UnsubscribeAwningProps = {
 type UnsubscribeAwningTexts = ReturnType<typeof useTranslation<"unsubscribe.awning">>;
 
 function awningHeading(
-  view: UnsubscribeView,
+  kind: UnsubscribeView["kind"],
   storeName: string | null,
   t: UnsubscribeAwningTexts,
 ): ReactNode {
-  if (view === "invalid") return t.invalidTitle;
-  if (view === "done") return t.doneTitle;
-  return richMessage(t.question, { store: <bdi>{storeName}</bdi> });
+  if (kind === "wrongLink") return t.invalidTitle;
+  if (kind === "done") return t.doneTitle;
+  if (kind === "question") return richMessage(t.question, { store: <bdi>{storeName}</bdi> });
+  return t.uncheckedTitle;
 }
 
 function awningLede(
-  view: UnsubscribeView,
+  kind: UnsubscribeView["kind"],
   storeName: string | null,
   t: UnsubscribeAwningTexts,
 ): ReactNode {
-  if (view === "invalid") return t.invalidLede;
-  if (view === "done") return storeName ? richMessage(t.doneLede, { store: <bdi>{storeName}</bdi> }) : null;
-  return t.lede;
+  if (kind === "wrongLink") return t.invalidLede;
+  if (kind === "question") return t.lede;
+  if (kind === "done" && storeName) return richMessage(t.doneLede, { store: <bdi>{storeName}</bdi> });
+  return null;
 }
 
 /* The awning says what the page is about; a failure or a result changes its words. */
-export default function UnsubscribeAwning({ view, storeName, headingRef }: UnsubscribeAwningProps) {
+export default function UnsubscribeAwning({ kind, storeName, headingRef }: UnsubscribeAwningProps) {
   const t = useTranslation("unsubscribe.awning");
-  const heading = awningHeading(view, storeName, t);
-  const lede = awningLede(view, storeName, t);
+  const heading = awningHeading(kind, storeName, t);
+  const lede = awningLede(kind, storeName, t);
 
   return (
     <header className="awning-compact focus-on-dark z-2">

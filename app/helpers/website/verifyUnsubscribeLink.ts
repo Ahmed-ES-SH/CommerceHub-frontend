@@ -1,58 +1,56 @@
-import { storeBySlug } from "@/app/helpers/website/catalogIndex";
-import type { StoreCard } from "@/app/lib/global/catalogTypes";
+import "server-only";
+import { headers } from "next/headers";
+import { clientIp } from "@/app/helpers/global/clientIp";
+import { secondsToWait } from "@/app/helpers/global/secondsToWait";
+import { toStoreCard } from "@/app/helpers/website/catalogMappers";
+import { callLaravel } from "@/app/lib/global/laravelApi";
+import type {
+  UnsubscribeLink,
+  UnsubscribeLinkValues,
+  UnsubscribeStore,
+} from "@/app/lib/website/unsubscribe";
+import { apiUnsubscribePageSchema, type ApiUnsubscribeStore } from "@/app/lib/website/unsubscribeSchemas";
 
 /*
-  The three values of an unsubscribe link (build notes 21). The email is
-  personal, so this helper only reads the link: it never writes the address
-  anywhere, and neither does the page.
+  Asks Laravel about an unsubscribe link (GET /api/newsletter/unsubscribe),
+  which changes nothing. It reads the request, so it is never cached. The email
+  is personal: nothing here writes it anywhere.
 */
 
-/** What a valid link may show of the store. A deleted store has no name to give. */
-export type UnsubscribeStore =
-  | { state: "active"; store: StoreCard }
-  | { state: "suspended"; name: string }
-  | { state: "deleted" };
-
-export type UnsubscribeLinkValues = {
-  store: string;
-  email: string;
-  signature: string;
-};
-
-export type UnsubscribeLink =
-  | { valid: true; email: string; store: UnsubscribeStore; request: UnsubscribeLinkValues }
-  | { valid: false };
-
-/*
-  One sample signature works in the demo, for a link such as
-  /en/unsubscribe?store=copper-kettle&email=mona.hassan@example.com&signature=sample-signature
-
-  SWAP POINT: replace this check with GET /api/newsletter/unsubscribe and
-  keep its answer: an unknown or already unsubscribed address gets the same
-  success page, and a wrong signature answers 403.
-*/
-const SAMPLE_SIGNATURE = "sample-signature";
+function toUnsubscribeStore(store: ApiUnsubscribeStore): UnsubscribeStore {
+  if (!store) return { state: "deleted" };
+  if (!store.card) return { state: "closed", name: store.name };
+  // Only a store that can sell has a card; the mapper's own status is a sample one.
+  return { state: "open", store: { ...toStoreCard(store.card), status: "active" } };
+}
 
 /**
- * Reads the link the email carried. A link that is incomplete or carries the
- * wrong signature is answered with { valid: false }, which names no store and
- * no address, because the link cannot be trusted (build notes 21).
+ * What the link of an email is worth. Only Laravel's 403 makes it a wrong
+ * link: any other failure means it couldn't be checked.
  */
-export function verifyUnsubscribeLink(link: UnsubscribeLinkValues): UnsubscribeLink {
-  if (!link.store || !link.email || !link.signature) return { valid: false };
-  if (link.signature !== SAMPLE_SIGNATURE) return { valid: false };
+export async function verifyUnsubscribeLink({
+  store,
+  email,
+  signature,
+}: UnsubscribeLinkValues): Promise<UnsubscribeLink> {
+  if (!store || !email || !signature) return { kind: "wrongLink" };
+  const request: UnsubscribeLinkValues = { store, email, signature };
 
-  const request: UnsubscribeLinkValues = {
-    store: link.store,
-    email: link.email,
-    signature: link.signature,
-  };
-  const store = storeBySlug.get(link.store);
-  if (!store || store.status === "rejected" || store.status === "pending") {
-    return { valid: true, email: link.email, store: { state: "deleted" }, request };
+  const answer = await callLaravel(
+    {
+      method: "GET",
+      path: `/api/newsletter/unsubscribe?${new URLSearchParams(request)}`,
+      clientIp: clientIp(await headers()),
+    },
+    apiUnsubscribePageSchema,
+  );
+  if (answer.kind === "ok") {
+    const { data } = answer.data;
+    return { kind: "valid", email: data.email, store: toUnsubscribeStore(data.store), request };
   }
-  if (store.status === "suspended") {
-    return { valid: true, email: link.email, store: { state: "suspended", name: store.name }, request };
+  if (answer.kind === "refused") {
+    if (answer.status === 403 && answer.error.code === "FORBIDDEN") return { kind: "wrongLink" };
+    if (answer.status === 429) return { kind: "tooMany", seconds: secondsToWait(answer.retryAfter) };
   }
-  return { valid: true, email: link.email, store: { state: "active", store }, request };
+  return { kind: "unchecked" };
 }

@@ -22,7 +22,8 @@ export default function UnsubscribeDonePanel({ email, storeName, storeHref, home
 
   return (
     <div className="flex flex-col gap-6 rounded-2xl bg-canvas-white p-6 max-sm:p-4">
-      <div className="flex items-start gap-4">
+      {/* On a phone the check stands above, so the address gets the panel's whole width. */}
+      <div className="flex items-start gap-4 max-sm:flex-col">
         <span aria-hidden="true" className="grid size-12 shrink-0 place-items-center rounded-full bg-marigold">
           <Check className="size-6 text-night-ink" strokeWidth={3} />
         </span>

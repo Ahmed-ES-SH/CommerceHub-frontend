@@ -1,6 +1,6 @@
-/** Saves a text as a CSV file. The click only starts the download, so the address is released a moment later. */
-export function downloadCsv(fileName: string, text: string): void {
-  const url = URL.createObjectURL(new Blob([text], { type: "text/csv;charset=utf-8" }));
+/** Saves a CSV file byte for byte. The click only starts the download, so the address is released a moment later. */
+export function downloadCsv(fileName: string, file: Blob): void {
+  const url = URL.createObjectURL(file);
   const link = document.createElement("a");
   link.href = url;
   link.download = fileName;
