@@ -5,7 +5,6 @@ import AdminUsersLoading from "@/app/components/adminDashboard/admin/users/Admin
 import AdminUsersScreen, {
   type AdminUsersSearchParams,
 } from "@/app/components/adminDashboard/admin/users/AdminUsersScreen";
-import AdminSampleNote from "@/app/components/adminDashboard/shared/AdminSampleNote";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
 import { hasLocale } from "@/app/lib/global/locales";
 
@@ -30,11 +29,8 @@ export default async function AdminUsersPage({ params, searchParams }: AdminUser
   if (!hasLocale(locale)) notFound();
 
   return (
-    <>
-      <AdminSampleNote />
-      <Suspense fallback={<AdminUsersLoading locale={locale} />}>
-        <AdminUsersScreen locale={locale} searchParams={searchParams} />
-      </Suspense>
-    </>
+    <Suspense fallback={<AdminUsersLoading locale={locale} />}>
+      <AdminUsersScreen locale={locale} searchParams={searchParams} />
+    </Suspense>
   );
 }

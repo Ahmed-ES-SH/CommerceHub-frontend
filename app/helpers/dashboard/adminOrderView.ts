@@ -10,7 +10,10 @@ import type {
 /** The order number in the heading takes the focus when "Cancel and refund" has worked. */
 export const ADMIN_ORDER_TITLE_ID = "admin-order-title";
 
-/** What "Where the money is now" says; "held" and "stillOwed" are the two kinds of a failed refund. */
+/**
+ * What "Where the money is now" says. A failed refund is "held" or "stillOwed"
+ * while its alert is open, and "refundFailed" after that.
+ */
 export type AdminMoneyState =
   | "nothingYet"
   | "share"
@@ -21,6 +24,7 @@ export type AdminMoneyState =
   | "refundStopped"
   | "stillOwed"
   | "held"
+  | "refundFailed"
   | "unavailable";
 
 /** The cancel row: the button, the sentence that it is too late, or nothing. */
@@ -92,12 +96,24 @@ export function refundWasStopped({ payment_status, alerts }: Pick<AdminOrder, "p
 
 const REFUND_NOT_ARRIVED: readonly AdminMoneyState[] = ["returning", "stillOwed", "held"];
 
+/*
+  Only an open alert lets the page say that the money is still owed. Once it is
+  resolved the customer may have been paid by hand, which CommerceHub can't see.
+*/
+function moneyState(order: AdminOrder): AdminMoneyState {
+  if (refundWasStopped(order)) return "refundStopped";
+  const state = rowOf(order)?.money ?? "unavailable";
+  if (state !== "stillOwed" && state !== "held") return state;
+  const open = order.alerts.some((alert) => alert.type === "refund_failed" && alert.state === "open");
+  return open ? state : "refundFailed";
+}
+
 /** Every amount is the server's. `now` decides only between "On hold until" and "Available since". */
 export function adminOrderMoney(order: AdminOrder, now: number): AdminOrderMoney {
-  const stopped = refundWasStopped(order);
-  const state = stopped ? "refundStopped" : (rowOf(order)?.money ?? "unavailable");
-  // A stopped refund may have reached the customer, so no "returned so far" is claimed for it.
+  const state = moneyState(order);
   const notArrived = REFUND_NOT_ARRIVED.includes(state);
+  // The money may have reached the customer, so no "returned so far" is claimed for these.
+  const unconfirmed = state === "refundStopped" || state === "refundFailed";
   // The API names a fee and a share for every order, but money moved only if the sale was credited.
   const credited = order.available_at !== null;
   const { reversed_share_cents: reversedCents, reversed_at: reversedAt } = order;
@@ -105,7 +121,7 @@ export function adminOrderMoney(order: AdminOrder, now: number): AdminOrderMoney
 
   return {
     state,
-    customerCents: notArrived || stopped || state === "returned" ? order.paid_amount_cents : null,
+    customerCents: notArrived || unconfirmed || state === "returned" ? order.paid_amount_cents : null,
     returnedCents: notArrived ? 0 : null,
     shareCents: credited ? order.vendor_share_cents - (reversedCents ?? 0) : 0,
     feeCents: credited && !takenBack ? order.platform_fee_cents : 0,

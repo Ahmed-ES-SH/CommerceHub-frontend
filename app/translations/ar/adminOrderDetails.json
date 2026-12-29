@@ -18,10 +18,6 @@
     "retrying": "جارٍ المحاولة…"
   },
   "alert": {
-    "titles": {
-      "auto_refund_order_not_payable": "وصلت دفعة متأخرة",
-      "auto_refund_amount_mismatch": "دُفع مبلغ غير مطابق"
-    },
     "stillOwed": "لم يصل هذا المبلغ إلى {customer} بعد",
     "refundedSince": "أُعيد المبلغ لاحقًا إلى {customer}",
     "requestFailing": "يتكرر فشل طلب الاسترداد",
@@ -29,6 +25,7 @@
     "sentBack": "أُعيد إلى {customer}",
     "beingSentBack": "تجري إعادته إلى {customer}",
     "notSentBack": "لم يُعَد هذا المبلغ إلى {customer} بعد",
+    "automaticRefundFailed": "فشل الاسترداد التلقائي إلى {customer}",
     "lateBy": {
       "zero": "وصل المبلغ بعد انتهاء صلاحية الطلب مباشرةً.",
       "one": "وصل المبلغ بعد انتهاء صلاحية الطلب بدقيقة واحدة.",
@@ -46,12 +43,12 @@
     "checkBeforeRepay": "تأكد في Stripe مما إذا كان المبلغ قد أُعيد. إن كان قد أُعيد، فحدّد هذا التنبيه كمحلول، ولا يلزم شيء آخر.",
     "resolveBeforeRepay": "وإن لم يكن قد أُعيد، فلا تدفع بعد. حدّد هذا التنبيه كمحلول أولًا ليتوقف CommerceHub عن طلب الاسترداد.",
     "repayIfMissing": "ثم راجِع Stripe مرة أخرى. إن لم تجد استردادًا، فأرسل {amount} من هناك، أو ادفع المبلغ إلى {customer} بطريقة أخرى.",
-    "stopsAutomaticRefund": "تحديد التنبيه كمحلول يوقف الاسترداد التلقائي ولا يرسل أي مبلغ. بعد ذلك، راجِع Stripe مرة أخرى. فإن لم تجد استردادًا، فما زال عليك دفع {amount} إلى {customer}.",
-    "refundStopped": "توقّف الاسترداد التلقائي. إن لم تجد استردادًا في Stripe، فما زال عليك دفع {amount} إلى {customer}.",
+    "refundStopped": "توقّف الاسترداد التلقائي ولم يتأكد وصول المبلغ. إن لم تجد استردادًا في Stripe ولم يُدفع المبلغ إلى {customer} بطريقة أخرى، فأرسل {amount} إلى العميل.",
     "comeBack": "عُد إلى هنا وحدّد التنبيه كمحلول.",
     "checkRefund": "تأكد في Stripe من وصول المبلغ المُعاد، ثم حدّد التنبيه كمحلول.",
     "compare": "قارن هذا الطلب بالدفعة في Stripe، ثم حدّد التنبيه كمحلول.",
     "resolve": "حدّده كمحلول",
+    "seeAll": "اعرض كل التنبيهات",
     "resolvedBy": "حُلّ التنبيه بواسطة {name} في {date}",
     "formerAdmin": "مشرف سابق"
   },
@@ -108,6 +105,7 @@
     "refundStopped": "لم يتأكد استرداد المبلغ إلى {customer}",
     "stillOwed": "ما زال مستحقًا للعميل",
     "held": "يحتفظ به CommerceHub لصالح {customer}",
+    "refundFailed": "فشل استرداد المبلغ إلى {customer}",
     "share": "حصة {store}",
     "shareTakenBack": "حصة {store}، استُردت في {date}",
     "fee": "عمولة المنصة",

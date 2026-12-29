@@ -5,6 +5,7 @@ import FormDialog from "@/app/components/global/FormDialog";
 import OrderNumber from "@/app/components/global/OrderNumber";
 import TextareaField from "@/app/components/global/form/TextareaField";
 import { adminAlertNoteTooLong } from "@/app/helpers/dashboard/adminAlertNote";
+import type { ResolveProblem } from "@/app/helpers/dashboard/resolveOrderAlert";
 import { richMessage } from "@/app/helpers/global/richMessage";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 
@@ -12,12 +13,11 @@ type Props = {
   /** The alert's title, as the page the dialog opens on words it. */
   typeTitle: string;
   orderNumber: string | null;
-  storeName: string;
+  /** Null for an alert without an order. */
+  storeName: string | null;
   busy: boolean;
-  /** The API refused the note as too long. */
-  noteTooLong: boolean;
   /** Why nothing was saved; null without a failed try. */
-  error: string | null;
+  problem: ResolveProblem | null;
   onCancel: () => void;
   onConfirm: (note: string) => void;
   /** What resolving does and doesn't do, when money is involved. */
@@ -34,13 +34,14 @@ export default function AdminAlertResolveDialog({
   orderNumber,
   storeName,
   busy,
-  noteTooLong,
-  error,
+  problem,
   onCancel,
   onConfirm,
   children,
 }: Props) {
   const t = useTranslation("adminFrame.alertsPage");
+  const tooMany = useTranslation("adminOrderDetails.dialog.tooMany");
+  const problemTexts = { tooLong: null, failed: t.resolveFailed, tooMany };
   const [note, setNote] = useState("");
   const [tooLong, setTooLong] = useState(false);
   const field = useRef<HTMLTextAreaElement>(null);
@@ -63,7 +64,7 @@ export default function AdminAlertResolveDialog({
     onConfirm(note);
   }
 
-  const prompt = richMessage(t.resolvePrompt, {
+  const prompt = richMessage(storeName === null ? t.resolvePromptNoStore : t.resolvePrompt, {
     type: typeTitle,
     order: orderNumber ? <OrderNumber number={orderNumber} /> : t.noOrder,
     store: <bdi>{storeName}</bdi>,
@@ -82,7 +83,7 @@ export default function AdminAlertResolveDialog({
       cancelLabel={t.cancel}
       closeLabel={t.closeDialog}
       busy={busy}
-      error={error}
+      error={problem && problemTexts[problem]}
       onSubmit={submit}
     >
       {children}
@@ -91,7 +92,7 @@ export default function AdminAlertResolveDialog({
         id="alert-resolution-note"
         label={t.noteLabel}
         hint={t.noteHint}
-        error={tooLong || noteTooLong ? t.tooLong : null}
+        error={tooLong || problem === "tooLong" ? t.tooLong : null}
         dir="auto"
         rows={4}
         disabled={busy}

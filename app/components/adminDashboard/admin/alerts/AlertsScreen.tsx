@@ -2,12 +2,12 @@ import { Suspense } from "react";
 import AlertsData from "@/app/components/adminDashboard/admin/alerts/AlertsData";
 import AlertsHeading from "@/app/components/adminDashboard/admin/alerts/AlertsHeading";
 import AlertsLoading from "@/app/components/adminDashboard/admin/alerts/AlertsLoading";
+import { adminAlertsAddress } from "@/app/helpers/dashboard/adminAlertsAddress";
 import { requirePlatformAdmin } from "@/app/helpers/global/currentUser";
-import { firstValue } from "@/app/helpers/global/firstValue";
-import { getMockScenario } from "@/app/helpers/global/getMockScenario";
+import type { AdminAddress } from "@/app/lib/dashboard/adminTypes";
 import type { Locale } from "@/app/lib/global/locales";
 
-export type AlertsSearchParams = Promise<Record<string, string | string[] | undefined>>;
+export type AlertsSearchParams = Promise<AdminAddress>;
 
 /* D7 Alerts (build notes 10). The state, filters and page come from the address. */
 export default async function AlertsScreen({
@@ -18,17 +18,16 @@ export default async function AlertsScreen({
   searchParams: AlertsSearchParams;
 }) {
   await requirePlatformAdmin(locale);
-  const address = await searchParams;
-  const scenario = getMockScenario(address);
+  const address = adminAlertsAddress(await searchParams);
 
   return (
     <>
       <AlertsHeading locale={locale} />
       <Suspense
-        key={`${firstValue(address.state)}|${firstValue(address.type)}|${firstValue(address.store)}|${firstValue(address.page)}|${scenario}`}
+        key={`${address.state}|${address.type}|${address.store}|${address.page}`}
         fallback={<AlertsLoading locale={locale} part="list" />}
       >
-        <AlertsData locale={locale} address={address} scenario={scenario} />
+        <AlertsData locale={locale} address={address} />
       </Suspense>
     </>
   );

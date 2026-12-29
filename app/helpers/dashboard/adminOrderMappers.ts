@@ -28,7 +28,7 @@ import {
 
 /* How the admin's answers map onto adminTypes.ts and orderTypes.ts. */
 
-function toAdminStoreSummary(store: ApiAdminOrderStore): AdminOrderStoreSummary {
+export function toAdminStoreSummary(store: ApiAdminOrderStore): AdminOrderStoreSummary {
   return { ...toStoreLook(store), initials: store.initials };
 }
 

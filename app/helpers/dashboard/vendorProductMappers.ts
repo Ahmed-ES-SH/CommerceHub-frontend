@@ -14,7 +14,8 @@ import type {
   VendorProductVariant,
   VendorStockMovement,
 } from "@/app/lib/dashboard/vendorTypes";
-import type { CategoryRef, CategoryTree } from "@/app/lib/global/catalogTypes";
+import type { ApiProductImage } from "@/app/lib/website/catalogSchemas";
+import type { CategoryRef, CategoryTree, ImageResource } from "@/app/lib/global/catalogTypes";
 
 /*
   Laravel's product shapes onto vendorTypes.ts. Ids are integers there and
@@ -43,6 +44,11 @@ function productBasics(record: ApiVendorProduct | ApiVendorProductSummary, tree:
   };
 }
 
+/** The photo of a product's row, at the size a list shows it. */
+export function toRowImage(image: ApiProductImage, productName: string): ImageResource {
+  return { ...mapProductImage(image, productName), url: cardImageUrl(image.urls) };
+}
+
 export function toVendorProductSummary(
   record: ApiVendorProductSummary,
   tree: CategoryTree[],
@@ -58,7 +64,7 @@ export function toVendorProductSummary(
     reserved: record.reserved,
     available: record.available,
     variants_count: record.variants_count,
-    image: image && { ...mapProductImage(image, record.name), url: cardImageUrl(image.urls) },
+    image: image && toRowImage(image, record.name),
     low_stock: record.low_stock,
     sold_out: record.sold_out,
     options,

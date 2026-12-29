@@ -2,21 +2,13 @@ import AdminUserRoleBadges from "@/app/components/adminDashboard/admin/users/Adm
 import AdminUserStoreCell from "@/app/components/adminDashboard/admin/users/AdminUserStoreCell";
 import AdminUsersAvatar from "@/app/components/adminDashboard/admin/users/AdminUsersAvatar";
 import LocalTime from "@/app/components/global/LocalTime";
-import type { AdminUserListItem } from "@/app/helpers/dashboard/adminUsersView";
 import { formatNumber } from "@/app/helpers/global/formatNumber";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
+import type { AdminUserRow } from "@/app/lib/dashboard/adminTypes";
 import type { Locale } from "@/app/lib/global/locales";
 
 /* The users as blocks for phones and tablets: person, email, roles and store, orders and joined date. */
-export default function AdminUsersList({
-  locale,
-  users,
-  scenario,
-}: {
-  locale: Locale;
-  users: AdminUserListItem[];
-  scenario: string;
-}) {
+export default function AdminUsersList({ locale, users }: { locale: Locale; users: AdminUserRow[] }) {
   const t = getTranslations(locale, "users").table;
 
   return (
@@ -24,7 +16,7 @@ export default function AdminUsersList({
       {users.map((user) => (
         <li key={user.id} className="flex flex-col gap-3 py-4">
           <div className="flex min-w-0 items-start gap-3.5">
-            <AdminUsersAvatar />
+            <AdminUsersAvatar name={user.name} />
             <div className="min-w-0 flex-1">
               <p className="text-[1rem] font-bold text-night-ink wrap-anywhere">
                 <bdi>{user.name}</bdi>
@@ -37,7 +29,7 @@ export default function AdminUsersList({
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <AdminUserRoleBadges locale={locale} user={user} />
-            <AdminUserStoreCell locale={locale} store={user.store} scenario={scenario} />
+            <AdminUserStoreCell locale={locale} store={user.store} />
           </div>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[0.9rem] text-dusk-ink">
             <span>

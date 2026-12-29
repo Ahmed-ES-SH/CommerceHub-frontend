@@ -7,8 +7,8 @@ import AdminStoresList from "@/app/components/adminDashboard/admin/stores/AdminS
 import AdminStoresNoMatch from "@/app/components/adminDashboard/admin/stores/AdminStoresNoMatch";
 import AdminStoresTable from "@/app/components/adminDashboard/admin/stores/AdminStoresTable";
 import { storeSort, storesHref } from "@/app/helpers/dashboard/adminStoresView";
+import { filterValue } from "@/app/helpers/dashboard/filterValue";
 import { getAdminStores } from "@/app/helpers/dashboard/getAdminStores";
-import { filterValue } from "@/app/helpers/dashboard/vendorIndex";
 import { firstValue } from "@/app/helpers/global/firstValue";
 import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { formatNumber } from "@/app/helpers/global/formatNumber";

@@ -10,7 +10,10 @@ import type { AdminStoreDetails, AdminStoreHistory } from "@/app/lib/dashboard/a
 import type { Locale } from "@/app/lib/global/locales";
 import { routes } from "@/app/lib/global/routes";
 
-/* The store's own words and details, and who owns it. */
+const linkClass =
+  "relative inline-block font-semibold text-awning-cobalt hover:underline after:absolute after:inset-x-0 after:top-1/2 after:h-11 after:-translate-y-1/2 after:content-['']";
+
+/* The store's own words and details, and who owns it. A masked owner's name is no link to Users. */
 export default function AdminStoreSays({
   locale,
   store,
@@ -35,7 +38,7 @@ export default function AdminStoreSays({
               href={routes.store(locale, store.slug)}
               target="_blank"
               rel="noopener noreferrer"
-              className="relative inline-block font-semibold text-awning-cobalt hover:underline after:absolute after:inset-x-0 after:top-1/2 after:h-11 after:-translate-y-1/2 after:content-['']"
+              className={linkClass}
             >
               {addressText}
               <span className="sr-only"> {t.opensInNewTab}</span>
@@ -59,7 +62,13 @@ export default function AdminStoreSays({
           )}
         </DetailRow>
         <DetailRow label={t.owner} align="baseline">
-          <bdi className="font-semibold">{store.owner.name}</bdi>
+          {store.owner.is_hidden ? (
+            <bdi className="font-semibold">{store.owner.name}</bdi>
+          ) : (
+            <Link href={routes.admin.users(locale, { q: store.owner.name })} className={linkClass}>
+              <bdi>{store.owner.name}</bdi>
+            </Link>
+          )}
           <bdi dir="ltr" className="block text-[0.86rem] font-normal text-dusk-ink">
             {store.owner.email}
           </bdi>

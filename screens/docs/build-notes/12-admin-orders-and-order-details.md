@@ -37,6 +37,7 @@ For the developer, **not for Stitch**. This is the content for the states, mobil
 
 - **Wrong amount** (CH-000118): the order was never confirmed, so share and fee are always $0.00. The receipt shows the order total $82.26 and, in #b42318 with an icon, "Julia Stone paid $72.26".
 - **Delivery** is only a badge and entries in the timeline. The admin never changes it.
+- The customer's name opens Users, searched for that name, unless it is hidden (plan 14).
 - With a coupon, the receipt adds a line under Subtotal: "Discount (KILN10)" −$32.20. The fee is 5% of the subtotal after the discount.
 - The "Store" panel shows the store's status badge. "Open store" opens Store details. The order keeps its items, names and prices even if the store changes them later.
 - **Several items:** one row per product with a 120px photo. "Back in stock since" shows only for a cancelled order that had been paid and confirmed.
@@ -51,7 +52,10 @@ For the developer, **not for Stitch**. This is the content for the states, mobil
 | Payment message failed | Payment message failed | "A message from Stripe couldn't be processed after several tries." | "Compare this order with the payment in Stripe, then mark the alert as resolved." |
 
 - For the late payment and the wrong amount, say "being sent back" while the payment status is Refund in progress.
-- These two titles say only what arrived, because the refund can still be on its way, stopped or failed. The resolve dialog opened here uses them too. The Alerts page keeps its own titles (brief 10).
+- When the payment status is Refund failed, say "The automatic refund to {customer} failed", and the step is to compare the order with the payment in Stripe.
+- Only an open "Refund failed" alert says that the customer is still owed the money. Once it is resolved, the admin may have paid by hand, which CommerceHub can't see: the alert says "The refund of $87.96 to Adam Reed failed", and "Where the money is now" says "The refund to Adam Reed failed", with no "returned so far".
+- When the automatic refund was stopped (Refund in progress, and a "Refund failed" alert was resolved), an open alert has the steps "Find this payment in Stripe.", "The automatic refund was stopped and isn't confirmed. If Stripe shows no refund and nobody has paid {customer} another way, send them the {amount}." and "Come back and mark the alert as resolved." The resolved "Refund failed" panel repeats the middle sentence, so the reminder to pay stays on the page.
+- These two titles say only what arrived, because the refund can still be on its way, stopped or failed. The resolve dialog and the Alerts page use them too.
 - With two open alerts, "Refund failed" comes first and the other one is under it.
 - "Mark as resolved" opens the same dialog as on the Alerts page (brief 10). After it, the dark panel is replaced by a white one: "Alert resolved by Sara Nabil on Dec 12", with the note. The payment badge still says "Refund failed".
 

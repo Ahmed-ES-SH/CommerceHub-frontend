@@ -523,7 +523,7 @@ Like V8, with the store and a full timeline that also shows the payment event be
 
 **Purpose:** make sure no customer who paid is forgotten.
 
-**Show per alert:** type, short message, store, order, date raised. Open alerts first, newest first. Resolved alerts stay in a separate view, with who resolved them, when, and the note.
+**Show per alert:** type, short message, store, order, date raised. Open alerts first: those that need action, then the rest, each newest first. Resolved alerts stay in a separate view, with who resolved them, when, and the note.
 
 | Type | Meaning |
 |---|---|

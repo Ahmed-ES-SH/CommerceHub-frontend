@@ -258,7 +258,7 @@ Open point for P2: orders reference stores and users with `ON DELETE RESTRICT`, 
 - **Deduplication:** a partial unique index allows **one open alert per `(type, order_id)`**. Raising is an `INSERT … ON CONFLICT DO NOTHING`, so webhook retries cannot flood the inbox.
 - Alerts are raised **after commit** of the transaction that caused them (`afterCommit`).
 - **Resolving:** an admin marks an alert resolved with an optional note (`resolved_at`, `resolved_by`, `resolution_note`). Resolved alerts stay for audit. The demo admin cannot resolve (`DEMO_READ_ONLY`).
-- Dashboard: open alerts newest first (`admin_alerts_open_index`), with a count badge in the admin nav.
+- Dashboard: open alerts that need action first, then newest, with a count badge in the admin nav.
 - Email notification to admins on new alerts: P2 (guess).
 
 ---

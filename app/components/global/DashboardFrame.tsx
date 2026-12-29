@@ -16,6 +16,8 @@ export type DashboardNavItem = {
   href: string;
   /** The icon at the start of the row. */
   icon: ReactNode;
+  /** After the word, such as a count; it places itself at the end of the row. */
+  badge?: ReactNode;
   /**
     The row is current only on its own address, and not on the pages under
     it. The dashboard's own page uses it.
@@ -40,6 +42,8 @@ export type DashboardFrameProps = {
   labels: DashboardFrameLabels;
   /** The rows of the navigation, in order. */
   nav: DashboardNavItem[];
+  /** On the menu button of small screens, such as a count; it places itself there. */
+  menuBadge?: ReactNode;
   /** A band under the top bar: the demo strip of the admin dashboard. */
   strip?: ReactNode;
   /** Beside the logo: the store's name. */
@@ -65,6 +69,7 @@ export default function DashboardFrame({
   locale,
   labels,
   nav,
+  menuBadge,
   strip,
   brand,
   actions,
@@ -86,7 +91,7 @@ export default function DashboardFrame({
         </a>
         <div className="flex w-full items-center justify-between gap-2 sm:gap-4">
           <div className="flex min-w-0 items-center gap-2 sm:gap-4">
-            <DashboardMobileMenu items={nav} labels={labels} extra={panelExtra} />
+            <DashboardMobileMenu items={nav} labels={labels} badge={menuBadge} extra={panelExtra} />
             <SiteLogo href={routes.home(locale)} label={common.header.home} />
             {brand}
           </div>

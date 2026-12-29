@@ -1,7 +1,7 @@
 # Contract: What the API Doesn't Send Yet
 
-Collected from the "Good to know" parts of the build notes and the backend's contracts. None of it blocks
-this feature, because the screens use sample data. Each must be settled before its page is connected.
+Collected from the "Good to know" parts of the build notes and the backend's contracts. None of it blocked
+building the screens on sample data. Each must be settled before its page is connected.
 
 | Screen | Missing | Notes |
 |---|---|---|
@@ -12,10 +12,8 @@ this feature, because the screens use sample data. Each must be settled before i
 | V2, V10 | A store photo. Laravel has no column, endpoint or public field, so both pages hide it | Plan 05, D1 |
 | V10 | `product_count` of the seller's store counts products of every status, so the directory preview can show more than shoppers see | Plan 05 |
 | V10 | A demo flag on the store. The page uses `me.is_demo`, so it offers "Delete store" for a demo store owned by another account, and Laravel refuses it | Plan 05 |
-| V3 | `GET /vendor/stats` has one `from` and `to` for everything. The revenue and best sellers need 30 days, the orders by status need all orders | 04 |
-| D2 | The store list sends no product photos, so the review queue and the Overview's waiting stores show none. Store details has them (`window_photos`) | 11, plan 06 |
-| D9 | The joined date and the three counts | 13 |
-| D11 | See "Needed from the API" in the notes | 22 |
+| D2, D11 | The store list and the platform stats send no product photos, so the review queue and the Overview's waiting and top stores show a logo or an icon. Store details has them (`window_photos`) | 11, 22, plan 06 |
+| D5 | The order list's `meta.oldest_failed_refund` doesn't say that the refund was stopped, so the failed-refund panel can't say it and sends the admin to Stripe | Plan 14 |
 | Home, /stores, W1, W2 | Store `category`, store hero image, store status and product `icon` (frontend-only fallbacks in `catalogFallback.ts`; the cart, checkout, payment result and order pages show a stand-in icon too) | Plan 02 |
 | /stores | `GET /stores/{slug}/categories`: the category filter fetches every store's products | Plan 02 |
 | /search | `store` and `sort` params on `GET /api/search`: `/search` applies `?store=` and `?sort=` to the current API page only (exact for 20 or fewer matches) | Plan 02 |
@@ -59,14 +57,15 @@ Closed by plan 12: finding a product on sale by name with its featured state (D1
 `GET /api/admin/products`), the admin's two lists with the queue's total (`GET /api/admin/featured`), the decisions
 (`POST /api/admin/products/{id}/featured`) and the seller's request (`POST /api/vendor/products/{id}/featured-nomination`).
 
-Closed by plan 13 (not merged yet): the latest sign-up on every page of the subscriber list (V15, `meta.latest_at`), the
+Closed by plan 13: the latest sign-up on every page of the subscriber list (V15, `meta.latest_at`), the
 search by email, and on Unsubscribe (W6) the store's look (its public card comes with the link's answer) and the
 website page behind the link in the file.
 
-Decided in plan 06 (its decisions D2 and D3, not the screens with those numbers):
-
-- **D2:** admin pages that aren't connected say they show sample data. Their store links open the store list searched
-  by web address, and the menu shows no number of open alerts until plan 14.
-- **D3:** on the Overview only "Stores waiting" is real. The rest says it is sample data.
+Closed by plan 14 (not merged yet): the seller's revenue, best sellers and low stock (V3, `GET /api/vendor/stats`; the
+orders by status come with the order list) and whether the seller published a page of their own
+(`is_published_by_seller`); the platform's totals, paid out, store balances and top stores with their commission (D11,
+`GET /api/admin/stats`); the alert list with its customer, amounts, payment status and counts, and the menu's number
+(D7, `GET /api/admin/alerts` and `/count`); the users with their joined date, orders, store and counts per role (D9,
+`GET /api/admin/users`).
 
 Hand this list, and emails E1 to E4 with build notes 23 and 24, to the backend plan (T076).

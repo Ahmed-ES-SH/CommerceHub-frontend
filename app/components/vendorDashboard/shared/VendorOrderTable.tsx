@@ -35,14 +35,11 @@ export default function VendorOrderTable({
   locale,
   orders,
   sort,
-  hrefFor = (orderNumber) => routes.vendor.order(locale, orderNumber),
 }: {
   locale: Locale;
   orders: VendorOrderSummary[];
   /** When present, the Order and Total headers sort the list. */
   sort?: VendorOrderTableSort;
-  /** Where a row leads, when it isn't the order's own page. */
-  hrefFor?: (orderNumber: string) => string;
 }) {
   const t = getTranslations(locale, "vendorOrders");
   const columns = t.columns;
@@ -105,7 +102,7 @@ export default function VendorOrderTable({
             >
               <td className="py-2.5 ps-0 pe-3">
                 <Link
-                  href={hrefFor(order.number)}
+                  href={routes.vendor.order(locale, order.number)}
                   className="group flex min-h-11 items-center gap-3.5"
                 >
                   <VendorOrderThumb

@@ -1,15 +1,6 @@
-import { withScenario } from "@/app/helpers/dashboard/adminStoresView";
-import { filterValue } from "@/app/helpers/dashboard/vendorIndex";
+import { filterValue } from "@/app/helpers/dashboard/filterValue";
 import type { Locale } from "@/app/lib/global/locales";
 import { routes } from "@/app/lib/global/routes";
-import type { AdminStore, AdminStorePicture, AdminUser } from "@/app/lib/dashboard/adminTypes";
-
-export type AdminUserStore = Pick<AdminStore, "id" | "slug" | "name"> & AdminStorePicture;
-
-export type AdminUserListItem = Omit<AdminUser, "store"> & {
-  orders_count: number;
-  store: AdminUserStore | null;
-};
 
 const userRoles = ["shopper", "owner", "admin"] as const;
 export type UserRole = (typeof userRoles)[number];
@@ -42,23 +33,15 @@ export function nextUserSort(sort: UserSort | null, key: UserSortKey): UserSort 
   return userSortDirection(sort, key) === "asc" ? `${key}-desc` : key;
 }
 
-export function userHasRole(user: AdminUser, role: UserRole): boolean {
-  if (role === "shopper") return !user.store && !user.is_platform_admin;
-  if (role === "owner") return user.store !== null;
-  return user.is_platform_admin;
-}
-
-/** Builds a Users directory URL while keeping the active role, sort and ?mock= scenario. */
+/** The address of a role, search, sort or page. A new role, search or sort is page 1. */
 export function usersHref(
   locale: Locale,
   filters: { role?: UserRole | null; q?: string; sort?: UserSort | null; page?: number },
-  scenario: string,
 ): string {
-  const path = routes.admin.users(locale, {
+  return routes.admin.users(locale, {
     role: filters.role ?? undefined,
     q: filters.q,
     sort: filters.sort ?? undefined,
     page: filters.page,
   });
-  return withScenario(path, scenario);
 }

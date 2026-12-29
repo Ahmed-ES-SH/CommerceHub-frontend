@@ -16,17 +16,6 @@ export function formatVendorDate(iso: string, locale: Locale): string {
   }).format(new Date(iso));
 }
 
-/** The day of a date with its weekday, as the title of the Overview shows it. */
-export function formatVendorDay(iso: string, locale: Locale): string {
-  return new Intl.DateTimeFormat(locale, {
-    weekday: "long",
-    day: "numeric",
-    month: "short",
-    numberingSystem: "latn",
-    timeZone: "UTC",
-  }).format(new Date(iso));
-}
-
 /** The day of a date with its year, where a date stands on its own: "Dec 16, 2026". */
 export function formatVendorFullDate(iso: string, locale: Locale): string {
   return new Intl.DateTimeFormat(locale, {

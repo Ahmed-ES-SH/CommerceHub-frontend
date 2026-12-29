@@ -16,7 +16,7 @@ import { paginationMetaSchema } from "@/app/lib/website/catalogSchemas";
   any text, so a new one never fails a page.
 */
 
-const adminOrderStoreSchema = z.object({ ...orderStoreFields, initials: z.string() });
+export const adminOrderStoreSchema = z.object({ ...orderStoreFields, initials: z.string() });
 
 const summarySchema = z.object({
   ...orderHeaderFields,
@@ -38,7 +38,7 @@ const failedRefundSchema = z.object({
   first_item: firstItemSchema,
 });
 
-const alertSchema = z.object({
+export const alertSchema = z.object({
   id: z.int(),
   type: z.enum(orderAlertTypes),
   order: z.nullable(z.object({ number: z.string() })),

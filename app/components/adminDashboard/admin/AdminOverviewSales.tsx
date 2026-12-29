@@ -3,11 +3,9 @@ import AdminOverviewFailure from "@/app/components/adminDashboard/admin/AdminOve
 import AdminOverviewSplit from "@/app/components/adminDashboard/admin/AdminOverviewSplit";
 import Money from "@/app/components/global/Money";
 import { storesHref } from "@/app/helpers/dashboard/adminStoresView";
-import { getAdminSales } from "@/app/helpers/dashboard/getAdminOverview";
+import { loadPlatformStats } from "@/app/helpers/dashboard/loadAdminOverview";
 import { formatNumber } from "@/app/helpers/global/formatNumber";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
-import type { AdminSales } from "@/app/lib/dashboard/adminOverviewTypes";
-import type { AdminAddress } from "@/app/lib/dashboard/adminTypes";
 import type { Locale } from "@/app/lib/global/locales";
 import { routes } from "@/app/lib/global/routes";
 import { cn } from "@/app/lib/global/utils";
@@ -20,23 +18,11 @@ const CELL_BORDERS = [
 ];
 
 /* The all-time totals as one strip of four cells, then where the money went. */
-export default async function AdminOverviewSales({
-  locale,
-  address,
-  scenario,
-}: {
-  locale: Locale;
-  address: AdminAddress;
-  scenario: string;
-}) {
+export default async function AdminOverviewSales({ locale }: { locale: Locale }) {
   const t = getTranslations(locale, "adminOverview").sales;
-  let sales: AdminSales;
-  try {
-    sales = await getAdminSales(address);
-  } catch (error) {
-    console.error(error);
-    return <AdminOverviewFailure part="sales" />;
-  }
+  const load = await loadPlatformStats();
+  if (!load.ok) return <AdminOverviewFailure part="sales" />;
+  const { sales } = load.stats;
   // After a payout there is something to show, even when every sale was refunded.
   const nothingSold = sales.sales_volume_cents === 0 && sales.payout_count === 0;
 
@@ -75,7 +61,7 @@ export default async function AdminOverviewSales({
       label: t.openStores,
       text: t.openStoresText,
       value: formatNumber(sales.active_stores, locale),
-      href: storesHref(locale, { status: "active" }, scenario),
+      href: storesHref(locale, { status: "active" }),
       linkLabel: t.openStoresLink,
     },
   ];
@@ -108,7 +94,7 @@ export default async function AdminOverviewSales({
             </div>
           ))}
         </div>
-        <p className="text-sm text-dusk-ink">{t.since}</p>
+        <p className="text-sm text-dusk-ink">{t.allTime}</p>
       </section>
       <AdminOverviewSplit locale={locale} sales={sales} />
     </>

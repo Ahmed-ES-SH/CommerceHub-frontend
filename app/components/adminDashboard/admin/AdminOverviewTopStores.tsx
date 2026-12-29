@@ -2,31 +2,17 @@ import AdminOverviewFailure from "@/app/components/adminDashboard/admin/AdminOve
 import AdminOverviewTopStore from "@/app/components/adminDashboard/admin/AdminOverviewTopStore";
 import PillLink from "@/app/components/global/PillLink";
 import { storesHref } from "@/app/helpers/dashboard/adminStoresView";
-import { getAdminTopStores } from "@/app/helpers/dashboard/getAdminOverview";
+import { loadPlatformStats } from "@/app/helpers/dashboard/loadAdminOverview";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
-import type { AdminTopStore } from "@/app/lib/dashboard/adminOverviewTypes";
-import type { AdminAddress } from "@/app/lib/dashboard/adminTypes";
 import type { Locale } from "@/app/lib/global/locales";
 
 /* The five stores with the highest sales volume, in one ranked list. */
-export default async function AdminOverviewTopStores({
-  locale,
-  address,
-  scenario,
-}: {
-  locale: Locale;
-  address: AdminAddress;
-  scenario: string;
-}) {
+export default async function AdminOverviewTopStores({ locale }: { locale: Locale }) {
   const t = getTranslations(locale, "adminOverview").topStores;
-  let stores: AdminTopStore[];
-  try {
-    stores = await getAdminTopStores(address);
-  } catch (error) {
-    console.error(error);
-    return <AdminOverviewFailure part="topStores" />;
-  }
-  if (stores.length === 0) return null;
+  const load = await loadPlatformStats();
+  if (!load.ok) return <AdminOverviewFailure part="topStores" />;
+  const stores = load.stats.top_stores;
+  const firstSales = stores[0]?.sales_volume_cents ?? 0;
 
   return (
     <section
@@ -40,23 +26,26 @@ export default async function AdminOverviewTopStores({
           </h2>
           <p className="text-sm text-dusk-ink">{t.subtitle}</p>
         </div>
-        <PillLink href={storesHref(locale, {}, scenario)} variant="line" className="min-h-11">
+        <PillLink href={storesHref(locale, {})} variant="line" className="min-h-11">
           {t.seeAll}
         </PillLink>
       </div>
-      <ol className="divide-y divide-kerb-line">
-        {stores.map((store, index) => (
-          <li key={store.id}>
-            <AdminOverviewTopStore
-              locale={locale}
-              store={store}
-              rank={index + 1}
-              shareOfFirst={store.sales_volume_cents / stores[0].sales_volume_cents}
-              scenario={scenario}
-            />
-          </li>
-        ))}
-      </ol>
+      {stores.length === 0 ? (
+        <p className="text-sm text-dusk-ink">{t.none}</p>
+      ) : (
+        <ol className="divide-y divide-kerb-line">
+          {stores.map((store, index) => (
+            <li key={store.id}>
+              <AdminOverviewTopStore
+                locale={locale}
+                store={store}
+                rank={index + 1}
+                shareOfFirst={firstSales > 0 ? store.sales_volume_cents / firstSales : 0}
+              />
+            </li>
+          ))}
+        </ol>
+      )}
     </section>
   );
 }

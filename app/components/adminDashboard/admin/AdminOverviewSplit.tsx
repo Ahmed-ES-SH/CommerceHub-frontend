@@ -20,10 +20,11 @@ export default function AdminOverviewSplit({
   sales: AdminSales;
 }) {
   const t = getTranslations(locale, "adminOverview").split;
+  const balancesNote = sales.store_balance_cents < 0 ? t.balancesOwedNote : t.balancesNote;
   const parts = [
     { id: "commission", label: t.commission, cents: sales.commission_cents, note: t.commissionNote, color: "bg-awning-cobalt" },
     { id: "paidOut", label: t.paidOut, cents: sales.paid_out_cents, note: formatPlural(t.payouts, sales.payout_count, locale), color: "bg-ink-haze" },
-    { id: "balances", label: t.balances, cents: sales.store_balance_cents, note: t.balancesNote, color: "bg-night-ink" },
+    { id: "balances", label: t.balances, cents: sales.store_balance_cents, note: balancesNote, color: "bg-night-ink" },
   ];
   const hasBar = sales.store_balance_cents >= 0;
 

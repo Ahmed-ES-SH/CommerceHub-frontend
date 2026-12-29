@@ -24,26 +24,21 @@ export function nextStoreSort(sort: StoreSort | null, key: StoreSortKey): StoreS
   return storeSortDirection(sort, key) === "asc" ? `${key}-desc` : key;
 }
 
-/** An address with the development state switch (?mock=) kept, so a click does not lose the sample state. */
+/** An address with the development state switch (?mock=) kept, so a click does not lose it. */
 export function withScenario(path: string, scenario: string): string {
   if (scenario === "normal") return path;
   return `${path}${path.includes("?") ? "&" : "?"}mock=${encodeURIComponent(scenario)}`;
 }
 
-/**
-  The address of a filter, search or page. A new filter or search is page 1.
-  `scenario` is the ?mock= state of a sample page that links to the stores.
-*/
+/** The address of a filter, search or page. A new filter or search is page 1. */
 export function storesHref(
   locale: Locale,
   filters: { status?: StoreStatus | null; q?: string; sort?: StoreSort | null; page?: number },
-  scenario = "normal",
 ): string {
-  const path = routes.admin.stores(locale, {
+  return routes.admin.stores(locale, {
     status: filters.status ?? undefined,
     q: filters.q,
     sort: filters.sort ?? undefined,
     page: filters.page,
   });
-  return withScenario(path, scenario);
 }

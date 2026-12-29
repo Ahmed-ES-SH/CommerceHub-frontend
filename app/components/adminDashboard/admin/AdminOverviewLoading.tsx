@@ -2,7 +2,7 @@ import AdminOverviewLayout from "@/app/components/adminDashboard/admin/AdminOver
 import AdminOverviewPartLoading from "@/app/components/adminDashboard/admin/AdminOverviewPartLoading";
 import type { Locale } from "@/app/lib/global/locales";
 
-/* The whole page while its address is read: the title, and the shape of every part. */
+/* The whole page while the admin is checked: the title, and the shape of every part. */
 export default function AdminOverviewLoading({ locale }: { locale: Locale }) {
   return (
     <AdminOverviewLayout

@@ -1,6 +1,6 @@
 import { KeyRound, ShoppingBag, Store } from "lucide-react";
-import type { AdminUserListItem } from "@/app/helpers/dashboard/adminUsersView";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
+import type { AdminUserRow } from "@/app/lib/dashboard/adminTypes";
 import type { Locale } from "@/app/lib/global/locales";
 
 const badgeClass =
@@ -12,7 +12,7 @@ export default function AdminUserRoleBadges({
   user,
 }: {
   locale: Locale;
-  user: AdminUserListItem;
+  user: AdminUserRow;
 }) {
   const t = getTranslations(locale, "users").roles;
   const roles = [

@@ -7,66 +7,40 @@ import VendorOverviewNumbers from "@/app/components/vendorDashboard/vendor/Vendo
 import VendorOverviewNumbersLoading from "@/app/components/vendorDashboard/vendor/VendorOverviewNumbersLoading";
 import VendorOverviewOrders from "@/app/components/vendorDashboard/vendor/VendorOverviewOrders";
 import VendorOverviewSetup from "@/app/components/vendorDashboard/vendor/VendorOverviewSetup";
-import { getVendorOverview, type VendorOverviewResult } from "@/app/helpers/dashboard/getVendorOverview";
+import { loadVendorOverview } from "@/app/helpers/dashboard/loadVendorOverview";
 import { requireStoreOwner } from "@/app/helpers/global/currentUser";
-import { getMockScenario } from "@/app/helpers/global/getMockScenario";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
 import type { Locale } from "@/app/lib/global/locales";
-
-export type VendorOverviewSearchParams = Promise<
-  Record<string, string | string[] | undefined>
->;
-
-/* A failed load is the contract's normal error: show the panel, not an empty page. */
-async function loadOverview(scenario: string): Promise<VendorOverviewResult> {
-  try {
-    return await getVendorOverview(scenario);
-  } catch (error) {
-    console.error(error);
-    return { ok: false };
-  }
-}
 
 /*
   The seller's Overview (build notes 04): the day, the order that waits to be
   packed, the steps a store takes before it opens, the balance, the store's
-  numbers and the recent orders. The state switch in the address decides which of those the
-  seller sees.
+  numbers and the recent orders. A failed read shows the error panel, never a
+  zero or an empty list.
 */
-export default async function VendorOverviewScreen({
-  locale,
-  searchParams,
-}: {
-  locale: Locale;
-  searchParams: VendorOverviewSearchParams;
-}) {
+export default async function VendorOverviewScreen({ locale }: { locale: Locale }) {
   await requireStoreOwner(locale);
-  const scenario = getMockScenario(await searchParams);
-  const outcome = await loadOverview(scenario);
+  const outcome = await loadVendorOverview(locale);
 
   if (!outcome.ok) {
     return <VendorOverviewFailure title={getTranslations(locale, "vendorOverview").failed.title} />;
   }
-  const overview = outcome.overview;
+  const { overview } = outcome;
 
   return (
     <>
-      <VendorOverviewHeading locale={locale} store={overview.store} today={overview.today} />
+      <VendorOverviewHeading locale={locale} status={overview.store.status} today={overview.today} />
       <VendorOverviewAttention
         locale={locale}
         order={overview.next_to_prepare}
         count={overview.orders_to_prepare}
       />
-      <VendorOverviewSetup
-        locale={locale}
-        setup={overview.setup}
-        status={overview.store.status}
-      />
+      <VendorOverviewSetup locale={locale} setup={overview.setup} />
       <VendorOverviewBalance locale={locale} balance={overview.balance} />
       {/* A store that never had an order would only show zeros. */}
-      {overview.recent_orders.length > 0 && (
+      {overview.orders_by_status.all > 0 && (
         <Suspense fallback={<VendorOverviewNumbersLoading locale={locale} />}>
-          <VendorOverviewNumbers locale={locale} scenario={scenario} />
+          <VendorOverviewNumbers locale={locale} ordersByStatus={overview.orders_by_status} />
         </Suspense>
       )}
       <VendorOverviewOrders locale={locale} orders={overview.recent_orders} />

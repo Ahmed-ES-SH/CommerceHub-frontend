@@ -5,7 +5,7 @@ import { getTranslations } from "@/app/helpers/global/getTranslations";
 import type { Locale } from "@/app/lib/global/locales";
 
 /* Nothing waits: the same dark panel, with a small quiet check. */
-export default function AdminOverviewWaitingEmpty({ locale, scenario }: { locale: Locale; scenario: string }) {
+export default function AdminOverviewWaitingEmpty({ locale }: { locale: Locale }) {
   const t = getTranslations(locale, "adminOverview").waiting;
 
   return (
@@ -21,7 +21,7 @@ export default function AdminOverviewWaitingEmpty({ locale, scenario }: { locale
         <p className="text-[0.92rem] text-ink-haze">{t.emptyText}</p>
       </div>
       <PillLink
-        href={storesHref(locale, {}, scenario)}
+        href={storesHref(locale, {})}
         className="min-h-11 border-canvas-white text-canvas-white hover:bg-canvas-white hover:text-night-ink"
       >
         {t.seeAll}

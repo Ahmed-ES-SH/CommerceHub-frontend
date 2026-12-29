@@ -1,25 +1,12 @@
-import type { AdminOrder, OrderAlertType, PaymentStatus, StoreStatus } from "@/app/lib/global/orderTypes";
-import type { ImageResource, StoreCard } from "@/app/lib/global/catalogTypes";
+import type {
+  AdminOrder,
+  AdminOrderStoreSummary,
+  OrderAlertType,
+  PaymentStatus,
+  StoreStatus,
+} from "@/app/lib/global/orderTypes";
+import type { ImageResource, Paginated, StoreCard } from "@/app/lib/global/catalogTypes";
 import type { VendorBalance, VendorPayout } from "@/app/lib/dashboard/vendorTypes";
-
-export type AdminScenario =
-  | "normal"
-  | "demo"
-  | "empty"
-  | "no-alerts"
-  | "no-resolved"
-  | "no-payouts"
-  | "negative"
-  | "resolve-failed"
-  | "save-failed"
-  | "no-failed-refund"
-  | "no-sales"
-  | "few-sales"
-  | "negative-total"
-  | AdminFailedPart;
-
-/** One part of a page fails, and the others still load. */
-export type AdminFailedPart = "alerts-failed" | "sales-failed" | "top-stores-failed";
 
 export type AdminAddress = Record<string, string | string[] | undefined>;
 
@@ -28,8 +15,6 @@ export type AdminStore = StoreCard & {
   balance: AdminStoreBalance;
   ever_approved: boolean;
 };
-
-export type AdminStoreRecord = Omit<AdminStore, "balance">;
 
 /** What a store's picture needs: its theme, hero photo, logo and category. */
 export type AdminStorePicture = Pick<AdminStore, "theme" | "hero_image" | "logo" | "category">;
@@ -74,8 +59,6 @@ export type AdminStoreDetails = Pick<
     updated_at: string;
   };
 
-export type AdminStoreCounts = Record<"all" | AdminStore["status"], number>;
-
 export type AdminStoreHistory = {
   id: string;
   action: "submitted" | "resubmitted" | "approved" | "rejected" | "suspended" | "reactivated";
@@ -87,24 +70,6 @@ export type AdminStoreHistory = {
 
 export type AdminStoreBalance = VendorBalance & {
   paid_out_cents: number;
-};
-
-export type AdminAlert = {
-  id: string;
-  type: OrderAlertType;
-  state: "open" | "resolved";
-  order_number: string | null;
-  store: { id: string; slug: string; name: string };
-  customer: { id: string; name: string; email: string };
-  amount_cents: number | null;
-  order_total_cents: number | null;
-  late_by_minutes: number | null;
-  /** The payment status of the order; null when the alert has no order. */
-  payment_status: PaymentStatus | null;
-  created_at: string;
-  resolved_by: string | null;
-  resolved_at: string | null;
-  resolution_note: string | null;
 };
 
 /** What a store's tile and name need, without its owner. */
@@ -150,16 +115,66 @@ export type AdminPayout = VendorPayout & {
   recorded_by: string | null;
 };
 
-export type AdminUser = {
+/** One row of the alert list. The store and the order's fields are null for an alert without them. */
+export type AdminAlertRow = {
+  id: string;
+  type: OrderAlertType;
+  state: "open" | "resolved";
+  order_number: string | null;
+  store: AdminOrderStoreSummary | null;
+  customer_name: string | null;
+  amount_cents: number | null;
+  order_total_cents: number | null;
+  late_by_minutes: number | null;
+  payment_status: PaymentStatus | null;
+  /** The refund is still pending, and no further request for it goes to Stripe. */
+  is_refund_stopped: boolean;
+  created_at: string;
+  resolved_by: string | null;
+  resolved_at: string | null;
+  resolution_note: string | null;
+  /** There is a note that this viewer may not read. */
+  is_note_hidden: boolean;
+};
+
+export type AdminAlertsList = Paginated<AdminAlertRow> & {
+  /** All alerts, whatever the filters. */
+  counts: Record<AdminAlertRow["state"], number>;
+  /** The alerts of the chosen state by type, whatever the type and store filters. */
+  type_counts: Record<OrderAlertType, number>;
+  filter_stores: Pick<AdminOrderStoreSummary, "slug" | "name">[];
+  /** The oldest open failed refund. The open list without filters leaves it out of `data` and `meta.total`. */
+  most_urgent: AdminAlertRow | null;
+};
+
+export type AdminAlertsLoad =
+  | {
+      ok: true;
+      list: AdminAlertsList;
+      /** The newest resolved alerts, on the open view only. Null when not read: leave the preview out. */
+      resolved_recently: AdminAlertRow[] | null;
+    }
+  | { ok: false };
+
+export type AdminUserRow = {
   id: string;
   name: string;
   email: string;
   joined_at: string;
-  is_demo: boolean;
-  demo_role: "customer" | "vendor" | "admin" | null;
   is_platform_admin: boolean;
-  store: { id: string; slug: string; name: string } | null;
+  is_demo: boolean;
+  orders_count: number;
+  store: AdminOrderStoreSummary | null;
 };
+
+export type AdminUsersList = Paginated<AdminUserRow> & {
+  /** The users that match the search, in all and by role. The roles overlap. */
+  counts: Record<"all" | "shopper" | "owner" | "admin", number>;
+  /** Real people's names and emails are hidden from this viewer. */
+  hides_people: boolean;
+};
+
+export type AdminUsersLoad = { ok: true; list: AdminUsersList } | { ok: false };
 
 export type AdminCategory = {
   id: string;

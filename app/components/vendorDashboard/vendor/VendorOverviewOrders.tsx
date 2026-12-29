@@ -3,7 +3,6 @@ import DashboardListFrame from "@/app/components/global/DashboardListFrame";
 import EmptyPanel from "@/app/components/global/EmptyPanel";
 import VendorOrderCards from "@/app/components/vendorDashboard/shared/VendorOrderCards";
 import VendorOrderTable from "@/app/components/vendorDashboard/shared/VendorOrderTable";
-import { vendorOrderSearchHref } from "@/app/helpers/dashboard/vendorOrderSearchHref";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
 import type { VendorOrderSummary } from "@/app/lib/dashboard/vendorTypes";
 import type { Locale } from "@/app/lib/global/locales";
@@ -22,7 +21,6 @@ export default function VendorOverviewOrders({
   orders: VendorOrderSummary[];
 }) {
   const t = getTranslations(locale, "vendorOverview").orders;
-  const hrefFor = (orderNumber: string) => vendorOrderSearchHref(locale, orderNumber);
 
   return (
     <section aria-labelledby="recent-orders-heading" className="flex flex-col gap-5">
@@ -41,8 +39,8 @@ export default function VendorOverviewOrders({
         <EmptyPanel title={t.emptyTitle} body={t.emptyText} />
       ) : (
         <DashboardListFrame>
-          <VendorOrderTable locale={locale} orders={orders} hrefFor={hrefFor} />
-          <VendorOrderCards locale={locale} orders={orders} hrefFor={hrefFor} />
+          <VendorOrderTable locale={locale} orders={orders} />
+          <VendorOrderCards locale={locale} orders={orders} />
         </DashboardListFrame>
       )}
     </section>

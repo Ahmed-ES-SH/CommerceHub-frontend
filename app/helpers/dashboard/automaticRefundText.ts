@@ -1,13 +1,26 @@
-import type { PaymentStatus } from "@/app/lib/global/orderTypes";
+import type { RefundCase } from "@/app/helpers/dashboard/refundCase";
 
-type AutomaticRefundTexts = { sentBack: string; beingSentBack: string; notSentBack: string };
+type AutomaticRefundTexts = {
+  sentBack: string;
+  beingSentBack: string;
+  automaticRefundFailed: string;
+  notSentBack: string;
+};
 
 /**
   How far an automatic refund is. Only a payment that was refunded reads as
-  sent back: the refund can still be on its way, or have failed, while its
-  alert is open.
+  sent back, and only one that is still being asked for as on its way. A stopped
+  refund has its own words, so the caller takes it first.
 */
-export function automaticRefundText(payment: PaymentStatus, texts: AutomaticRefundTexts): string {
-  if (payment === "refunded") return texts.sentBack;
-  return payment === "refund_pending" ? texts.beingSentBack : texts.notSentBack;
+export function automaticRefundText(refund: Exclude<RefundCase, "stopped">, texts: AutomaticRefundTexts): string {
+  switch (refund) {
+    case "refunded":
+      return texts.sentBack;
+    case "requested":
+      return texts.beingSentBack;
+    case "failed":
+      return texts.automaticRefundFailed;
+    case "unknown":
+      return texts.notSentBack;
+  }
 }

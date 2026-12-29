@@ -1,24 +1,22 @@
-import { withScenario } from "@/app/helpers/dashboard/adminStoresView";
-import { routes } from "@/app/lib/global/routes";
+import type { AdminAlertRow } from "@/app/lib/dashboard/adminTypes";
 import type { Locale } from "@/app/lib/global/locales";
+import type { OrderAlertType } from "@/app/lib/global/orderTypes";
+import { routes } from "@/app/lib/global/routes";
 
-/** The address of a filter or a page, with the development state switch (?mock=) kept. */
-export function alertsHref(
-  locale: Locale,
-  filters: { state?: "open" | "resolved"; type?: string | null; store?: string | null; page?: number },
-  scenario: string,
-): string {
-  const state = filters.state === "resolved" ? "resolved" : undefined;
-  return withScenario(
-    routes.admin.alerts(
-      locale,
-      {
-        state,
-        type: filters.type ?? undefined,
-        store: filters.store ?? undefined,
-        page: filters.page,
-      },
-    ),
-    scenario,
-  );
+type Filters = {
+  state?: AdminAlertRow["state"];
+  type?: OrderAlertType | null;
+  /** A store's web address. */
+  store?: string | null;
+  page?: number;
+};
+
+/** The address of a state, a filter or a page of the alert list. The open state is the default. */
+export function alertsHref(locale: Locale, { state, type, store, page }: Filters): string {
+  return routes.admin.alerts(locale, {
+    state: state === "resolved" ? "resolved" : undefined,
+    type: type ?? undefined,
+    store: store ?? undefined,
+    page,
+  });
 }

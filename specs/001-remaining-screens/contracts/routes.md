@@ -57,19 +57,19 @@ One row per screen. An agent creates exactly these and nothing else. Addresses a
 |---|---|---|---|---|
 | D1 | Frame | `global/DashboardFrame.tsx`, `adminDashboard/shared/` | `adminFrame` | |
 | D11 | `/admin` | `adminDashboard/admin/` | `adminOverview` | |
-| D7 | `/admin/alerts` | `adminDashboard/admin/alerts/` | `alerts` | `state`, `page` |
+| D7 | `/admin/alerts` | `adminDashboard/admin/alerts/` | `adminFrame`, `alerts` (metadata) | `state`, `type`, `store`, `page` |
 | D2 | `/admin/stores` | `adminDashboard/admin/stores/` | `adminStores` | `status`, `q`, `page` |
 | D3 | `/admin/stores/[storeId]` | `adminDashboard/admin/stores/storeId/` | `adminStores` | |
 | D5 | `/admin/orders` | `adminDashboard/admin/orders/` | `adminOrders` | `store`, `status`, `payment`, `delivery`, `page` |
 | D6 | `/admin/orders/[orderNumber]` | `adminDashboard/admin/orders/orderNumber/` | `adminOrderDetails` | |
 | D8 | `/admin/payouts` | `adminDashboard/admin/payouts/` | `payouts` | `store`, `page` |
-| D9 | `/admin/users` | `adminDashboard/admin/users/` | `users` | `q`, `page` |
+| D9 | `/admin/users` | `adminDashboard/admin/users/` | `users` | `q`, `role`, `sort`, `page` |
 | D4 | `/admin/categories` | `adminDashboard/admin/categories/` | `categories` | |
 | D10 | `/admin/featured` | `adminDashboard/admin/featured/` | `featured` | |
 
 ## Clash to avoid
 
 Alerts uses `state` for open and resolved (the API's name). The development switch from research R6 is
-therefore called **`mock`**, not `state`: `/en/admin/alerts?mock=failed`.
+therefore called **`mock`**, not `state`.
 
 A namespace near 300 lines is split in two (`adminOrders`, `adminOrderDetails`). L0 registers the new name.

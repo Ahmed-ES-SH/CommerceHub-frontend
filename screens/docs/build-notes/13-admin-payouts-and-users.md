@@ -78,18 +78,24 @@ The browser checks the amount first, but the API decides.
 
 ## Users
 
-- The list is read-only, newest first, with 10 people per page. The search looks in names and emails, and its text stays in the page address.
-- Everyone is a Shopper. A person who owns a store is also a Seller, whatever the store's status is. Platform admins have a third badge: "Admin" with a key icon.
+Connected to the API (plan 14, built, not merged yet). The page has no `?mock=` states.
+
+- The list is read-only, newest first, with 20 people per page, as on the other admin lists. The name and "Joined" columns sort.
+- The search looks in names and emails. The search, the role, the sort and the page stay in the page address.
+- **Roles:** the pills "All", "Only shoppers", "Store owners" and "Admins", each with its number. A shopper here has no store and isn't an admin, and an admin can own a store.
+- **Badges:** everyone is a Shopper. A person who owns a store is also a Seller, whatever the store's status is. Platform admins have a third badge: "Admin" with a key icon.
 - The store's name opens its details page. A person has no page of their own.
-- "Who owns which store" shows the twelve newest stores. With more than twelve, add the link "See all stores" to the Stores page.
-- **No results:** "No one matches “lena”." Text: "Check the spelling, or search for a part of the email." Button: "Clear search"
-- **No stores yet:** "No one owns a store yet."
-- **Could not load:** "Users didn't load. Try again." Button: "Try again"
+- The avatar shows the person's initials, not a photo.
+- **No results for a search:** "No one matches “lena”." Text: "Check the spelling, or search for a part of the email." Button: "Clear search"
+- **No results for a search within a role:** "No one with this role matches “lena”." Text: "People with other roles do." Button: "Search all roles"
+- **A role nobody has:** "No users have this role." Text: "Try another role, or show everyone." Button: "Show everyone"
+- There is no "No users yet" state: the admin who looks is one.
+- **Could not load:** "Users didn’t load." and "Try again." Button: "Try again"
 
 ## Mobile
 
 - **Payouts:** one column: the strip, the form with its receipt, ready to pay out, balances, recorded payouts. "Record payout" is the last thing in the receipt, not fixed to the screen. Each store becomes a block: tile and name, the three amounts with labels (Available on its own line above the other two), then its button or reason. Each payout becomes two lines: store and amount, then date and reference, with the note below.
-- **Users:** the dark panel first, then the search and the list, then the owners in two columns. Each person is a block: name, email, badges, store, joined date. Long emails break onto a second line.
+- **Users:** the search and the role pills, then the list. Each person is a block: initials, name, email, badges, store, orders and joined date. Long emails break onto a second line.
 - Nothing scrolls sideways, and everything that can be tapped is at least 44px tall
 
 ## Arabic
@@ -131,17 +137,12 @@ Mirror the whole layout. Names, emails and references keep their own script, and
 | Payout recorded | سُجّلت الدفعة |
 | Users | المستخدمون |
 | Everyone with a CommerceHub account | كل من لديه حساب في CommerceHub |
-| 86 people, and all of them can shop | 86 شخصًا، ويمكنهم جميعًا التسوّق |
-| 12 own a store | 12 يملكون متجرًا |
-| 2 are admins | 2 من المشرفين |
-| Who owns which store | من يملك كل متجر |
 | Search by name or email | ابحث بالاسم أو البريد الإلكتروني |
 | Search | ابحث |
-| Newest first | الأحدث أولًا |
-| Name, Email, Roles, Store, Joined | الاسم، البريد الإلكتروني، الأدوار، المتجر، تاريخ الانضمام |
+| All, Only shoppers, Store owners, Admins | الكل، المتسوّقون فقط، أصحاب المتاجر، المشرفون |
+| Name, Email, Roles, Orders, Joined | الاسم، البريد الإلكتروني، الأدوار، الطلبات، تاريخ الانضمام |
 | Shopper, Seller, Admin | متسوّق، بائع، مشرف |
-| No store | بلا متجر |
-| Showing 1 to 10 of 86 | المعروض 1 إلى 10 من 86 |
+| Search all roles | ابحث في كل الأدوار |
 
 ## Good to know
 
@@ -156,10 +157,6 @@ Mirror the whole layout. Names, emails and references keep their own script, and
 
 **Users isn't in the PRD.** It comes from the project spec, which gives admins read access to all users. See question 4 in SCREENS-BRIEF.md.
 
-**Sent by the API:** the balances of all stores in one request, with the total ready to pay out, on hold and paid out (`GET /api/admin/store-balances`).
+**Sent by the API:** the balances of all stores in one request, with the total ready to pay out, on hold and paid out (`GET /api/admin/store-balances`), and the users with their joined date, number of orders, store and the number per role (`GET /api/admin/users`).
 
-**Needed from the API:**
-
-- The joined date and the total number of people, store owners and admins. The planned users list doesn't include the date.
-
-**Suggestions that aren't in the PRD:** the receipt beside the form, "Ready to pay out", the "Paid out" and "Last payout" columns, the question before recording, the three numbers on Users and "Who owns which store".
+**Suggestions that aren't in the PRD:** the receipt beside the form, "Ready to pay out", the "Paid out" and "Last payout" columns and the question before recording.

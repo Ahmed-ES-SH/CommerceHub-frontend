@@ -7,7 +7,7 @@ For the developer, **not for Stitch**. This is the content for the states, mobil
 The states below are the design. Where the built pages differ:
 
 - **No store photo** on either page: Laravel has nowhere to keep it. It comes back when it does.
-- **A store waiting, active or suspended** goes to Store settings, and so does a store that was just sent. The Overview still shows sample data.
+- **A store waiting, active or suspended** goes to Store settings, and so does a store that was just sent.
 - **Resend:** the changes are saved first, then the store is sent. The limit message gives the day and time.
 - **Logo:** JPEG, PNG or WebP, 2 MB and 12 megapixels at most. Without a logo the square shows an icon, not the initials.
 - **Store settings** also has a short status history. A rejected store is read-only there and links to "Fix and resend".

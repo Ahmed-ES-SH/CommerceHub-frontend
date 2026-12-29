@@ -36,20 +36,20 @@
     "seeResolved": "See resolved alerts"
   },
   "sales": {
-    "label": "Totals since the first stores opened",
+    "label": "Platform totals",
     "volume": "Sales volume",
-    "volumeText": "What customers paid, with shipping and tax, minus refunds.",
-    "since": "Since the first stores opened in November 2026",
+    "volumeText": "What customers paid for confirmed orders, with shipping and tax.",
+    "allTime": "All time",
     "commission": "Commission earned (gross)",
-    "commissionText": "Our 5%, without refunded orders. Stripe's fees are not taken off yet.",
-    "orders": "Orders (all time)",
-    "ordersText": "All orders placed since the first store opened.",
+    "commissionText": "Our 5% of the items in confirmed orders, after discounts. Stripe's fees are not taken off yet.",
+    "orders": "Orders",
+    "ordersText": "Every order, including unpaid, expired and cancelled ones.",
     "openStores": "Open stores",
-    "openStoresText": "Stores shoppers can visit and buy from now.",
+    "openStoresText": "Approved stores that are not suspended.",
     "ordersLink": "See all orders",
     "openStoresLink": "See open stores",
     "noneTitle": "No sales yet",
-    "noneText": "The numbers appear after the first paid order."
+    "noneText": "The numbers appear after the first confirmed order."
   },
   "split": {
     "title": "Where the sales went",
@@ -62,12 +62,14 @@
       "other": "{count} payouts"
     },
     "balances": "Still in store balances",
-    "balancesNote": "Available and pending together"
+    "balancesNote": "Available and pending together",
+    "balancesOwedNote": "Available and pending together. Below zero, so stores owe the platform."
   },
   "topStores": {
     "title": "Top stores",
     "subtitle": "By sales volume",
     "seeAll": "See all stores",
+    "none": "No store has sales to rank yet.",
     "commission": "Commission (gross) {amount}"
   }
 }
