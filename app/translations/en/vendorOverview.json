@@ -4,7 +4,6 @@
   "loading": "Loading…",
   "heading": {
     "title": "Overview",
-    "sampleDate": "Sample data from {date}",
     "addProduct": "Add product",
     "suspendedNote": "Not available while your store is suspended."
   },
@@ -44,7 +43,7 @@
     "onHold": "Each sale is added here, minus the 5% platform fee. It stays on hold for 7 days.",
     "onHoldUntil": "Each sale stays on hold for 7 days. {amount} is available on {date}.",
     "oweTitle": "You owe CommerceHub",
-    "oweText": "These orders were refunded after you were paid for them. Your next sales pay this off. You don't need to send money.",
+    "oweText": "Some orders were refunded after you were paid for them. Your next sales pay this off. You don't need to send money.",
     "oweAvailable": "Available: {amount}",
     "seeBalance": "See balance"
   },
@@ -53,7 +52,7 @@
     "noSales": "No sales in the last 30 days.",
     "revenue": {
       "title": "Revenue, last 30 days",
-      "note": "Order totals, minus refunds."
+      "note": "What customers paid for confirmed orders, before the platform fee."
     },
     "ordersByStatus": "Orders by status",
     "bestSellers": {

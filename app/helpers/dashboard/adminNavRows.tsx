@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import {
   BellRing,
   Boxes,
@@ -57,6 +58,10 @@ function dashboardNavItem(row: AdminNavDefinition): DashboardNavItem {
   };
 }
 
-export function adminNavRows(locale: Locale, texts: AdminNavTexts): DashboardNavItem[] {
-  return adminNavDefinitions(locale, texts).map(dashboardNavItem);
+/** `alertsBadge` is drawn beside "Alerts": the number of open ones. */
+export function adminNavRows(locale: Locale, texts: AdminNavTexts, alertsBadge?: ReactNode): DashboardNavItem[] {
+  return adminNavDefinitions(locale, texts).map((row) => ({
+    ...dashboardNavItem(row),
+    badge: row.id === "alerts" ? alertsBadge : undefined,
+  }));
 }

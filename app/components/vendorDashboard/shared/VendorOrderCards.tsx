@@ -16,12 +16,9 @@ import { routes } from "@/app/lib/global/routes";
 export default function VendorOrderCards({
   locale,
   orders,
-  hrefFor = (orderNumber) => routes.vendor.order(locale, orderNumber),
 }: {
   locale: Locale;
   orders: VendorOrderSummary[];
-  /** Where a card leads, when it isn't the order's own page. */
-  hrefFor?: (orderNumber: string) => string;
 }) {
   return (
     <ul className="m-0 flex list-none flex-col gap-4 p-0 md:hidden">
@@ -31,7 +28,7 @@ export default function VendorOrderCards({
           className="flex flex-col gap-2 border-t border-kerb-line pt-4 first:border-t-0 last:pb-2"
         >
           <Link
-            href={hrefFor(order.number)}
+            href={routes.vendor.order(locale, order.number)}
             className="group flex min-h-11 items-center gap-3"
           >
             <VendorOrderThumb

@@ -13,7 +13,7 @@ export type AdminOrderOutcome<Closed, Problem> =
   | { kind: "error"; text: Problem };
 
 /*
-  One question of the order page at a time, about `subject`. The dialog stays
+  One question of an admin page at a time, about `subject`. The dialog stays
   busy until the page was read again. Then it closes and `announce()` runs, once
   the dialog's own effects are done, so it can move the focus.
 */

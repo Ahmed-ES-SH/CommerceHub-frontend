@@ -11,13 +11,7 @@ import type { Locale } from "@/app/lib/global/locales";
   The number counts every waiting store; the shopfronts are the three that
   wait longest. More than three leaves the rest behind "Review stores".
 */
-export default async function AdminOverviewWaiting({
-  locale,
-  scenario,
-}: {
-  locale: Locale;
-  scenario: string;
-}) {
+export default async function AdminOverviewWaiting({ locale }: { locale: Locale }) {
   const t = getTranslations(locale, "adminOverview").waiting;
   let queue: Awaited<ReturnType<typeof getAdminStoreQueue>>;
   try {
@@ -26,7 +20,7 @@ export default async function AdminOverviewWaiting({
     console.error(error);
     return <AdminOverviewFailure part="waiting" />;
   }
-  if (queue.total === 0) return <AdminOverviewWaitingEmpty locale={locale} scenario={scenario} />;
+  if (queue.total === 0) return <AdminOverviewWaitingEmpty locale={locale} />;
 
   return (
     <section
@@ -45,7 +39,7 @@ export default async function AdminOverviewWaiting({
         <div className="flex flex-wrap items-center gap-3 max-sm:w-full max-sm:justify-between">
           <p className="text-[0.9rem] text-ink-haze">{t.oldestFirst}</p>
           <PillLink
-            href={storesHref(locale, { status: "pending" }, scenario)}
+            href={storesHref(locale, { status: "pending" })}
             variant="accent"
             className="min-h-11 max-sm:hidden"
           >
@@ -56,12 +50,12 @@ export default async function AdminOverviewWaiting({
       <ul className="grid grid-cols-1 items-start gap-4 md:grid-cols-[repeat(auto-fit,minmax(200px,1fr))] md:gap-6">
         {queue.data.map((store) => (
           <li key={store.id} className="min-w-0">
-            <AdminOverviewWaitingStore locale={locale} store={store} scenario={scenario} />
+            <AdminOverviewWaitingStore locale={locale} store={store} />
           </li>
         ))}
       </ul>
       <PillLink
-        href={storesHref(locale, { status: "pending" }, scenario)}
+        href={storesHref(locale, { status: "pending" })}
         variant="accent"
         className="min-h-11 w-full sm:hidden"
       >

@@ -1,7 +1,7 @@
 import { Check } from "lucide-react";
 import PillLink from "@/app/components/global/PillLink";
-import type { VendorOverview } from "@/app/helpers/dashboard/getVendorOverview";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
+import type { VendorOverviewData } from "@/app/lib/dashboard/vendorOverviewTypes";
 import type { Locale } from "@/app/lib/global/locales";
 import { cn } from "@/app/lib/global/utils";
 import { routes } from "@/app/lib/global/routes";
@@ -18,21 +18,18 @@ type SetupStep = {
 
 /*
   The steps a store takes before it can sell (build notes 04): the logo, the
-  first product and the landing page. A store that is already open has no
-  steps left, and a step that is done shows a check and no button.
+  first product and the landing page. Only a pending or rejected store has
+  them, and a step that is done shows a check and no button.
 */
 export default function VendorOverviewSetup({
   locale,
   setup,
-  status,
 }: {
   locale: Locale;
-  setup: VendorOverview["setup"];
-  status: VendorOverview["store"]["status"];
+  setup: VendorOverviewData["setup"];
 }) {
   const t = getTranslations(locale, "vendorOverview").setup;
-  const canSetUp = status === "pending" || status === "rejected";
-  if (!canSetUp) return null;
+  if (!setup) return null;
 
   const steps: SetupStep[] = [
     {

@@ -1,10 +1,12 @@
 import { CircleAlert } from "lucide-react";
+import Link from "next/link";
 import LocalTime from "@/app/components/global/LocalTime";
 import PillButton from "@/app/components/global/PillButton";
 import { adminOrderAlertMessage, type AdminOrderAlertFacts } from "@/app/helpers/dashboard/adminOrderAlertMessage";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import type { Locale } from "@/app/lib/global/locales";
 import type { OrderAlert } from "@/app/lib/global/orderTypes";
+import { routes } from "@/app/lib/global/routes";
 
 /* An open alert: what went wrong at the start, then what to do about it beside a start rule. */
 export default function AdminOrderAlert({
@@ -59,6 +61,12 @@ export default function AdminOrderAlert({
         )}
         <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
           <PillButton variant="accent" onClick={onResolve}>{t.resolve}</PillButton>
+          <Link
+            href={routes.admin.alerts(locale)}
+            className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4 hover:text-marigold"
+          >
+            {t.seeAll}
+          </Link>
         </div>
       </div>
     </section>

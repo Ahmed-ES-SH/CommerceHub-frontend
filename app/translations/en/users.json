@@ -32,9 +32,10 @@
     "text": "Check the spelling, or search for a part of the email.",
     "clear": "Clear search"
   },
-  "none": {
-    "title": "No users yet",
-    "text": "People appear here as soon as someone creates an account."
+  "noResultsInRole": {
+    "title": "No one with this role matches “{term}”.",
+    "text": "People with other roles do.",
+    "searchAll": "Search all roles"
   },
   "pagination": {
     "label": "Users pages",

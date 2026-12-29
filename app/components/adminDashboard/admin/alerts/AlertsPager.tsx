@@ -1,29 +1,27 @@
 import ListPagination from "@/app/components/global/ListPagination";
 import { alertsHref } from "@/app/helpers/dashboard/adminAlertHref";
+import type { AdminAlertsAddress } from "@/app/helpers/dashboard/adminAlertsAddress";
 import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { formatNumber } from "@/app/helpers/global/formatNumber";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
-import type { AdminAlert } from "@/app/lib/dashboard/adminTypes";
 import type { Locale } from "@/app/lib/global/locales";
 
 type Props = {
   locale: Locale;
-  scenario: string;
-  state: "open" | "resolved";
-  type: AdminAlert["type"] | null;
-  store: string | null;
+  address: AdminAlertsAddress;
+  /** The page that was read: the last one when the address names a page past the end. */
   currentPage: number;
   lastPage: number;
 };
 
-export default function AlertsPager({ locale, scenario, state, type, store, currentPage, lastPage }: Props) {
+export default function AlertsPager({ locale, address, currentPage, lastPage }: Props) {
   const t = useTranslation("adminFrame.alertsPage");
   return (
     <ListPagination
       className="mt-0"
       current={currentPage}
       last={lastPage}
-      hrefFor={(page) => alertsHref(locale, { state, type, store, page }, scenario)}
+      hrefFor={(page) => alertsHref(locale, { ...address, page })}
       labels={{
         variant: "numbered",
         label: t.pagination,

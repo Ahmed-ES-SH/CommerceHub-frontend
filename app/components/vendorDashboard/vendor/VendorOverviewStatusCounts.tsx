@@ -1,9 +1,9 @@
 import Link from "next/link";
 import StatusBadge from "@/app/components/global/StatusBadge";
 import VendorOverviewNumbersPart from "@/app/components/vendorDashboard/vendor/VendorOverviewNumbersPart";
-import type { VendorStats } from "@/app/helpers/dashboard/getVendorStats";
 import { formatNumber } from "@/app/helpers/global/formatNumber";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
+import type { VendorOverviewData } from "@/app/lib/dashboard/vendorOverviewTypes";
 import type { Locale } from "@/app/lib/global/locales";
 import { orderStatuses } from "@/app/lib/global/orderTypes";
 import { routes } from "@/app/lib/global/routes";
@@ -17,7 +17,7 @@ export default function VendorOverviewStatusCounts({
   counts,
 }: {
   locale: Locale;
-  counts: VendorStats["orders_by_status"];
+  counts: VendorOverviewData["orders_by_status"];
 }) {
   const t = getTranslations(locale, "vendorOverview").numbers;
 

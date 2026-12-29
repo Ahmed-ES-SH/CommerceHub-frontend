@@ -1,8 +1,11 @@
-import type { AdminAlert } from "@/app/lib/dashboard/adminTypes";
+import type { AdminAlertRow } from "@/app/lib/dashboard/adminTypes";
 
-/** A failed refund or payment message always needs a person; an automatic refund needs one until it was sent back. */
-export function adminAlertNeedsAction(alert: AdminAlert): boolean {
-  if (alert.type === "refund_failed" || alert.type === "webhook_processing_failed") return true;
-  if (alert.payment_status === null) return true;
-  return alert.payment_status !== "refunded" && alert.payment_status !== "refund_pending";
+/**
+ * The rule the API orders the open list by (contracts/admin.md, Needs action):
+ * a failed refund or payment message always needs a person; an automatic refund
+ * needs one unless it was sent back or is still on its way.
+ */
+export function adminAlertNeedsAction({ type, payment_status, is_refund_stopped }: AdminAlertRow): boolean {
+  if (type === "refund_failed" || type === "webhook_processing_failed") return true;
+  return is_refund_stopped || (payment_status !== "refunded" && payment_status !== "refund_pending");
 }

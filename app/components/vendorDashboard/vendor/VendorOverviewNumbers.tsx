@@ -4,37 +4,27 @@ import VendorOverviewLowStock from "@/app/components/vendorDashboard/vendor/Vend
 import VendorOverviewNumbersColumn from "@/app/components/vendorDashboard/vendor/VendorOverviewNumbersColumn";
 import VendorOverviewRevenue from "@/app/components/vendorDashboard/vendor/VendorOverviewRevenue";
 import VendorOverviewStatusCounts from "@/app/components/vendorDashboard/vendor/VendorOverviewStatusCounts";
-import { getVendorStats, type VendorStats } from "@/app/helpers/dashboard/getVendorStats";
+import { loadVendorStats } from "@/app/helpers/dashboard/loadVendorStats";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
+import type { VendorOverviewData } from "@/app/lib/dashboard/vendorOverviewTypes";
 import type { Locale } from "@/app/lib/global/locales";
-
-/** Best sellers and Low stock name this many products (build notes 04). */
-const PRODUCTS_SHOWN = 3;
-
-async function loadStats(scenario: string): Promise<VendorStats | null> {
-  try {
-    return await getVendorStats(scenario);
-  } catch (error) {
-    console.error(error);
-    return null;
-  }
-}
 
 /*
   "Your store in numbers" (build notes 04): three columns from md up, stacked
-  on narrow screens. Revenue and Orders by status share the first column. It
-  loads on its own, so when it fails the rest of the Overview still stands.
+  on narrow screens. Revenue and Orders by status share the first column.
+  Revenue, best sellers and low stock are their own read: when it fails, their
+  panel says so and the orders by status, which the page already has, stay.
 */
 export default async function VendorOverviewNumbers({
   locale,
-  scenario,
+  ordersByStatus,
 }: {
   locale: Locale;
-  scenario: string;
+  ordersByStatus: VendorOverviewData["orders_by_status"];
 }) {
   const t = getTranslations(locale, "vendorOverview").numbers;
-  const stats = await loadStats(scenario);
-  if (!stats) return <VendorOverviewFailure title={t.failedTitle} />;
+  const outcome = await loadVendorStats();
+  const statusCounts = <VendorOverviewStatusCounts locale={locale} counts={ordersByStatus} />;
 
   return (
     <section aria-labelledby="numbers-heading" className="flex flex-col gap-5">
@@ -42,22 +32,27 @@ export default async function VendorOverviewNumbers({
         {t.title}
       </h2>
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3">
-        <VendorOverviewNumbersColumn className="sm:row-span-2 sm:pe-5 md:row-span-1">
-          <VendorOverviewRevenue locale={locale} revenueCents={stats.revenue_cents} />
-          <VendorOverviewStatusCounts locale={locale} counts={stats.orders_by_status} />
-        </VendorOverviewNumbersColumn>
-        <VendorOverviewNumbersColumn className="border-t sm:border-s sm:border-t-0 sm:ps-5 sm:pt-0">
-          <VendorOverviewBestSellers
-            locale={locale}
-            products={stats.best_sellers.slice(0, PRODUCTS_SHOWN)}
-          />
-        </VendorOverviewNumbersColumn>
-        <VendorOverviewNumbersColumn className="border-t sm:border-s sm:ps-5 md:border-t-0">
-          <VendorOverviewLowStock
-            locale={locale}
-            products={stats.low_stock.slice(0, PRODUCTS_SHOWN)}
-          />
-        </VendorOverviewNumbersColumn>
+        {outcome.ok ? (
+          <>
+            <VendorOverviewNumbersColumn className="sm:row-span-2 sm:pe-5 md:row-span-1">
+              <VendorOverviewRevenue locale={locale} revenueCents={outcome.stats.revenue_cents} />
+              {statusCounts}
+            </VendorOverviewNumbersColumn>
+            <VendorOverviewNumbersColumn className="border-t sm:border-s sm:border-t-0 sm:ps-5 sm:pt-0">
+              <VendorOverviewBestSellers locale={locale} products={outcome.stats.best_sellers} />
+            </VendorOverviewNumbersColumn>
+            <VendorOverviewNumbersColumn className="border-t sm:border-s sm:ps-5 md:border-t-0">
+              <VendorOverviewLowStock locale={locale} products={outcome.stats.low_stock} />
+            </VendorOverviewNumbersColumn>
+          </>
+        ) : (
+          <>
+            <VendorOverviewNumbersColumn className="sm:pe-5">{statusCounts}</VendorOverviewNumbersColumn>
+            <VendorOverviewNumbersColumn className="border-t sm:border-s sm:border-t-0 sm:ps-5 sm:pt-0 md:col-span-2">
+              <VendorOverviewFailure title={t.failedTitle} />
+            </VendorOverviewNumbersColumn>
+          </>
+        )}
       </div>
     </section>
   );

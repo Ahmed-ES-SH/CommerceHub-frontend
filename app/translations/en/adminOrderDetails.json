@@ -18,10 +18,6 @@
     "retrying": "Trying again…"
   },
   "alert": {
-    "titles": {
-      "auto_refund_order_not_payable": "Late payment received",
-      "auto_refund_amount_mismatch": "Wrong amount paid"
-    },
     "stillOwed": "{customer} is still owed this money",
     "refundedSince": "The money has since been refunded to {customer}",
     "requestFailing": "The refund request keeps failing",
@@ -29,6 +25,7 @@
     "sentBack": "sent back to {customer}",
     "beingSentBack": "being sent back to {customer}",
     "notSentBack": "{customer} hasn’t got this money back yet",
+    "automaticRefundFailed": "The automatic refund to {customer} failed",
     "lateBy": {
       "one": "It arrived {count} minute after the order expired.",
       "other": "It arrived {count} minutes after the order expired."
@@ -42,12 +39,12 @@
     "checkBeforeRepay": "Check in Stripe whether the refund was made. If it was, mark this alert as resolved. There is nothing else to do.",
     "resolveBeforeRepay": "If it wasn’t, don’t pay yet. Mark this alert as resolved first, so CommerceHub stops asking for the refund.",
     "repayIfMissing": "Then check Stripe once more. If there is still no refund, send the {amount} there, or pay {customer} another way.",
-    "stopsAutomaticRefund": "Resolving stops the automatic refund and sends no money. Then check Stripe once more. If there is still no refund, you still have to pay {customer} the {amount}.",
-    "refundStopped": "The automatic refund was stopped. If Stripe shows no refund, you still have to pay {customer} the {amount}.",
+    "refundStopped": "The automatic refund was stopped and isn’t confirmed. If Stripe shows no refund and nobody has paid {customer} another way, send them the {amount}.",
     "comeBack": "Come back and mark the alert as resolved.",
     "checkRefund": "Check that the refund arrived in Stripe, then mark the alert as resolved.",
     "compare": "Compare this order with the payment in Stripe, then mark the alert as resolved.",
     "resolve": "Mark as resolved",
+    "seeAll": "See all alerts",
     "resolvedBy": "Alert resolved by {name} on {date}",
     "formerAdmin": "a former admin"
   },
@@ -100,6 +97,7 @@
     "refundStopped": "The refund to {customer} isn’t confirmed",
     "stillOwed": "Still owed to the customer",
     "held": "CommerceHub holds it for {customer}",
+    "refundFailed": "The refund to {customer} failed",
     "share": "{store} share",
     "shareTakenBack": "{store} share, taken back on {date}",
     "fee": "Platform fee",

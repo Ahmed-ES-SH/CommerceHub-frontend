@@ -1,36 +1,34 @@
-import { adminAlertIcons } from "@/app/helpers/dashboard/adminAlertIcons";
-import { adminAlertNeedsAction } from "@/app/helpers/dashboard/adminAlertNeedsAction";
-import { adminAlertText } from "@/app/helpers/dashboard/adminAlertText";
-import { sampleOrderHref } from "@/app/helpers/dashboard/sampleOrderHref";
-import { sampleStoreHref } from "@/app/helpers/dashboard/sampleStoreHref";
-import AdminOrderLink from "@/app/components/adminDashboard/shared/AdminOrderLink";
+import Link from "next/link";
 import AlertResolution from "@/app/components/adminDashboard/admin/alerts/AlertResolution";
+import AdminOrderLink from "@/app/components/adminDashboard/shared/AdminOrderLink";
 import LocalTime from "@/app/components/global/LocalTime";
 import PillButton from "@/app/components/global/PillButton";
 import PillLink from "@/app/components/global/PillLink";
 import { TONE_CLASS } from "@/app/components/global/StatusBadge";
+import { adminAlertIcons } from "@/app/helpers/dashboard/adminAlertIcons";
+import { adminAlertNeedsAction } from "@/app/helpers/dashboard/adminAlertNeedsAction";
+import { adminAlertText } from "@/app/helpers/dashboard/adminAlertText";
 import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
-import type { AdminAlert } from "@/app/lib/dashboard/adminTypes";
+import type { AdminAlertRow } from "@/app/lib/dashboard/adminTypes";
 import type { Locale } from "@/app/lib/global/locales";
+import { routes } from "@/app/lib/global/routes";
 import { cn } from "@/app/lib/global/utils";
-import Link from "next/link";
 
 type Props = {
-  alert: AdminAlert;
+  alert: AdminAlertRow;
   locale: Locale;
-  scenario: string;
-  onResolve: (alert: AdminAlert) => void;
+  onResolve: (alert: AdminAlertRow) => void;
 };
 
 /* One alert: its kind, plain sentence and linked facts, with its actions at the inline end. */
-export default function AlertCard({ alert, locale, scenario, onResolve }: Props) {
+export default function AlertCard({ alert, locale, onResolve }: Props) {
   const t = useTranslation("adminFrame.alertsPage");
   const Icon = adminAlertIcons[alert.type];
   const text = adminAlertText(alert, t, locale);
   const open = alert.state === "open";
   const needsAction = adminAlertNeedsAction(alert);
-  const order = alert.order_number;
+  const { order_number: order, store } = alert;
   const resolveLabel = formatMessage(order ? t.resolveNamed : t.resolveNamedNoOrder, {
     type: t.titles[alert.type],
     order: order ?? "",
@@ -59,25 +57,24 @@ export default function AlertCard({ alert, locale, scenario, onResolve }: Props)
               {needsAction ? t.needsAction : t.forInfo}
             </span>
           )}
-          {text && (
-            <p className="line-clamp-1 min-w-0 flex-1 text-[0.92rem] leading-snug text-dusk-ink max-sm:basis-full">
-              {text}
-            </p>
-          )}
+          {/* Never cut short: the end of the sentence can say not to pay yet. */}
+          {text && <p className="min-w-0 grow basis-[22rem] text-[0.92rem] leading-snug text-dusk-ink">{text}</p>}
         </div>
         <ul className="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[0.85rem] text-dusk-ink">
-          <li>
-            <Link
-              href={sampleStoreHref(locale, alert.store.slug, scenario)}
-              className="-my-2.5 inline-flex min-h-11 items-center font-semibold text-night-ink hover:underline"
-            >
-              <bdi>{alert.store.name}</bdi>
-            </Link>
-          </li>
+          {store && (
+            <li>
+              <Link
+                href={routes.admin.store(locale, store.id)}
+                className="-my-2.5 inline-flex min-h-11 items-center font-semibold text-night-ink hover:underline"
+              >
+                <bdi>{store.name}</bdi>
+              </Link>
+            </li>
+          )}
           <li>
             {order ? (
               <AdminOrderLink
-                href={sampleOrderHref(locale, order)}
+                href={routes.admin.order(locale, order)}
                 number={order}
                 className="-my-2.5 text-[0.85rem] whitespace-nowrap"
               />
@@ -89,18 +86,12 @@ export default function AlertCard({ alert, locale, scenario, onResolve }: Props)
             <LocalTime iso={alert.created_at} locale={locale} kind="dateTime" />
           </li>
         </ul>
-        {alert.state === "resolved" && (
-          <AlertResolution alert={alert} locale={locale} byYou={false} className="mt-0.5" />
-        )}
+        {!open && <AlertResolution alert={alert} locale={locale} className="mt-0.5" />}
       </div>
       {(order || open) && (
         <div className="col-start-2 flex flex-wrap items-center gap-2 sm:col-start-auto sm:flex-none">
           {order && (
-            <PillLink
-              variant="lineSmall"
-              className="min-h-11"
-              href={sampleOrderHref(locale, order)}
-            >
+            <PillLink variant="lineSmall" className="min-h-11" href={routes.admin.order(locale, order)}>
               {t.openOrder}
               <span className="sr-only"> {order}</span>
             </PillLink>

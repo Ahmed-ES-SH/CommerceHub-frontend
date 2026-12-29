@@ -1,11 +1,14 @@
 import { CircleAlert } from "lucide-react";
+import Link from "next/link";
 import AdminOrderLink from "@/app/components/adminDashboard/shared/AdminOrderLink";
 import AdminOrderPhoto from "@/app/components/adminDashboard/shared/AdminOrderPhoto";
 import AdminOrderStoreLabel from "@/app/components/adminDashboard/shared/AdminOrderStoreLabel";
 import LocalTime from "@/app/components/global/LocalTime";
 import Money from "@/app/components/global/Money";
 import PillLink from "@/app/components/global/PillLink";
-import { formatPlural } from "@/app/helpers/global/formatPlural";
+import { alertsHref } from "@/app/helpers/dashboard/adminAlertHref";
+import { formatMessage } from "@/app/helpers/global/formatMessage";
+import { formatNumber } from "@/app/helpers/global/formatNumber";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
 import { richMessage } from "@/app/helpers/global/richMessage";
 import type { AdminFailedRefund } from "@/app/lib/dashboard/adminTypes";
@@ -66,7 +69,12 @@ export default function AdminOrdersRefundFailed({
           <AdminOrderStoreLabel store={refund.store} size={24} />
           <LocalTime iso={refund.alerted_at} locale={locale} kind="dateTime" className="text-ink-haze" />
           {openCount > 1 && (
-            <span className="tnum font-semibold">{formatPlural(t.openCount, openCount, locale)}</span>
+            <Link
+              href={alertsHref(locale, { type: "refund_failed" })}
+              className="ms-auto inline-flex min-h-11 items-center font-semibold text-canvas-white underline underline-offset-4 hover:text-marigold"
+            >
+              {formatMessage(t.seeAll, { count: formatNumber(openCount, locale) })}
+            </Link>
           )}
         </div>
         <PillLink

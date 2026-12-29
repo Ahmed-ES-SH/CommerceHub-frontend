@@ -1,5 +1,6 @@
 "use client";
 
+import { useTransition } from "react";
 import { useRouter } from "next/navigation";
 import LoadError from "@/app/components/global/LoadError";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
@@ -9,6 +10,7 @@ import type { AdminOverviewPart } from "@/app/lib/dashboard/adminOverviewTypes";
 export default function AdminOverviewFailure({ part }: { part: AdminOverviewPart }) {
   const t = useTranslation("adminOverview.failed");
   const router = useRouter();
+  const [isRetrying, startRetry] = useTransition();
 
   return (
     <LoadError
@@ -16,7 +18,8 @@ export default function AdminOverviewFailure({ part }: { part: AdminOverviewPart
       body={t.body}
       tryAgain={t.tryAgain}
       busyLabel={t.retrying}
-      onRetry={() => router.refresh()}
+      isRetrying={isRetrying}
+      onRetry={() => startRetry(() => router.refresh())}
     />
   );
 }

@@ -5,7 +5,8 @@ import AdminOrderResolvedAlert from "@/app/components/adminDashboard/admin/order
 import AdminAlertResolveDialog from "@/app/components/adminDashboard/shared/AdminAlertResolveDialog";
 import AdminRefundCaution from "@/app/components/adminDashboard/shared/AdminRefundCaution";
 import Money from "@/app/components/global/Money";
-import { owedCents, type AdminOrderAlertFacts } from "@/app/helpers/dashboard/adminOrderAlertMessage";
+import type { AdminOrderAlertFacts } from "@/app/helpers/dashboard/adminOrderAlertMessage";
+import { owedCents, refundCase } from "@/app/helpers/dashboard/refundCase";
 import {
   resolveOrderAlert,
   type ResolveClosedText,
@@ -38,10 +39,8 @@ export default function AdminOrderAlerts({
     showToast(texts[text], null);
     document.getElementById(resolvedPanelId(alertId))?.focus();
   });
-  // Here the automatic refund may not have happened, so two titles say less than on the Alerts page.
-  const titles = { ...texts.titles, ...t.alert.titles };
+  const { titles } = texts;
   const asked = alerts.find((alert) => alert.id === question.subject);
-  const problemTexts = { tooLong: null, failed: texts.resolveFailed, tooMany: t.dialog.tooMany };
   const owed = owedCents(order);
 
   return (
@@ -81,23 +80,17 @@ export default function AdminOrderAlerts({
           orderNumber={asked.order_number}
           storeName={order.storeName}
           busy={question.busy}
-          noteTooLong={question.problem === "tooLong"}
-          error={question.problem && problemTexts[question.problem]}
+          problem={question.problem}
           onCancel={question.close}
           onConfirm={(note) => question.send(() => resolveOrderAlert(asked.id, note, locale))}
         >
           {asked.type === "refund_failed" && (
-            <p className="text-dusk-ink">
-              {order.paymentStatus === "refund_pending" ? (
-                // Here resolving comes before paying, so "make sure they got it first" would be wrong.
-                richMessage(t.alert.stopsAutomaticRefund, {
-                  customer: <bdi>{order.customerName}</bdi>,
-                  amount: <Money cents={owed} locale={locale} />,
-                })
-              ) : (
-                <AdminRefundCaution locale={locale} customerName={order.customerName} cents={owed} />
-              )}
-            </p>
+            <AdminRefundCaution
+              locale={locale}
+              refund={refundCase(order.paymentStatus, order.refundStopped)}
+              customerName={order.customerName}
+              cents={owed}
+            />
           )}
         </AdminAlertResolveDialog>
       )}

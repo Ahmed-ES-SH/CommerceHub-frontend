@@ -56,6 +56,7 @@ export default function DashboardNavRows({
               {item.icon}
             </span>
             <span>{item.label}</span>
+            {item.badge}
           </Link>
         );
       })}

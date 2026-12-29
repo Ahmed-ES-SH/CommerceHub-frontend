@@ -2,7 +2,6 @@ import Link from "next/link";
 import AdminStoreTile from "@/app/components/adminDashboard/shared/AdminStoreTile";
 import LocalTime from "@/app/components/global/LocalTime";
 import StoreFrontPreview from "@/app/components/global/StoreFrontPreview";
-import { withScenario } from "@/app/helpers/dashboard/adminStoresView";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
 import { richMessage } from "@/app/helpers/global/richMessage";
 import type { AdminStoreRow } from "@/app/lib/dashboard/adminTypes";
@@ -17,17 +16,15 @@ import { routes } from "@/app/lib/global/routes";
 export default function AdminOverviewWaitingStore({
   locale,
   store,
-  scenario,
 }: {
   locale: Locale;
   store: AdminStoreRow;
-  scenario: string;
 }) {
   const t = getTranslations(locale, "adminOverview").waiting;
 
   return (
     <Link
-      href={withScenario(routes.admin.store(locale, store.id), scenario)}
+      href={routes.admin.store(locale, store.id)}
       className="group flex min-w-0 items-center gap-4 md:flex-col md:items-stretch md:gap-3"
     >
       <StoreFrontPreview

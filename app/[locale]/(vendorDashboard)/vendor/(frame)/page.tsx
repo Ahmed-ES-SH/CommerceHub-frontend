@@ -1,17 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import VendorSampleNote from "@/app/components/vendorDashboard/shared/VendorSampleNote";
 import VendorOverviewLoading from "@/app/components/vendorDashboard/vendor/VendorOverviewLoading";
-import VendorOverviewScreen, {
-  type VendorOverviewSearchParams,
-} from "@/app/components/vendorDashboard/vendor/VendorOverviewScreen";
+import VendorOverviewScreen from "@/app/components/vendorDashboard/vendor/VendorOverviewScreen";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
 import { hasLocale } from "@/app/lib/global/locales";
 
 type VendorOverviewPageProps = {
   params: Promise<{ locale: string }>;
-  searchParams: VendorOverviewSearchParams;
 };
 
 export async function generateMetadata({
@@ -25,22 +21,16 @@ export async function generateMetadata({
 
 /*
   V3 Overview (build notes 04): the seller's orders, balance and the steps a
-  brand new store takes. The state switch in the address is read inside the
-  Suspense boundary, so the frame stands while the page loads.
+  new store takes. The seller's data is read inside the Suspense boundary, so
+  the frame stands while the page loads.
 */
-export default async function VendorOverviewPage({
-  params,
-  searchParams,
-}: VendorOverviewPageProps) {
+export default async function VendorOverviewPage({ params }: VendorOverviewPageProps) {
   const { locale } = await params;
   if (!hasLocale(locale)) notFound();
 
   return (
-    <>
-      <VendorSampleNote />
-      <Suspense fallback={<VendorOverviewLoading locale={locale} />}>
-        <VendorOverviewScreen locale={locale} searchParams={searchParams} />
-      </Suspense>
-    </>
+    <Suspense fallback={<VendorOverviewLoading locale={locale} />}>
+      <VendorOverviewScreen locale={locale} />
+    </Suspense>
   );
 }

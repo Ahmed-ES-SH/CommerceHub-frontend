@@ -2,11 +2,11 @@ import Link from "next/link";
 import AdminStoreTile from "@/app/components/adminDashboard/shared/AdminStoreTile";
 import Money from "@/app/components/global/Money";
 import StatusBadge from "@/app/components/global/StatusBadge";
-import { sampleStoreHref } from "@/app/helpers/dashboard/sampleStoreHref";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
 import { richMessage } from "@/app/helpers/global/richMessage";
-import type { AdminTopStore } from "@/app/lib/dashboard/adminOverviewTypes";
+import type { PlatformTopStore } from "@/app/lib/dashboard/adminOverviewTypes";
 import type { Locale } from "@/app/lib/global/locales";
+import { routes } from "@/app/lib/global/routes";
 
 /* One ranked store row: rank, 56px picture, name with its share bar, then sales and commission. */
 export default function AdminOverviewTopStore({
@@ -14,14 +14,12 @@ export default function AdminOverviewTopStore({
   store,
   rank,
   shareOfFirst,
-  scenario,
 }: {
   locale: Locale;
-  store: AdminTopStore;
+  store: PlatformTopStore;
   rank: number;
   /** Its sales compared with first place, from 0 to 1. */
   shareOfFirst: number;
-  scenario: string;
 }) {
   const t = getTranslations(locale, "adminOverview").topStores;
   const share = Math.max(0, Math.min(1, shareOfFirst));
@@ -39,13 +37,13 @@ export default function AdminOverviewTopStore({
         <div className="flex flex-wrap items-center gap-2">
           <h3 className="min-w-0 text-[1rem] leading-tight font-bold break-words">
             <Link
-              href={sampleStoreHref(locale, store.slug, scenario)}
+              href={routes.admin.store(locale, store.id)}
               className="after:absolute after:inset-0 hover:underline"
             >
               <bdi>{store.name}</bdi>
             </Link>
           </h3>
-          {store.status === "suspended" && <StatusBadge kind="store" status="suspended" />}
+          {store.status !== "active" && <StatusBadge kind="store" status={store.status} />}
         </div>
         <p className="text-[0.82rem] leading-snug whitespace-nowrap text-dusk-ink sm:hidden">
           {commission}

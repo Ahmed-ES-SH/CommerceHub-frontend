@@ -7,31 +7,30 @@ import {
   nextUserSort,
   userSortDirection,
   usersHref,
-  type AdminUserListItem,
   type UserRole,
   type UserSort,
 } from "@/app/helpers/dashboard/adminUsersView";
 import { formatNumber } from "@/app/helpers/global/formatNumber";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
+import type { AdminUserRow } from "@/app/lib/dashboard/adminTypes";
 import type { Locale } from "@/app/lib/global/locales";
 import { cn } from "@/app/lib/global/utils";
 
 export type AdminUserRowsProps = {
   locale: Locale;
-  users: AdminUserListItem[];
+  users: AdminUserRow[];
   role: UserRole | null;
   q: string;
   sort: UserSort | null;
-  scenario: string;
 };
 
 const head = "px-3 text-start text-[0.88rem] font-semibold whitespace-nowrap text-dusk-ink";
 
 /* The users as a fixed-column table for wide screens. Smaller ones read the same rows as blocks. */
-export default function AdminUsersTable({ locale, users, role, q, sort, scenario }: AdminUserRowsProps) {
+export default function AdminUsersTable({ locale, users, role, q, sort }: AdminUserRowsProps) {
   const t = getTranslations(locale, "users").table;
   const sortHref = (key: "name" | "joined") =>
-    usersHref(locale, { role, q, sort: nextUserSort(sort, key) }, scenario);
+    usersHref(locale, { role, q, sort: nextUserSort(sort, key) });
 
   return (
     <div className="hidden lg:block">
@@ -69,7 +68,7 @@ export default function AdminUsersTable({ locale, users, role, q, sort, scenario
             <tr key={user.id} className="h-[60px] transition-colors duration-150 hover:bg-pavement/50">
               <td className="py-2 pe-3 ps-0">
                 <div className="flex min-w-0 items-center gap-3">
-                  <AdminUsersAvatar />
+                  <AdminUsersAvatar name={user.name} />
                   <span className="min-w-0 text-[0.98rem] font-bold text-night-ink wrap-anywhere">
                     <bdi>{user.name}</bdi>
                   </span>
@@ -81,7 +80,7 @@ export default function AdminUsersTable({ locale, users, role, q, sort, scenario
               <td className="px-3 py-2">
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                   <AdminUserRoleBadges locale={locale} user={user} />
-                  <AdminUserStoreCell locale={locale} store={user.store} scenario={scenario} />
+                  <AdminUserStoreCell locale={locale} store={user.store} />
                 </div>
               </td>
               <td className="px-3 py-2 text-end tnum text-[0.95rem] text-night-ink">

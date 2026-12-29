@@ -15,12 +15,15 @@ import type { DashboardFrameLabels, DashboardNavItem } from "@/app/components/gl
 export default function DashboardMobileMenu({
   items,
   labels,
+  badge,
   extra,
 }: {
   /** The rows of the navigation, in order. */
   items: DashboardNavItem[];
   /** The frame's words. */
   labels: DashboardFrameLabels;
+  /** What the menu button shows beside its icon; screen readers hear it after the button's name. */
+  badge?: ReactNode;
   /** What the panel holds under the rows. */
   extra?: ReactNode;
 }) {
@@ -38,10 +41,12 @@ export default function DashboardMobileMenu({
       <Dialog.Trigger asChild>
         <button
           type="button"
-          aria-label={labels.menu}
-          className="inline-flex size-11 flex-none items-center justify-center rounded-full transition-colors duration-150 hover:bg-pavement lg:hidden"
+          className="relative inline-flex size-11 flex-none items-center justify-center rounded-full transition-colors duration-150 hover:bg-pavement lg:hidden"
         >
           <Menu className="size-6" aria-hidden="true" focusable="false" />
+          {/* Text, not aria-label, which would silence the badge. */}
+          <span className="sr-only">{labels.menu}</span>
+          {badge}
         </button>
       </Dialog.Trigger>
       <Dialog.Portal>

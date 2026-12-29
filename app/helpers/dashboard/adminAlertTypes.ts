@@ -1,6 +1,6 @@
-import type { AdminAlert } from "@/app/lib/dashboard/adminTypes";
+import type { OrderAlertType } from "@/app/lib/global/orderTypes";
 
-export const adminAlertTypes: readonly AdminAlert["type"][] = [
+export const adminAlertTypes: readonly OrderAlertType[] = [
   "refund_failed",
   "auto_refund_order_not_payable",
   "auto_refund_amount_mismatch",

@@ -2,13 +2,11 @@ import Link from "next/link";
 import AlertResolution from "@/app/components/adminDashboard/admin/alerts/AlertResolution";
 import { alertsHref } from "@/app/helpers/dashboard/adminAlertHref";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
-import type { AdminAlert } from "@/app/lib/dashboard/adminTypes";
+import type { AdminAlertRow } from "@/app/lib/dashboard/adminTypes";
 import type { Locale } from "@/app/lib/global/locales";
 
-type Props = { alerts: AdminAlert[]; locale: Locale; scenario: string; resolvedHereIds: Set<string> };
-
 /* The latest resolved alerts, under the open ones, in one plain list. */
-export default function ResolvedAlertsPreview({ alerts, locale, scenario, resolvedHereIds }: Props) {
+export default function ResolvedAlertsPreview({ alerts, locale }: { alerts: AdminAlertRow[]; locale: Locale }) {
   const t = useTranslation("adminFrame.alertsPage");
   if (alerts.length === 0) return null;
   return (
@@ -21,7 +19,7 @@ export default function ResolvedAlertsPreview({ alerts, locale, scenario, resolv
           {t.resolvedLately}
         </h2>
         <Link
-          href={alertsHref(locale, { state: "resolved" }, scenario)}
+          href={alertsHref(locale, { state: "resolved" })}
           scroll={false}
           className="inline-flex min-h-11 items-center text-[0.9rem] font-semibold text-awning-cobalt hover:underline"
         >
@@ -36,9 +34,9 @@ export default function ResolvedAlertsPreview({ alerts, locale, scenario, resolv
           >
             <div className="flex min-w-0 flex-wrap items-baseline gap-x-2">
               <p className="text-[0.95rem] font-semibold">{t.titles[alert.type]}</p>
-              <p className="text-[0.88rem] text-dusk-ink"><bdi>{alert.store.name}</bdi></p>
+              {alert.store && <p className="text-[0.88rem] text-dusk-ink"><bdi>{alert.store.name}</bdi></p>}
             </div>
-            <AlertResolution alert={alert} locale={locale} byYou={resolvedHereIds.has(alert.id)} />
+            <AlertResolution alert={alert} locale={locale} />
           </li>
         ))}
       </ul>

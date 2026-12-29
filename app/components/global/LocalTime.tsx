@@ -3,7 +3,7 @@
 import { useSyncExternalStore } from "react";
 import type { Locale } from "@/app/lib/global/locales";
 
-type Kind = "time" | "day" | "date" | "dateTime";
+type Kind = "time" | "day" | "weekday" | "date" | "dateTime";
 type Props = { iso: string; locale: Locale; kind: Kind; className?: string };
 
 function subscribe(): () => void {
@@ -29,6 +29,7 @@ const timeParts: Intl.DateTimeFormatOptions = { hour: "numeric", minute: "2-digi
 const kindParts: Record<Kind, Intl.DateTimeFormatOptions> = {
   time: timeParts,
   day: { day: "numeric", month: "short" },
+  weekday: { weekday: "long", day: "numeric", month: "short" },
   date: dateParts,
   dateTime: { ...dateParts, ...timeParts },
 };

@@ -1,14 +1,14 @@
 import { CircleCheck } from "lucide-react";
 import AlertsUrgentPanel from "@/app/components/adminDashboard/admin/alerts/AlertsUrgentPanel";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
-import type { AdminAlert } from "@/app/lib/dashboard/adminTypes";
+import type { AdminAlertRow } from "@/app/lib/dashboard/adminTypes";
 import type { Locale } from "@/app/lib/global/locales";
 
 type Props = {
   locale: Locale;
   openCount: number;
-  mostUrgent: AdminAlert | null;
-  onResolve: (alert: AdminAlert) => void;
+  mostUrgent: AdminAlertRow | null;
+  onResolve: (alert: AdminAlertRow) => void;
 };
 
 /* Above the open list: "Most urgent", or one calm panel when nothing is open. */

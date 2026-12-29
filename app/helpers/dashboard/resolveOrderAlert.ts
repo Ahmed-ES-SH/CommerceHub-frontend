@@ -37,7 +37,7 @@ function failureEnd(code: SendAlertResolutionCode): ResolveEnd {
   }
 }
 
-/** Marks an alert of the order page as resolved. It does not throw. */
+/** Marks an alert as resolved, from the order page or the Alerts page. It does not throw. */
 export async function resolveOrderAlert(alertId: string, note: string, locale: Locale): Promise<ResolveEnd> {
   const answer = await sendAlertResolution(alertId, note, locale);
   if (answer.ok) return { outcome: { kind: "closed", text: "resolvedToast" }, refresh: true };
