@@ -170,9 +170,8 @@ Mirror both pages. Emails and passwords always run left to right, with their lab
 
 **Missing in the API:**
 
-- **Password reset** is planned (`POST /api/auth/forgot-password` and `/reset-password`, tasks T225 and T226) but not built. A link can't be checked before the new password is sent, so a link that no longer works shows up after "Save".
-- **The reset link works for 30 minutes,** as the built page says. The backend setting is 60: change `expire` in `config/auth.php` to 30.
-- **Saving the account.** Changing name, email and password is planned (`PATCH /api/me`) but not built. The plan has no field for the language, and the `users.locale` column isn't in schema v6 yet.
+- **A reset link can't be checked** before the new password is sent, so a link that no longer works shows up after "Save".
+- **The language** isn't saved to the account yet. Name, email, password reset and password changes are connected.
 - **Orders panel.** Nothing sends the count of orders and stores, or the photos.
 
 **Decided** (see [DECISIONS.md](../DECISIONS.md)):

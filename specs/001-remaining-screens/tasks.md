@@ -6,6 +6,8 @@
 
 **Tests**: none were asked for. Each page is checked as in `quickstart.md`.
 
+**Since then**: pages that are connected to the API have lost their sample data, so some files a task names, such as the dashboards' and the sample orders, are gone.
+
 ## How to read a task
 
 `- [ ] ID [P] [Story] Level. What to do, in which files. Design · Notes`

@@ -2,24 +2,24 @@
 
 CommerceHub is a marketplace of independent stores. Shoppers use one account to buy from many stores, and each store has its own cart, checkout and order. Sellers run a storefront with their own color, typeface and landing page. A platform admin reviews stores and records payouts.
 
-This repository is the Next.js app. The API is a separate Laravel project. CommerceHub is a portfolio project: the stores and products are sample data, and payments are planned for Stripe test mode only.
+This repository is the Next.js app. The API is a separate Laravel project. CommerceHub is a portfolio project: the stores and products are sample data, and payments run in Stripe test mode only.
 
 **Live site:** <https://commerce-hub-frontend-smoky.vercel.app>. [SITE-PATHS.md](SITE-PATHS.md) links to every page in both languages.
 
-## Status (2026-12-28)
+## Status (2026-12-29)
 
 | Part | State |
 |---|---|
 | Pages | All built, in English and Arabic: website, sign-in, shopper, vendor dashboard and admin dashboard |
 | UI/UX audit | Fix waves 1 to 10 are done. Wave 11, the final check, was closed without being run |
-| API | **Partly connected.** Accounts, categories, stores, products, featured products on home, search, live stock, the cart, checkout, payment and its result, Create store, Store settings, the seller dashboard's frame, the seller's Products page and product form, the admin's Stores, Store details and Categories pages, and the shopper's, seller's and admin's order pages use the API. So do the seller's Balance and the admin's Payouts (in review), and the landing page builder, Store theme and the sections of the store page (in review), as do the seller's Coupons and coupon form and the coupon code at checkout. The admin's Featured products page and the seller's "Request featuring" use it too. So do the newsletter sign-up, Unsubscribe and the seller's Subscribers page (built, not merged yet). The other dashboard pages (on the admin Overview only "Stores waiting" is real) and the rest still run on sample data |
+| API | **Partly connected.** Accounts, categories, stores, products, featured products on home, search, live stock, the cart, checkout with coupon codes, payment and its result, the shopper's order pages, the store page's sections, the newsletter sign-up, Unsubscribe and every page of both dashboards use the API. The seller's and the admin's Overviews and the admin's Alerts and Users are built, not merged yet. The account page's saved addresses, language and shopfronts, and the `?mock=` review states, still use sample data |
 | Sign-in | Connected: sign in, register, sign out, password reset, the email code, name, email and password changes, and server checks on the pages that need an account. The language setting is not saved to the account yet |
 | Emails | The backend sends the password reset link and the email code. The other designed templates are not built |
 | Automated tests | None yet |
 
 [screens/SCREENS-STATUS.md](screens/SCREENS-STATUS.md) tracks each page and what is still open. Many pages there still wait for the owner's final review.
 
-**Next:** the rest, as the API gets the endpoints. [api-gaps.md](specs/001-remaining-screens/contracts/api-gaps.md) lists the data that the pages need and the API doesn't send yet.
+**Next:** saved addresses and language, the demo limits, emails and a final check. [api-gaps.md](specs/001-remaining-screens/contracts/api-gaps.md) lists the data that the pages need and the API doesn't send yet.
 
 ## Run it
 

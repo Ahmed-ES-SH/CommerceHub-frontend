@@ -56,6 +56,10 @@ Below the page, show two pieces:
 2. A dialog. Title: "Nominate Ramen bowl?" Text: "The CommerceHub team reviews it. If they approve it, it appears on the home page with your store's name." Buttons: "Nominate" (#ffc531) and "Cancel" (outlined)
 ```
 
+## Opened from the Overview
+
+"See all" under "Low stock" on the Overview opens this page with the products on sale, sorted by available stock, fewest first (plan 14). It doesn't choose the "Low stock" filter, which would hide the sold-out options. The sort counts all of a product's units, so a product with one sold-out option can stand far down.
+
 ## Adjust stock states
 
 ```text

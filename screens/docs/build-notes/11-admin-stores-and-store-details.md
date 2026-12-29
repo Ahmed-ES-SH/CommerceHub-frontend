@@ -25,6 +25,8 @@ For the developer, **not for Stitch**. This is the content for the states, mobil
 
 ## Store details by status
 
+The owner's name opens Users, searched for that name, unless it is hidden (plan 14).
+
 | Status | Badge | Right panel in the second row | Actions |
 |---|---|---|---|
 | Waiting for review | Waiting for review | "Is Loom & Ladder ready to open?" | "Approve store", "Reject store" |

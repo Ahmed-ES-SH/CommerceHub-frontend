@@ -2,6 +2,22 @@
 
 For the developer, **not for Stitch**. This is the agreed content for the states, mobile layout and Arabic text of these pages. It was first written as design prompts, so it describes screens, but no separate designs are needed.
 
+## The Overview as connected (plan 14, built, not merged yet)
+
+Where the prompts below differ, the page does this. It has no `?mock=` states.
+
+- **Date:** today's, in the seller's time zone.
+- **A failed read** shows "Your store didn't load." and never $0.00 or an empty list. The numbers fail on their own: "Your store's numbers didn't load.", and the orders by status stay.
+- **Attention line:** "You have 2 orders ready to prepare.", with "See order". Without such an order there is no line.
+- **Get your store ready:** only for a store that is waiting or rejected, and gone once every step is done. The third step is "Build your store page". It is done once the seller publishes a page of their own; publishing the default page unchanged leaves it open.
+- **Your store in numbers:** hidden for a store that never had an order. A store with products but no order therefore doesn't see "Low stock".
+  - "Revenue, last 30 days": "What customers paid for confirmed orders, before the platform fee." Without a sale: "No sales in the last 30 days."
+  - "Orders by status": each row opens Orders filtered by it.
+  - "Best sellers": 3, of the last 30 days. Each opens the product's form.
+  - "Low stock": 3 products on sale with 0 to 5 units available in their scarcest option. Each opens the product's form. None: "Nothing is running low."
+  - "See all" opens the products on sale, fewest units first, not the "Low stock" filter, which would hide the sold-out ones.
+- **Recent orders:** 5. An order number opens the order.
+
 ## Status badges
 
 ```text

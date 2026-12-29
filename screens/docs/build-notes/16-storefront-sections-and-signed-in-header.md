@@ -61,7 +61,7 @@ Each one is a new type in `storeSectionRegistry.tsx`, with its own component in 
 
 - **Hero without a photo:** no picture, only a band of the store's color above the texts. The sample stores show their own photo.
 - **Featured products** has a heading and products, no short text.
-- **Newsletter:** the form signs the shopper up, signed in or not (plan 13, built, not merged yet). The button shows a spinner while it sends. After success the form is empty again.
+- **Newsletter:** the form signs the shopper up, signed in or not (plan 13). The button shows a spinner while it sends. After success the form is empty again.
 
 | Answer | On the form |
 |---|---|

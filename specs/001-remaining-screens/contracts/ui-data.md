@@ -33,7 +33,4 @@ type ActionResult<T, Code extends string> = { ok: true; data: T } | { ok: false;
 |---|---|---|
 | Several areas: catalog, orders, session | `app/helpers/global/` | `app/lib/global/mockData/` |
 | Public pages | `app/helpers/website/` | `app/lib/global/mockData/` |
-| Shopper, vendor and admin pages | `app/helpers/dashboard/` | `app/lib/dashboard/mockData/` |
-
-The sample records must agree with each other: CH-000123 is the same order for Mona, for Copper Kettle and
-for the admin.
+| Shopper, vendor and admin pages | `app/helpers/dashboard/` | None left, except the account page's shopfronts from `app/lib/global/mockData/` |

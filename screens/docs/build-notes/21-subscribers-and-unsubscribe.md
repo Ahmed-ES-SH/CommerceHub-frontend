@@ -4,7 +4,7 @@ For the developer, **not for Stitch**. This is the content for the states, mobil
 
 Subscribers belongs to the vendor dashboard. Unsubscribe is a public page in the website area, with the website header and footer.
 
-Both are connected to the API (plan 13, built, not merged yet), and their `?mock=` review states are gone.
+Both are connected to the API (plan 13), and their `?mock=` review states are gone.
 
 ## Subscribers
 
