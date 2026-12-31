@@ -4,6 +4,16 @@ For the developer, **not for Stitch**. This is the content for the other version
 
 The rules for tables, fonts, images, dark mode and sending are in [build notes 23](23-order-emails.md), under "Rules for mail apps". They apply here too.
 
+## As built (plan 15, part A, not merged yet)
+
+The emails are in `backend/resources/views/mail/`, and their texts in `backend/lang/{en,ar}/store_mail.php`. Where they differ from the designs and from the rest of this file, this section holds:
+
+- **No pictures** in this release (plan 15, D5): no product photos, store logo, parcel or sign painter photo, and no awning. A store with a logo shows its initials too.
+- **Approved:** without products, the window has a 160px square in the store's color with the initials and "Your window is ready for its first product." With products it shows neither photos nor a square. "Without products" means none, or only archived ones.
+- **Approved, steps:** the landing page builder is built, so its step is always there. With a logo the logo step is left out, and the title is "Your first two steps".
+- **An old "Fix and resend" link** opens Store settings when the store is no longer rejected, as Create store does since plan 05, not the Overview.
+- **Rejected:** the square beside "What you sent us" is white, with the initials in the store's text color, with or without products.
+
 ## When they are sent
 
 | Email | Sent when | Sent to |
@@ -23,6 +33,7 @@ The rules for tables, fonts, images, dark mode and sending are in [build notes 2
 |---|---|---|---|
 | Store approved | Subject | Petal and Pumice is open on CommerceHub | متجرك Petal and Pumice مفتوح الآن على CommerceHub |
 | | Preview | Your store was approved. Here are your first three steps. | تمت الموافقة على متجرك. إليك أول ثلاث خطوات. |
+| | Preview, with a logo already added | Your store was approved. Here are your first two steps. | تمت الموافقة على متجرك. إليك أول خطوتين. |
 | Store rejected | Subject | Loom & Ladder needs a change before it can open | يحتاج متجرك Loom & Ladder إلى تعديل قبل أن يُفتح |
 | | Preview | See the reason from our team, fix it and send your store again. | اطّلع على السبب من فريقنا، وعدّل متجرك، ثم أرسِله مرة أخرى. |
 

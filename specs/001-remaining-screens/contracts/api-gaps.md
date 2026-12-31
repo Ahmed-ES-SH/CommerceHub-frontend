@@ -7,8 +7,7 @@ building the screens on sample data. Each must be settled before its page is con
 |---|---|---|
 | W2 | Nothing now. `product_grid` and the field names are already in the backend plan | 16 |
 | W3 | The closed store's color and typeface | 15 |
-| C6 | The saved language | 17 |
-| A1 | The reset link setting is 60 minutes, the page says 30. A link can't be checked before sending | 17 |
+| A1 | A reset link can't be checked before sending | 17 |
 | V2, V10 | A store photo. Laravel has no column, endpoint or public field, so both pages hide it | Plan 05, D1 |
 | V10 | `product_count` of the seller's store counts products of every status, so the directory preview can show more than shoppers see | Plan 05 |
 | V10 | A demo flag on the store. The page uses `me.is_demo`, so it offers "Delete store" for a demo store owned by another account, and Laravel refuses it | Plan 05 |
@@ -61,11 +60,15 @@ Closed by plan 13: the latest sign-up on every page of the subscriber list (V15,
 search by email, and on Unsubscribe (W6) the store's look (its public card comes with the link's answer) and the
 website page behind the link in the file.
 
-Closed by plan 14 (not merged yet): the seller's revenue, best sellers and low stock (V3, `GET /api/vendor/stats`; the
+Closed by plan 14: the seller's revenue, best sellers and low stock (V3, `GET /api/vendor/stats`; the
 orders by status come with the order list) and whether the seller published a page of their own
 (`is_published_by_seller`); the platform's totals, paid out, store balances and top stores with their commission (D11,
 `GET /api/admin/stats`); the alert list with its customer, amounts, payment status and counts, and the menu's number
 (D7, `GET /api/admin/alerts` and `/count`); the users with their joined date, orders, store and counts per role (D9,
 `GET /api/admin/users`).
 
-Hand this list, and emails E1 to E4 with build notes 23 and 24, to the backend plan (T076).
+Closed by plan 15, part A (not merged yet): the saved language (C6, `locale` on `GET` and `PATCH /api/me`). Saved
+addresses are not in this release, and the account page's panel of invented ones is gone.
+
+Hand this list to the backend plan (T076). Emails E1 to E4 (build notes 23 and 24) are built in the backend by plan 15,
+part A, not merged yet.
