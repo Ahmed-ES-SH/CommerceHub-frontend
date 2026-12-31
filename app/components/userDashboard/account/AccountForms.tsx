@@ -1,6 +1,5 @@
 "use client";
 
-import AccountAddressPanel from "@/app/components/userDashboard/account/AccountAddressPanel";
 import AccountDetailsPanel from "@/app/components/userDashboard/account/AccountDetailsPanel";
 import AccountHelpPanel from "@/app/components/userDashboard/account/AccountHelpPanel";
 import AccountLanguagePanel from "@/app/components/userDashboard/account/AccountLanguagePanel";
@@ -21,28 +20,22 @@ type AccountFormsProps = {
   locale: Locale;
   data: AccountPageData;
   me: Me;
-  scenario: string;
 };
 
 /*
   The panels of Account settings. On a phone they stack in the order of the
-  build notes (details, password, language, orders), then addresses, help,
-  stores and the store panel; from 1080px the details sit beside the orders,
-  the password beside the language, addresses beside help, and the street
-  and store sections span the foot.
+  build notes (details, password, language, orders), then help, stores and
+  the store panel; from 1080px the details sit beside the orders, the
+  password beside the language, and the help, street and store sections
+  each span the full width.
 */
-export default function AccountForms({
-  locale,
-  data,
-  me,
-  scenario,
-}: AccountFormsProps) {
+export default function AccountForms({ locale, data, me }: AccountFormsProps) {
   const details = useAccountDetailsForm(me);
   const password = useAccountPasswordForm();
   // Text typed in either form and not saved: leaving the page, or changing
   // the language, asks first.
   const dirty = details.dirty || password.dirty;
-  const language = useAccountLanguage(locale, scenario, dirty);
+  const language = useAccountLanguage(locale, dirty);
   const { dialog } = useUnsavedChanges(dirty);
 
   return (
@@ -59,10 +52,7 @@ export default function AccountForms({
       <div className="lg:col-span-2 lg:col-start-5 lg:row-start-1">
         {data.orders ? <AccountOrdersPanel orders={data.orders} /> : <AccountOrdersFailure />}
       </div>
-      <div className="lg:col-span-4 lg:col-start-1 lg:row-start-3">
-        <AccountAddressPanel recipientName={me.name} />
-      </div>
-      <div className="lg:col-span-2 lg:col-start-5 lg:row-start-3">
+      <div className="lg:col-span-6 lg:row-start-3">
         <AccountHelpPanel />
       </div>
       <div className="lg:col-span-6 lg:row-start-4">

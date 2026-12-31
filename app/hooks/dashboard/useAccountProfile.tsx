@@ -11,8 +11,8 @@ import type { Me } from "@/app/lib/global/me";
   from useMockScenario(), which answers "normal" on the first render, so the
   person is derived and never held in state.
 */
-export function useAccountProfile(data: AccountPageData): { me: Me | null; scenario: string } {
+export function useAccountProfile(data: AccountPageData): Me | null {
   const session = useSession();
   const scenario = useMockScenario();
-  return { me: accountProfileFor(session, scenario, data), scenario };
+  return accountProfileFor(session, scenario, data);
 }

@@ -6,8 +6,7 @@ const rows = [
   "h-[480px] lg:col-span-2",
   "h-[380px] lg:col-span-3",
   "h-[380px] lg:col-span-3",
-  "h-[300px] lg:col-span-4",
-  "h-[300px] lg:col-span-2",
+  "h-[240px] lg:col-span-6",
   "h-[420px] lg:col-span-6",
   "h-[280px] lg:col-span-6",
 ];

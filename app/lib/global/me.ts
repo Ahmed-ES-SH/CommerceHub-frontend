@@ -1,5 +1,6 @@
 import * as z from "zod/mini";
 import { demoRoles } from "@/app/lib/global/demoAccounts";
+import { locales } from "@/app/lib/global/locales";
 import { storeStatuses } from "@/app/lib/global/orderTypes";
 
 /*
@@ -28,6 +29,8 @@ export const meSchema = z.object({
   is_platform_admin: z.boolean(),
   is_demo: z.boolean(),
   demo_role: z.nullable(z.enum(demoRoles)),
+  // The language of the account's emails. Optional for the same reason as status_reason.
+  locale: z.optional(z.enum(locales)),
   store: z.nullable(sessionStoreSchema),
 });
 

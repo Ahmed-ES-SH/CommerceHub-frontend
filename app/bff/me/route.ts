@@ -20,6 +20,7 @@ const accountChangesSchema = z.object({
   email: z.optional(z.string()),
   password: z.optional(z.string()),
   current_password: z.optional(z.string()),
+  locale: z.optional(z.string()),
 });
 
 /*

@@ -19,7 +19,7 @@ import { routes } from "@/app/lib/global/routes";
   language. When the other panels hold text that is not saved, the person is
   asked first. A failure to update the account never stops the page changing.
 */
-export default function useAccountLanguage(locale: Locale, scenario: string, dirty: boolean) {
+export default function useAccountLanguage(locale: Locale, dirty: boolean) {
   const t = useTranslation("account.language");
   const { showToast } = useToast();
   const router = useRouter();
@@ -37,7 +37,7 @@ export default function useAccountLanguage(locale: Locale, scenario: string, dir
     setBusy(true);
     setAsking(null);
     saveLocale(next);
-    const answer = await saveAccountLanguage(next, scenario);
+    const answer = await saveAccountLanguage(next);
     rememberLanguageNotice(answer.ok ? "saved" : "accountBehind");
     const { search, hash } = window.location;
     router.push(`${routes.account(next)}${search}${hash}`);

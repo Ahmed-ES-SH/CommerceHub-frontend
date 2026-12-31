@@ -12,13 +12,13 @@ import type { Locale } from "@/app/lib/global/locales";
   nothing about the person is guessed.
 */
 export default function AccountPanels({ locale, data }: { locale: Locale; data: AccountPageData }) {
-  const { me, scenario } = useAccountProfile(data);
+  const me = useAccountProfile(data);
 
   if (!me) return <AccountPanelsPlaceholder />;
 
   return (
     <FreshVisit>
-      <AccountForms locale={locale} data={data} me={me} scenario={scenario} />
+      <AccountForms locale={locale} data={data} me={me} />
     </FreshVisit>
   );
 }

@@ -104,24 +104,6 @@
       "findStore": "Find a store"
     }
   },
-  "addresses": {
-    "title": "Saved addresses",
-    "text": "Use one when you check out a store's bag.",
-    "defaultLabel": "Default",
-    "note": "Each store ships its own bag to the address you choose.",
-    "items": {
-      "home": {
-        "label": "Home",
-        "line": "12 Harbour Street, Apt 4",
-        "city": "Alexandria 21500, Egypt"
-      },
-      "work": {
-        "label": "Work",
-        "line": "8 Library Street, Floor 2",
-        "city": "Alexandria 21500, Egypt"
-      }
-    }
-  },
   "help": {
     "title": "Need a hand?",
     "text": "The pages shoppers open most.",

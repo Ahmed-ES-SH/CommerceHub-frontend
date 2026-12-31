@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import "../globals.css";
+import AccountLanguageSync from "@/app/components/global/AccountLanguageSync";
 import LocaleProvider from "@/app/components/global/LocaleProvider";
 import TranslationsProvider from "@/app/components/global/TranslationsProvider";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
@@ -39,6 +40,7 @@ export default async function RootLayout({
     >
       <body className="flex min-h-full flex-col">
         <LocaleProvider locale={locale}>
+          <AccountLanguageSync />
           <TranslationsProvider messages={pickMessages(locale, namespaces)}>{children}</TranslationsProvider>
         </LocaleProvider>
       </body>
