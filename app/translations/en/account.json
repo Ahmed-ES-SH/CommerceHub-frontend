@@ -60,7 +60,9 @@
     }
   },
   "demo": {
-    "notice": "This is a shared demo account, so its email and password can't be changed."
+    "notice": "This is a shared demo account, so its email and password can't be changed.",
+    "readOnly": "This isn't allowed in the demo. Nothing was changed.",
+    "languageReadOnly": "The language changed on this device only. The demo doesn't allow changing it on the account."
   },
   "language": {
     "title": "Language",
@@ -133,6 +135,7 @@
     "open": "Open a store",
     "goToDashboard": "Go to seller dashboard",
     "manageText": "Change its name, logo and description in the seller dashboard.",
-    "openingSoon": "Opening soon"
+    "openingSoon": "Opening soon",
+    "openTextDemo": "This demo account can't open a store. The demo store owner account shows the seller's side."
   }
 }

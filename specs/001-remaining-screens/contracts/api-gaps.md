@@ -67,8 +67,8 @@ orders by status come with the order list) and whether the seller published a pa
 (D7, `GET /api/admin/alerts` and `/count`); the users with their joined date, orders, store and counts per role (D9,
 `GET /api/admin/users`).
 
-Closed by plan 15, part A (not merged yet): the saved language (C6, `locale` on `GET` and `PATCH /api/me`). Saved
+Closed by plan 15, part A: the saved language (C6, `locale` on `GET` and `PATCH /api/me`). Saved
 addresses are not in this release, and the account page's panel of invented ones is gone.
 
 Hand this list to the backend plan (T076). Emails E1 to E4 (build notes 23 and 24) are built in the backend by plan 15,
-part A, not merged yet.
+part A.

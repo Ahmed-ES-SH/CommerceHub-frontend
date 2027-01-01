@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { reloadStalePage } from "@/app/helpers/dashboard/reloadStalePage";
 import { resendStore, type ResendInput, type SendStep } from "@/app/helpers/dashboard/resendStore";
 import type { SendProblem } from "@/app/helpers/dashboard/sendProblem";
-import { sendNewStore, type NewStore } from "@/app/helpers/dashboard/sendNewStore";
+import { sendNewStore, type NewStore, type NewStoreOutcome } from "@/app/helpers/dashboard/sendNewStore";
 import { useIsAhead } from "@/app/hooks/global/useIsAhead";
 import { useLocale } from "@/app/hooks/global/useLocale";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
@@ -17,6 +17,8 @@ import { routes } from "@/app/lib/global/routes";
 export type SendNotice =
   /** A new store that wasn't opened. */
   | { kind: "problem"; problem: SendProblem }
+  /** A new store that a shared demo account can't open. */
+  | Extract<NewStoreOutcome, { kind: "demo" }>
   /** A rejected store that wasn't sent again, and the step that failed. */
   | { kind: "notSent"; step: SendStep; problem: SendProblem }
   /** Resends are used up. `afterSave` when this visit has just saved the changes. */
@@ -26,6 +28,7 @@ export type SendNotice =
 function lockedUntil(notice: SendNotice | null): string | null {
   if (!notice) return null;
   if (notice.kind === "resendLimit") return notice.until;
+  if (notice.kind === "demo") return null;
   return notice.problem.kind === "tooMany" ? notice.problem.until : null;
 }
 
@@ -99,6 +102,7 @@ export function useCreateStoreSend(resubmitAvailableAt: string | null) {
     }
     if (underway.current !== attempt) return;
     if (outcome.kind === "problem") return stop({ kind: "problem", problem: outcome.problem });
+    if (outcome.kind === "demo") return stop(outcome);
     if (outcome.kind === "slugTaken") {
       stop(null);
       return onSlugTaken(outcome.slug, outcome.suggestion);

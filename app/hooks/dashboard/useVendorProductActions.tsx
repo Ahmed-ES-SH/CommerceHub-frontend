@@ -28,7 +28,7 @@ export type ProductDialogKind =
 type DialogState = { kind: ProductDialogKind; product: VendorProductSummary; open: boolean };
 
 /** What the dialog stays open to say. */
-type DialogProblem = "FAILED" | "NO_ANSWER" | "NO_ACTIVE_OPTION";
+type DialogProblem = "FAILED" | "NO_ANSWER" | "NO_ACTIVE_OPTION" | "DEMO_RESTRICTED";
 
 const archive = { run: archiveVendorProduct, toast: "archived" } as const;
 

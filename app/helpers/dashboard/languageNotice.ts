@@ -5,7 +5,11 @@
 */
 const STORAGE_KEY = "commercehub.languageNotice.v1";
 
-export type LanguageNotice = "saved" | "accountBehind";
+export type LanguageNotice =
+  | "saved"
+  | "accountBehind"
+  /** The demo admin's account keeps its language. */
+  | "demoReadOnly";
 
 export function rememberLanguageNotice(notice: LanguageNotice): void {
   try {
@@ -20,7 +24,7 @@ export function takeLanguageNotice(): LanguageNotice | null {
   try {
     const notice = sessionStorage.getItem(STORAGE_KEY);
     sessionStorage.removeItem(STORAGE_KEY);
-    return notice === "saved" || notice === "accountBehind" ? notice : null;
+    return notice === "saved" || notice === "accountBehind" || notice === "demoReadOnly" ? notice : null;
   } catch {
     // Storage is blocked: there is no note to show.
     return null;

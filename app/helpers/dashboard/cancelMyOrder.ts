@@ -15,14 +15,14 @@ export type CancelNotice =
 export type CancelOutcome =
   | CancelNotice
   /** Nothing was saved: the dialog stays open and says so. */
-  | { kind: "dialogError"; text: "failed" | "tooMany" }
+  | { kind: "dialogError"; text: "failed" | "tooMany" | "demo" }
   /** The session is over. SessionWatch loads the page again, which asks to sign in. */
   | { kind: "signedOut" };
 
 function failureEnd(code: OrderChangeCode): ChangeEnd<CancelOutcome> {
   const refusal = (text: Extract<CancelNotice, { kind: "refusal" }>["text"]) =>
     ({ outcome: { kind: "refusal", text }, refresh: true }) as const;
-  const dialogError = (text: "failed" | "tooMany") =>
+  const dialogError = (text: "failed" | "tooMany" | "demo") =>
     ({ outcome: { kind: "dialogError", text }, refresh: false }) as const;
 
   switch (code) {
@@ -39,10 +39,11 @@ function failureEnd(code: OrderChangeCode): ChangeEnd<CancelOutcome> {
       return dialogError("tooMany");
     case "SIGNED_OUT":
       return { outcome: { kind: "signedOut" }, refresh: false };
-    // The last two are the seller's and the demo admin's refusals.
+    case "DEMO_READ_ONLY":
+      return dialogError("demo");
+    // The last one is the seller's refusal.
     case "FAILED":
     case "STORE_NOT_WRITABLE":
-    case "DEMO_READ_ONLY":
       return dialogError("failed");
   }
 }

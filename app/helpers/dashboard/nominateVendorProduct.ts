@@ -10,7 +10,7 @@ import type { ActionResult } from "@/app/lib/global/actionResult";
 export type NominateVendorProductResult = ActionResult<
   null,
   /** The product or its store changed, so it can't be requested as it now is. */
-  VendorWriteProblem | "ILLEGAL_TRANSITION"
+  VendorWriteProblem | "ILLEGAL_TRANSITION" | "DEMO_RESTRICTED"
 >;
 
 /*
@@ -31,8 +31,9 @@ export async function nominateVendorProduct({
     timeoutMs: VENDOR_WRITE_TIMEOUT_MS,
   });
   if (answer.kind === "ok") return { ok: true, data: null };
-  if (answer.kind === "refused" && answer.code === "ILLEGAL_TRANSITION") {
-    return { ok: false, code: "ILLEGAL_TRANSITION" };
+  if (answer.kind === "refused") {
+    const { code } = answer;
+    if (code === "ILLEGAL_TRANSITION" || code === "DEMO_RESTRICTED") return { ok: false, code };
   }
   return { ok: false, code: vendorWriteProblem(answer) };
 }

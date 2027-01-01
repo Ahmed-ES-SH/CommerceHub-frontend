@@ -4,7 +4,7 @@ For the developer, **not for Stitch**. This is the content for the other version
 
 The rules for tables, fonts, images, dark mode and sending are in [build notes 23](23-order-emails.md), under "Rules for mail apps". They apply here too.
 
-## As built (plan 15, part A, not merged yet)
+## As built (plan 15, part A)
 
 The emails are in `backend/resources/views/mail/`, and their texts in `backend/lang/{en,ar}/store_mail.php`. Where they differ from the designs and from the rest of this file, this section holds:
 

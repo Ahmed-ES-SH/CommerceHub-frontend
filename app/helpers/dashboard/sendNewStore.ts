@@ -7,6 +7,7 @@ import {
   type NewStoreTexts,
 } from "@/app/helpers/dashboard/storeRequests";
 import type { Locale } from "@/app/lib/global/locales";
+import type { Messages } from "@/app/lib/global/translations";
 
 /*
   Opening a store: the store first, then its logo. The answer to the first can
@@ -16,12 +17,17 @@ import type { Locale } from "@/app/lib/global/locales";
 
 export type NewStore = NewStoreTexts & { logo: File | null };
 
+/** The shared demo account that asked, and so which explanation it reads. */
+export type DemoVisitor = keyof Messages["createStore"]["demo"];
+
 export type NewStoreOutcome =
   /** The store waits for review. A logo that didn't arrive can be added later. */
   | { kind: "sent"; logoFailed: boolean }
   /** The store the person has now is not the one that was sent. */
   | { kind: "haveStore" }
   | { kind: "slugTaken"; slug: string; suggestion: string | null }
+  /** A shared demo account can't open a store. */
+  | { kind: "demo"; who: DemoVisitor }
   | { kind: "problem"; problem: SendProblem };
 
 const FAILED: SendProblem = { kind: "failed" };
@@ -58,6 +64,8 @@ export async function sendNewStore(store: NewStore, locale: Locale): Promise<New
   if (answer.kind === "ok") return addLogo(answer.store.id, logo, locale);
   if (answer.kind === "failed") return checkWhetherOpened(store, sendProblemOf(answer.failure), locale);
   if (answer.code === "STORE_ALREADY_EXISTS") return checkWhetherOpened(store, FAILED, locale);
+  if (answer.code === "DEMO_RESTRICTED") return { kind: "demo", who: "customer" };
+  if (answer.code === "DEMO_READ_ONLY") return { kind: "demo", who: "admin" };
   if (answer.fields.includes("slug")) return takenAddress(slug, locale);
   return { kind: "problem", problem: FAILED };
 }

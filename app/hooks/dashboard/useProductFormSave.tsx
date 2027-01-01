@@ -79,7 +79,8 @@ export default function useProductFormSave({
     if (shownOnFields && !savedInPart) return;
     setFailure({
       text: shownOnFields ? t.failures.partly : saveFailureText(failed, t, joiner),
-      retry: !shownOnFields,
+      // Trying again can't help the demo seller.
+      retry: !shownOnFields && failed.problem.kind !== "demo",
     });
   }
 

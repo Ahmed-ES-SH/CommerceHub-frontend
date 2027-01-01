@@ -20,6 +20,8 @@ export type SaveProblem =
   | { kind: "gone" }
   /** Its options are being changed elsewhere; the same request can go through later. */
   | { kind: "busy" }
+  /** The demo seller can't do this. */
+  | { kind: "demo" }
   | { kind: "refused" };
 
 type ProductAnswer = { ok: true; body: unknown } | { ok: false; problem: SaveProblem };
@@ -33,6 +35,7 @@ function productProblem(answer: Exclude<BffAnswer, { kind: "ok" }>): SaveProblem
     return { kind: "invalid", fields: answer.fields };
   }
   if (answer.kind === "refused" && answer.code === "PRODUCT_BUSY") return { kind: "busy" };
+  if (answer.kind === "refused" && answer.code === "DEMO_RESTRICTED") return { kind: "demo" };
   switch (vendorWriteProblem(answer)) {
     case "STALE":
       return { kind: "stale" };

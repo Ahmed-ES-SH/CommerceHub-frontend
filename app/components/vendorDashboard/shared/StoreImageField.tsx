@@ -28,6 +28,8 @@ export type StoreImageFieldProps = {
   onPick: (file: File | null) => void;
   onRemove: () => void;
   disabled?: boolean;
+  /** Why the image can't be changed here. It turns both controls off and stands under them. */
+  blockedReason?: string;
 };
 
 /*
@@ -50,9 +52,12 @@ export default function StoreImageField({
   onPick,
   onRemove,
   disabled = false,
+  blockedReason,
 }: StoreImageFieldProps) {
   const noteId = `${id}-note`;
   const errorId = `${id}-error`;
+  const blockedId = blockedReason ? `${id}-blocked` : undefined;
+  const describedBy = [blockedId, error && errorId, noteId].filter(Boolean).join(" ");
 
   function remove() {
     onRemove();
@@ -75,9 +80,9 @@ export default function StoreImageField({
                 // An empty title keeps the browser's own "No file chosen" away.
                 title=""
                 aria-label={chooseLabel}
-                aria-describedby={error ? `${errorId} ${noteId}` : noteId}
+                aria-describedby={describedBy}
                 aria-invalid={error ? true : undefined}
-                disabled={disabled}
+                disabled={disabled || Boolean(blockedReason)}
                 className="peer absolute inset-0 z-1 size-full cursor-pointer opacity-0 file:cursor-pointer disabled:cursor-not-allowed"
                 onChange={(event) => {
                   onPick(event.target.files?.[0] ?? null);
@@ -98,8 +103,14 @@ export default function StoreImageField({
                 </span>
               </span>
             </span>
-            {canRemove && !disabled && (
-              <PillButton variant="quiet" onClick={remove} className="min-h-11">
+            {canRemove && (!disabled || blockedReason) && (
+              <PillButton
+                variant="quiet"
+                onClick={remove}
+                disabled={Boolean(blockedReason)}
+                aria-describedby={blockedId}
+                className="min-h-11"
+              >
                 <X className="size-4" aria-hidden="true" focusable="false" />
                 {removeLabel}
               </PillButton>
@@ -108,6 +119,11 @@ export default function StoreImageField({
           <p id={noteId} className="m-0 text-[0.85rem] leading-snug text-dusk-ink">
             {note}
           </p>
+          {blockedReason && (
+            <p id={blockedId} className="m-0 text-[0.85rem] font-semibold leading-snug text-night-ink">
+              {blockedReason}
+            </p>
+          )}
         </div>
       </div>
       {/* Always on the page, so a screen reader hears what a picked file changed. */}

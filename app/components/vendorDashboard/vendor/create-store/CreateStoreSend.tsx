@@ -16,6 +16,7 @@ import type { Messages } from "@/app/lib/global/translations";
 import { cn } from "@/app/lib/global/utils";
 
 type Texts = Messages["createStore"]["actions"];
+type DemoTexts = Messages["createStore"]["demo"];
 
 /* Why a new store wasn't opened. */
 function problemText(problem: SendProblem, t: Texts, locale: Locale): string {
@@ -38,8 +39,10 @@ function nextStepText(problem: SendProblem, t: Texts, locale: Locale): string {
   }
 }
 
-function noticeText(notice: SendNotice, t: Texts, locale: Locale): ReactNode {
+function noticeText(notice: SendNotice, t: Texts, demo: DemoTexts, locale: Locale): ReactNode {
   switch (notice.kind) {
+    case "demo":
+      return demo[notice.who];
     case "problem":
       return problemText(notice.problem, t, locale);
     case "notSent":
@@ -54,6 +57,7 @@ function noticeText(notice: SendNotice, t: Texts, locale: Locale): ReactNode {
 /* The end of the form (build notes 08): the button that sends the store, and why it can't be sent. */
 export default function CreateStoreSend({ form }: { form: CreateStoreFormState }) {
   const t = useTranslation("createStore.actions");
+  const demo = useTranslation("createStore.demo");
   const locale = useLocale();
   const { mode, pending, locked, notice } = form;
   const sendLabel = mode === "rejected" ? t.sendAgain : t.send;
@@ -73,7 +77,7 @@ export default function CreateStoreSend({ form }: { form: CreateStoreFormState }
         {notice && (
           <>
             {isError && <CircleAlert className="mt-0.5 size-4 flex-none" aria-hidden="true" focusable="false" />}
-            <span>{noticeText(notice, t, locale)}</span>
+            <span>{noticeText(notice, t, demo, locale)}</span>
           </>
         )}
       </div>

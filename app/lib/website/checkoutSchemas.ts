@@ -34,7 +34,8 @@ const quoteCouponSchema = z.union([
 const quoteSchema = z.object({
   // Optional: an older API has no coupons and leaves it out.
   coupon: z.optional(z.nullable(quoteCouponSchema)),
-  store: z.object({ slug: z.string(), name: z.string() }),
+  // Optional: an older API doesn't say which store is the demo store.
+  store: z.object({ slug: z.string(), name: z.string(), is_demo: z.optional(z.boolean()) }),
   items: z.array(cartItemSchema),
   totals: z.object({
     subtotal_cents: z.number(),

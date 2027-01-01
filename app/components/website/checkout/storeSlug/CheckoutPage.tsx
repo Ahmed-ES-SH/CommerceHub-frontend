@@ -141,7 +141,10 @@ export default function CheckoutPage({
                 />
               )}
             </CheckoutOrderSummary>
-            <CheckoutDemoNotice className="order-8 lg:col-start-1 lg:row-start-3" />
+            <CheckoutDemoNotice
+              demoStore={page.isDemoStore}
+              className="order-8 lg:col-start-1 lg:row-start-3"
+            />
           </div>
         )}
       </div>

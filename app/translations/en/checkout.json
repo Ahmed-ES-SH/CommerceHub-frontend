@@ -102,5 +102,7 @@
     "pay": "Pay on Stripe's secure page",
     "confirm": "We confirm your order here",
     "ship": "{store} packs and ships it"
-  }
+  },
+  "demoStoreNotice": "This is the demo store. Its orders are deleted every night.",
+  "demoReadOnly": "This isn't allowed in the demo. Nothing was charged."
 }

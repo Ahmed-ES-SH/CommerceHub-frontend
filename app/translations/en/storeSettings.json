@@ -32,7 +32,8 @@
     "title": "Logo",
     "uploading": "Uploading your logo…",
     "pendingNote": "The new logo is used once you save.",
-    "removedNote": "The logo goes when you save."
+    "removedNote": "The logo goes when you save.",
+    "demo": "This is a shared demo account, so the logo can't be added or removed."
   },
   "logoMissing": "Your store was sent, but your logo didn't upload. Add it again.",
   "history": {

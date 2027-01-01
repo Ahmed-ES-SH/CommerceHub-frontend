@@ -35,7 +35,7 @@ function toQuoteCoupon(coupon: ApiQuoteCoupon): QuoteCoupon {
 export function toCheckoutQuote({ store, items, totals, coupon }: ApiQuote): CheckoutQuote {
   return {
     coupon: coupon ? toQuoteCoupon(coupon) : null,
-    store: { slug: store.slug, name: store.name },
+    store: { slug: store.slug, name: store.name, isDemo: store.is_demo ?? false },
     items: items.map(mapCartItem),
     totals: {
       subtotalCents: totals.subtotal_cents,

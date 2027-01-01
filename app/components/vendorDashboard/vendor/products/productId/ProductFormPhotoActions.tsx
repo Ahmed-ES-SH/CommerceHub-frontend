@@ -24,11 +24,13 @@ export default function ProductFormPhotoActions({
   index,
   last,
   actions,
+  removeBlockedBy,
 }: {
   photo: ProductFormPhotoView;
   index: number;
   last: boolean;
   actions: ProductFormPhotosState;
+  removeBlockedBy?: string;
 }) {
   const t = useTranslation("productForm.photos");
   const { key, fileName, state } = photo;
@@ -66,6 +68,8 @@ export default function ProductFormPhotoActions({
           type="button"
           id={photoFieldId(key, "remove")}
           aria-label={formatMessage(t.removePhoto, { number })}
+          aria-describedby={removeBlockedBy}
+          disabled={Boolean(removeBlockedBy)}
           onClick={() => actions.remove(key)}
           className={ICON_BUTTON}
         >

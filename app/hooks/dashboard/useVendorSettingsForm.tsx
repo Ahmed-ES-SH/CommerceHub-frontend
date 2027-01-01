@@ -135,7 +135,8 @@ export default function useVendorSettingsForm(store: ApiVendorStore, logoFailed:
       return;
     }
     if (outcome.kind === "notWritable") setRefusedOn(store);
-    setFailure(saveFailureMessage(outcome, { bar: t.bar, retry: createTexts.actions }, locale));
+    const texts = { bar: t.bar, retry: createTexts.actions, demo: t.logo.demo };
+    setFailure(saveFailureMessage(outcome, texts, locale));
     if (outcome.kind === "notSaved" && outcome.problem.kind === "image") {
       form.setError("logo", { message: createTexts.fields.logoRefused });
       logo.inputRef.current?.focus();

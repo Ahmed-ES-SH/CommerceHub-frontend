@@ -14,6 +14,7 @@ export type CheckoutProblem =
   /** The stock ran out while the shopper was paying, and the bag doesn't show how much is left. */
   | { kind: "stockLost"; productName: string | null }
   | { kind: "alreadyPaid" }
+  | { kind: "demoReadOnly" }
   | { kind: "payment" }
   | { kind: "paymentWait"; seconds: number }
   | { kind: "total" }
@@ -38,6 +39,7 @@ function stockProblem(items: readonly CartItem[]): CheckoutProblem | null {
 function paymentProblem(failure: PaymentFailure | null): CheckoutProblem | null {
   if (failure?.kind === "tooMany") return { kind: "paymentWait", seconds: failure.seconds };
   if (failure?.kind === "payment") return { kind: "payment" };
+  if (failure?.kind === "demoReadOnly") return { kind: "demoReadOnly" };
   // Refused fields say it themselves. One that the form doesn't have needs the general message.
   if (failure?.kind === "address" && failure.hasUnknownField) return { kind: "payment" };
   return null;

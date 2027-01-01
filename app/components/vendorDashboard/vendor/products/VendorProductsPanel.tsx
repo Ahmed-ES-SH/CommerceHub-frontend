@@ -44,6 +44,7 @@ export default function VendorProductsPanel({
   storeSlug,
   readOnly,
   storeOpen,
+  demoSeller,
   noProducts,
   categoryNames,
 }: {
@@ -56,6 +57,7 @@ export default function VendorProductsPanel({
   storeSlug: string;
   readOnly: boolean;
   storeOpen: boolean;
+  demoSeller: boolean;
   /** The store holds no products at all. */
   noProducts: boolean;
   categoryNames: Record<string, string>;
@@ -82,6 +84,7 @@ export default function VendorProductsPanel({
     storeSlug,
     readOnly,
     storeOpen,
+    demoSeller,
     onArchive: (product: VendorProductSummary) => actions.openDialog("archive", product),
     onUnarchive: (product: VendorProductSummary) => actions.openDialog("unarchive", product),
     onDelete: (product: VendorProductSummary) => actions.openDialog("delete", product),

@@ -34,7 +34,7 @@ const quoteCouponSchema = z.union([
 
 export const quoteAnswerSchema = z.object({
   data: z.object({
-    store: z.object({ slug: z.string(), name: z.string() }),
+    store: z.object({ slug: z.string(), name: z.string(), isDemo: z.boolean() }),
     items: z.array(cartItemSchema),
     totals: z.object({
       subtotalCents: z.number(),

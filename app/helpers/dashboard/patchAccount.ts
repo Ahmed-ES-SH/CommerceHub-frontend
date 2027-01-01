@@ -35,6 +35,6 @@ export async function patchAccount(changes: AccountChanges, locale: Locale): Pro
     return { ok: false, code: "FAILED", fields: [] };
   }
   const { code, fields } = answer;
-  if (code === "DEMO_RESTRICTED") return { ok: false, code, fields };
+  if (code === "DEMO_RESTRICTED" || code === "DEMO_READ_ONLY") return { ok: false, code, fields };
   return { ok: false, code: fields.includes("current_password") ? "WRONG_PASSWORD" : "FAILED", fields };
 }

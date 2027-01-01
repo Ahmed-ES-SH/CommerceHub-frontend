@@ -121,5 +121,9 @@
     "typewriter": "Typewriter",
     "rounded": "Rounded",
     "pixel": "Pixel"
+  },
+  "demo": {
+    "customer": "This demo account can't open a store. To see the seller's side, sign out and sign in with the demo store owner account.",
+    "admin": "The demo admin can't change anything, so it can't open a store. To see the seller's side, sign out and sign in with the demo store owner account."
   }
 }

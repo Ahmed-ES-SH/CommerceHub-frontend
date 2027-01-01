@@ -1,5 +1,6 @@
 "use client";
 
+import { useId } from "react";
 import ProductFormPhoto from "@/app/components/vendorDashboard/vendor/products/productId/ProductFormPhoto";
 import ProductFormPhotoPicker from "@/app/components/vendorDashboard/vendor/products/productId/ProductFormPhotoPicker";
 import ProductFormPhotoRefusals from "@/app/components/vendorDashboard/vendor/products/productId/ProductFormPhotoRefusals";
@@ -15,24 +16,30 @@ const PHOTO_DRAG_TYPE = "application/x-product-photo";
 
 /*
   Photos (build notes 6): the product's photos in order, the main one first,
-  and the square that adds more. A suspended store only sees the photos.
+  and the square that adds more. A suspended store only sees the photos. The
+  demo seller can order them; adding and removing are off, and a line says why.
 */
 export default function ProductFormPhotos({
   photos,
   productName,
   readOnly,
   locked,
+  demoSeller,
 }: {
   photos: ProductFormPhotosState;
   productName: string;
   readOnly: boolean;
   /** While the product is being saved. Dragging doesn't follow the disabled fieldset. */
   locked: boolean;
+  demoSeller: boolean;
 }) {
   const t = useTranslation("productForm.photos");
   const locale = useLocale();
   const { list, moved } = photos;
   const drag = useDragReorder(PHOTO_DRAG_TYPE, photos.move);
+  const demoNoteId = useId();
+  /** The line that says why adding and removing are off, for the controls it is about. */
+  const blockedBy = demoSeller ? demoNoteId : undefined;
 
   return (
     <section className="flex flex-col gap-4 rounded-2xl border border-kerb-line bg-canvas-white p-6 max-sm:p-4">
@@ -41,8 +48,13 @@ export default function ProductFormPhotos({
           {t.title}
         </h2>
         <p className="m-0 text-[0.95rem] text-dusk-ink">{t.note}</p>
-        {!readOnly && list.length === 0 && (
+        {!readOnly && !demoSeller && list.length === 0 && (
           <p className="m-0 text-[0.95rem] text-dusk-ink">{t.addNote}</p>
+        )}
+        {!readOnly && demoSeller && (
+          <p id={demoNoteId} className="m-0 text-[0.95rem] font-semibold text-night-ink">
+            {t.demo}
+          </p>
         )}
       </div>
 
@@ -58,6 +70,7 @@ export default function ProductFormPhotos({
               index={index}
               last={index === list.length - 1}
               actions={readOnly ? undefined : photos}
+              removeBlockedBy={blockedBy}
               drag={readOnly || locked ? undefined : drag.tile(photo.key, index)}
             />
           ))}
@@ -65,7 +78,8 @@ export default function ProductFormPhotos({
             <li className="min-w-0">
               <ProductFormPhotoPicker
                 id={photos.addId}
-                locked={locked}
+                locked={locked || demoSeller}
+                describedBy={blockedBy}
                 dashed={list.length === 0}
                 onPick={photos.add}
               />

@@ -28,7 +28,8 @@
     "demoLine": "Demo account. Its data resets every night.",
     "storeWaiting": "Waiting for review",
     "storeRejected": "Not approved",
-    "storeSuspended": "Suspended"
+    "storeSuspended": "Suspended",
+    "openStoreDemo": "See it with the demo store owner account"
   },
   "language": {
     "label": "Language",
@@ -43,7 +44,8 @@
     }
   },
   "footer": {
-    "disclosure": "CommerceHub is a portfolio demo. Payments run in Stripe test mode, and demo data resets every night.",
+    "disclosure": "CommerceHub is a portfolio demo. Payments run in Stripe test mode.",
+    "demoDisclosure": "CommerceHub is a portfolio demo. Payments run in Stripe test mode, and demo data resets every night.",
     "nav": "Footer",
     "about": "One street of independent stores. Each one packs its own bag and checks out on its own.",
     "shop": "Shop",

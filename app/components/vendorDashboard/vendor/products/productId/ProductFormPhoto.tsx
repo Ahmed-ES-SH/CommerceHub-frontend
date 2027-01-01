@@ -27,6 +27,7 @@ export default function ProductFormPhoto({
   index,
   last,
   actions,
+  removeBlockedBy,
   drag,
 }: {
   photo: ProductFormPhotoView;
@@ -35,6 +36,8 @@ export default function ProductFormPhoto({
   last: boolean;
   /** Left out when the photos can only be seen. */
   actions?: ProductFormPhotosState;
+  /** The id of the line that says why the photo can't be removed. Left out when it can. */
+  removeBlockedBy?: string;
   /** Left out when the photo can't be dragged. */
   drag?: DragTile;
 }) {
@@ -98,7 +101,13 @@ export default function ProductFormPhoto({
         )}
       </div>
       {actions && (
-        <ProductFormPhotoActions photo={photo} index={index} last={last} actions={actions} />
+        <ProductFormPhotoActions
+          photo={photo}
+          index={index}
+          last={last}
+          actions={actions}
+          removeBlockedBy={removeBlockedBy}
+        />
       )}
     </li>
   );

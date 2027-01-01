@@ -4,9 +4,10 @@ import { X } from "lucide-react";
 import { useEffect, useId, useRef } from "react";
 import LoginDemoAccount from "@/app/components/auth/login/LoginDemoAccount";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
-import { demoAccounts, type DemoAccount } from "@/app/lib/global/demoAccounts";
+import type { DemoAccount } from "@/app/lib/global/demoAccounts";
 
 type LoginDemoDialogProps = {
+  accounts: readonly DemoAccount[];
   open: boolean;
   onOpenChange: (open: boolean) => void;
   onUse: (account: DemoAccount) => void;
@@ -19,7 +20,7 @@ type LoginDemoDialogProps = {
   opener for free. The backdrop is Night Ink at partial opacity; the panel
   scrolls inside itself on short screens.
 */
-export default function LoginDemoDialog({ open, onOpenChange, onUse }: LoginDemoDialogProps) {
+export default function LoginDemoDialog({ accounts, open, onOpenChange, onUse }: LoginDemoDialogProps) {
   const t = useTranslation("auth.demo");
   const titleId = useId();
   const ledeId = useId();
@@ -73,7 +74,7 @@ export default function LoginDemoDialog({ open, onOpenChange, onUse }: LoginDemo
           </button>
         </div>
         <ul className="m-0 list-none border-t-2 border-night-ink p-0">
-          {demoAccounts.map((account) => (
+          {accounts.map((account) => (
             <LoginDemoAccount key={account.role} account={account} onUse={choose} />
           ))}
         </ul>

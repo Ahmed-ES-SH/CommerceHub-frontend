@@ -25,6 +25,8 @@ type SaveProblem =
   | { kind: "tooMany"; minutes: number }
   /** The logo itself was refused, so sending it again won't help. */
   | { kind: "image" }
+  /** The demo seller can't do this. */
+  | { kind: "demo" }
   | { kind: "failed" };
 
 export type SaveOutcome =
@@ -58,6 +60,7 @@ function stoppedAt(step: SaveStep, textsSaved: boolean, answer: Refusal): SaveOu
   if (answer.code === "STORE_NOT_WRITABLE") return { kind: "notWritable" };
   if (answer.code === "STORE_CHANGED") return { kind: "stale" };
   if (answer.code === "FORBIDDEN") return { kind: "gone" };
+  if (answer.code === "DEMO_RESTRICTED") return stopped({ kind: "demo" });
   const imageRefused = step === "logo" && answer.fields.includes("logo");
   return stopped({ kind: imageRefused ? "image" : "failed" });
 }
@@ -81,13 +84,18 @@ export async function updateVendorStore({ edits, saved, locale, onSaved }: SaveI
 /** The words of the bar for a save that did not go through completely. */
 export function saveFailureMessage(
   outcome: Exclude<SaveOutcome, { kind: "saved" | "gone" | "stale" }>,
-  texts: { bar: Messages["storeSettings"]["bar"]; retry: Messages["createStore"]["actions"] },
+  texts: {
+    bar: Messages["storeSettings"]["bar"];
+    retry: Messages["createStore"]["actions"];
+    demo: string;
+  },
   locale: Locale,
 ): string {
-  const { bar, retry } = texts;
+  const { bar, retry, demo } = texts;
   if (outcome.kind === "notWritable") return bar.suspended;
 
   const { step, textsSaved, problem } = outcome;
+  if (problem.kind === "demo") return demo;
   if (problem.kind === "lost") {
     if (step === "texts") return bar.lost;
     return textsSaved ? bar.logoLostAfterTexts : bar.logoLost;

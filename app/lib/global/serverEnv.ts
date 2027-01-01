@@ -59,3 +59,17 @@ export function bffSharedSecret(): string {
 export function revalidateSecret(): string {
   return readVariable("REVALIDATE_SECRET");
 }
+
+/*
+  Whether the site offers the shared demo logins. The API has the same switch.
+  A value that can't be read is off and named in the log: the footer asks, so it
+  must not stop a public page.
+*/
+export function demoEnabled(): boolean {
+  const value = process.env.DEMO_ENABLED?.trim();
+  if (!value) return process.env.NODE_ENV !== "production";
+  if (value !== "true" && value !== "false") {
+    console.error("[env] DEMO_ENABLED must be true or false, so the demo is off (see .env.example)");
+  }
+  return value === "true";
+}

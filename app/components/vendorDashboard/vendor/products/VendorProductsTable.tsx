@@ -29,6 +29,8 @@ export type VendorProductRowsProps = {
   readOnly: boolean;
   /** The store is open: not waiting for approval, rejected or suspended. */
   storeOpen: boolean;
+  /** The shared demo seller, who can't request featuring. */
+  demoSeller: boolean;
   /** The rows' category names in the page's language, by category id. */
   categoryNames: Record<string, string>;
   onArchive: (product: VendorProductSummary) => void;
@@ -54,6 +56,7 @@ export default function VendorProductsTable({
   storeSlug,
   readOnly,
   storeOpen,
+  demoSeller,
   categoryNames,
   onArchive,
   onUnarchive,
@@ -163,6 +166,7 @@ export default function VendorProductsTable({
                     storeSlug={storeSlug}
                     readOnly={readOnly}
                     storeOpen={storeOpen}
+                    demoSeller={demoSeller}
                     onArchive={onArchive}
                     onUnarchive={onUnarchive}
                     onDelete={onDelete}

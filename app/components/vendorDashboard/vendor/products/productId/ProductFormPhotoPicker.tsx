@@ -17,11 +17,14 @@ const holdsFiles = (event: DragEvent) => event.dataTransfer.types.includes("File
 export default function ProductFormPhotoPicker({
   id,
   locked,
+  describedBy,
   dashed = false,
   onPick,
 }: {
   id: string;
   locked: boolean;
+  /** The id of the line that says why no photo can be added. */
+  describedBy?: string;
   /** The tile is dashed only when there are no photos yet. */
   dashed?: boolean;
   onPick: (files: File[]) => void;
@@ -59,6 +62,8 @@ export default function ProductFormPhotoPicker({
         type="file"
         accept={ACCEPT}
         multiple
+        disabled={locked}
+        aria-describedby={describedBy}
         className="sr-only"
         onChange={(event) => {
           const files = [...(event.target.files ?? [])];

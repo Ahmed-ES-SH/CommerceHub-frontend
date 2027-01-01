@@ -99,7 +99,8 @@
     "close": "Close",
     "problems": {
       "NO_ANSWER": "We couldn't confirm the change. Try again.",
-      "NO_ACTIVE_OPTION": "This product has no option on sale. Open it, bring back an option, then try again."
+      "NO_ACTIVE_OPTION": "This product has no option on sale. Open it, bring back an option, then try again.",
+      "DEMO_RESTRICTED": "This is a shared demo account, so it can't request featuring."
     },
     "archive": {
       "title": "Archive {name}?",

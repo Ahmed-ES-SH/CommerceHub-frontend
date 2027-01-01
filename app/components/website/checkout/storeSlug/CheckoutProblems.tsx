@@ -33,6 +33,8 @@ function problemMessage(problem: CheckoutProblem, t: Messages["checkout"], local
       return t.alreadyPaid;
     case "payment":
       return t.paymentFailed;
+    case "demoReadOnly":
+      return t.demoReadOnly;
     case "paymentWait":
       return formatPlural(t.paymentWait, problem.seconds, locale);
     case "total":
@@ -101,6 +103,8 @@ export default function CheckoutProblems({
       // The payment button itself says "Try again".
       case "payment":
       case "paymentWait":
+      // Nothing the demo admin can do about it.
+      case "demoReadOnly":
         return null;
     }
   }

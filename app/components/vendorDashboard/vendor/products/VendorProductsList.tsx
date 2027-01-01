@@ -24,6 +24,7 @@ export default function VendorProductsList({
   storeSlug,
   readOnly,
   storeOpen,
+  demoSeller,
   onArchive,
   onUnarchive,
   onDelete,
@@ -77,6 +78,7 @@ export default function VendorProductsList({
               storeSlug={storeSlug}
               readOnly={readOnly}
               storeOpen={storeOpen}
+              demoSeller={demoSeller}
               onArchive={onArchive}
               onUnarchive={onUnarchive}
               onDelete={onDelete}

@@ -33,7 +33,7 @@ export default async function VendorProductsScreen({
   locale: Locale;
   searchParams: VendorProductsSearchParams;
 }) {
-  const { store } = await requireStoreOwner(locale);
+  const { store, demo_role: demoRole } = await requireStoreOwner(locale);
   const params = await searchParams;
   const status = knownStatus(firstValue(params.status));
   const q = firstValue(params.q).trim();
@@ -73,6 +73,7 @@ export default async function VendorProductsScreen({
         storeSlug={store.slug}
         readOnly={suspended}
         storeOpen={store.status === "active"}
+        demoSeller={demoRole === "vendor"}
         noProducts={noProducts}
         categoryNames={categoryNamesOf(outcome.list.data, locale)}
       />

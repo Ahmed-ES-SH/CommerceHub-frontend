@@ -14,6 +14,7 @@ export function saveFailureText(
   texts: ProductFormTexts,
   joiner: string,
 ): string {
+  if (problem.kind === "demo") return texts.photos.demo;
   if (photos) {
     const files = photos.map(isolate).join(joiner);
     const refusedFile = problem.kind === "invalid" || problem.kind === "refused";

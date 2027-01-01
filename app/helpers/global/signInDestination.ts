@@ -1,4 +1,4 @@
-import type { DemoRole } from "@/app/lib/global/demoAccounts";
+import type { DemoRole } from "@/app/lib/global/demoRoles";
 import type { Locale } from "@/app/lib/global/locales";
 import { routes } from "@/app/lib/global/routes";
 
