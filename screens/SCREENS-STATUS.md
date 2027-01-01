@@ -7,6 +7,7 @@ Checked against the code on 2026-12-15. Update this file in the same commit that
 - **Built, waiting for review** means the same, but the checks and the owner's look in both languages are still open. After them, move the row to Finished. The check on 2026-12-14 looked for the files, not for every state.
 - **Level** is the suggested delegation level for the interface only (see `AGENTS.md`). Connecting auth, cart, checkout or payments is separate L1 work.
 - Routes are below `/[locale]`. Components are in `app/components/`.
+- What the shared demo logins can't do on these pages (plan 15, part B, not merged) is in `INTEGRATION.md`, "Demo mode", in the folder above this repository.
 
 | | Finished | Built, waiting for review | Not built |
 |---|---|---|---|
@@ -32,7 +33,7 @@ Checked against the code on 2026-12-15. Update this file in the same commit that
 | Newsletter unsubscribe | `/unsubscribe` | `newsletter_unsubscribe_copper_kettle` | `website/unsubscribe/` | Connected to the API (plan 13) |
 | My orders | `/orders` | `my_orders_mona_hassan` | `userDashboard/orders/` | |
 | Order details | `/orders/[orderNumber]` | `order_details_copper_kettle` | `userDashboard/orders/orderNumber/` | |
-| Account settings | `/account` | `account_settings_mona_hassan` | `userDashboard/account/` | The language is saved to the account and the saved addresses panel is gone (plan 15, part A, not merged yet) |
+| Account settings | `/account` | `account_settings_mona_hassan` | `userDashboard/account/` | The language is saved to the account and the saved addresses panel is gone (plan 15, part A) |
 | Featured products | `/admin/featured` | `admin_dashboard_featured_products` | `adminDashboard/admin/featured/` | Connected to the API (plan 12) |
 | Admin overview | `/admin` | `admin_dashboard_overview` | `adminDashboard/admin/` | Connected to the API (plan 14) |
 
@@ -84,7 +85,7 @@ From `screens/docs/DECISIONS.md`. All four are in the code and wait for the owne
 
 ### Emails (P1, after the first release)
 
-Sent from a queued job, so these are templates in the backend (`backend/resources/views/mail/`), not pages in `app/`. Built by plan 15, part A, not merged yet. They have no pictures; build notes 23 and 24 list where they differ from the designs.
+Sent from a queued job, so these are templates in the backend (`backend/resources/views/mail/`), not pages in `app/`. Built by plan 15, part A. They have no pictures; build notes 23 and 24 list where they differ from the designs.
 
 | ID | Email | Design | Notes | Still open |
 |---|---|---|---|---|

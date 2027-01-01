@@ -96,7 +96,8 @@ The page needs sign in. A visitor goes to sign in first, then comes back here.
 
 ### Demo accounts
 
-- Name and language work as usual.
+- Name and language work as usual for the demo customer and seller. The demo admin changes nothing: saving a name answers with "This isn't allowed in the demo. Nothing was changed.", and choosing a language changes the page only and says so (plan 15, part B, not merged).
+- Without a store, the "Open a store" panel says that this account can't open one and that the demo store owner account shows the seller's side (part B).
 - Email and both password fields are disabled, and "Change password" is hidden. In their place: "This is a shared demo account, so its email and password can't be changed."
 - If the API still answers `DEMO_RESTRICTED`, show the same text as a message and change nothing.
 
@@ -159,6 +160,9 @@ Mirror both pages. Emails and passwords always run left to right, with their lab
 | Any account can open one store. Choose your color and lettering, then our team reviews it before it opens. | يستطيع كل حساب أن يفتح متجرًا واحدًا. اختر لونك وخطك، ثم يراجعه فريقنا قبل أن يُفتح. |
 | Open a store, Opening soon | افتح متجرك، يفتح قريبًا |
 | This is a shared demo account, so its email and password can't be changed. | هذا حساب تجريبي مشترك، لذلك لا يمكن تغيير بريده وكلمة مروره. |
+| This isn't allowed in the demo. Nothing was changed. | هذا الإجراء غير متاح في النسخة التجريبية. لم يتغيّر شيء. |
+| The language changed on this device only. The demo doesn't allow changing it on the account. | تغيّرت اللغة على هذا الجهاز فقط. النسخة التجريبية لا تسمح بتغيير لغة الحساب. |
+| This demo account can't open a store. The demo store owner account shows the seller's side. | لا يمكن لهذا الحساب التجريبي فتح متجر. حساب صاحب المتجر التجريبي يعرض لك جانب البائع. |
 
 "Show", "Hide" and the sign in link already exist in `app/translations/ar/auth.json`.
 
@@ -171,7 +175,7 @@ Mirror both pages. Emails and passwords always run left to right, with their lab
 **Missing in the API:**
 
 - **A reset link can't be checked** before the new password is sent, so a link that no longer works shows up after "Save".
-- **The language** is saved to the account since plan 15, part A (not merged yet). Name, email, password reset and password changes are connected.
+- **The language** is saved to the account since plan 15, part A. Name, email, password reset and password changes are connected.
 - **Orders panel.** Nothing sends the count of orders and stores, or the photos.
 
 **Decided** (see [DECISIONS.md](../DECISIONS.md)):
@@ -179,7 +183,7 @@ Mirror both pages. Emails and passwords always run left to right, with their lab
 - **A new email address works at once,** after the current password is entered. Confirming it is offered but not required, because the PRD asks for no confirmed email to buy (US-AUTH-01).
 - **Other devices are signed out after a password change.** Someone who knew the old password loses access. The API must delete the other sign-in tokens.
 
-**Language and emails:** the PRD sends emails in the language the person last used. Switching in the header therefore changes the choice on this page too. They are one setting. Opening a page in the other language while signed in saves it as well, without a message. A demo login's language changes only through the cards on this page.
+**Language and emails:** the PRD sends emails in the language the person last used. Switching in the header therefore changes the choice on this page too. They are one setting. Opening a page in the other language while signed in saves it as well, without a message. A demo login's language is saved only through the cards on this page, and the demo admin's not at all.
 
 **No saved addresses** in this release: the PRD has them as P2. The panel with sample addresses is gone, and "Need a hand?" takes the full width.
 
