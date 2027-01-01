@@ -12,7 +12,7 @@ The emails are in `backend/resources/views/mail/`, and their texts in `backend/l
 - **"Want it after all?"** is left out of every version when the store can't sell.
 - **A late payment of another amount** also ends its receipt with "Order total", then "You paid, and we refunded".
 - **A refund that fails after it succeeded** sends both emails: first "refunded", later "delayed".
-- **The demo store's confirmation** also says "This is the demo store. Its orders are deleted every night." (`order_mail.php`, `demo_store`; part B, not merged).
+- **The demo store's confirmation** also says "This is the demo store. Its orders are deleted every night." (`order_mail.php`, `demo_store`; part B).
 - **The delayed email** has its heading and text, "See order", "Still owed to you" with the amount, the three facts and the receipt, which ends with "Still owed to you". It leaves out "Why it was cancelled", "What happens next", the coupon line and "Want it after all?".
 
 | Delayed email | English | Arabic |

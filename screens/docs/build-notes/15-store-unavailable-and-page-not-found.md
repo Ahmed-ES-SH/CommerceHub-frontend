@@ -59,6 +59,8 @@ The same layout as Page not found, with these differences:
 
 Never show the technical message or the error number. Write them to the log.
 
+**API down** (plan 16, on `feat/final-check`, 2027-01-01): a page that was built before stays up. A store or product page that was never built shows this page. `/stores` and `/search` keep their frame and say that they didn't load.
+
 ## Mobile
 
 - **Store unavailable:** one column: awning text, "See every store" at full width, the closed shop with a 200px shutter, the stores as 66px strips with a "Visit" button, then the dark panel with its three parts one below the other

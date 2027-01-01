@@ -94,9 +94,11 @@ The page needs sign in. A visitor goes to sign in first, then comes back here.
 | No store yet | As designed. "Open a store" goes to Create store |
 | Has a store | Title: the store's name. Text: "Change its name, logo and description in the seller dashboard." Button: "Go to seller dashboard". On the right, the store's own front |
 
+The shopfronts take their looks from real stores of the home data; with none, the panel has no shopfronts. The seller's own front comes from the public store page, and is left out when there is none (plan 16, on `feat/final-check`, 2027-01-01).
+
 ### Demo accounts
 
-- Name and language work as usual for the demo customer and seller. The demo admin changes nothing: saving a name answers with "This isn't allowed in the demo. Nothing was changed.", and choosing a language changes the page only and says so (plan 15, part B, not merged).
+- Name and language work as usual for the demo customer and seller. The demo admin changes nothing: saving a name answers with "This isn't allowed in the demo. Nothing was changed.", and choosing a language changes the page only and says so (plan 15, part B).
 - Without a store, the "Open a store" panel says that this account can't open one and that the demo store owner account shows the seller's side (part B).
 - Email and both password fields are disabled, and "Change password" is hidden. In their place: "This is a shared demo account, so its email and password can't be changed."
 - If the API still answers `DEMO_RESTRICTED`, show the same text as a message and change nothing.

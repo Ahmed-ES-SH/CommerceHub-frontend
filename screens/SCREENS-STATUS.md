@@ -3,11 +3,12 @@
 Checked against the code on 2026-12-15. Update this file in the same commit that lands a page.
 
 - **Design** is a folder in `screens/html_screens/`. **Notes** is the number of the file in `screens/docs/build-notes/`.
-- **Finished** means the interface is built in English and Arabic. It was built on mock data; [README.md](../README.md), "Status", says which pages use the API now.
+- **Finished** means the interface is built in English and Arabic. It was first built on sample data; every screen is now connected to the API ([README.md](../README.md), "Status").
 - **Built, waiting for review** means the same, but the checks and the owner's look in both languages are still open. After them, move the row to Finished. The check on 2026-12-14 looked for the files, not for every state.
 - **Level** is the suggested delegation level for the interface only (see `AGENTS.md`). Connecting auth, cart, checkout or payments is separate L1 work.
 - Routes are below `/[locale]`. Components are in `app/components/`.
-- What the shared demo logins can't do on these pages (plan 15, part B, not merged) is in `INTEGRATION.md`, "Demo mode", in the folder above this repository.
+- The `?mock=` review states and `app/lib/global/mockData/` are gone (plan 16, on `feat/final-check`, 2027-01-01, not merged).
+- What the shared demo logins can't do on these pages (plan 15, part B) is in `INTEGRATION.md`, "Demo mode", in the folder above this repository.
 
 | | Finished | Built, waiting for review | Not built |
 |---|---|---|---|
@@ -33,7 +34,7 @@ Checked against the code on 2026-12-15. Update this file in the same commit that
 | Newsletter unsubscribe | `/unsubscribe` | `newsletter_unsubscribe_copper_kettle` | `website/unsubscribe/` | Connected to the API (plan 13) |
 | My orders | `/orders` | `my_orders_mona_hassan` | `userDashboard/orders/` | |
 | Order details | `/orders/[orderNumber]` | `order_details_copper_kettle` | `userDashboard/orders/orderNumber/` | |
-| Account settings | `/account` | `account_settings_mona_hassan` | `userDashboard/account/` | The language is saved to the account and the saved addresses panel is gone (plan 15, part A) |
+| Account settings | `/account` | `account_settings_mona_hassan` | `userDashboard/account/` | The language is saved to the account and the saved addresses panel is gone (plan 15, part A). The shopfronts are real stores (plan 16) |
 | Featured products | `/admin/featured` | `admin_dashboard_featured_products` | `adminDashboard/admin/featured/` | Connected to the API (plan 12) |
 | Admin overview | `/admin` | `admin_dashboard_overview` | `adminDashboard/admin/` | Connected to the API (plan 14) |
 
@@ -63,7 +64,7 @@ From `screens/docs/DECISIONS.md`. All four are in the code and wait for the owne
 | V1, V3 | **Dashboard frame** and Overview | `/vendor` | `vendor_dashboard_overview_full` | 04 | `vendorDashboard/vendor/`, frame in `global/DashboardFrame.tsx` and `vendorDashboard/shared/` | Overview connected to the API (plan 14) |
 | V2 | Create store, fix and resend | `/vendor/create-store` | `vendor_create_store` | 08 | `vendorDashboard/vendor/create-store/` |  |
 | V4 | Products list | `/vendor/products` | `vendor_dashboard_products` | 05 | `vendorDashboard/vendor/products/` | "Request featuring" uses the API (plan 12) |
-| V5 | Add or edit product | `/vendor/products/new`, `/vendor/products/[productId]` | `vendor_dashboard_add_product` | 06 | `vendorDashboard/vendor/products/productId/` | The API can't take photos before the form is saved (`api-gaps.md`) |
+| V5 | Add or edit product | `/vendor/products/new`, `/vendor/products/[productId]` | `vendor_dashboard_add_product` | 06 | `vendorDashboard/vendor/products/productId/` |  |
 | V6 | Adjust stock | Panel in `/vendor/products` and in the product form | `vendor_dashboard_adjust_stock` | 05 | `vendorDashboard/shared/` |  |
 | V7 | Orders list | `/vendor/orders` | `vendor_dashboard_orders` | 07 | `vendorDashboard/vendor/orders/` |  |
 | V8 | Order details | `/vendor/orders/[orderNumber]` | `vendor_dashboard_order_details` | 07 | `vendorDashboard/vendor/orders/orderNumber/` |  |

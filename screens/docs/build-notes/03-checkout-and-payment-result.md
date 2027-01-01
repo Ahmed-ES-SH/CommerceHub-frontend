@@ -4,7 +4,7 @@ For the developer, **not for Stitch**. This is the agreed content for the states
 
 ## Coupon states
 
-The coupon field is real since plan 11 and shows for every signed-in shopper. Its `?mock=coupon*` states are gone. The note about lost free shipping shows when the server's quote says so (`below_free_shipping_notice`). "Apply" is off while the bag has no quote (the input is off only while the bag can't be paid for, so a code can still be corrected), "Pay" is off until the total with the code is there, and a code refused on "Pay" is dropped so that the shopper presses "Pay" again.
+The coupon field is real since plan 11 and shows for every signed-in shopper. The page has no `?mock=` states. The note about lost free shipping shows when the server's quote says so (`below_free_shipping_notice`). "Apply" is off while the bag has no quote (the input is off only while the bag can't be paid for, so a code can still be corrected), "Pay" is off until the total with the code is there, and a code refused on "Pay" is dropped so that the shopper presses "Pay" again.
 
 ```text
 Create a new screen: a state sheet for the approved Checkout page. Show only the order summary column, twice side by side, and then a row of small pieces. Keep all styles exactly the same.

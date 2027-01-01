@@ -2,7 +2,7 @@
 
 For the developer, **not for Stitch**. This is the agreed content for the states, mobile layout and Arabic text of these pages. It was first written as design prompts, so it describes screens, but no separate designs are needed.
 
-## The Overview as connected (plan 14, built, not merged yet)
+## The Overview as connected (plan 14)
 
 Where the prompts below differ, the page does this. It has no `?mock=` states.
 
