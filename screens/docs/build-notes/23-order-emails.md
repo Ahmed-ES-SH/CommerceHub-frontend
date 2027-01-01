@@ -2,6 +2,25 @@
 
 For the developer, **not for Stitch**. This is the content for the other versions, narrow screens and Arabic text of these emails, and the rules that all CommerceHub emails share. No separate designs are needed.
 
+## As built (plan 15, part A, not merged yet)
+
+The emails are in `backend/resources/views/mail/`, and their texts in `backend/lang/{en,ar}/order_mail.php`. Where they differ from the designs and from the rest of this file, this section holds:
+
+- **No pictures** in this release (plan 15, D5): no product photos, awning or logo. "CommerceHub" in the top bar is text. Each item has a square in the store's tint with the store's initials in its text color, so the rules under "Images" don't apply yet.
+- **A long amount** in the dark band gets smaller type than 64px (narrow) or 96px (wide), so it stays on one line.
+- **"You can use your coupon {code} again."** is also left out when the coupon has expired, is off or is used up.
+- **"Want it after all?"** is left out of every version when the store can't sell.
+- **A late payment of another amount** also ends its receipt with "Order total", then "You paid, and we refunded".
+- **A refund that fails after it succeeded** sends both emails: first "refunded", later "delayed".
+- **The delayed email** has its heading and text, "See order", "Still owed to you" with the amount, the three facts and the receipt, which ends with "Still owed to you". It leaves out "Why it was cancelled", "What happens next", the coupon line and "Want it after all?".
+
+| Delayed email | English | Arabic |
+|---|---|---|
+| Top bar, cancelled order | Order cancelled | طلب ملغى |
+| Top bar, late payment | Refund delayed | تأخّر الاسترداد |
+| Preview | The refund of {amount} didn't go through. Our team has been alerted. | لم يكتمل استرداد {amount}. وصل تنبيه إلى فريقنا. |
+| Text for an expired order (late payment) | Your payment arrived after your order had expired, but the refund of {amount} didn't go through. Our team has been alerted. You don't need to do anything. Your order page shows the latest status. | وصلت دفعتك بعد انتهاء مهلة طلبك، لكن استرداد {amount} لم يكتمل. وصل تنبيه إلى فريقنا، ولا يلزمك فعل أي شيء. تعرض صفحة طلبك آخر حالة. |
+
 ## When they are sent
 
 | Email | Sent when | Sent to |

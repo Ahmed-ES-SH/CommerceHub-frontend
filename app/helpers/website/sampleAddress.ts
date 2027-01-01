@@ -7,9 +7,6 @@ import type { ShippingAddressInput } from "@/app/lib/website/shippingAddressSche
   theirs to type. The review states start from the address the design
   shows (build notes 3), and the missing-fields state empties the street
   and the city so their errors show.
-
-  SWAP POINT: replace this sample with the shopper's saved address from
-  GET /me/address.
 */
 
 const DESIGN_ADDRESS: ShippingAddressInput = {

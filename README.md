@@ -12,14 +12,14 @@ This repository is the Next.js app. The API is a separate Laravel project. Comme
 |---|---|
 | Pages | All built, in English and Arabic: website, sign-in, shopper, vendor dashboard and admin dashboard |
 | UI/UX audit | Fix waves 1 to 10 are done. Wave 11, the final check, was closed without being run |
-| API | **Partly connected.** Accounts, categories, stores, products, featured products on home, search, live stock, the cart, checkout with coupon codes, payment and its result, the shopper's order pages, the store page's sections, the newsletter sign-up, Unsubscribe and every page of both dashboards use the API. The seller's and the admin's Overviews and the admin's Alerts and Users are built, not merged yet. The account page's saved addresses, language and shopfronts, and the `?mock=` review states, still use sample data |
-| Sign-in | Connected: sign in, register, sign out, password reset, the email code, name, email and password changes, and server checks on the pages that need an account. The language setting is not saved to the account yet |
-| Emails | The backend sends the password reset link and the email code. The other designed templates are not built |
+| API | **Partly connected.** Accounts, categories, stores, products, featured products on home, search, live stock, the cart, checkout with coupon codes, payment and its result, the shopper's order pages, the store page's sections, the newsletter sign-up, Unsubscribe and every page of both dashboards use the API. The account page saves its language through the API too (not merged yet). Its shopfronts and the `?mock=` review states still use sample data |
+| Sign-in | Connected: sign in, register, sign out, password reset, the email code, name, email, password and language changes, and server checks on the pages that need an account. Saving the language is not merged yet |
+| Emails | The backend sends the password reset link and the email code. The order and store emails are built in the backend, not merged yet |
 | Automated tests | None yet |
 
 [screens/SCREENS-STATUS.md](screens/SCREENS-STATUS.md) tracks each page and what is still open. Many pages there still wait for the owner's final review.
 
-**Next:** saved addresses and language, the demo limits, emails and a final check. [api-gaps.md](specs/001-remaining-screens/contracts/api-gaps.md) lists the data that the pages need and the API doesn't send yet.
+**Next:** the demo limits and a final check. Saved addresses are not in this release. [api-gaps.md](specs/001-remaining-screens/contracts/api-gaps.md) lists the data that the pages need and the API doesn't send yet.
 
 ## Run it
 

@@ -15,8 +15,8 @@ Checked against the code on 2026-12-15. Update this file in the same commit that
 | Shopper | 3 | 0 | 0 |
 | Vendor dashboard | 0 | 14 | 0 |
 | Admin dashboard | 2 | 8 | 0 |
-| Emails | 0 | 0 | 4 |
-| **Total** | **13** | **32** | **4** |
+| Emails | 0 | 4 | 0 |
+| **Total** | **13** | **36** | **0** |
 
 ## Finished
 
@@ -32,9 +32,9 @@ Checked against the code on 2026-12-15. Update this file in the same commit that
 | Newsletter unsubscribe | `/unsubscribe` | `newsletter_unsubscribe_copper_kettle` | `website/unsubscribe/` | Connected to the API (plan 13) |
 | My orders | `/orders` | `my_orders_mona_hassan` | `userDashboard/orders/` | |
 | Order details | `/orders/[orderNumber]` | `order_details_copper_kettle` | `userDashboard/orders/orderNumber/` | |
-| Account settings | `/account` | `account_settings_mona_hassan` | `userDashboard/account/` | |
+| Account settings | `/account` | `account_settings_mona_hassan` | `userDashboard/account/` | The language is saved to the account and the saved addresses panel is gone (plan 15, part A, not merged yet) |
 | Featured products | `/admin/featured` | `admin_dashboard_featured_products` | `adminDashboard/admin/featured/` | Connected to the API (plan 12) |
-| Admin overview | `/admin` | `admin_dashboard_overview` | `adminDashboard/admin/` | Connected to the API (plan 14, built, not merged yet) |
+| Admin overview | `/admin` | `admin_dashboard_overview` | `adminDashboard/admin/` | Connected to the API (plan 14) |
 
 ### Fixes in finished pages
 
@@ -59,7 +59,7 @@ From `screens/docs/DECISIONS.md`. All four are in the code and wait for the owne
 | W5 | Account menu in the header | Part of `SiteHeader` | `home_signed_in_account_menu` | 16 | `global/AccountMenu.tsx` |  |
 | W2 | Storefront: categories, banner, text and image, FAQ | `/s/[storeSlug]` | `copper_kettle_storefront` | 16 | `website/s/storeSlug/`, `global/storeSections/` |  |
 | A1 | Set a new password | `/reset-password` | `auth_set_a_new_password` | 17 | `auth/reset-password/` |  |
-| V1, V3 | **Dashboard frame** and Overview | `/vendor` | `vendor_dashboard_overview_full` | 04 | `vendorDashboard/vendor/`, frame in `global/DashboardFrame.tsx` and `vendorDashboard/shared/` | Overview connected to the API (plan 14, built, not merged yet) |
+| V1, V3 | **Dashboard frame** and Overview | `/vendor` | `vendor_dashboard_overview_full` | 04 | `vendorDashboard/vendor/`, frame in `global/DashboardFrame.tsx` and `vendorDashboard/shared/` | Overview connected to the API (plan 14) |
 | V2 | Create store, fix and resend | `/vendor/create-store` | `vendor_create_store` | 08 | `vendorDashboard/vendor/create-store/` |  |
 | V4 | Products list | `/vendor/products` | `vendor_dashboard_products` | 05 | `vendorDashboard/vendor/products/` | "Request featuring" uses the API (plan 12) |
 | V5 | Add or edit product | `/vendor/products/new`, `/vendor/products/[productId]` | `vendor_dashboard_add_product` | 06 | `vendorDashboard/vendor/products/productId/` | The API can't take photos before the form is saved (`api-gaps.md`) |
@@ -73,29 +73,29 @@ From `screens/docs/DECISIONS.md`. All four are in the code and wait for the owne
 | V13 | Coupons list | `/vendor/coupons` | `vendor_dashboard_coupons` | 20 | `vendorDashboard/vendor/coupons/` | Connected to the API (plan 11) |
 | V14 | Add or edit coupon | `/vendor/coupons/new`, `/vendor/coupons/[couponId]` | `vendor_dashboard_add_coupon` | 20 | `vendorDashboard/vendor/coupons/couponId/` | Connected to the API (plan 11) |
 | V15 | Newsletter subscribers | `/vendor/subscribers` | `vendor_dashboard_subscribers` | 21 | `vendorDashboard/vendor/subscribers/` | Connected to the API (plan 13) |
-| D1, D7 | **Dashboard frame**, demo mode and Alerts | `/admin/alerts` | `admin_dashboard_alerts` | 10 | `adminDashboard/admin/alerts/`, frame in `global/DashboardFrame.tsx` and `adminDashboard/shared/` | Alerts and the menu's number connected to the API (plan 14, built, not merged yet) |
+| D1, D7 | **Dashboard frame**, demo mode and Alerts | `/admin/alerts` | `admin_dashboard_alerts` | 10 | `adminDashboard/admin/alerts/`, frame in `global/DashboardFrame.tsx` and `adminDashboard/shared/` | Alerts and the menu's number connected to the API (plan 14) |
 | D2 | Stores and review queue | `/admin/stores` | `admin_dashboard_stores` | 11 | `adminDashboard/admin/stores/` |  |
 | D3 | Store details and review | `/admin/stores/[storeId]` | `admin_dashboard_store_details` | 11 | `adminDashboard/admin/stores/storeId/` | Not compared with the build notes yet |
 | D5 | Orders list | `/admin/orders` | `admin_dashboard_orders` | 12 | `adminDashboard/admin/orders/` | Not compared with the build notes yet |
 | D6 | Order details | `/admin/orders/[orderNumber]` | `admin_dashboard_order_details` | 12 | `adminDashboard/admin/orders/orderNumber/` | Not compared with the build notes yet |
 | D8 | Payouts | `/admin/payouts` | `admin_dashboard_payouts` | 13 | `adminDashboard/admin/payouts/` | Connected to the API (plan 09). Not compared with the build notes yet |
-| D9 | Users list | `/admin/users` | `admin_dashboard_users` | 13 | `adminDashboard/admin/users/` | Connected to the API (plan 14, built, not merged yet). Not compared with the build notes yet |
+| D9 | Users list | `/admin/users` | `admin_dashboard_users` | 13 | `adminDashboard/admin/users/` | Connected to the API (plan 14). Not compared with the build notes yet |
 | D4 | Categories | `/admin/categories` | `admin_dashboard_categories` | 14 | `adminDashboard/admin/categories/` | Not compared with the build notes yet |
-
-## Waitlist
-
-Every page is built. Only the emails are left.
 
 ### Emails (P1, after the first release)
 
-Sent from a queued job, so these are templates for the backend, not pages in `app/`.
+Sent from a queued job, so these are templates in the backend (`backend/resources/views/mail/`), not pages in `app/`. Built by plan 15, part A, not merged yet. They have no pictures; build notes 23 and 24 list where they differ from the designs.
 
-| ID | Email | Design | Notes |
-|---|---|---|---|
-| E1 | Order confirmation | `email_order_confirmation` | 23 |
-| E2 | Order cancelled and refunded | `email_order_cancelled_and_refunded` | 23 |
-| E3 | Store approved | `email_store_approved` | 24 |
-| E4 | Store not approved | `email_store_review` | 24 |
+| ID | Email | Design | Notes | Still open |
+|---|---|---|---|---|
+| E1 | Order confirmation | `email_order_confirmation` | 23 | The owner's look in both languages |
+| E2 | Order cancelled and refunded, and the delayed refund | `email_order_cancelled_and_refunded` | 23 | The owner's look in both languages |
+| E3 | Store approved | `email_store_approved` | 24 | The owner's look in both languages |
+| E4 | Store not approved | `email_store_review` | 24 | The owner's look in both languages |
+
+## Waitlist
+
+Nothing is waiting to be built.
 
 ## Designs not to use
 

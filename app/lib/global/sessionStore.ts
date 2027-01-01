@@ -1,4 +1,5 @@
 import { forgetCouponsExcept } from "@/app/lib/global/keptCoupons";
+import type { Locale } from "@/app/lib/global/locales";
 import { sessionAnswerSchema, type Me } from "@/app/lib/global/me";
 
 /*
@@ -116,6 +117,17 @@ export function refreshSession() {
 export function showSignedInPerson(me: Me) {
   show({ status: "signedIn", me });
   announceSessionChange();
+  refreshSession();
+}
+
+/**
+ * Keeps the language that was just saved to the account, in this tab only:
+ * nothing changes when someone else is signed in by now. It asks again, so
+ * that an answer from before the save can't bring the old language back.
+ */
+export function keepAccountLanguage(userId: number, locale: Locale) {
+  if (state.status !== "signedIn" || state.me.id !== userId) return;
+  show({ status: "signedIn", me: { ...state.me, locale } });
   refreshSession();
 }
 

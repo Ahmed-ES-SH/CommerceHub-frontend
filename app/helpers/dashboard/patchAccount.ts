@@ -10,6 +10,8 @@ export type AccountChanges = {
   password?: string;
   /** Goes with a new email or a new password. It is never logged or stored. */
   current_password?: string;
+  /** The language of the account's emails. */
+  locale?: Locale;
 };
 
 export type PatchAccountAnswer =

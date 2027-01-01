@@ -108,7 +108,7 @@ The page needs sign in. A visitor goes to sign in first, then comes back here.
 ## Mobile
 
 - **Set a new password:** one column: heading, card, steps, then the street. The shopfronts become 66px strips, as on the home page. "Save new password" has the full width.
-- **Account settings:** one column: awning, details, password, language, orders, open a store. The two pills in the awning stay side by side. The language cards stay side by side.
+- **Account settings:** one column: awning, details, password, language, orders, open a store. The two pills in the awning stay side by side. The language cards are one above the other below 480px, side by side from there.
 - Fields and buttons are at least 48px tall. Nothing scrolls sideways.
 
 ## Arabic
@@ -171,7 +171,7 @@ Mirror both pages. Emails and passwords always run left to right, with their lab
 **Missing in the API:**
 
 - **A reset link can't be checked** before the new password is sent, so a link that no longer works shows up after "Save".
-- **The language** isn't saved to the account yet. Name, email, password reset and password changes are connected.
+- **The language** is saved to the account since plan 15, part A (not merged yet). Name, email, password reset and password changes are connected.
 - **Orders panel.** Nothing sends the count of orders and stores, or the photos.
 
 **Decided** (see [DECISIONS.md](../DECISIONS.md)):
@@ -179,6 +179,8 @@ Mirror both pages. Emails and passwords always run left to right, with their lab
 - **A new email address works at once,** after the current password is entered. Confirming it is offered but not required, because the PRD asks for no confirmed email to buy (US-AUTH-01).
 - **Other devices are signed out after a password change.** Someone who knew the old password loses access. The API must delete the other sign-in tokens.
 
-**Language and emails:** the PRD sends emails in the language the person last used. Switching in the header therefore changes the choice on this page too. They are one setting.
+**Language and emails:** the PRD sends emails in the language the person last used. Switching in the header therefore changes the choice on this page too. They are one setting. Opening a page in the other language while signed in saves it as well, without a message. A demo login's language changes only through the cards on this page.
+
+**No saved addresses** in this release: the PRD has them as P2. The panel with sample addresses is gone, and "Need a hand?" takes the full width.
 
 **Not in the PRD:** "Your orders" and "Open your own store" on the settings page, the two pills in the awning, the tip about words, and the row of shopfronts on Set a new password. If the shopfronts look good there, add them to Forgot password too, so the two pages match.

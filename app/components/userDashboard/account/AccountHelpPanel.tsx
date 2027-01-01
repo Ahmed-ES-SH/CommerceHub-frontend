@@ -35,9 +35,9 @@ export default function AccountHelpPanel() {
         </AccountPanelHeading>
         <p className="m-0 text-[1.02rem] text-ink-haze">{t.text}</p>
       </div>
-      <ul className="-my-2 flex flex-1 flex-col divide-y divide-ink-rule">
+      <ul className="-my-2 flex flex-1 flex-col divide-y divide-ink-rule lg:flex-row lg:divide-x lg:divide-y-0">
         {shortcuts.map(({ key, icon: Icon, href }) => (
-          <li key={key}>
+          <li key={key} className="lg:flex-1 lg:px-6 lg:first:ps-0 lg:last:pe-0">
             <Link
               href={href}
               className="group flex min-h-11 items-center gap-3 rounded-lg py-3 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-marigold"
