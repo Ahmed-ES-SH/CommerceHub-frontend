@@ -13,7 +13,6 @@ export default function CheckoutPayButton({
   canPay,
   locked,
   isRetry,
-  noteId,
   className,
 }: {
   /** The address form, which the button submits. */
@@ -23,8 +22,6 @@ export default function CheckoutPayButton({
   locked: boolean;
   /** The last try didn't open the payment page. */
   isRetry: boolean;
-  /** The id of the visible text that says why the button is off, when there is one. */
-  noteId?: string;
   className?: string;
 }) {
   const t = useTranslation("checkout");
@@ -35,7 +32,6 @@ export default function CheckoutPayButton({
       form={formId}
       variant="accent"
       disabled={!canPay}
-      aria-describedby={noteId}
       className={className}
     >
       {locked ? (

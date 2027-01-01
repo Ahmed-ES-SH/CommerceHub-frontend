@@ -49,7 +49,8 @@ export async function POST(request: NextRequest) {
   if (!(await readBffBody(request, revalidateSchema))) return bffBadRequest();
 
   // The catalogue is cached under one tag, so any accepted change clears all of it (plan 05, D6).
-  // `expire: 0`: the next visit waits for fresh data instead of seeing the old page once more.
-  revalidateTag(CATALOGUE_TAG, { expire: 0 });
+  // "max" marks it stale: the old page shows once more while the new one is made, so a built page
+  // survives an API outage (plan 16, D6).
+  revalidateTag(CATALOGUE_TAG, "max");
   return bffJson({ data: { revalidated: true } });
 }

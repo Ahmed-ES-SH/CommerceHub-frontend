@@ -2,6 +2,7 @@ import StoreDirectory from "@/app/components/website/shared/StoreDirectory";
 import StoresEmpty from "@/app/components/website/stores/StoresEmpty";
 import StoresFilter from "@/app/components/website/stores/StoresFilter";
 import StoresLede from "@/app/components/website/stores/StoresLede";
+import StoresLoadFailure from "@/app/components/website/stores/StoresLoadFailure";
 import StoresNearby from "@/app/components/website/stores/StoresNearby";
 import StoresPagination from "@/app/components/website/stores/StoresPagination";
 import { formatPlural } from "@/app/helpers/global/formatPlural";
@@ -9,118 +10,88 @@ import { getTranslations } from "@/app/helpers/global/getTranslations";
 import { isolate } from "@/app/helpers/global/isolate";
 import { categoryName } from "@/app/helpers/website/categoryName";
 import { findCategory, getCategories } from "@/app/helpers/website/getCategories";
-import { getStoreProducts } from "@/app/helpers/website/getStoreProducts";
 import { getStores } from "@/app/helpers/website/getStores";
 import type { Locale } from "@/app/lib/global/locales";
-import type { CategoryTree, StoreCard } from "@/app/lib/global/catalogTypes";
+import type { CategoryTree, StoreCard, StoreList } from "@/app/lib/global/catalogTypes";
 
 type StoresListingProps = {
   locale: Locale;
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 };
 
-type Listing = {
-  stores: StoreCard[];
-  /** Stores the filter left out; empty without a filter. */
-  others: StoreCard[];
-  matched: number;
-  total: number;
-  page: number;
-  lastPage: number;
-};
-
 /** With this many matches or fewer, the page also shows other stores to visit. */
 const FEW_MATCHES = 2;
 const NEARBY_LIMIT = 5;
 
-/** Every page of GET /stores, in street order. */
-async function everyStore() {
-  const first = await getStores(1);
-  const rest = await Promise.all(
-    Array.from({ length: first.meta.last_page - 1 }, (_, index) => getStores(index + 2)),
-  );
-  return { stores: [first, ...rest].flatMap((result) => result.data), perPage: first.meta.per_page };
+/** The asked page of the list. A page past the end shows the last one. */
+async function readPage(category: string | null, page: number): Promise<StoreList | null> {
+  const list = await getStores({ category, page });
+  if (!list || page <= list.meta.last_page) return list;
+  return getStores({ category, page: list.meta.last_page });
 }
 
-/** A store is in a category when it sells a product in it or in one of its children. */
-async function sellsIn(store: StoreCard, category: CategoryTree): Promise<boolean> {
-  const slugs = [category.slug, ...category.children.map((child) => child.slug)];
-  const results = await Promise.all(slugs.map((slug) => getStoreProducts(store.slug, { category: slug })));
-  return results.some((result) => (result?.meta.total ?? 0) > 0);
+/** For a filter with few matches: others to visit, from the first page of all stores. */
+async function otherStores(matches: StoreList): Promise<StoreCard[]> {
+  if (matches.meta.total > FEW_MATCHES) return [];
+  const shown = new Set(matches.data.map((store) => store.slug));
+  const all = await getStores();
+  return (all?.data ?? []).filter((store) => !shown.has(store.slug)).slice(0, NEARBY_LIMIT);
 }
 
-/*
-  GET /stores takes no category, so the filter is worked out from each
-  store's products (GET /stores/{slug}/products?category=) and paged here.
-  `category` is null for a slug that names no category: nothing matches.
-*/
-async function storesIn(category: CategoryTree | null, page: number): Promise<Listing> {
-  const { stores, perPage } = await everyStore();
-  const sells = category ? await Promise.all(stores.map((store) => sellsIn(store, category))) : [];
-  const matches = stores.filter((_, index) => sells[index]);
-  const lastPage = perPage > 0 ? Math.max(1, Math.ceil(matches.length / perPage)) : 1;
-  const current = Math.min(Math.max(1, page), lastPage);
-  return {
-    stores: matches.slice((current - 1) * perPage, current * perPage),
-    others: stores.filter((_, index) => !sells[index]),
-    matched: matches.length,
-    total: stores.length,
-    page: current,
-    lastPage,
-  };
-}
-
-async function allStores(page: number): Promise<Listing> {
-  const { data, meta } = await getStores(page);
-  return {
-    stores: data,
-    others: [],
-    matched: meta.total,
-    total: meta.total,
-    page: meta.current_page,
-    lastPage: meta.last_page,
-  };
+/** The count at the end of the filter row, when there is one to give. */
+function countLine(
+  locale: Locale,
+  list: StoreList,
+  slug: string | null,
+  category: CategoryTree | null,
+): string | undefined {
+  if (!slug) {
+    return formatPlural(getTranslations(locale, "common").store.stores, list.meta.all_total, locale);
+  }
+  if (!category || list.meta.total === 0) return undefined;
+  return formatPlural(getTranslations(locale, "directory").filter.inCategory, list.meta.total, locale, {
+    total: list.meta.all_total,
+    category: isolate(categoryName(locale, category)),
+  });
 }
 
 /*
   The /stores directory below its heading: reads ?category= and ?page=
   (the URL is the source of truth), then shows the filter, the store rows,
   pagination, or the empty state when no store is in the category. A filter
-  that leaves two stores or fewer also shows others to visit.
+  that leaves two stores or fewer also shows others to visit. A list that
+  can't be read says so.
 */
 export default async function StoresListing({ locale, searchParams }: StoresListingProps) {
   const t = getTranslations(locale, "directory");
-  const common = getTranslations(locale, "common").store;
   const query = await searchParams;
   const slug = typeof query.category === "string" && query.category ? query.category : null;
   const page = Number.parseInt(typeof query.page === "string" ? query.page : "1", 10) || 1;
 
-  const categories = await getCategories();
+  const [tree, list] = await Promise.all([getCategories(), readPage(slug, page)]);
+  const categories = tree ?? [];
   const category = findCategory(categories, slug);
-  const listing = slug ? await storesIn(category, page) : await allStores(page);
-
-  const status = !slug
-    ? formatPlural(common.stores, listing.total, locale)
-    : category && listing.matched > 0
-      ? formatPlural(t.filter.inCategory, listing.matched, locale, {
-          total: listing.total,
-          category: isolate(categoryName(locale, category)),
-        })
-      : undefined;
+  const others = slug && list ? await otherStores(list) : [];
+  const status = list ? countLine(locale, list, slug, category) : undefined;
 
   return (
     <StoreDirectory
       locale={locale}
-      stores={listing.stores}
+      stores={list?.data ?? []}
       heading={{ level: 1, title: t.page.title, lede: <StoresLede locale={locale} /> }}
       filter={<StoresFilter locale={locale} categories={categories} selected={slug} status={status} />}
-      empty={<StoresEmpty locale={locale} category={category} />}
+      empty={list ? <StoresEmpty locale={locale} category={category} /> : <StoresLoadFailure />}
       className="pt-14 pb-section max-sm:pt-10"
     >
-      <StoresPagination locale={locale} category={slug} page={listing.page} lastPage={listing.lastPage} />
-      {listing.matched <= FEW_MATCHES && listing.others.length > 0 && (
-        <StoresNearby locale={locale} stores={listing.others.slice(0, NEARBY_LIMIT)} />
+      {list && (
+        <StoresPagination
+          locale={locale}
+          category={slug}
+          page={list.meta.current_page}
+          lastPage={list.meta.last_page}
+        />
       )}
+      {others.length > 0 && <StoresNearby locale={locale} stores={others} />}
     </StoreDirectory>
   );
 }

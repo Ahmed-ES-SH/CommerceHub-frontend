@@ -32,8 +32,9 @@ function linkRow(href: string, label: ReactNode) {
 }
 
 /*
-  The ways through the site, in four lists. Store names are plain text here,
-  because the footer is the platform's (DESIGN.md, the Own Type Rule).
+  The ways through the site, in four lists; without a store there is no list
+  of stores. Store names are plain text here, because the footer is the
+  platform's (DESIGN.md, the Own Type Rule).
 */
 export default function FooterNav({ locale, stores, hasFeatured }: FooterNavProps) {
   const { footer, header, account } = getTranslations(locale, "common");
@@ -46,11 +47,13 @@ export default function FooterNav({ locale, stores, hasFeatured }: FooterNavProp
         {linkRow(routes.stores(locale), footer.allStores)}
         {linkRow(routes.cart(locale), header.cart)}
       </FooterGroup>
-      <FooterGroup title={footer.stores}>
-        {stores
-          .slice(0, STORES_SHOWN)
-          .map((store) => linkRow(routes.store(locale, store.slug), <bdi>{store.name}</bdi>))}
-      </FooterGroup>
+      {stores.length > 0 && (
+        <FooterGroup title={footer.stores}>
+          {stores
+            .slice(0, STORES_SHOWN)
+            .map((store) => linkRow(routes.store(locale, store.slug), <bdi>{store.name}</bdi>))}
+        </FooterGroup>
+      )}
       <FooterGroup title={footer.sell}>
         <li>
           <SellLink locale={locale} className={footerLink}>

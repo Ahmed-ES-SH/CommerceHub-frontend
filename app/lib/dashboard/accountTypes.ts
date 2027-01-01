@@ -1,6 +1,5 @@
 import type { StoreCard } from "@/app/lib/global/catalogTypes";
 import type { ProductIconName } from "@/app/lib/global/productIcons";
-import type { SessionStore } from "@/app/lib/global/me";
 import type { StoreFaceId } from "@/app/lib/global/storeFaces";
 
 /** One recent order in "Your orders": its number and its product picture or icon. */
@@ -27,18 +26,18 @@ export type AccountStoreFront = {
   slug: string;
   color: string;
   face: StoreFaceId;
-  photoUrl: string;
+  /** Null when the store has no photo of its own to put behind the glass. */
+  photoUrl: string | null;
 };
 
 /** What the server hands the Account settings page (research R5, R6). */
 export type AccountPageData = {
   /** Null when the orders didn't load: that is not the same as having none. */
   orders: AccountOrdersSummary | null;
+  /** Empty when there are no open stores, or they couldn't be read. */
   streetStores: AccountStreetStore[];
-  /** In street order. A store opened a moment ago is not among them yet. */
-  storeFronts: AccountStoreFront[];
-  /** The store of the review states that need one (`?mock=with-store`). */
-  sampleStore: SessionStore;
+  /** The seller's own front. Null without an open store, or when it couldn't be read. */
+  ownFront: AccountStoreFront | null;
 };
 
 /** The words a save can fail with (contracts/ui-data.md). */

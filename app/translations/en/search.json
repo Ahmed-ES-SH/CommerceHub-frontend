@@ -2,7 +2,7 @@
   "metaTitle": "Search the street – CommerceHub",
   "title": "Search the whole street",
   "resultsTitle": "Everything matching {term}",
-  "lede": "Every store on CommerceHub at once, by product, tag or store name.",
+  "lede": "Every store on CommerceHub at once, by product name.",
   "resultsLede": "{products} from {stores}.",
   "storesOf": {
     "one": "{matched} of {count} store",
@@ -36,7 +36,7 @@
   },
   "idle": {
     "title": "Type a word to search every store",
-    "body": "Search by product, tag or store name. Use {min}, or try {mug} or {tea}."
+    "body": "Search by product name. Use {min}, or try {mug} or {tea}."
   },
   "short": {
     "title": "{term} is too short to search",
@@ -46,6 +46,20 @@
     "title": "No store sells {term} yet",
     "body": "Check the spelling, or try a broader word like {mug} or {tea}."
   },
+  "tooLong": {
+    "title": "That search is too long",
+    "body": "Use {max} characters or fewer, or try {mug} or {tea}."
+  },
+  "failed": {
+    "title": "The search didn’t load",
+    "body": "We couldn’t reach the stores. Try again, or come back in a few minutes."
+  },
+  "tooMany": {
+    "title": "Too many searches",
+    "body": "Wait a minute, then try again."
+  },
+  "retry": "Try again",
+  "retrying": "Trying again…",
   "clear": "Clear search",
   "fronts": {
     "label": "Filter the results by store",
@@ -58,7 +72,7 @@
   },
   "sort": {
     "label": "Sort by",
-    "street": "Street order",
+    "closest": "Best match",
     "price_asc": "Price: low to high",
     "price_desc": "Price: high to low"
   },

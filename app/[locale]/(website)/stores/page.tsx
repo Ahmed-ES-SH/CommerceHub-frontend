@@ -18,7 +18,7 @@ export async function generateMetadata({
   const t = getTranslations(locale, "directory").page;
   const { category: requestedCategory } = await searchParams;
   const category = findCategory(
-    await getCategories(),
+    (await getCategories()) ?? [],
     typeof requestedCategory === "string" ? requestedCategory : null,
   );
 

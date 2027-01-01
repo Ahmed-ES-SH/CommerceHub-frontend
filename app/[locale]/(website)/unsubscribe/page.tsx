@@ -58,7 +58,7 @@ export default async function UnsubscribeRoute({ params, searchParams }: Unsubsc
       locale={locale}
       link={link}
       products={products}
-      moreStores={<UnsubscribeMoreStores locale={locale} stores={stores.data.slice(0, OTHER_STORES)} />}
+      moreStores={<UnsubscribeMoreStores locale={locale} stores={stores?.data.slice(0, OTHER_STORES) ?? []} />}
       closedShop={
         store?.state === "closed" ? <StoreUnavailableShop locale={locale} name={store.name} /> : null
       }

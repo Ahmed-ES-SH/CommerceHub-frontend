@@ -16,6 +16,7 @@ const namespaces = [
   "unsubscribe",
   "street",
   "errorPages",
+  "directory",
 ] as const;
 
 // Public website pages: platform header and footer and the toast.

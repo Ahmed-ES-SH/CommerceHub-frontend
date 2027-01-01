@@ -58,7 +58,7 @@ export async function PATCH(request: NextRequest, { params }: CategoryRouteConte
     savedCategorySchema,
   );
   if (answer.kind !== "ok") return bffFailure(answer);
-  revalidateTag(CATEGORIES_TAG, { expire: 0 });
+  revalidateTag(CATEGORIES_TAG, "max");
   // Store pages carry the categories' names too.
   clearCatalogue();
   return bffJson(answer.data);
@@ -80,7 +80,7 @@ export async function DELETE(request: NextRequest, { params }: CategoryRouteCont
     clientIp: clientIp(request.headers),
   });
   if (answer.kind !== "ok") return bffFailure(answer);
-  revalidateTag(CATEGORIES_TAG, { expire: 0 });
+  revalidateTag(CATEGORIES_TAG, "max");
   // Store pages carry the categories' names too.
   clearCatalogue();
   return bffEmpty();

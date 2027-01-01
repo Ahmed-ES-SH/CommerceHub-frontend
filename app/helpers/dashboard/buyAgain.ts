@@ -42,7 +42,7 @@ function toOutcome(added: AddOutcome, sent: number, bought: number): BuyAgainOut
 export async function buyAgain(items: ShopperOrderItem[]): Promise<BuyAgainLine[] | null> {
   let stock: ProductStockRow[];
   try {
-    stock = await getProductStock(items.map((item) => item.variant_id), "normal");
+    stock = await getProductStock(items.map((item) => item.variant_id));
   } catch {
     return null;
   }

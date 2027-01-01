@@ -21,7 +21,8 @@ export type SellerCategoryOptionsResult =
  * its parent's name. No category at all means the tree couldn't be read.
  */
 export async function getSellerCategoryOptions(locale: Locale): Promise<SellerCategoryOptionsResult> {
-  const categories = (await getCategories()).flatMap((parent) => {
+  const tree = (await getCategories()) ?? [];
+  const categories = tree.flatMap((parent) => {
     const parentName = categoryName(locale, parent);
     return parent.children.map((child) => ({
       id: child.id,

@@ -3,7 +3,6 @@
 import { useId } from "react";
 import LoadError from "@/app/components/global/LoadError";
 import CheckoutAddressForm from "@/app/components/website/checkout/storeSlug/CheckoutAddressForm";
-import CheckoutCartCombinedNotice from "@/app/components/website/checkout/storeSlug/CheckoutCartCombinedNotice";
 import CheckoutCouponField from "@/app/components/website/checkout/storeSlug/CheckoutCouponField";
 import CheckoutDemoNotice from "@/app/components/website/checkout/storeSlug/CheckoutDemoNotice";
 import CheckoutEmptyBag from "@/app/components/website/checkout/storeSlug/CheckoutEmptyBag";
@@ -21,7 +20,6 @@ import CheckoutUnavailableState from "@/app/components/website/checkout/storeSlu
 import CartMergeNotice from "@/app/components/website/shared/CartMergeNotice";
 import { richMessage } from "@/app/helpers/global/richMessage";
 import { focusCheckoutHeading } from "@/app/helpers/website/cartFocus";
-import { sampleMergeAdjustments } from "@/app/helpers/website/sampleBags";
 import { useCheckoutPage } from "@/app/hooks/website/useCheckoutPage";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import type { StoreCard } from "@/app/lib/global/catalogTypes";
@@ -47,10 +45,7 @@ export default function CheckoutPage({
       <CheckoutHeader storeName={store.name} backHref={page.backToCartHref} />
 
       <div className="site-wrap pt-12 pb-12">
-        {page.scenario === "merged" && (
-          <CheckoutCartCombinedNotice adjustments={sampleMergeAdjustments} className="mb-8 lg:mb-10" />
-        )}
-        {!page.isSample && <CartMergeNotice className="mb-8 lg:mb-10" />}
+        <CartMergeNotice className="mb-8 lg:mb-10" />
         <CheckoutStateAlert view={page.answeredView} storeName={store.name} />
         {page.view === "unavailable" ? (
           <CheckoutUnavailableState
@@ -86,7 +81,6 @@ export default function CheckoutPage({
               <CheckoutAddressForm
                 formId={formId}
                 defaults={page.addressDefaults}
-                missingFields={page.missingFields}
                 refusedFields={page.refusedFields}
                 locked={page.locked}
                 onPay={page.pay}
@@ -134,7 +128,6 @@ export default function CheckoutPage({
                   canPay={page.canPay}
                   locked={page.locked}
                   isRetry={page.isRetry}
-                  isPreview={page.isPreview}
                   total={checkout.totals?.total ?? null}
                   updating={page.updating}
                   className="order-7"

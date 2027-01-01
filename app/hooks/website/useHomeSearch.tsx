@@ -15,7 +15,7 @@ export type HomeSearchState = {
   query: string;
   /** The settled search term: the one `results` answer. "" when nothing is searched. */
   term: string;
-  /** Every match across the street, in street order. */
+  /** Every match across the street, the closest names first. */
   results: ProductCard[];
   /** True while the typed term has no answer yet; the last search stays up. */
   searching: boolean;

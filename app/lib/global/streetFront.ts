@@ -1,12 +1,14 @@
-import type { StoreCard } from "@/app/lib/global/catalogTypes";
+import type { StoreCard, StoreTheme } from "@/app/lib/global/catalogTypes";
 
 /*
   The shapes of a shopfront (DESIGN.md, The Street). The street and the error
   pages share them, so a closed front looks the same in both places.
 */
 
-/** A shop behind a front: the shop without its product count. */
-export type ClosedFrontShop = Omit<StoreCard, "product_count">;
+/** What a front needs of the shop behind it. A store card has all of it. */
+export type ClosedFrontShop = Pick<StoreCard, "slug" | "name" | "category"> & {
+  theme: Omit<StoreTheme, "bag">;
+};
 
 /** The list item that holds the front; the whole front is one control. */
 export const frontItem =

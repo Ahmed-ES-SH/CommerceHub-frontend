@@ -5,10 +5,7 @@ import { bagKey, hasEnoughStock } from "@/app/helpers/website/checkoutBag";
 import type { PaymentFailure, QuoteFailure } from "@/app/helpers/website/checkoutFailures";
 import { checkoutProblemOf } from "@/app/helpers/website/checkoutProblem";
 import { getCheckoutData } from "@/app/helpers/website/getCheckoutData";
-import { addressDefaultsFor } from "@/app/helpers/website/sampleAddress";
-import { sampleBagsFor } from "@/app/helpers/website/sampleBags";
-import { sampleTotals } from "@/app/helpers/website/sampleTotals";
-import { useMockScenario } from "@/app/hooks/global/useMockScenario";
+import { startingAddress } from "@/app/helpers/website/startingAddress";
 import { useSession } from "@/app/hooks/global/useSession";
 import { useShopperCartBags } from "@/app/hooks/global/useShopperCartBags";
 import { useCheckoutPayment } from "@/app/hooks/website/useCheckoutPayment";
@@ -25,12 +22,6 @@ export type AnsweredView = "unavailable" | "empty" | "paid";
 
 /** What stands under the awning. "open" is the bag with its form. */
 type CheckoutView = "loading" | "failed" | "open" | AnsweredView;
-
-/** The review states of a failed payment (research R6). */
-const SAMPLE_FAILURES: Partial<Record<string, PaymentFailure>> = {
-  "payment-failed": { kind: "payment" },
-  "not-enough-stock": { kind: "stock", variantIds: [] },
-};
 
 const NO_FIELDS: readonly ShippingAddressField[] = [];
 
@@ -62,25 +53,18 @@ function viewOf(cartStatus: ShopperCartSnapshot["status"], bag: CartStore | unde
 export function useCheckoutPage(locale: Locale, store: StoreCard) {
   const cart = useShopperCartBags();
   const session = useSession();
-  const scenario = useMockScenario();
-  const isPreview = scenario !== "normal";
   // The server lets only a signed-in shopper in. Someone who signed out in
   // another tab signs in again, and comes back to this bag.
   const signInHref = routes.login(locale, routes.checkout(locale, store.slug));
 
-  // A review state shows its own sample bag, whatever the shopper's cart holds.
-  const sampleBags = useMemo(() => sampleBagsFor(scenario), [scenario]);
-  const isSample = sampleBags !== null;
-  const bags: CartStore[] = sampleBags ?? cart.stores;
-  const bag = bags.find((group) => group.store.slug === store.slug);
-
-  const currentKey = isSample ? null : payableKey(cart, bag);
+  const bag = cart.stores.find((group) => group.store.slug === store.slug);
+  const currentKey = payableKey(cart, bag);
   const pricing = useCheckoutPricing({
     storeSlug: store.slug,
     locale,
-    userId: !isSample && session.status === "signedIn" ? session.me.id : null,
+    userId: session.status === "signedIn" ? session.me.id : null,
     currentKey,
-    isSaving: !isSample && cart.saving,
+    isSaving: cart.saving,
   });
   const { quote, updating, totals: quotedTotals, lostFreeShipping } = pricing;
   const payment = useCheckoutPayment({
@@ -90,22 +74,17 @@ export function useCheckoutPage(locale: Locale, store: StoreCard) {
     onCouponRefused: pricing.refusedAtPayment,
     onPaid: pricing.forgetCoupon,
   });
-  const paymentFailure = SAMPLE_FAILURES[scenario] ?? payment.failure;
+  const paymentFailure = payment.failure;
 
-  const checkout = useMemo(() => {
-    if (!isSample) return getCheckoutData({ store, bag, locale, totals: quotedTotals, lostFreeShipping });
-    // Without enough stock a bag has no totals, as a shopper's own (plan 04, D5).
-    const totals = bag && hasEnoughStock(bag.items) ? sampleTotals(bag.subtotalCents) : null;
-    return getCheckoutData({ store, bag, locale, totals, lostFreeShipping });
-  }, [bag, isSample, locale, lostFreeShipping, quotedTotals, store]);
-
-  const recipientName = session.status === "signedIn" ? session.me.name : "";
-  const addressDefaults = useMemo(
-    () => addressDefaultsFor(scenario, recipientName),
-    [recipientName, scenario],
+  const checkout = useMemo(
+    () => getCheckoutData({ store, bag, locale, totals: quotedTotals, lostFreeShipping }),
+    [bag, locale, lostFreeShipping, quotedTotals, store],
   );
 
-  const canPay = !isPreview && quote.isReady && !payment.isOpening && !payment.mustWait;
+  const recipientName = session.status === "signedIn" ? session.me.name : "";
+  const addressDefaults = useMemo(() => startingAddress(recipientName), [recipientName]);
+
+  const canPay = quote.isReady && !payment.isOpening && !payment.mustWait;
   function pay(address: ShippingAddress) {
     if (canPay) void payment.pay(address, pricing.payCode);
   }
@@ -116,16 +95,13 @@ export function useCheckoutPage(locale: Locale, store: StoreCard) {
 
   return {
     checkout,
-    scenario,
-    isSample,
-    isPreview,
     // The form also waits for who is signed in: it starts with their name.
-    view: session.status === "unknown" ? "loading" : (answeredView ?? viewOf(isSample ? "ready" : cart.status, bag)),
+    view: session.status === "unknown" ? "loading" : (answeredView ?? viewOf(cart.status, bag)),
     answeredView,
     problem,
     updating,
     isDemoStore: quote.lastQuote?.store.isDemo ?? false,
-    locked: payment.isOpening || scenario === "opening-payment",
+    locked: payment.isOpening,
     canPay,
     isRetry: problem?.kind === "payment" || problem?.kind === "paymentWait",
     pay,
@@ -133,10 +109,9 @@ export function useCheckoutPage(locale: Locale, store: StoreCard) {
     paidOrderHref: paidOrder && routes.paymentResult(locale, store.slug, paidOrder),
     retryTotal: quote.retry,
     retryBlocked: quote.mustWait,
-    // A shopper who signed out meanwhile signs in first; the review states keep the form.
-    signInRequired: session.status === "signedOut" && !isSample,
+    // A shopper who signed out meanwhile signs in first.
+    signInRequired: session.status === "signedOut",
     signInHref,
-    missingFields: scenario === "missing",
     addressDefaults,
     coupon: pricing.coupon,
     reloadCart: cart.reload,

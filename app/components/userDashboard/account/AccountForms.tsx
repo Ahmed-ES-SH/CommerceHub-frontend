@@ -27,7 +27,8 @@ type AccountFormsProps = {
   build notes (details, password, language, orders), then help, stores and
   the store panel; from 1080px the details sit beside the orders, the
   password beside the language, and the help, street and store sections
-  each span the full width.
+  each span the full width. Without stores there is no street, and the store
+  panel moves up into its row.
 */
 export default function AccountForms({ locale, data, me }: AccountFormsProps) {
   const details = useAccountDetailsForm(me);
@@ -55,13 +56,16 @@ export default function AccountForms({ locale, data, me }: AccountFormsProps) {
       <div className="lg:col-span-6 lg:row-start-3">
         <AccountHelpPanel />
       </div>
-      <div className="lg:col-span-6 lg:row-start-4">
-        <AccountStoresSection stores={data.streetStores} />
-      </div>
-      <div className="lg:col-span-6 lg:row-start-5">
+      {data.streetStores.length > 0 && (
+        <div className="lg:col-span-6 lg:row-start-4">
+          <AccountStoresSection stores={data.streetStores} />
+        </div>
+      )}
+      <div className="lg:col-span-6">
         <AccountStorePanel
           store={me.store}
-          storeFronts={data.storeFronts}
+          streetStores={data.streetStores}
+          ownFront={data.ownFront}
           demo={me.demo_role !== null}
         />
       </div>

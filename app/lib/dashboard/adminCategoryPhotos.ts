@@ -1,7 +1,7 @@
 /*
   The fixed photos of the six main categories (build notes 14), by slug: a
   slug stays the same when the name changes. A new main category has none.
-  Free Unsplash photos, also used by the sample products.
+  Free Unsplash photos (https://unsplash.com/license).
 */
 const PHOTO_IDS: Readonly<Record<string, string>> = {
   clothing: "1434389677669-e08b4cac3105",

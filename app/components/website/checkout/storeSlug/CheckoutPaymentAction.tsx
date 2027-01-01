@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef } from "react";
+import { useRef } from "react";
 import CheckoutPayBar from "@/app/components/website/checkout/storeSlug/CheckoutPayBar";
 import CheckoutPayButton from "@/app/components/website/checkout/storeSlug/CheckoutPayButton";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
@@ -16,7 +16,6 @@ export default function CheckoutPaymentAction({
   canPay,
   locked,
   isRetry,
-  isPreview,
   total,
   updating,
   className,
@@ -28,8 +27,6 @@ export default function CheckoutPaymentAction({
   locked: boolean;
   /** The last try didn't open the payment page. */
   isRetry: boolean;
-  /** A review state: nothing can be paid for, and the page says so. */
-  isPreview: boolean;
   /** The bag's total, in the money of the shopper, or null while nobody knows it. */
   total: string | null;
   /** A newer total is on its way. */
@@ -39,20 +36,17 @@ export default function CheckoutPaymentAction({
   const t = useTranslation("checkout");
   const actionRef = useRef<HTMLDivElement>(null);
   const actionBelow = useIsBelowViewport(actionRef);
-  const noteId = useId();
 
   return (
     <>
-      <div ref={actionRef} className={cn("flex flex-col gap-2", className)}>
+      <div ref={actionRef} className={cn("flex flex-col", className)}>
         <CheckoutPayButton
           formId={formId}
           canPay={canPay}
           locked={locked}
           isRetry={isRetry}
-          noteId={isPreview ? noteId : undefined}
           className="min-h-14 w-full"
         />
-        {isPreview && <p id={noteId} className="text-center text-sm text-dusk-ink">{t.previewOnly}</p>}
         <p role="status" className="sr-only">{locked && t.openingPayment}</p>
       </div>
       <CheckoutPayBar
@@ -60,7 +54,6 @@ export default function CheckoutPaymentAction({
         canPay={canPay}
         locked={locked}
         isRetry={isRetry}
-        isPreview={isPreview}
         total={total}
         updating={updating}
         belowViewport={actionBelow}

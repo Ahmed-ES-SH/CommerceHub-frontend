@@ -6,7 +6,6 @@ import ErrorPageLookingFor from "@/app/components/global/errors/ErrorPageLooking
 import PillButton from "@/app/components/global/PillButton";
 import PillLink from "@/app/components/global/PillLink";
 import { useLocale } from "@/app/hooks/global/useLocale";
-import { useMockScenario } from "@/app/hooks/global/useMockScenario";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import { errorRetryPending, forgetErrorRetry, noteErrorRetry } from "@/app/lib/global/errorRetry";
 import { routes } from "@/app/lib/global/routes";
@@ -24,8 +23,6 @@ type GeneralErrorPageProps = {
 type Phase = "idle" | "retrying" | "failed";
 
 type PhaseState = {
-  /** The development switch in the address. */
-  scenario: string;
   /** The retry is running. */
   isPending: boolean;
   /** The shopper asked for a retry. */
@@ -34,9 +31,8 @@ type PhaseState = {
   openedWith: Phase;
 };
 
-/** The phase the page shows: the switch first, then the retry the shopper asked for. */
+/** The phase the page shows: the retry the shopper asked for first. */
 function phaseOf(state: PhaseState): Phase {
-  if (state.scenario === "failed" || state.scenario === "retrying") return state.scenario;
   if (state.isPending) return "retrying";
   if (state.askedForRetry) return "failed";
   return state.openedWith;
@@ -57,7 +53,6 @@ function phaseOf(state: PhaseState): Phase {
 export default function GeneralErrorPage({ error, retry, street }: GeneralErrorPageProps) {
   const locale = useLocale();
   const t = useTranslation("errorPages");
-  const scenario = useMockScenario();
   const [isPending, startTransition] = useTransition();
   // The phase this page opened with: a retry that failed comes back as a
   // new page, and only the flag tells it so.
@@ -77,7 +72,7 @@ export default function GeneralErrorPage({ error, retry, street }: GeneralErrorP
   // This page goes, so the failure it belonged to is over.
   useEffect(() => () => forgetErrorRetry(), []);
 
-  const phase = phaseOf({ scenario, isPending, askedForRetry, openedWith });
+  const phase = phaseOf({ isPending, askedForRetry, openedWith });
 
   function tryAgain() {
     setAskedForRetry(true);

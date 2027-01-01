@@ -8,10 +8,10 @@ import type { QuoteTotals } from "@/app/lib/website/checkoutTypes";
 
 export type CheckoutRequest = {
   store: StoreCard;
-  /** This store's bag: the shopper's, or a review state's. Undefined while there is none to show. */
+  /** This store's bag. Undefined while there is none to show. */
   bag: CartStore | undefined;
   locale: Locale;
-  /** Laravel's quote, or a review state's sample. Null while there is none to show. */
+  /** Laravel's quote. Null while there is none to show. */
   totals: QuoteTotals | null;
   /** The quote says that the coupon's discount cost the bag its free shipping. */
   lostFreeShipping: boolean;

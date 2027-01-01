@@ -17,9 +17,13 @@ export function fromVisitor(request: NextRequest, call: LaravelRequest): Laravel
   return { ...call, locale: bffLocale(request), clientIp: clientIp(request.headers) };
 }
 
-/** The public pages show the store, so the next visit reads them again. The whole catalogue (plan 05, D6). */
+/**
+ * Marks the public pages stale, the whole catalogue (plan 05, D6). The old page
+ * shows once more while the new one is made, so a built page survives an API
+ * outage (plan 16, D6).
+ */
 export function clearCatalogue() {
-  revalidateTag(CATALOGUE_TAG, { expire: 0 });
+  revalidateTag(CATALOGUE_TAG, "max");
 }
 
 type StoreAnswerOptions = {

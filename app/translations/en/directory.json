@@ -25,6 +25,12 @@
     "body": "Pick another category, or see every store on the street.",
     "clear": "Show all stores"
   },
+  "failed": {
+    "title": "This didn't load",
+    "body": "We couldn't get the stores. Try again, or come back in a few minutes.",
+    "tryAgain": "Try again",
+    "retrying": "Trying again…"
+  },
   "nearby": {
     "title": "Other stores on the street"
   },

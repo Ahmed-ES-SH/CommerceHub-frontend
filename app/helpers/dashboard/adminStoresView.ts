@@ -24,12 +24,6 @@ export function nextStoreSort(sort: StoreSort | null, key: StoreSortKey): StoreS
   return storeSortDirection(sort, key) === "asc" ? `${key}-desc` : key;
 }
 
-/** An address with the development state switch (?mock=) kept, so a click does not lose it. */
-export function withScenario(path: string, scenario: string): string {
-  if (scenario === "normal") return path;
-  return `${path}${path.includes("?") ? "&" : "?"}mock=${encodeURIComponent(scenario)}`;
-}
-
 /** The address of a filter, search or page. A new filter or search is page 1. */
 export function storesHref(
   locale: Locale,

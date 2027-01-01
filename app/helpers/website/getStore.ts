@@ -3,19 +3,26 @@ import { toDraftSections } from "@/app/helpers/global/storePageMappers";
 import { callLaravel } from "@/app/lib/global/laravelApi";
 import { CATALOGUE_TAG } from "@/app/lib/global/cacheTags";
 import { apiStorefrontSchema } from "@/app/lib/website/catalogSchemas";
-import { cacheCatalogue, cacheCatalogueFailure } from "@/app/helpers/website/catalogCache";
-import { classifyRefusal } from "@/app/helpers/website/catalogRefusal";
+import { cacheCatalogue } from "@/app/helpers/website/catalogCache";
+import { catalogueUnread, classifyRefusal } from "@/app/helpers/website/catalogRefusal";
 import { toStoreCard } from "@/app/helpers/website/catalogMappers";
+import { PLACEHOLDER_SLUG } from "@/app/lib/website/placeholderSlug";
 import type { Storefront, UnavailableStore } from "@/app/lib/global/catalogTypes";
 
 /**
  * GET /stores/{slug}: the store and its published landing page, or null (404).
  * A store that cannot sell answers 404 STORE_UNAVAILABLE, which becomes
  * { unavailable: true, store } so the page shows Store unavailable.
+ * Without a usable answer it throws.
  */
 export async function getStore(slug: string): Promise<Storefront | UnavailableStore | null> {
   "use cache";
   cacheTag(CATALOGUE_TAG);
+  // The build's stand-in address names no store, and the API may be down then.
+  if (slug === PLACEHOLDER_SLUG) {
+    cacheCatalogue();
+    return null;
+  }
   const answer = await callLaravel(
     { method: "GET", path: `/api/stores/${encodeURIComponent(slug)}` },
     apiStorefrontSchema,
@@ -39,6 +46,5 @@ export async function getStore(slug: string): Promise<Storefront | UnavailableSt
       return null;
     }
   }
-  cacheCatalogueFailure();
-  return null;
+  throw catalogueUnread();
 }

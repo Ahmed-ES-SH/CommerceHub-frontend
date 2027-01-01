@@ -33,8 +33,8 @@ function toCategoryTree(record: MainCategoryRecord): CategoryTree {
   };
 }
 
-/** GET /categories: the platform category tree. */
-export async function getCategories(): Promise<CategoryTree[]> {
+/** GET /categories: the platform category tree, or null when it couldn't be read. */
+export async function getCategories(): Promise<CategoryTree[] | null> {
   "use cache";
   cacheTag(CATEGORIES_TAG);
   const answer = await callLaravel(
@@ -44,7 +44,7 @@ export async function getCategories(): Promise<CategoryTree[]> {
   if (answer.kind !== "ok") {
     // Asked again soon. Under 5 minutes of `expire`, the home page could not be prepared in advance.
     cacheLife({ stale: 300, revalidate: 10, expire: 300 });
-    return [];
+    return null;
   }
   cacheLife("hours");
   return answer.data.data.map(toCategoryTree);

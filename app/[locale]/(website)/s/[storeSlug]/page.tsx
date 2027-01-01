@@ -21,12 +21,12 @@ export const instant = false;
 // The six demo storefronts are prerendered for each locale (the parent
 // [locale] layout supplies the locales).
 export async function generateStaticParams() {
-  const stores = await getStores();
-  if (stores.data.length === 0) {
+  const stores = (await getStores())?.data ?? [];
+  if (stores.length === 0) {
     // Cache Components needs one param; the API may be down at build time.
     return [{ storeSlug: PLACEHOLDER_SLUG }];
   }
-  return stores.data.map((store) => ({ storeSlug: store.slug }));
+  return stores.map((store) => ({ storeSlug: store.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/s/[storeSlug]">): Promise<Metadata> {

@@ -12,7 +12,7 @@ type SearchAwningProps = {
   locale: Locale;
   /** What the shopper searched for, trimmed. */
   query: string;
-  /** `query` once it is long enough to search; "" otherwise. */
+  /** `query` once the search has answered it; "" otherwise. */
   term: string;
   /** Matching products across the street. */
   total: number;

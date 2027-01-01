@@ -7,17 +7,18 @@ import { getTranslations } from "@/app/helpers/global/getTranslations";
 import { storeThemeStyle } from "@/app/helpers/global/storeThemeStyle";
 import { cn } from "@/app/lib/global/utils";
 import { routes } from "@/app/lib/global/routes";
-import type { ProductCard, StoreCard } from "@/app/lib/global/catalogTypes";
+import type { MatchingStore } from "@/app/helpers/website/searchCatalog";
+import type { StoreRef } from "@/app/lib/global/catalogTypes";
 import type { Locale } from "@/app/lib/global/locales";
 import type { SearchSort } from "@/app/lib/website/searchSort";
 
 type SearchFrontsProps = {
   locale: Locale;
   term: string;
-  /** Every store, in street order. */
-  stores: StoreCard[];
-  /** Matches for `term`, grouped by store slug. */
-  hitsByStore: Record<string, ProductCard[]>;
+  /** Every store with a match for `term`, most matches first. */
+  matched: MatchingStore[];
+  /** The stores on the street, in its order: those without a match stand closed. */
+  street: StoreRef[];
   /** Every match on the street, before any store filter. */
   total: number;
   /** The store whose front filters the grid, or null for every store. */
@@ -29,16 +30,16 @@ const FRONT = "flex h-16 flex-col justify-center gap-0.5 rounded-t-lg px-3";
 const COUNT_LINE = "tnum flex items-center justify-between gap-1 text-[0.8rem] leading-tight";
 
 /*
-  One row of small store fronts on the search page: each carrying its
-  match count and filtering the grid below. Stores with nothing keep their
-  shutter down and do not link; with nothing anywhere the row is hidden
-  from assistive tech because the state below says it in words.
+  One row of small store fronts on the search page: first each store with a
+  match, carrying its count and filtering the grid below. Stores with nothing
+  keep their shutter down and do not link; with nothing anywhere the row is
+  hidden from assistive tech because the state below says it in words.
 */
 export default function SearchFronts({
   locale,
   term,
-  stores,
-  hitsByStore,
+  matched,
+  street,
   total,
   selectedStore,
   sort,
@@ -46,6 +47,8 @@ export default function SearchFronts({
   const t = getTranslations(locale, "search").fronts;
   const hasMatches = total > 0;
   const allSelected = !selectedStore;
+  const matchedSlugs = new Set(matched.map((store) => store.slug));
+  const closed = street.filter((store) => !matchedSlugs.has(store.slug));
 
   return (
     <nav
@@ -78,20 +81,7 @@ export default function SearchFronts({
           </li>
         )}
 
-        {stores.map((store) => {
-          const hits = hitsByStore[store.slug]?.length ?? 0;
-          if (!hits) {
-            return (
-              <li key={store.slug} className="min-w-[136px] flex-1" style={storeThemeStyle(store.theme)}>
-                <div className={cn(FRONT, "shutter-slats px-2")}>
-                  <span className="flex min-w-0 flex-col gap-0.5 overflow-hidden rounded-md bg-night-ink px-1.5 py-1 text-canvas-white">
-                    <StoreName store={store} role="productTag" className="block truncate" />
-                    <span className="tnum text-[0.8rem] leading-tight">{t.noMatch}</span>
-                  </span>
-                </div>
-              </li>
-            );
-          }
+        {matched.map((store) => {
           const selected = selectedStore === store.slug;
           return (
             <li key={store.slug} className="min-w-[136px] flex-1" style={storeThemeStyle(store.theme)}>
@@ -107,13 +97,24 @@ export default function SearchFronts({
               >
                 <StoreName store={store} role="productTag" className="block truncate" />
                 <span className={COUNT_LINE}>
-                  <span>{formatPlural(t.matches, hits, locale)}</span>
+                  <span>{formatPlural(t.matches, store.matches, locale)}</span>
                   {selected && <Check aria-hidden="true" strokeWidth={3} className="size-3.5 shrink-0" />}
                 </span>
               </Link>
             </li>
           );
         })}
+
+        {closed.map((store) => (
+          <li key={store.slug} className="min-w-[136px] flex-1" style={storeThemeStyle(store.theme)}>
+            <div className={cn(FRONT, "shutter-slats px-2")}>
+              <span className="flex min-w-0 flex-col gap-0.5 overflow-hidden rounded-md bg-night-ink px-1.5 py-1 text-canvas-white">
+                <StoreName store={store} role="productTag" className="block truncate" />
+                <span className="tnum text-[0.8rem] leading-tight">{t.noMatch}</span>
+              </span>
+            </div>
+          </li>
+        ))}
       </ul>
       <div aria-hidden="true" className="kerb -mx-2.5" />
     </nav>

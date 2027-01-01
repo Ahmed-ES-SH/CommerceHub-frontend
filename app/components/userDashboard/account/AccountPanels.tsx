@@ -3,7 +3,7 @@
 import FreshVisit from "@/app/components/global/FreshVisit";
 import AccountForms from "@/app/components/userDashboard/account/AccountForms";
 import AccountPanelsPlaceholder from "@/app/components/userDashboard/account/AccountPanelsPlaceholder";
-import { useAccountProfile } from "@/app/hooks/dashboard/useAccountProfile";
+import { useSession } from "@/app/hooks/global/useSession";
 import type { AccountPageData } from "@/app/lib/dashboard/accountTypes";
 import type { Locale } from "@/app/lib/global/locales";
 
@@ -12,13 +12,13 @@ import type { Locale } from "@/app/lib/global/locales";
   nothing about the person is guessed.
 */
 export default function AccountPanels({ locale, data }: { locale: Locale; data: AccountPageData }) {
-  const me = useAccountProfile(data);
+  const session = useSession();
 
-  if (!me) return <AccountPanelsPlaceholder />;
+  if (session.status !== "signedIn") return <AccountPanelsPlaceholder />;
 
   return (
     <FreshVisit>
-      <AccountForms locale={locale} data={data} me={me} />
+      <AccountForms locale={locale} data={data} me={session.me} />
     </FreshVisit>
   );
 }

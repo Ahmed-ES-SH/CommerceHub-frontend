@@ -2,29 +2,28 @@ import { cacheTag } from "next/cache";
 import { callLaravel } from "@/app/lib/global/laravelApi";
 import { CATALOGUE_TAG } from "@/app/lib/global/cacheTags";
 import { apiStoreProductsSchema } from "@/app/lib/website/catalogSchemas";
-import { cacheCatalogue, cacheCatalogueFailure } from "@/app/helpers/website/catalogCache";
-import { classifyRefusal } from "@/app/helpers/website/catalogRefusal";
+import { cacheCatalogue } from "@/app/helpers/website/catalogCache";
+import { catalogueUnread, classifyRefusal } from "@/app/helpers/website/catalogRefusal";
 import { toProductCard } from "@/app/helpers/website/catalogMappers";
-import { emptyPage, pageNumber } from "@/app/helpers/website/catalogPage";
+import { pageNumber } from "@/app/helpers/website/catalogPage";
 import type { Paginated, ProductCard } from "@/app/lib/global/catalogTypes";
 import { UNSUBSCRIBE_SHELF_SIZE } from "@/app/lib/website/unsubscribe";
 
 /**
- * GET /stores/{slug}/products?category=: null when the store does not exist
- * and when it cannot sell: its goods are not shown (build notes 15).
+ * GET /stores/{slug}/products: null when the store does not exist and when it
+ * cannot sell: its goods are not shown (build notes 15). Without a usable
+ * answer it throws.
  */
 export async function getStoreProducts(
   slug: string,
-  options: { category?: string; page?: number } = {},
+  page = 1,
 ): Promise<Paginated<ProductCard> | null> {
   "use cache";
   cacheTag(CATALOGUE_TAG);
-  const query = new URLSearchParams({ page: String(pageNumber(options.page ?? 1)) });
-  if (options.category) query.set("category", options.category);
   const answer = await callLaravel(
     {
       method: "GET",
-      path: `/api/stores/${encodeURIComponent(slug)}/products?${query.toString()}`,
+      path: `/api/stores/${encodeURIComponent(slug)}/products?page=${pageNumber(page)}`,
     },
     apiStoreProductsSchema,
   );
@@ -42,13 +41,16 @@ export async function getStoreProducts(
       return null;
     }
   }
-  cacheCatalogueFailure();
-  return emptyPage();
+  throw catalogueUnread();
 }
 
-/** The first four goods that can be bought on the store's unsubscribe shelf (build notes 21). */
+/**
+ * The first four goods that can be bought on the store's unsubscribe shelf
+ * (build notes 21). A failed read leaves the shelf empty: the page must still
+ * unsubscribe.
+ */
 export async function shelfProducts(storeSlug: string): Promise<ProductCard[]> {
-  const page = await getStoreProducts(storeSlug);
+  const page = await getStoreProducts(storeSlug).catch(() => null);
   return (page?.data ?? [])
     .filter((product) => product.default_variant_id !== null)
     .slice(0, UNSUBSCRIBE_SHELF_SIZE);

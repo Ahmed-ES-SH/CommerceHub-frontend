@@ -47,12 +47,7 @@ export default function ErrorStreet({ stores, empty, emptyLabel, windows }: Erro
   const common = useTranslation("common");
 
   if (stores.length === 0) {
-    return (
-      <div>
-        <ErrorPageEmptySpace label={emptyLabel} />
-        <p className="mt-3 text-[0.95rem] text-dusk-ink">{t.note}</p>
-      </div>
-    );
+    return <ErrorPageEmptySpace label={emptyLabel} />;
   }
 
   // The space stands where the fourth shop would be, or last when the

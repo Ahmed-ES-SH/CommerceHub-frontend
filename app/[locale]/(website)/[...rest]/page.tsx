@@ -1,16 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getMockScenario } from "@/app/helpers/global/getMockScenario";
+import { connection } from "next/server";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
 import { defaultLocale, hasLocale } from "@/app/lib/global/locales";
 
-// An address that matches no route. The page reads nothing, so it is
-// answered on the server and never as a soft 404.
+// An address that matches no route. Nothing is known of it before it is asked
+// for, so the route may block.
 export const instant = false;
-
-// The states of the general error page (research R6): "?mock=error" opens
-// it, and "?mock=failed" and "?mock=retrying" open it in that state.
-const ERROR_SCENARIOS = ["error", "failed", "retrying"];
 
 export async function generateMetadata({
   params,
@@ -20,12 +16,9 @@ export async function generateMetadata({
   return { title: t.metaTitle, description: t.metaDescription };
 }
 
-export default async function UnknownAddressPage({
-  searchParams,
-}: PageProps<"/[locale]/[...rest]">) {
-  const query = await searchParams;
-  if (ERROR_SCENARIOS.includes(getMockScenario(query))) {
-    throw new Error("The sample failure that opens the general error page.");
-  }
+export default async function UnknownAddressPage() {
+  // Drawn per request, like the title, which needs the address. Without this
+  // the build would prepare the not-found page in advance.
+  await connection();
   notFound();
 }

@@ -30,7 +30,7 @@ function selectedStock(rows: ProductStockRow[], variantId?: string) {
   return rows.find((row) => row.variant_id === variantId);
 }
 
-export function useProductPurchase(product: ProductPage, scenario: string) {
+export function useProductPurchase(product: ProductPage) {
   const variants = product.variants;
   const [selected, setSelected] = useState<Record<string, string>>(() =>
     Object.fromEntries((variants[0]?.attributes ?? []).map(({ name, value }) => [name, value])),
@@ -47,9 +47,10 @@ export function useProductPurchase(product: ProductPage, scenario: string) {
     ? Math.min(MAX_LINE_QUANTITY, availability.available)
     : 0;
 
+  // A new retryCount asks for the stock again.
   useEffect(() => {
     let isCurrent = true;
-    getProductStock(variants.map(({ id }) => id), scenario, retryCount)
+    getProductStock(variants.map(({ id }) => id))
       .then((rows) => {
         if (!isCurrent) return;
         setStock({ rows, loading: false, failed: false });
@@ -58,7 +59,7 @@ export function useProductPurchase(product: ProductPage, scenario: string) {
         if (isCurrent) setStock({ rows: [], loading: false, failed: true });
       });
     return () => { isCurrent = false; };
-  }, [retryCount, scenario, variants]);
+  }, [retryCount, variants]);
 
   function chooseOption(name: string, value: string) {
     const nextSelection = { ...selected, [name]: value };
