@@ -1,15 +1,16 @@
+import "server-only";
+import type { DemoRole } from "@/app/lib/global/demoRoles";
+
 /*
   Demo accounts (PRD §6.13 US-DEMO-01 AC1): exactly one shared account per
   demo role, shown with its credentials on the login page.
 
-  The API's demo seeder (backend, DemoAccountsSeeder) creates the same three
-  accounts, so the two lists change together. They are public on purpose. The
-  ".test" domain is reserved and never delivers mail.
+  The API creates the same three accounts from its own list (backend,
+  database/seeders/data/demo/people.php; written by DemoAccountsSeeder locally
+  and by `demo:reset` online), so the two lists change together. They are public
+  on purpose. The ".test" domain is reserved and never delivers mail. The browser
+  gets them only from a page that offers them (DEMO_ENABLED).
 */
-
-export const demoRoles = ["customer", "vendor", "admin"] as const;
-
-export type DemoRole = (typeof demoRoles)[number];
 
 export type DemoAccount = {
   role: DemoRole;

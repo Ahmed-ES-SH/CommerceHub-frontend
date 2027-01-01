@@ -14,6 +14,8 @@ import { abandonOrder } from "@/app/lib/website/checkoutRequests";
 export type OrderActionNotice =
   | { kind: "continueFailed" }
   | { kind: "cancelFailed" }
+  /** The demo admin can't cancel. */
+  | { kind: "demoReadOnly" }
   /** Neither the cancelling nor the check after it got an answer. */
   | { kind: "cancelUnknown" }
   | { kind: "cancelWait"; seconds: number };
@@ -113,6 +115,8 @@ export function useUnpaidOrderActions({
     } else if (answer.kind === "refused" && answer.code === "ORDER_ALREADY_PAID") {
       finish(null);
       onAlreadyPaid();
+    } else if (answer.kind === "refused" && answer.code === "DEMO_READ_ONLY") {
+      finish({ kind: "demoReadOnly" });
     } else if (answer.kind === "failed" && answer.failure.kind === "tooMany") {
       startWait(answer.failure.seconds);
       finish({ kind: "cancelWait", seconds: answer.failure.seconds });

@@ -59,7 +59,11 @@ export default function AccountForms({ locale, data, me }: AccountFormsProps) {
         <AccountStoresSection stores={data.streetStores} />
       </div>
       <div className="lg:col-span-6 lg:row-start-5">
-        <AccountStorePanel store={me.store} storeFronts={data.storeFronts} />
+        <AccountStorePanel
+          store={me.store}
+          storeFronts={data.storeFronts}
+          demo={me.demo_role !== null}
+        />
       </div>
       {dialog}
     </div>

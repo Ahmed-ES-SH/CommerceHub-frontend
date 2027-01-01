@@ -3,6 +3,7 @@ import FooterNav, { type FooterNavProps } from "@/app/components/global/FooterNa
 import FooterSign from "@/app/components/global/FooterSign";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
 import { routes } from "@/app/lib/global/routes";
+import { demoEnabled } from "@/app/lib/global/serverEnv";
 
 /*
   DESIGN.md, Footer: the one footer of the public, auth and shopper pages. A
@@ -11,6 +12,7 @@ import { routes } from "@/app/lib/global/routes";
 */
 export default function SiteFooter({ locale, stores, hasFeatured }: FooterNavProps) {
   const { footer: t, header } = getTranslations(locale, "common");
+  const demo = demoEnabled();
 
   return (
     <footer className="focus-on-dark border-t border-ink-rule bg-night-ink pb-10 text-[0.95rem] text-ink-haze print:hidden">
@@ -23,13 +25,15 @@ export default function SiteFooter({ locale, stores, hasFeatured }: FooterNavPro
           <FooterNav locale={locale} stores={stores} hasFeatured={hasFeatured} />
         </div>
         <div className="mt-11 flex flex-wrap items-baseline justify-between gap-x-10 gap-y-3 border-t border-ink-rule pt-6 text-[0.9rem]">
-          <p className="max-w-[80ch]">{t.disclosure}</p>
-          <FooterDemoLink
-            locale={locale}
-            className="inline-flex items-center text-ink-light underline underline-offset-4 hover:text-canvas-white pointer-coarse:min-h-11"
-          >
-            {t.demoAccounts}
-          </FooterDemoLink>
+          <p className="max-w-[80ch]">{demo ? t.demoDisclosure : t.disclosure}</p>
+          {demo && (
+            <FooterDemoLink
+              locale={locale}
+              className="inline-flex items-center text-ink-light underline underline-offset-4 hover:text-canvas-white pointer-coarse:min-h-11"
+            >
+              {t.demoAccounts}
+            </FooterDemoLink>
+          )}
         </div>
       </div>
     </footer>

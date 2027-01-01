@@ -57,6 +57,7 @@ export default async function VendorSettingsScreen({
           store={store}
           history={history}
           isDemo={me.is_demo}
+          demoSeller={me.demo_role === "vendor"}
           logoFailed={logoFailed}
         />
       </FreshVisit>

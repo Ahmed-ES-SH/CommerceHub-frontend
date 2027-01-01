@@ -23,6 +23,8 @@ export type MenuRow = {
   current?: boolean;
   /** The row cannot be chosen right now. */
   disabled?: boolean;
+  /** A button row that does nothing, but keeps the focus so that its hint, the reason, is read. */
+  unavailable?: boolean;
   /** A hairline above the row. */
   divider?: boolean;
   /** The row's own classes. */
@@ -52,6 +54,9 @@ type MenuProps = {
   dir: "ltr" | "rtl";
 };
 
+/** Keeps the menu open, with the reason in view. */
+const stayOpen = (event: Event) => event.preventDefault();
+
 const rowClass =
   "relative flex min-h-14 cursor-pointer items-center gap-3.5 px-5 py-2 text-night-ink no-underline transition-colors duration-150 data-[highlighted]:bg-pavement data-[disabled]:pointer-events-none data-[disabled]:opacity-50";
 
@@ -80,13 +85,21 @@ function menuRows(rows: MenuRow[]): ReactNode {
   return rows.map((row) => (
     <Fragment key={row.id}>
       {row.divider && <DropdownMenu.Separator className="h-px bg-kerb-line" />}
-      <DropdownMenu.Item asChild disabled={row.disabled} onSelect={row.onSelect}>
+      <DropdownMenu.Item
+        asChild
+        disabled={row.disabled}
+        onSelect={row.unavailable ? stayOpen : row.onSelect}
+      >
         {row.href ? (
           <Link href={row.href} className={cn(rowClass, row.className)}>
             {rowContent(row)}
           </Link>
         ) : (
-          <button type="button" className={cn(rowClass, row.className)}>
+          <button
+            type="button"
+            aria-disabled={row.unavailable}
+            className={cn(rowClass, "aria-disabled:cursor-not-allowed aria-disabled:text-dusk-ink", row.className)}
+          >
             {rowContent(row)}
           </button>
         )}

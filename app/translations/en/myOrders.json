@@ -173,7 +173,8 @@
       "failed": "Your order wasn't cancelled. Try again.",
       "tooMany": "Too many tries. Your order wasn't cancelled. Wait a minute, then try again.",
       "noAnswer": "We couldn't confirm the cancellation. Check the order before you try again.",
-      "gone": "We couldn't find this order any more."
+      "gone": "We couldn't find this order any more.",
+      "demo": "This isn't allowed in the demo. Nothing was changed."
     },
     "events": {
       "orderPlaced": "Order placed",

@@ -19,13 +19,18 @@ import { useDemoAccountsDialog } from "@/app/hooks/global/useDemoAccountsDialog"
 import { useLocale } from "@/app/hooks/global/useLocale";
 import type { SignInForm } from "@/app/hooks/global/useSignInForm";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
+import type { DemoAccount } from "@/app/lib/global/demoAccounts";
 import { routes } from "@/app/lib/global/routes";
 
 const TITLE_ID = "login-form-title";
 const HINT_CLASS = "mt-3 mb-7 max-w-[46ch] text-dusk-ink";
 const LINK_CLASS = "font-bold text-awning-cobalt underline underline-offset-4";
 
-type LoginFormProps = { form: SignInForm };
+type LoginFormProps = {
+  form: SignInForm;
+  /** Null when the demo is off: the page then offers none. */
+  demoAccounts: readonly DemoAccount[] | null;
+};
 
 /*
   The form panel: "Sign in", the email and password fields, the remember-me
@@ -35,7 +40,7 @@ type LoginFormProps = { form: SignInForm };
   that failed, is one form-level alert above the button. The demo
   accounts open in a dialog from the line button below the action.
 */
-export default function LoginForm({ form }: LoginFormProps) {
+export default function LoginForm({ form, demoAccounts }: LoginFormProps) {
   const locale = useLocale();
   const t = useTranslation("auth.login");
   const fields = useTranslation("auth.fields");
@@ -48,7 +53,7 @@ export default function LoginForm({ form }: LoginFormProps) {
     errors.email && formatMessage(fields.errors[errors.email], { example: isolate("name@example.com") });
 
   function formError(): string | null {
-    if (form.wrongCredentials) return t.errors.wrong;
+    if (form.wrongCredentials) return demoAccounts ? t.errors.wrong : t.errors.wrongNoDemo;
     return form.failure && authFailureText(form.failure, failures, locale);
   }
   const formErrorText = formError();
@@ -140,7 +145,7 @@ export default function LoginForm({ form }: LoginFormProps) {
             {form.filledRole && roles[form.filledRole].filled}
           </p>
         </div>
-        <LoginDemoButton onClick={() => setDemoOpen(true)} />
+        {demoAccounts && <LoginDemoButton onClick={() => setDemoOpen(true)} />}
       </form>
 
       <p className="mt-6 border-t border-kerb-line pt-5 text-[0.95rem]">
@@ -159,7 +164,14 @@ export default function LoginForm({ form }: LoginFormProps) {
         </Suspense>
       </p>
 
-      <LoginDemoDialog open={demoOpen} onOpenChange={setDemoOpen} onUse={form.fill} />
+      {demoAccounts && (
+        <LoginDemoDialog
+          accounts={demoAccounts}
+          open={demoOpen}
+          onOpenChange={setDemoOpen}
+          onUse={form.fill}
+        />
+      )}
     </div>
   );
 }

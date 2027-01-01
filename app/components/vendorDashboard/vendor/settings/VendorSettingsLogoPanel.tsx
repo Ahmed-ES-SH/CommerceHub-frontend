@@ -16,10 +16,13 @@ export default function VendorSettingsLogoPanel({
   state,
   color,
   readOnly,
+  demoSeller,
 }: {
   state: VendorSettingsFormState;
   color: string;
   readOnly: boolean;
+  /** The shared demo seller, who can't add or remove the logo. */
+  demoSeller: boolean;
 }) {
   const t = useTranslation("storeSettings.logo");
   const fields = useTranslation("createStore.fields");
@@ -57,6 +60,7 @@ export default function VendorSettingsLogoPanel({
         onPick={logo.pick}
         onRemove={logo.remove}
         disabled={readOnly || busy}
+        blockedReason={demoSeller ? t.demo : undefined}
       />
     </section>
   );

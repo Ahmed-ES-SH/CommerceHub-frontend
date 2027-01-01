@@ -21,6 +21,7 @@ import { routes } from "@/app/lib/global/routes";
 */
 export default function useAccountLanguage(locale: Locale, dirty: boolean) {
   const t = useTranslation("account.language");
+  const demo = useTranslation("account.demo");
   const { showToast } = useToast();
   const router = useRouter();
   const pathname = usePathname();
@@ -30,15 +31,22 @@ export default function useAccountLanguage(locale: Locale, dirty: boolean) {
   // The message of the change that brought the person here, in this language.
   useEffect(() => {
     const notice = takeLanguageNotice();
-    if (notice) showToast(notice === "saved" ? t.changedTo[locale] : t.saveFailed, null);
-  }, [locale, pathname, showToast, t]);
+    if (!notice) return;
+    const texts = {
+      saved: t.changedTo[locale],
+      accountBehind: t.saveFailed,
+      demoReadOnly: demo.languageReadOnly,
+    };
+    showToast(texts[notice], null);
+  }, [locale, pathname, showToast, t, demo]);
 
   async function apply(next: Locale) {
     setBusy(true);
     setAsking(null);
     saveLocale(next);
     const answer = await saveAccountLanguage(next);
-    rememberLanguageNotice(answer.ok ? "saved" : "accountBehind");
+    if (answer.ok) rememberLanguageNotice("saved");
+    else rememberLanguageNotice(answer.code === "DEMO_READ_ONLY" ? "demoReadOnly" : "accountBehind");
     const { search, hash } = window.location;
     router.push(`${routes.account(next)}${search}${hash}`);
     setBusy(false);

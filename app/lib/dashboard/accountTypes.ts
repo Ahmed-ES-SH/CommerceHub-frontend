@@ -42,7 +42,7 @@ export type AccountPageData = {
 };
 
 /** The words a save can fail with (contracts/ui-data.md). */
-export type AccountFailureCode = "WRONG_PASSWORD" | "DEMO_RESTRICTED" | "FAILED";
+export type AccountFailureCode = "WRONG_PASSWORD" | "DEMO_RESTRICTED" | "DEMO_READ_ONLY" | "FAILED";
 
 /** Too many tries: the API says how long to wait, which can be up to an hour. */
 export type AccountTooManyTries = { ok: false; code: "TOO_MANY"; seconds: number };

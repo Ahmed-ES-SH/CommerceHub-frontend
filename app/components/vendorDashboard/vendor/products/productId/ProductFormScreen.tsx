@@ -18,7 +18,7 @@ export default async function ProductFormScreen({
   locale: Locale;
   productId?: string;
 }) {
-  await requireStoreOwner(locale);
+  const me = await requireStoreOwner(locale);
   const outcome = await getProductFormData(locale, productId);
 
   if (outcome.kind === "notFound") notFound();
@@ -26,7 +26,7 @@ export default async function ProductFormScreen({
 
   return (
     <FreshVisit>
-      <ProductForm data={outcome.data} />
+      <ProductForm data={outcome.data} demoSeller={me.demo_role === "vendor"} />
     </FreshVisit>
   );
 }

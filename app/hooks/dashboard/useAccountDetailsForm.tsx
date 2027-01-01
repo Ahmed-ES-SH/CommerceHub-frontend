@@ -56,6 +56,7 @@ export default function useAccountDetailsForm(me: Me) {
     }
     if (failure.code === "WRONG_PASSWORD") return t.errors.wrongPassword;
     if (failure.code === "DEMO_RESTRICTED") return t.demo.notice;
+    if (failure.code === "DEMO_READ_ONLY") return t.demo.readOnly;
     return t.details.errors.saveFailed;
   }
 

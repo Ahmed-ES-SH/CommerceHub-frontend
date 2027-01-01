@@ -97,5 +97,6 @@
     "ship": "{store} packs and ships it"
   },
   "stepDone": "Done",
-  "printReceipt": "Print receipt"
+  "printReceipt": "Print receipt",
+  "demoReadOnly": "This isn't allowed in the demo. Nothing was changed."
 }

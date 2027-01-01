@@ -16,6 +16,8 @@ import { cn } from "@/app/lib/global/utils";
 type AccountStorePanelProps = {
   store: SessionStore | null;
   storeFronts: AccountStoreFront[];
+  /** A shared demo account, which can't open a store. */
+  demo: boolean;
 };
 
 /** How many waiting shopfronts stand beside the invitation. */
@@ -28,7 +30,7 @@ const SAMPLE_FRONT_COUNT = 3;
   A store opened a moment ago has no front to paint yet, so its text takes the
   full width.
 */
-export default function AccountStorePanel({ store, storeFronts }: AccountStorePanelProps) {
+export default function AccountStorePanel({ store, storeFronts, demo }: AccountStorePanelProps) {
   const t = useTranslation("account.store");
   const account = useTranslation("common.account");
   const locale = useLocale();
@@ -38,6 +40,7 @@ export default function AccountStorePanel({ store, storeFronts }: AccountStorePa
     ? storeFronts.filter((front) => front.slug === store.slug)
     : storeFronts.slice(0, SAMPLE_FRONT_COUNT);
   const hasPreview = fronts.length > 0;
+  const openText = demo ? t.openTextDemo : t.openText;
 
   return (
     <AccountPanel headingId="account-store-heading" tone="night">
@@ -57,7 +60,7 @@ export default function AccountStorePanel({ store, storeFronts }: AccountStorePa
               </p>
             )}
             <p className="m-0 max-w-[48ch] text-[1.02rem] text-ink-haze">
-              {store ? t.manageText : t.openText}
+              {store ? t.manageText : openText}
             </p>
           </div>
           <PillLink

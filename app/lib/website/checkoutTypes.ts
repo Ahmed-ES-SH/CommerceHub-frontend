@@ -45,7 +45,8 @@ export type AppliedCoupon = Extract<QuoteCoupon, { applied: true }>;
 
 /** What the saved bag of one store costs now. It prices the whole saved quantity of each line. */
 export type CheckoutQuote = {
-  store: { slug: string; name: string };
+  /** `isDemo` marks the demo store, whose orders are deleted every night. */
+  store: { slug: string; name: string; isDemo: boolean };
   items: CartItem[];
   totals: QuoteTotals;
   /**

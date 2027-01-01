@@ -33,7 +33,14 @@ import { routes } from "@/app/lib/global/routes";
   of a saved product, saving and the store states. The dialogs stand outside
   the form: Adjust stock is a form of its own.
 */
-export default function ProductForm({ data }: { data: ProductFormData }) {
+export default function ProductForm({
+  data,
+  demoSeller,
+}: {
+  data: ProductFormData;
+  /** The shared demo seller, who can't add or delete photos. */
+  demoSeller: boolean;
+}) {
   const locale = useLocale();
   const t = useTranslation("productForm");
   const readOnly = data.store.status === "suspended";
@@ -104,6 +111,7 @@ export default function ProductForm({ data }: { data: ProductFormData }) {
                 productName={typedName}
                 readOnly={form.readOnly}
                 locked={save.saving}
+                demoSeller={demoSeller}
               />
             </div>
             <div className="min-w-0 lg:col-start-1 lg:row-start-2">

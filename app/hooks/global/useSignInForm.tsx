@@ -12,7 +12,8 @@ import {
   type CredentialErrors,
 } from "@/app/helpers/global/validateCredentials";
 import { useLocale } from "@/app/hooks/global/useLocale";
-import type { DemoAccount, DemoRole } from "@/app/lib/global/demoAccounts";
+import type { DemoAccount } from "@/app/lib/global/demoAccounts";
+import type { DemoRole } from "@/app/lib/global/demoRoles";
 
 /*
   State and behaviour of the sign-in form.

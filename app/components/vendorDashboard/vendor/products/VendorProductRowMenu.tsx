@@ -16,6 +16,7 @@ export default function VendorProductRowMenu({
   storeSlug,
   readOnly,
   storeOpen,
+  demoSeller,
   onArchive,
   onUnarchive,
   onDelete,
@@ -26,12 +27,14 @@ export default function VendorProductRowMenu({
   storeSlug: string;
   readOnly: boolean;
   storeOpen: boolean;
+  demoSeller: boolean;
   onArchive: (product: VendorProductSummary) => void;
   onUnarchive: (product: VendorProductSummary) => void;
   onDelete: (product: VendorProductSummary) => void;
   onNominate: (product: VendorProductSummary) => void;
 }) {
   const t = useTranslation("vendorProducts.rowMenu");
+  const problems = useTranslation("vendorProducts.dialogs.problems");
 
   return (
     <Menu
@@ -45,6 +48,7 @@ export default function VendorProductRowMenu({
         storeSlug,
         readOnly,
         storeOpen,
+        nominateBlocked: demoSeller ? problems.DEMO_RESTRICTED : null,
         texts: t,
         onArchive,
         onUnarchive,

@@ -1,8 +1,7 @@
 import HomeMaker from "@/app/components/website/home/HomeMaker";
-import PillLink from "@/app/components/global/PillLink";
+import HomeOpenStoreLink from "@/app/components/website/home/HomeOpenStoreLink";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
 import type { Locale } from "@/app/lib/global/locales";
-import { routes } from "@/app/lib/global/routes";
 
 /*
   "Letter your own front" (DESIGN.md, Studio Band): a full-bleed Night Ink
@@ -30,9 +29,7 @@ export default function HomeStudio({ locale }: { locale: Locale }) {
               </li>
             ))}
           </ul>
-          <PillLink variant="accent" href={routes.register(locale)}>
-            {t.openStore}
-          </PillLink>
+          <HomeOpenStoreLink locale={locale}>{t.openStore}</HomeOpenStoreLink>
         </div>
         <HomeMaker />
       </div>

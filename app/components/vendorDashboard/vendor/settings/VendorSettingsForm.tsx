@@ -21,6 +21,8 @@ type VendorSettingsFormProps = {
   history: ApiStoreHistoryEntry[];
   /** The signed-in account is a shared demo account. */
   isDemo: boolean;
+  /** It is the demo seller's login. */
+  demoSeller: boolean;
   /** Create store sent the store, but not its logo, and the store has none. */
   logoFailed: boolean;
 };
@@ -32,7 +34,13 @@ type VendorSettingsFormProps = {
   fixed on Create store. The dialogs stay outside the form, because the delete
   dialog holds a form of its own.
 */
-export default function VendorSettingsForm({ store, history, isDemo, logoFailed }: VendorSettingsFormProps) {
+export default function VendorSettingsForm({
+  store,
+  history,
+  isDemo,
+  demoSeller,
+  logoFailed,
+}: VendorSettingsFormProps) {
   const t = useTranslation("storeSettings");
   const state = useVendorSettingsForm(store, logoFailed);
   const deletion = useVendorStoreDelete(store, isDemo);
@@ -63,7 +71,12 @@ export default function VendorSettingsForm({ store, history, isDemo, logoFailed 
             readOnly={readOnly || state.busy}
             nameIsPublic={status === "active"}
           />
-          <VendorSettingsLogoPanel state={state} color={look.primary_color} readOnly={readOnly} />
+          <VendorSettingsLogoPanel
+            state={state}
+            color={look.primary_color}
+            readOnly={readOnly}
+            demoSeller={demoSeller}
+          />
         </div>
         <VendorSettingsPreviews state={state} look={look} productCount={store.product_count} />
         {status === "active" || status === "pending" ? (

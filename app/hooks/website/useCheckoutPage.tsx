@@ -124,6 +124,7 @@ export function useCheckoutPage(locale: Locale, store: StoreCard) {
     answeredView,
     problem,
     updating,
+    isDemoStore: quote.lastQuote?.store.isDemo ?? false,
     locked: payment.isOpening || scenario === "opening-payment",
     canPay,
     isRetry: problem?.kind === "payment" || problem?.kind === "paymentWait",

@@ -1,4 +1,4 @@
-import type { DemoRole } from "@/app/lib/global/demoAccounts";
+import type { DemoRole } from "@/app/lib/global/demoRoles";
 import type { Me } from "@/app/lib/global/me";
 
 /** What the person is here for. Laravel has no account type: the role follows from the account. */

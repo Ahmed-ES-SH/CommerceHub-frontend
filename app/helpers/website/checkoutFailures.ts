@@ -26,6 +26,8 @@ export type PaymentFailure =
   /** An earlier order of this store was paid. Null when its number can't be real. */
   | { kind: "alreadyPaid"; orderNumber: string | null }
   | { kind: "address"; fields: ShippingAddressField[]; hasUnknownField: boolean }
+  /** The demo admin can't buy. */
+  | { kind: "demoReadOnly" }
   /** The code was refused, so no order was made. */
   | ({ kind: "coupon" } & CouponRefusal)
   /** The payment page couldn't be opened, whatever the reason. */
@@ -93,6 +95,8 @@ export function paymentFailureOf(answer: FailedAnswer): PaymentFailure {
       return invalidCouponFailure(answer.details);
     case "COUPON_ALREADY_USED":
       return { kind: "coupon", reason: "used", minSubtotalCents: null };
+    case "DEMO_READ_ONLY":
+      return { kind: "demoReadOnly" };
     default:
       return bagRefusal(answer.code) ?? { kind: "payment" };
   }

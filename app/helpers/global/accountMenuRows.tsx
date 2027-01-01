@@ -94,6 +94,8 @@ function openStoreRow(options: AccountMenuOptions): MenuRow {
     label: options.texts.openStore,
     icon: <Store className="size-6" />,
     href,
+    // A demo account without a store can't open one.
+    hint: options.me.demo_role ? options.texts.openStoreDemo : undefined,
     divider: true,
     current: options.pathname === href,
   };

@@ -100,7 +100,8 @@
     "overLimit": {
       "one": "{count} photo wasn't added. A product can have 8 at most.",
       "other": "{count} photos weren't added. A product can have 8 at most."
-    }
+    },
+    "demo": "This is a shared demo account, so photos can't be added or deleted."
   },
   "options": {
     "mode": "How the product is sold",

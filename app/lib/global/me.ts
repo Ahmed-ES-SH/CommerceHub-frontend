@@ -1,5 +1,5 @@
 import * as z from "zod/mini";
-import { demoRoles } from "@/app/lib/global/demoAccounts";
+import { demoRoles } from "@/app/lib/global/demoRoles";
 import { locales } from "@/app/lib/global/locales";
 import { storeStatuses } from "@/app/lib/global/orderTypes";
 

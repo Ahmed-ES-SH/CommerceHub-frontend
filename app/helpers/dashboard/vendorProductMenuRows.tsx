@@ -26,6 +26,7 @@ export function vendorProductMenuRows({
   storeSlug,
   readOnly,
   storeOpen,
+  nominateBlocked,
   texts,
   onArchive,
   onUnarchive,
@@ -38,6 +39,8 @@ export function vendorProductMenuRows({
   readOnly: boolean;
   /** Only an open store may ask for a product to be featured. */
   storeOpen: boolean;
+  /** Why featuring can't be requested here, or null when it can. */
+  nominateBlocked: string | null;
   texts: MenuTexts;
   onArchive: (product: VendorProductSummary) => void;
   onUnarchive: (product: VendorProductSummary) => void;
@@ -64,12 +67,12 @@ export function vendorProductMenuRows({
     const requestable =
       product.featured_status === "none" || product.featured_status === "rejected";
     if (storeOpen && requestable) {
-      rows.push({
-        id: "nominate",
-        label: texts.nominate,
-        icon: <Star {...ICON} />,
-        onSelect: () => onNominate(product),
-      });
+      const row = { id: "nominate", label: texts.nominate, icon: <Star {...ICON} /> };
+      rows.push(
+        nominateBlocked
+          ? { ...row, hint: nominateBlocked, unavailable: true }
+          : { ...row, onSelect: () => onNominate(product) },
+      );
     }
   }
   rows.push(

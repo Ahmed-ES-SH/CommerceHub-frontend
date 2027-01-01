@@ -2,7 +2,7 @@ import { patchAccount } from "@/app/helpers/dashboard/patchAccount";
 import type { ActionResult } from "@/app/lib/global/actionResult";
 import type { Locale } from "@/app/lib/global/locales";
 
-export type SaveAccountLanguageResult = ActionResult<{ locale: Locale }, "FAILED">;
+export type SaveAccountLanguageResult = ActionResult<{ locale: Locale }, "DEMO_READ_ONLY" | "FAILED">;
 
 /*
   Keeps the language in the account, which the emails use. The page changes
@@ -11,5 +11,6 @@ export type SaveAccountLanguageResult = ActionResult<{ locale: Locale }, "FAILED
 */
 export async function saveAccountLanguage(locale: Locale): Promise<SaveAccountLanguageResult> {
   const answer = await patchAccount({ locale }, locale);
-  return answer.ok ? { ok: true, data: { locale } } : { ok: false, code: "FAILED" };
+  if (answer.ok) return { ok: true, data: { locale } };
+  return { ok: false, code: answer.code === "DEMO_READ_ONLY" ? "DEMO_READ_ONLY" : "FAILED" };
 }
