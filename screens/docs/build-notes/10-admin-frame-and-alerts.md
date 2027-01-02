@@ -2,7 +2,7 @@
 
 For the developer, **not for Stitch**. This is the content for the states, mobile layout and Arabic text of these pages. No separate designs are needed.
 
-Connected to the API (plan 14, built, not merged yet). The pages have no `?mock=` states.
+Connected to the API (plan 14). The pages have no `?mock=` states.
 
 ## Admin frame
 

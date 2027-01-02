@@ -4,7 +4,7 @@ For the developer, **not for Stitch**. This is the content for the states, mobil
 
 The page uses the admin frame and the demo mode rules from build notes 10, and the dashboard opens on it.
 
-Connected to the API (plan 14, built, not merged yet). The page has no `?mock=` states.
+Connected to the API (plan 14). The page has no `?mock=` states.
 
 ## Where the numbers come from
 

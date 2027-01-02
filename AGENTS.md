@@ -212,7 +212,7 @@ The user supplies finished page designs as static HTML in `screens/html_screens/
 - Map every hex colour to an existing token in `app/globals.css`. If no token fits, stop and report the colour. Only L0 adds tokens (to `globals.css` and `DESIGN.md` together).
 - Drop the Tailwind CDN script, the Google Fonts links and inline `tailwind.config`. Fonts come from the root layout (`font-sans`, `font-heading`).
 - Replace Material Symbols icons with `lucide-react`. Flip directional icons with `rtl:`.
-- Never link the design's `lh3.googleusercontent.com` photos. Use the images the mock data already has.
+- Never link the design's `lh3.googleusercontent.com` photos. Use the images the app already has.
 - Move every visible string into the page's namespace: `app/translations/en/<namespace>.json` and `ar/<namespace>.json`. Write natural Arabic, not word-for-word translation.
 - Split the page into components in `app/components/<area>/<page>/`, one per file. Reuse `<area>/shared/` components rather than duplicating them. Keep `page.tsx` thin.
 - Use logical properties only, and keep every file at 300 lines or fewer, as in the rules above.

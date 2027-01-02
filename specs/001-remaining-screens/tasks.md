@@ -6,7 +6,7 @@
 
 **Tests**: none were asked for. Each page is checked as in `quickstart.md`.
 
-**Since then**: pages that are connected to the API have lost their sample data, so some files a task names, such as the dashboards' and the sample orders, are gone.
+**Since then**: every screen is connected to the API, and `lib/global/mockData/` and the `?mock=` review states are gone (plan 16, on `feat/final-check`, 2027-01-01), so some files and names a task gives no longer exist.
 
 ## How to read a task
 
@@ -17,7 +17,7 @@
 - **Level**: L0 is Claude Code, L2 to L4 are delegated (`AGENTS.md`).
 - **Design** is a folder in `screens/html_screens/`. **Notes** is a file number in `screens/docs/build-notes/`.
 - **Folders, addresses and text files** come from `contracts/routes.md`. Short paths here start at `app/`, and `C/` means `app/components/`.
-- **Every page task includes** all states in its notes, both languages, the mobile layout, sample data behind helpers (`contracts/ui-data.md`) and the `?mock=` names for its states.
+- **Every page task includes** all states in its notes, both languages, the mobile layout, sample data behind helpers (`contracts/ui-data.md`) and the `?mock=` names for its states (both since removed).
 - **Done** means reviewed by L0, seen by the owner in both languages, and moved to Finished in `screens/SCREENS-STATUS.md`.
 
 ## Progress
@@ -141,7 +141,7 @@
 - [~] T042 [P] [US4] L3. V9 Balance in `C/vendorDashboard/vendor/balance/`: hold bar, negative balance, example sale, history (`data-model.md` `Balance`, `LedgerEntry`). Design `vendor_dashboard_balance` · Notes 09
 - [~] T043 [P] [US4] L2. V10 Store settings in `C/vendorDashboard/vendor/settings/`: details, logo, locked address, status panel, and Delete store with its three cases (`data-model.md` `Store.name`, `Store.description`, `Store.logo`). Design `vendor_dashboard_store_settings` · Notes 08
 
-**Checkpoint**: open every page with `?mock=suspended`. Only delivery can change.
+**Checkpoint**: on every page of a suspended store, only delivery can change.
 
 ---
 

@@ -4,7 +4,7 @@ For the developer, **not for Stitch**. This is the content for the states, mobil
 
 Both pages use the admin frame and the demo mode rules from build notes 10.
 
-Both are connected to the API. Featured products was connected by plan 12, and its `?mock=` review states are gone.
+Both are connected to the API (Featured products by plan 12), and neither has `?mock=` states.
 
 ## Categories: the rules
 

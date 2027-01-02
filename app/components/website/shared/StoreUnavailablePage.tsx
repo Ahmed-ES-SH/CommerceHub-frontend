@@ -28,7 +28,7 @@ export default async function StoreUnavailablePage({ locale, name }: StoreUnavai
       <StoreUnavailableAwning locale={locale} name={name} />
       <div className="site-wrap flex flex-col gap-14 pt-12 pb-14">
         <StoreUnavailableShop locale={locale} name={name} />
-        <StoreUnavailableStores locale={locale} stores={open.data.slice(0, OPEN_STORES)} />
+        <StoreUnavailableStores locale={locale} stores={open?.data.slice(0, OPEN_STORES) ?? []} />
         <StoreUnavailablePanel locale={locale} />
       </div>
     </main>

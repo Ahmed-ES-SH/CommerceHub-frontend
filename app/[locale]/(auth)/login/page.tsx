@@ -22,8 +22,9 @@ export default async function LoginPage({ params }: PageProps<"/[locale]/login">
   const { locale } = await params;
   if (!hasLocale(locale)) notFound();
 
-  const { data } = await getStores();
-  const stores = data.slice(0, 6).map(({ slug, name, theme, hero_image, logo, category }) => ({
+  // Without the list the wall stands empty: signing in doesn't need it.
+  const listed = (await getStores())?.data ?? [];
+  const stores = listed.slice(0, 6).map(({ slug, name, theme, hero_image, logo, category }) => ({
     slug,
     name,
     theme,

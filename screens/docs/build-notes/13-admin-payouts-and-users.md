@@ -78,7 +78,7 @@ The browser checks the amount first, but the API decides.
 
 ## Users
 
-Connected to the API (plan 14, built, not merged yet). The page has no `?mock=` states.
+Connected to the API (plan 14). The page has no `?mock=` states.
 
 - The list is read-only, newest first, with 20 people per page, as on the other admin lists. The name and "Joined" columns sort.
 - The search looks in names and emails. The search, the role, the sort and the page stay in the page address.

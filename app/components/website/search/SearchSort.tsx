@@ -43,7 +43,7 @@ export default function SearchSort({ term, store, sort }: SearchSortProps) {
           }}
           className="h-11 appearance-none rounded-full border-2 border-night-ink bg-canvas-white ps-4 pe-9 text-[0.95rem] font-semibold text-night-ink"
         >
-          <option value="">{t.street}</option>
+          <option value="">{t.closest}</option>
           {SEARCH_SORTS.map((value) => (
             <option key={value} value={value}>
               {t[value]}

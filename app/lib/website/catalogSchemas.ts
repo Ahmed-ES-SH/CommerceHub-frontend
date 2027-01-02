@@ -171,7 +171,7 @@ export const apiHomeSchema = z.object({
 
 export const apiStoresPageSchema = z.object({
   data: z.array(apiStoreCardSchema),
-  meta: paginationMetaSchema,
+  meta: z.extend(paginationMetaSchema, { all_total: z.number() }),
 });
 
 export const apiSearchSchema = z.object({

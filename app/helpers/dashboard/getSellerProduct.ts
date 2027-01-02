@@ -10,7 +10,7 @@ export type VendorProductLoad = { ok: true; product: VendorProduct | null } | { 
 
 /**
  * GET /vendor/products/{id}: the product, null when the store has no such one,
- * or { ok: false } when it can't be read.
+ * or { ok: false } when it or the category tree can't be read.
  */
 export async function getSellerProduct(productId: string): Promise<VendorProductLoad> {
   const id = recordId(productId);
@@ -21,7 +21,10 @@ export async function getSellerProduct(productId: string): Promise<VendorProduct
     getCategories(),
   ]);
   if (answer.kind === "ok") {
-    return { ok: true, product: toVendorProduct(answer.data.data, categories) };
+    // Without the tree the product would look as if it had no category.
+    return categories
+      ? { ok: true, product: toVendorProduct(answer.data.data, categories) }
+      : { ok: false };
   }
   return answer.kind === "refused" && answer.status === 404
     ? { ok: true, product: null }

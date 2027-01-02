@@ -1,6 +1,6 @@
 import { cacheTag } from "next/cache";
-import { cacheCatalogue, cacheCatalogueFailure } from "@/app/helpers/website/catalogCache";
-import { classifyRefusal } from "@/app/helpers/website/catalogRefusal";
+import { cacheCatalogue } from "@/app/helpers/website/catalogCache";
+import { catalogueUnread, classifyRefusal } from "@/app/helpers/website/catalogRefusal";
 import { toStorePageData } from "@/app/helpers/website/toStorePageData";
 import { CATALOGUE_TAG } from "@/app/lib/global/cacheTags";
 import { callLaravel } from "@/app/lib/global/laravelApi";
@@ -12,7 +12,7 @@ const NOTHING: StorePageData = { products: [], categories: [], photos: [] };
 /**
  * GET /stores/{slug}/page-data: everything the store's landing page sections
  * read. A store that cannot sell shows none of its goods (build notes 15), so
- * each list is empty, as after a failed read.
+ * each list is empty. Without a usable answer it throws.
  */
 export async function getStorePageData(slug: string): Promise<StorePageData> {
   "use cache";
@@ -29,6 +29,5 @@ export async function getStorePageData(slug: string): Promise<StorePageData> {
     cacheCatalogue();
     return NOTHING;
   }
-  cacheCatalogueFailure();
-  return NOTHING;
+  throw catalogueUnread();
 }

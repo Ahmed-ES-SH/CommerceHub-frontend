@@ -65,7 +65,6 @@
   "continuePayment": "Continue to payment",
   "tryAgain": "Try again",
   "openingPayment": "Opening the payment page…",
-  "previewOnly": "This is a preview, so you can't pay here.",
   "demoNotice": "Demo: no real money is charged. Use the test card 4242 4242 4242 4242.",
   "signInTitle": "Sign in to check out",
   "signInFirst": "You'll sign in first, then pay on Stripe's secure page.",
@@ -94,9 +93,6 @@
   "alreadyPaid": "You've already paid for an earlier order from this store. Nothing was charged again.",
   "seeOrder": "See your order",
   "editCart": "Edit cart",
-  "combinedCartTitle": "We combined your two carts",
-  "combinedCartAdjustment": "{product}: quantity is now {quantity}, because only {quantity} are left.",
-  "gotIt": "Got it",
   "nextHeading": "What happens next",
   "nextSteps": {
     "pay": "Pay on Stripe's secure page",

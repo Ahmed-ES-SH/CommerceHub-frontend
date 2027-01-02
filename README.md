@@ -12,15 +12,15 @@ This repository is the Next.js app. The API is a separate Laravel project. Comme
 |---|---|
 | Pages | All built, in English and Arabic: website, sign-in, shopper, vendor dashboard and admin dashboard |
 | UI/UX audit | Fix waves 1 to 10 are done. Wave 11, the final check, was closed without being run |
-| API | **Partly connected.** Accounts, categories, stores, products, featured products on home, search, live stock, the cart, checkout with coupon codes, payment and its result, the shopper's order pages, the store page's sections, the newsletter sign-up, Unsubscribe and every page of both dashboards use the API. The account page saves its language through the API too. Its shopfronts and the `?mock=` review states still use sample data |
+| API | **Connected.** Every screen uses the API. Plan 16 (on `feat/final-check`, 2027-01-01, not merged) also removes the `?mock=` review states and the sample catalogue, and lets Laravel search, sort, filter and count over all results. Only the demo stores' looks (photo, category, product icons) still come from this app |
 | Sign-in | Connected: sign in, register, sign out, password reset, the email code, name, email, password and language changes, and server checks on the pages that need an account |
 | Emails | The backend sends the password reset link, the email code and the order and store emails |
-| Demo logins | Their limits and the nightly reset are built, not merged |
+| Demo logins | Their limits and the nightly reset are built and merged |
 | Automated tests | None yet |
 
 [screens/SCREENS-STATUS.md](screens/SCREENS-STATUS.md) tracks each page and what is still open. Many pages there still wait for the owner's final review.
 
-**Next:** merging the demo limits, then a final check. Saved addresses are not in this release. [api-gaps.md](specs/001-remaining-screens/contracts/api-gaps.md) lists the data that the pages need and the API doesn't send yet.
+**Next:** merging plan 16 and deploying, backend first. Saved addresses are not in this release. [api-gaps.md](specs/001-remaining-screens/contracts/api-gaps.md) lists the data that the pages need and the API doesn't send yet.
 
 ## Run it
 
@@ -32,7 +32,7 @@ cp .env.example .env.local
 npm run dev
 ```
 
-The public pages work without the API. To sign in, the API has to run too:
+The public pages need the API for real data, and so does signing in. Start the API too:
 
 1. Open the folder that holds the `Makefile`, `compose.yaml` and `backend/`. Create the backend's settings, unless it has them already:
 
@@ -81,9 +81,15 @@ Open <http://localhost:3000>. You are redirected to `/en` or `/ar`, depending on
 | `npm run check:translations` | Fails if a text is missing or empty in English or Arabic |
 | `npx tsc --noEmit` | Checks the types |
 
-### See other page states
+### When the API is down
 
-In development, many pages can show another state when you add `?mock=` to the address, for example `?mock=empty` or `?mock=save-failed`. Each page supports its own values. Production ignores the switch.
+Since plan 16 (on `feat/final-check`):
+
+- A page that was already built stays up.
+- A store or product page that was never built shows "This page didn't load" with "Try again". `/stores` and `/search` keep their frame and say that they didn't load.
+- A build without the API succeeds. Its home page says that it didn't load until a later visit refreshes it.
+
+After a change that refreshes the public pages, the first visitor to each of them still sees the old version once, while the new one is made.
 
 ## Sign-in and the API
 
@@ -94,6 +100,7 @@ The browser never talks to the API. It calls this app's own `/bff/...` addresses
 | `API_INTERNAL_URL` | The API's origin, such as `https://api.example.com`. It must be `https`, without `/api` |
 | `APP_ORIGIN` | This site's public origin, such as `https://shop.example.com`. Signing in works on this address only, so not on Vercel's preview addresses. The API's `FRONTEND_URL` has the same value |
 | `BFF_SHARED_SECRET` | A long random value, the same in the API. Never in a `NEXT_PUBLIC_` variable |
+| `REVALIDATE_SECRET` | A long random value, the same in the API: its queue proves with it that a request to `/api/revalidate` is its own. Without it, that route refuses every request |
 | `DEMO_ENABLED` | `true` offers the demo logins; left empty, it is on in development and off elsewhere. The same in the API. Set it for the build and for the running server |
 
 On Vercel, also keep "Enable access to System Environment Variables" on. The app passes the visitor's IP address to the API only where Vercel guarantees it. Without it, the API's rate limits see every visitor as one address.
@@ -120,7 +127,7 @@ app/
 proxy.ts          adds the language to addresses that don't have one
 ```
 
-The sample data is in `app/lib/global/mockData/`. The server checks who is signed in with `app/helpers/global/currentUser.ts`.
+The demo stores' looks are in `app/lib/global/sampleStoreLooks.ts`, and the demo products' icons in `app/lib/global/sampleProductIcons.ts`. The server checks who is signed in with `app/helpers/global/currentUser.ts`.
 
 ## Rules to know
 

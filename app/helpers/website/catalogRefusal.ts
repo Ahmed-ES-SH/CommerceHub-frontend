@@ -21,3 +21,12 @@ export function classifyRefusal(status: number, error: LaravelError): CatalogRef
   if (status === 404) return { kind: "not-found" };
   return { kind: "failure" };
 }
+
+/*
+  A read without a usable answer is thrown, not returned: a page that throws
+  while it is refreshed keeps its last good version, and an empty answer would
+  replace it. callLaravel has already logged the cause.
+*/
+export function catalogueUnread(): Error {
+  return new Error("The catalogue could not be read");
+}

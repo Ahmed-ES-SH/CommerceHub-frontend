@@ -3,11 +3,13 @@ import EmptyPanel from "@/app/components/global/EmptyPanel";
 import PillLink from "@/app/components/global/PillLink";
 import SearchFeatured from "@/app/components/website/search/SearchFeatured";
 import CategoryChips from "@/app/components/website/shared/CategoryChips";
+import { countCharacters } from "@/app/helpers/global/countCharacters";
+import { formatNumber } from "@/app/helpers/global/formatNumber";
 import { formatPlural } from "@/app/helpers/global/formatPlural";
 import { getTranslations } from "@/app/helpers/global/getTranslations";
 import { richMessage } from "@/app/helpers/global/richMessage";
 import { quotedTerm } from "@/app/helpers/website/quotedTerm";
-import { SEARCH_MIN_LENGTH } from "@/app/lib/website/searchConstants";
+import { SEARCH_MAX_LENGTH, SEARCH_MIN_LENGTH } from "@/app/lib/website/searchConstants";
 import { routes } from "@/app/lib/global/routes";
 import type { CategoryRef, ProductCard } from "@/app/lib/global/catalogTypes";
 import type { Locale } from "@/app/lib/global/locales";
@@ -16,7 +18,7 @@ type SearchStateProps = {
   locale: Locale;
   /** What the shopper searched for, trimmed; "" when nothing was. */
   query: string;
-  /** `query` once it is long enough to search; "" otherwise. */
+  /** `query` once the search has answered it; "" otherwise. */
   term: string;
   featured: ProductCard[];
   categories: CategoryRef[];
@@ -25,7 +27,8 @@ type SearchStateProps = {
 /*
   What the results area says when the grid has nothing to show: a dashed
   outline and featured goods for a search with no match, or a plain prompt
-  with category chips and featured goods when there is no search yet.
+  with category chips and featured goods when there is no search yet or the
+  term is too short or too long to search.
 */
 export default function SearchState({ locale, query, term, featured, categories }: SearchStateProps) {
   const t = getTranslations(locale, "search");
@@ -42,14 +45,16 @@ export default function SearchState({ locale, query, term, featured, categories 
   );
   const values = {
     min: formatPlural(t.minLetters, SEARCH_MIN_LENGTH, locale),
+    max: formatNumber(SEARCH_MAX_LENGTH, locale),
     mug: suggest(t.chips.mug),
     tea: suggest(t.chips.tea),
   };
 
   let copy;
   if (term) copy = t.empty;
-  else if (query) copy = t.short;
-  else copy = t.idle;
+  else if (!query) copy = t.idle;
+  else if (countCharacters(query) > SEARCH_MAX_LENGTH) copy = t.tooLong;
+  else copy = t.short;
 
   const title = richMessage(copy.title, { term: quoted(query) });
   const bodyText = richMessage(copy.body, values);
@@ -77,7 +82,7 @@ export default function SearchState({ locale, query, term, featured, categories 
   return (
     <section id="results" aria-labelledby="results-heading" className="scroll-mt-24 pt-12 pb-section">
       <div className="site-wrap">
-        <h2 id="results-heading" className="text-[1.25rem] font-bold">
+        <h2 id="results-heading" className="text-[1.25rem] font-bold wrap-anywhere">
           {title}
         </h2>
         <p className="mt-1 max-w-[80ch] text-dusk-ink">{bodyText}</p>

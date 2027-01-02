@@ -41,10 +41,10 @@ export async function getSellerProducts(
 ): Promise<VendorProductsPageResult> {
   const [list, categories] = await Promise.all([
     readPrivatePage("/api/vendor/products", listQuery(filters), apiVendorProductListSchema),
-    // Without the tree the rows still show, with no category.
     getCategories(),
   ]);
-  if (!list) return { ok: false };
+  // Without the tree every row would look as if it had no category.
+  if (!list || !categories) return { ok: false };
 
   const { counts, ...meta } = list.meta;
   const data = list.data.map((record) => toVendorProductSummary(record, categories));

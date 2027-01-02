@@ -8,7 +8,7 @@ import type { SessionStore } from "@/app/lib/global/me";
 
 type AccountStorePreviewProps = {
   store: SessionStore | null;
-  /** The store's own front, or the sample fronts for a person without one. */
+  /** The store's own front, or the waiting fronts for a person without one. */
   fronts: AccountStoreFront[];
 };
 

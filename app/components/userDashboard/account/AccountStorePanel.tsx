@@ -8,37 +8,41 @@ import { storeStatusKey } from "@/app/helpers/dashboard/storeStatusKey";
 import { useLocale } from "@/app/hooks/global/useLocale";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import { accountPillOnNight } from "@/app/lib/dashboard/accountStyles";
-import type { AccountStoreFront } from "@/app/lib/dashboard/accountTypes";
+import type { AccountStoreFront, AccountStreetStore } from "@/app/lib/dashboard/accountTypes";
 import type { SessionStore } from "@/app/lib/global/me";
 import { routes } from "@/app/lib/global/routes";
 import { cn } from "@/app/lib/global/utils";
 
 type AccountStorePanelProps = {
   store: SessionStore | null;
-  storeFronts: AccountStoreFront[];
+  /** Their colors and faces dress the waiting fronts of a person without a store. */
+  streetStores: AccountStreetStore[];
+  ownFront: AccountStoreFront | null;
   /** A shared demo account, which can't open a store. */
   demo: boolean;
 };
 
-/** How many waiting shopfronts stand beside the invitation. */
-const SAMPLE_FRONT_COUNT = 3;
+/** An unnamed front that waits behind its shutter, beside the invitation. */
+function waitingFront({ slug, theme }: AccountStreetStore): AccountStoreFront {
+  return { slug, color: theme.primary_color, face: theme.face, photoUrl: null };
+}
 
 /*
   The quiet night row at the foot (build notes 17): a person without a store
   is invited to open one; a person with a store is sent to the seller
   dashboard. A store that is not open says why in words, never by color alone.
-  A store opened a moment ago has no front to paint yet, so its text takes the
-  full width.
+  A store that is not open has no public page to paint a front from, so its text
+  takes the full width.
 */
-export default function AccountStorePanel({ store, storeFronts, demo }: AccountStorePanelProps) {
+export default function AccountStorePanel({ store, streetStores, ownFront, demo }: AccountStorePanelProps) {
   const t = useTranslation("account.store");
   const account = useTranslation("common.account");
   const locale = useLocale();
   const statusKey = store ? storeStatusKey(store.status) : null;
   const status = statusKey ? account[statusKey] : null;
-  const fronts = store
-    ? storeFronts.filter((front) => front.slug === store.slug)
-    : storeFronts.slice(0, SAMPLE_FRONT_COUNT);
+  // The slug is checked because the browser may know of another store than the server did.
+  const ownFronts = ownFront && ownFront.slug === store?.slug ? [ownFront] : [];
+  const fronts = store ? ownFronts : streetStores.map(waitingFront);
   const hasPreview = fronts.length > 0;
   const openText = demo ? t.openTextDemo : t.openText;
 

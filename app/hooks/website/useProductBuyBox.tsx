@@ -4,7 +4,6 @@ import { formatMessage } from "@/app/helpers/global/formatMessage";
 import { isolate } from "@/app/helpers/global/isolate";
 import { UNKNOWN_AVAILABILITY } from "@/app/helpers/website/catalogMappers";
 import { useAddToCart } from "@/app/hooks/global/useAddToCart";
-import { useMockScenario } from "@/app/hooks/global/useMockScenario";
 import { useTranslation } from "@/app/hooks/global/useTranslations";
 import { useProductPurchase } from "@/app/hooks/website/useProductPurchase";
 import type { ProductPage } from "@/app/lib/global/catalogTypes";
@@ -24,10 +23,7 @@ export function useProductBuyBox(product: ProductPage) {
   const t = useTranslation("product");
   const joiner = useTranslation("common.listJoiner");
   const { adding, add } = useAddToCart();
-  // The state switch in the address is read in the browser, so the panel
-  // stays in the static HTML and is not rendered twice.
-  const scenario = useMockScenario();
-  const purchase = useProductPurchase(product, scenario);
+  const purchase = useProductPurchase(product);
   const availability = purchase.availability?.available ?? UNKNOWN_AVAILABILITY;
   const selectedIsSoldOut = !purchase.loading && !purchase.failed
     && purchase.availability?.purchasable === false;

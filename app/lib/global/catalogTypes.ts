@@ -156,6 +156,9 @@ export type Paginated<T> = {
   meta: { current_page: number; last_page: number; per_page: number; total: number };
 };
 
+/** GET /stores: `total` counts the filtered list, `all_total` every open store. */
+export type StoreList = Paginated<StoreCard> & { meta: { all_total: number } };
+
 /** /home: the featured products and the six stores on the street. */
 export type HomeData = {
   featured: ProductCard[];
@@ -164,5 +167,7 @@ export type HomeData = {
   windows: Record<string, ProductCard[]>;
   /** The store whose window is open when the street loads. */
   street_open: string;
+  /** The API gave no answer: the lists are empty because nothing is known. */
+  failed: boolean;
 };
 

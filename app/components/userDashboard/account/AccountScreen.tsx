@@ -8,7 +8,7 @@ import type { Locale } from "@/app/lib/global/locales";
 /* Loads what the page shows around the forms, and lays out the awning and the panels (build notes 17). */
 export default async function AccountScreen({ locale }: { locale: Locale }) {
   const me = await requireSignedIn(locale);
-  const data = await getAccountPageData();
+  const data = await getAccountPageData(me.store?.slug ?? null);
 
   return (
     <main id="main" className="flex-1">

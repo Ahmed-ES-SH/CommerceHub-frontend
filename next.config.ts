@@ -4,7 +4,8 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
-  // Demo product and storefront photos (app/lib/global/mockData/images.ts).
+  // The demo stores' photos (app/lib/global/sampleStoreLooks.ts) and the category
+  // tiles' (app/lib/dashboard/adminCategoryPhotos.ts).
   images: {
     unoptimized: true,
     remotePatterns: [

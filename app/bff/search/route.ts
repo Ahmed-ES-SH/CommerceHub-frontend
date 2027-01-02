@@ -6,12 +6,11 @@ import {
   bffLocale,
 } from "@/app/helpers/global/bffResponse";
 import { clientIp } from "@/app/helpers/global/clientIp";
+import { countCharacters } from "@/app/helpers/global/countCharacters";
 import { callLaravel } from "@/app/lib/global/laravelApi";
 import { toProductCard } from "@/app/helpers/website/catalogMappers";
 import { apiSearchSchema } from "@/app/lib/website/catalogSchemas";
-import { SEARCH_MIN_LENGTH } from "@/app/lib/website/searchConstants";
-
-const MAX_QUERY_LENGTH = 100;
+import { SEARCH_MAX_LENGTH, SEARCH_MIN_LENGTH } from "@/app/lib/website/searchConstants";
 
 function readPage(raw: string | null): number | null {
   if (raw === null || raw === "") return 1;
@@ -26,7 +25,8 @@ export async function GET(request: NextRequest) {
 
   const params = request.nextUrl.searchParams;
   const q = params.get("q")?.trim() ?? "";
-  if (q.length < SEARCH_MIN_LENGTH || q.length > MAX_QUERY_LENGTH) return bffBadRequest();
+  const length = countCharacters(q);
+  if (length < SEARCH_MIN_LENGTH || length > SEARCH_MAX_LENGTH) return bffBadRequest();
   const page = readPage(params.get("page"));
   if (page === null) return bffBadRequest();
 

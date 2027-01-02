@@ -2,16 +2,18 @@ import { cacheTag } from "next/cache";
 import { callLaravel } from "@/app/lib/global/laravelApi";
 import { CATALOGUE_TAG } from "@/app/lib/global/cacheTags";
 import { apiProductPageAnswerSchema } from "@/app/lib/website/catalogSchemas";
-import { cacheCatalogue, cacheCatalogueFailure } from "@/app/helpers/website/catalogCache";
-import { classifyRefusal } from "@/app/helpers/website/catalogRefusal";
+import { cacheCatalogue } from "@/app/helpers/website/catalogCache";
+import { catalogueUnread, classifyRefusal } from "@/app/helpers/website/catalogRefusal";
 import { toProductPage } from "@/app/helpers/website/catalogMappers";
+import { PLACEHOLDER_SLUG } from "@/app/lib/website/placeholderSlug";
 import type { ProductPage, UnavailableStore } from "@/app/lib/global/catalogTypes";
 
 /**
  * GET /stores/{slug}/products/{productSlug}: null when the product or the
  * store is unknown. A store that cannot sell answers 404 STORE_UNAVAILABLE,
  * which becomes { unavailable: true, store } first, so its product pages
- * show Store unavailable and not a missing product.
+ * show Store unavailable and not a missing product. Without a usable answer it
+ * throws.
  */
 export async function getProduct(
   storeSlug: string,
@@ -19,6 +21,11 @@ export async function getProduct(
 ): Promise<ProductPage | UnavailableStore | null> {
   "use cache";
   cacheTag(CATALOGUE_TAG);
+  // The build's stand-in address names no product, and the API may be down then.
+  if (storeSlug === PLACEHOLDER_SLUG) {
+    cacheCatalogue();
+    return null;
+  }
   const answer = await callLaravel(
     {
       method: "GET",
@@ -41,6 +48,5 @@ export async function getProduct(
       return null;
     }
   }
-  cacheCatalogueFailure();
-  return null;
+  throw catalogueUnread();
 }

@@ -1,7 +1,8 @@
 # Contract: What the API Doesn't Send Yet
 
 Collected from the "Good to know" parts of the build notes and the backend's contracts. None of it blocked
-building the screens on sample data. Each must be settled before its page is connected.
+building the screens on sample data. Every screen is connected now; what is left in the table is still not
+sent, and the pages do without it.
 
 | Screen | Missing | Notes |
 |---|---|---|
@@ -13,10 +14,8 @@ building the screens on sample data. Each must be settled before its page is con
 | V10 | A demo flag on the store. The page uses `me.is_demo`, so it offers "Delete store" for a demo store owned by another account, and Laravel refuses it | Plan 05 |
 | D2, D11 | The store list and the platform stats send no product photos, so the review queue and the Overview's waiting and top stores show a logo or an icon. Store details has them (`window_photos`) | 11, 22, plan 06 |
 | D5 | The order list's `meta.oldest_failed_refund` doesn't say that the refund was stopped, so the failed-refund panel can't say it and sends the admin to Stripe | Plan 14 |
-| Home, /stores, W1, W2 | Store `category`, store hero image, store status and product `icon` (frontend-only fallbacks in `catalogFallback.ts`; the cart, checkout, payment result and order pages show a stand-in icon too) | Plan 02 |
-| /stores | `GET /stores/{slug}/categories`: the category filter fetches every store's products | Plan 02 |
-| /search | `store` and `sort` params on `GET /api/search`: `/search` applies `?store=` and `?sort=` to the current API page only (exact for 20 or fewer matches) | Plan 02 |
-| Home, /stores, W1, W2 | When the API is down, the home page and `/stores` show no stores, and store and product pages show "not found", for about 5 minutes (open owner decision) | Plan 02 |
+| Home, /stores, W1, W2 | Store `category`, store hero image, store status and product `icon` (frontend-only fallbacks in `catalogFallback.ts`, with the demo stores' values in `sampleStoreLooks.ts` and `sampleProductIcons.ts`; the cart, checkout, payment result and order pages show a stand-in icon too) | Plan 02 |
+| /search | `meta.stores` lists every store with a match, without pages (a known limit) | Plan 16 |
 
 Closed by plan 05: the web address check (`GET /api/store-slugs/{slug}`), deleting a store, color and typeface on
 Create store, why a store was suspended (`status_reason`), the refresh of public pages (`/api/revalidate`), and
@@ -69,6 +68,12 @@ orders by status come with the order list) and whether the seller published a pa
 
 Closed by plan 15, part A: the saved language (C6, `locale` on `GET` and `PATCH /api/me`). Saved
 addresses are not in this release, and the account page's panel of invented ones is gone.
+
+Closed by plan 16 (on `feat/final-check`, not merged): on `/search`, the store filter, the price sorts, the counts and
+the pages cover every match (`store`, `sort`, `meta.all_total`, `meta.open_stores`, `meta.stores` of `GET /api/search`),
+and Arabic spelling variants find each other. The `/stores` category filter and its count cover every open store
+(`GET /api/stores?category=`, `meta.all_total`). With the API down, built pages stay up and the others say that they
+didn't load, in place of "not found" or an empty page.
 
 Hand this list to the backend plan (T076). Emails E1 to E4 (build notes 23 and 24) are built in the backend by plan 15,
 part A.

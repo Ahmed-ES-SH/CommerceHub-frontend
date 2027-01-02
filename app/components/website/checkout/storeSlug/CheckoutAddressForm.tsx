@@ -18,10 +18,8 @@ import {
 type Props = {
   /** Unique in the document: the payment buttons stand outside the form and name it. */
   formId: string;
-  /** The starting values: empty for a shopper, the sample for a review state. */
+  /** The starting values: empty but for the shopper's name. */
   defaults: ShippingAddressInput;
-  /** The review state that shows the empty street and city with their errors. */
-  missingFields: boolean;
   /** The fields Laravel refused in the last try, the first one first. */
   refusedFields: readonly ShippingAddressField[];
   locked: boolean;
@@ -32,7 +30,6 @@ type Props = {
 export default function CheckoutAddressForm({
   formId,
   defaults,
-  missingFields,
   refusedFields,
   locked,
   onPay,
@@ -47,17 +44,11 @@ export default function CheckoutAddressForm({
   });
   const { errors } = form.formState;
 
-  // The review state arrives after the first render, so the form takes its
-  // starting values again when they change. What the shopper has typed stays.
+  // The shopper's name can change while the form stands, so the form takes its
+  // starting values again. What the shopper has typed stays.
   useEffect(() => {
     form.reset(defaults, { keepDirtyValues: true });
   }, [defaults, form]);
-
-  useEffect(() => {
-    if (!missingFields) return;
-    void form.trigger(["line1", "city"]);
-    form.setFocus("line1");
-  }, [form, missingFields]);
 
   // After the render that unlocks the fields: a locked one can't take the focus.
   useEffect(() => {
